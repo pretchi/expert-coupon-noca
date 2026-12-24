@@ -5,6 +5,7 @@ on:
     branches: [main]
     paths:
       - "scripts/archive.mjs"
+      - "scripts/compact-matches.mjs"
       - ".github/workflows/archive.yml"
   schedule:
     - cron: "41 4 * * *"
@@ -32,6 +33,8 @@ jobs:
           node-version: 22
       - name: Archive completed fixtures
         run: node scripts/archive.mjs
+      - name: Compact active fixture data for faster downloads
+        run: node scripts/compact-matches.mjs
       - name: Commit archive safely
         shell: bash
         run: |
