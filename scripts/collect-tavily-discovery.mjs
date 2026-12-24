@@ -1,6 +1,7 @@
 import fs from "node:fs/promises";
 
 const key = process.env.TAVILY_API_KEY || "";
+const freeQuotaConfirmed = process.env.TAVILY_FREE_QUOTA_CONFIRMED === "true";
 const statusPath = "data/tavily-discovery-status.json";
 const observationsPath = "data/source-observations.json";
 const registryPath = "data/source-registry.json";
@@ -49,6 +50,15 @@ if (!key) {
   await fs.writeFile(statusPath, JSON.stringify(status, null, 2) + "\n");
   await fs.writeFile(observationsPath, JSON.stringify(inbox, null, 2) + "\n");
   console.log(status.note);
+  process.exit(0);
+}
+
+if (!freeQuotaConfirmed) {
+  status.note = "Aucun appel envoyé : quota gratuit et absence de facturation au dépassement non confirmés.";
+  status.state = "waiting_for_free_quota_confirmation";
+  await fs.writeFile(statusPath, JSON.stringify(status, null, 2) + "\n");
+  await fs.writeFile(observationsPath, JSON.stringify(inbox, null, 2) + "\n");
+  console.log("Tavily skipped: free quota and no-billing condition are not confirmed.");
   process.exit(0);
 }
 
