@@ -307,6 +307,92 @@
       "api_key_required": true,
       "free_tier_note": "Respecter le quota du compte; une seule recherche basic par jour UTC, cinq résultats maximum.",
       "admission": "Les résultats sont des pistes documentaires. Aucun match n'est ajouté sans vérification indépendante."
+    },
+    {
+      "id": "open-matchday-football-stats",
+      "name": "open-matchday",
+      "domain": "github.com",
+      "url": "https://github.com/oladeeayo/open-matchday",
+      "role": [
+        "historical_results",
+        "shots",
+        "shots_on_target",
+        "corners",
+        "cards",
+        "fouls",
+        "xg",
+        "player_statistics"
+      ],
+      "sports": [
+        "football"
+      ],
+      "status": "restricted_non_commercial_pending_review",
+      "api_key_required": false,
+      "free": true,
+      "condition": "Dataset public quotidien 2026/27 et statistiques détaillées; usage expressément limité à l'information et au non-commercial, avec conditions des fournisseurs amont. Ne pas ingérer dans le site public sans confirmation d'usage non commercial et revue des droits amont. Ignorer complètement les fichiers odds_*."
+    },
+    {
+      "id": "wyscout-public-event-dataset",
+      "name": "Soccer Match Event Dataset (Wyscout / Figshare)",
+      "domain": "figshare.com",
+      "url": "https://doi.org/10.6084/m9.figshare.c.4415000.v5",
+      "role": [
+        "historical_event_data",
+        "shots",
+        "fouls",
+        "corners",
+        "throw_ins",
+        "touch_events",
+        "player_events"
+      ],
+      "sports": [
+        "football"
+      ],
+      "status": "candidate_historical_research",
+      "api_key_required": false,
+      "free": true,
+      "condition": "Licence CC BY 4.0 et attribution/citation obligatoires. Environ 1 941 matchs et 3,25 millions d'événements sur les saisons 2016-2018; utile pour taxonomie, priors et backtests de méthode, pas pour la forme actuelle des équipes."
+    },
+    {
+      "id": "forecast-zone-football-aggregates",
+      "name": "Forecast.Zone football datasets",
+      "domain": "forecast.zone",
+      "url": "https://forecast.zone/data",
+      "role": [
+        "league_season_averages",
+        "team_season_averages",
+        "shots_on_target",
+        "corners",
+        "cards",
+        "fouls"
+      ],
+      "sports": [
+        "football"
+      ],
+      "status": "candidate_aggregated_priors",
+      "api_key_required": false,
+      "free": true,
+      "condition": "Licence CC BY 4.0 avec attribution; données agrégées par saison/équipe sur environ dix ligues, sans lignes match par match. Utilisable comme prior de compétition après contrôle du nombre de matchs et de la méthodologie, pas comme donnée individuelle d'une rencontre."
+    },
+    {
+      "id": "cornerflick-match-data",
+      "name": "Cornerflick match data",
+      "domain": "cornerflick.com",
+      "url": "https://cornerflick.com/data",
+      "role": [
+        "match_statistics",
+        "shots",
+        "corners",
+        "lineups",
+        "match_events"
+      ],
+      "sports": [
+        "football"
+      ],
+      "status": "blocked_bulk_access_review",
+      "api_key_required": false,
+      "free": true,
+      "condition": "La page data annonce CC BY 4.0, mais les conditions interdisent le scraping, la collecte ou le téléchargement en masse sauf autorisation légale et les données sous-jacentes relèvent de fournisseurs tiers. Ne pas automatiser ni télécharger en masse sans autorisation écrite."
     }
   ],
   "policies": {
@@ -1161,7 +1247,7 @@
       ]
     }
   ],
-  "updated_at": "2026-12-24T18:33:53.434Z",
+  "updated_at": "2026-12-24T18:34:02.098Z",
   "discovery_summary": {
     "domains_catalogued": 8,
     "newly_discovered_pending_review": 3,
