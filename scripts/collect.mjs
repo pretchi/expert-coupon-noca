@@ -190,8 +190,8 @@ for (const [index, [slug, label]] of espnLeagues.entries()) {
     if (!Array.isArray(payload.events)) throw new Error("Unexpected ESPN events payload");
     await appendEspnEvents(payload.events, label, slug);
 
-    // ESPN publishes each league's official fixture calendar. Fetch the next
-    // five scheduled matchdays individually; its scoreboard rejects date ranges.
+    // ESPN publishes each league's official fixture calendar. Fetch two rotating
+    // dates per cycle; previous fixtures remain available between refreshes.
     const calendar = payload.leagues?.[0]?.calendar;
     if (Array.isArray(calendar)) {
       const availableDays = [...new Set(calendar
@@ -635,7 +635,7 @@ await fs.writeFile("data/matches.json", JSON.stringify({
   matches,
   count: matches.length,
   sports_covered: [...new Set(matches.map(match => match.sport))],
-  additional_competitions_checked: additionalEspnLeagues.map(league => ({ ...league, fixtures_collected: additionalSportCounts[league.slug] || 0 })),
+  additional_additional_competitions_checked: additionalEspnLeagues.map(league => ({ ...league, fixtures_collected: additionalSportCounts[league.slug] || 0 })),
   additional_sport_diagnostics: additionalSportDiagnostics,
   cricket_series_checked: cricketSeriesChecked,
   cricket_fixtures_collected: cricketFixturesCollected,
