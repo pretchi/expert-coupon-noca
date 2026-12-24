@@ -320,6 +320,7 @@ const countryInfo = {
 };
 function competitionCountry(competition) {
   const value=String(competition||"").normalize("NFKD").replace(/[\u0300-\u036f]/g,"").toLowerCase();
+  if (/algerian|algeria|ligue 1 algerienne|ligue professionnelle algerienne/.test(value)) return "ALG";
   if (/scottish|scotland/.test(value)) return "SCO";
   if (/english|england|premier league|championship/.test(value)) return "ENG";
   if (/belgian|belgium|jupiler/.test(value)) return "BEL";
@@ -348,6 +349,7 @@ function competitionCountry(competition) {
   return null;
 }
 const clubCountries = new Map([
+  ["mc alger","ALG"],["mouloudia alger","ALG"],["cr belouizdad","ALG"],["js kabylie","ALG"],["usm alger","ALG"],["es setif","ALG"],["cs constantine","ALG"],["mc oran","ALG"],["js saoura","ALG"],["paradou ac","ALG"],["aso chlef","ALG"],["olympique akbou","ALG"],["us biskra","ALG"],["es mostaganem","ALG"],["mb rouissat","ALG"],
   ["bodo glimt","NOR"],["atletico madrid","ESP"],["real madrid","ESP"],["barcelona","ESP"],["athletic club","ESP"],
   ["arsenal","ENG"],["chelsea","ENG"],["liverpool","ENG"],["manchester city","ENG"],["manchester united","ENG"],["tottenham hotspur","ENG"],
   ["bayern munich","GER"],["borussia dortmund","GER"],["bayer leverkusen","GER"],["rb leipzig","GER"],
