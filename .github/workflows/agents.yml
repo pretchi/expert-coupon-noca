@@ -31,7 +31,11 @@ jobs:
         uses: actions/setup-node@v4
         with:
           node-version: 22
-      - name: Run specialist agents and coordinator
+      - name: Build priority queue from earliest kickoffs
+        run: node scripts/coordinate-agents.mjs
+      - name: Collect recent team results for priority fixtures
+        run: node scripts/analyze-priority-matches.mjs
+      - name: Reconcile agent tasks against collected evidence
         run: node scripts/coordinate-agents.mjs
       - name: Run dedicated calendar organizer agent
         run: node scripts/calendar-organizer.mjs
