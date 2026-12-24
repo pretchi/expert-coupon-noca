@@ -6,6 +6,7 @@ on:
     paths:
       - "scripts/collect.mjs"
       - "scripts/validate-data.mjs"
+      - "scripts/archive.mjs"
       - "scripts/update-source-registry.mjs"
       - "scripts/build-knowledge-base.mjs"
       - ".github/workflows/collect.yml"
@@ -37,6 +38,8 @@ jobs:
         run: node scripts/collect.mjs
       - name: Validate merged sports data
         run: node scripts/validate-data.mjs
+      - name: Archive finished fixtures and expire stale live labels
+        run: node scripts/archive.mjs
       - name: Build the reusable sports knowledge base
         run: node scripts/build-knowledge-base.mjs
       - name: Update the central source catalogue
@@ -51,7 +54,7 @@ jobs:
           set -euo pipefail
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add -f data/matches.json data/calendar.json data/source-registry.json data/match-knowledge.json data/source-observations.json
+          git add -f data/matches.json data/calendar.json data/source-registry.json data/match-knowledge.json data/source-observations.json data/archive/
           if git diff --cached --quiet; then
             echo "Calendar unchanged."
             exit 0
