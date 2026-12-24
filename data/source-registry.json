@@ -187,6 +187,7 @@
         "NBA",
         "NCAA Men's Basketball",
         "Portuguese Primeira Liga",
+        "Saudi Pro League",
         "Scottish Premiership",
         "Spanish La Liga",
         "Turkish Süper Lig"
@@ -201,6 +202,7 @@
         "espn.com/soccer/scoreboard/_/league/fra.1",
         "espn.com/soccer/scoreboard/_/league/ger.1",
         "espn.com/soccer/scoreboard/_/league/ita.1",
+        "espn.com/soccer/scoreboard/_/league/ksa.1",
         "espn.com/soccer/scoreboard/_/league/mex.1",
         "espn.com/soccer/scoreboard/_/league/ned.1",
         "espn.com/soccer/scoreboard/_/league/por.1",
@@ -217,6 +219,7 @@
         "https://www.espn.com/soccer/scoreboard/_/league/fra.1",
         "https://www.espn.com/soccer/scoreboard/_/league/ger.1",
         "https://www.espn.com/soccer/scoreboard/_/league/ita.1",
+        "https://www.espn.com/soccer/scoreboard/_/league/ksa.1",
         "https://www.espn.com/soccer/scoreboard/_/league/mex.1",
         "https://www.espn.com/soccer/scoreboard/_/league/ned.1",
         "https://www.espn.com/soccer/scoreboard/_/league/por.1",
@@ -326,13 +329,62 @@
         "espn-401876346"
       ],
       "first_seen": "2026-12-24T04:27:23.851Z",
-      "last_seen": "2026-12-24T13:46:00.754Z",
-      "last_verified": "2026-12-24T13:45:21.496Z",
-      "discovery_count": 24677,
+      "last_seen": "2026-12-24T13:51:27.882Z",
+      "last_verified": "2026-12-24T13:51:27.148Z",
+      "discovery_count": 27718,
       "status": "active",
       "registration_note": "Source déjà répertoriée ; points d'accès et usages observés mis à jour automatiquement.",
       "discovered_by": [],
       "notes": []
+    },
+    {
+      "id": "discovered-espn-in",
+      "name": "espn.in",
+      "domain": "espn.in",
+      "roles": [
+        "match_or_team_information"
+      ],
+      "sports": [
+        "cricket"
+      ],
+      "competitions": [
+        "BCB D3 Trophy T20 2026/27",
+        "Indian Street Premier League",
+        "National T20 Cup Silver League 2026/27",
+        "Sri Lanka tour of India 2026/27"
+      ],
+      "endpoint_patterns": [
+        "espn.in/cricket/series/{id}/game/{id}/acme-vs-citizens-bank-3rd-match-",
+        "espn.in/cricket/series/{id}/game/{id}/ajk-jaguars-vs-larkana-bulls-group-a-",
+        "espn.in/cricket/series/{id}/game/{id}/bengaluru-strikers-vs-tiigers-of-kolkata-34th-match-indian-street-premier-league-2026-27",
+        "espn.in/cricket/series/{id}/game/{id}/hyderabad-hawks-vs-peshawar-markhors-group-b-",
+        "espn.in/cricket/series/{id}/game/{id}/india-vs-sri-lanka-2nd-t20i-24286",
+        "espn.in/cricket/series/{id}/game/{id}/islamabad-leopards-vs-lahore-eagles-group-a-"
+      ],
+      "example_urls": [
+        "https://www.espn.in/cricket/series/1567215/game/1567251/ajk-jaguars-vs-larkana-bulls-group-a-",
+        "https://www.espn.in/cricket/series/1567215/game/1567252/islamabad-leopards-vs-lahore-eagles-group-a-",
+        "https://www.espn.in/cricket/series/1567215/game/1567254/hyderabad-hawks-vs-peshawar-markhors-group-b-",
+        "https://www.espn.in/cricket/series/1568149/game/1568159/acme-vs-citizens-bank-3rd-match-",
+        "https://www.espn.in/cricket/series/23175/game/1564801/bengaluru-strikers-vs-tiigers-of-kolkata-34th-match-indian-street-premier-league-2026-27",
+        "https://www.espn.in/cricket/series/24286/game/1529239/india-vs-sri-lanka-2nd-t20i-24286"
+      ],
+      "match_ids_sample": [
+        "espn-cricket-1529239",
+        "espn-cricket-1564801",
+        "espn-cricket-1567251",
+        "espn-cricket-1567252",
+        "espn-cricket-1567254",
+        "espn-cricket-1568159"
+      ],
+      "discovered_by": [],
+      "notes": [],
+      "first_seen": "2026-12-24T13:51:27.882Z",
+      "last_seen": "2026-12-24T13:51:27.882Z",
+      "last_verified": "2026-12-24T13:51:27.264Z",
+      "discovery_count": 18,
+      "status": "discovered_pending_review",
+      "registration_note": "Source découverte automatiquement ; vérifier la couverture, les limites, les conditions et les droits de réutilisation avant activation."
     },
     {
       "id": "discovered-site-api-espn-com",
@@ -569,9 +621,9 @@
         "espn-basketball-401910193"
       ],
       "first_seen": "2026-12-24T04:27:23.851Z",
-      "last_seen": "2026-12-24T13:46:00.754Z",
-      "last_verified": "2026-12-24T13:45:50.626Z",
-      "discovery_count": 30789,
+      "last_seen": "2026-12-24T13:51:27.882Z",
+      "last_verified": "2026-12-24T13:51:25.961Z",
+      "discovery_count": 32832,
       "status": "discovered_pending_review",
       "registration_note": "Source découverte automatiquement ; vérifier la couverture, les limites, les conditions et les droits de réutilisation avant activation.",
       "discovered_by": [],
@@ -593,6 +645,7 @@
         "tennis"
       ],
       "competitions": [
+        "Algerian League 2",
         "Algerian Ligue 1",
         "Belgian Pro League",
         "Dutch Eredivisie",
@@ -621,6 +674,7 @@
         "2558953",
         "2594601",
         "2594852",
+        "2654286",
         "espn-401875057",
         "espn-401876367",
         "espn-401878737",
@@ -629,21 +683,21 @@
         "espn-401884691"
       ],
       "first_seen": "2026-12-24T04:27:23.851Z",
-      "last_seen": "2026-12-24T13:46:00.754Z",
-      "last_verified": "2026-12-24T13:44:47.062Z",
-      "discovery_count": 287,
+      "last_seen": "2026-12-24T13:51:27.882Z",
+      "last_verified": "2026-12-24T13:50:43.194Z",
+      "discovery_count": 318,
       "status": "active",
       "registration_note": "Source déjà répertoriée ; points d'accès et usages observés mis à jour automatiquement.",
       "discovered_by": [],
       "notes": []
     }
   ],
-  "updated_at": "2026-12-24T13:46:00.754Z",
+  "updated_at": "2026-12-24T13:51:27.882Z",
   "discovery_summary": {
-    "domains_catalogued": 3,
-    "newly_discovered_pending_review": 1,
-    "observed_this_run": 3,
+    "domains_catalogued": 4,
+    "newly_discovered_pending_review": 2,
+    "observed_this_run": 4,
     "source_observations_processed": 0,
-    "match_records_scanned": 981
+    "match_records_scanned": 1024
   }
 }
