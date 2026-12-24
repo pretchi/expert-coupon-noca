@@ -287,8 +287,10 @@ function filtered(){return all.filter(m=>{const base=(sport==='all'||m.sport===s
 function matchCard(m,i){return '<article class="match '+(priorityScore(m)>=4?'priority':'')+'"><div class="matchtop">'+competitionMarkup(m)+'<span>'+(priorityScore(m)>=4?'<b class="prioritytag">★ À ANALYSER D’ABORD</b>':'')+' <span class="statuslabel">'+esc(({upcoming:'À venir',live:'En direct',finished:'Terminée'})[m.status]||'Statut inconnu')+'</span></span></div><div class="teams">'+teamMarkup(m.home,m.home_country,m.home_flag,'home')+'<div class="vs">VS</div>'+teamMarkup(m.away,m.away_country,m.away_flag,'away')+'</div><div class="matchmeta"><span>📅 '+esc(new Intl.DateTimeFormat('fr-FR',{weekday:'long',day:'numeric',month:'long',year:'numeric',timeZone:'Africa/Algiers'}).format(new Date(m.date)))+'</span><span>📍 '+esc(m.venue||'Lieu non communiqué')+'</span><span>🌍 '+esc([m.home_country,m.away_country].filter(Boolean).join(' · ')||'Pays à confirmer')+'</span><span>Source : '+esc(m.source||'non précisée')+'</span></div>'+matchPredictionPreview(m)+'<div class="matchbottom"><span class="matchtime">🕒 '+esc(timeLabel(m.date))+' · heure d’Algérie</span><button class="details" data-detail="'+i+'">Voir l’analyse ↗</button></div></article>';}
 function predictionMarkup(m){
  if(m?.sport==='cricket'){
-  const live=m.status==='live';
-  return '<section class="prediction-panel"><div class="prediction-headline"><h5>ANALYSE CRICKET · '+(live?'RENCONTRE EN DIRECT':'DOSSIER EN PRÉPARATION')+'</h5><span class="prediction-confidence">DONNÉES ESPN</span></div><div class="prediction-lead"><span>'+esc(m.competition||'Cricket')+'</span><strong>'+esc(m.round||'Rencontre programmée')+'</strong><small>Format : '+esc(m.cricket_event_type||'non communiqué')+' · '+esc(m.venue||'Lieu non communiqué')+'</small></div><p class="prediction-note">Le calendrier est confirmé, mais le modèle cricket n’est pas encore validé sur les scorecards et les statistiques récentes des équipes. Aucun pronostic artificiel n’est affiché.</p></section>';
+  const live=m.status==='live',hasScore=Boolean(m.home_score||m.away_score);
+  const updated=m.verified_at?fmt(m.verified_at):'heure non communiquée';
+  const scoreBlock=hasScore?'<div class="prediction-grid prediction-grid-main"><div><small>'+esc(m.home)+'</small><b>'+esc(m.home_score||'—')+'</b></div><div><small>'+esc(m.away)+'</small><b>'+esc(m.away_score||'—')+'</b></div></div>':'';
+  return '<section class="prediction-panel"><div class="prediction-headline"><h5>CRICKET · '+(live?'SIGNALÉ EN DIRECT':'RENCONTRE PROGRAMMÉE')+'</h5><span class="prediction-confidence">ESPN</span></div><div class="prediction-lead"><span>'+esc(m.competition||'Cricket')+'</span><strong>'+esc(m.round||'Rencontre programmée')+'</strong><small>Format : '+esc(m.cricket_event_type||'non communiqué')+' · '+esc(m.venue||'Lieu non communiqué')+'</small></div>'+scoreBlock+'<p class="prediction-note">'+(m.status_detail?'Statut ESPN : '+esc(m.status_detail)+'. ':'')+'Score et statut relevés le '+esc(updated)+'. Le modèle cricket attend encore des historiques et scorecards suffisants ; aucun pronostic artificiel n’est affiché.</p></section>';
  }
  if(m?.sport==='tennis'){
   return '<section class="prediction-panel"><h5>ANALYSE TENNIS · EN ATTENTE</h5><p class="prediction-note">Le match est recensé. L’analyse attend des données vérifiées sur la surface, le classement et la forme récente des joueurs avant toute projection.</p></section>';
@@ -322,8 +324,9 @@ function predictionMarkup(m){
 }
 function matchPredictionPreview(m){
  if(m?.sport==='cricket'){
-  const state=m.status==='live'?'EN DIRECT':'À VENIR';
-  return '<div class="match-prediction-preview"><div><small>CRICKET · '+state+'</small><strong>'+esc(m.round||m.competition||'Match')+'</strong></div><div><small>FORMAT</small><strong>'+esc(m.cricket_event_type||'Non communiqué')+'</strong></div></div>';
+  const state=m.status==='live'?'SIGNALÉ EN DIRECT':'À VENIR';
+  const score=m.home_score||m.away_score?(m.home_score||'—')+' · '+(m.away_score||'—'):'Score en attente';
+  return '<div class="match-prediction-preview"><div><small>CRICKET · '+state+'</small><strong>'+esc(score)+'</strong></div><div><small>FORMAT</small><strong>'+esc(m.cricket_event_type||'Non communiqué')+'</strong></div></div>';
  }
  if(m?.sport==='tennis')return '<div class="match-prediction-preview"><div><small>TENNIS</small><strong>Analyse en attente</strong></div></div>';
  const basketball=m?.basketball_analysis;
