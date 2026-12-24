@@ -21,8 +21,16 @@
 .daychip strong{display:block;font-size:13px}.daychip small{display:block;color:var(--muted);font-size:11px;margin-top:2px}
 .daychip.active{border-color:#329e7b;background:#123a37;color:#8ff0c4}
 .daygroup{grid-column:1/-1;margin:8px 0 2px;scroll-margin-top:14px}
-.dayheading{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:11px 14px;border:1px solid #2b4560;border-radius:13px;background:linear-gradient(100deg,#142b43,#102033)}
+.dayheading{width:100%;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:11px 14px;border:1px solid #2b4560;border-radius:13px;background:linear-gradient(100deg,#142b43,#102033);color:var(--text);text-align:left;cursor:pointer;font:inherit}
+.dayheading:hover{border-color:#3985d0;background:linear-gradient(100deg,#193653,#122842)}
 .dayheading strong{font-size:15px;text-transform:capitalize}.dayheading span{font-size:11px;color:var(--muted)}
+.dayheading .day-toggle{display:flex;align-items:center;gap:9px}
+.dayheading .day-chevron{font-size:16px;color:#8ff0c4;transition:transform .18s}
+.dayheading[aria-expanded="false"] .day-chevron{transform:rotate(-90deg)}
+.daymatches{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:10px}
+.daygroup{grid-column:1/-1;min-width:0}
+.daymatches[hidden]{display:none}
+@media(max-width:650px){.daymatches{grid-template-columns:1fr}}
 .matchtime{display:inline-flex;align-items:center;gap:5px;color:#8ff0c4;font-weight:850;font-variant-numeric:tabular-nums;background:#10382f;border:1px solid #286c5b;border-radius:8px;padding:5px 9px;white-space:nowrap}
 @media(max-width:650px){.dayheading{padding:10px 12px}.dayheading strong{font-size:14px}}
 
@@ -218,6 +226,7 @@ body:before{
 <script>
 (()=>{'use strict';
 const API='./data/matches.json';let all=[],sport='all',status='all',selectedDay='all';
+const collapsedDays=new Set();
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const fmt=d=>{const x=new Date(d);return Number.isNaN(+x)?'Date non précisée':new Intl.DateTimeFormat('fr-FR',{dateStyle:'medium',timeStyle:'short',timeZone:'Africa/Algiers'}).format(x)};
@@ -324,7 +333,7 @@ function renderAnalysisShelf(base){
 function render(){const base=filtered(),days=[...new Set(base.map(m=>dayKey(m.date)))];if(selectedDay!=='all'&&!days.includes(selectedDay))selectedDay='all';const list=selectedDay==='all'?base:base.filter(m=>dayKey(m.date)===selectedDay);$('received').textContent=all.length;$('shown').textContent=list.length;$('priorityCount').textContent=list.filter(m=>priorityScore(m)>=4).length;$('heading').textContent=({all:'Toutes les rencontres',football:'Football',basketball:'Basket',cricket:'Cricket',tennis:'Tennis'})[sport];
 $('calendarDays').innerHTML='<button class="daychip '+(selectedDay==='all'?'active':'')+'" data-day="all"><strong>Tous</strong><small>'+base.length+' matchs</small></button>'+days.map(key=>{const short=dayShort(key),count=base.filter(m=>dayKey(m.date)===key).length;return '<button class="daychip '+(selectedDay===key?'active':'')+'" data-day="'+key+'"><strong>'+esc(short.weekday)+'</strong><small>'+esc(short.date)+' · '+count+'</small></button>';}).join('');
 const groups=new Map();for(const m of list){const key=dayKey(m.date);if(!groups.has(key))groups.set(key,[]);groups.get(key).push(m);}
-let html='';for(const [key,items] of groups){html+='<div class="daygroup"><div class="dayheading"><strong>📅 '+esc(dayTitle(key))+'</strong><span>'+items.length+' rencontre'+(items.length>1?'s':'')+' · horaires locaux</span></div></div>'+items.map(m=>matchCard(m,base.indexOf(m))).join('');}
+let html='';for(const [key,items] of groups){const collapsed=collapsedDays.has(key);html+='<div class="daygroup"><button type="button" class="dayheading" data-toggle-day="'+key+'" aria-expanded="'+(!collapsed)+'" aria-controls="day-matches-'+key+'"><strong>📅 '+esc(dayTitle(key))+'</strong><span class="day-toggle"><span>'+items.length+' rencontre'+(items.length>1?'s':'')+' · horaires locaux</span><span class="day-chevron" aria-hidden="true">⌄</span></span></button><div class="daymatches" id="day-matches-'+key+'" '+(collapsed?'hidden':'')+'>'+items.map(m=>matchCard(m,base.indexOf(m))).join('')+'</div></div>';}
 $('matches').innerHTML=html||'<div class="empty"><strong>Aucune rencontre vérifiée</strong><p>Pas de résultat pour ces filtres. Actualisez ou choisissez un autre sport/statut.</p></div>';
 renderAnalysisShelf(base);
 $('analysisCards').querySelectorAll('[data-analysis-detail]').forEach(b=>b.addEventListener('click',()=>detail(base[+b.dataset.analysisDetail])));
@@ -542,6 +551,7 @@ async function loadTeamAnalysis(m){
 
 async function load(){const btn=$('refresh');btn.disabled=true;btn.textContent='Chargement…';$('connection').textContent='● Connexion…';try{const r=await fetch(API,{headers:{accept:'application/json'},cache:'no-store'});if(!r.ok)throw Error('HTTP '+r.status);const data=await r.json();const rows=Array.isArray(data)?data:data.matches;if(!Array.isArray(rows))throw Error('Format API invalide');all=rows.filter(valid);$('connection').textContent='● Serveur connecté';$('connection').style.color='var(--green)';$('updated').textContent=new Date().toLocaleTimeString('fr-FR',{hour:'2-digit',minute:'2-digit'});render();}catch(e){all=[];$('connection').textContent='● API indisponible';$('connection').style.color='var(--amber)';$('updated').textContent='—';render();$('matches').insertAdjacentHTML('beforeend','<p class="hint">Connexion calendrier impossible ('+esc(e.message)+'). GitHub Actions actualise automatiquement le fichier du calendrier. Réessayez après la prochaine collecte.</p>');}finally{btn.disabled=false;btn.textContent='↻ Actualiser';}}
 $('sports').addEventListener('click',e=>{const b=e.target.closest('[data-sport]');if(!b)return;sport=b.dataset.sport;selectedDay='all';document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('active',x===b));render();});
+$('matches').addEventListener('click',e=>{const b=e.target.closest('[data-toggle-day]');if(!b)return;const key=b.dataset.toggleDay;if(collapsedDays.has(key))collapsedDays.delete(key);else collapsedDays.add(key);const expanded=!collapsedDays.has(key);b.setAttribute('aria-expanded',String(expanded));const panel=$('day-matches-'+key);if(panel)panel.hidden=!expanded;});
 $('calendarDays').addEventListener('click',e=>{const b=e.target.closest('[data-day]');if(!b)return;selectedDay=b.dataset.day;render();});
 $('filters').addEventListener('click',e=>{const b=e.target.closest('[data-status]');if(b){status=b.dataset.status;document.querySelectorAll('.filter').forEach(x=>x.classList.toggle('active',x===b));render();}});
 $('refresh').addEventListener('click',load);$('close').addEventListener('click',()=>$('modal').close());load();
