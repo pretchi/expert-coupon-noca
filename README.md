@@ -1,27 +1,26 @@
 # Expert Coupon
 
-Frontend web multi-sports (football, basketball, cricket, tennis).
+Plateforme d'analyse sportive multi-sports : football, basketball, cricket et tennis.
 
-## Déploiement GitHub Pages
-Le workflow `.github/workflows/pages.yml` publie automatiquement le site à chaque push sur `main`. Dans GitHub, vérifier une seule fois : **Settings → Pages → Build and deployment → Source : GitHub Actions**.
+## Architecture gratuite
+- Frontend statique : GitHub Pages.
+- Collecteur API : Cloudflare Workers, offre gratuite.
+- Sources : [SportScore](https://sportscore.com/developers/) et [TheSportsDB](https://www.thesportsdb.com/documentation).
+- Les cotes et promotions des bookmakers sont exclues des données de prédiction.
 
-## API calendrier
-Le frontend interroge `GET /api/matches` et attend soit un tableau JSON, soit un objet `{"matches":[]}`.
+## Déploiement du collecteur
+1. Ajouter dans GitHub → Settings → Secrets and variables → Actions les secrets `CLOUDFLARE_API_TOKEN` et `CLOUDFLARE_ACCOUNT_ID`. Le token doit avoir uniquement les droits nécessaires au déploiement des Workers.
+2. Lancer l'action **Deploy Expert Coupon API** (ou pousser une modification de `worker.js`).
+3. L'URL publique sera de la forme `https://expert-coupon-api.<sous-domaine>.workers.dev`.
+4. Inscrire cette URL dans `config.js` : `window.EXPERT_COUPON_API_URL = "https://expert-coupon-api.<sous-domaine>.workers.dev";`
+5. Activer GitHub Pages : Settings → Pages → Build and deployment → Source : **GitHub Actions**.
 
-Chaque rencontre doit respecter ce format minimal :
-```json
-{
-  "sport": "football",
-  "competition": "Nom de la compétition",
-  "home": "Équipe A",
-  "away": "Équipe B",
-  "date": "2027-01-10T18:00:00Z",
-  "status": "upcoming",
-  "venue": "Stade (facultatif)",
-  "source": "Source vérifiable (facultatif)",
-  "verified_at": "2026-12-24T10:00:00Z"
-}
-```
-Valeurs de `sport` : `football`, `basketball`, `cricket`, `tennis`. Valeurs de `status` : `upcoming`, `live`, `finished`.
+Le point de contrôle `/health` vérifie le Worker. Les rencontres sont servies par `/api/matches`.
 
-**Important :** ce dépôt contient pour l'instant le frontend. Le service `/api/matches` (Worker / backend de collecte) reste à connecter. En attendant, l'interface n'invente aucune rencontre ni statistique et signale l'indisponibilité de l'API. Les cotes et promotions des bookmakers ne doivent pas alimenter les analyses.
+## Collecte multi-sources
+- **SportScore** : football, basketball, cricket et tennis ; rencontres récentes/en direct et calendriers d'équipes configurées. Le site affiche l'attribution requise « Powered by SportScore ».
+- **TheSportsDB** : prochains événements des ligues configurées avec la clé publique gratuite `123`. Configuration actuelle : Premier League (football), NBA (basketball), Indian Premier League (cricket), ATP World Tour (tennis).
+- Les identifiants de ligues sont configurés dans `wrangler.toml`. Les calendriers sont limités par les offres gratuites des fournisseurs ; les données absentes ne sont jamais inventées.
+- Les rencontres sont normalisées, dédupliquées et conservent leur source et leur date de vérification.
+
+Chaque rencontre comprend `id`, `sport`, `home`, `away`, `date`, `competition`, `status`, `venue`, `source`, `source_url` et `verified_at`.
