@@ -4,7 +4,8 @@ on:
   push:
     branches: [main]
     paths:
-      - "scripts/collect.mjs"\n      - "scripts/collect-openligadb.mjs"
+      - "scripts/collect.mjs"
+      - "scripts/collect-openligadb.mjs"
       - "config/api-keys.json"
       - "scripts/check-api-keys.mjs"
       - "scripts/test-api-sports.mjs"
@@ -58,7 +59,9 @@ jobs:
         run: node scripts/test-api-sports.mjs
       - name: Collect public fixtures
         run: node scripts/collect.mjs
-      - name: Collect OpenLigaDB fixtures, results and supported competitions\n        run: node scripts/collect-openligadb.mjs\n      - name: Discover distant fixture calendars with Tavily (optional, quota-limited)
+      - name: Collect OpenLigaDB fixtures, results and supported competitions
+        run: node scripts/collect-openligadb.mjs
+      - name: Discover distant fixture calendars with Tavily (optional, quota-limited)
         continue-on-error: true
         env:
           TAVILY_API_KEY: ${{ secrets.TAVILY_API_KEY }}
