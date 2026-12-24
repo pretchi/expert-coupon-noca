@@ -305,7 +305,19 @@ function dayTitle(key){const [y,mo,d]=key.split('-').map(Number);return new Intl
 function dayShort(key){const [y,mo,d]=key.split('-').map(Number);return {weekday:new Intl.DateTimeFormat('fr-FR',{weekday:'short',timeZone:'Africa/Algiers'}).format(new Date(Date.UTC(y,mo-1,d,12))),date:new Intl.DateTimeFormat('fr-FR',{day:'2-digit',month:'short',timeZone:'Africa/Algiers'}).format(new Date(Date.UTC(y,mo-1,d,12)))};}
 function timeLabel(value){return new Intl.DateTimeFormat('fr-FR',{hour:'2-digit',minute:'2-digit',timeZone:'Africa/Algiers'}).format(new Date(value));}
 function filtered(){return all.filter(m=>{const base=(sport==='all'||m.sport===sport)&&(status==='all'||m.status===status);if(!base)return false;if(!searchQuery)return true;const haystack=[m.home,m.away,m.competition,m.sport,m.home_country,m.away_country,m.venue,m.date,m.kickoff_local].filter(Boolean).join(' ').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLocaleLowerCase('fr');return haystack.includes(searchQuery);}).sort((a,b)=>Date.parse(a.date)-Date.parse(b.date));}
-function matchCard(m,i){return '<article class="match compact-match '+(priorityScore(m)>=4?'priority':'')+'" data-compact-match="'+i+'" tabindex="0" role="button" aria-label="Ouvrir les détails de '+esc(m.home)+' contre '+esc(m.away)+'"><div class="matchtop"><div class="compact-competition">'+competitionMarkup(m)+'</div><span class="compact-status '+esc(m.status||'unknown')+'">'+esc(({upcoming:'À venir',live:'En direct',finished:'Terminée'})[m.status]||'Statut inconnu')+'</span></div><div class="teams">'+teamMarkup(m.home,m.home_country,m.home_flag,'home')+'<div class="vs">VS</div>'+teamMarkup(m.away,m.away_country,m.away_flag,'away')+'</div><div class="compact-footer"><span class="compact-date">'+esc(new Intl.DateTimeFormat('fr-FR',{weekday:'short',day:'numeric',month:'short',year:'numeric',timeZone:'Africa/Algiers'}).format(new Date(m.date)))+' · '+esc(timeLabel(m.date))+'</span><button type="button" class="details" data-detail="'+i+'">Détails du match <span aria-hidden="true">↗</span></button></div></article>';}
+function sourceConfirmationCount(m){
+ const records=Array.isArray(m.source_records)?m.source_records:[];
+ const domains=[...new Set(records.map(record=>{
+  try{const host=new URL(record.source_url||record.url||'').hostname.toLowerCase().replace(/^www\\./,'');return /(^|\\.)espn\\./.test(host)?'espn.com':host;}catch{return null;}
+ }).filter(Boolean))];
+ return domains.length;
+}
+function sourceConfirmationMarkup(m){
+ const count=sourceConfirmationCount(m);
+ const label=count>=2?count+' sources distinctes':count===1?'1 source · à recouper':'Source non confirmée';
+ return '<div class="matchmeta"><span>'+esc(label)+'</span></div>';
+}
+function matchCard(m,i){return '<article class="match compact-match '+(priorityScore(m)>=4?'priority':'')+'" data-compact-match="'+i+'" tabindex="0" role="button" aria-label="Ouvrir les détails de '+esc(m.home)+' contre '+esc(m.away)+'"><div class="matchtop"><div class="compact-competition">'+competitionMarkup(m)+'</div><span class="compact-status '+esc(m.status||'unknown')+'">'+esc(({upcoming:'À venir',live:'En direct',finished:'Terminée'})[m.status]||'Statut inconnu')+'</span></div><div class="teams">'+teamMarkup(m.home,m.home_country,m.home_flag,'home')+'<div class="vs">VS</div>'+teamMarkup(m.away,m.away_country,m.away_flag,'away')+'</div>'+sourceConfirmationMarkup(m)+'<div class="compact-footer"><span class="compact-date">'+esc(new Intl.DateTimeFormat('fr-FR',{weekday:'short',day:'numeric',month:'short',year:'numeric',timeZone:'Africa/Algiers'}).format(new Date(m.date)))+' · '+esc(timeLabel(m.date))+'</span><button type="button" class="details" data-detail="'+i+'">Détails du match <span aria-hidden="true">↗</span></button></div></article>';}
 function predictionMarkup(m){
  if(m?.sport==='cricket'){
   const live=m.status==='live',hasScore=Boolean(m.home_score||m.away_score);
