@@ -14,7 +14,7 @@ const competitionAliases = new Map([
 ]);
 const normalizeCompetition = value => {
   const normalized = String(value || "").normalize("NFKD")
-    .replace(/[\\u0300-\\u036f]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, " ").trim();
+    .replace(/\p{M}/gu, "").toLowerCase().replace(/[^a-z0-9]+/g, " ").trim();
   return competitionAliases.get(normalized) || normalized;
 };
 const seen = new Set();
