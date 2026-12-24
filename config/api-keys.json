@@ -13,6 +13,30 @@
       "provider": "Live Tennis API",
       "purpose": "Calendrier tennis gratuit",
       "required": false
+    },
+    {
+      "name": "API_FOOTBALL_KEY",
+      "provider": "API-Sports Football API",
+      "purpose": "Collecte indépendante des calendriers et fixtures football",
+      "required": false
+    },
+    {
+      "name": "OPENAI_API_KEY",
+      "provider": "OpenAI",
+      "purpose": "Analyse et synthèse des rencontres (agent d'analyse)",
+      "required": false
+    },
+    {
+      "name": "XAI_API_KEY",
+      "provider": "xAI / Grok",
+      "purpose": "Analyse indépendante des rencontres (agent d'analyse)",
+      "required": false
+    },
+    {
+      "name": "GROQ_API_KEY",
+      "provider": "Groq",
+      "purpose": "Analyse indépendante et confrontation critique (agent d'analyse)",
+      "required": false
     }
   ]
 }
