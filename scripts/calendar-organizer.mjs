@@ -8,6 +8,19 @@ const timeZone = "Africa/Algiers";
 const generatedAt = new Date().toISOString();
 const dayMap = new Map();
 const unscheduled = [];
+const trustSummary = { multi_source: 0, single_source: 0, no_source_evidence: 0 };
+
+function sourceEvidence(match) {
+  const records = Array.isArray(match.source_records) ? match.source_records : [];
+  const domains = [...new Set(records.map(record => {
+    try { return new URL(record.source_url || record.url || "").hostname.toLowerCase().replace(/^www\\./, ""); }
+    catch { return null; }
+  }).filter(Boolean))];
+  const count = domains.length;
+  const level = count >= 2 ? "multi_source" : count === 1 ? "single_source" : "no_source_evidence";
+  trustSummary[level]++;
+  return { source_confirmation_level: level, independent_source_count: count, source_domains: domains };
+}
 
 function parts(date, options) {
   const values = new Intl.DateTimeFormat("en-CA", { timeZone, ...options }).formatToParts(date);
@@ -48,6 +61,7 @@ for (const match of matches) {
     venue: match.venue ?? null,
     source: match.source ?? null,
     source_url: match.source_url ?? null,
+    ...sourceEvidence(match),
     kickoff_utc: date.toISOString(),
     kickoff_local: `${time.hour}:${time.minute}`,
     day_key: key
@@ -76,6 +90,7 @@ const output = {
   total_matches: matches.length,
   scheduled_matches: matches.length - unscheduled.length,
   unscheduled_count: unscheduled.length,
+  source_confirmation_summary: trustSummary,
   days,
   unscheduled
 };
