@@ -20,6 +20,44 @@ const priorityById = new Map(priorityQueue.map((item, index) => [String(item.mat
   hours_until_kickoff: Math.round((item.kickoff - now.getTime()) / 3600000 * 10) / 10
 }]));
 
+// Le coordinateur central agit comme cerveau d'orchestration : il attribue les missions,
+// fixe leur ordre et conserve les dépendances. Les missions restent "queued" tant qu'un
+// collecteur réel n'a pas fourni de preuves ; une affectation n'est jamais une analyse terminée.
+const taskQueue = [];
+const specialistBySport = {
+  football: "football-specialist",
+  basketball: "basketball-specialist",
+  tennis: "tennis-specialist",
+  cricket: "cricket-specialist"
+};
+for (const item of priorityQueue) {
+  const match = item.match;
+  const matchId = String(match.id);
+  const specialist = specialistBySport[match.sport] || "statistics-analyst";
+  const stages = [
+    { agent: specialist, task: "collect_team_form", depends_on: [] },
+    { agent: "form-analyst", task: "compare_recent_form", depends_on: ["collect_team_form"] },
+    { agent: "statistics-analyst", task: "build_statistical_comparison", depends_on: ["collect_team_form"] },
+    { agent: "team-news-verifier", task: "check_team_news_and_lineups", depends_on: ["collect_team_form"] },
+    { agent: "verification-agent", task: "verify_sources_and_facts", depends_on: ["compare_recent_form", "build_statistical_comparison", "check_team_news_and_lineups"] }
+  ];
+  for (let stageIndex = 0; stageIndex < stages.length; stageIndex++) {
+    const stage = stages[stageIndex];
+    taskQueue.push({
+      task_id: `deep-${matchId}-${stage.task}`,
+      match_id: matchId,
+      priority_rank: item.rank,
+      kickoff: new Date(item.kickoff).toISOString(),
+      hours_until_kickoff: Math.round((item.kickoff - now.getTime()) / 3600000 * 10) / 10,
+      assigned_agent: stage.agent,
+      task: stage.task,
+      depends_on: stage.depends_on.map(name => `deep-${matchId}-${name}`),
+      status: "queued",
+      completion_rule: "Ne passer à completed qu'après collecte d'un résultat et de ses sources datées."
+    });
+  }
+}
+
 const addMessage = (from, to, type, matchId, content) => messages.push({
   id: `${messages.length + 1}`,
   from, to, type, match_id: matchId || null,
@@ -76,8 +114,8 @@ for (const sport of sports) {
       betting_decision: "no_recommendation_without_verified_evidence"
     };
     reports.push(finding);
-    addMessage(agent, "verification-agent", "match_review", match.id,
-      `Contrôle ${sport} terminé. État : ${state}. Éléments manquants : ${missingEvidence.length ? missingEvidence.join("; ") : "aucun élément critique détecté"}.`);
+    addMessage(agent, "verification-agent", "light_screening", match.id,
+      `Pré-contrôle structurel uniquement (pas une analyse sportive approfondie). État : ${state}. Éléments à documenter : ${missingEvidence.length ? missingEvidence.join("; ") : "aucun champ critique détecté"}. ${priorityById.has(String(match.id)) ? "Une mission approfondie est affectée dans la file du coordinateur." : "Hors file des 30 analyses prioritaires."}`);
   }
   addMessage(agent, "central-coordinator", "sport_summary", null,
     `Contrôle léger : ${reviewed} rencontres. Fiches nécessitant des données sportives supplémentaires : ${needsData}. Les analyses approfondies sont réservées aux ${priorityQueue.length} rencontres les plus proches, dans une fenêtre de 7 jours.`);
@@ -114,23 +152,35 @@ const decisions = {
   strict_duplicate_groups: duplicates.length,
   multi_source_matches: conflictFixtures,
   recommendations_published: 0,
+  matches_requiring_sports_evidence: reports.filter(report => report.status === "insufficient_sports_data" || report.status === "partial_evidence").length,
+  matches_requiring_metadata_correction: invalidFixtures,
+  queued_deep_review_tasks: taskQueue.length,
   deep_review_queue_size: priorityQueue.length,
   deep_review_limit: DEEP_REVIEW_LIMIT,
   deep_review_window_hours: DEEP_REVIEW_WINDOW_HOURS,
   rule: "Aucune recommandation de pari n'est publiée par le coordinateur sans statistiques sportives vérifiées, comparables et suffisamment récentes."
 };
 addMessage("central-coordinator", "expert-coupon-site", "daily_digest", null,
-  `Bilan quotidien prêt : ${matches.length} rencontres contrôlées. ${invalidFixtures} fiches à corriger. ${reports.filter(report => report.status === "insufficient_sports_data").length} fiches sans preuves sportives suffisantes. Aucune sélection automatique publiée.`);
+  `Bilan quotidien : ${matches.length} pré-contrôles structurels (pas des analyses approfondies). ${invalidFixtures} fiches avec anomalies de métadonnées. ${reports.filter(report => report.status === "insufficient_sports_data" || report.status === "partial_evidence").length} fiches nécessitent des preuves sportives supplémentaires. ${priorityQueue.length} rencontres prioritaires, ${taskQueue.length} missions affectées et en attente d'exécution réelle. Aucune sélection automatique publiée.`);
 
 const board = {
   schema_version: 1,
   generated_at: generatedAt,
   workflow: "daily-agent-coordination",
-  communication: "Les agents échangent des messages structurés dans ce tableau partagé ; le coordinateur lit leurs retours et produit la synthèse.",
+  communication: "Le coordinateur central est le cerveau d'orchestration : il priorise, affecte les missions, impose les dépendances et consolide les retours. Les scripts actuels exécutent des contrôles déterministes et créent des missions ; ils ne sont pas des agents LLM autonomes et une mission affectée n'est pas une recherche terminée.",
   agents: promptCatalog.agents,
   agent_execution_mode: promptCatalog.execution_mode,
   shared_agent_rules: promptCatalog.shared_rules,
   messages,
+  task_queue: taskQueue,
+  orchestration: {
+    brain: "central-coordinator",
+    policy: "Priorité au prochain coup d'envoi dans les 7 jours, maximum 30 rencontres.",
+    pipeline: ["spécialiste du sport : collecte", "form-analyst : forme récente", "statistics-analyst : comparaison statistique", "team-news-verifier : actualités et compositions", "verification-agent : contrôle des preuves", "central-coordinator : décision finale"],
+    queued_tasks: taskQueue.length,
+    completed_tasks: 0,
+    rule: "Une tâche ne peut être déclarée terminée sans résultat exploitable, source et date de vérification."
+  },
   coordinator: decisions,
   sport_summaries: sportSummaries,
   duplicate_groups: duplicates,
