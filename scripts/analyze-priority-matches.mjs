@@ -18,7 +18,11 @@ const leagueSlugs = new Map([
   ["UEFA Europa League","uefa.europa"],["MLS","usa.1"],["Liga MX","mex.1"],
   ["Brazilian Serie A","bra.1"],["Argentine Primera División","arg.1"],
   ["Portuguese Primeira Liga","por.1"],["Turkish Süper Lig","tur.1"],
-  ["Saudi Pro League","sau.1"]
+  ["Saudi Pro League","sau.1"],
+  ["English League Championship","eng.2"],
+  ["Scottish Premier League","sco.1"],
+  ["English Premier League","eng.1"],
+  ["French Ligue 1","fra.1"]
 ]);
 const normalize = value => String(value || "").normalize("NFKD").toLowerCase()
   .replace(/[\u0300-\u036f]/g, "").replace(/[^a-z0-9]+/g, " ").trim();
