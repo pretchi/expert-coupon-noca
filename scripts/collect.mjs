@@ -218,10 +218,18 @@ function canonicalTeam(name) {
     .replace(/[\u0300-\u036f]/g, "").replace(/[^a-z0-9]+/g, " ").trim();
   return teamAliases.get(normalized) || normalized;
 }
+// Merge the weekly refresh with the current calendar. Daily archive automation
+// removes completed/past fixtures; until then, previously collected fixtures survive.
+let previousMatches = [];
+try {
+  const previous = JSON.parse(await fs.readFile("data/matches.json", "utf8"));
+  if (Array.isArray(previous.matches)) previousMatches = previous.matches;
+} catch {}
 const unique = new Map();
-for (const match of all) {
+for (const match of [...previousMatches, ...all]) {
   const fixtureKey = `${canonicalTeam(match.home)}|${canonicalTeam(match.away)}|${new Date(match.date).toISOString()}`;
-  if (!unique.has(fixtureKey)) unique.set(fixtureKey, match);
+  // Later fresh source records replace older records for the same fixture.
+  unique.set(fixtureKey, match);
 }
 const matches = [...unique.values()].sort((a, b) => Date.parse(a.date) - Date.parse(b.date));
 // Country metadata. Domestic leagues identify the club country; international
