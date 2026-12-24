@@ -37,6 +37,8 @@ jobs:
           XAI_API_KEY: ${{ secrets.XAI_API_KEY }}
           GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
         run: node scripts/check-api-keys.mjs
+      - name: Check primary collector syntax
+        run: node --check scripts/collect.mjs
       - name: Collect public fixtures
         run: node scripts/collect.mjs
       - name: Check OpenLigaDB collector syntax
