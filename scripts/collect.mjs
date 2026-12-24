@@ -226,7 +226,7 @@ const matches = [...unique.values()].sort((a, b) => Date.parse(a.date) - Date.pa
 // Country metadata: domestic league affiliation is used only when unambiguous.
 // International fixtures use explicit club-country mappings; unknown teams stay unlabelled.
 const countryInfo = {
-  ENG: { name: "Angleterre", flag: "🏴" }, SCO: { name: "Écosse", flag: "🏴" },
+  ENG: { name: "Angleterre", flag: "\u{1F3F4}\u{E0067}\u{E0062}\u{E0065}\u{E006E}\u{E0067}\u{E007F}" }, SCO: { name: "Écosse", flag: "\u{1F3F4}\u{E0067}\u{E0062}\u{E0073}\u{E0063}\u{E0074}\u{E007F}" },
   BEL: { name: "Belgique", flag: "🇧🇪" }, POR: { name: "Portugal", flag: "🇵🇹" },
   ITA: { name: "Italie", flag: "🇮🇹" }, ESP: { name: "Espagne", flag: "🇪🇸" },
   FRA: { name: "France", flag: "🇫🇷" }, NED: { name: "Pays-Bas", flag: "🇳🇱" },
