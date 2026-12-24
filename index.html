@@ -134,13 +134,14 @@ function detail(m){
  const info=competitionInfo(m);
  $('modalTitle').textContent=m.home+' — '+m.away;
  $('modalSub').textContent=(m.competition||m.sport)+' · '+fmt(m.date);
- const hasStats=!!(m.statistics&&typeof m.statistics==='object'&&Object.keys(m.statistics).length);
+ const hasStats=!!((m.statistics&&typeof m.statistics==='object'&&Object.keys(m.statistics).length)||m.home_record||m.away_record);
  const hasForm=!!(m.home_form||m.away_form||m.recent_form);
  const hasH2H=!!(m.head_to_head||m.h2h);
  const checks=[
   ['Affiche et calendrier',!!(m.home&&m.away&&m.date)],
   ['Source du calendrier',!!m.source],
   ['Lieu du match',!!m.venue],
+  ['Bilans de saison',!!(m.home_record||m.away_record)],
   ['Statistiques récentes',hasStats],
   ['Forme récente',hasForm],
   ['Confrontations directes',hasH2H]
@@ -176,7 +177,7 @@ function detail(m){
   ['Confrontations directes', [['11v11','11v11.com','head to head'],['WorldFootball.net','worldfootball.net','head to head'] ]]
  ];
  $('sourcegroups').innerHTML=groups.map(g=>'<div class="sourcegroup"><h4>'+esc(g[0])+'</h4><div class="predictionlinks">'+g[1].map(s=>'<a href="'+esc(q(s[1],s[2]))+'" target="_blank" rel="noopener noreferrer">'+esc(s[0])+' ↗</a>').join('')+'</div></div>').join('');
- const rows=[['Équipe à domicile',m.home],['Pays domicile',m.home_country||'À confirmer'],['Équipe extérieure',m.away],['Pays extérieur',m.away_country||'À confirmer'],['Sport',m.sport],['Compétition',m.competition],['Date et heure (Algérie)',fmt(m.date)],['Statut',m.status||'Non fourni'],['Stade',m.venue],['Source du calendrier',m.source],['Sources recensées',(m.sources||[]).join(' · ')||m.source],['Dernière vérification',m.verified_at?fmt(m.verified_at):'Non fournie'],['Identifiant de rencontre',m.id]];
+ const rows=[['Équipe à domicile',m.home],['Pays domicile',m.home_country||'À confirmer'],['Bilan saison domicile',m.home_record||'Non communiqué par la source'],['Équipe extérieure',m.away],['Pays extérieur',m.away_country||'À confirmer'],['Bilan saison extérieur',m.away_record||'Non communiqué par la source'],['Sport',m.sport],['Compétition',m.competition],['Date et heure (Algérie)',fmt(m.date)],['Statut',m.status||'Non fourni'],['Stade',m.venue],['Source du calendrier',m.source],['Sources recensées',(m.sources||[]).join(' · ')||m.source],['Dernière vérification',m.verified_at?fmt(m.verified_at):'Non fournie'],['Identifiant de rencontre',m.id]];
  $('detailgrid').innerHTML=rows.map(([k,v])=>'<div><small>'+esc(k)+'</small>'+esc(v||'Non disponible')+'</div>').join('');
  $('modal').showModal();
  loadTeamAnalysis(m);
