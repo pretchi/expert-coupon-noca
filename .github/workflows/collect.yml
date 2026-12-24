@@ -5,6 +5,7 @@ on:
     branches: [main]
     paths:
       - "scripts/collect.mjs"
+      - "scripts/collect-tennis-fallback.mjs"
       - "scripts/validate-data.mjs"
       - "scripts/archive.mjs"
       - "scripts/compact-matches.mjs"
@@ -37,6 +38,10 @@ jobs:
           node-version: 22
       - name: Collect public fixtures
         run: node scripts/collect.mjs
+      - name: Collect tennis fixtures from independent free fallback
+        env:
+          LIVE_TENNIS_API_KEY: ${{ secrets.LIVE_TENNIS_API_KEY }}
+        run: node scripts/collect-tennis-fallback.mjs
       - name: Validate merged sports data
         run: node scripts/validate-data.mjs
       - name: Archive finished fixtures and expire stale live labels
@@ -57,7 +62,7 @@ jobs:
           set -euo pipefail
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add -f data/matches.json data/calendar.json data/source-registry.json data/match-knowledge.json data/source-observations.json data/archive/
+          git add -f data/matches.json data/calendar.json data/source-registry.json data/match-knowledge.json data/source-observations.json data/tennis-source-status.json data/archive/
           if git diff --cached --quiet; then
             echo "Calendar unchanged."
             exit 0
@@ -73,7 +78,7 @@ jobs:
               fi
               while IFS= read -r file; do
                 case "$file" in
-                  data/matches.json|data/calendar.json|data/source-registry.json|data/match-knowledge.json|data/source-observations.json)
+                  data/matches.json|data/calendar.json|data/source-registry.json|data/match-knowledge.json|data/source-observations.json|data/tennis-source-status.json)
                     git checkout --theirs -- "$file"
                     git add "$file"
                     ;;
