@@ -27,6 +27,7 @@ const sportAliases = new Map([
 const all = [];
 const errors = [];
 const skipped = [];
+let thesportsdbBlockedForCycle = false;
 
 function parseEventDate(event) {
   if (event.strTimestamp) {
@@ -79,24 +80,19 @@ function eventToMatch(event, league) {
 
 const sleep = ms => new Promise(resolve => setTimeout(resolve, ms));
 for (const [index, league] of leagues.entries()) {
+  if (thesportsdbBlockedForCycle) break;
   // Space requests to respect the free source's rate limits.
   if (index > 0) await sleep(6500);
   let succeeded = false;
-  for (let attempt = 0; attempt < 4 && !succeeded; attempt++) {
+  for (let attempt = 0; attempt < 1 && !succeeded; attempt++) {
     try {
       const response = await fetch(`${api}/eventsnextleague.php?id=${league.id}`, {
         headers: { accept: "application/json" },
         signal: AbortSignal.timeout(20000)
       });
       if (response.status === 429 || response.status >= 500) {
-        if (attempt < 3) {
-          const retryAfter = Number(response.headers.get("retry-after")) * 1000;
-          const wait = retryAfter > 0 ? Math.min(60000, retryAfter) : Math.min(30000, 5000 * (2 ** attempt));
-          console.warn(`Temporary HTTP ${response.status} for ${league.label}; retrying in ${wait}ms`);
-          await sleep(wait);
-          continue;
-        }
-        throw new Error(`HTTP ${response.status} after retries`);
+        thesportsdbBlockedForCycle = true;
+        throw new Error(`HTTP ${response.status}; source paused for this collection cycle`);
       }
       if (!response.ok) throw new Error(`HTTP ${response.status}`);
       const payload = await response.json();
@@ -114,10 +110,7 @@ for (const [index, league] of leagues.entries()) {
       }
       succeeded = true;
     } catch (error) {
-      if (attempt < 3 && /fetch failed|timeout|ECONNRESET/i.test(String(error))) {
-        await sleep(5000 * (2 ** attempt));
-        continue;
-      }
+      thesportsdbBlockedForCycle = true;
       errors.push({ league: league.label, leagueId: league.id, message: String(error) });
       console.error(`Source error ${league.id} (${league.label}): ${error}`);
       break;
