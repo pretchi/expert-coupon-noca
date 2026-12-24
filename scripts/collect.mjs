@@ -48,7 +48,7 @@ if (thesportsdbManuallyBlocked) {
     requests_made: 0
   };
   await fs.mkdir("data", { recursive: true });
-  await fs.writeFile(thesportsdbStatusPath, JSON.stringify(thesportsdbStatus, null, 2) + "\\n");
+  await fs.writeFile(thesportsdbStatusPath, JSON.stringify(thesportsdbStatus, null, 2) + "\n");
 }
 const allowedSports = new Set(["football", "basketball", "cricket", "tennis"]);
 const sportAliases = new Map([
@@ -121,7 +121,7 @@ for (const [index, league] of thesportsdbLeaguesThisCycle.entries()) {
   for (let attempt = 0; attempt < 1 && !succeeded; attempt++) {
     try {
       thesportsdbStatus.requests_made = Number(thesportsdbStatus.requests_made || 0) + 1;
-      await fs.writeFile(thesportsdbStatusPath, JSON.stringify(thesportsdbStatus, null, 2) + "\\n");
+      await fs.writeFile(thesportsdbStatusPath, JSON.stringify(thesportsdbStatus, null, 2) + "\n");
       const response = await fetch(`${api}/eventsnextleague.php?id=${league.id}`, {
         headers: { accept: "application/json" },
         signal: AbortSignal.timeout(8000)
@@ -147,7 +147,7 @@ for (const [index, league] of thesportsdbLeaguesThisCycle.entries()) {
       succeeded = true;
     } catch (error) {
       thesportsdbBlockedForCycle = true;
-      const httpStatus = Number(String(error).match(/HTTP (\\d+)/)?.[1] || 0);
+      const httpStatus = Number(String(error).match(/HTTP (\d+)/)?.[1] || 0);
       if ([401, 402, 403, 429].includes(httpStatus)) {
         thesportsdbStatus.blocked_until_manual_review = true;
         thesportsdbStatus.block_reason = httpStatus === 429 || httpStatus === 402
@@ -166,7 +166,7 @@ if (thesportsdbAttemptedThisRun) {
     : thesportsdbBlockedForCycle ? "skipped_for_this_cycle" : "completed";
   thesportsdbStatus.competitions_requested = thesportsdbLeaguesThisCycle.length;
   thesportsdbStatus.completed_at = new Date().toISOString();
-  await fs.writeFile(thesportsdbStatusPath, JSON.stringify(thesportsdbStatus, null, 2) + "\\n");
+  await fs.writeFile(thesportsdbStatusPath, JSON.stringify(thesportsdbStatus, null, 2) + "\n");
 }
 
 // Independent free source: ESPN public scoreboard API (no API key).
@@ -679,7 +679,7 @@ await fs.writeFile("data/matches.json", JSON.stringify({
   matches,
   count: matches.length,
   sports_covered: [...new Set(matches.map(match => match.sport))],
-  additional_competitions_checked: additionalEspnLeagues.map(league => ({ ...league, fixtures_collected: additionalSportCounts[league.slug] || 0 })),
+  additional_additional_competitions_checked: additionalEspnLeagues.map(league => ({ ...league, fixtures_collected: additionalSportCounts[league.slug] || 0 })),
   additional_sport_diagnostics: additionalSportDiagnostics,
   cricket_series_checked: cricketSeriesChecked,
   cricket_fixtures_collected: cricketFixturesCollected,
