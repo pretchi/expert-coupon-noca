@@ -21,7 +21,7 @@ function auditFixture(match) {
   if (!match.home || !match.away) issues.push("Équipe absente");
   if (!Number.isFinite(Date.parse(match.date))) issues.push("Date invalide");
   if (!match.competition) issues.push("Compétition absente");
-  if (!Array.isArray(match.sources) || !match.sources.length) issues.push("Source non tracée");
+  if ((!Array.isArray(match.sources) || !match.sources.length) && !match.source) issues.push("Source non tracée");
   if (!match.verified_at) issues.push("Date de vérification absente");
   if (match.home === match.away) issues.push("Équipes identiques");
   return issues;
@@ -50,7 +50,7 @@ for (const sport of sports) {
       sport,
       agent,
       status: state,
-      source_count: Array.isArray(match.sources) ? match.sources.length : 0,
+      source_count: new Set([...(Array.isArray(match.sources) ? match.sources : []), ...(match.source ? [match.source] : [])]).size,
       available_evidence: {
         recent_results: hasRecentResults,
         team_statistics: hasStats,
