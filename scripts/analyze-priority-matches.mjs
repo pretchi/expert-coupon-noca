@@ -21,7 +21,7 @@ const leagueSlugs = new Map([
   ["Saudi Pro League","sau.1"]
 ]);
 const normalize = value => String(value || "").normalize("NFKD").toLowerCase()
-  .replace(/[\\u0300-\\u036f]/g, "").replace(/[^a-z0-9]+/g, " ").trim();
+  .replace(/[\u0300-\u036f]/g, "").replace(/[^a-z0-9]+/g, " ").trim();
 const teamIds = new Map();
 const teamIdsByLeague = new Map();
 const errors = [];
@@ -68,11 +68,13 @@ function parseTeamResults(payload, teamId) {
   for (const event of events) {
     const competition = event.competitions?.[0];
     const competitors = competition?.competitors || [];
-    const own = competitors.find(item => String(item.team?.id) === String(teamId));
-    const opponent = competitors.find(item => String(item.team?.id) !== String(teamId));
+    const own = competitors.find(item => String(item.team?.id || item.id) === String(teamId));
+    const opponent = competitors.find(item => String(item.team?.id || item.id) !== String(teamId));
     const state = competition?.status?.type?.state || event.status?.type?.state;
-    const ownScore = Number(own?.score);
-    const opponentScore = Number(opponent?.score);
+    const scoreValue = competitor => Number(typeof competitor?.score === "object"
+      ? (competitor.score.displayValue ?? competitor.score.value) : competitor?.score);
+    const ownScore = scoreValue(own);
+    const opponentScore = scoreValue(opponent);
     const date = new Date(competition?.date || event.date || "");
     if (state !== "post" || !own || !opponent || !Number.isFinite(ownScore) ||
         !Number.isFinite(opponentScore) || !Number.isFinite(date.getTime())) continue;
