@@ -15,8 +15,16 @@ function archiveKey(match) {
   return `${String(match.home).toLowerCase()}|${String(match.away).toLowerCase()}|${match.date}`;
 }
 
-for (const match of active) {
-  const kickoff = Date.parse(match.date);
+for (const original of active) {
+  const kickoff = Date.parse(original.date);
+  const staleLive = original.status === "live" && Number.isFinite(kickoff) && kickoff < cutoff;
+  const match = staleLive
+    ? {
+        ...original,
+        status: "unknown",
+        status_detail: [original.status_detail, "Ancien statut en direct non reconfirmé ; résultat en attente."].filter(Boolean).join(" ")
+      }
+    : original;
   const explicitlyFinished = match.status === "finished";
   const safelyPast = Number.isFinite(kickoff) && kickoff < cutoff && match.status !== "live";
   if (!explicitlyFinished && !safelyPast) {
