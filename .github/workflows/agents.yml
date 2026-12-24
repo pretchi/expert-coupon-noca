@@ -11,6 +11,7 @@ on:
       - "scripts/archive.mjs"
       - "scripts/compact-matches.mjs"
       - "scripts/coordinate-agents.mjs"
+      - "scripts/brain-director.mjs"
       - "scripts/calendar-organizer.mjs"
       - "scripts/analyze-priority-matches.mjs"
       - "scripts/update-source-registry.mjs"
@@ -81,9 +82,11 @@ jobs:
         run: node scripts/coordinate-agents.mjs
       - name: Run dedicated calendar organizer agent
         run: node scripts/calendar-organizer.mjs
-      - name: Validate generated communication board
+      - name: Issue adaptive orders from the central brain
+        run: node scripts/brain-director.mjs
+      - name: Validate generated communication board and brain orders
         run: |
-          node -e "const b=require('./data/agent-board.json'); if(!Array.isArray(b.messages)||!Array.isArray(b.agents)||!b.coordinator) process.exit(1); console.log(b.agents.length,'agents,',b.messages.length,'messages')"
+          node -e "const b=require('./data/agent-board.json'); const o=require('./data/brain-orders.json'); if(!Array.isArray(b.messages)||!Array.isArray(b.agents)||!b.coordinator||!Array.isArray(o.orders)||!b.brain_director) process.exit(1); console.log(b.agents.length,'agents,',b.messages.length,'messages,',o.orders.length,'brain orders')"
       - name: Compact active fixture data for faster downloads
         run: node scripts/compact-matches.mjs
       - name: Commit daily agent reports
@@ -92,7 +95,7 @@ jobs:
           set -euo pipefail
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add -f data/matches.json data/agent-board.json data/agent-reports.json data/calendar.json data/source-registry.json data/match-knowledge.json data/source-observations.json data/agent-health.json data/archive/
+          git add -f data/matches.json data/agent-board.json data/agent-reports.json data/calendar.json data/source-registry.json data/match-knowledge.json data/source-observations.json data/agent-health.json data/brain-orders.json data/archive/
           for file in data/openai-review.json data/openai-review-status.json data/grok-review.json data/grok-review-status.json; do
             if [ -f "$file" ]; then git add -f "$file"; fi
           done
