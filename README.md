@@ -24,3 +24,17 @@ Le point de contrôle `/health` vérifie le Worker. Les rencontres sont servies 
 - Les rencontres sont normalisées, dédupliquées et conservent leur source et leur date de vérification.
 
 Chaque rencontre comprend `id`, `sport`, `home`, `away`, `date`, `competition`, `status`, `venue`, `source`, `source_url` et `verified_at`.
+
+## Dernière étape nécessaire dans les paramètres GitHub
+
+Ces deux réglages sont des autorisations de compte que le dépôt ne peut pas s'accorder lui-même.
+
+### Activer GitHub Pages
+Dans le dépôt, ouvrir **Settings → Pages → Build and deployment** puis choisir **Source: GitHub Actions**. Ensuite, relancer le workflow « Deploy Expert Coupon to GitHub Pages ».
+
+### Autoriser le déploiement Cloudflare
+Dans **Settings → Secrets and variables → Actions → New repository secret**, créer :
+- `CLOUDFLARE_API_TOKEN` : le token Cloudflare dédié au déploiement Workers (ne jamais le publier dans un fichier).
+- `CLOUDFLARE_ACCOUNT_ID` : l'identifiant du compte Cloudflare.
+
+Puis relancer « Deploy Expert Coupon API ». Ne jamais mettre ces valeurs dans `config.js`, le code source ou une conversation.
