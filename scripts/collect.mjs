@@ -271,7 +271,7 @@ for (const league of additionalEspnLeagues) {
     if (Array.isArray(calendar)) {
       const days = [...new Set(calendar
         .map(value => String(value).slice(0, 10).replaceAll("-", ""))
-        .filter(value => /^\\d{8}$/.test(value) && value >= dateStart && value <= dateEnd))]
+        .filter(value => /^\d{8}$/.test(value) && value >= dateStart && value <= dateEnd))]
         .sort().slice(0, 8);
       for (const day of days) {
         await sleep(350);
