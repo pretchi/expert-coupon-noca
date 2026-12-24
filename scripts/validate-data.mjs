@@ -7,7 +7,7 @@ const matchesPayload = JSON.parse(await fs.readFile(matchesPath, "utf8"));
 const registry = JSON.parse(await fs.readFile(registryPath, "utf8"));
 if (!Array.isArray(matchesPayload.matches)) fail("data/matches.json must contain a matches array");
 if (!Array.isArray(registry.sources) || !Array.isArray(registry.candidate_sources)) fail("source registry is incomplete");
-const allowed = new Set(registry.sources.map(source => source.name));
+const allowed = new Set(registry.sources.flatMap(source => [source.name, source.id, ...(Array.isArray(source.aliases) ? source.aliases : [])]).filter(Boolean));
 const seen = new Set();
 let provenanceMissing = 0;
 for (const match of matchesPayload.matches || []) {
