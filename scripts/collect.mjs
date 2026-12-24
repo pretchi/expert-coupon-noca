@@ -141,42 +141,70 @@ const now = new Date();
 const dateStart = now.toISOString().slice(0, 10).replaceAll("-", "");
 const future = new Date(now.getTime() + 365 * 24 * 60 * 60 * 1000);
 const dateEnd = future.toISOString().slice(0, 10).replaceAll("-", "");
+async function appendEspnEvents(events, label, slug) {
+  for (const event of events || []) {
+    const competition = event.competitions?.[0];
+    const competitors = competition?.competitors || [];
+    const home = competitors.find(team => team.homeAway === "home")?.team?.displayName;
+    const away = competitors.find(team => team.homeAway === "away")?.team?.displayName;
+    const date = new Date(competition?.date || event.date || "");
+    if (!event.id || !home || !away || !Number.isFinite(date.getTime())) continue;
+    if (date < now || date > future) continue;
+    const state = competition?.status?.type?.state || event.status?.type?.state;
+    all.push({
+      id: `espn-${event.id}`, sport: "football", home, away,
+      date: date.toISOString(),
+      competition: event.league?.name || label,
+      status: state === "in" ? "live" : state === "post" ? "finished" : "upcoming",
+      venue: competition?.venue?.fullName || null,
+      source: "ESPN",
+      source_url: `https://www.espn.com/soccer/scoreboard/_/league/${slug}`,
+      verified_at: new Date().toISOString()
+    });
+  }
+}
 for (const [index, [slug, label]] of espnLeagues.entries()) {
   if (index > 0) await sleep(700);
   try {
-    const url = `${espnBase}/${slug}/scoreboard?limit=500`;
-    const response = await fetch(url, {
+    const baseUrl = `${espnBase}/${slug}/scoreboard?limit=500`;
+    const response = await fetch(baseUrl, {
       headers: { accept: "application/json", "user-agent": "ExpertCoupon-free-fixture-collector/1.0" },
       signal: AbortSignal.timeout(25000)
     });
     if (!response.ok) throw new Error(`HTTP ${response.status}`);
     const payload = await response.json();
     if (!Array.isArray(payload.events)) throw new Error("Unexpected ESPN events payload");
-    for (const event of payload.events) {
-      const competition = event.competitions?.[0];
-      const competitors = competition?.competitors || [];
-      const home = competitors.find(team => team.homeAway === "home")?.team?.displayName;
-      const away = competitors.find(team => team.homeAway === "away")?.team?.displayName;
-      const date = new Date(competition?.date || event.date || "");
-      if (!event.id || !home || !away || !Number.isFinite(date.getTime())) continue;
-      if (date < now || date > future) continue;
-      const state = competition?.status?.type?.state || event.status?.type?.state;
-      all.push({
-        id: `espn-${event.id}`, sport: "football", home, away,
-        date: date.toISOString(),
-        competition: event.league?.name || event.season?.name || label,
-        status: state === "in" ? "live" : state === "post" ? "finished" : "upcoming",
-        venue: competition?.venue?.fullName || null,
-        source: "ESPN",
-        source_url: `https://www.espn.com/soccer/scoreboard/_/league/${slug}`,
-        verified_at: new Date().toISOString()
-      });
+    await appendEspnEvents(payload.events, label, slug);
+
+    // ESPN publishes each league's official fixture calendar. Fetch the next
+    // five scheduled matchdays individually; its scoreboard rejects date ranges.
+    const calendar = payload.leagues?.[0]?.calendar;
+    if (Array.isArray(calendar)) {
+      const upcomingDays = [...new Set(calendar
+        .map(value => String(value).slice(0, 10).replaceAll("-", ""))
+        .filter(value => /^\\d{8}$/.test(value) && value >= dateStart && value <= dateEnd))]
+        .sort().slice(0, 5);
+      for (const day of upcomingDays) {
+        await sleep(350);
+        try {
+          const dayResponse = await fetch(`${espnBase}/${slug}/scoreboard?dates=${day}&limit=500`, {
+            headers: { accept: "application/json", "user-agent": "ExpertCoupon-free-fixture-collector/1.0" },
+            signal: AbortSignal.timeout(20000)
+          });
+          if (!dayResponse.ok) throw new Error(`HTTP ${dayResponse.status}`);
+          const dayPayload = await dayResponse.json();
+          if (Array.isArray(dayPayload.events)) await appendEspnEvents(dayPayload.events, label, slug);
+        } catch (dayError) {
+          console.warn(`ESPN calendar day error ${slug} ${day}: ${dayError}`);
+        }
+      }
     }
   } catch (error) {
     errors.push({ league: label, source: "ESPN", leagueId: slug, message: String(error) });
     console.warn(`ESPN source error ${slug} (${label}): ${error}`);
   }
 }
+
 const unique = new Map();
 for (const match of all) {
   const fixtureKey = `${match.home.trim().toLowerCase()}|${match.away.trim().toLowerCase()}|${new Date(match.date).toISOString()}`;
