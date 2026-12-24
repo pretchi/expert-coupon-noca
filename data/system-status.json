@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-24T18:35:14.897Z",
+  "generated_at": "2026-12-24T21:22:59.577Z",
   "timezone": "Africa/Algiers",
   "overall_status": "attention_required",
   "automation": {
@@ -16,27 +16,27 @@
     "api_policy": "APIs facultatives uniquement avec quota gratuit confirmé; aucune facturation autorisée."
   },
   "metrics": {
-    "matches_active": 1987,
-    "matches_reviewed": 1987,
-    "archived_matches": 2959,
+    "matches_active": 2136,
+    "matches_reviewed": 2136,
+    "archived_matches": 2960,
     "source_observations": 12000,
-    "source_observations_added_last_cycle": 2189,
-    "anomalies_detected": 1,
+    "source_observations_added_last_cycle": 2339,
+    "anomalies_detected": 3,
     "missing_sports": [
       "tennis"
     ],
     "sport_counts": {
-      "cricket": 6,
-      "football": 1512,
-      "basketball": 469
+      "cricket": 10,
+      "football": 1641,
+      "basketball": 485
     },
     "active_sources": 5,
     "candidate_sources": 14,
     "discovered_sources_pending_review": 3,
     "top_source": "ESPN",
-    "top_source_share_percent": 51.3,
-    "priority_fixtures": 300,
-    "queued_deep_review_tasks": 1026,
+    "top_source_share_percent": 54.7,
+    "priority_fixtures": 331,
+    "queued_deep_review_tasks": 1137,
     "api_sources_total": 6,
     "api_sources_blocked": 0,
     "api_sources_waiting_for_quota": 3
@@ -45,17 +45,17 @@
     {
       "id": "thesportsdb",
       "name": "TheSportsDB",
-      "state": "ready",
-      "requests_made": 0,
-      "last_activity": null,
+      "state": "completed",
+      "requests_made": 4,
+      "last_activity": "2026-12-24T21:20:19.808Z",
       "blocked_until_manual_review": false
     },
     {
       "id": "openligadb",
       "name": "OpenLigaDB",
-      "state": "ready",
-      "requests_made": 0,
-      "last_activity": null,
+      "state": "completed",
+      "requests_made": 13,
+      "last_activity": "2026-12-24T21:22:00.394Z",
       "blocked_until_manual_review": false
     },
     {
@@ -63,7 +63,7 @@
       "name": "Tavily",
       "state": "waiting_for_free_quota_confirmation",
       "requests_made": 0,
-      "last_activity": "2026-12-24T17:26:02.974Z",
+      "last_activity": "2026-12-24T21:22:17.324Z",
       "blocked_until_manual_review": false
     },
     {
@@ -71,7 +71,7 @@
       "name": "Live Tennis API",
       "state": "not_configured",
       "requests_made": 0,
-      "last_activity": "2026-12-24T16:19:00.173Z",
+      "last_activity": "2026-12-24T21:22:17.432Z",
       "blocked_until_manual_review": false
     },
     {
@@ -92,18 +92,18 @@
     }
   ],
   "freshness": {
-    "matches_generated_at": "2026-12-24T18:34:59.450Z",
+    "matches_generated_at": "2026-12-24T21:22:45.849Z",
     "matches_age_hours": 0,
-    "health_generated_at": "2026-12-24T18:35:13.229Z",
+    "health_generated_at": "2026-12-24T21:22:58.200Z",
     "health_age_hours": 0,
-    "calendar_generated_at": "2026-12-24T18:35:14.015Z",
+    "calendar_generated_at": "2026-12-24T21:22:58.874Z",
     "calendar_age_hours": 0
   },
   "missions": {
-    "total": 15,
+    "total": 16,
     "completed": 5,
     "in_progress": 0,
-    "queued": 5,
+    "queued": 6,
     "review_required": 5
   },
   "agents": [
@@ -140,8 +140,8 @@
     {
       "id": "cricket-specialist",
       "role": "Spécialiste cricket",
-      "status": "monitoring",
-      "orders": 0
+      "status": "queued",
+      "orders": 1
     },
     {
       "id": "form-analyst",
@@ -215,7 +215,7 @@
       "severity": "high",
       "code": "data_anomalies",
       "title": "Anomalies à vérifier",
-      "detail": "1 anomalie(s) détectée(s)."
+      "detail": "3 anomalie(s) détectée(s)."
     },
     {
       "severity": "normal",
@@ -227,7 +227,7 @@
       "severity": "normal",
       "code": "queued_missions",
       "title": "Missions en attente",
-      "detail": "5 ordre(s) non exécuté(s) par un agent dédié."
+      "detail": "6 ordre(s) non exécuté(s) par un agent dédié."
     },
     {
       "severity": "normal",
