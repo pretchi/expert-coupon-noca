@@ -229,17 +229,30 @@ const additionalEspnLeagues = [
   { sport: "tennis", slug: "wta", label: "WTA Tour" }
 ];
 const additionalSportCounts = Object.fromEntries(additionalEspnLeagues.map(league => [league.slug, 0]));
+// Keep explicit rejection counters so an empty sport is diagnosable rather than silently unexplained.
+const additionalSportDiagnostics = Object.fromEntries(additionalEspnLeagues.map(league => [league.slug, {
+  events_seen: 0, groupings_seen: 0, competitions_seen: 0,
+  rejected_missing_id_or_players: 0, rejected_invalid_date: 0,
+  rejected_outside_collection_window: 0, fixtures_accepted: 0
+}]));
 async function appendAdditionalSportEvents(events, league) {
+  const diagnostics = additionalSportDiagnostics[league.slug];
   const rows = [];
   for (const event of events || []) {
+    diagnostics.events_seen++;
     if (league.sport === "tennis") {
-      for (const grouping of event.groupings || []) {
+      const groupings = Array.isArray(event.groupings) ? event.groupings : [];
+      diagnostics.groupings_seen += groupings.length;
+      for (const grouping of groupings) {
         for (const competition of grouping.competitions || []) {
+          diagnostics.competitions_seen++;
           rows.push({ event, competition, division: grouping.grouping?.displayName || null });
         }
       }
     } else {
-      rows.push({ event, competition: event.competitions?.[0] || null, division: null });
+      const competition = event.competitions?.[0] || null;
+      if (competition) diagnostics.competitions_seen++;
+      rows.push({ event, competition, division: null });
     }
   }
   for (const row of rows) {
@@ -252,8 +265,18 @@ async function appendAdditionalSportEvents(events, league) {
     const home = competitorName(first), away = competitorName(second);
     const date = new Date(competition?.date || competition?.startDate || event.date || "");
     const externalId = league.sport === "tennis" ? competition?.id : event.id;
-    if (!externalId || !home || !away || !Number.isFinite(date.getTime())) continue;
-    if (date < now || date > future) continue;
+    if (!externalId || !home || !away) {
+      diagnostics.rejected_missing_id_or_players++;
+      continue;
+    }
+    if (!Number.isFinite(date.getTime())) {
+      diagnostics.rejected_invalid_date++;
+      continue;
+    }
+    if (date < now || date > future) {
+      diagnostics.rejected_outside_collection_window++;
+      continue;
+    }
     const state = competition?.status?.type?.state || event.status?.type?.state;
     const tournament = league.sport === "tennis" ? (event.name || league.label) : null;
     const competitionName = league.sport === "tennis"
@@ -275,6 +298,7 @@ async function appendAdditionalSportEvents(events, league) {
       verified_at: new Date().toISOString()
     });
     additionalSportCounts[league.slug]++;
+    diagnostics.fixtures_accepted++;
   }
 }
 for (const league of additionalEspnLeagues) {
@@ -604,6 +628,7 @@ await fs.writeFile("data/matches.json", JSON.stringify({
   count: matches.length,
   sports_covered: [...new Set(matches.map(match => match.sport))],
   additional_competitions_checked: additionalEspnLeagues.map(league => ({ ...league, fixtures_collected: additionalSportCounts[league.slug] || 0 })),
+  additional_sport_diagnostics: additionalSportDiagnostics,
   cricket_series_checked: cricketSeriesChecked,
   cricket_fixtures_collected: cricketFixturesCollected,
   competitions_checked: leagues.map(({ id, label, expectedSport }) => ({ id, label, sport: expectedSport })),
