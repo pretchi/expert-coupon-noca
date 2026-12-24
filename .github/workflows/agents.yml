@@ -1,6 +1,14 @@
 name: Recurring sports agent coordination
 
 on:
+  push:
+    branches: [main]
+    paths:
+      - "scripts/simulate-matches.mjs"
+      - "scripts/coordinate-agents.mjs"
+      - "scripts/brain-director.mjs"
+      - "config/agent-prompts.json"
+      - ".github/workflows/agents.yml"
   workflow_run:
     workflows: ["Collect sports fixtures"]
     types: [completed]
