@@ -26,11 +26,12 @@ const teamIds = new Map();
 const teamIdsByLeague = new Map();
 const errors = [];
 const sleep = ms => new Promise(resolve => setTimeout(resolve, ms));
-for (const slug of [...new Set(selected.map(match => leagueSlugs.get(match.competition)).filter(Boolean))]) {
+const selectedLeagues = [...new Set(selected.map(match => leagueSlugs.get(match.competition)).filter(Boolean))];
+await Promise.all(selectedLeagues.map(async slug => {
   try {
     const response = await fetch(`https://site.api.espn.com/apis/site/v2/sports/soccer/${slug}/teams?limit=500`, {
       headers: { accept: "application/json", "user-agent": "ExpertCoupon-free-team-form/1.0" },
-      signal: AbortSignal.timeout(20000)
+      signal: AbortSignal.timeout(10000)
     });
     if (!response.ok) throw new Error(`HTTP ${response.status}`);
     const payload = await response.json();
@@ -49,8 +50,7 @@ for (const slug of [...new Set(selected.map(match => leagueSlugs.get(match.compe
     errors.push({ league: slug, message: String(error) });
     teamIdsByLeague.set(slug, new Map());
   }
-  await sleep(250);
-}
+}));
 for (const match of selected) {
   const slug = leagueSlugs.get(match.competition);
   const lookup = teamIdsByLeague.get(slug) || new Map();
@@ -95,20 +95,23 @@ function parseTeamResults(payload, teamId) {
   return results.sort((a, b) => Date.parse(b.date) - Date.parse(a.date)).slice(0, 10);
 }
 
-for (const [index, [teamId, teamName]] of [...teamIds.entries()].entries()) {
-  if (index) await sleep(300);
-  try {
-    const response = await fetch(`${base}/${encodeURIComponent(teamId)}/schedule`, {
-      headers: { accept: "application/json", "user-agent": "ExpertCoupon-free-team-form/1.0" },
-      signal: AbortSignal.timeout(20000)
-    });
-    if (!response.ok) throw new Error(`HTTP ${response.status}`);
-    const payload = await response.json();
-    cache.set(teamId, parseTeamResults(payload, teamId));
-  } catch (error) {
-    errors.push({ team_id: teamId, team: teamName, message: String(error) });
-    cache.set(teamId, []);
-  }
+const teamEntries = [...teamIds.entries()];
+for (let offset = 0; offset < teamEntries.length; offset += 8) {
+  const batch = teamEntries.slice(offset, offset + 8);
+  await Promise.all(batch.map(async ([teamId, teamName]) => {
+    try {
+      const response = await fetch(`${base}/${encodeURIComponent(teamId)}/schedule`, {
+        headers: { accept: "application/json", "user-agent": "ExpertCoupon-free-team-form/1.0" },
+        signal: AbortSignal.timeout(10000)
+      });
+      if (!response.ok) throw new Error(`HTTP ${response.status}`);
+      const payload = await response.json();
+      cache.set(teamId, parseTeamResults(payload, teamId));
+    } catch (error) {
+      errors.push({ team_id: teamId, team: teamName, message: String(error) });
+      cache.set(teamId, []);
+    }
+  }));
 }
 
 function summarize(results) {
