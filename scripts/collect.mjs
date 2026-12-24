@@ -145,14 +145,25 @@ async function appendEspnEvents(events, label, slug) {
   for (const event of events || []) {
     const competition = event.competitions?.[0];
     const competitors = competition?.competitors || [];
-    const home = competitors.find(team => team.homeAway === "home")?.team?.displayName;
-    const away = competitors.find(team => team.homeAway === "away")?.team?.displayName;
+    const homeCompetitor = competitors.find(team => team.homeAway === "home");
+    const awayCompetitor = competitors.find(team => team.homeAway === "away");
+    const home = homeCompetitor?.team?.displayName;
+    const away = awayCompetitor?.team?.displayName;
+    const seasonRecord = competitor => {
+      const records = Array.isArray(competitor?.records) ? competitor.records : [];
+      return records.find(record => /total|overall|overall record/i.test(String(record.type || record.name || "")))?.summary
+        || records[0]?.summary || null;
+    };
     const date = new Date(competition?.date || event.date || "");
     if (!event.id || !home || !away || !Number.isFinite(date.getTime())) continue;
     if (date < now || date > future) continue;
     const state = competition?.status?.type?.state || event.status?.type?.state;
     all.push({
       id: `espn-${event.id}`, sport: "football", home, away,
+      home_team_id: homeCompetitor?.team?.id || null,
+      away_team_id: awayCompetitor?.team?.id || null,
+      home_record: seasonRecord(homeCompetitor),
+      away_record: seasonRecord(awayCompetitor),
       date: date.toISOString(),
       competition: event.league?.name || label,
       status: state === "in" ? "live" : state === "post" ? "finished" : "upcoming",
