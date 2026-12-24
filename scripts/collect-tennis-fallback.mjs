@@ -113,7 +113,15 @@ for (const tour of tours) {
       headers: { accept: "application/json", "X-API-Key": key, "User-Agent": "ExpertCoupon-free-fixture-collector/1.0" },
       signal: AbortSignal.timeout(20000)
     });
-    if (!response.ok) {\n      if (response.status === 429 || response.status === 401 || response.status >= 500) {\n        status.provider_blocked_for_cycle = true;\n        status.provider_block_reason = response.status === 429 ? "quota_or_rate_limit" : response.status === 401 ? "authentication_failed" : "provider_error";\n      }\n      throw new Error("HTTP " + response.status);\n    }
+    if (!response.ok) {
+      if ([401, 402, 403, 429].includes(response.status)) {
+        status.blocked_until_manual_review = true;
+        status.block_reason = response.status === 429 || response.status === 402 ? "quota_or_billing_limit" : "authentication_or_access_error";
+      }
+      status.provider_blocked_for_cycle = true;
+      status.provider_block_reason = status.block_reason || "provider_error";
+      throw new Error("HTTP " + response.status);
+    }
     const payload = await response.json();
     if (!Array.isArray(payload.data)) throw new Error("Unexpected fixtures payload");
     status.tours_checked.push({ tour, http_status: response.status, received: payload.data.length });
