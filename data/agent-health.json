@@ -1,18 +1,18 @@
 {
-  "generated_at": "2026-12-24T15:44:09.958Z",
+  "generated_at": "2026-12-24T16:07:22.830Z",
   "execution_mode": "deterministic_lightweight_audits_not_autonomous_llm",
   "summary": {
     "matches_reviewed": 1028,
     "source_observations_added": 1042,
-    "source_observations_total": 4168,
-    "anomalies_detected": 4,
+    "source_observations_total": 5211,
+    "anomalies_detected": 1,
     "missing_sports": [
       "tennis"
     ],
     "top_source": "ESPN",
     "top_source_share_percent": 99.1,
     "archive_total": 0,
-    "archive_generated_at": "2026-12-24T03:19:48.147Z"
+    "archive_generated_at": "2026-12-24T16:07:22.232Z"
   },
   "agents": [
     {
@@ -23,7 +23,7 @@
     {
       "id": "fixture-sanity-agent",
       "status": "completed",
-      "anomalies": 4
+      "anomalies": 1
     },
     {
       "id": "coverage-agent",
@@ -37,7 +37,7 @@
       "id": "archive-watch-agent",
       "status": "completed",
       "archive_total": 0,
-      "generated_at": "2026-12-24T03:19:48.147Z"
+      "generated_at": "2026-12-24T16:07:22.232Z"
     }
   ],
   "source_counts": {
@@ -77,27 +77,6 @@
     "UEFA Europa League": 1
   },
   "anomalies": [
-    {
-      "match_id": "espn-cricket-1567251",
-      "type": "stale_live_status",
-      "severity": "high",
-      "age_hours": 9.2,
-      "note": "Résultat non confirmé; ne pas convertir automatiquement en terminé."
-    },
-    {
-      "match_id": "espn-cricket-1567254",
-      "type": "stale_live_status",
-      "severity": "high",
-      "age_hours": 9.2,
-      "note": "Résultat non confirmé; ne pas convertir automatiquement en terminé."
-    },
-    {
-      "match_id": "espn-cricket-1567252",
-      "type": "stale_live_status",
-      "severity": "high",
-      "age_hours": 9.2,
-      "note": "Résultat non confirmé; ne pas convertir automatiquement en terminé."
-    },
     {
       "match_id": "espn-cricket-1568159",
       "type": "generic_team_name",
