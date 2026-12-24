@@ -32,6 +32,8 @@ jobs:
           ref: main
       - name: Configure Pages
         uses: actions/configure-pages@v5
+      - name: Validate inline JavaScript
+        run: node scripts/validate-site.mjs
       - name: Upload site
         uses: actions/upload-pages-artifact@v3
         with:
