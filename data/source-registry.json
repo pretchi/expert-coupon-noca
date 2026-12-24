@@ -12,8 +12,14 @@
       "id": "espn-fixtures",
       "name": "ESPN public scoreboard",
       "domain": "espn.com",
-      "role": ["fixtures", "match_status", "venue"],
-      "sports": ["football"],
+      "role": [
+        "fixtures",
+        "match_status",
+        "venue"
+      ],
+      "sports": [
+        "football"
+      ],
       "mode": "scheduled_collector",
       "status": "active",
       "schedule": "weekly",
@@ -24,8 +30,16 @@
       "id": "thesportsdb-fixtures",
       "name": "TheSportsDB",
       "domain": "thesportsdb.com",
-      "role": ["fixtures", "competition_metadata"],
-      "sports": ["football", "basketball", "cricket", "tennis"],
+      "role": [
+        "fixtures",
+        "competition_metadata"
+      ],
+      "sports": [
+        "football",
+        "basketball",
+        "cricket",
+        "tennis"
+      ],
       "mode": "scheduled_collector",
       "status": "active",
       "schedule": "weekly",
@@ -36,8 +50,17 @@
       "id": "sportscore-match-details",
       "name": "SportScore",
       "domain": "sportscore.com",
-      "role": ["recent_results", "team_form", "head_to_head"],
-      "sports": ["football", "basketball", "cricket", "tennis"],
+      "role": [
+        "recent_results",
+        "team_form",
+        "head_to_head"
+      ],
+      "sports": [
+        "football",
+        "basketball",
+        "cricket",
+        "tennis"
+      ],
       "mode": "on_demand",
       "status": "limited_test",
       "schedule": "on match detail open",
@@ -47,28 +70,91 @@
   ],
   "candidate_sources": [
     {
+      "id": "openligadb",
+      "name": "OpenLigaDB",
+      "role": [
+        "fixtures",
+        "results",
+        "matchdays",
+        "league_tables"
+      ],
+      "sports": [
+        "football"
+      ],
+      "status": "ready_for_adapter_test",
+      "api": "https://api.openligadb.de",
+      "api_key_required": false,
+      "data_license": "ODbL-1.0",
+      "attribution": "Data from OpenLigaDB (www.openligadb.de), licensed under ODbL 1.0",
+      "condition": "Free API, but community-entered coverage and quality vary. ODbL share-alike applies if redistributing a modified database; club logos and crests are not covered. Respect fair-use polling, caching and User-Agent requirements."
+    },
+    {
       "id": "statsbomb-open-data",
       "name": "StatsBomb Open Data",
-      "role": ["event_data", "lineups", "match_statistics"],
-      "sports": ["football"],
+      "role": [
+        "event_data",
+        "lineups",
+        "match_statistics"
+      ],
+      "sports": [
+        "football"
+      ],
       "status": "candidate",
       "condition": "Use only the competitions and datasets covered by its research licence and attribution rules; not a general live fixture feed."
     },
     {
       "id": "cricsheet",
       "name": "Cricsheet",
-      "role": ["historical_ball_by_ball", "player_statistics"],
-      "sports": ["cricket"],
+      "role": [
+        "historical_ball_by_ball",
+        "player_statistics"
+      ],
+      "sports": [
+        "cricket"
+      ],
       "status": "candidate",
       "condition": "Check current Open Data Commons attribution terms and dataset coverage before publishing derived or raw data."
     },
     {
       "id": "football-data-co-uk",
       "name": "football-data.co.uk",
-      "role": ["historical_results", "match_statistics"],
-      "sports": ["football"],
+      "role": [
+        "historical_results",
+        "match_statistics"
+      ],
+      "sports": [
+        "football"
+      ],
       "status": "candidate",
       "condition": "Review site terms, attribution and permitted reuse before ingestion."
+    },
+    {
+      "id": "statsbomb-open-data",
+      "name": "StatsBomb Open Data",
+      "role": [
+        "event_data",
+        "lineups",
+        "match_statistics",
+        "xg"
+      ],
+      "sports": [
+        "football"
+      ],
+      "status": "restricted_research_only",
+      "condition": "Public data is subject to a non-commercial research agreement and attribution/logo requirements; do not ingest into the public site's reusable match database without a separate permitted-use review."
     }
-  ]
+  ],
+  "policies": {
+    "request_management": {
+      "max_parallel_sources": 2,
+      "per_provider_spacing_ms": 1500,
+      "timeout_ms": 20000,
+      "retries": 3,
+      "backoff": "exponential"
+    },
+    "caching": "Collect centrally on GitHub Actions; the public site reads the cached JSON and never fans out requests per visitor.",
+    "merging": "Stable event ID first, then normalized teams + competition + kickoff within a 36-hour tolerance.",
+    "conflict_resolution": "Keep every source record and verification time; do not discard contradictory values silently.",
+    "source_admission": "A candidate becomes active only after endpoint tests, coverage checks, rate-limit review and publication/licence review."
+  }
 }
