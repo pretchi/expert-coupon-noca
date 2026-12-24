@@ -8,6 +8,7 @@ on:
     branches: [main]
     paths:
       - "scripts/coordinate-agents.mjs"
+      - "scripts/calendar-organizer.mjs"
       - ".github/workflows/agents.yml"
 
 permissions:
@@ -32,6 +33,8 @@ jobs:
           node-version: 22
       - name: Run specialist agents and coordinator
         run: node scripts/coordinate-agents.mjs
+      - name: Run dedicated calendar organizer agent
+        run: node scripts/calendar-organizer.mjs
       - name: Validate generated communication board
         run: |
           node -e "const b=require('./data/agent-board.json'); if(!Array.isArray(b.messages)||!Array.isArray(b.agents)||!b.coordinator) process.exit(1); console.log(b.agents.length,'agents,',b.messages.length,'messages')"
@@ -41,7 +44,7 @@ jobs:
           set -euo pipefail
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add -f data/agent-board.json data/agent-reports.json
+          git add -f data/agent-board.json data/agent-reports.json data/calendar.json
           if git diff --cached --quiet; then
             echo "Agent reports unchanged."
             exit 0
