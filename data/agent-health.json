@@ -1,24 +1,24 @@
 {
-  "generated_at": "2026-12-24T17:08:09.386Z",
+  "generated_at": "2026-12-24T17:26:31.077Z",
   "execution_mode": "deterministic_lightweight_audits_not_autonomous_llm",
   "summary": {
-    "matches_reviewed": 1028,
-    "source_observations_added": 1042,
+    "matches_reviewed": 1987,
+    "source_observations_added": 2189,
     "source_observations_total": 12000,
     "anomalies_detected": 1,
     "missing_sports": [
       "tennis"
     ],
     "top_source": "ESPN",
-    "top_source_share_percent": 99.1,
-    "archive_total": 0,
-    "archive_generated_at": "2026-12-24T17:08:08.796Z"
+    "top_source_share_percent": 51.3,
+    "archive_total": 2959,
+    "archive_generated_at": "2026-12-24T17:26:30.618Z"
   },
   "agents": [
     {
       "id": "source-provenance-agent",
       "status": "completed",
-      "items_added": 1042
+      "items_added": 2189
     },
     {
       "id": "fixture-sanity-agent",
@@ -36,19 +36,20 @@
     {
       "id": "archive-watch-agent",
       "status": "completed",
-      "archive_total": 0,
-      "generated_at": "2026-12-24T17:08:08.796Z"
+      "archive_total": 2959,
+      "generated_at": "2026-12-24T17:26:30.618Z"
     }
   ],
   "source_counts": {
     "ESPN": 1019,
     "TheSportsDB": 13,
     "MediaFootDZ": 5,
-    "Algerie-foot.com": 5
+    "Algerie-foot.com": 5,
+    "OpenLigaDB": 985
   },
   "sport_counts": {
     "cricket": 6,
-    "football": 553,
+    "football": 1512,
     "basketball": 469
   },
   "competition_counts": {
@@ -70,11 +71,21 @@
     "Spanish La Liga": 68,
     "French Ligue 1": 44,
     "Dutch Eredivisie": 36,
+    "Eredivisie 2026/2027": 139,
     "German Bundesliga": 36,
+    "1. Fußball-Bundesliga 2026/2027": 170,
     "Liga MX": 36,
     "Turkish Süper Lig": 27,
+    "1. Frauen Fußballbundesliga 2026/2027": 91,
+    "3. Liga 2026/2027": 200,
+    "2. Bundesliga 2026/27 (Herren)": 162,
     "UEFA Champions League": 1,
-    "UEFA Europa League": 1
+    "Champions League 2026/2027": 36,
+    "UEFA Europa League": 1,
+    "Europa League 2026/27": 36,
+    "DFB Pokal 2026/2027": 4,
+    "Fußball-Regionalliga Nord": 117,
+    "DFB-Pokal Frauen 2026/2027": 4
   },
   "anomalies": [
     {
