@@ -61,12 +61,13 @@ jobs:
         continue-on-error: true
         env:
           OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+          OPENAI_FREE_QUOTA_CONFIRMED: ${{ vars.OPENAI_FREE_QUOTA_CONFIRMED }}
         run: node scripts/review-with-openai.mjs
       - name: Run quota-limited independent Grok secondary review
         continue-on-error: true
         env:
           XAI_API_KEY: ${{ secrets.XAI_API_KEY }}
-          XAI_FREE_QUOTA_CONFIRMED: "true"
+          XAI_FREE_QUOTA_CONFIRMED: ${{ vars.XAI_FREE_QUOTA_CONFIRMED }}
         run: node scripts/review-with-grok.mjs
       - name: Archive finished fixtures and expire stale live labels
         run: node scripts/archive.mjs

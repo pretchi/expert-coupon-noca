@@ -107,12 +107,11 @@
       "schedule": "Only confirmed Algerian fixture notices; cross-check before inclusion",
       "api_key_required": false,
       "publication_review": "Use factual fixture date, time, teams and venue only; preserve attribution and cross-check against a second independent source. No odds or promotions."
-    }
-  ],
-  "candidate_sources": [
+    },
     {
       "id": "openligadb",
       "name": "OpenLigaDB",
+      "domain": "api.openligadb.de",
       "role": [
         "fixtures",
         "results",
@@ -121,18 +120,18 @@
       ],
       "sports": [
         "football",
-        "basketball",
-        "cricket"
+        "basketball"
       ],
-      "status": "integrated_pending_live_validation",
       "mode": "scheduled_collector",
-      "schedule": "every 4 hours; current and previous season catalogue-backed collection",
-      "api": "https://api.openligadb.de",
+      "status": "active",
+      "schedule": "every 4 hours",
       "api_key_required": false,
       "data_license": "ODbL-1.0",
       "attribution": "Data from OpenLigaDB (www.openligadb.de), licensed under ODbL 1.0",
-      "condition": "Free API, but community-entered coverage and quality vary. ODbL share-alike applies if redistributing a modified database; club logos and crests are not covered. Respect fair-use polling, caching and User-Agent requirements."
-    },
+      "publication_review": "Free API, but community-entered coverage and quality vary. ODbL share-alike applies if redistributing a modified database; club logos and crests are not covered. Respect fair-use polling, caching and User-Agent requirements."
+    }
+  ],
+  "candidate_sources": [
     {
       "id": "statsbomb-open-data",
       "name": "StatsBomb Open Data",

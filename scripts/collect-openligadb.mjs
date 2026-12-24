@@ -5,13 +5,11 @@ const now = new Date();
 const currentSeason = now.getUTCFullYear();
 const supportedSports = new Map([
   [1, "football"],
-  [13, "basketball"],
-  [69, "cricket"],
-  [79, "football"]
+  [13, "basketball"]
 ]);
 const excludedName = /test|dummy|spende|private|tipp|meine liga|selbsteinschaetzung/i;
-const MAX_LEAGUE_REQUESTS = 120;
-const REQUEST_SPACING_MS = 1250;
+const MAX_LEAGUE_REQUESTS = 48;
+const REQUEST_SPACING_MS = 1100;
 const sleep = ms => new Promise(resolve => setTimeout(resolve, ms));
 
 async function getJson(path) {
@@ -20,7 +18,7 @@ async function getJson(path) {
       accept: "application/json",
       "user-agent": "ExpertCoupon/1.0 (free public fixture collector; contact via GitHub)"
     },
-    signal: AbortSignal.timeout(25000)
+    signal: AbortSignal.timeout(8000)
   });
   if (response.status === 429) throw new Error("OpenLigaDB HTTP 429; stop this source for this cycle without retry");
   if (!response.ok) throw new Error(`OpenLigaDB HTTP ${response.status} for ${path}`);
@@ -111,7 +109,7 @@ for (const [index, league] of targets.entries()) {
   } catch (error) {
     failures.push({ league: league.leagueName, shortcut: league.leagueShortcut, season: league.leagueSeason, error: String(error) });
     console.warn(`OpenLigaDB skipped ${league.leagueName}: ${error}`);
-    if (String(error).includes("HTTP 429")) break;
+    break; // One failed request disables this API for the rest of the current cycle.
   }
 }
 
