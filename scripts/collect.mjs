@@ -342,9 +342,18 @@ const sourceNames = match => [...new Set([
   ...(Array.isArray(match.sources) ? match.sources : []),
   ...(match.source ? [match.source] : [])
 ].filter(Boolean))];
+const competitionAliases = new Map([
+  ["english league championship", "english championship"],
+  ["scottish premier league", "scottish premiership"]
+]);
+const canonicalCompetition = value => {
+  const normalized = String(value || "").normalize("NFKD")
+    .replace(/[\\u0300-\\u036f]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, " ").trim();
+  return competitionAliases.get(normalized) || normalized;
+};
 const fixtureIdentity = match => [
   canonicalTeam(match.home), canonicalTeam(match.away),
-  String(match.competition || "").normalize("NFKD").replace(/[\\u0300-\\u036f]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, " ").trim()
+  canonicalCompetition(match.competition)
 ].join("|");
 function findExisting(match) {
   if (match.id) {
