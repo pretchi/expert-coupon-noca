@@ -227,7 +227,7 @@ const matches = [...unique.values()].sort((a, b) => Date.parse(a.date) - Date.pa
 // Country metadata. Domestic leagues identify the club country; international
 // competitions use explicit team mappings. Unknown teams are never guessed.
 const countryInfo = {
-  ENG:{name:"Angleterre",flag:"\\u{1F3F4}\\u{E0067}\\u{E0062}\\u{E0065}\\u{E006E}\\u{E0067}\\u{E007F}"}, SCO:{name:"Écosse",flag:"\\u{1F3F4}\\u{E0067}\\u{E0062}\\u{E0073}\\u{E0063}\\u{E0074}\\u{E007F}"}, BEL:{name:"Belgique",flag:"🇧🇪"},
+  ENG:{name:"Angleterre",flag:String.fromCodePoint(0x1F3F4,0xE0067,0xE0062,0xE0065,0xE006E,0xE0067,0xE007F)}, SCO:{name:"Écosse",flag:String.fromCodePoint(0x1F3F4,0xE0067,0xE0062,0xE0073,0xE0063,0xE0074,0xE007F)}, BEL:{name:"Belgique",flag:"🇧🇪"},
   POR:{name:"Portugal",flag:"🇵🇹"}, ITA:{name:"Italie",flag:"🇮🇹"}, ESP:{name:"Espagne",flag:"🇪🇸"},
   FRA:{name:"France",flag:"🇫🇷"}, NED:{name:"Pays-Bas",flag:"🇳🇱"}, GER:{name:"Allemagne",flag:"🇩🇪"},
   MEX:{name:"Mexique",flag:"🇲🇽"}, TUR:{name:"Turquie",flag:"🇹🇷"}, NOR:{name:"Norvège",flag:"🇳🇴"},
