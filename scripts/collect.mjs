@@ -635,7 +635,7 @@ await fs.writeFile("data/matches.json", JSON.stringify({
   matches,
   count: matches.length,
   sports_covered: [...new Set(matches.map(match => match.sport))],
-  additional_additional_competitions_checked: additionalEspnLeagues.map(league => ({ ...league, fixtures_collected: additionalSportCounts[league.slug] || 0 })),
+  additional_competitions_checked: additionalEspnLeagues.map(league => ({ ...league, fixtures_collected: additionalSportCounts[league.slug] || 0 })),
   additional_sport_diagnostics: additionalSportDiagnostics,
   cricket_series_checked: cricketSeriesChecked,
   cricket_fixtures_collected: cricketFixturesCollected,
