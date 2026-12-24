@@ -1,0 +1,116 @@
+import fs from "node:fs/promises";
+
+const matchesPath = "data/matches.json";
+const databasePath = "data/match-knowledge.json";
+const input = JSON.parse(await fs.readFile(matchesPath, "utf8"));
+const matches = Array.isArray(input.matches) ? input.matches : [];
+let database = { version: 1, created_at: new Date().toISOString(), updated_at: null, fixtures: {}, teams: {}, results: {}, sources: {} };
+try { database = { ...database, ...JSON.parse(await fs.readFile(databasePath, "utf8")) }; } catch {}
+const now = new Date().toISOString();
+const normalize = value => String(value || "").normalize("NFKD").toLowerCase()
+  .replace(/[\u0300-\u036f]/g, "").replace(/[^a-z0-9]+/g, " ").trim();
+const addSource = (url, meta = {}) => {
+  if (typeof url !== "string" || !/^https?:\/\//i.test(url)) return;
+  let parsed; try { parsed = new URL(url); } catch { return; }
+  const domain = parsed.hostname.toLowerCase().replace(/^www\./, "");
+  const old = database.sources[domain] || { domain, urls: [], roles: [], sports: [], competitions: [], first_seen: now, observations: 0 };
+  old.observations++;
+  if (!old.urls.includes(url) && old.urls.length < 200) old.urls.push(url);
+  for (const [key, value] of [["roles", meta.role], ["sports", meta.sport], ["competitions", meta.competition]]) {
+    if (value && !old[key].includes(value)) old[key].push(value);
+  }
+  old.last_seen = now;
+  old.last_verified = meta.verified_at || old.last_verified || null;
+  database.sources[domain] = old;
+};
+const addResult = (team, opponent, result, match, side) => {
+  if (!team || !opponent || !result || !Number.isFinite(Date.parse(result.date || ""))) return;
+  const eventId = String(result.event_id || match.id || "");
+  const key = [normalize(team), eventId, result.date].join("|");
+  const old = database.results[key] || {};
+  database.results[key] = {
+    ...old, id: key, event_id: eventId, date: result.date, sport: match.sport || "unknown",
+    competition: result.competition || match.competition || null,
+    team, opponent: result.opponent || opponent, side: result.venue || side || null,
+    goals_for: Number.isFinite(Number(result.goals_for)) ? Number(result.goals_for) : null,
+    goals_against: Number.isFinite(Number(result.goals_against)) ? Number(result.goals_against) : null,
+    result: result.result || null, source: result.source || match.source || null,
+    source_url: result.source_url || match.source_url || null,
+    verified_at: result.verified_at || match.verified_at || now,
+    last_seen: now
+  };
+  addSource(database.results[key].source_url, { role: "historical_results", sport: match.sport, competition: database.results[key].competition, verified_at: database.results[key].verified_at });
+};
+for (const match of matches) {
+  const id = String(match.id || [normalize(match.home), normalize(match.away), match.date].join("|"));
+  const old = database.fixtures[id] || {};
+  const evidence = [...(old.evidence || [])];
+  const candidateEvidence = [
+    ...(match.source_records || []),
+    ...(match.source_url ? [{ source: match.source, source_url: match.source_url, verified_at: match.verified_at }] : []),
+    ...(match.analysis_evidence?.home_schedule_url ? [{ source: "ESPN", source_url: match.analysis_evidence.home_schedule_url, verified_at: match.analysis_evidence.retrieved_at }] : []),
+    ...(match.analysis_evidence?.away_schedule_url ? [{ source: "ESPN", source_url: match.analysis_evidence.away_schedule_url, verified_at: match.analysis_evidence.retrieved_at }] : [])
+  ];
+  for (const item of candidateEvidence) {
+    if (!item?.source_url) continue;
+    const entry = { source: item.source || "unknown", url: item.source_url, verified_at: item.verified_at || match.verified_at || now };
+    if (!evidence.some(x => x.url === entry.url && x.source === entry.source)) evidence.push(entry);
+    addSource(entry.url, { role: "fixtures_and_match_analysis", sport: match.sport, competition: match.competition, verified_at: entry.verified_at });
+  }
+  database.fixtures[id] = {
+    ...old, id, sport: match.sport || old.sport || "unknown",
+    home: match.home || old.home || null, away: match.away || old.away || null,
+    date: match.date || old.date || null, competition: match.competition || old.competition || null,
+    status: match.status || old.status || "unknown", venue: match.venue || old.venue || null,
+    countries: { home: match.home_country || null, away: match.away_country || null },
+    team_ids: { home: match.home_team_id || null, away: match.away_team_id || null },
+    sources: [...new Set([...(old.sources || []), ...(match.sources || []), ...(match.source ? [match.source] : [])])],
+    evidence, recent_results: match.recent_results || old.recent_results || [],
+    statistics: match.statistics || old.statistics || null,
+    analysis_evidence: match.analysis_evidence || old.analysis_evidence || null,
+    first_seen: old.first_seen || now, last_seen: now,
+    last_verified: match.verified_at || old.last_verified || null
+  };
+  for (const [side, name, opponent] of [["home", match.home, match.away], ["away", match.away, match.home]]) {
+    if (!name) continue;
+    const key = normalize(name);
+    const team = database.teams[key] || { id: key, name, aliases: [], sports: [], competitions: [], first_seen: now, fixture_ids: [] };
+    if (team.name !== name && !team.aliases.includes(name)) team.aliases.push(name);
+    if (match.sport && !team.sports.includes(match.sport)) team.sports.push(match.sport);
+    if (match.competition && !team.competitions.includes(match.competition)) team.competitions.push(match.competition);
+    if (!team.fixture_ids.includes(id)) team.fixture_ids.push(id);
+    team.last_seen = now;
+    team.team_id = match[side + "_team_id"] || team.team_id || null;
+    database.teams[key] = team;
+  }
+  for (const side of ["home", "away"]) {
+    const section = (match.recent_results || []).find(item => normalize(item.team) === normalize(match[side])) ||
+      (match.recent_results || []).find(item => item.team_id && String(item.team_id) === String(match[side + "_team_id"]));
+    for (const result of section?.results || []) addResult(match[side], match[side === "home" ? "away" : "home"], result, match, side);
+  }
+  addSource(match.source_url, { role: "fixtures", sport: match.sport, competition: match.competition, verified_at: match.verified_at });
+}
+for (const team of Object.values(database.teams)) {
+  const results = Object.values(database.results).filter(item => normalize(item.team) === team.id)
+    .sort((a, b) => Date.parse(b.date) - Date.parse(a.date));
+  team.results_count = results.length;
+  team.last_results = results.slice(0, 20);
+  const played = results.filter(item => ["W", "D", "L"].includes(item.result));
+  team.form = played.slice(0, 10).map(item => item.result).join("");
+  team.record_last_10 = {
+    played: played.slice(0, 10).length,
+    wins: played.slice(0, 10).filter(item => item.result === "W").length,
+    draws: played.slice(0, 10).filter(item => item.result === "D").length,
+    losses: played.slice(0, 10).filter(item => item.result === "L").length
+  };
+}
+database.updated_at = now;
+database.stats = {
+  fixtures: Object.keys(database.fixtures).length,
+  teams: Object.keys(database.teams).length,
+  historical_results: Object.keys(database.results).length,
+  source_domains: Object.keys(database.sources).length,
+  matches_processed_this_run: matches.length
+};
+await fs.writeFile(databasePath, JSON.stringify(database, null, 2) + "\n");
+console.log("Sports knowledge base updated:", JSON.stringify(database.stats));
