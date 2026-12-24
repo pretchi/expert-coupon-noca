@@ -215,6 +215,15 @@ body:before{
 .compact-match:focus-visible{outline:2px solid #42d392;outline-offset:3px}
 @media(max-width:650px){.matches,.daymatches{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.compact-match .teams{grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:5px}.compact-match .team{font-size:12px}.compact-match .flag{font-size:15px}.compact-date{font-size:9px}.compact-footer{align-items:flex-start;flex-direction:column}.compact-match .details{align-self:flex-end}}
 @media(max-width:390px){.matches,.daymatches{grid-template-columns:1fr}.compact-footer{align-items:center;flex-direction:row}}
+
+/* Détails dépliés directement sous la rencontre sélectionnée */
+.match.compact-match{height:max-content;align-self:start}
+#modal.inline-details[open]{display:block;position:relative;inset:auto;margin:14px 0 0;padding:16px;width:100%;max-width:none;max-height:none;overflow:visible;border:1px solid #315a79;border-radius:14px;background:#081728;color:var(--text);box-shadow:none;grid-column:1/-1}
+#modal.inline-details .close{position:sticky;top:0;float:right;z-index:2}
+#modal.inline-details .analysishead{padding-top:8px}
+#modal.inline-details .predictionbox{margin-top:12px}
+#modal.inline-details .detailgrid{grid-template-columns:repeat(2,minmax(0,1fr))}
+@media(max-width:650px){#modal.inline-details[open]{padding:12px}#modal.inline-details .detailgrid{grid-template-columns:1fr}}
 </style></head>
 <body><main class="wrap">
 <header class="top">
@@ -418,8 +427,8 @@ let html='';for(const [key,items] of groups){const collapsed=collapsedDays.has(k
 $('matches').innerHTML=html||'<div class="empty"><strong>Aucune rencontre vérifiée</strong><p>Pas de résultat pour ces filtres. Actualisez ou choisissez un autre sport/statut.</p></div>';
 renderAnalysisShelf(base);
 $('analysisCards').querySelectorAll('[data-analysis-detail]').forEach(b=>b.addEventListener('click',()=>detail(base[+b.dataset.analysisDetail])));
-$('matches').querySelectorAll('[data-detail]').forEach(b=>b.addEventListener('click',e=>{e.stopPropagation();detail(base[+b.dataset.detail]);}));$('matches').querySelectorAll('[data-compact-match]').forEach(card=>{const open=()=>detail(base[+card.dataset.compactMatch]);card.addEventListener('click',e=>{if(!e.target.closest('button'))open();});card.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();open();}});});}
-function detail(m){
+$('matches').querySelectorAll('[data-detail]').forEach(b=>b.addEventListener('click',e=>{e.stopPropagation();const card=b.closest('[data-compact-match]');detail(base[+b.dataset.detail],card);}));$('matches').querySelectorAll('[data-compact-match]').forEach(card=>{const open=()=>detail(base[+card.dataset.compactMatch],card);card.addEventListener('click',e=>{if(!e.target.closest('button'))open();});card.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();open();}});});}
+function detail(m,inlineCard=null){
  const info=competitionInfo(m);
  $('predictionPanel').innerHTML=predictionMarkup(m);
  $('modalTitle').textContent=m.home+' — '+m.away;
@@ -479,7 +488,15 @@ function detail(m){
  $('sourcegroups').innerHTML=recordedMarkup+groups.map(g=>'<div class="sourcegroup"><h4>'+esc(g[0])+'</h4><div class="predictionlinks">'+g[1].map(s=>'<a href="'+esc(q(s[1],s[2]))+'" target="_blank" rel="noopener noreferrer">'+esc(s[0])+' ↗</a>').join('')+'</div></div>').join('');
  const rows=[['Équipe à domicile',m.home],['Pays domicile',m.home_country||'À confirmer'],['Bilan saison domicile',m.home_record||'Non communiqué par la source'],['Équipe extérieure',m.away],['Pays extérieur',m.away_country||'À confirmer'],['Bilan saison extérieur',m.away_record||'Non communiqué par la source'],['Sport',m.sport],['Compétition',m.competition],['Date et heure (Algérie)',fmt(m.date)],['Statut',m.status||'Non fourni'],['Stade',m.venue],['Source du calendrier',m.source],['Sources recensées',(m.sources||[]).join(' · ')||m.source],['Dernière vérification',m.verified_at?fmt(m.verified_at):'Non fournie'],['Identifiant de rencontre',m.id]];
  $('detailgrid').innerHTML=rows.map(([k,v])=>'<div><small>'+esc(k)+'</small>'+esc(v||'Non disponible')+'</div>').join('');
- $('modal').showModal();
+ const modal=$('modal');
+ if(inlineCard){
+  if(modal.open&&modal.classList.contains('inline-details'))modal.close();
+  modal.classList.add('inline-details');
+  inlineCard.appendChild(modal);
+  modal.setAttribute('open','');
+  inlineCard.dataset.expanded='true';
+  modal.scrollIntoView({behavior:'smooth',block:'nearest'});
+ }else{modal.classList.remove('inline-details');modal.showModal();}
  loadTeamAnalysis(m);
 }
 
@@ -539,6 +556,6 @@ $('sports').addEventListener('click',e=>{const b=e.target.closest('[data-sport]'
 $('matches').addEventListener('click',e=>{const b=e.target.closest('[data-toggle-day]');if(!b)return;const key=b.dataset.toggleDay;if(collapsedDays.has(key))collapsedDays.delete(key);else collapsedDays.add(key);const expanded=!collapsedDays.has(key);b.setAttribute('aria-expanded',String(expanded));const panel=$('day-matches-'+key);if(panel)panel.hidden=!expanded;});
 $('calendarDays').addEventListener('click',e=>{const b=e.target.closest('[data-day]');if(!b)return;selectedDay=b.dataset.day;render();});
 $('filters').addEventListener('click',e=>{const b=e.target.closest('[data-status]');if(b){status=b.dataset.status;document.querySelectorAll('.filter').forEach(x=>x.classList.toggle('active',x===b));render();}});
-$('refresh').addEventListener('click',load);$('close').addEventListener('click',()=>$('modal').close());load();
+$('refresh').addEventListener('click',load);$('close').addEventListener('click',()=>{const modal=$('modal');modal.close();modal.classList.remove('inline-details');delete modal.parentElement?.dataset?.expanded;document.body.appendChild(modal);});load();
 })();
 </script></body></html>
