@@ -15,14 +15,18 @@
       "role": [
         "fixtures",
         "match_status",
-        "venue"
+        "venue",
+        "team_schedules"
       ],
       "sports": [
-        "football"
+        "football",
+        "basketball",
+        "tennis",
+        "cricket"
       ],
       "mode": "scheduled_collector",
       "status": "active",
-      "schedule": "weekly",
+      "schedule": "every 4 hours",
       "api_key_required": false,
       "publication_review": "Public endpoints are undocumented; keep requests modest and review provider terms before expanding republication.",
       "aliases": [
@@ -45,9 +49,9 @@
       ],
       "mode": "scheduled_collector",
       "status": "active",
-      "schedule": "weekly",
+      "schedule": "every 4 hours",
       "api_key_required": false,
-      "publication_review": "Respect free-tier limits, attribution and current provider terms."
+      "publication_review": "Respect free-tier limits, attribution and current provider terms; requests are deliberately spaced to avoid rate limiting."
     },
     {
       "id": "sportscore-match-details",
@@ -64,11 +68,45 @@
         "cricket",
         "tennis"
       ],
-      "mode": "on_demand",
-      "status": "limited_test",
-      "schedule": "on match detail open",
+      "mode": "not_used",
+      "status": "disabled",
+      "schedule": "none",
       "api_key_required": false,
-      "publication_review": "Do not bulk-republish or persist provider data until the current API terms and redistribution rights are verified."
+      "publication_review": "Removed from the public site and data pipeline. Do not reactivate without a fresh terms-of-use and legal review for the intended jurisdiction."
+    },
+    {
+      "id": "mediafootdz-fixtures",
+      "name": "MediaFootDZ",
+      "domain": "mediafootdz.dz",
+      "role": [
+        "fixtures",
+        "match_status"
+      ],
+      "sports": [
+        "football"
+      ],
+      "mode": "curated_schedule_cross_check",
+      "status": "active",
+      "schedule": "Only confirmed Algerian fixture notices; cross-check before inclusion",
+      "api_key_required": false,
+      "publication_review": "Use factual fixture date, time, teams and venue only; preserve attribution and cross-check against a second independent source. No odds or promotions."
+    },
+    {
+      "id": "algerie-foot-fixtures",
+      "name": "Algerie-foot.com",
+      "domain": "algerie-foot.com",
+      "role": [
+        "fixtures",
+        "match_status"
+      ],
+      "sports": [
+        "football"
+      ],
+      "mode": "curated_schedule_cross_check",
+      "status": "active",
+      "schedule": "Only confirmed Algerian fixture notices; cross-check before inclusion",
+      "api_key_required": false,
+      "publication_review": "Use factual fixture date, time, teams and venue only; preserve attribution and cross-check against a second independent source. No odds or promotions."
     }
   ],
   "candidate_sources": [
@@ -694,7 +732,7 @@
       "notes": []
     }
   ],
-  "updated_at": "2026-12-24T13:54:07.838Z",
+  "updated_at": "2026-12-24T13:54:47.112Z",
   "discovery_summary": {
     "domains_catalogued": 4,
     "newly_discovered_pending_review": 2,
