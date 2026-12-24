@@ -308,7 +308,7 @@ function filtered(){return all.filter(m=>{const base=(sport==='all'||m.sport===s
 function sourceConfirmationCount(m){
  const records=Array.isArray(m.source_records)?m.source_records:[];
  const domains=[...new Set(records.map(record=>{
-  try{const host=new URL(record.source_url||record.url||'').hostname.toLowerCase().replace(/^www\\./,'');return /(^|\\.)espn\\./.test(host)?'espn.com':host;}catch{return null;}
+  try{const host=new URL(record.source_url||record.url||'').hostname.toLowerCase();const normalizedHost=host.startsWith('www.')?host.slice(4):host;return normalizedHost.includes('espn.')?'espn.com':normalizedHost;}catch{return null;}
  }).filter(Boolean))];
  return domains.length;
 }
