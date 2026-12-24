@@ -183,6 +183,84 @@
       ],
       "status": "restricted_research_only",
       "condition": "Public data is subject to a non-commercial research agreement and attribution/logo requirements; do not ingest into the public site's reusable match database without a separate permitted-use review."
+    },
+    {
+      "id": "livetennisapi-fixtures",
+      "name": "Live Tennis API",
+      "domain": "livetennisapi.com",
+      "role": [
+        "fixtures",
+        "players",
+        "tournament",
+        "round",
+        "scheduled_start"
+      ],
+      "sports": [
+        "tennis"
+      ],
+      "status": "free_key_adapter_prepared",
+      "mode": "scheduled_collector_optional_secret",
+      "api": "https://api.livetennisapi.com/api/public/v1/fixtures",
+      "documentation": "https://docs.livetennisapi.com/live-scores.html",
+      "api_key_required": true,
+      "free_tier": {
+        "price": 0,
+        "card_required": false,
+        "requests_per_day": 100,
+        "requests_per_minute": 30
+      },
+      "secret_name": "LIVE_TENNIS_API_KEY",
+      "terms_note": "Use only the free fixtures endpoint and only within its published free quota. Do not call paid history, odds, market, analysis, statistics or ranking endpoints.",
+      "admission": "Activate only after a free key is added and a real response is validated."
+    },
+    {
+      "id": "atp-official-calendar",
+      "name": "ATP Tour official calendar",
+      "domain": "atptour.com",
+      "url": "https://www.atptour.com/en/tournaments",
+      "status": "calendar_reference_only",
+      "role": [
+        "tournament_calendar"
+      ],
+      "condition": "Official tournament dates and levels; not a match-by-match draw or kickoff feed.",
+      "sports": [
+        "tennis"
+      ],
+      "api_key_required": false,
+      "admission": "Retain as a tournament-discovery reference only; never manufacture player fixtures from a tournament listing."
+    },
+    {
+      "id": "wta-official-calendar",
+      "name": "WTA official tournament calendar",
+      "domain": "wtatennis.com",
+      "url": "https://www.wtatennis.com/tournaments",
+      "status": "calendar_reference_only",
+      "role": [
+        "tournament_calendar"
+      ],
+      "condition": "Official tournament calendar; use only within published access and reuse terms.",
+      "sports": [
+        "tennis"
+      ],
+      "api_key_required": false,
+      "admission": "Retain as a tournament-discovery reference only; never manufacture player fixtures from a tournament listing."
+    },
+    {
+      "id": "itf-official-calendar",
+      "name": "ITF World Tennis calendar",
+      "domain": "worldtennis.com",
+      "url": "https://www.worldtennis.com/en/",
+      "status": "calendar_reference_only",
+      "role": [
+        "tournament_calendar",
+        "weekly_tournament_coverage"
+      ],
+      "condition": "Official ITF tournament overview; individual match fixtures and start times must be separately confirmed.",
+      "sports": [
+        "tennis"
+      ],
+      "api_key_required": false,
+      "admission": "Retain as a tournament-discovery reference only; never manufacture player fixtures from a tournament listing."
     }
   ],
   "policies": {
@@ -235,11 +313,43 @@
         "URL copiée d'une fiche existante; ne constitue pas une validation indépendante."
       ],
       "first_seen": "2026-12-24T14:02:26.084Z",
-      "last_seen": "2026-12-24T15:44:10.045Z",
-      "last_verified": "2026-12-24T15:34:19.193Z",
-      "discovery_count": 160,
+      "last_seen": "2026-12-24T15:50:45.677Z",
+      "last_verified": "2026-12-24T15:45:39.288Z",
+      "discovery_count": 190,
       "status": "active",
       "registration_note": "Source déjà répertoriée ; points d'accès et usages observés mis à jour automatiquement."
+    },
+    {
+      "id": "discovered-api-livetennisapi-com",
+      "name": "api.livetennisapi.com",
+      "domain": "api.livetennisapi.com",
+      "roles": [
+        "fixtures",
+        "fixtures_and_match_status"
+      ],
+      "sports": [
+        "tennis"
+      ],
+      "competitions": [],
+      "endpoint_patterns": [
+        "api.livetennisapi.com/api/public/v1/fixtures"
+      ],
+      "example_urls": [
+        "https://api.livetennisapi.com/api/public/v1/fixtures"
+      ],
+      "match_ids_sample": [],
+      "discovered_by": [
+        "tennis-fallback-collector"
+      ],
+      "notes": [
+        "Documentation: https://docs.livetennisapi.com/live-scores.html. Source alternative cataloguée durablement. Seul GET /fixtures du niveau gratuit est autorisé; aucune donnée de cote ou de prédiction n'est utilisée."
+      ],
+      "first_seen": "2026-12-24T15:50:45.677Z",
+      "last_seen": "2026-12-24T15:50:45.677Z",
+      "last_verified": null,
+      "discovery_count": 1,
+      "status": "discovered_pending_review",
+      "registration_note": "Source découverte automatiquement ; vérifier la couverture, les limites, les conditions et les droits de réutilisation avant activation."
     },
     {
       "id": "espn-fixtures",
@@ -413,9 +523,9 @@
         "espn-401876346"
       ],
       "first_seen": "2026-12-24T04:27:23.851Z",
-      "last_seen": "2026-12-24T15:44:10.045Z",
-      "last_verified": "2026-12-24T15:39:37.447Z",
-      "discovery_count": 76366,
+      "last_seen": "2026-12-24T15:50:45.677Z",
+      "last_verified": "2026-12-24T15:50:44.400Z",
+      "discovery_count": 83459,
       "status": "active",
       "registration_note": "Source déjà répertoriée ; points d'accès et usages observés mis à jour automatiquement.",
       "discovered_by": [
@@ -473,9 +583,9 @@
         "URL copiée d'une fiche existante; ne constitue pas une validation indépendante."
       ],
       "first_seen": "2026-12-24T13:51:27.882Z",
-      "last_seen": "2026-12-24T15:44:10.045Z",
-      "last_verified": "2026-12-24T15:39:37.750Z",
-      "discovery_count": 306,
+      "last_seen": "2026-12-24T15:50:45.677Z",
+      "last_verified": "2026-12-24T15:50:44.516Z",
+      "discovery_count": 348,
       "status": "discovered_pending_review",
       "registration_note": "Source découverte automatiquement ; vérifier la couverture, les limites, les conditions et les droits de réutilisation avant activation."
     },
@@ -515,9 +625,9 @@
         "URL copiée d'une fiche existante; ne constitue pas une validation indépendante."
       ],
       "first_seen": "2026-12-24T14:02:26.084Z",
-      "last_seen": "2026-12-24T15:44:10.045Z",
-      "last_verified": "2026-12-24T15:34:19.193Z",
-      "discovery_count": 200,
+      "last_seen": "2026-12-24T15:50:45.677Z",
+      "last_verified": "2026-12-24T15:45:39.288Z",
+      "discovery_count": 234,
       "status": "active",
       "registration_note": "Source déjà répertoriée ; points d'accès et usages observés mis à jour automatiquement."
     },
@@ -758,9 +868,9 @@
         "espn-basketball-401910190"
       ],
       "first_seen": "2026-12-24T04:27:23.851Z",
-      "last_seen": "2026-12-24T15:44:10.045Z",
-      "last_verified": "2026-12-24T15:44:00.669Z",
-      "discovery_count": 57856,
+      "last_seen": "2026-12-24T15:50:45.677Z",
+      "last_verified": "2026-12-24T15:50:39.683Z",
+      "discovery_count": 59950,
       "status": "discovered_pending_review",
       "registration_note": "Source découverte automatiquement ; vérifier la couverture, les limites, les conditions et les droits de réutilisation avant activation.",
       "discovered_by": [],
@@ -821,9 +931,9 @@
         "espn-401884691"
       ],
       "first_seen": "2026-12-24T04:27:23.851Z",
-      "last_seen": "2026-12-24T15:44:10.045Z",
-      "last_verified": "2026-12-24T15:37:17.686Z",
-      "discovery_count": 846,
+      "last_seen": "2026-12-24T15:50:45.677Z",
+      "last_verified": "2026-12-24T15:48:30.080Z",
+      "discovery_count": 929,
       "status": "active",
       "registration_note": "Source déjà répertoriée ; points d'accès et usages observés mis à jour automatiquement.",
       "discovered_by": [
@@ -834,12 +944,12 @@
       ]
     }
   ],
-  "updated_at": "2026-12-24T15:44:10.045Z",
+  "updated_at": "2026-12-24T15:50:45.677Z",
   "discovery_summary": {
-    "domains_catalogued": 6,
-    "newly_discovered_pending_review": 2,
-    "observed_this_run": 6,
-    "source_observations_processed": 4168,
+    "domains_catalogued": 7,
+    "newly_discovered_pending_review": 3,
+    "observed_this_run": 7,
+    "source_observations_processed": 4169,
     "match_records_scanned": 1028
   }
 }
