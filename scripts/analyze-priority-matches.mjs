@@ -528,7 +528,8 @@ await fs.writeFile(matchesFile, JSON.stringify({
   ...input,
   matches,
   generated_at: retrievedAt,
-  basketball_analysis_collection: basketballAnalysisCollection,\n  analysis_collection: {
+  basketball_analysis_collection: basketballAnalysisCollection,
+  analysis_collection: {
     provider: "ESPN public team schedules",
     selected_matches: selected.length,
     analysis_window_days: 7,
