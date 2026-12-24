@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-24T18:35:13.229Z",
+  "updated_at": "2026-12-24T21:22:17.432Z",
   "observations": [
     {
       "url": "https://www.espn.com/soccer/scoreboard/_/league/ita.1",
@@ -168001,6 +168001,18 @@
       "verified_at": "2026-12-24T17:24:47.603Z",
       "status": "observed_with_source_timestamp",
       "notes": "URL copiée d'une fiche existante; ne constitue pas une validation indépendante."
+    },
+    {
+      "url": "https://api.livetennisapi.com/api/public/v1/fixtures",
+      "name": "Live Tennis API",
+      "domain": "api.livetennisapi.com",
+      "role": "fixtures",
+      "sport": "tennis",
+      "discovered_by": "tennis-fallback-collector",
+      "discovered_at": "2026-12-24T21:22:17.432Z",
+      "verified_at": null,
+      "status": "awaiting_free_api_key",
+      "notes": "Documentation: https://docs.livetennisapi.com/live-scores.html. Source alternative cataloguée durablement. Seul GET /fixtures du niveau gratuit est autorisé; aucune donnée de cote ou de prédiction n'est utilisée."
     }
   ]
 }

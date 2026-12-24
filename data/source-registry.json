@@ -445,9 +445,9 @@
         "URL copiée d'une fiche existante; ne constitue pas une validation indépendante."
       ],
       "first_seen": "2026-12-24T14:02:26.084Z",
-      "last_seen": "2026-12-24T18:35:13.439Z",
-      "last_verified": "2026-12-24T17:19:39.799Z",
-      "discovery_count": 1230,
+      "last_seen": "2026-12-24T21:22:18.464Z",
+      "last_verified": "2026-12-24T21:20:20.213Z",
+      "discovery_count": 1280,
       "status": "active",
       "registration_note": "Source déjà répertoriée ; points d'accès et usages observés mis à jour automatiquement."
     },
@@ -477,9 +477,9 @@
         "Documentation: https://docs.livetennisapi.com/live-scores.html. Source alternative cataloguée durablement. Seul GET /fixtures du niveau gratuit est autorisé; aucune donnée de cote ou de prédiction n'est utilisée."
       ],
       "first_seen": "2026-12-24T15:50:45.677Z",
-      "last_seen": "2026-12-24T17:26:04.375Z",
+      "last_seen": "2026-12-24T21:22:18.464Z",
       "last_verified": null,
-      "discovery_count": 17,
+      "discovery_count": 18,
       "status": "discovered_pending_review",
       "registration_note": "Source découverte automatiquement ; vérifier la couverture, les limites, les conditions et les droits de réutilisation avant activation."
     },
@@ -648,9 +648,9 @@
         "URL copiée d'une fiche existante; ne constitue pas une validation indépendante."
       ],
       "first_seen": "2026-12-24T17:26:04.375Z",
-      "last_seen": "2026-12-24T18:35:13.439Z",
-      "last_verified": "2026-12-24T17:24:47.603Z",
-      "discovery_count": 16058,
+      "last_seen": "2026-12-24T21:22:18.464Z",
+      "last_verified": "2026-12-24T21:22:00.394Z",
+      "discovery_count": 22752,
       "status": "active",
       "registration_note": "Source déjà répertoriée ; points d'accès et usages observés mis à jour automatiquement."
     },
@@ -736,9 +736,21 @@
         "espn-401874818",
         "espn-401874830",
         "espn-401874835",
+        "espn-401874840",
         "espn-401874843",
         "espn-401874846",
+        "espn-401874847",
+        "espn-401874850",
         "espn-401874854",
+        "espn-401874857",
+        "espn-401874858",
+        "espn-401874861",
+        "espn-401874866",
+        "espn-401874878",
+        "espn-401874879",
+        "espn-401874881",
+        "espn-401874887",
+        "espn-401874888",
         "espn-401874986",
         "espn-401874997",
         "espn-401874999",
@@ -757,15 +769,23 @@
         "espn-401875057",
         "espn-401875059",
         "espn-401875070",
+        "espn-401875071",
+        "espn-401875075",
         "espn-401875076",
         "espn-401875079",
+        "espn-401875084",
         "espn-401875087",
         "espn-401875089",
         "espn-401875092",
         "espn-401875099",
+        "espn-401875119",
+        "espn-401875122",
         "espn-401875126",
         "espn-401875129",
         "espn-401875132",
+        "espn-401875134",
+        "espn-401875154",
+        "espn-401875159",
         "espn-401875446",
         "espn-401875447",
         "espn-401875488",
@@ -801,34 +821,14 @@
         "espn-401875673",
         "espn-401875675",
         "espn-401875676",
-        "espn-401876324",
-        "espn-401876325",
-        "espn-401876326",
-        "espn-401876327",
-        "espn-401876328",
-        "espn-401876329",
-        "espn-401876330",
-        "espn-401876331",
-        "espn-401876332",
-        "espn-401876333",
-        "espn-401876334",
-        "espn-401876335",
-        "espn-401876336",
-        "espn-401876337",
-        "espn-401876338",
-        "espn-401876339",
-        "espn-401876340",
-        "espn-401876341",
-        "espn-401876342",
-        "espn-401876343",
-        "espn-401876344",
-        "espn-401876345",
-        "espn-401876346"
+        "espn-401875774",
+        "espn-401875775",
+        "espn-401875776"
       ],
       "first_seen": "2026-12-24T04:27:23.851Z",
-      "last_seen": "2026-12-24T18:35:13.439Z",
-      "last_verified": "2026-12-24T17:24:47.603Z",
-      "discovery_count": 318155,
+      "last_seen": "2026-12-24T21:22:18.464Z",
+      "last_verified": "2026-12-24T21:22:00.394Z",
+      "discovery_count": 329961,
       "status": "active",
       "registration_note": "Source déjà répertoriée ; points d'accès et usages observés mis à jour automatiquement.",
       "discovered_by": [
@@ -853,23 +853,34 @@
         "BCB D3 Trophy T20 2026/27",
         "Indian Street Premier League",
         "National T20 Cup Silver League 2026/27",
-        "Sri Lanka tour of India 2026/27"
+        "Sri Lanka tour of India 2026/27",
+        "Uzbekistan in Thailand T20I Series 2026/27"
       ],
       "endpoint_patterns": [
         "espn.in/cricket/series/{id}/game/{id}/acme-vs-citizens-bank-3rd-match-",
         "espn.in/cricket/series/{id}/game/{id}/ajk-jaguars-vs-larkana-bulls-group-a-",
         "espn.in/cricket/series/{id}/game/{id}/bengaluru-strikers-vs-tiigers-of-kolkata-34th-match-indian-street-premier-league-2026-27",
+        "espn.in/cricket/series/{id}/game/{id}/blue-star-vs-walton-4th-match-",
+        "espn.in/cricket/series/{id}/game/{id}/fata-cheetas-vs-peshawar-markhors-group-b-",
         "espn.in/cricket/series/{id}/game/{id}/hyderabad-hawks-vs-peshawar-markhors-group-b-",
         "espn.in/cricket/series/{id}/game/{id}/india-vs-sri-lanka-2nd-t20i-24286",
-        "espn.in/cricket/series/{id}/game/{id}/islamabad-leopards-vs-lahore-eagles-group-a-"
+        "espn.in/cricket/series/{id}/game/{id}/islamabad-leopards-vs-lahore-eagles-group-a-",
+        "espn.in/cricket/series/{id}/game/{id}/islamabad-leopards-vs-peshawar-panthers-group-a-",
+        "espn.in/cricket/series/{id}/game/{id}/thailand-vs-uzbekistan-3rd-t20i-24938",
+        "espn.in/cricket/series/{id}/game/{id}/thailand-vs-uzbekistan-4th-t20i-24938"
       ],
       "example_urls": [
         "https://www.espn.in/cricket/series/1567215/game/1567251/ajk-jaguars-vs-larkana-bulls-group-a-",
         "https://www.espn.in/cricket/series/1567215/game/1567252/islamabad-leopards-vs-lahore-eagles-group-a-",
         "https://www.espn.in/cricket/series/1567215/game/1567254/hyderabad-hawks-vs-peshawar-markhors-group-b-",
+        "https://www.espn.in/cricket/series/1567215/game/1567255/islamabad-leopards-vs-peshawar-panthers-group-a-",
+        "https://www.espn.in/cricket/series/1567215/game/1567256/fata-cheetas-vs-peshawar-markhors-group-b-",
         "https://www.espn.in/cricket/series/1568149/game/1568159/acme-vs-citizens-bank-3rd-match-",
+        "https://www.espn.in/cricket/series/1568149/game/1568160/blue-star-vs-walton-4th-match-",
         "https://www.espn.in/cricket/series/23175/game/1564801/bengaluru-strikers-vs-tiigers-of-kolkata-34th-match-indian-street-premier-league-2026-27",
-        "https://www.espn.in/cricket/series/24286/game/1529239/india-vs-sri-lanka-2nd-t20i-24286"
+        "https://www.espn.in/cricket/series/24286/game/1529239/india-vs-sri-lanka-2nd-t20i-24286",
+        "https://www.espn.in/cricket/series/24938/game/1568026/thailand-vs-uzbekistan-3rd-t20i-24938",
+        "https://www.espn.in/cricket/series/24938/game/1568027/thailand-vs-uzbekistan-4th-t20i-24938"
       ],
       "match_ids_sample": [
         "espn-cricket-1529239",
@@ -877,7 +888,11 @@
         "espn-cricket-1567251",
         "espn-cricket-1567252",
         "espn-cricket-1567254",
-        "espn-cricket-1568159"
+        "espn-cricket-1567255",
+        "espn-cricket-1567256",
+        "espn-cricket-1568026",
+        "espn-cricket-1568159",
+        "espn-cricket-1568160"
       ],
       "discovered_by": [
         "source-provenance-agent"
@@ -886,9 +901,9 @@
         "URL copiée d'une fiche existante; ne constitue pas une validation indépendante."
       ],
       "first_seen": "2026-12-24T13:51:27.882Z",
-      "last_seen": "2026-12-24T18:35:13.439Z",
-      "last_verified": "2026-12-24T16:18:59.953Z",
-      "discovery_count": 1710,
+      "last_seen": "2026-12-24T21:22:18.464Z",
+      "last_verified": "2026-12-24T21:21:59.945Z",
+      "discovery_count": 1790,
       "status": "discovered_pending_review",
       "registration_note": "Source découverte automatiquement ; vérifier la couverture, les limites, les conditions et les droits de réutilisation avant activation."
     },
@@ -928,9 +943,9 @@
         "URL copiée d'une fiche existante; ne constitue pas une validation indépendante."
       ],
       "first_seen": "2026-12-24T14:02:26.084Z",
-      "last_seen": "2026-12-24T18:35:13.439Z",
-      "last_verified": "2026-12-24T17:19:39.799Z",
-      "discovery_count": 1350,
+      "last_seen": "2026-12-24T21:22:18.464Z",
+      "last_verified": "2026-12-24T21:20:20.213Z",
+      "discovery_count": 1404,
       "status": "active",
       "registration_note": "Source déjà répertoriée ; points d'accès et usages observés mis à jour automatiquement."
     },
@@ -1171,9 +1186,9 @@
         "espn-basketball-401910188"
       ],
       "first_seen": "2026-12-24T04:27:23.851Z",
-      "last_seen": "2026-12-24T18:35:13.439Z",
-      "last_verified": "2026-12-24T18:34:59.450Z",
-      "discovery_count": 99944,
+      "last_seen": "2026-12-24T21:22:18.464Z",
+      "last_verified": "2026-12-24T21:21:56.338Z",
+      "discovery_count": 102073,
       "status": "discovered_pending_review",
       "registration_note": "Source découverte automatiquement ; vérifier la couverture, les limites, les conditions et les droits de réutilisation avant activation.",
       "discovered_by": [],
@@ -1234,9 +1249,9 @@
         "espn-401884691"
       ],
       "first_seen": "2026-12-24T04:27:23.851Z",
-      "last_seen": "2026-12-24T18:35:13.439Z",
-      "last_verified": "2026-12-24T17:22:31.329Z",
-      "discovery_count": 3764,
+      "last_seen": "2026-12-24T21:22:18.464Z",
+      "last_verified": "2026-12-24T21:21:19.199Z",
+      "discovery_count": 3901,
       "status": "active",
       "registration_note": "Source déjà répertoriée ; points d'accès et usages observés mis à jour automatiquement.",
       "discovered_by": [
@@ -1247,12 +1262,12 @@
       ]
     }
   ],
-  "updated_at": "2026-12-24T18:35:13.439Z",
+  "updated_at": "2026-12-24T21:22:18.464Z",
   "discovery_summary": {
     "domains_catalogued": 8,
     "newly_discovered_pending_review": 3,
-    "observed_this_run": 7,
-    "source_observations_processed": 12000,
-    "match_records_scanned": 1987
+    "observed_this_run": 8,
+    "source_observations_processed": 12001,
+    "match_records_scanned": 2136
   }
 }
