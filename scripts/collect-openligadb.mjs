@@ -8,9 +8,35 @@ const supportedSports = new Map([
   [13, "basketball"]
 ]);
 const excludedName = /test|dummy|spende|private|tipp|meine liga|selbsteinschaetzung/i;
-const MAX_LEAGUE_REQUESTS = 48;
+const MAX_LEAGUE_REQUESTS = 12;
 const REQUEST_SPACING_MS = 1100;
+const COLLECTION_SLOT_MS = 4 * 60 * 60 * 1000;
+const collectionSlot = Math.floor(now.getTime() / COLLECTION_SLOT_MS);
+const statusPath = "data/openligadb-status.json";
 const sleep = ms => new Promise(resolve => setTimeout(resolve, ms));
+
+let previousStatus = {};
+try { previousStatus = JSON.parse(await fs.readFile(statusPath, "utf8")); } catch {}
+if (previousStatus.blocked_until_manual_review) {
+  console.log("OpenLigaDB blocked until quota/access conditions are manually re-verified.");
+  process.exit(0);
+}
+if (previousStatus.last_attempt_slot === collectionSlot) {
+  console.log("OpenLigaDB skipped: this four-hour collection slot has already used its request budget.");
+  process.exit(0);
+}
+let runStatus = {
+  schema_version: 1,
+  provider: "OpenLigaDB",
+  last_attempt_slot: collectionSlot,
+  last_attempt_at: now.toISOString(),
+  state: "request_started",
+  requests_made: 0,
+  matches_retrieved: 0,
+  blocked_until_manual_review: false
+};
+await fs.mkdir("data", { recursive: true });
+await fs.writeFile(statusPath, JSON.stringify(runStatus, null, 2) + "\n");
 
 async function getJson(path) {
   const response = await fetch(`${API}${path}`, {
@@ -25,7 +51,24 @@ async function getJson(path) {
   return response.json();
 }
 
-const catalogue = await getJson("/getavailableleagues");
+let catalogue;
+try {
+  catalogue = await getJson("/getavailableleagues");
+  runStatus.requests_made = 1;
+} catch (error) {
+  if (/HTTP 429/.test(String(error))) {
+    runStatus.blocked_until_manual_review = true;
+    runStatus.block_reason = "quota_or_rate_limit";
+    runStatus.http_status = 429;
+    runStatus.state = "blocked_until_manual_review";
+  } else {
+    runStatus.state = "skipped_for_this_cycle";
+    runStatus.error = String(error).slice(0, 240);
+  }
+  await fs.writeFile(statusPath, JSON.stringify(runStatus, null, 2) + "\n");
+  console.warn("OpenLigaDB skipped safely:", String(error).slice(0, 180));
+  process.exit(0);
+}
 if (!Array.isArray(catalogue)) throw new Error("OpenLigaDB league catalogue is not an array");
 
 const selected = new Map();
@@ -48,9 +91,13 @@ for (const league of catalogue) {
   });
 }
 
-const targets = [...selected.values()]
-  .sort((a, b) => a.sport.localeCompare(b.sport) || a.leagueName.localeCompare(b.leagueName))
-  .slice(0, MAX_LEAGUE_REQUESTS);
+const allTargets = [...selected.values()]
+  .sort((a, b) => a.sport.localeCompare(b.sport) || a.leagueName.localeCompare(b.leagueName));
+const cycleOffset = allTargets.length
+  ? (collectionSlot * MAX_LEAGUE_REQUESTS) % allTargets.length
+  : 0;
+const rotatedTargets = allTargets.slice(cycleOffset).concat(allTargets.slice(0, cycleOffset));
+const targets = rotatedTargets.slice(0, MAX_LEAGUE_REQUESTS);
 
 const collected = [];
 const failures = [];
@@ -112,6 +159,12 @@ for (const [index, league] of targets.entries()) {
     }
   } catch (error) {
     failures.push({ league: league.leagueName, shortcut: league.leagueShortcut, season: league.leagueSeason, error: String(error) });
+    if (/HTTP 429/.test(String(error))) {
+      runStatus.blocked_until_manual_review = true;
+      runStatus.block_reason = "quota_or_rate_limit";
+      runStatus.http_status = 429;
+      runStatus.state = "blocked_until_manual_review";
+    }
     console.warn(`OpenLigaDB skipped ${league.leagueName}: ${error}`);
     break; // One failed request disables this API for the rest of the current cycle.
   }
@@ -127,13 +180,26 @@ const snapshot = {
   supported_catalogue_count: catalogue.filter(item => supportedSports.has(Number(item.sport?.sportId))).length,
   selected_competitions: targets,
   requests_made: requestsMade,
-  request_limit_per_run: MAX_LEAGUE_REQUESTS,
+  competition_limit_per_run: MAX_LEAGUE_REQUESTS,
+  total_request_limit_per_run: targets.length + 1,
+  collection_slot: collectionSlot,
+  rotation_offset: cycleOffset,
   matches_count: collected.length,
   matches: collected,
   failures
 };
 await fs.mkdir("data", { recursive: true });
 await fs.writeFile("data/openligadb-data.json", JSON.stringify(snapshot, null, 2) + "\n");
+runStatus = {
+  ...runStatus,
+  state: runStatus.blocked_until_manual_review ? "blocked_until_manual_review" : "completed",
+  requests_made: requestsMade,
+  competitions_selected: targets.length,
+  matches_retrieved: collected.length,
+  failures: failures.length,
+  completed_at: new Date().toISOString()
+};
+await fs.writeFile(statusPath, JSON.stringify(runStatus, null, 2) + "\n");
 
 let current = { matches: [] };
 try { current = JSON.parse(await fs.readFile("data/matches.json", "utf8")); } catch {}

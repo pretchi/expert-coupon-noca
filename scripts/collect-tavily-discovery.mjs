@@ -112,7 +112,7 @@ try {
         "world.rugby", "fiba.basketball", "nba.com", "icc-cricket.com"
       ]
     }),
-    signal: AbortSignal.timeout(30000)
+    signal: AbortSignal.timeout(8000)
   });
   status.requests_made = 1;
   if (!response.ok) throw new Error(`Tavily HTTP ${response.status}`);
