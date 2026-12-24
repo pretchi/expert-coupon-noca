@@ -43,7 +43,6 @@ await fs.writeFile(registryPath, JSON.stringify(registry, null, 2) + "\n");
 let inbox = { schema_version: 1, observations: [] };
 try { inbox = JSON.parse(await fs.readFile(observationsPath, "utf8")); } catch {}
 if (!Array.isArray(inbox.observations)) inbox.observations = [];
-inbox.observations = inbox.observations.filter(item => item.discovered_by !== "tavily-fixture-discovery");
 
 if (!key) {
   status.note = "Secret absent; étape facultative ignorée sans appel externe.";
