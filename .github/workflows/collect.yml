@@ -2,13 +2,8 @@ name: Collect sports fixtures
 
 on:
   schedule:
-    - cron: "17 */6 * * *"
+    - cron: "17 3 * * 1"
   workflow_dispatch:
-  push:
-    branches: [main]
-    paths:
-      - "scripts/collect.mjs"
-      - ".github/workflows/collect.yml"
 
 permissions:
   contents: write
@@ -21,11 +16,13 @@ jobs:
   collect:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - name: Checkout latest main
+        uses: actions/checkout@v4
         with:
           ref: main
           fetch-depth: 0
-      - uses: actions/setup-node@v4
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
         with:
           node-version: 22
       - name: Collect public fixtures
@@ -41,14 +38,10 @@ jobs:
             echo "Calendar unchanged."
             exit 0
           fi
-          git commit -m "Update sports fixtures"
-
-          # A human or another workflow may update main while collection runs.
-          # Rebase the generated calendar commit onto the latest main before pushing.
+          git commit -m "Weekly update sports fixtures"
           for attempt in 1 2 3; do
             git fetch origin main
             if ! git rebase origin/main; then
-              # Keep the freshly collected calendar when the same JSON changed upstream.
               if git status --short | grep -q 'data/matches.json'; then
                 git checkout --theirs -- data/matches.json
                 git add data/matches.json
@@ -59,10 +52,10 @@ jobs:
               fi
             fi
             if git push origin HEAD:main; then
-              echo "Calendar committed and pushed."
+              echo "Weekly calendar committed and pushed."
               exit 0
             fi
-            echo "Push race on attempt $attempt; retrying against latest main."
+            echo "Push race on attempt $attempt; retrying."
           done
           echo "Could not push calendar after 3 attempts."
           exit 1
