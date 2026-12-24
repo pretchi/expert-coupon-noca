@@ -8,13 +8,14 @@ const sports = ["football", "basketball", "tennis", "cricket"];
 const promptCatalog = JSON.parse(await fs.readFile("config/agent-prompts.json", "utf8"));
 const messages = [];
 const reports = [];
-const DEEP_REVIEW_LIMIT = 30;
+const DEEP_REVIEW_LIMIT = 100;
 const DEEP_REVIEW_WINDOW_HOURS = 24 * 7;
+// Toutes les rencontres des 7 prochains jours sont retenues, sans couper à 30.
+// L'ordre reste strictement chronologique pour traiter le prochain coup d'envoi d'abord.
 const priorityQueue = matches
   .map(match => ({ match, kickoff: Date.parse(match.date) }))
   .filter(item => Number.isFinite(item.kickoff) && item.kickoff >= now.getTime() && item.kickoff <= now.getTime() + DEEP_REVIEW_WINDOW_HOURS * 60 * 60 * 1000)
-  .sort((a, b) => a.kickoff - b.kickoff)
-  .slice(0, DEEP_REVIEW_LIMIT);
+  .sort((a, b) => a.kickoff - b.kickoff);
 const priorityById = new Map(priorityQueue.map((item, index) => [String(item.match.id), {
   rank: index + 1,
   hours_until_kickoff: Math.round((item.kickoff - now.getTime()) / 3600000 * 10) / 10
@@ -126,7 +127,7 @@ for (const sport of sports) {
     };
     reports.push(finding);
     addMessage(agent, "verification-agent", "light_screening", match.id,
-      `Pré-contrôle structurel uniquement (pas une analyse sportive approfondie). État : ${state}. Éléments à documenter : ${missingEvidence.length ? missingEvidence.join("; ") : "aucun champ critique détecté"}. ${priorityById.has(String(match.id)) ? "Une mission approfondie est affectée dans la file du coordinateur." : "Hors file des 30 analyses prioritaires."}`);
+      `Pré-contrôle structurel uniquement (pas une analyse sportive approfondie). État : ${state}. Éléments à documenter : ${missingEvidence.length ? missingEvidence.join("; ") : "aucun champ critique détecté"}. ${priorityById.has(String(match.id)) ? "Une mission approfondie est affectée dans la file du coordinateur." : "Hors fenêtre des 7 prochains jours."}`);
   }
   addMessage(agent, "central-coordinator", "sport_summary", null,
     `Contrôle léger : ${reviewed} rencontres. Fiches nécessitant des données sportives supplémentaires : ${needsData}. Les analyses approfondies sont réservées aux ${priorityQueue.length} rencontres les plus proches, dans une fenêtre de 7 jours.`);
@@ -168,7 +169,7 @@ const decisions = {
   queued_deep_review_tasks: taskQueue.filter(task => task.status === "queued").length,
   completed_deep_review_tasks: taskQueue.filter(task => task.status === "completed").length,
   deep_review_queue_size: priorityQueue.length,
-  deep_review_limit: DEEP_REVIEW_LIMIT,
+  deep_review_limit: priorityQueue.length,
   deep_review_window_hours: DEEP_REVIEW_WINDOW_HOURS,
   rule: "Aucune recommandation de pari n'est publiée par le coordinateur sans statistiques sportives vérifiées, comparables et suffisamment récentes."
 };
@@ -187,7 +188,7 @@ const board = {
   task_queue: taskQueue,
   orchestration: {
     brain: "central-coordinator",
-    policy: "Priorité au prochain coup d'envoi dans les 7 jours, maximum 30 rencontres.",
+    policy: "Priorité au prochain coup d'envoi dans les 7 jours, toutes les rencontres des 7 prochains jours, classées par coup d'envoi.",
     pipeline: ["spécialiste du sport : collecte", "form-analyst : forme récente", "statistics-analyst : comparaison statistique", "team-news-verifier : actualités et compositions", "verification-agent : contrôle des preuves", "central-coordinator : décision finale"],
     queued_tasks: taskQueue.filter(task => task.status === "queued").length,
     completed_tasks: taskQueue.filter(task => task.status === "completed").length,
