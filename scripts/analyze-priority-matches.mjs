@@ -122,13 +122,33 @@ function summarize(results) {
   const losses = results.filter(item => item.result === "L").length;
   const goalsFor = results.reduce((sum, item) => sum + item.goals_for, 0);
   const goalsAgainst = results.reduce((sum, item) => sum + item.goals_against, 0);
+  const scored = results.filter(item => item.goals_for > 0).length;
+  const cleanSheets = results.filter(item => item.goals_against === 0).length;
+  const bothScored = results.filter(item => item.goals_for > 0 && item.goals_against > 0).length;
+  const points = wins * 3 + draws;
+  let streak = "";
+  if (results.length) {
+    const latest = results[0].result;
+    let count = 0;
+    for (const item of results) { if (item.result !== latest) break; count++; }
+    streak = latest + count;
+  }
   return {
     sample_size: played, wins, draws, losses,
+    win_rate: played ? Number((wins / played * 100).toFixed(1)) : null,
+    points, points_per_match: played ? Number((points / played).toFixed(2)) : null,
     goals_for: goalsFor, goals_against: goalsAgainst,
     goal_difference: goalsFor - goalsAgainst,
     average_goals_for: played ? Number((goalsFor / played).toFixed(2)) : null,
     average_goals_against: played ? Number((goalsAgainst / played).toFixed(2)) : null,
-    form: results.map(item => item.result).join("")
+    scoring_rate: played ? Number((scored / played * 100).toFixed(1)) : null,
+    clean_sheets: cleanSheets,
+    clean_sheet_rate: played ? Number((cleanSheets / played * 100).toFixed(1)) : null,
+    both_teams_scored: bothScored,
+    both_teams_scored_rate: played ? Number((bothScored / played * 100).toFixed(1)) : null,
+    unbeaten: wins + draws,
+    form: results.map(item => item.result).join(""),
+    current_streak: streak
   };
 }
 
@@ -147,7 +167,7 @@ for (const match of matches) {
     scope: "10 derniers matchs terminés disponibles par équipe, toutes compétitions ESPN",
     home: summarize(homeResults),
     away: summarize(awayResults),
-    comparison_status: homeResults.length && awayResults.length ? "partial_evidence" : "insufficient_sample",
+    comparison_status: homeResults.length >= 10 && awayResults.length >= 10 ? "recent_form_complete" : (homeResults.length && awayResults.length ? "partial_evidence" : "insufficient_sample"),
     source: "ESPN",
     source_url: "https://site.api.espn.com/apis/site/v2/sports/soccer/all/teams/",
     verified_at: retrievedAt
@@ -160,6 +180,21 @@ for (const match of matches) {
     errors: [homeId && !homeResults.length ? `Aucun résultat récent exploitable pour ${match.home}` : null,
       awayId && !awayResults.length ? `Aucun résultat récent exploitable pour ${match.away}` : null].filter(Boolean)
   };
+  match.analysis = {
+    generated_at: retrievedAt,
+    coverage: homeResults.length >= 10 && awayResults.length >= 10 ? "complete_recent_form" : "partial",
+    comparison: {
+      home_win_rate: summarize(homeResults).win_rate,
+      away_win_rate: summarize(awayResults).win_rate,
+      home_average_goals: summarize(homeResults).average_goals_for,
+      away_average_goals: summarize(awayResults).average_goals_for,
+      home_average_conceded: summarize(homeResults).average_goals_against,
+      away_average_conceded: summarize(awayResults).average_goals_against,
+      home_clean_sheets: summarize(homeResults).clean_sheets,
+      away_clean_sheets: summarize(awayResults).clean_sheets
+    },
+    note: "Comparaison descriptive des 10 derniers résultats disponibles. Ce n'est pas une prédiction."
+  };
   if (homeResults.length || awayResults.length) enriched++;
 }
 
@@ -170,6 +205,8 @@ await fs.writeFile(matchesFile, JSON.stringify({
   analysis_collection: {
     provider: "ESPN public team schedules",
     selected_matches: selected.length,
+    analysis_window_days: 7,
+    selection_policy: "Toutes les rencontres des 7 prochains jours, par ordre de coup d'envoi",
     enriched_matches: enriched,
     teams_requested: teamIds.size,
     team_schedule_errors: errors,
