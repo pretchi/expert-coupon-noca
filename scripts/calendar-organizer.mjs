@@ -15,7 +15,7 @@ function sourceEvidence(match) {
   const domains = [...new Set(records.map(record => {
     try {
       const host = new URL(record.source_url || record.url || "").hostname.toLowerCase().replace(/^www\./, "");
-      return /(^|\\.)espn\\./.test(host) ? "espn.com" : host;
+      return /(^|\.)espn\./.test(host) ? "espn.com" : host;
     }
     catch { return null; }
   }).filter(Boolean))];
