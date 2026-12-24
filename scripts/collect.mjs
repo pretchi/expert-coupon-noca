@@ -1,10 +1,10 @@
 import fs from "node:fs/promises";
 
 const leagues = [
-  { id: "4328", label: "English Premier League" },
-  { id: "4367", label: "Basketball league (source classification required)" },
-  { id: "4424", label: "League 4424 (source classification required)" },
-  { id: "4464", label: "League 4464 (source classification required)" }
+  { id: "4328", label: "English Premier League", expectedSport: "football" },
+  { id: "4367", label: "NBA", expectedSport: "basketball" },
+  { id: "4460", label: "Indian Premier League", expectedSport: "cricket" },
+  { id: "4464", label: "ATP World Tour", expectedSport: "tennis" }
 ];
 const api = "https://www.thesportsdb.com/api/v1/json/123";
 const allowedSports = new Set(["football", "basketball", "cricket", "tennis"]);
@@ -21,29 +21,34 @@ const skipped = [];
 
 function parseEventDate(event) {
   if (event.strTimestamp) {
-    const timestamp = String(event.strTimestamp);
-    const parsed = new Date(timestamp);
+    const parsed = new Date(String(event.strTimestamp));
     if (Number.isFinite(parsed.getTime())) return parsed;
-    const numeric = Number(timestamp);
-    if (Number.isFinite(numeric)) return new Date(numeric < 1e12 ? numeric * 1000 : numeric);
   }
   if (event.dateEvent && event.strTime) {
-    const time = String(event.strTime).replace(/Z$/i, "");
-    const parsed = new Date(`${event.dateEvent}T${time}Z`);
+    const parsed = new Date(`${event.dateEvent}T${String(event.strTime).replace(/Z$/i, "")}Z`);
     if (Number.isFinite(parsed.getTime())) return parsed;
   }
   return new Date(event.dateEvent || "");
 }
 
-function eventToMatch(event) {
+function eventToMatch(event, league) {
   const sourceSport = String(event.strSport || "").trim().toLowerCase();
   const sport = sportAliases.get(sourceSport);
-  if (!sport || !allowedSports.has(sport)) {
-    skipped.push({ id: event.idEvent || null, source_sport: event.strSport || null, reason: "Unsupported or missing source sport" });
+  if (!sport || !allowedSports.has(sport) || sport !== league.expectedSport) {
+    skipped.push({
+      id: event.idEvent || null,
+      competition: event.strLeague || league.label,
+      source_sport: event.strSport || null,
+      expected_sport: league.expectedSport,
+      reason: "Sport missing, unsupported, or inconsistent with configured league"
+    });
     return null;
   }
   const date = parseEventDate(event);
-  if (!event.strHomeTeam || !event.strAwayTeam || !Number.isFinite(date.getTime())) return null;
+  if (!event.strHomeTeam || !event.strAwayTeam || !Number.isFinite(date.getTime()) || !event.idEvent) {
+    skipped.push({ id: event.idEvent || null, competition: league.label, reason: "Missing event ID, teams, or valid date" });
+    return null;
+  }
   const statusText = String(event.strStatus || "").toLowerCase();
   const status = /live|in.?progress|1st|2nd|quarter|inning/.test(statusText) ? "live"
     : /finished|final|full.?time|match.?finished/.test(statusText) ? "finished"
@@ -54,7 +59,7 @@ function eventToMatch(event) {
     home: event.strHomeTeam,
     away: event.strAwayTeam,
     date: date.toISOString(),
-    competition: event.strLeague || null,
+    competition: event.strLeague || league.label,
     status,
     venue: event.strVenue || null,
     source: "TheSportsDB",
@@ -66,17 +71,25 @@ function eventToMatch(event) {
 for (const league of leagues) {
   try {
     const response = await fetch(`${api}/eventsnextleague.php?id=${league.id}`, {
-      headers: { accept: "application/json" }
+      headers: { accept: "application/json" },
+      signal: AbortSignal.timeout(15000)
     });
     if (!response.ok) throw new Error(`HTTP ${response.status}`);
     const payload = await response.json();
-    for (const event of payload.events || []) {
-      const match = eventToMatch(event);
+    if (!Array.isArray(payload.events)) {
+      if (payload.events == null) {
+        console.log(`No upcoming events returned for ${league.label}`);
+        continue;
+      }
+      throw new Error("Unexpected events payload");
+    }
+    for (const event of payload.events) {
+      const match = eventToMatch(event, league);
       if (match) all.push(match);
     }
   } catch (error) {
     errors.push({ league: league.label, leagueId: league.id, message: String(error) });
-    console.error(`Source error ${league.id}: ${error}`);
+    console.error(`Source error ${league.id} (${league.label}): ${error}`);
   }
 }
 
@@ -88,10 +101,11 @@ await fs.writeFile("data/matches.json", JSON.stringify({
   matches,
   count: matches.length,
   sports_covered: [...new Set(matches.map(match => match.sport))],
+  competitions_checked: leagues.map(({ id, label, expectedSport }) => ({ id, label, sport: expectedSport })),
   sources: ["TheSportsDB"],
   generated_at: new Date().toISOString(),
   errors,
   skipped_events: skipped,
-  coverage_note: "Le sport est déterminé par le champ strSport de la source. Les événements sans sport reconnu sont exclus pour éviter toute mauvaise classification."
+  coverage_note: "Chaque rencontre doit avoir un sport source reconnu et correspondre au sport attendu de sa compétition. Les événements incohérents ou incomplets sont exclus."
 }, null, 2) + "\n");
-console.log(`Wrote ${matches.length} verified fixtures; source errors: ${errors.length}; skipped: ${skipped.length}`);
+console.log(`Wrote ${matches.length} verified fixtures across ${new Set(matches.map(m => m.sport)).size} sports; source errors: ${errors.length}; skipped: ${skipped.length}`);
