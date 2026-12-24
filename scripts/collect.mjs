@@ -1,7 +1,6 @@
 import fs from "node:fs/promises";
 
 const leagues = [
-  // Football: principales compétitions européennes
   { id: "4328", label: "English Premier League", expectedSport: "football" },
   { id: "4329", label: "English Championship", expectedSport: "football" },
   { id: "4330", label: "Scottish Premiership", expectedSport: "football" },
@@ -12,19 +11,7 @@ const leagues = [
   { id: "4337", label: "Dutch Eredivisie", expectedSport: "football" },
   { id: "4338", label: "Belgian Pro League", expectedSport: "football" },
   { id: "4480", label: "UEFA Champions League", expectedSport: "football" },
-  { id: "4481", label: "UEFA Europa League", expectedSport: "football" },
-  // Basketball: 4387 is the actual NBA league ID (4367 is not the NBA)
-  { id: "4387", label: "NBA", expectedSport: "basketball" },
-  { id: "4408", label: "Spanish Liga ACB", expectedSport: "basketball" },
-  { id: "4441", label: "German BBL", expectedSport: "basketball" },
-  { id: "4452", label: "Greek Basket League", expectedSport: "basketball" },
-  // Cricket
-  { id: "4460", label: "Indian Premier League", expectedSport: "cricket" },
-  { id: "4461", label: "Australian Big Bash League", expectedSport: "cricket" },
-  { id: "4462", label: "South African T20 Challenge", expectedSport: "cricket" },
-  { id: "4463", label: "English T20 Blast", expectedSport: "cricket" },
-  // Tennis
-  { id: "4464", label: "ATP World Tour", expectedSport: "tennis" }
+  { id: "4481", label: "UEFA Europa League", expectedSport: "football" }
 ];
 const api = "https://www.thesportsdb.com/api/v1/json/123";
 const allowedSports = new Set(["football", "basketball", "cricket", "tennis"]);
@@ -88,28 +75,50 @@ function eventToMatch(event, league) {
   };
 }
 
-for (const league of leagues) {
-  try {
-    const response = await fetch(`${api}/eventsnextleague.php?id=${league.id}`, {
-      headers: { accept: "application/json" },
-      signal: AbortSignal.timeout(15000)
-    });
-    if (!response.ok) throw new Error(`HTTP ${response.status}`);
-    const payload = await response.json();
-    if (!Array.isArray(payload.events)) {
-      if (payload.events == null) {
-        console.log(`No upcoming events returned for ${league.label}`);
+const sleep = ms => new Promise(resolve => setTimeout(resolve, ms));
+for (const [index, league] of leagues.entries()) {
+  // Space requests to respect the free source's rate limits.
+  if (index > 0) await sleep(2500);
+  let succeeded = false;
+  for (let attempt = 0; attempt < 4 && !succeeded; attempt++) {
+    try {
+      const response = await fetch(`${api}/eventsnextleague.php?id=${league.id}`, {
+        headers: { accept: "application/json" },
+        signal: AbortSignal.timeout(20000)
+      });
+      if (response.status === 429 || response.status >= 500) {
+        if (attempt < 3) {
+          const wait = Math.min(30000, 5000 * (2 ** attempt));
+          console.warn(`Temporary HTTP ${response.status} for ${league.label}; retrying in ${wait}ms`);
+          await sleep(wait);
+          continue;
+        }
+        throw new Error(`HTTP ${response.status} after retries`);
+      }
+      if (!response.ok) throw new Error(`HTTP ${response.status}`);
+      const payload = await response.json();
+      if (!Array.isArray(payload.events)) {
+        if (payload.events == null) {
+          console.log(`No upcoming events returned for ${league.label}`);
+          succeeded = true;
+          break;
+        }
+        throw new Error("Unexpected events payload");
+      }
+      for (const event of payload.events) {
+        const match = eventToMatch(event, league);
+        if (match) all.push(match);
+      }
+      succeeded = true;
+    } catch (error) {
+      if (attempt < 3 && /fetch failed|timeout|ECONNRESET/i.test(String(error))) {
+        await sleep(5000 * (2 ** attempt));
         continue;
       }
-      throw new Error("Unexpected events payload");
+      errors.push({ league: league.label, leagueId: league.id, message: String(error) });
+      console.error(`Source error ${league.id} (${league.label}): ${error}`);
+      break;
     }
-    for (const event of payload.events) {
-      const match = eventToMatch(event, league);
-      if (match) all.push(match);
-    }
-  } catch (error) {
-    errors.push({ league: league.label, leagueId: league.id, message: String(error) });
-    console.error(`Source error ${league.id} (${league.label}): ${error}`);
   }
 }
 
