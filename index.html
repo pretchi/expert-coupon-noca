@@ -67,15 +67,16 @@ dialog{border-radius:26px;background:linear-gradient(145deg,#172a42,#0f1c2e);box
 .dayheading strong{font-size:15px;text-transform:capitalize}.dayheading span{font-size:11px;color:var(--muted)}
 .matchtime{display:inline-flex;align-items:center;gap:5px;color:#8ff0c4;font-weight:850;font-variant-numeric:tabular-nums;background:#10382f;border:1px solid #286c5b;border-radius:8px;padding:5px 9px;white-space:nowrap}
 @media(max-width:650px){.dayheading{padding:10px 12px}.dayheading strong{font-size:14px}}
-/* Encadré compact des agents, rangé dans le coin droit */
-.agent-panel{max-width:440px;margin:10px 0 18px auto;padding:11px 14px;border-color:#2b5260;background:#0e1d2bcc}
+/* Fenêtre flottante des agents, fixée dans le coin inférieur droit */
+.agent-panel{position:fixed;right:18px;bottom:18px;z-index:50;width:min(390px,calc(100vw - 36px));max-width:none;margin:0;padding:11px 14px;border:1px solid #2b5260;border-radius:16px;background:#0e1d2bf2;box-shadow:0 16px 48px #0009;backdrop-filter:blur(14px)}
 .agent-panel summary{display:flex;align-items:center;justify-content:space-between;gap:10px;cursor:pointer;list-style:none}
 .agent-panel summary::-webkit-details-marker{display:none}
 .agent-panel summary:after{content:"＋";color:var(--green);font-weight:900}
 .agent-panel[open] summary:after{content:"－"}
 .agent-panel>p{margin:10px 0;font-size:12px}
-.agent-panel #agentMessages{font-size:11px;max-height:220px;overflow:auto}
-@media(max-width:650px){.agent-panel{max-width:none;margin:10px 0 16px}}
+.agent-panel #agentMessages{font-size:11px;max-height:min(38vh,260px);overflow:auto}
+.agent-panel[open]{max-height: min(65vh,480px);overflow:auto}
+@media(max-width:650px){.agent-panel{right:12px;bottom:12px;width:calc(100vw - 24px);padding:10px 12px}.agent-panel[open]{max-height:60vh}}
 </style></head>
 <body><main class="wrap">
 <header class="top"><div class="brand"><div class="logo">EC</div><div><h1>EXPERT COUPON</h1><p>Analyse sportive indépendante · Multi-sports</p></div></div><div class="status" id="connection">● Serveur non configuré</div></header>
