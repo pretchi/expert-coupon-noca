@@ -222,6 +222,7 @@ function renderAnalysisShelf(base){
   const count=t=>(t?.results||[]).length;
   const form=s=>s?.form?esc(s.form):'Données non collectées';
   const vnd=s=>[s?.wins??'—',s?.draws??'—',s?.losses??'—'].join(' / ');
+  const metrics=s=>s?.sample_size?('Moy. buts '+(s.average_goals_for??'—')+' · encaissés '+(s.average_goals_against??'—')+' · victoire '+(s.win_rate??'—')+'%'):'Statistiques en attente';
   const idx=base.indexOf(m);
   return '<article class="analysis-card"><div class="analysis-card-top"><span>'+esc(m.competition||m.sport)+'</span><b>'+esc(timeLabel(m.date))+'</b></div><h4>'+esc(m.home)+' <span>VS</span> '+esc(m.away)+'</h4><div class="analysis-form"><div><small>'+esc(m.home)+' · '+count(home)+' résultats</small><strong>'+form(hs)+'</strong><span>V/N/D : '+vnd(hs)+'</span></div><div><small>'+esc(m.away)+' · '+count(away)+' résultats</small><strong>'+form(as)+'</strong><span>V/N/D : '+vnd(as)+'</span></div></div><div class="analysis-card-bottom"><span class="analysis-status">● '+(count(home)&&count(away)?'Deux équipes documentées':'Données partielles')+'</span><button class="details" data-analysis-detail="'+idx+'">Ouvrir le dossier ↗</button></div></article>';
  }).join('');
@@ -385,7 +386,8 @@ async function loadTeamAnalysis(m){
    }).join('');
    const form=esc(summary.form||'—');
    const record=[summary.wins??0,summary.draws??0,summary.losses??0].join(' / ');
-   return '<div class="market" style="margin-top:10px"><strong>'+esc(team.team||'Équipe')+'</strong><p class="hint">Forme récente : '+form+' · V/N/D : '+record+' · Buts : '+(summary.goals_for??'—')+' pour, '+(summary.goals_against??'—')+' contre</p>'+(rows?'<ul style="margin:8px 0 0;padding-left:18px">'+rows+'</ul>':'<p class="hint">Aucun résultat terminé exploitable reçu pour cette équipe.</p>')+'</div>';
+   const extra='Moyenne buts '+(summary.average_goals_for??'—')+' · encaissés '+(summary.average_goals_against??'—')+' · taux victoire '+(summary.win_rate??'—')+'% · clean sheets '+(summary.clean_sheets??'—')+' · deux équipes marquent '+(summary.both_teams_scored??'—')+' · série '+esc(summary.current_streak||'—');
+   return '<div class="market" style="margin-top:10px"><strong>'+esc(team.team||'Équipe')+'</strong><p class="hint">Forme récente : '+form+' · V/N/D : '+record+' · Buts : '+(summary.goals_for??'—')+' pour, '+(summary.goals_against??'—')+' contre</p><p class="hint">'+extra+'</p>'+(rows?'<ul style="margin:8px 0 0;padding-left:18px">'+rows+'</ul>':'<p class="hint">Aucun résultat terminé exploitable reçu pour cette équipe.</p>')+'</div>';
   }).join('');
   const sourceLinks=collected.map(team=>team.results||[]).flat().map(item=>item.source_url).filter(Boolean);
   const sourceUrl=sourceLinks[0]||m.analysis_evidence?.home_schedule_url||m.analysis_evidence?.away_schedule_url||'https://www.espn.com/soccer/';
