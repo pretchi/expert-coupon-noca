@@ -7,6 +7,7 @@ on:
       - "scripts/collect.mjs"
       - "scripts/validate-data.mjs"
       - "data/source-registry.json"
+      - "scripts/update-source-registry.mjs"
       - ".github/workflows/collect.yml"
   schedule:
     - cron: "17 3 * * 1"
@@ -36,6 +37,8 @@ jobs:
         run: node scripts/collect.mjs
       - name: Validate merged sports data
         run: node scripts/validate-data.mjs
+      - name: Update the central source catalogue
+        run: node scripts/update-source-registry.mjs
       - name: Organize matches by Algerian local day and kickoff time
         run: node scripts/calendar-organizer.mjs
       - name: Validate organized calendar
@@ -46,7 +49,7 @@ jobs:
           set -euo pipefail
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add -f data/matches.json data/calendar.json
+          git add -f data/matches.json data/calendar.json data/source-registry.json
           if git diff --cached --quiet; then
             echo "Calendar unchanged."
             exit 0
