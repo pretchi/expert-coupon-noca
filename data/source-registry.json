@@ -200,6 +200,43 @@
   },
   "discovered_sources": [
     {
+      "id": "algerie-foot-fixtures",
+      "name": "Algerie-foot.com",
+      "domain": "algerie-foot.com",
+      "roles": [
+        "fixtures",
+        "match_or_team_information",
+        "match_status"
+      ],
+      "sports": [
+        "football"
+      ],
+      "competitions": [
+        "Algerian Ligue 1"
+      ],
+      "endpoint_patterns": [
+        "algerie-foot.com/fr/la-ligue-professionnelle-fixe-les-dates/"
+      ],
+      "example_urls": [
+        "https://algerie-foot.com/fr/la-ligue-professionnelle-fixe-les-dates/"
+      ],
+      "match_ids_sample": [
+        "2558953",
+        "lfp-alg-2026-12-26-crb-oa",
+        "lfp-alg-2026-12-29-crt-usma",
+        "lfp-alg-2026-12-29-mca-jss",
+        "lfp-alg-2026-12-30-crb-csc"
+      ],
+      "discovered_by": [],
+      "notes": [],
+      "first_seen": "2026-12-24T14:02:26.084Z",
+      "last_seen": "2026-12-24T14:02:26.084Z",
+      "last_verified": "2026-12-24T13:57:07.128Z",
+      "discovery_count": 10,
+      "status": "active",
+      "registration_note": "Source déjà répertoriée ; points d'accès et usages observés mis à jour automatiquement."
+    },
+    {
       "id": "espn-fixtures",
       "name": "ESPN public scoreboard",
       "domain": "espn.com",
@@ -207,11 +244,14 @@
         "fixtures",
         "fixtures_and_match_status",
         "match_status",
+        "team_schedules",
         "venue"
       ],
       "sports": [
         "basketball",
-        "football"
+        "cricket",
+        "football",
+        "tennis"
       ],
       "competitions": [
         "Belgian Pro League",
@@ -367,9 +407,9 @@
         "espn-401876346"
       ],
       "first_seen": "2026-12-24T04:27:23.851Z",
-      "last_seen": "2026-12-24T13:54:07.838Z",
-      "last_verified": "2026-12-24T13:51:27.148Z",
-      "discovery_count": 33800,
+      "last_seen": "2026-12-24T14:02:26.084Z",
+      "last_verified": "2026-12-24T14:02:24.764Z",
+      "discovery_count": 36841,
       "status": "active",
       "registration_note": "Source déjà répertoriée ; points d'accès et usages observés mis à jour automatiquement.",
       "discovered_by": [],
@@ -418,11 +458,48 @@
       "discovered_by": [],
       "notes": [],
       "first_seen": "2026-12-24T13:51:27.882Z",
-      "last_seen": "2026-12-24T13:54:07.838Z",
-      "last_verified": "2026-12-24T13:51:27.264Z",
-      "discovery_count": 54,
+      "last_seen": "2026-12-24T14:02:26.084Z",
+      "last_verified": "2026-12-24T14:02:25.093Z",
+      "discovery_count": 72,
       "status": "discovered_pending_review",
       "registration_note": "Source découverte automatiquement ; vérifier la couverture, les limites, les conditions et les droits de réutilisation avant activation."
+    },
+    {
+      "id": "mediafootdz-fixtures",
+      "name": "MediaFootDZ",
+      "domain": "mediafootdz.dz",
+      "roles": [
+        "fixtures",
+        "match_or_team_information",
+        "match_status"
+      ],
+      "sports": [
+        "football"
+      ],
+      "competitions": [
+        "Algerian Ligue 1"
+      ],
+      "endpoint_patterns": [
+        "mediafootdz.dz/ligue-1-mobilis-usma-mca-le-derby-algerois-officiellement-fixe-voici-le-programme-complet-des-matchs-en-retard/"
+      ],
+      "example_urls": [
+        "https://mediafootdz.dz/ligue-1-mobilis-usma-mca-le-derby-algerois-officiellement-fixe-voici-le-programme-complet-des-matchs-en-retard/"
+      ],
+      "match_ids_sample": [
+        "2558953",
+        "lfp-alg-2026-12-26-crb-oa",
+        "lfp-alg-2026-12-29-crt-usma",
+        "lfp-alg-2026-12-29-mca-jss",
+        "lfp-alg-2026-12-30-crb-csc"
+      ],
+      "discovered_by": [],
+      "notes": [],
+      "first_seen": "2026-12-24T14:02:26.084Z",
+      "last_seen": "2026-12-24T14:02:26.084Z",
+      "last_verified": "2026-12-24T13:57:07.128Z",
+      "discovery_count": 14,
+      "status": "active",
+      "registration_note": "Source déjà répertoriée ; points d'accès et usages observés mis à jour automatiquement."
     },
     {
       "id": "discovered-site-api-espn-com",
@@ -661,9 +738,9 @@
         "espn-basketball-401910191"
       ],
       "first_seen": "2026-12-24T04:27:23.851Z",
-      "last_seen": "2026-12-24T13:54:07.838Z",
-      "last_verified": "2026-12-24T13:53:29.788Z",
-      "discovery_count": 36966,
+      "last_seen": "2026-12-24T14:02:26.084Z",
+      "last_verified": "2026-12-24T14:02:18.348Z",
+      "discovery_count": 39033,
       "status": "discovered_pending_review",
       "registration_note": "Source découverte automatiquement ; vérifier la couverture, les limites, les conditions et les droits de réutilisation avant activation.",
       "discovered_by": [],
@@ -723,21 +800,21 @@
         "espn-401884691"
       ],
       "first_seen": "2026-12-24T04:27:23.851Z",
-      "last_seen": "2026-12-24T13:54:07.838Z",
-      "last_verified": "2026-12-24T13:50:43.194Z",
-      "discovery_count": 380,
+      "last_seen": "2026-12-24T14:02:26.084Z",
+      "last_verified": "2026-12-24T14:00:04.254Z",
+      "discovery_count": 411,
       "status": "active",
       "registration_note": "Source déjà répertoriée ; points d'accès et usages observés mis à jour automatiquement.",
       "discovered_by": [],
       "notes": []
     }
   ],
-  "updated_at": "2026-12-24T13:54:47.112Z",
+  "updated_at": "2026-12-24T14:02:26.084Z",
   "discovery_summary": {
-    "domains_catalogued": 4,
+    "domains_catalogued": 6,
     "newly_discovered_pending_review": 2,
-    "observed_this_run": 4,
+    "observed_this_run": 6,
     "source_observations_processed": 0,
-    "match_records_scanned": 1024
+    "match_records_scanned": 1028
   }
 }
