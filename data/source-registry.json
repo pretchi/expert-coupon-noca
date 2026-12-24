@@ -120,9 +120,13 @@
         "league_tables"
       ],
       "sports": [
-        "football"
+        "football",
+        "basketball",
+        "cricket"
       ],
-      "status": "ready_for_adapter_test",
+      "status": "integrated_pending_live_validation",
+      "mode": "scheduled_collector",
+      "schedule": "every 4 hours; current and previous season catalogue-backed collection",
       "api": "https://api.openligadb.de",
       "api_key_required": false,
       "data_license": "ODbL-1.0",
