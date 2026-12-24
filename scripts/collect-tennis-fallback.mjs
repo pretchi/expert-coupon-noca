@@ -5,6 +5,7 @@ const docs = "https://docs.livetennisapi.com/live-scores.html";
 const now = new Date();
 const horizon = new Date(now.getTime() + 365 * 24 * 60 * 60 * 1000);
 const generatedAt = now.toISOString();
+const day = generatedAt.slice(0, 10);
 const key = process.env.LIVE_TENNIS_API_KEY || "";
 const freeQuotaConfirmed = process.env.LIVE_TENNIS_FREE_QUOTA_CONFIRMED === "true";
 const statusPath = "data/tennis-source-status.json";
@@ -26,6 +27,8 @@ const status = {
   note: key ? "Only fixture fields are read; odds, markets and model fields are never requested." :
     "Fallback prepared but inactive: add the free-tier key as GitHub Actions secret LIVE_TENNIS_API_KEY."
 };
+let previousStatus = {};
+try { previousStatus = JSON.parse(await fs.readFile(statusPath, "utf8")); } catch {}
 
 let database = { matches: [] };
 try { database = JSON.parse(await fs.readFile(matchesPath, "utf8")); } catch {}
@@ -90,11 +93,23 @@ inbox.updated_at = generatedAt;
 await fs.writeFile(observationsPath, JSON.stringify(inbox, null, 2) + "\n");
 
 if (!key) {
-  await fs.writeFile(statusPath, JSON.stringify(status, null, 2) + "\n");
+  await fs.writeFile(statusPath, JSON.stringify({ ...status, ...previousStatus, generated_at: generatedAt, api_key_configured: false }, null, 2) + "\n");
   console.log("Tennis fallback registered. No LIVE_TENNIS_API_KEY secret; no external request made.");
   process.exit(0);
 }
 
+if (previousStatus.blocked_until_manual_review) {
+  status.blocked_until_manual_review = true;
+  status.block_reason = previousStatus.block_reason || "manual_review_required";
+  status.note = "Source désactivée après erreur de quota ou d'accès; vérification manuelle requise.";
+  await fs.writeFile(statusPath, JSON.stringify({ ...previousStatus, ...status }, null, 2) + "\n");
+  console.log("Live Tennis API blocked until free quota and access are manually re-verified.");
+  process.exit(0);
+}
+if (previousStatus.last_attempt_date === day) {
+  console.log("Live Tennis API skipped: daily request budget already used.");
+  process.exit(0);
+}
 if (!freeQuotaConfirmed) {
   status.state = "waiting_for_free_quota_confirmation";
   status.note = "Clé détectée, mais aucun appel envoyé : quota gratuit et absence de facturation au dépassement non confirmés.";
@@ -102,6 +117,10 @@ if (!freeQuotaConfirmed) {
   console.log("Live Tennis API skipped: free quota and no-billing condition are not confirmed.");
   process.exit(0);
 }
+
+status.last_attempt_date = day;
+status.state = "request_started";
+await fs.writeFile(statusPath, JSON.stringify(status, null, 2) + "\n");
 
 const tours = ["atp", "wta", "challenger", "itf", "juniors"];
 for (const tour of tours) {
@@ -111,9 +130,18 @@ for (const tour of tours) {
   try {
     const response = await fetch(url, {
       headers: { accept: "application/json", "X-API-Key": key, "User-Agent": "ExpertCoupon-free-fixture-collector/1.0" },
-      signal: AbortSignal.timeout(20000)
+      signal: AbortSignal.timeout(8000)
     });
-    if (!response.ok) {\n      if (response.status === 429 || response.status === 401 || response.status >= 500) {\n        status.provider_blocked_for_cycle = true;\n        status.provider_block_reason = response.status === 429 ? "quota_or_rate_limit" : response.status === 401 ? "authentication_failed" : "provider_error";\n      }\n      throw new Error("HTTP " + response.status);\n    }
+    if (!response.ok) {
+      if ([401, 402, 403, 429].includes(response.status)) {
+        status.blocked_until_manual_review = true;
+        status.block_reason = response.status === 429 || response.status === 402 ? "quota_or_billing_limit" : "authentication_or_access_error";
+      }
+      status.provider_blocked_for_cycle = true;
+      status.provider_block_reason = status.block_reason || "provider_error";
+      await fs.writeFile(statusPath, JSON.stringify(status, null, 2) + "\n");
+      throw new Error("HTTP " + response.status);
+    }
     const payload = await response.json();
     if (!Array.isArray(payload.data)) throw new Error("Unexpected fixtures payload");
     status.tours_checked.push({ tour, http_status: response.status, received: payload.data.length });
@@ -178,6 +206,7 @@ for (const tour of tours) {
     }
   } catch (error) {
     status.errors.push({ tour, message: String(error) });
+    if (status.blocked_until_manual_review) status.state = "blocked_until_manual_review";
     console.warn("Live Tennis API " + tour + " error: " + error);
     // Stop after the first provider error to avoid repeated quota-consuming calls.
     break;

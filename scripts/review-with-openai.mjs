@@ -13,6 +13,10 @@ const statusPath = "data/openai-review-status.json";
 const reportPath = "data/openai-review.json";
 let status = { schema_version: 1, last_attempt_date: null, last_success_date: null, state: "never_run" };
 try { status = { ...status, ...JSON.parse(await fs.readFile(statusPath, "utf8")) }; } catch {}
+if (status.blocked_until_manual_review) {
+  console.log("OpenAI review blocked until free quota and access are manually re-verified.");
+  process.exit(0);
+}
 if (!freeQuotaConfirmed) {
   status.state = "waiting_for_free_quota_confirmation";
   status.note = "Aucun appel envoyé : quota gratuit et absence de facturation au dépassement non confirmés.";
@@ -99,6 +103,10 @@ try {
     status.http_status = response.status;
     status.error = response.status === 429 ? "quota_or_rate_limit" :
       response.status === 401 ? "authentication_failed" : "provider_error";
+    if ([401, 402, 403, 429].includes(response.status)) {
+      status.blocked_until_manual_review = true;
+      status.block_reason = response.status === 429 || response.status === 402 ? "quota_or_billing_limit" : "authentication_or_access_error";
+    }
     await fs.writeFile(statusPath, JSON.stringify(status, null, 2) + "\n");
     console.log(`OpenAI review unavailable (HTTP ${response.status}); no retry today to protect quota.`);
     process.exit(0);

@@ -25,6 +25,10 @@ try {
     console.log("Grok review skipped: XAI_API_KEY is not configured.");
     process.exit(0);
   }
+  if (status.blocked_until_manual_review) {
+    console.log("Grok review blocked until free quota and access are manually re-verified.");
+    process.exit(0);
+  }
   if (!freeQuotaConfirmed) {
     status.state = "waiting_for_free_quota_confirmation";
     status.note = "No request sent: confirm in the xAI console that this key has a free allowance and that overages cannot be billed.";
@@ -119,6 +123,10 @@ try {
       status.http_status = response.status;
       status.error = response.status === 429 ? "quota_or_rate_limit" :
         response.status === 401 ? "authentication_failed" : "provider_error";
+      if ([401, 402, 403, 429].includes(response.status)) {
+        status.blocked_until_manual_review = true;
+        status.block_reason = response.status === 429 || response.status === 402 ? "quota_or_billing_limit" : "authentication_or_access_error";
+      }
       await saveStatus(status);
       console.log(`Grok review unavailable (HTTP ${response.status}); no retry today to protect quota.`);
       process.exit(0);

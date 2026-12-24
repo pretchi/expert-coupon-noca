@@ -68,6 +68,10 @@ for (const [index, league] of targets.entries()) {
       const rawDate = row.matchDateTimeUTC || row.matchDateTime;
       const date = new Date(rawDate || "");
       if (!row.matchID || !home || !away || !Number.isFinite(date.getTime())) continue;
+      const fixtureYear = date.getUTCFullYear();
+      const seasonYear = Number(league.leagueSeason);
+      // Exclude corrupt/test timestamps (e.g. 1970) without excluding cross-year seasons.
+      if (fixtureYear < 2000 || !Number.isInteger(seasonYear) || Math.abs(fixtureYear - seasonYear) > 1) continue;
       const finished = row.matchIsFinished === true;
       const status = finished ? "finished" : date.getTime() >= now.getTime() ? "upcoming" : "unknown";
       collected.push({
