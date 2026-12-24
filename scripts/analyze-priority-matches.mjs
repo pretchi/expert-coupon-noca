@@ -199,45 +199,80 @@ function blendedRate(venueRate, venueN, overallRate) {
   const weight = venueN / (venueN + 3);
   return venueRate * weight + overallRate * (1 - weight);
 }
+function recentAverage(results, field, count = 5) {
+  const rows = results.slice(0, count);
+  return rows.length ? rows.reduce((sum, row) => sum + Number(row[field] || 0), 0) / rows.length : null;
+}
 function buildPrediction(homeResults, awayResults) {
   const h = summarize(homeResults), a = summarize(awayResults);
   const enough = homeResults.length >= 5 && awayResults.length >= 5;
   if (!enough) return {
-    status: "insufficient_data", model: "Expert Coupon Poisson v1",
+    status: "insufficient_data", model: "Expert Coupon Poisson v2",
     sample: { home: homeResults.length, away: awayResults.length },
     message: "Pronostic suspendu : au moins 5 résultats vérifiés par équipe sont nécessaires."
   };
   const hs = h.venue_split.home, aa = a.venue_split.away;
-  const homeAttack = blendedRate(hs.average_goals_for, hs.sample_size, h.average_goals_for);
-  const awayDefence = blendedRate(hs.average_goals_against, hs.sample_size, h.average_goals_against);
-  const awayAttack = blendedRate(aa.average_goals_for, aa.sample_size, a.average_goals_for);
-  const homeDefence = blendedRate(aa.average_goals_against, aa.sample_size, a.average_goals_against);
-  const leagueMean = (h.average_total_goals + a.average_total_goals) / 2;
+  const blend = (venue, n, overall, recent) => {
+    const venueBlend = blendedRate(venue, n, overall);
+    if (!Number.isFinite(recent)) return venueBlend;
+    return venueBlend * 0.7 + recent * 0.3;
+  };
+  const homeAttack = blend(hs.average_goals_for, hs.sample_size, h.average_goals_for, recentAverage(homeResults,"goals_for"));
+  const awayDefence = blend(hs.average_goals_against, hs.sample_size, h.average_goals_against, recentAverage(homeResults,"goals_against"));
+  const awayAttack = blend(aa.average_goals_for, aa.sample_size, a.average_goals_for, recentAverage(awayResults,"goals_for"));
+  const homeDefence = blend(aa.average_goals_against, aa.sample_size, a.average_goals_against, recentAverage(awayResults,"goals_against"));
   const homeLambda = Math.max(0.15, Math.min(4.5, (homeAttack + awayDefence) / 2));
   const awayLambda = Math.max(0.15, Math.min(4.5, (awayAttack + homeDefence) / 2));
-  const hp = poisson(homeLambda, 10), ap = poisson(awayLambda, 10);
-  let homeWin = 0, draw = 0, awayWin = 0, over15 = 0, over25 = 0, over35 = 0, btts = 0, best = {p:-1,home:0,away:0};
+  const hp = poisson(homeLambda, 12), ap = poisson(awayLambda, 12);
+  let homeWin = 0, draw = 0, awayWin = 0, over15 = 0, over25 = 0, over35 = 0;
+  let under15 = 0, under25 = 0, under35 = 0, btts = 0, homeScores = 0, awayScores = 0;
+  let homeOver15 = 0, awayOver15 = 0, homeClean = 0, awayClean = 0;
+  const scores = [];
   for (let x = 0; x < hp.length; x++) for (let y = 0; y < ap.length; y++) {
     const p = hp[x] * ap[y], total = x + y;
     if (x > y) homeWin += p; else if (x === y) draw += p; else awayWin += p;
-    if (total >= 2) over15 += p;
-    if (total >= 3) over25 += p;
-    if (total >= 4) over35 += p;
+    if (total >= 2) over15 += p; else under15 += p;
+    if (total >= 3) over25 += p; else under25 += p;
+    if (total >= 4) over35 += p; else under35 += p;
     if (x > 0 && y > 0) btts += p;
-    if (p > best.p) best = {p,home:x,away:y};
+    if (x > 0) homeScores += p;
+    if (y > 0) awayScores += p;
+    if (x >= 2) homeOver15 += p;
+    if (y >= 2) awayOver15 += p;
+    if (x === 0) homeClean += p;
+    if (y === 0) awayClean += p;
+    scores.push({score:x+"-"+y, probability:p});
   }
+  scores.sort((a,b)=>b.probability-a.probability);
   const pct = n => Number((n * 100).toFixed(1));
   const venueSamples = hs.sample_size + aa.sample_size;
-  const confidence = homeResults.length >= 9 && awayResults.length >= 9 && venueSamples >= 6 ? "moyen" : "limité";
+  const confidence = homeResults.length >= 9 && awayResults.length >= 9 && venueSamples >= 7 ? "modérée" : "limitée";
+  const outcomes = [{key:"home_win",name:"Victoire domicile",value:homeWin},{key:"draw",name:"Match nul",value:draw},{key:"away_win",name:"Victoire extérieur",value:awayWin}].sort((x,y)=>y.value-x.value);
+  const recentHomePoints = h.last5.wins*3+h.last5.draws;
+  const recentAwayPoints = a.last5.wins*3+a.last5.draws;
   return {
-    status: "available", model: "Expert Coupon Poisson v1",
+    status: "available", model: "Expert Coupon Poisson v2",
     generated_at: retrievedAt,
     sample: { home: homeResults.length, away: awayResults.length, home_at_home: hs.sample_size, away_away: aa.sample_size },
     expected_goals: { home: Number(homeLambda.toFixed(2)), away: Number(awayLambda.toFixed(2)), total: Number((homeLambda + awayLambda).toFixed(2)) },
-    probabilities: { home_win: pct(homeWin), draw: pct(draw), away_win: pct(awayWin), over_1_5: pct(over15), over_2_5: pct(over25), over_3_5: pct(over35), both_teams_score: pct(btts) },
-    most_likely_score: best.home + "-" + best.away,
+    probabilities: {
+      home_win:pct(homeWin),draw:pct(draw),away_win:pct(awayWin),
+      over_1_5:pct(over15),over_2_5:pct(over25),over_3_5:pct(over35),
+      under_1_5:pct(under15),under_2_5:pct(under25),under_3_5:pct(under35),
+      both_teams_score:pct(btts),home_to_score:pct(homeScores),away_to_score:pct(awayScores),
+      home_over_1_5:pct(homeOver15),away_over_1_5:pct(awayOver15),
+      home_clean_sheet:pct(homeClean),away_clean_sheet:pct(awayClean),
+      home_or_draw:pct(homeWin+draw),draw_or_away:pct(draw+awayWin)
+    },
+    most_likely_score:scores[0].score,
+    top_scores:scores.slice(0,3).map(x=>({score:x.score,probability:pct(x.probability)})),
+    form_comparison:{
+      home:{last5:h.last5.form,points_last5:recentHomePoints,points_per_match_last5:Number((recentHomePoints/Math.max(1,h.last5.sample_size)).toFixed(2)),goals_for_last5:Number(recentAverage(homeResults,"goals_for").toFixed(2)),goals_against_last5:Number(recentAverage(homeResults,"goals_against").toFixed(2)),overall_win_rate:h.win_rate,home_venue_win_rate:hs.win_rate},
+      away:{last5:a.last5.form,points_last5:recentAwayPoints,points_per_match_last5:Number((recentAwayPoints/Math.max(1,a.last5.sample_size)).toFixed(2)),goals_for_last5:Number(recentAverage(awayResults,"goals_for").toFixed(2)),goals_against_last5:Number(recentAverage(awayResults,"goals_against").toFixed(2)),overall_win_rate:a.win_rate,away_venue_win_rate:aa.win_rate}
+    },
+    statistical_lean:{outcome:outcomes[0].key,probability:pct(outcomes[0].value),margin_vs_second:pct(outcomes[0].value-outcomes[1].value)},
     confidence,
-    note: "Estimation statistique Poisson basée sur les buts des résultats récents et les tendances domicile/extérieur. Ce n'est ni une certitude ni une garantie; absences, compositions et tirs/corners ne sont pas intégrés."
+    note:"Modèle Poisson enrichi : 10 résultats récents au maximum, pondération des 5 derniers et correction domicile/extérieur. Estimations indicatives non calibrées comme cotes réelles. Les compositions, blessures, suspensions, météo, tirs cadrés et corners ne sont pas intégrés."
   };
 }
 
