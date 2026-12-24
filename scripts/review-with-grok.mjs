@@ -1,6 +1,7 @@
 import fs from "node:fs/promises";
 
 const key = process.env.XAI_API_KEY || "";
+const freeQuotaConfirmed = process.env.XAI_FREE_QUOTA_CONFIRMED === "true";
 const statusPath = "data/grok-review-status.json";
 const reportPath = "data/grok-review.json";
 const now = new Date();
@@ -89,7 +90,7 @@ try {
         "content-type": "application/json"
       },
       body: JSON.stringify({
-        model: "grok-3-mini",
+        model: "grok-4.7",
         temperature: 0.1,
         max_tokens: 450,
         messages: [
@@ -123,7 +124,7 @@ try {
     await fs.writeFile(reportPath, JSON.stringify({
       generated_at: now.toISOString(),
       provider: "xAI Grok",
-      model: "grok-3-mini",
+      model: "grok-4.7",
       mode: "independent_secondary_critical_review_only",
       selected_matches: selected.map(match => String(match.id)),
       review: review.trim(),
