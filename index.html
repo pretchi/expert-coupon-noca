@@ -163,6 +163,16 @@ body:before{
 @media(max-width:420px){.dossier-results li{grid-template-columns:1fr auto;gap:4px}.dossier-results li b{grid-column:1}.dossier-results li strong{grid-column:2;grid-row:1}.dossier-results li em{grid-column:2;grid-row:2;text-align:right}}
 
 
+.prediction-panel{margin:12px 0;padding:13px;border:1px solid #3a5d83;border-radius:13px;background:linear-gradient(135deg,#102844,#0a1a2e)}
+.prediction-panel h5{margin:0 0 9px;color:#f4c64f;font-size:13px;letter-spacing:.04em}
+.prediction-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
+.prediction-grid div{padding:8px;background:#071629;border:1px solid #203e60;border-radius:9px}
+.prediction-grid small{display:block;color:#9eb4cf;font-size:10px}
+.prediction-grid b{display:block;margin-top:3px;font-size:15px;color:#f5f8ff}
+.prediction-note{margin:9px 0 0;color:#9eb4cf;font-size:10px;line-height:1.5}
+.prediction-score{font-size:19px!important;color:#68efad!important}
+.prediction-wait{color:#ffd27a;font-size:12px}
+@media(max-width:420px){.prediction-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 /* Correctif visibilité : analyses enrichies et dates explicites */
 .analysis-shelf{display:block!important;visibility:visible!important;opacity:1!important}
 .analysis-shelf-grid{display:block!important;width:100%}
@@ -191,7 +201,7 @@ body:before{
 <div class="notice">Les analyses sont informatives et ne garantissent aucun résultat. Les statistiques ne sont affichées que si elles sont fournies par une source vérifiable. Les cotes et promotions des bookmakers sont exclues des calculs.</div>
 <footer>EXPERT COUPON · Horaires Africa/Algiers · Données manquantes = aucune prédiction générée.<br><a href="./archive.html" style="color:var(--green)">Consulter les archives des rencontres</a><br><a href="https://sportscore.com/" rel="dofollow" style="color:#91a3ba">Powered by SportScore</a></footer>
 </main>
-<dialog id="modal"><button class="details close" id="close">✕ Fermer</button><div class="analysishead"><span class="eyebrow">DOSSIER MATCH</span><span class="statepill" id="analysisState">Diagnostic en cours</span></div><h3 id="modalTitle">Analyse de la rencontre</h3><p id="modalSub" class="hint"></p><div class="detailgrid" id="detailgrid"></div><section class="predictionbox"><h4>1. Diagnostic rapide</h4><div id="diagnostic" class="analysisnote"></div></section><section class="predictionbox"><h4>2. Marchés à examiner en priorité</h4><p class="hint">Ordre de vérification, pas une recommandation automatique. Un marché ne sera retenu qu’avec des statistiques récentes et concordantes.</p><div id="marketChoice"></div><div id="marketlist" class="marketlist"></div></section><section class="predictionbox"><h4>3. Forme récente et statistiques des équipes</h4><p class="hint">Recherche en direct des derniers résultats et confrontations via SportScore. Les chiffres ne sont affichés que si la source les fournit.</p><div id="liveAnalysis" class="analysisnote">Chargement des données sportives…</div></section><section class="predictionbox"><h4>4. Sources et avis externes</h4><p class="hint">Ouvrir les sources pour comparer les analyses. Une prédiction éditoriale reste un avis, pas une donnée officielle.</p><div id="sourcegroups"></div></section><p class="hint">Règle Expert Coupon : si les preuves sont insuffisantes ou contradictoires, la meilleure décision est de ne pas sélectionner ce match. Les cotes et promotions ne servent jamais au diagnostic.</p></dialog>
+<dialog id="modal"><button class="details close" id="close">✕ Fermer</button><div class="analysishead"><span class="eyebrow">DOSSIER MATCH</span><span class="statepill" id="analysisState">Diagnostic en cours</span></div><h3 id="modalTitle">Analyse de la rencontre</h3><p id="modalSub" class="hint"></p><div class="detailgrid" id="detailgrid"></div><section class="predictionbox"><h4>1. Pronostic statistique du match</h4><div id="predictionPanel"></div></section><section class="predictionbox"><h4>2. Diagnostic rapide</h4><div id="diagnostic" class="analysisnote"></div></section><section class="predictionbox"><h4>3. Marchés à examiner en priorité</h4><p class="hint">Ordre de vérification, pas une recommandation automatique. Un marché ne sera retenu qu’avec des statistiques récentes et concordantes.</p><div id="marketChoice"></div><div id="marketlist" class="marketlist"></div></section><section class="predictionbox"><h4>4. Forme récente et statistiques des équipes</h4><p class="hint">Recherche en direct des derniers résultats et confrontations via SportScore. Les chiffres ne sont affichés que si la source les fournit.</p><div id="liveAnalysis" class="analysisnote">Chargement des données sportives…</div></section><section class="predictionbox"><h4>5. Sources et avis externes</h4><p class="hint">Ouvrir les sources pour comparer les analyses. Une prédiction éditoriale reste un avis, pas une donnée officielle.</p><div id="sourcegroups"></div></section><p class="hint">Règle Expert Coupon : si les preuves sont insuffisantes ou contradictoires, la meilleure décision est de ne pas sélectionner ce match. Les cotes et promotions ne servent jamais au diagnostic.</p></dialog>
 <script>
 (()=>{'use strict';
 const API='./data/matches.json';let all=[],sport='all',status='all',selectedDay='all';
@@ -236,6 +246,16 @@ function dayShort(key){const [y,mo,d]=key.split('-').map(Number);return {weekday
 function timeLabel(value){return new Intl.DateTimeFormat('fr-FR',{hour:'2-digit',minute:'2-digit',timeZone:'Africa/Algiers'}).format(new Date(value));}
 function filtered(){return all.filter(m=>(sport==='all'||m.sport===sport)&&(status==='all'||m.status===status)).sort((a,b)=>Date.parse(a.date)-Date.parse(b.date));}
 function matchCard(m,i){return '<article class="match '+(priorityScore(m)>=4?'priority':'')+'"><div class="matchtop">'+competitionMarkup(m)+'<span>'+(priorityScore(m)>=4?'<b class="prioritytag">★ À ANALYSER D’ABORD</b>':'')+' <span class="statuslabel">'+esc(({upcoming:'À venir',live:'En direct',finished:'Terminée'})[m.status]||'Statut inconnu')+'</span></span></div><div class="teams">'+teamMarkup(m.home,m.home_country,m.home_flag,'home')+'<div class="vs">VS</div>'+teamMarkup(m.away,m.away_country,m.away_flag,'away')+'</div><div class="matchmeta"><span>📅 '+esc(new Intl.DateTimeFormat('fr-FR',{weekday:'long',day:'numeric',month:'long',year:'numeric',timeZone:'Africa/Algiers'}).format(new Date(m.date)))+'</span><span>📍 '+esc(m.venue||'Lieu non communiqué')+'</span><span>🌍 '+esc([m.home_country,m.away_country].filter(Boolean).join(' · ')||'Pays à confirmer')+'</span><span>Source : '+esc(m.source||'non précisée')+'</span></div><div class="matchbottom"><span class="matchtime">🕒 '+esc(timeLabel(m.date))+' · heure d’Algérie</span><button class="details" data-detail="'+i+'">Voir l’analyse ↗</button></div></article>';}
+function predictionMarkup(m){
+ const p=m?.prediction||{};
+ if(p.status!=='available'){
+  return '<section class="prediction-panel"><h5>PRONOSTIC DU MATCH</h5><div class="prediction-wait">En attente de données suffisantes · '+esc(p.sample?.home??0)+' résultats domicile/équipe et '+esc(p.sample?.away??0)+' résultats extérieur/équipe collectés.</div><p class="prediction-note">'+esc(p.message||'Le pronostic sera calculé après collecte des résultats vérifiés. Aucun résultat ne sera inventé.')+'</p></section>';
+ }
+ const v=p.probabilities||{},g=p.expected_goals||{},sample=p.sample||{};
+ const pct=x=>Number.isFinite(Number(x))?Number(x).toFixed(1)+'%':'—';
+ const val=x=>Number.isFinite(Number(x))?Number(x).toFixed(2):'—';
+ return '<section class="prediction-panel"><h5>PRONOSTIC STATISTIQUE · FIABILITÉ '+esc(p.confidence||'limitée').toUpperCase()+'</h5><div class="prediction-grid"><div><small>Victoire '+esc(m.home)+'</small><b>'+pct(v.home_win)+'</b></div><div><small>Match nul</small><b>'+pct(v.draw)+'</b></div><div><small>Victoire '+esc(m.away)+'</small><b>'+pct(v.away_win)+'</b></div><div><small>Buts attendus · '+esc(m.home)+'</small><b>'+val(g.home)+'</b></div><div><small>Buts attendus · '+esc(m.away)+'</small><b>'+val(g.away)+'</b></div><div><small>Score indicatif le plus probable</small><b class="prediction-score">'+esc(p.most_likely_score||'—')+'</b></div><div><small>Plus de 1,5 but</small><b>'+pct(v.over_1_5)+'</b></div><div><small>Plus de 2,5 buts</small><b>'+pct(v.over_2_5)+'</b></div><div><small>Plus de 3,5 buts</small><b>'+pct(v.over_3_5)+'</b></div><div><small>Les deux équipes marquent</small><b>'+pct(v.both_teams_score)+'</b></div></div><p class="prediction-note">Échantillon : '+esc(sample.home??0)+' résultats pour '+esc(m.home)+' · '+esc(sample.away??0)+' pour '+esc(m.away)+' · modèle '+esc(p.model||'statistique')+'. '+esc(p.note||'Estimation indicative, non garantie.')+'</p></section>';
+}
 function renderAnalysisShelf(base){
  const shelf=$('analysisCards');
  if(!shelf)return;
@@ -274,7 +294,7 @@ function renderAnalysisShelf(base){
    if(hc&&ac)both++;else if(hc||ac)partial++;
    const covered=(hc?1:0)+(ac?1:0);
    const statusText=covered===2?'Deux équipes documentées':covered===1?'Dossier partiel':'Collecte en attente';
-   html+='<article class="analysis-card dossier-card"><div class="analysis-card-top"><span>'+esc(m.competition||m.sport)+'</span><b>📅 '+esc(new Intl.DateTimeFormat('fr-FR',{day:'numeric',month:'long',year:'numeric',timeZone:'Africa/Algiers'}).format(new Date(m.date)))+' · '+esc(timeLabel(m.date))+'</b></div><h4>'+esc(m.home)+' <span>VS</span> '+esc(m.away)+'</h4><div class="dossier-status '+(covered===2?'complete':covered===1?'partial':'pending')+'">'+statusText+' · '+covered+'/2 équipes</div><div class="dossier-teams">'+teamPanel(home,m.statistics?.home,m.home)+teamPanel(away,m.statistics?.away,m.away)+'</div><div class="dossier-footer"><span>Source des résultats : '+esc(m.statistics?.source||home?.results?.[0]?.source||'non communiquée')+'</span><button class="details" data-analysis-detail="'+base.indexOf(m)+'">Diagnostic complet ↗</button></div></article>';
+   html+='<article class="analysis-card dossier-card"><div class="analysis-card-top"><span>'+esc(m.competition||m.sport)+'</span><b>📅 '+esc(new Intl.DateTimeFormat('fr-FR',{day:'numeric',month:'long',year:'numeric',timeZone:'Africa/Algiers'}).format(new Date(m.date)))+' · '+esc(timeLabel(m.date))+'</b></div><h4>'+esc(m.home)+' <span>VS</span> '+esc(m.away)+'</h4><div class="dossier-status '+(covered===2?'complete':covered===1?'partial':'pending')+'">'+statusText+' · '+covered+'/2 équipes</div><div class="dossier-teams">'+teamPanel(home,m.statistics?.home,m.home)+teamPanel(away,m.statistics?.away,m.away)+'</div>'+predictionMarkup(m)+'<div class="dossier-footer"><span>Source des résultats : '+esc(m.statistics?.source||home?.results?.[0]?.source||'non communiquée')+'</span><button class="details" data-analysis-detail="'+base.indexOf(m)+'">Diagnostic complet ↗</button></div></article>';
   }
   html+='</div>';
  }
@@ -291,6 +311,7 @@ $('analysisCards').querySelectorAll('[data-analysis-detail]').forEach(b=>b.addEv
 $('matches').querySelectorAll('[data-detail]').forEach(b=>b.addEventListener('click',()=>detail(base[+b.dataset.detail])));}
 function detail(m){
  const info=competitionInfo(m);
+ $('predictionPanel').innerHTML=predictionMarkup(m);
  $('modalTitle').textContent=m.home+' — '+m.away;
  $('modalSub').textContent=(m.competition||m.sport)+' · '+fmt(m.date);
  const hasStats=!!((m.statistics&&typeof m.statistics==='object'&&Object.keys(m.statistics).length)||m.home_record||m.away_record);
