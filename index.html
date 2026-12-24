@@ -427,7 +427,8 @@ let html='';for(const [key,items] of groups){const collapsed=collapsedDays.has(k
 $('matches').innerHTML=html||'<div class="empty"><strong>Aucune rencontre vérifiée</strong><p>Pas de résultat pour ces filtres. Actualisez ou choisissez un autre sport/statut.</p></div>';
 renderAnalysisShelf(base);
 $('analysisCards').querySelectorAll('[data-analysis-detail]').forEach(b=>b.addEventListener('click',()=>detail(base[+b.dataset.analysisDetail])));
-$('matches').querySelectorAll('[data-detail]').forEach(b=>b.addEventListener('click',e=>{e.stopPropagation();const card=b.closest('[data-compact-match]');detail(base[+b.dataset.detail],card);}));$('matches').querySelectorAll('[data-compact-match]').forEach(card=>{const open=()=>detail(base[+card.dataset.compactMatch],card);card.addEventListener('click',e=>{if(!e.target.closest('button'))open();});card.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();open();}});});}
+$('matches').querySelectorAll('[data-detail]').forEach(b=>b.addEventListener('click',e=>{e.stopPropagation();const card=b.closest('[data-compact-match]');toggleMatchDetails(base[+b.dataset.detail],card);}));$('matches').querySelectorAll('[data-compact-match]').forEach(card=>{const open=()=>toggleMatchDetails(base[+card.dataset.compactMatch],card);card.addEventListener('click',e=>{if(!e.target.closest('button'))open();});card.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();open();}});});}
+function toggleMatchDetails(m,card){const modal=$('modal');if(modal.open&&modal.parentElement===card){modal.close();modal.classList.remove('inline-details');delete card.dataset.expanded;document.body.appendChild(modal);return;}detail(m,card);}
 function detail(m,inlineCard=null){
  const info=competitionInfo(m);
  $('predictionPanel').innerHTML=predictionMarkup(m);
@@ -496,7 +497,7 @@ function detail(m,inlineCard=null){
   modal.setAttribute('open','');
   inlineCard.dataset.expanded='true';
   modal.scrollIntoView({behavior:'smooth',block:'nearest'});
- }else{modal.classList.remove('inline-details');modal.showModal();}
+ }else{if(modal.open)modal.close();modal.classList.remove('inline-details');if(!document.body.contains(modal))document.body.appendChild(modal);modal.showModal();}
  loadTeamAnalysis(m);
 }
 
