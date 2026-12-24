@@ -15,21 +15,25 @@ permissions:
 
 concurrency:
   group: sports-collector
-  cancel-in-progress: true
+  cancel-in-progress: false
 
 jobs:
   collect:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
       - uses: actions/setup-node@v4
         with:
           node-version: 22
       - name: Collect public fixtures
         run: node scripts/collect.mjs
-      - name: Commit updated calendar
+      - name: Commit updated calendar safely
+        shell: bash
         run: |
-          git status --short
+          set -euo pipefail
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add -f data/matches.json
@@ -38,4 +42,27 @@ jobs:
             exit 0
           fi
           git commit -m "Update sports fixtures"
-          git push
+
+          # A human or another workflow may update main while collection runs.
+          # Rebase the generated calendar commit onto the latest main before pushing.
+          for attempt in 1 2 3; do
+            git fetch origin main
+            if ! git rebase origin/main; then
+              # Keep the freshly collected calendar when the same JSON changed upstream.
+              if git status --short | grep -q 'data/matches.json'; then
+                git checkout --theirs -- data/matches.json
+                git add data/matches.json
+                GIT_EDITOR=true git rebase --continue
+              else
+                git rebase --abort
+                exit 1
+              fi
+            fi
+            if git push origin HEAD:main; then
+              echo "Calendar committed and pushed."
+              exit 0
+            fi
+            echo "Push race on attempt $attempt; retrying against latest main."
+          done
+          echo "Could not push calendar after 3 attempts."
+          exit 1
