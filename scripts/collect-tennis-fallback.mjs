@@ -51,6 +51,21 @@ if (!registry.candidate_sources.some(item => item.id === "livetennisapi-fixtures
     admission: "Activate only after a free key is added and a real response is validated."
   });
 }
+const calendarReferences = [
+  { id: "atp-official-calendar", name: "ATP Tour official calendar", domain: "atptour.com", url: "https://www.atptour.com/en/tournaments", status: "calendar_reference_only", role: ["tournament_calendar"], condition: "Official tournament dates and levels; not a match-by-match draw or kickoff feed." },
+  { id: "wta-official-calendar", name: "WTA official tournament calendar", domain: "wtatennis.com", url: "https://www.wtatennis.com/tournaments", status: "calendar_reference_only", role: ["tournament_calendar"], condition: "Official tournament calendar; use only within published access and reuse terms." },
+  { id: "itf-official-calendar", name: "ITF World Tennis calendar", domain: "worldtennis.com", url: "https://www.worldtennis.com/en/", status: "calendar_reference_only", role: ["tournament_calendar", "weekly_tournament_coverage"], condition: "Official ITF tournament overview; individual match fixtures and start times must be separately confirmed." }
+];
+for (const source of calendarReferences) {
+  if (!registry.candidate_sources.some(item => item.id === source.id)) {
+    registry.candidate_sources.push({
+      ...source,
+      sports: ["tennis"],
+      api_key_required: false,
+      admission: "Retain as a tournament-discovery reference only; never manufacture player fixtures from a tournament listing."
+    });
+  }
+}
 registry.updated_at = generatedAt;
 await fs.writeFile(registryPath, JSON.stringify(registry, null, 2) + "\n");
 
@@ -59,16 +74,16 @@ try { inbox = JSON.parse(await fs.readFile(observationsPath, "utf8")); } catch {
 if (!Array.isArray(inbox.observations)) inbox.observations = [];
 inbox.observations = inbox.observations.filter(item => item.discovered_by !== "tennis-fallback-collector");
 inbox.observations.push({
-  url: docs,
+  url: base + "/fixtures",
   name: "Live Tennis API",
-  domain: "livetennisapi.com",
+  domain: "api.livetennisapi.com",
   role: "fixtures",
   sport: "tennis",
   discovered_by: "tennis-fallback-collector",
   discovered_at: generatedAt,
   verified_at: null,
   status: key ? "endpoint_test_pending" : "awaiting_free_api_key",
-  notes: "Source alternative cataloguée durablement. Seul GET /fixtures du niveau gratuit est autorisé; aucune donnée de cote ou de prédiction n'est utilisée."
+  notes: "Documentation: " + docs + ". Source alternative cataloguée durablement. Seul GET /fixtures du niveau gratuit est autorisé; aucune donnée de cote ou de prédiction n'est utilisée."
 });
 inbox.updated_at = generatedAt;
 await fs.writeFile(observationsPath, JSON.stringify(inbox, null, 2) + "\n");
