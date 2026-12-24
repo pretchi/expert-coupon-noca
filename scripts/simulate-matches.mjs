@@ -21,7 +21,7 @@ const validResult = item => Number.isFinite(Date.parse(item?.date || "")) &&
 const recentFor = (fixture, team, kickoff) => {
   const section = (fixture.recent_results || []).find(row => normalize(row.team) === normalize(team));
   return (section?.results || []).filter(validResult)
-    .filter(row => Date.parse(row.date) < kickoff)
+    .filter(row => Date.parse(row.date) < kickoff && Date.parse(row.date) >= kickoff - 180 * 86_400_000)
     .sort((a, b) => Date.parse(b.date) - Date.parse(a.date)).slice(0, 10);
 };
 const mean = values => values.length ? values.reduce((a, b) => a + b, 0) / values.length : null;
@@ -45,8 +45,18 @@ const round = value => Math.round(value * 1000) / 10;
 const fixtures = Object.values(knowledge.fixtures || {});
 const active = new Map((matchesData.matches || []).map(match => [String(match.id), match]));
 const candidates = fixtures.map(fixture => ({ ...fixture, ...(active.get(String(fixture.id)) || {}) }))
-  .filter(match => match.sport === "football" && match.home && match.away && Date.parse(match.date) > now.getTime())
+  .filter(match => match.sport === "football" && match.home && match.away &&
+    Date.parse(match.date) > now.getTime() && Date.parse(match.date) <= now.getTime() + 7 * 86_400_000)
   .sort((a, b) => Date.parse(a.date) - Date.parse(b.date));
+const uniqueFixtures = new Map();
+for (const fixture of candidates) {
+  const key = [normalize(fixture.home), normalize(fixture.away), new Date(fixture.date).toISOString().slice(0, 16)].join("|");
+  const evidenceCount = (fixture.recent_results || []).reduce((sum, row) => sum + (row.results || []).length, 0);
+  const previous = uniqueFixtures.get(key);
+  const previousCount = previous ? (previous.recent_results || []).reduce((sum, row) => sum + (row.results || []).length, 0) : -1;
+  if (!previous || evidenceCount > previousCount) uniqueFixtures.set(key, fixture);
+}
+candidates.splice(0, candidates.length, ...uniqueFixtures.values());
 const predictions = [];
 const coverage = { football_fixtures_considered: candidates.length, simulated: 0, insufficient_history: 0,
   markets_predicted: ["1X2", "double_chance", "total_goals", "both_teams_to_score", "top_exact_scores"],
@@ -83,6 +93,7 @@ for (const fixture of candidates) {
     { selection: "2", probability: awayWin }].sort((a, b) => b.probability - a.probability);
   const sourceUrls = [...new Set([...homeRows, ...awayRows].map(row => row.source_url || row.url))];
   const sample = Math.min(homeRows.length, awayRows.length);
+  const sourceDomains = [...new Set(sourceUrls.map(url => { try { return new URL(url).hostname.toLowerCase().replace(/^www\\./, ""); } catch { return null; } }).filter(Boolean))];
   predictions.push({
     match_id: String(fixture.id), sport: "football", competition: fixture.competition || null,
     kickoff: fixture.date, home: fixture.home, away: fixture.away,
@@ -105,9 +116,9 @@ for (const fixture of candidates) {
       most_likely_scores: scores.slice(0, 5).map(item => ({ score: item.score, probability_percent: round(item.probability) }))
     },
     evidence: { home_recent_matches: homeRows.length, away_recent_matches: awayRows.length,
-      minimum_sample: sample, source_urls: sourceUrls, source_count: sourceUrls.length,
+      minimum_sample: sample, source_urls: sourceUrls, source_count: sourceUrls.length, source_domain_count: sourceDomains.length,
       latest_result_date: [...homeRows, ...awayRows].map(row => row.date).sort().at(-1) || null },
-    confidence: sample >= 8 ? "moderate" : "low",
+    confidence: sample >= 8 && sourceDomains.length >= 2 ? "moderate" : "limited",
     limitations: ["Probabilités exploratoires, non garanties et non encore validées par backtest walk-forward.",
       "Aucun marché de tirs, corners, cartons ou touches n'est estimé sans données historiques vérifiées."]
   });
