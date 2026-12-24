@@ -5,6 +5,7 @@
  */
 const SPORTS = ["football", "basketball", "cricket", "tennis"];
 const BASE = "https://sportscore.com/api/widget";
+const TSDB = "https://www.thesportsdb.com/api/v1/json/123";
 
 function json(data, status = 200) {
   return new Response(JSON.stringify(data), {
@@ -26,18 +27,18 @@ function pick(obj, keys) {
   return null;
 }
 function normalize(raw, sport, source, fallbackStatus = "unknown") {
-  const home = pick(raw, ["home", "home_team", "homeTeam", "team_home", "participants.0.name", "participants.0"]);
-  const away = pick(raw, ["away", "away_team", "awayTeam", "team_away", "participants.1.name", "participants.1"]);
-  const date = pick(raw, ["date", "start_time", "startTime", "kickoff", "scheduled", "timestamp", "match_date"]);
+  const home = pick(raw, ["home", "home_team", "homeTeam", "team_home", "participants.0.name", "participants.0", "strHomeTeam"]);
+  const away = pick(raw, ["away", "away_team", "awayTeam", "team_away", "participants.1.name", "participants.1", "strAwayTeam"]);
+  let date = pick(raw, ["date", "start_time", "startTime", "kickoff", "scheduled", "timestamp", "match_date", "dateEvent"]);\n  if (date && raw.strTime && /^\\d{4}-\\d{2}-\\d{2}$/.test(String(date))) date = String(date) + "T" + raw.strTime + "Z";\n  if (typeof date === "number") date = new Date(date < 1e12 ? date * 1000 : date).toISOString();
   if (typeof home !== "string" || typeof away !== "string" || !date || !Number.isFinite(Date.parse(date))) return null;
   const statusRaw = String(pick(raw, ["status", "state", "match_status"]) || fallbackStatus).toLowerCase();
   const status = /live|in.?play|1st|2nd|quarter|inning/.test(statusRaw) ? "live"
     : /finish|ended|final|full.?time/.test(statusRaw) ? "finished"
     : Date.parse(date) > Date.now() ? "upcoming" : "unknown";
   return {
-    id: String(pick(raw, ["id", "match_id", "event_id", "slug"]) || [sport, home, away, date].join("-")),
+    id: String(pick(raw, ["id", "match_id", "event_id", "slug", "idEvent"]) || [sport, home, away, date].join("-")),
     sport, home, away, date: new Date(date).toISOString(),
-    competition: pick(raw, ["competition", "league", "tournament.name", "league.name", "competition.name"]),
+    competition: pick(raw, ["competition", "league", "tournament.name", "league.name", "competition.name", "strLeague"]),
     status, venue: pick(raw, ["venue", "stadium.name", "venue.name"]),
     source, source_url: "https://sportscore.com/",
     verified_at: new Date().toISOString()
@@ -48,7 +49,7 @@ async function fetchJson(url) {
   if (!response.ok) throw new Error("Source HTTP " + response.status);
   return response.json();
 }
-async function collectSport(sport, env) {
+async function collectTheSportsDb(sport, env) {\n  let leagues = {};\n  try { leagues = JSON.parse(env.THESPORTSDB_LEAGUES || "{}"); } catch {}\n  const ids = Array.isArray(leagues[sport]) ? leagues[sport] : [];\n  const out = [];\n  for (const id of ids.slice(0, 20)) {\n    if (!/^\\d+$/.test(String(id))) continue;\n    try {\n      const payload = await fetchJson(`${TSDB}/eventsnextleague.php?id=${encodeURIComponent(id)}`);\n      for (const row of payload.events || []) {\n        const match = normalize(row, sport, "TheSportsDB");\n        if (match) out.push(match);\n      }\n    } catch (error) { console.error("TheSportsDB", sport, id, error.message); }\n  }\n  return out;\n}\nasync function collectSport(sport, env) {
   const records = [];
   // Live and recent events, provided by SportScore.
   try {
@@ -95,9 +96,9 @@ export default {
     return json({
       matches,
       count: matches.length,
-      sources: ["SportScore"],
+      sources: ["SportScore", "TheSportsDB"],
       generated_at: new Date().toISOString(),
-      coverage_note: "La source gratuite fournit les rencontres en direct/récentes et les calendriers des équipes configurées. Les calendriers non disponibles ne sont pas inventés."
+      coverage_note: "SportScore fournit les rencontres en direct/récentes et les calendriers des équipes configurées. TheSportsDB fournit les prochains événements des ligues configurées. Aucune rencontre absente des sources n’est inventée."
     });
   }
 };
