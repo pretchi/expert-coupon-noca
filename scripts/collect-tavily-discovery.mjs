@@ -2,6 +2,7 @@ import fs from "node:fs/promises";
 
 const key = process.env.TAVILY_API_KEY || "";
 const freeQuotaConfirmed = process.env.TAVILY_FREE_QUOTA_CONFIRMED === "true";
+const quotaReverified = process.env.TAVILY_QUOTA_REVERIFIED === "true";
 const statusPath = "data/tavily-discovery-status.json";
 const observationsPath = "data/source-observations.json";
 const registryPath = "data/source-registry.json";
@@ -66,6 +67,14 @@ if (!freeQuotaConfirmed) {
 // during manual reruns on the same day.
 let previousStatus = {};
 try { previousStatus = JSON.parse(await fs.readFile(statusPath, "utf8")); } catch {}
+if (previousStatus.errors?.some(error => /HTTP 429|quota/i.test(String(error))) && !quotaReverified) {
+  status.state = "blocked_quota_reverification_required";
+  status.note = "HTTP 429 ou quota épuisé précédemment : aucun nouvel appel tant qu'une nouvelle vérification du quota gratuit n'est pas confirmée.";
+  await fs.writeFile(statusPath, JSON.stringify({ ...previousStatus, ...status, state: status.state, note: status.note }, null, 2) + "\n");
+  await fs.writeFile(observationsPath, JSON.stringify(inbox, null, 2) + "\n");
+  console.log("Tavily blocked after a previous quota/rate-limit response; explicit re-verification required.");
+  process.exit(0);
+}
 if (previousStatus.last_search_date === day && previousStatus.requests_made > 0) {
   status.last_search_date = day;
   status.note = "Recherche déjà effectuée aujourd'hui; quota préservé.";
@@ -100,10 +109,13 @@ try {
         "world.rugby", "fiba.basketball", "nba.com", "icc-cricket.com"
       ]
     }),
-    signal: AbortSignal.timeout(30000)
+    signal: AbortSignal.timeout(8000)
   });
   status.requests_made = 1;
-  if (!response.ok) throw new Error(`Tavily HTTP ${response.status}`);
+  if (!response.ok) {
+    if (response.status === 429) status.state = "blocked_quota_reverification_required";
+    throw new Error(`Tavily HTTP ${response.status}`);
+  }
   const payload = await response.json();
   const results = Array.isArray(payload.results) ? payload.results : [];
   status.results_received = results.length;
