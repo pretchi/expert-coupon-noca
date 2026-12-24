@@ -182,8 +182,8 @@ for (const [index, [slug, label]] of espnLeagues.entries()) {
     if (Array.isArray(calendar)) {
       const upcomingDays = [...new Set(calendar
         .map(value => String(value).slice(0, 10).replaceAll("-", ""))
-        .filter(value => /^\\d{8}$/.test(value) && value >= dateStart && value <= dateEnd))]
-        .sort().slice(0, 5);
+        .filter(value => /^\d{8}$/.test(value) && value >= dateStart && value <= dateEnd))]
+        .sort().slice(0, 12);
       for (const day of upcomingDays) {
         await sleep(350);
         try {
@@ -205,9 +205,21 @@ for (const [index, [slug, label]] of espnLeagues.entries()) {
   }
 }
 
+// Conservative aliases for known source naming differences. Avoid broad
+// suffix stripping that could accidentally merge distinct clubs.
+const teamAliases = new Map([
+  ["royal charleroi sc", "charleroi"],
+  ["sporting charleroi", "charleroi"],
+  ["r charleroi sc", "charleroi"]
+]);
+function canonicalTeam(name) {
+  const normalized = String(name).normalize("NFKD").replace(/[\u0300-\u036f]/g, "")
+    .toLowerCase().replace(/[^a-z0-9]+/g, " ").trim();
+  return teamAliases.get(normalized) || normalized;
+}
 const unique = new Map();
 for (const match of all) {
-  const fixtureKey = `${match.home.trim().toLowerCase()}|${match.away.trim().toLowerCase()}|${new Date(match.date).toISOString()}`;
+  const fixtureKey = `${canonicalTeam(match.home)}|${canonicalTeam(match.away)}|${new Date(match.date).toISOString()}`;
   if (!unique.has(fixtureKey)) unique.set(fixtureKey, match);
 }
 const matches = [...unique.values()].sort((a, b) => Date.parse(a.date) - Date.parse(b.date));
