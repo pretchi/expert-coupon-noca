@@ -4,7 +4,7 @@ on:
   push:
     branches: [main]
     paths:
-      - "scripts/collect.mjs"
+      - "scripts/collect.mjs"\n      - "scripts/collect-openligadb.mjs"
       - "config/api-keys.json"
       - "scripts/check-api-keys.mjs"
       - "scripts/test-api-sports.mjs"
@@ -58,7 +58,7 @@ jobs:
         run: node scripts/test-api-sports.mjs
       - name: Collect public fixtures
         run: node scripts/collect.mjs
-      - name: Discover distant fixture calendars with Tavily (optional, quota-limited)
+      - name: Collect OpenLigaDB fixtures, results and supported competitions\n        run: node scripts/collect-openligadb.mjs\n      - name: Discover distant fixture calendars with Tavily (optional, quota-limited)
         continue-on-error: true
         env:
           TAVILY_API_KEY: ${{ secrets.TAVILY_API_KEY }}
@@ -88,7 +88,7 @@ jobs:
           set -euo pipefail
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add -f data/matches.json data/calendar.json data/source-registry.json data/match-knowledge.json data/source-observations.json data/tennis-source-status.json data/tavily-discovery-status.json data/archive/
+          git add -f data/matches.json data/calendar.json data/source-registry.json data/match-knowledge.json data/source-observations.json data/tennis-source-status.json data/tavily-discovery-status.json data/openligadb-data.json data/archive/
           if git diff --cached --quiet; then
             echo "Calendar unchanged."
             exit 0
