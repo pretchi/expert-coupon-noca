@@ -93,7 +93,7 @@ inbox.updated_at = generatedAt;
 await fs.writeFile(observationsPath, JSON.stringify(inbox, null, 2) + "\n");
 
 if (!key) {
-  await fs.writeFile(statusPath, JSON.stringify(status, null, 2) + "\n");
+  await fs.writeFile(statusPath, JSON.stringify({ ...status, ...previousStatus, generated_at: generatedAt, api_key_configured: false }, null, 2) + "\n");
   console.log("Tennis fallback registered. No LIVE_TENNIS_API_KEY secret; no external request made.");
   process.exit(0);
 }
@@ -139,6 +139,7 @@ for (const tour of tours) {
       }
       status.provider_blocked_for_cycle = true;
       status.provider_block_reason = status.block_reason || "provider_error";
+      await fs.writeFile(statusPath, JSON.stringify(status, null, 2) + "\n");
       throw new Error("HTTP " + response.status);
     }
     const payload = await response.json();
