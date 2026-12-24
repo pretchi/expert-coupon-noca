@@ -23,6 +23,33 @@ const thesportsdbOffset = (rotationSlot * THESPORTSDB_LEAGUES_PER_CYCLE) % leagu
 const thesportsdbLeaguesThisCycle = leagues.slice(thesportsdbOffset)
   .concat(leagues.slice(0, thesportsdbOffset))
   .slice(0, THESPORTSDB_LEAGUES_PER_CYCLE);
+const thesportsdbStatusPath = "data/thesportsdb-status.json";
+let thesportsdbStatus = {
+  schema_version: 1,
+  provider: "TheSportsDB",
+  last_attempt_slot: null,
+  requests_made: 0,
+  blocked_until_manual_review: false
+};
+try { thesportsdbStatus = { ...thesportsdbStatus, ...JSON.parse(await fs.readFile(thesportsdbStatusPath, "utf8")) }; } catch {}
+const thesportsdbManuallyBlocked = Boolean(thesportsdbStatus.blocked_until_manual_review);
+const thesportsdbAlreadyUsedThisSlot = thesportsdbStatus.last_attempt_slot === rotationSlot;
+const thesportsdbAttemptedThisRun = !thesportsdbManuallyBlocked && !thesportsdbAlreadyUsedThisSlot;
+if (thesportsdbManuallyBlocked) {
+  console.log("TheSportsDB blocked until quota/access conditions are manually re-verified.");
+} else if (thesportsdbAlreadyUsedThisSlot) {
+  console.log("TheSportsDB skipped: this four-hour collection slot has already used its request budget.");
+} else {
+  thesportsdbStatus = {
+    ...thesportsdbStatus,
+    last_attempt_slot: rotationSlot,
+    last_attempt_at: new Date().toISOString(),
+    state: "request_started",
+    requests_made: 0
+  };
+  await fs.mkdir("data", { recursive: true });
+  await fs.writeFile(thesportsdbStatusPath, JSON.stringify(thesportsdbStatus, null, 2) + "\\n");
+}
 const allowedSports = new Set(["football", "basketball", "cricket", "tennis"]);
 const sportAliases = new Map([
   ["soccer", "football"],
@@ -34,7 +61,7 @@ const sportAliases = new Map([
 const all = [];
 const errors = [];
 const skipped = [];
-let thesportsdbBlockedForCycle = false;
+let thesportsdbBlockedForCycle = !thesportsdbAttemptedThisRun;
 
 function parseEventDate(event) {
   if (event.strTimestamp) {
@@ -93,6 +120,8 @@ for (const [index, league] of thesportsdbLeaguesThisCycle.entries()) {
   let succeeded = false;
   for (let attempt = 0; attempt < 1 && !succeeded; attempt++) {
     try {
+      thesportsdbStatus.requests_made = Number(thesportsdbStatus.requests_made || 0) + 1;
+      await fs.writeFile(thesportsdbStatusPath, JSON.stringify(thesportsdbStatus, null, 2) + "\\n");
       const response = await fetch(`${api}/eventsnextleague.php?id=${league.id}`, {
         headers: { accept: "application/json" },
         signal: AbortSignal.timeout(8000)
@@ -118,11 +147,26 @@ for (const [index, league] of thesportsdbLeaguesThisCycle.entries()) {
       succeeded = true;
     } catch (error) {
       thesportsdbBlockedForCycle = true;
+      const httpStatus = Number(String(error).match(/HTTP (\\d+)/)?.[1] || 0);
+      if ([401, 402, 403, 429].includes(httpStatus)) {
+        thesportsdbStatus.blocked_until_manual_review = true;
+        thesportsdbStatus.block_reason = httpStatus === 429 || httpStatus === 402
+          ? "quota_or_billing_limit" : "authentication_or_access_error";
+        thesportsdbStatus.http_status = httpStatus;
+      }
       errors.push({ league: league.label, leagueId: league.id, message: String(error) });
       console.error(`Source error ${league.id} (${league.label}): ${error}`);
       break;
     }
   }
+}
+if (thesportsdbAttemptedThisRun) {
+  thesportsdbStatus.state = thesportsdbStatus.blocked_until_manual_review
+    ? "blocked_until_manual_review"
+    : thesportsdbBlockedForCycle ? "skipped_for_this_cycle" : "completed";
+  thesportsdbStatus.competitions_requested = thesportsdbLeaguesThisCycle.length;
+  thesportsdbStatus.completed_at = new Date().toISOString();
+  await fs.writeFile(thesportsdbStatusPath, JSON.stringify(thesportsdbStatus, null, 2) + "\\n");
 }
 
 // Independent free source: ESPN public scoreboard API (no API key).
@@ -639,7 +683,9 @@ await fs.writeFile("data/matches.json", JSON.stringify({
   additional_sport_diagnostics: additionalSportDiagnostics,
   cricket_series_checked: cricketSeriesChecked,
   cricket_fixtures_collected: cricketFixturesCollected,
-  competitions_checked: thesportsdbLeaguesThisCycle.map(({ id, label, expectedSport }) => ({ id, label, sport: expectedSport })),
+  competitions_checked: thesportsdbAttemptedThisRun
+    ? thesportsdbLeaguesThisCycle.map(({ id, label, expectedSport }) => ({ id, label, sport: expectedSport }))
+    : [],
   competitions_available_for_rotation: leagues.length,
   collection_rotation: {
     cycle_hours: 4,
