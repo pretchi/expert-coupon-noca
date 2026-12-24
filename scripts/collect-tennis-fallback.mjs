@@ -6,6 +6,7 @@ const now = new Date();
 const horizon = new Date(now.getTime() + 365 * 24 * 60 * 60 * 1000);
 const generatedAt = now.toISOString();
 const key = process.env.LIVE_TENNIS_API_KEY || "";
+const freeQuotaConfirmed = process.env.LIVE_TENNIS_FREE_QUOTA_CONFIRMED === "true";
 const statusPath = "data/tennis-source-status.json";
 const matchesPath = "data/matches.json";
 const registryPath = "data/source-registry.json";
@@ -91,6 +92,14 @@ await fs.writeFile(observationsPath, JSON.stringify(inbox, null, 2) + "\n");
 if (!key) {
   await fs.writeFile(statusPath, JSON.stringify(status, null, 2) + "\n");
   console.log("Tennis fallback registered. No LIVE_TENNIS_API_KEY secret; no external request made.");
+  process.exit(0);
+}
+
+if (!freeQuotaConfirmed) {
+  status.state = "waiting_for_free_quota_confirmation";
+  status.note = "Clé détectée, mais aucun appel envoyé : quota gratuit et absence de facturation au dépassement non confirmés.";
+  await fs.writeFile(statusPath, JSON.stringify(status, null, 2) + "\n");
+  console.log("Live Tennis API skipped: free quota and no-billing condition are not confirmed.");
   process.exit(0);
 }
 
