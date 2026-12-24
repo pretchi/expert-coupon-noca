@@ -178,7 +178,7 @@ async function appendEspnEvents(events, label, slug) {
   }
 }
 for (const [index, [slug, label]] of espnLeagues.entries()) {
-  if (index > 0) await sleep(700);
+  if (index > 0) await sleep(1500);
   try {
     const baseUrl = `${espnBase}/${slug}/scoreboard?limit=500`;
     const response = await fetch(baseUrl, {
@@ -199,7 +199,7 @@ for (const [index, [slug, label]] of espnLeagues.entries()) {
         .filter(value => /^\d{8}$/.test(value) && value >= dateStart && value <= dateEnd))]
         .sort().slice(0, 12);
       for (const day of upcomingDays) {
-        await sleep(350);
+        await sleep(1500);
         try {
           const dayResponse = await fetch(`${espnBase}/${slug}/scoreboard?dates=${day}&limit=500`, {
             headers: { accept: "application/json", "user-agent": "ExpertCoupon-free-fixture-collector/1.0" },
@@ -296,7 +296,7 @@ for (const league of additionalEspnLeagues) {
         .filter(value => /^\d{8}$/.test(value) && value >= dateStart && value <= dateEnd))]
         .sort().slice(0, 8);
       for (const day of days) {
-        await sleep(350);
+        await sleep(1500);
         try {
           const dayResponse = await fetch(`https://site.api.espn.com/apis/site/v2/sports/${league.sport}/${league.slug}/scoreboard?dates=${day}&limit=500${groupsParam}`, {
             headers: { accept: "application/json", "user-agent": "ExpertCoupon-free-fixture-collector/1.0" },
@@ -352,6 +352,11 @@ for (const league of additionalEspnLeagues) {
          away,
          home_team_id: homeCompetitor?.id || homeCompetitor?.team?.id || null,
          away_team_id: awayCompetitor?.id || awayCompetitor?.team?.id || null,
+         home_country_name: homeCompetitor?.location || null,
+         away_country_name: awayCompetitor?.location || null,
+         home_score: homeCompetitor?.score || null,
+         away_score: awayCompetitor?.score || null,
+         status_detail: event.fullStatus?.type?.description || event.status || null,
          date: date.toISOString(),
          competition: competition.name || "Cricket",
          round: event.title || event.name || null,
@@ -371,6 +376,37 @@ for (const league of additionalEspnLeagues) {
    errors.push({ league: "ESPN Cricket active series", source: "ESPN", sport: "cricket", message: String(error) });
    console.warn(`ESPN Cricket source error: ${error}`);
  }
+
+
+ // Cross-checked LFP fixture notices for Algeria. These are factual schedule
+ // overrides, retained only while kickoff is still in the future.
+ const algerianSourceA = "https://mediafootdz.dz/ligue-1-mobilis-usma-mca-le-derby-algerois-officiellement-fixe-voici-le-programme-complet-des-matchs-en-retard/";
+ const algerianSourceB = "https://algerie-foot.com/fr/la-ligue-professionnelle-fixe-les-dates/";
+ const algerianScheduleVerifiedAt = "2026-12-24T13:52:00.000Z";
+ const curatedAlgerianFixtures = [
+   { id:"lfp-alg-2026-12-25-usma-mca", home:"USM Alger", away:"MC Alger", date:"2026-12-25T18:00:00+01:00", round:"Match en retard · 11e journée", venue:"Stade du 5-Juillet, Alger" },
+   { id:"lfp-alg-2026-12-26-crb-oa", home:"CR Belouizdad", away:"Olympique Akbou", date:"2026-12-26T18:00:00+01:00", round:"Match en retard · 6e journée", venue:"Stade Nelson Mandela, Baraki" },
+   { id:"lfp-alg-2026-12-29-crt-usma", home:"CR Témouchent", away:"USM Alger", date:"2026-12-29T17:45:00+01:00", round:"Match en retard · 12e journée" },
+   { id:"lfp-alg-2026-12-29-mca-jss", home:"MC Alger", away:"JS Saoura", date:"2026-12-29T20:00:00+01:00", round:"Match en retard · 12e journée", venue:"Stade Ali La Pointe de Douéra" },
+   { id:"lfp-alg-2026-12-30-crb-csc", home:"CR Belouizdad", away:"CS Constantine", date:"2026-12-30T20:00:00+01:00", round:"Match en retard · 11e journée", venue:"Stade Nelson Mandela, Baraki" }
+ ].filter(fixture => Date.parse(fixture.date) > now.getTime() && Date.parse(fixture.date) <= future.getTime())
+  .map(fixture => ({
+    ...fixture,
+    sport:"football",
+    competition:"Algerian Ligue 1",
+    status:"upcoming",
+    source:"MediaFootDZ",
+    sources:["MediaFootDZ","Algerie-foot.com"],
+    source_url:algerianSourceA,
+    source_urls:[algerianSourceA,algerianSourceB],
+    source_records:[
+      { source:"MediaFootDZ", source_url:algerianSourceA, verified_at:algerianScheduleVerifiedAt, external_id:"mediafootdz:"+fixture.id },
+      { source:"Algerie-foot.com", source_url:algerianSourceB, verified_at:algerianScheduleVerifiedAt, external_id:"algerie-foot:"+fixture.id }
+    ],
+    verified_at:algerianScheduleVerifiedAt
+  }));
+ all.push(...curatedAlgerianFixtures);
+ console.log(`Curated Algeria schedule: ${curatedAlgerianFixtures.length} cross-checked future fixtures added.`);
 
 // Conservative aliases for known source naming differences. Avoid broad
 // suffix stripping that could accidentally merge distinct clubs.
@@ -401,7 +437,8 @@ const sourceNames = match => [...new Set([
 ].filter(Boolean))];
 const competitionAliases = new Map([
   ["english league championship", "english championship"],
-  ["scottish premier league", "scottish premiership"]
+  ["scottish premier league", "scottish premiership"],
+  ["ligue 1 mobilis", "algerian ligue 1"]
 ]);
 const canonicalCompetition = value => {
   const normalized = String(value || "").normalize("NFKD")
@@ -433,17 +470,20 @@ function findExisting(match) {
 for (const incoming of [...previousMatches, ...all]) {
   const identity = fixtureIdentity(incoming);
   const existingKey = findExisting(incoming);
-  if (!existingKey) {
-    unique.set(identity, {
-      ...incoming,
-      sources: sourceNames(incoming),
-      source_records: [{
+  const incomingRecords = Array.isArray(incoming.source_records) && incoming.source_records.length
+    ? incoming.source_records
+    : [{
         source: incoming.source || "unknown",
         source_url: incoming.source_url || null,
         verified_at: incoming.verified_at || null,
         external_id: incoming.id || null
-      }],
-      source_urls: incoming.source_url ? [incoming.source_url] : []
+      }];
+  if (!existingKey) {
+    unique.set(identity, {
+      ...incoming,
+      sources: sourceNames(incoming),
+      source_records: incomingRecords,
+      source_urls: [...new Set([...(incoming.source_urls || []), incoming.source_url].filter(Boolean))]
     });
     continue;
   }
@@ -452,12 +492,7 @@ for (const incoming of [...previousMatches, ...all]) {
   const currentTime = Date.parse(current.verified_at || current.date || 0);
   const preferred = Number.isFinite(incomingTime) && (!Number.isFinite(currentTime) || incomingTime >= currentTime)
     ? incoming : current;
-  const records = [...(current.source_records || []), {
-    source: incoming.source || "unknown",
-    source_url: incoming.source_url || null,
-    verified_at: incoming.verified_at || null,
-    external_id: incoming.id || null
-  }];
+  const records = [...(current.source_records || []), ...incomingRecords];
   const dedupedRecords = [...new Map(records.map(record => [
     [record.source, record.external_id || record.source_url || ""].join("|"), record
   ])).values()];
@@ -559,7 +594,7 @@ function resolveCountry(team, competition) {
   return code&&countryInfo[code]?{code,...countryInfo[code]}:null;
 }
 for (const match of matches) {
-  const homeCountry=resolveCountry(match.home,match.competition), awayCountry=resolveCountry(match.away,match.competition);
+  const homeCountry=resolveCountry(match.home_country_name || match.home,match.competition), awayCountry=resolveCountry(match.away_country_name || match.away,match.competition);
   match.home_country=homeCountry?.name||null; match.home_country_code=homeCountry?.code||null; match.home_flag=homeCountry?.flag||null;
   match.away_country=awayCountry?.name||null; match.away_country_code=awayCountry?.code||null; match.away_flag=awayCountry?.flag||null;
 }
