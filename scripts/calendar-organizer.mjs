@@ -1,6 +1,8 @@
 import fs from "node:fs/promises";
 
 const source = JSON.parse(await fs.readFile("data/matches.json", "utf8"));
+const promptCatalog = JSON.parse(await fs.readFile("config/agent-prompts.json", "utf8"));
+const calendarAgent = promptCatalog.agents.find(agent => agent.id === "calendar-organizer");
 const matches = Array.isArray(source.matches) ? source.matches : [];
 const timeZone = "Africa/Algiers";
 const generatedAt = new Date().toISOString();
@@ -64,6 +66,8 @@ const output = {
   generated_at: generatedAt,
   timezone: timeZone,
   organizer: "calendar-organizer",
+  agent_role: calendarAgent.role,
+  agent_prompt: calendarAgent.prompt,
   purpose: "Organisation des rencontres uniquement par journée et heure locale.",
   total_matches: matches.length,
   scheduled_matches: matches.length - unscheduled.length,
