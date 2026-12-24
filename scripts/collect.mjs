@@ -1,9 +1,29 @@
 import fs from "node:fs/promises";
 
 const leagues = [
+  // Football: principales compétitions européennes
   { id: "4328", label: "English Premier League", expectedSport: "football" },
-  { id: "4367", label: "NBA", expectedSport: "basketball" },
+  { id: "4329", label: "English Championship", expectedSport: "football" },
+  { id: "4330", label: "Scottish Premiership", expectedSport: "football" },
+  { id: "4331", label: "German Bundesliga", expectedSport: "football" },
+  { id: "4332", label: "Italian Serie A", expectedSport: "football" },
+  { id: "4334", label: "French Ligue 1", expectedSport: "football" },
+  { id: "4335", label: "Spanish La Liga", expectedSport: "football" },
+  { id: "4337", label: "Dutch Eredivisie", expectedSport: "football" },
+  { id: "4338", label: "Belgian Pro League", expectedSport: "football" },
+  { id: "4480", label: "UEFA Champions League", expectedSport: "football" },
+  { id: "4481", label: "UEFA Europa League", expectedSport: "football" },
+  // Basketball: 4387 is the actual NBA league ID (4367 is not the NBA)
+  { id: "4387", label: "NBA", expectedSport: "basketball" },
+  { id: "4408", label: "Spanish Liga ACB", expectedSport: "basketball" },
+  { id: "4441", label: "German BBL", expectedSport: "basketball" },
+  { id: "4452", label: "Greek Basket League", expectedSport: "basketball" },
+  // Cricket
   { id: "4460", label: "Indian Premier League", expectedSport: "cricket" },
+  { id: "4461", label: "Australian Big Bash League", expectedSport: "cricket" },
+  { id: "4462", label: "South African T20 Challenge", expectedSport: "cricket" },
+  { id: "4463", label: "English T20 Blast", expectedSport: "cricket" },
+  // Tennis
   { id: "4464", label: "ATP World Tour", expectedSport: "tennis" }
 ];
 const api = "https://www.thesportsdb.com/api/v1/json/123";
