@@ -1,6 +1,7 @@
 import fs from "node:fs/promises";
 
 const key = process.env.OPENAI_API_KEY;
+const freeQuotaConfirmed = process.env.OPENAI_FREE_QUOTA_CONFIRMED === "true";
 if (!key) {
   console.log("OpenAI review skipped: OPENAI_API_KEY is not configured.");
   process.exit(0);
@@ -12,6 +13,13 @@ const statusPath = "data/openai-review-status.json";
 const reportPath = "data/openai-review.json";
 let status = { schema_version: 1, last_attempt_date: null, last_success_date: null, state: "never_run" };
 try { status = { ...status, ...JSON.parse(await fs.readFile(statusPath, "utf8")) }; } catch {}
+if (!freeQuotaConfirmed) {
+  status.state = "waiting_for_free_quota_confirmation";
+  status.note = "Aucun appel envoyé : quota gratuit et absence de facturation au dépassement non confirmés.";
+  await fs.writeFile(statusPath, JSON.stringify(status, null, 2) + "\n");
+  console.log("OpenAI review skipped: free quota and no-billing condition are not confirmed.");
+  process.exit(0);
+}
 if (status.last_attempt_date === day) {
   console.log("OpenAI review skipped: daily request limit already reached.");
   process.exit(0);
