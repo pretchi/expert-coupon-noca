@@ -8,17 +8,58 @@ const matches = Array.isArray(input.matches) ? input.matches : [];
 const priority = Array.isArray(board.priority_queue) ? board.priority_queue : [];
 const priorityIds = new Set(priority.map(item => String(item.match_id)));
 const selected = matches.filter(match => priorityIds.has(String(match.id)) && match.sport === "football");
-const teamIds = new Map();
-
-for (const match of selected) {
-  if (match.home_team_id) teamIds.set(String(match.home_team_id), match.home);
-  if (match.away_team_id) teamIds.set(String(match.away_team_id), match.away);
-}
-
 const base = "https://site.api.espn.com/apis/site/v2/sports/soccer/all/teams";
-const cache = new Map();
+const leagueSlugs = new Map([
+  ["English Premier League","eng.1"],["English Championship","eng.2"],
+  ["Scottish Premiership","sco.1"],["German Bundesliga","ger.1"],
+  ["Italian Serie A","ita.1"],["French Ligue 1","fra.1"],
+  ["Spanish La Liga","esp.1"],["Dutch Eredivisie","ned.1"],
+  ["Belgian Pro League","bel.1"],["UEFA Champions League","uefa.champions"],
+  ["UEFA Europa League","uefa.europa"],["MLS","usa.1"],["Liga MX","mex.1"],
+  ["Brazilian Serie A","bra.1"],["Argentine Primera División","arg.1"],
+  ["Portuguese Primeira Liga","por.1"],["Turkish Süper Lig","tur.1"],
+  ["Saudi Pro League","sau.1"]
+]);
+const normalize = value => String(value || "").normalize("NFKD").toLowerCase()
+  .replace(/[\\u0300-\\u036f]/g, "").replace(/[^a-z0-9]+/g, " ").trim();
+const teamIds = new Map();
+const teamIdsByLeague = new Map();
 const errors = [];
 const sleep = ms => new Promise(resolve => setTimeout(resolve, ms));
+for (const slug of [...new Set(selected.map(match => leagueSlugs.get(match.competition)).filter(Boolean))]) {
+  try {
+    const response = await fetch(`https://site.api.espn.com/apis/site/v2/sports/soccer/${slug}/teams?limit=500`, {
+      headers: { accept: "application/json", "user-agent": "ExpertCoupon-free-team-form/1.0" },
+      signal: AbortSignal.timeout(20000)
+    });
+    if (!response.ok) throw new Error(`HTTP ${response.status}`);
+    const payload = await response.json();
+    const entries = payload.sports?.flatMap(sport => sport.leagues?.flatMap(league => league.teams || []) || [])
+      || payload.teams || [];
+    const lookup = new Map();
+    for (const entry of entries) {
+      const team = entry.team || entry;
+      if (!team.id) continue;
+      for (const name of [team.displayName, team.name, team.shortDisplayName, team.abbreviation]) {
+        if (name) lookup.set(normalize(name), String(team.id));
+      }
+    }
+    teamIdsByLeague.set(slug, lookup);
+  } catch (error) {
+    errors.push({ league: slug, message: String(error) });
+    teamIdsByLeague.set(slug, new Map());
+  }
+  await sleep(250);
+}
+for (const match of selected) {
+  const slug = leagueSlugs.get(match.competition);
+  const lookup = teamIdsByLeague.get(slug) || new Map();
+  const homeId = match.home_team_id || lookup.get(normalize(match.home));
+  const awayId = match.away_team_id || lookup.get(normalize(match.away));
+  if (homeId) { match.home_team_id = String(homeId); teamIds.set(String(homeId), match.home); }
+  if (awayId) { match.away_team_id = String(awayId); teamIds.set(String(awayId), match.away); }
+}
+const cache = new Map();
 const retrievedAt = new Date().toISOString();
 
 function parseTeamResults(payload, teamId) {
