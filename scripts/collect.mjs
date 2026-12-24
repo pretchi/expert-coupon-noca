@@ -16,6 +16,40 @@ const leagues = [
   { id: "5987", label: "Algerian League 2", expectedSport: "football" }
 ];
 const api = "https://www.thesportsdb.com/api/v1/json/123";
+const ROTATION_SLOT_MS = 4 * 60 * 60 * 1000;
+const rotationSlot = Math.floor(Date.now() / ROTATION_SLOT_MS);
+const THESPORTSDB_LEAGUES_PER_CYCLE = 4;
+const thesportsdbOffset = (rotationSlot * THESPORTSDB_LEAGUES_PER_CYCLE) % leagues.length;
+const thesportsdbLeaguesThisCycle = leagues.slice(thesportsdbOffset)
+  .concat(leagues.slice(0, thesportsdbOffset))
+  .slice(0, THESPORTSDB_LEAGUES_PER_CYCLE);
+const thesportsdbStatusPath = "data/thesportsdb-status.json";
+let thesportsdbStatus = {
+  schema_version: 1,
+  provider: "TheSportsDB",
+  last_attempt_slot: null,
+  requests_made: 0,
+  blocked_until_manual_review: false
+};
+try { thesportsdbStatus = { ...thesportsdbStatus, ...JSON.parse(await fs.readFile(thesportsdbStatusPath, "utf8")) }; } catch {}
+const thesportsdbManuallyBlocked = Boolean(thesportsdbStatus.blocked_until_manual_review);
+const thesportsdbAlreadyUsedThisSlot = thesportsdbStatus.last_attempt_slot === rotationSlot;
+const thesportsdbAttemptedThisRun = !thesportsdbManuallyBlocked && !thesportsdbAlreadyUsedThisSlot;
+if (thesportsdbManuallyBlocked) {
+  console.log("TheSportsDB blocked until quota/access conditions are manually re-verified.");
+} else if (thesportsdbAlreadyUsedThisSlot) {
+  console.log("TheSportsDB skipped: this four-hour collection slot has already used its request budget.");
+} else {
+  thesportsdbStatus = {
+    ...thesportsdbStatus,
+    last_attempt_slot: rotationSlot,
+    last_attempt_at: new Date().toISOString(),
+    state: "request_started",
+    requests_made: 0
+  };
+  await fs.mkdir("data", { recursive: true });
+  await fs.writeFile(thesportsdbStatusPath, JSON.stringify(thesportsdbStatus, null, 2) + "\n");
+}
 const allowedSports = new Set(["football", "basketball", "cricket", "tennis"]);
 const sportAliases = new Map([
   ["soccer", "football"],
@@ -27,7 +61,7 @@ const sportAliases = new Map([
 const all = [];
 const errors = [];
 const skipped = [];
-let thesportsdbBlockedForCycle = false;
+let thesportsdbBlockedForCycle = !thesportsdbAttemptedThisRun;
 
 function parseEventDate(event) {
   if (event.strTimestamp) {
@@ -79,16 +113,18 @@ function eventToMatch(event, league) {
 }
 
 const sleep = ms => new Promise(resolve => setTimeout(resolve, ms));
-for (const [index, league] of leagues.entries()) {
+for (const [index, league] of thesportsdbLeaguesThisCycle.entries()) {
   if (thesportsdbBlockedForCycle) break;
   // Space requests to respect the free source's rate limits.
   if (index > 0) await sleep(6500);
   let succeeded = false;
   for (let attempt = 0; attempt < 1 && !succeeded; attempt++) {
     try {
+      thesportsdbStatus.requests_made = Number(thesportsdbStatus.requests_made || 0) + 1;
+      await fs.writeFile(thesportsdbStatusPath, JSON.stringify(thesportsdbStatus, null, 2) + "\n");
       const response = await fetch(`${api}/eventsnextleague.php?id=${league.id}`, {
         headers: { accept: "application/json" },
-        signal: AbortSignal.timeout(20000)
+        signal: AbortSignal.timeout(8000)
       });
       if (response.status === 429 || response.status >= 500) {
         thesportsdbBlockedForCycle = true;
@@ -111,11 +147,26 @@ for (const [index, league] of leagues.entries()) {
       succeeded = true;
     } catch (error) {
       thesportsdbBlockedForCycle = true;
+      const httpStatus = Number(String(error).match(/HTTP (\d+)/)?.[1] || 0);
+      if ([401, 402, 403, 429].includes(httpStatus)) {
+        thesportsdbStatus.blocked_until_manual_review = true;
+        thesportsdbStatus.block_reason = httpStatus === 429 || httpStatus === 402
+          ? "quota_or_billing_limit" : "authentication_or_access_error";
+        thesportsdbStatus.http_status = httpStatus;
+      }
       errors.push({ league: league.label, leagueId: league.id, message: String(error) });
       console.error(`Source error ${league.id} (${league.label}): ${error}`);
       break;
     }
   }
+}
+if (thesportsdbAttemptedThisRun) {
+  thesportsdbStatus.state = thesportsdbStatus.blocked_until_manual_review
+    ? "blocked_until_manual_review"
+    : thesportsdbBlockedForCycle ? "skipped_for_this_cycle" : "completed";
+  thesportsdbStatus.competitions_requested = thesportsdbLeaguesThisCycle.length;
+  thesportsdbStatus.completed_at = new Date().toISOString();
+  await fs.writeFile(thesportsdbStatusPath, JSON.stringify(thesportsdbStatus, null, 2) + "\n");
 }
 
 // Independent free source: ESPN public scoreboard API (no API key).
@@ -176,27 +227,31 @@ for (const [index, [slug, label]] of espnLeagues.entries()) {
     const baseUrl = `${espnBase}/${slug}/scoreboard?limit=500`;
     const response = await fetch(baseUrl, {
       headers: { accept: "application/json", "user-agent": "ExpertCoupon-free-fixture-collector/1.0" },
-      signal: AbortSignal.timeout(25000)
+      signal: AbortSignal.timeout(8000)
     });
     if (!response.ok) throw new Error(`HTTP ${response.status}`);
     const payload = await response.json();
     if (!Array.isArray(payload.events)) throw new Error("Unexpected ESPN events payload");
     await appendEspnEvents(payload.events, label, slug);
 
-    // ESPN publishes each league's official fixture calendar. Fetch the next
-    // five scheduled matchdays individually; its scoreboard rejects date ranges.
+    // ESPN publishes each league's official fixture calendar. Fetch two rotating
+    // dates per cycle; previous fixtures remain available between refreshes.
     const calendar = payload.leagues?.[0]?.calendar;
     if (Array.isArray(calendar)) {
-      const upcomingDays = [...new Set(calendar
+      const availableDays = [...new Set(calendar
         .map(value => String(value).slice(0, 10).replaceAll("-", ""))
         .filter(value => /^\d{8}$/.test(value) && value >= dateStart && value <= dateEnd))]
-        .sort().slice(0, 12);
+        .sort();
+      const daysPerCycle = Math.min(2, availableDays.length);
+      const dayOffset = availableDays.length ? (rotationSlot * daysPerCycle) % availableDays.length : 0;
+      const rotatedDays = availableDays.slice(dayOffset).concat(availableDays.slice(0, dayOffset));
+      const upcomingDays = rotatedDays.slice(0, daysPerCycle);
       for (const day of upcomingDays) {
         await sleep(1500);
         try {
           const dayResponse = await fetch(`${espnBase}/${slug}/scoreboard?dates=${day}&limit=500`, {
             headers: { accept: "application/json", "user-agent": "ExpertCoupon-free-fixture-collector/1.0" },
-            signal: AbortSignal.timeout(20000)
+            signal: AbortSignal.timeout(8000)
           });
           if (!dayResponse.ok) throw new Error(`HTTP ${dayResponse.status}`);
           const dayPayload = await dayResponse.json();
@@ -300,7 +355,7 @@ for (const league of additionalEspnLeagues) {
     const endpoint = `https://site.api.espn.com/apis/site/v2/sports/${league.sport}/${league.slug}/scoreboard?limit=500${groupsParam}`;
     const response = await fetch(endpoint, {
       headers: { accept: "application/json", "user-agent": "ExpertCoupon-free-fixture-collector/1.0" },
-      signal: AbortSignal.timeout(20000)
+      signal: AbortSignal.timeout(8000)
     });
     if (!response.ok) throw new Error(`HTTP ${response.status}`);
     const payload = await response.json();
@@ -308,16 +363,20 @@ for (const league of additionalEspnLeagues) {
     await appendAdditionalSportEvents(payload.events, league);
     const calendar = payload.leagues?.[0]?.calendar;
     if (Array.isArray(calendar)) {
-      const days = [...new Set(calendar
+      const availableDays = [...new Set(calendar
         .map(value => String(value).slice(0, 10).replaceAll("-", ""))
         .filter(value => /^\d{8}$/.test(value) && value >= dateStart && value <= dateEnd))]
-        .sort().slice(0, 8);
+        .sort();
+      const daysPerCycle = Math.min(2, availableDays.length);
+      const dayOffset = availableDays.length ? (rotationSlot * daysPerCycle) % availableDays.length : 0;
+      const rotatedDays = availableDays.slice(dayOffset).concat(availableDays.slice(0, dayOffset));
+      const days = rotatedDays.slice(0, daysPerCycle);
       for (const day of days) {
         await sleep(1500);
         try {
           const dayResponse = await fetch(`https://site.api.espn.com/apis/site/v2/sports/${league.sport}/${league.slug}/scoreboard?dates=${day}&limit=500${groupsParam}`, {
             headers: { accept: "application/json", "user-agent": "ExpertCoupon-free-fixture-collector/1.0" },
-            signal: AbortSignal.timeout(15000)
+            signal: AbortSignal.timeout(8000)
           });
           if (!dayResponse.ok) throw new Error(`HTTP ${dayResponse.status}`);
           const dayPayload = await dayResponse.json();
@@ -341,7 +400,7 @@ for (const league of additionalEspnLeagues) {
  try {
    const response = await fetch(
      "https://site.api.espn.com/apis/personalized/v2/scoreboard/header?sport=cricket&region=in&tz=Asia/Calcutta",
-     { headers: { accept: "application/json", "user-agent": "ExpertCoupon-free-fixture-collector/1.0" }, signal: AbortSignal.timeout(20000) }
+     { headers: { accept: "application/json", "user-agent": "ExpertCoupon-free-fixture-collector/1.0" }, signal: AbortSignal.timeout(8000) }
    );
    if (!response.ok) throw new Error(`HTTP ${response.status}`);
    const payload = await response.json();
@@ -624,7 +683,17 @@ await fs.writeFile("data/matches.json", JSON.stringify({
   additional_sport_diagnostics: additionalSportDiagnostics,
   cricket_series_checked: cricketSeriesChecked,
   cricket_fixtures_collected: cricketFixturesCollected,
-  competitions_checked: leagues.map(({ id, label, expectedSport }) => ({ id, label, sport: expectedSport })),
+  competitions_checked: thesportsdbAttemptedThisRun
+    ? thesportsdbLeaguesThisCycle.map(({ id, label, expectedSport }) => ({ id, label, sport: expectedSport }))
+    : [],
+  competitions_available_for_rotation: leagues.length,
+  collection_rotation: {
+    cycle_hours: 4,
+    thesportsdb_competitions_per_cycle: THESPORTSDB_LEAGUES_PER_CYCLE,
+    espn_football_calendar_days_per_competition: 2,
+    espn_additional_sport_calendar_days_per_competition: 2,
+    slot: rotationSlot
+  },
   sources: ["TheSportsDB", "ESPN"],
   generated_at: new Date().toISOString(),
   errors,

@@ -37,6 +37,8 @@ jobs:
           XAI_API_KEY: ${{ secrets.XAI_API_KEY }}
           GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
         run: node scripts/check-api-keys.mjs
+      - name: Check primary collector syntax
+        run: node --check scripts/collect.mjs
       - name: Collect public fixtures
         run: node scripts/collect.mjs
       - name: Check OpenLigaDB collector syntax
@@ -76,7 +78,7 @@ jobs:
           set -euo pipefail
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add -f data/matches.json data/calendar.json data/source-registry.json data/match-knowledge.json data/source-observations.json data/tennis-source-status.json data/tavily-discovery-status.json data/openligadb-status.json data/archive/
+          git add -f data/matches.json data/calendar.json data/source-registry.json data/match-knowledge.json data/source-observations.json data/tennis-source-status.json data/tavily-discovery-status.json data/openligadb-status.json data/thesportsdb-status.json data/archive/
           if [ -f data/openligadb-data.json ]; then git add -f data/openligadb-data.json; fi
           if git diff --cached --quiet; then
             echo "Calendar unchanged."
@@ -93,7 +95,7 @@ jobs:
               fi
               while IFS= read -r file; do
                 case "$file" in
-                  data/matches.json|data/calendar.json|data/source-registry.json|data/match-knowledge.json|data/source-observations.json|data/tennis-source-status.json|data/tavily-discovery-status.json|data/openligadb-status.json|data/openligadb-data.json)
+                  data/matches.json|data/calendar.json|data/source-registry.json|data/match-knowledge.json|data/source-observations.json|data/tennis-source-status.json|data/tavily-discovery-status.json|data/openligadb-status.json|data/thesportsdb-status.json|data/openligadb-data.json)
                     git checkout --theirs -- "$file"
                     git add "$file"
                     ;;
