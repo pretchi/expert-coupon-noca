@@ -52,24 +52,24 @@ jobs:
           XAI_API_KEY: ${{ secrets.XAI_API_KEY }}
           GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
         run: node scripts/check-api-keys.mjs
-      - name: Test API-Sports key (one request, no retry)
-        continue-on-error: true
-        env:
-          API_FOOTBALL_KEY: ${{ secrets.API_FOOTBALL_KEY }}
-        run: node scripts/test-api-sports.mjs
       - name: Collect public fixtures
         run: node scripts/collect.mjs
+      - name: Check OpenLigaDB collector syntax
+        run: node --check scripts/collect-openligadb.mjs
       - name: Collect OpenLigaDB fixtures, results and supported competitions
+        continue-on-error: true
         run: node scripts/collect-openligadb.mjs
       - name: Discover distant fixture calendars with Tavily (optional, quota-limited)
         continue-on-error: true
         env:
           TAVILY_API_KEY: ${{ secrets.TAVILY_API_KEY }}
-          TAVILY_FREE_QUOTA_CONFIRMED: "true"
+          TAVILY_FREE_QUOTA_CONFIRMED: ${{ vars.TAVILY_FREE_QUOTA_CONFIRMED }}
         run: node scripts/collect-tavily-discovery.mjs
-      - name: Collect tennis fixtures from independent free fallback
+      - name: Collect tennis fixtures from independent free fallback (optional)
+        continue-on-error: true
         env:
           LIVE_TENNIS_API_KEY: ${{ secrets.LIVE_TENNIS_API_KEY }}
+          LIVE_TENNIS_FREE_QUOTA_CONFIRMED: ${{ vars.LIVE_TENNIS_FREE_QUOTA_CONFIRMED }}
         run: node scripts/collect-tennis-fallback.mjs
       - name: Validate merged sports data
         run: node scripts/validate-data.mjs
@@ -91,7 +91,8 @@ jobs:
           set -euo pipefail
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add -f data/matches.json data/calendar.json data/source-registry.json data/match-knowledge.json data/source-observations.json data/tennis-source-status.json data/tavily-discovery-status.json data/openligadb-data.json data/archive/
+          git add -f data/matches.json data/calendar.json data/source-registry.json data/match-knowledge.json data/source-observations.json data/tennis-source-status.json data/tavily-discovery-status.json data/archive/
+          if [ -f data/openligadb-data.json ]; then git add -f data/openligadb-data.json; fi
           if git diff --cached --quiet; then
             echo "Calendar unchanged."
             exit 0
