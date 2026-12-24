@@ -4,25 +4,6 @@ on:
   schedule:
     - cron: "35 */4 * * *"
   workflow_dispatch:
-  push:
-    branches: [main]
-    paths:
-      - "scripts/collect.mjs"
-      - "scripts/archive.mjs"
-      - "scripts/compact-matches.mjs"
-      - "scripts/coordinate-agents.mjs"
-      - "scripts/brain-director.mjs"
-      - "scripts/calendar-organizer.mjs"
-      - "scripts/analyze-priority-matches.mjs"
-      - "scripts/update-source-registry.mjs"
-      - "scripts/quality-agents.mjs"
-      - "scripts/build-knowledge-base.mjs"
-      - "config/agent-prompts.json"
-      - "config/api-keys.json"
-      - "scripts/check-api-keys.mjs"
-      - "scripts/review-with-openai.mjs"
-      - "scripts/review-with-grok.mjs"
-      - ".github/workflows/agents.yml"
 
 permissions:
   contents: write

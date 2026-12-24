@@ -1,21 +1,13 @@
 name: Archive finished fixtures
 
 on:
-  push:
-    branches: [main]
-    paths:
-      - "scripts/archive.mjs"
-      - "scripts/compact-matches.mjs"
-      - ".github/workflows/archive.yml"
-  schedule:
-    - cron: "41 4 * * *"
   workflow_dispatch:
 
 permissions:
   contents: write
 
 concurrency:
-  group: sports-archive
+  group: expert-coupon-data-writers
   cancel-in-progress: false
 
 jobs:

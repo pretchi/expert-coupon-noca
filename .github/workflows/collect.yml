@@ -1,22 +1,6 @@
 name: Collect sports fixtures
 
 on:
-  push:
-    branches: [main]
-    paths:
-      - "scripts/collect.mjs"
-      - "scripts/collect-openligadb.mjs"
-      - "config/api-keys.json"
-      - "scripts/check-api-keys.mjs"
-      - "scripts/test-api-sports.mjs"
-      - "scripts/collect-tavily-discovery.mjs"
-      - "scripts/collect-tennis-fallback.mjs"
-      - "scripts/validate-data.mjs"
-      - "scripts/archive.mjs"
-      - "scripts/compact-matches.mjs"
-      - "scripts/update-source-registry.mjs"
-      - "scripts/build-knowledge-base.mjs"
-      - ".github/workflows/collect.yml"
   schedule:
     - cron: "17 */4 * * *"
   workflow_dispatch:
