@@ -278,7 +278,8 @@ async function appendAdditionalSportEvents(events, league) {
 }
 for (const league of additionalEspnLeagues) {
   try {
-    const groupsParam = league.slug === "mens-college-basketball" ? "&groups=50" : "";\n    const endpoint = `https://site.api.espn.com/apis/site/v2/sports/${league.sport}/${league.slug}/scoreboard?limit=500${groupsParam}`;
+    const groupsParam = league.slug === "mens-college-basketball" ? "&groups=50" : "";
+    const endpoint = `https://site.api.espn.com/apis/site/v2/sports/${league.sport}/${league.slug}/scoreboard?limit=500${groupsParam}`;
     const response = await fetch(endpoint, {
       headers: { accept: "application/json", "user-agent": "ExpertCoupon-free-fixture-collector/1.0" },
       signal: AbortSignal.timeout(20000)
