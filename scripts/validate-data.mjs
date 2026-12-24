@@ -1,0 +1,28 @@
+import fs from "node:fs/promises";
+
+const matchesPath = "data/matches.json";
+const registryPath = "data/source-registry.json";
+const fail = message => { console.error("DATA VALIDATION FAILED:", message); process.exitCode = 1; };
+const matchesPayload = JSON.parse(await fs.readFile(matchesPath, "utf8"));
+const registry = JSON.parse(await fs.readFile(registryPath, "utf8"));
+if (!Array.isArray(matchesPayload.matches)) fail("data/matches.json must contain a matches array");
+if (!Array.isArray(registry.sources) || !Array.isArray(registry.candidate_sources)) fail("source registry is incomplete");
+const allowed = new Set(registry.sources.map(source => source.name));
+const seen = new Set();
+let provenanceMissing = 0;
+for (const match of matchesPayload.matches || []) {
+  if (!match.id || !match.home || !match.away || !Number.isFinite(Date.parse(match.date))) {
+    fail("fixture missing ID, team or valid date");
+    continue;
+  }
+  const key = [match.sport, match.competition, match.home, match.away, match.date].join("|").toLowerCase();
+  if (seen.has(key)) fail("duplicate fixture: " + key);
+  seen.add(key);
+  if (!Array.isArray(match.sources) || !match.sources.length) provenanceMissing++;
+  for (const source of match.sources || []) {
+    if (!allowed.has(source)) fail("fixture references unregistered source: " + source);
+  }
+  if (match.source_records && !Array.isArray(match.source_records)) fail("source_records must be an array");
+}
+if (provenanceMissing) console.warn("Fixtures without explicit source arrays:", provenanceMissing);
+console.log("Validated", (matchesPayload.matches || []).length, "fixtures and", registry.sources.length, "registered sources.");
