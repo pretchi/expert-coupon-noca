@@ -187,6 +187,60 @@ function summarize(results) {
   };
 }
 
+function poisson(lambda, goals) {
+  let p = Math.exp(-lambda);
+  const values = [p];
+  for (let i = 1; i <= goals; i++) { p *= lambda / i; values.push(p); }
+  return values;
+}
+function blendedRate(venueRate, venueN, overallRate) {
+  if (!Number.isFinite(overallRate)) return Number.isFinite(venueRate) ? venueRate : null;
+  if (!Number.isFinite(venueRate) || !venueN) return overallRate;
+  const weight = venueN / (venueN + 3);
+  return venueRate * weight + overallRate * (1 - weight);
+}
+function buildPrediction(homeResults, awayResults) {
+  const h = summarize(homeResults), a = summarize(awayResults);
+  const enough = homeResults.length >= 5 && awayResults.length >= 5;
+  if (!enough) return {
+    status: "insufficient_data", model: "Expert Coupon Poisson v1",
+    sample: { home: homeResults.length, away: awayResults.length },
+    message: "Pronostic suspendu : au moins 5 résultats vérifiés par équipe sont nécessaires."
+  };
+  const hs = h.venue_split.home, aa = a.venue_split.away;
+  const homeAttack = blendedRate(hs.average_goals_for, hs.sample_size, h.average_goals_for);
+  const awayDefence = blendedRate(hs.average_goals_against, hs.sample_size, h.average_goals_against);
+  const awayAttack = blendedRate(aa.average_goals_for, aa.sample_size, a.average_goals_for);
+  const homeDefence = blendedRate(aa.average_goals_against, aa.sample_size, a.average_goals_against);
+  const leagueMean = (h.average_total_goals + a.average_total_goals) / 2;
+  const homeLambda = Math.max(0.15, Math.min(4.5, (homeAttack + awayDefence) / 2));
+  const awayLambda = Math.max(0.15, Math.min(4.5, (awayAttack + homeDefence) / 2));
+  const hp = poisson(homeLambda, 10), ap = poisson(awayLambda, 10);
+  let homeWin = 0, draw = 0, awayWin = 0, over15 = 0, over25 = 0, over35 = 0, btts = 0, best = {p:-1,home:0,away:0};
+  for (let x = 0; x < hp.length; x++) for (let y = 0; y < ap.length; y++) {
+    const p = hp[x] * ap[y], total = x + y;
+    if (x > y) homeWin += p; else if (x === y) draw += p; else awayWin += p;
+    if (total >= 2) over15 += p;
+    if (total >= 3) over25 += p;
+    if (total >= 4) over35 += p;
+    if (x > 0 && y > 0) btts += p;
+    if (p > best.p) best = {p,home:x,away:y};
+  }
+  const pct = n => Number((n * 100).toFixed(1));
+  const venueSamples = hs.sample_size + aa.sample_size;
+  const confidence = homeResults.length >= 9 && awayResults.length >= 9 && venueSamples >= 6 ? "moyen" : "limité";
+  return {
+    status: "available", model: "Expert Coupon Poisson v1",
+    generated_at: retrievedAt,
+    sample: { home: homeResults.length, away: awayResults.length, home_at_home: hs.sample_size, away_away: aa.sample_size },
+    expected_goals: { home: Number(homeLambda.toFixed(2)), away: Number(awayLambda.toFixed(2)), total: Number((homeLambda + awayLambda).toFixed(2)) },
+    probabilities: { home_win: pct(homeWin), draw: pct(draw), away_win: pct(awayWin), over_1_5: pct(over15), over_2_5: pct(over25), over_3_5: pct(over35), both_teams_score: pct(btts) },
+    most_likely_score: best.home + "-" + best.away,
+    confidence,
+    note: "Estimation statistique Poisson basée sur les buts des résultats récents et les tendances domicile/extérieur. Ce n'est ni une certitude ni une garantie; absences, compositions et tirs/corners ne sont pas intégrés."
+  };
+}
+
 let enriched = 0;
 for (const match of matches) {
   if (!priorityIds.has(String(match.id)) || match.sport !== "football") continue;
@@ -215,6 +269,7 @@ for (const match of matches) {
     errors: [homeId && !homeResults.length ? `Aucun résultat récent exploitable pour ${match.home}` : null,
       awayId && !awayResults.length ? `Aucun résultat récent exploitable pour ${match.away}` : null].filter(Boolean)
   };
+  match.prediction = buildPrediction(homeResults, awayResults);
   match.analysis = {
     generated_at: retrievedAt,
     coverage: homeResults.length >= 10 && awayResults.length >= 10 ? "complete_recent_form" : "partial",
