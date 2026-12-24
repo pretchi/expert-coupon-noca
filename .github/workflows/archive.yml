@@ -1,0 +1,56 @@
+name: Archive finished fixtures
+
+on:
+  schedule:
+    - cron: "41 4 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: sports-archive
+  cancel-in-progress: false
+
+jobs:
+  archive:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout latest main
+        uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Archive completed fixtures
+        run: node scripts/archive.mjs
+      - name: Commit archive safely
+        shell: bash
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -f data/matches.json data/archive/
+          if git diff --cached --quiet; then
+            echo "No finished fixtures to archive."
+            exit 0
+          fi
+          git commit -m "Archive finished sports fixtures"
+          for attempt in 1 2 3; do
+            git fetch origin main
+            if ! git rebase origin/main; then
+              echo "Archive update conflict; aborting to avoid data loss."
+              git rebase --abort
+              exit 1
+            fi
+            if git push origin HEAD:main; then
+              echo "Archive committed and pushed."
+              exit 0
+            fi
+            echo "Push race on attempt $attempt; retrying."
+          done
+          echo "Could not push archive after 3 attempts."
+          exit 1
