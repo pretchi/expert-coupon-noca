@@ -11,7 +11,9 @@ const leagues = [
   { id: "4337", label: "Dutch Eredivisie", expectedSport: "football" },
   { id: "4338", label: "Belgian Pro League", expectedSport: "football" },
   { id: "4480", label: "UEFA Champions League", expectedSport: "football" },
-  { id: "4481", label: "UEFA Europa League", expectedSport: "football" }
+  { id: "4481", label: "UEFA Europa League", expectedSport: "football" },
+  { id: "4753", label: "Algerian Ligue 1", expectedSport: "football" },
+  { id: "5987", label: "Algerian League 2", expectedSport: "football" }
 ];
 const api = "https://www.thesportsdb.com/api/v1/json/123";
 const allowedSports = new Set(["football", "basketball", "cricket", "tennis"]);
