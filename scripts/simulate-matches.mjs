@@ -1,0 +1,129 @@
+import fs from "node:fs/promises";
+
+// Independent football simulator. Deliberately reads only verified sports results;
+// bookmaker odds, bookmaker predictions and other agents' conclusions are not inputs.
+const readJson = async (path, fallback) => {
+  try { return JSON.parse(await fs.readFile(path, "utf8")); }
+  catch { return fallback; }
+};
+const [matchesData, knowledge] = await Promise.all([
+  readJson("data/matches.json", { matches: [] }),
+  readJson("data/match-knowledge.json", { fixtures: {}, results: {}, teams: {} })
+]);
+const now = new Date();
+const nowIso = now.toISOString();
+const normalize = value => String(value || "").normalize("NFKD").toLowerCase()
+  .replace(/[\u0300-\u036f]/g, "").replace(/[^a-z0-9]+/g, " ").trim();
+const validResult = item => Number.isFinite(Date.parse(item?.date || "")) &&
+  Number.isFinite(Number(item?.goals_for)) && Number.isFinite(Number(item?.goals_against)) &&
+  Number(item.goals_for) >= 0 && Number(item.goals_against) >= 0 &&
+  typeof (item.source_url || item.url) === "string" && /^https?:\/\//i.test(item.source_url || item.url);
+const recentFor = (fixture, team, kickoff) => {
+  const section = (fixture.recent_results || []).find(row => normalize(row.team) === normalize(team));
+  return (section?.results || []).filter(validResult)
+    .filter(row => Date.parse(row.date) < kickoff)
+    .sort((a, b) => Date.parse(b.date) - Date.parse(a.date)).slice(0, 10);
+};
+const mean = values => values.length ? values.reduce((a, b) => a + b, 0) / values.length : null;
+const weightedMean = values => {
+  if (!values.length) return null;
+  let sum = 0, weights = 0;
+  values.forEach((value, index) => { const weight = Math.pow(0.88, index); sum += value * weight; weights += weight; });
+  return sum / weights;
+};
+const venueRate = (rows, field, venue, fallback) => {
+  const selected = rows.filter(row => String(row.venue || "").toLowerCase() === venue);
+  return selected.length >= 2 ? weightedMean(selected.map(row => Number(row[field]))) : fallback;
+};
+const poisson = (lambda, limit = 9) => {
+  const values = [Math.exp(-lambda)];
+  for (let i = 1; i <= limit; i++) values.push(values[i - 1] * lambda / i);
+  const total = values.reduce((a, b) => a + b, 0);
+  return values.map(value => value / total);
+};
+const round = value => Math.round(value * 1000) / 10;
+const fixtures = Object.values(knowledge.fixtures || {});
+const active = new Map((matchesData.matches || []).map(match => [String(match.id), match]));
+const candidates = fixtures.map(fixture => ({ ...fixture, ...(active.get(String(fixture.id)) || {}) }))
+  .filter(match => match.sport === "football" && match.home && match.away && Date.parse(match.date) > now.getTime())
+  .sort((a, b) => Date.parse(a.date) - Date.parse(b.date));
+const predictions = [];
+const coverage = { football_fixtures_considered: candidates.length, simulated: 0, insufficient_history: 0,
+  markets_predicted: ["1X2", "double_chance", "total_goals", "both_teams_to_score", "top_exact_scores"],
+  markets_waiting_for_event_data: ["shots", "shots_on_target", "corners", "yellow_cards", "red_cards",
+    "fouls", "throw_ins", "offsides", "goalkeeper_saves", "player_props"] };
+
+for (const fixture of candidates) {
+  const kickoff = Date.parse(fixture.date);
+  const homeRows = recentFor(fixture, fixture.home, kickoff);
+  const awayRows = recentFor(fixture, fixture.away, kickoff);
+  if (homeRows.length < 3 || awayRows.length < 3) {
+    coverage.insufficient_history++;
+    continue;
+  }
+  const homeAttack = venueRate(homeRows, "goals_for", "home", weightedMean(homeRows.map(x => Number(x.goals_for))));
+  const homeDefence = venueRate(homeRows, "goals_against", "home", weightedMean(homeRows.map(x => Number(x.goals_against))));
+  const awayAttack = venueRate(awayRows, "goals_for", "away", weightedMean(awayRows.map(x => Number(x.goals_for))));
+  const awayDefence = venueRate(awayRows, "goals_against", "away", weightedMean(awayRows.map(x => Number(x.goals_against))));
+  const lambdaHome = Math.max(0.15, Math.min(4.5, (homeAttack + awayDefence) / 2));
+  const lambdaAway = Math.max(0.15, Math.min(4.5, (awayAttack + homeDefence) / 2));
+  const homeP = poisson(lambdaHome), awayP = poisson(lambdaAway);
+  let homeWin = 0, draw = 0, awayWin = 0, over = { "1.5": 0, "2.5": 0, "3.5": 0, "4.5": 0 }, btts = 0;
+  const scores = [];
+  for (let h = 0; h < homeP.length; h++) for (let a = 0; a < awayP.length; a++) {
+    const probability = homeP[h] * awayP[a];
+    if (h > a) homeWin += probability; else if (h === a) draw += probability; else awayWin += probability;
+    const total = h + a;
+    for (const line of Object.keys(over)) if (total > Number(line)) over[line] += probability;
+    if (h > 0 && a > 0) btts += probability;
+    scores.push({ score: h + "-" + a, probability });
+  }
+  scores.sort((a, b) => b.probability - a.probability);
+  const outcomes = [{ selection: "1", probability: homeWin }, { selection: "X", probability: draw },
+    { selection: "2", probability: awayWin }].sort((a, b) => b.probability - a.probability);
+  const sourceUrls = [...new Set([...homeRows, ...awayRows].map(row => row.source_url || row.url))];
+  const sample = Math.min(homeRows.length, awayRows.length);
+  predictions.push({
+    match_id: String(fixture.id), sport: "football", competition: fixture.competition || null,
+    kickoff: fixture.date, home: fixture.home, away: fixture.away,
+    generated_at: nowIso, agent: "independent-match-simulator-v1",
+    independence: { bookmaker_data_used: false, other_agent_predictions_used: false,
+      inputs: ["recent_verified_team_results", "home_away_split", "recency_weighting"] },
+    model: "recency_weighted_independent_poisson_goals_v1",
+    expected_goals: { home: Math.round(lambdaHome * 100) / 100, away: Math.round(lambdaAway * 100) / 100 },
+    markets: {
+      result_1x2: outcomes.map(item => ({ ...item, probability_percent: round(item.probability) })),
+      double_chance: [
+        { selection: "1X", probability_percent: round(homeWin + draw) },
+        { selection: "X2", probability_percent: round(draw + awayWin) },
+        { selection: "12", probability_percent: round(homeWin + awayWin) }
+      ],
+      total_goals_over: Object.entries(over).map(([line, probability]) => ({
+        line: Number(line), over_percent: round(probability), under_percent: round(1 - probability)
+      })),
+      both_teams_to_score: { yes_percent: round(btts), no_percent: round(1 - btts) },
+      most_likely_scores: scores.slice(0, 5).map(item => ({ score: item.score, probability_percent: round(item.probability) }))
+    },
+    evidence: { home_recent_matches: homeRows.length, away_recent_matches: awayRows.length,
+      minimum_sample: sample, source_urls: sourceUrls, source_count: sourceUrls.length,
+      latest_result_date: [...homeRows, ...awayRows].map(row => row.date).sort().at(-1) || null },
+    confidence: sample >= 8 ? "moderate" : "low",
+    limitations: ["Probabilités exploratoires, non garanties et non encore validées par backtest walk-forward.",
+      "Aucun marché de tirs, corners, cartons ou touches n'est estimé sans données historiques vérifiées."]
+  });
+  coverage.simulated++;
+}
+const output = {
+  schema_version: 1, generated_at: nowIso, agent: "independent-match-simulator-v1",
+  policy: ["Décider à partir des seules données sportives datées et vérifiables.",
+    "Ne jamais lire ni utiliser cotes, marchés, promotions ou pronostics de bookmakers.",
+    "Les avis des autres agents peuvent être débattus séparément mais ne sont pas des variables du modèle.",
+    "Ne pas inventer les marchés statistiques absents des données.",
+    "N'utiliser que les résultats antérieurs à l'heure du coup d'envoi pour chaque simulation."],
+  coverage, predictions,
+  learning_status: { outcome_tracking: "pending_integration", walk_forward_backtest: "not_yet_available",
+    automatic_weight_updates: false, note: "Aucune adaptation automatique avant la mise en place d'une évaluation historique vérifiable." }
+};
+await fs.writeFile("data/simulation-lab.json", JSON.stringify(output, null, 2) + "\n");
+console.log("Independent simulator:", coverage.simulated, "fixtures simulated;", coverage.insufficient_history,
+  "without enough history; bookmaker inputs: 0.");
