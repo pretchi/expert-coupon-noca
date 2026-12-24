@@ -6,6 +6,12 @@ const now = new Date();
 const generatedAt = now.toISOString();
 const sports = ["football", "basketball", "tennis", "cricket"];
 const promptCatalog = JSON.parse(await fs.readFile("config/agent-prompts.json", "utf8"));
+let simulationLab = { predictions: [], generated_at: null };
+try { simulationLab = JSON.parse(await fs.readFile("data/simulation-lab.json", "utf8")); } catch {}
+const simulationFresh = Number.isFinite(Date.parse(simulationLab.generated_at || "")) &&
+  now.getTime() - Date.parse(simulationLab.generated_at) <= 8 * 60 * 60 * 1000 &&
+  now.getTime() >= Date.parse(simulationLab.generated_at) - 5 * 60 * 1000;
+const simulationByMatch = new Map((simulationLab.predictions || []).map(item => [String(item.match_id), item]));
 const messages = [];
 const reports = [];
 const DEEP_REVIEW_WINDOW_HOURS = 24 * 7;
@@ -45,8 +51,9 @@ for (const item of priorityQueue) {
     { agent: specialist, task: "collect_team_form", depends_on: [] },
     { agent: "form-analyst", task: "compare_recent_form", depends_on: ["collect_team_form"] },
     { agent: "statistics-analyst", task: "build_statistical_comparison", depends_on: ["collect_team_form"] },
+    { agent: "independent-simulator", task: "simulate_independent_match_outcomes", depends_on: ["collect_team_form", "build_statistical_comparison"] },
     { agent: "team-news-verifier", task: "check_team_news_and_lineups", depends_on: ["collect_team_form"] },
-    { agent: "verification-agent", task: "verify_sources_and_facts", depends_on: ["compare_recent_form", "build_statistical_comparison", "check_team_news_and_lineups"] }
+    { agent: "verification-agent", task: "verify_sources_and_facts", depends_on: ["compare_recent_form", "build_statistical_comparison", "simulate_independent_match_outcomes", "check_team_news_and_lineups"] }
   ];
   for (let stageIndex = 0; stageIndex < stages.length; stageIndex++) {
     const stage = stages[stageIndex];
@@ -68,8 +75,8 @@ for (const item of priorityQueue) {
       task: stage.task,
       depends_on: stage.depends_on.map(name => `deep-${matchId}-${name}`),
       status: evidenceReady ? "completed" : "queued",
-      evidence_source: evidenceReady ? (match.statistics?.source || "ESPN") : null,
-      completed_at: evidenceReady ? (match.statistics?.verified_at || generatedAt) : null,
+      evidence_source: evidenceReady ? (stage.task === "simulate_independent_match_outcomes" ? "independent-simulator / historical sports data" : (match.statistics?.source || "ESPN")) : null,
+      completed_at: evidenceReady ? (stage.task === "simulate_independent_match_outcomes" ? simulationLab.generated_at : (match.statistics?.verified_at || generatedAt)) : null,
       completion_rule: "Ne passer à completed qu'après collecte d'un résultat et de ses sources datées."
     });
   }
@@ -81,6 +88,19 @@ const addMessage = (from, to, type, matchId, content) => messages.push({
   created_at: generatedAt,
   content
 });
+
+for (const item of priorityQueue) {
+  const matchId = String(item.match.id);
+  const prediction = simulationFresh ? simulationByMatch.get(matchId) : null;
+  if (!prediction) continue;
+  const outcomes = (prediction.markets?.result_1x2 || []).map(value => `${value.selection}=${value.probability_percent}%`).join(", ");
+  addMessage("independent-simulator", "statistics-analyst", "independent_simulation_handoff", matchId,
+    `Diagnostic autonome publié avant confrontation : ${outcomes || "marchés indisponibles"}. Modèle ${prediction.model}. Entrées bookmakers : non; prédictions d'autres agents : non. Échantillon ${prediction.evidence?.home_recent_matches || 0}/${prediction.evidence?.away_recent_matches || 0}; vérifier les données et contester si une preuve sportive le justifie.`);
+  addMessage("independent-simulator", "verification-agent", "simulation_for_independent_verification", matchId,
+    `Vérifier les dates, sources, échantillons et calculs de la simulation ${prediction.model}. Les conclusions des autres agents ne sont pas des entrées du modèle.`);
+  addMessage("independent-simulator", "central-coordinator", "simulation_ready", matchId,
+    `Simulation indépendante disponible; marchés calculés : ${Object.keys(prediction.markets || {}).join(", ")}. Marchés non documentés laissés indisponibles.`);
+}
 
 function auditFixture(match) {
   const issues = [];
@@ -198,7 +218,7 @@ const board = {
   orchestration: {
     brain: "central-coordinator",
     policy: "Toutes les rencontres des 7 prochains jours, classées par prochain coup d'envoi.",
-    pipeline: ["spécialiste du sport : collecte", "form-analyst : forme récente", "statistics-analyst : comparaison statistique", "team-news-verifier : actualités et compositions", "verification-agent : contrôle des preuves", "central-coordinator : décision finale"],
+    pipeline: ["spécialiste du sport : collecte", "form-analyst : forme récente", "statistics-analyst : comparaison statistique", "independent-simulator : simulation autonome publiée avant débat", "team-news-verifier : actualités et compositions", "verification-agent : contrôle des preuves et confrontation", "central-coordinator : décision finale"],
     queued_tasks: taskQueue.filter(task => task.status === "queued").length,
     completed_tasks: taskQueue.filter(task => task.status === "completed").length,
     rule: "Une tâche ne peut être déclarée terminée sans résultat exploitable, source et date de vérification."
