@@ -428,7 +428,7 @@ $('matches').innerHTML=html||'<div class="empty"><strong>Aucune rencontre vérif
 renderAnalysisShelf(base);
 $('analysisCards').querySelectorAll('[data-analysis-detail]').forEach(b=>b.addEventListener('click',()=>detail(base[+b.dataset.analysisDetail])));
 $('matches').querySelectorAll('[data-detail]').forEach(b=>b.addEventListener('click',e=>{e.stopPropagation();const card=b.closest('[data-compact-match]');toggleMatchDetails(base[+b.dataset.detail],card);}));$('matches').querySelectorAll('[data-compact-match]').forEach(card=>{const open=()=>toggleMatchDetails(base[+card.dataset.compactMatch],card);card.addEventListener('click',e=>{if(!e.target.closest('button'))open();});card.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();open();}});});}
-function toggleMatchDetails(m,card){const modal=$('modal');if(modal.open&&modal.parentElement===card){modal.close();modal.classList.remove('inline-details');delete card.dataset.expanded;document.body.appendChild(modal);return;}detail(m,card);}
+function toggleMatchDetails(m,card){const modal=$('modal');if(modal.open&&modal.dataset.matchId===String(m.id)){modal.close();delete modal.dataset.matchId;return;}detail(m);modal.dataset.matchId=String(m.id);}
 function detail(m,inlineCard=null){
  const info=competitionInfo(m);
  $('predictionPanel').innerHTML=predictionMarkup(m);
