@@ -67,7 +67,7 @@ dialog{border-radius:26px;background:linear-gradient(145deg,#172a42,#0f1c2e);box
 <div class="notice">Les analyses sont informatives et ne garantissent aucun résultat. Les statistiques ne sont affichées que si elles sont fournies par une source vérifiable. Les cotes et promotions des bookmakers sont exclues des calculs.</div>
 <footer>EXPERT COUPON · Horaires Africa/Algiers · Données manquantes = aucune prédiction générée.<br><a href="./archive.html" style="color:var(--green)">Consulter les archives des rencontres</a><br><a href="https://sportscore.com/" rel="dofollow" style="color:#91a3ba">Powered by SportScore</a></footer>
 </main>
-<dialog id="modal"><button class="details close" id="close">✕ Fermer</button><div class="analysishead"><span class="eyebrow">DOSSIER MATCH</span><span class="statepill" id="analysisState">Diagnostic en cours</span></div><h3 id="modalTitle">Analyse de la rencontre</h3><p id="modalSub" class="hint"></p><div class="detailgrid" id="detailgrid"></div><section class="predictionbox"><h4>1. Diagnostic rapide</h4><div id="diagnostic" class="analysisnote"></div></section><section class="predictionbox"><h4>2. Marchés à examiner en priorité</h4><p class="hint">Ordre de vérification, pas une recommandation automatique. Un marché ne sera retenu qu’avec des statistiques récentes et concordantes.</p><div id="marketChoice"></div><div id="marketlist" class="marketlist"></div></section><section class="predictionbox"><h4>3. Sources et avis externes</h4><p class="hint">Ouvrir les sources pour comparer les analyses. Une prédiction éditoriale reste un avis, pas une donnée officielle.</p><div id="sourcegroups"></div></section><p class="hint">Règle Expert Coupon : si les preuves sont insuffisantes ou contradictoires, la meilleure décision est de ne pas sélectionner ce match. Les cotes et promotions ne servent jamais au diagnostic.</p></dialog>
+<dialog id="modal"><button class="details close" id="close">✕ Fermer</button><div class="analysishead"><span class="eyebrow">DOSSIER MATCH</span><span class="statepill" id="analysisState">Diagnostic en cours</span></div><h3 id="modalTitle">Analyse de la rencontre</h3><p id="modalSub" class="hint"></p><div class="detailgrid" id="detailgrid"></div><section class="predictionbox"><h4>1. Diagnostic rapide</h4><div id="diagnostic" class="analysisnote"></div></section><section class="predictionbox"><h4>2. Marchés à examiner en priorité</h4><p class="hint">Ordre de vérification, pas une recommandation automatique. Un marché ne sera retenu qu’avec des statistiques récentes et concordantes.</p><div id="marketChoice"></div><div id="marketlist" class="marketlist"></div></section><section class="predictionbox"><h4>3. Forme récente et statistiques des équipes</h4><p class="hint">Recherche en direct des derniers résultats et confrontations via SportScore. Les chiffres ne sont affichés que si la source les fournit.</p><div id="liveAnalysis" class="analysisnote">Chargement des données sportives…</div></section><section class="predictionbox"><h4>4. Sources et avis externes</h4><p class="hint">Ouvrir les sources pour comparer les analyses. Une prédiction éditoriale reste un avis, pas une donnée officielle.</p><div id="sourcegroups"></div></section><p class="hint">Règle Expert Coupon : si les preuves sont insuffisantes ou contradictoires, la meilleure décision est de ne pas sélectionner ce match. Les cotes et promotions ne servent jamais au diagnostic.</p></dialog>
 <script>
 (()=>{'use strict';
 const API='./data/matches.json';let all=[],sport='all',status='all';
@@ -158,7 +158,122 @@ function detail(m){
  const rows=[['Pays du championnat',info.country||'Compétition internationale / non classée'],['Sport',m.sport],['Compétition',m.competition],['Statut',m.status||'Non fourni'],['Lieu',m.venue],['Source du calendrier',m.source],['Lien source',m.source_url],['ID de rencontre',m.id],['Dernière vérification',m.verified_at?fmt(m.verified_at):'Non fournie']];
  $('detailgrid').innerHTML=rows.map(([k,v])=>'<div><small>'+esc(k)+'</small>'+esc(v||'Non disponible')+'</div>').join('');
  $('modal').showModal();
+ loadTeamAnalysis(m);
 }
+
+let analysisRequest=0;
+const ssBase='https://sportscore.com/api';
+const normTeam=s=>String(s||'').normalize('NFKD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,' ').trim();
+async function ssGet(path){
+ const response=await fetch(ssBase+path,{headers:{accept:'application/json'},cache:'no-store',signal:AbortSignal.timeout(12000)});
+ if(!response.ok)throw new Error('SportScore HTTP '+response.status);
+ return response.json();
+}
+function collectArrays(value,out=[],depth=0){
+ if(!value||depth>5)return out;
+ if(Array.isArray(value)){out.push(value);return out;}
+ if(typeof value==='object')for(const v of Object.values(value))collectArrays(v,out,depth+1);
+ return out;
+}
+function collectObjects(value,out=[],depth=0){
+ if(!value||typeof value!=='object'||depth>6)return out;
+ if(Array.isArray(value)){for(const v of value)collectObjects(v,out,depth+1);return out;}
+ out.push(value);for(const v of Object.values(value))collectObjects(v,out,depth+1);return out;
+}
+function teamSlugFrom(payload,target){
+ const wanted=normTeam(target);
+ const objects=collectObjects(payload);
+ const ranked=objects.map(o=>{
+  const name=o.name||o.team_name||o.teamName||o.display_name||o.displayName||o.title||o.full_name;
+  const slug=o.slug||o.team_slug||o.teamSlug;
+  if(!name||!slug)return null;
+  const candidate=normTeam(name);
+  const score=candidate===wanted?3:(candidate.length>5&&(candidate.includes(wanted)||wanted.includes(candidate))?1:0);
+  return score?{slug:String(slug),score}:null;
+ }).filter(Boolean).sort((a,b)=>b.score-a.score);
+ return ranked[0]?.slug||null;
+}
+function teamNameIn(m,side){
+ const keys=side==='home'?['home_team','homeTeam','home','team_home','team1','home_name','homeName']:['away_team','awayTeam','away','team_away','team2','away_name','awayName'];
+ for(const key of keys){const v=m?.[key];if(typeof v==='string')return v;if(v&&typeof v==='object')return v.name||v.display_name||v.displayName||v.team_name||'';}
+ return '';
+}
+function numericScore(m,side){
+ const keys=side==='home'?['home_score','homeScore','home_goals','homeGoals','score_home','home_points']:['away_score','awayScore','away_goals','awayGoals','score_away','away_points'];
+ for(const key of keys){const n=Number(m?.[key]);if(m?.[key]!==null&&m?.[key]!==''&&Number.isFinite(n))return n;}
+ const obj=m?.[side==='home'?'homeTeam':'awayTeam']||m?.[side==='home'?'home_team':'away_team'];
+ if(obj&&typeof obj==='object')for(const key of ['score','goals','points','runs']){const n=Number(obj[key]);if(obj[key]!==null&&obj[key]!==''&&Number.isFinite(n))return n;}
+ const score=m?.score;
+ if(typeof score==='string'){const match=score.match(/^\s*(\d+)\s*[-:]\s*(\d+)\s*$/);if(match)return Number(match[side==='home'?1:2]);}
+ if(score&&typeof score==='object'){const n=Number(score[side]??score[side==='home'?'home_score':'away_score']);if(Number.isFinite(n))return n;}
+ return null;
+}
+function matchDate(m){return m.date||m.datetime||m.start_time||m.kickoff||m.utc_date||m.match_date||'';}
+function matchStatus(m){return String(m.status||m.state||m.result_status||'').toLowerCase();}
+function summarizeTeamMatches(matches,target){
+ const name=normTeam(target);
+ const rows=matches.map(m=>{
+  const home=teamNameIn(m,'home'),away=teamNameIn(m,'away');
+  const side=normTeam(home)===name?'home':normTeam(away)===name?'away':null;
+  if(!side)return null;
+  const hs=numericScore(m,'home'),as=numericScore(m,'away');
+  const status=matchStatus(m),date=matchDate(m);
+  const finished=/finish|final|complete|played|full.?time|post/.test(status)||(date&&Date.parse(date)<Date.now()&&hs!==null&&as!==null);
+  if(!finished)return null;
+  let outcome='';
+  if(hs!==null&&as!==null)outcome=(hs===as?'N':((side==='home'?hs>as:as>hs)?'V':'D'));
+  else{
+   const winner=normTeam(m.winner||m.winning_team||m.winner_name||'');
+   if(winner)outcome=winner===name?'V':'D';
+  }
+  return {m,home,away,hs,as,side,date,outcome};
+ }).filter(Boolean).sort((a,b)=>Date.parse(b.date||0)-Date.parse(a.date||0)).slice(0,5);
+ const played=rows.filter(r=>r.outcome);
+ const wins=played.filter(r=>r.outcome==='V').length,draws=played.filter(r=>r.outcome==='N').length,losses=played.filter(r=>r.outcome==='D').length;
+ const scored=rows.filter(r=>r.hs!==null&&r.as!==null);
+ const gf=scored.reduce((sum,r)=>sum+(r.side==='home'?r.hs:r.as),0);
+ const ga=scored.reduce((sum,r)=>sum+(r.side==='home'?r.as:r.hs),0);
+ return {rows,form:played.map(r=>r.outcome).join(' '),wins,draws,losses,avgFor:scored.length?(gf/scored.length).toFixed(2):null,avgAgainst:scored.length?(ga/scored.length).toFixed(2):null};
+}
+function scoreText(r){return r.hs!==null&&r.as!==null?r.hs+' – '+r.as:(r.m.score||r.m.result||'Score non fourni');}
+function recentCard(target,summary){
+ const rows=summary.rows;
+ const stats=summary.avgFor!==null?'<p style="margin:6px 0">Moyenne marquée / encaissée : <strong>'+summary.avgFor+' / '+summary.avgAgainst+'</strong></p>':'';
+ const form=summary.form?'<p style="margin:6px 0">Forme récente : <strong>'+esc(summary.form)+'</strong> · '+summary.wins+' V / '+summary.draws+' N / '+summary.losses+' D</p>':'<p class="hint">Résultats insuffisants pour calculer une forme fiable.</p>';
+ const list=rows.length?'<ul style="margin:8px 0 0;padding-left:18px">'+rows.map(r=>'<li>'+esc(fmt(r.date))+' · '+esc(r.home)+' '+esc(scoreText(r))+' '+esc(r.away)+'</li>').join('')+'</ul>':'<p class="hint">Aucun match récent exploitable fourni par la source.</p>';
+ return '<div class="market" style="margin-top:10px"><strong>'+esc(target)+'</strong>'+form+stats+list+'</div>';
+}
+async function loadTeamAnalysis(m){
+ const request=++analysisRequest,box=$('liveAnalysis');
+ box.innerHTML='Recherche des équipes et de leurs derniers résultats…';
+ try{
+  const sportName=m.sport;
+  const searches=await Promise.all([m.home,m.away].map(name=>ssGet('/v1/search/?q='+encodeURIComponent(name)+'&sport='+encodeURIComponent(sportName)+'&limit=10')));
+  if(request!==analysisRequest)return;
+  const homeSlug=teamSlugFrom(searches[0],m.home),awaySlug=teamSlugFrom(searches[1],m.away);
+  if(!homeSlug||!awaySlug)throw new Error('Une ou deux équipes ne sont pas identifiées avec certitude.');
+  const schedules=await Promise.all([homeSlug,awaySlug].map(slug=>ssGet('/widget/team/?sport='+encodeURIComponent(sportName)+'&slug='+encodeURIComponent(slug)+'&limit=10')));
+  if(request!==analysisRequest)return;
+  const homeArrays=collectArrays(schedules[0]),awayArrays=collectArrays(schedules[1]);
+  const homeMatches=homeArrays.find(a=>a.length&&a.some(x=>x&&typeof x==='object'&&(x.home_team||x.homeTeam||x.home||x.match_date||x.date)))||[];
+  const awayMatches=awayArrays.find(a=>a.length&&a.some(x=>x&&typeof x==='object'&&(x.home_team||x.homeTeam||x.home||x.match_date||x.date)))||[];
+  const h=summarizeTeamMatches(homeMatches,m.home),a=summarizeTeamMatches(awayMatches,m.away);
+  let h2hHtml='';
+  try{
+   const h2h=await ssGet('/v1/h2h/?sport='+encodeURIComponent(sportName)+'&team1='+encodeURIComponent(homeSlug)+'&team2='+encodeURIComponent(awaySlug)+'&limit=10');
+   if(request!==analysisRequest)return;
+   const arr=collectArrays(h2h).find(list=>list.length&&list.some(x=>x&&typeof x==='object'&&(x.home_team||x.homeTeam||x.home||x.date)))||[];
+   if(arr.length)h2hHtml='<div class="market" style="margin-top:10px"><strong>Confrontations directes récentes</strong><ul style="margin:8px 0 0;padding-left:18px">'+arr.slice(0,8).map(x=>'<li>'+esc(fmt(matchDate(x)))+' · '+esc(teamNameIn(x,'home'))+' '+esc(x.score||((numericScore(x,'home')!==null&&numericScore(x,'away')!==null)?numericScore(x,'home')+' – '+numericScore(x,'away'):'score non fourni'))+' '+esc(teamNameIn(x,'away'))+'</li>').join('')+'</ul></div>';
+  }catch{}
+  if(request!==analysisRequest)return;
+  const total=h.rows.length+a.rows.length;
+  box.innerHTML=(total?'<p><strong>Résultats récupérés :</strong> '+total+' rencontres récentes identifiées.</p>':'<p><strong>Aucun résultat récent exploitable n’a été renvoyé pour ces équipes.</strong></p>')+recentCard(m.home,h)+recentCard(m.away,a)+h2hHtml+'<p class="hint" style="margin-top:10px">Source : <a href="https://sportscore.com/developers/" target="_blank" rel="noopener noreferrer" style="color:var(--green)">SportScore API</a>. Données consultées à l’ouverture de cette fiche. Ces résultats ne suffisent pas, à eux seuls, à valider un pari.</p>';
+ }catch(error){
+  if(request!==analysisRequest)return;
+  box.innerHTML='<strong>Statistiques non disponibles pour cette rencontre.</strong><p class="hint" style="margin:6px 0 0">'+esc(error.message||'Source temporairement indisponible')+'. Aucun chiffre n’est estimé ou inventé.</p><p class="hint">Source testée : <a href="https://sportscore.com/developers/" target="_blank" rel="noopener noreferrer" style="color:var(--green)">SportScore</a>.</p>';
+ }
+}
+
 async function load(){const btn=$('refresh');btn.disabled=true;btn.textContent='Chargement…';$('connection').textContent='● Connexion…';try{const r=await fetch(API,{headers:{accept:'application/json'},cache:'no-store'});if(!r.ok)throw Error('HTTP '+r.status);const data=await r.json();const rows=Array.isArray(data)?data:data.matches;if(!Array.isArray(rows))throw Error('Format API invalide');all=rows.filter(valid);$('connection').textContent='● Serveur connecté';$('connection').style.color='var(--green)';$('updated').textContent=new Date().toLocaleTimeString('fr-FR',{hour:'2-digit',minute:'2-digit'});render();}catch(e){all=[];$('connection').textContent='● API indisponible';$('connection').style.color='var(--amber)';$('updated').textContent='—';render();$('matches').insertAdjacentHTML('beforeend','<p class="hint">Connexion calendrier impossible ('+esc(e.message)+'). GitHub Actions actualise automatiquement le fichier du calendrier. Réessayez après la prochaine collecte.</p>');}finally{btn.disabled=false;btn.textContent='↻ Actualiser';}}
 $('sports').addEventListener('click',e=>{const b=e.target.closest('[data-sport]');if(!b)return;sport=b.dataset.sport;document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('active',x===b));render();});
 $('filters').addEventListener('click',e=>{const b=e.target.closest('[data-status]');if(b){status=b.dataset.status;document.querySelectorAll('.filter').forEach(x=>x.classList.toggle('active',x===b));render();}});
