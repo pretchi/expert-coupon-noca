@@ -1,6 +1,7 @@
 import fs from "node:fs/promises";
 
 const now = new Date();
+const archiveIndexExists = await fs.access("data/archive/index.json").then(() => true).catch(() => false);
 const cutoff = now.getTime() - 24 * 60 * 60 * 1000;
 const inputPath = "data/matches.json";
 const archiveDir = "data/archive";
@@ -57,6 +58,7 @@ for (const [year, additions] of moved) {
   await fs.writeFile(file, JSON.stringify({ year, count: matches.length, updated_at: now.toISOString(), matches }, null, 2) + "\n");
 }
 
+const archivedCount = [...moved.values()].reduce((sum, list) => sum + list.length, 0);
 const years = new Set(index.years.map(item => Number(item.year)));
 for (const year of moved.keys()) years.add(year);
 const refreshed = [];
@@ -67,10 +69,14 @@ for (const year of [...years].sort((a, b) => b - a)) {
     refreshed.push({ year, file, count: Array.isArray(data.matches) ? data.matches.length : 0 });
   } catch {}
 }
-await fs.writeFile(indexPath, JSON.stringify({ generated_at: now.toISOString(), total_archived: refreshed.reduce((sum, item) => sum + item.count, 0), years: refreshed }, null, 2) + "\n");
-payload.matches = keep.sort((a, b) => Date.parse(a.date) - Date.parse(b.date));
-payload.count = keep.length;
-payload.generated_at = now.toISOString();
-payload.archived_this_run = [...moved.values()].reduce((sum, list) => sum + list.length, 0);
-await fs.writeFile(inputPath, JSON.stringify(payload, null, 2) + "\n");
-console.log(`Archived ${payload.archived_this_run} fixtures; ${keep.length} remain in the active calendar; archive total: ${refreshed.reduce((sum, item) => sum + item.count, 0)}.`);
+if (archivedCount > 0 || !archiveIndexExists) {
+  await fs.writeFile(indexPath, JSON.stringify({ generated_at: now.toISOString(), total_archived: refreshed.reduce((sum, item) => sum + item.count, 0), years: refreshed }, null, 2) + "\n");
+}
+if (archivedCount > 0) {
+  payload.matches = keep.sort((a, b) => Date.parse(a.date) - Date.parse(b.date));
+  payload.count = keep.length;
+  payload.generated_at = now.toISOString();
+  payload.archived_this_run = archivedCount;
+  await fs.writeFile(inputPath, JSON.stringify(payload, null, 2) + "\n");
+}
+console.log(`Archived ${archivedCount} fixtures; ${keep.length} remain in the active calendar; archive total: ${refreshed.reduce((sum, item) => sum + item.count, 0)}.`);
