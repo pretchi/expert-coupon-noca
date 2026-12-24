@@ -477,7 +477,8 @@ await fs.mkdir("data", { recursive: true });
 await fs.writeFile("data/matches.json", JSON.stringify({
   matches,
   count: matches.length,
-  sports_covered: [...new Set(matches.map(match => match.sport))],\n  additional_competitions_checked: additionalEspnLeagues,
+  sports_covered: [...new Set(matches.map(match => match.sport))],
+  additional_competitions_checked: additionalEspnLeagues,
   competitions_checked: leagues.map(({ id, label, expectedSport }) => ({ id, label, sport: expectedSport })),
   sources: ["TheSportsDB", "ESPN"],
   generated_at: new Date().toISOString(),
