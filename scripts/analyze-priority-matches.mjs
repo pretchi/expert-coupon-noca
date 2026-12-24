@@ -125,7 +125,25 @@ function summarize(results) {
   const scored = results.filter(item => item.goals_for > 0).length;
   const cleanSheets = results.filter(item => item.goals_against === 0).length;
   const bothScored = results.filter(item => item.goals_for > 0 && item.goals_against > 0).length;
+  const totals = results.map(item => item.goals_for + item.goals_against);
   const points = wins * 3 + draws;
+  const lastFive = results.slice(0, 5);
+  const lastFiveWins = lastFive.filter(item => item.result === "W").length;
+  const lastFiveDraws = lastFive.filter(item => item.result === "D").length;
+  const split = side => {
+    const rows = results.filter(item => String(item.venue || "").toLowerCase() === side);
+    const n = rows.length;
+    const w = rows.filter(item => item.result === "W").length;
+    const d = rows.filter(item => item.result === "D").length;
+    const gf = rows.reduce((sum, item) => sum + item.goals_for, 0);
+    const ga = rows.reduce((sum, item) => sum + item.goals_against, 0);
+    return {
+      sample_size: n, wins: w, draws: d, losses: n - w - d,
+      win_rate: n ? Number((w / n * 100).toFixed(1)) : null,
+      average_goals_for: n ? Number((gf / n).toFixed(2)) : null,
+      average_goals_against: n ? Number((ga / n).toFixed(2)) : null
+    };
+  };
   let streak = "";
   if (results.length) {
     const latest = results[0].result;
@@ -133,20 +151,37 @@ function summarize(results) {
     for (const item of results) { if (item.result !== latest) break; count++; }
     streak = latest + count;
   }
+  const rate = (count, n) => n ? Number((count / n * 100).toFixed(1)) : null;
   return {
     sample_size: played, wins, draws, losses,
-    win_rate: played ? Number((wins / played * 100).toFixed(1)) : null,
+    win_rate: rate(wins, played),
     points, points_per_match: played ? Number((points / played).toFixed(2)) : null,
     goals_for: goalsFor, goals_against: goalsAgainst,
     goal_difference: goalsFor - goalsAgainst,
     average_goals_for: played ? Number((goalsFor / played).toFixed(2)) : null,
     average_goals_against: played ? Number((goalsAgainst / played).toFixed(2)) : null,
-    scoring_rate: played ? Number((scored / played * 100).toFixed(1)) : null,
+    average_total_goals: played ? Number((totals.reduce((sum, value) => sum + value, 0) / played).toFixed(2)) : null,
+    scoring_rate: rate(scored, played),
     clean_sheets: cleanSheets,
-    clean_sheet_rate: played ? Number((cleanSheets / played * 100).toFixed(1)) : null,
+    clean_sheet_rate: rate(cleanSheets, played),
     both_teams_scored: bothScored,
-    both_teams_scored_rate: played ? Number((bothScored / played * 100).toFixed(1)) : null,
+    both_teams_scored_rate: rate(bothScored, played),
+    over_1_5: totals.filter(value => value >= 2).length,
+    over_1_5_rate: rate(totals.filter(value => value >= 2).length, played),
+    over_2_5: totals.filter(value => value >= 3).length,
+    over_2_5_rate: rate(totals.filter(value => value >= 3).length, played),
+    over_3_5: totals.filter(value => value >= 4).length,
+    over_3_5_rate: rate(totals.filter(value => value >= 4).length, played),
+    under_2_5_rate: rate(totals.filter(value => value <= 2).length, played),
     unbeaten: wins + draws,
+    last5: {
+      sample_size: lastFive.length,
+      form: lastFive.map(item => item.result).join(""),
+      wins: lastFiveWins, draws: lastFiveDraws,
+      losses: lastFive.length - lastFiveWins - lastFiveDraws,
+      win_rate: rate(lastFiveWins, lastFive.length)
+    },
+    venue_split: { home: split("home"), away: split("away") },
     form: results.map(item => item.result).join(""),
     current_streak: streak
   };
