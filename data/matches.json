@@ -11,24 +11,40 @@
       "venue": "Villa Park",
       "source": "TheSportsDB",
       "source_url": "https://www.thesportsdb.com/",
-      "verified_at": "2026-12-24T02:30:15.730Z"
+      "verified_at": "2026-12-24T02:33:23.130Z"
     }
   ],
   "count": 1,
   "sports_covered": [
     "football"
   ],
+  "competitions_checked": [
+    {
+      "id": "4328",
+      "label": "English Premier League",
+      "sport": "football"
+    },
+    {
+      "id": "4367",
+      "label": "NBA",
+      "sport": "basketball"
+    },
+    {
+      "id": "4460",
+      "label": "Indian Premier League",
+      "sport": "cricket"
+    },
+    {
+      "id": "4464",
+      "label": "ATP World Tour",
+      "sport": "tennis"
+    }
+  ],
   "sources": [
     "TheSportsDB"
   ],
-  "generated_at": "2026-12-24T02:30:16.310Z",
+  "generated_at": "2026-12-24T02:33:23.682Z",
   "errors": [],
-  "skipped_events": [
-    {
-      "id": "2650545",
-      "source_sport": "Baseball",
-      "reason": "Unsupported or missing source sport"
-    }
-  ],
-  "coverage_note": "Le sport est déterminé par le champ strSport de la source. Les événements sans sport reconnu sont exclus pour éviter toute mauvaise classification."
+  "skipped_events": [],
+  "coverage_note": "Chaque rencontre doit avoir un sport source reconnu et correspondre au sport attendu de sa compétition. Les événements incohérents ou incomplets sont exclus."
 }
