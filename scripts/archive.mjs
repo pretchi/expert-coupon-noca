@@ -1,14 +1,15 @@
 import fs from "node:fs/promises";
 
 const now = new Date();
-const archiveIndexExists = await fs.access("data/archive/index.json").then(() => true).catch(() => false);
 const cutoff = now.getTime() - 24 * 60 * 60 * 1000;
+const staleLiveThreshold = 6 * 60 * 60 * 1000;
 const inputPath = "data/matches.json";
 const archiveDir = "data/archive";
 const payload = JSON.parse(await fs.readFile(inputPath, "utf8"));
 const active = Array.isArray(payload.matches) ? payload.matches : [];
 const keep = [];
 const moved = new Map();
+let statusesUpdated = 0;
 
 function archiveKey(match) {
   if (match.source && match.id) return `${match.source}:${match.id}`;
@@ -17,14 +18,16 @@ function archiveKey(match) {
 
 for (const original of active) {
   const kickoff = Date.parse(original.date);
-  const staleLive = original.status === "live" && Number.isFinite(kickoff) && kickoff < cutoff;
+  const staleLive = original.status === "live" && Number.isFinite(kickoff)
+    && now.getTime() - kickoff > staleLiveThreshold;
   const match = staleLive
     ? {
         ...original,
         status: "unknown",
-        status_detail: [original.status_detail, "Ancien statut en direct non reconfirmé ; résultat en attente."].filter(Boolean).join(" ")
+        status_detail: [original.status_detail, "Ancien statut en direct expiré après 6 h sans confirmation ; résultat en attente."].filter(Boolean).join(" ")
       }
     : original;
+  if (staleLive) statusesUpdated++;
   const explicitlyFinished = match.status === "finished";
   const safelyPast = Number.isFinite(kickoff) && kickoff < cutoff && match.status !== "live";
   if (!explicitlyFinished && !safelyPast) {
@@ -77,14 +80,19 @@ for (const year of [...years].sort((a, b) => b - a)) {
     refreshed.push({ year, file, count: Array.isArray(data.matches) ? data.matches.length : 0 });
   } catch {}
 }
-if (archivedCount > 0 || !archiveIndexExists) {
-  await fs.writeFile(indexPath, JSON.stringify({ generated_at: now.toISOString(), total_archived: refreshed.reduce((sum, item) => sum + item.count, 0), years: refreshed }, null, 2) + "\n");
-}
-if (archivedCount > 0) {
+const archiveTotal = refreshed.reduce((sum, item) => sum + item.count, 0);
+// Keep the archive heartbeat current even on runs with no new completed fixtures.
+await fs.writeFile(indexPath, JSON.stringify({
+  generated_at: now.toISOString(),
+  total_archived: archiveTotal,
+  years: refreshed
+}, null, 2) + "\n");
+
+if (archivedCount > 0 || statusesUpdated > 0) {
   payload.matches = keep.sort((a, b) => Date.parse(a.date) - Date.parse(b.date));
   payload.count = keep.length;
   payload.generated_at = now.toISOString();
-  payload.archived_this_run = archivedCount;
+  if (archivedCount > 0) payload.archived_this_run = archivedCount;
   await fs.writeFile(inputPath, JSON.stringify(payload, null, 2) + "\n");
 }
-console.log(`Archived ${archivedCount} fixtures; ${keep.length} remain in the active calendar; archive total: ${refreshed.reduce((sum, item) => sum + item.count, 0)}.`);
+console.log(`Archived ${archivedCount} fixtures; expired ${statusesUpdated} stale live labels; ${keep.length} remain active; archive total: ${archiveTotal}.`);
