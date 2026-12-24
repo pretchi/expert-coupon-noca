@@ -1,0 +1,9 @@
+name = "expert-coupon-api"
+main = "worker.js"
+compatibility_date = "2026-12-24"
+workers_dev = true
+
+[vars]
+# Configure only real team slugs returned by SportScore's team directory.
+# Example: TEAM_SLUGS = '{"football":["barcelona","real-madrid"],"basketball":["los-angeles-lakers"],"cricket":[],"tennis":[]}'
+TEAM_SLUGS = "{}"
