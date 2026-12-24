@@ -250,7 +250,8 @@ function detail(m){
   ['Bilans de saison',!!(m.home_record||m.away_record)],
   ['Statistiques récentes',hasStats],
   ['Forme récente',hasForm],
-  ['Confrontations directes',hasH2H]
+  ['Confrontations directes',hasH2H],
+  ...(m.sport==='football'?[['Tirs cadrés récents',!!(m.statistics?.home?.shots_on_target_per_match!==undefined&&m.statistics?.away?.shots_on_target_per_match!==undefined)],['Corners récents',!!(m.statistics?.home?.corners_per_match!==undefined&&m.statistics?.away?.corners_per_match!==undefined)]]:[])
  ];
  const missing=checks.filter(x=>!x[1]).map(x=>x[0]);
  $('analysisState').textContent=hasStats||hasForm||hasH2H?'Données à recouper':'Diagnostic limité';
@@ -259,6 +260,8 @@ function detail(m){
   ['Double chance (1X / X2)','À vérifier en premier','Nécessite forme domicile/extérieur et régularité.'],
   ['Plus/Moins de buts','À vérifier ensuite','Nécessite moyennes de buts et occasions récentes.'],
   ['Les deux équipes marquent','À vérifier ensuite','Nécessite fréquence BTTS et solidité défensive.'],
+  ['Tirs cadrés — équipe et total','Nouveau marché à analyser','Nécessite les tirs cadrés pour et contre de chaque équipe sur plusieurs matchs, avec séparation domicile/extérieur. Aucun chiffre ne sera estimé si la source ne le fournit pas.'],
+  ['Corners — équipe et total','Nouveau marché à analyser','Nécessite les corners obtenus et concédés par chaque équipe, leurs moyennes récentes et les tendances domicile/extérieur. Données à confirmer auprès d’une source statistique.'],
   ['Résultat 1N2','Plus exigeant','Nécessite avantage mesurable et effectifs confirmés.'],
   ['Score exact / buteur','Très spéculatif','À écarter sans données très solides.']
  ]:m.sport==='basketball'?[
@@ -274,6 +277,10 @@ function detail(m){
  ];
  const preferred=markets[0];
  const evidenceReady=hasStats||hasForm;
+ if(m.sport==='football'){
+  markets.find(x=>x[0].startsWith('Tirs cadrés'))[1]=(m.statistics?.home?.shots_on_target_per_match!==undefined&&m.statistics?.away?.shots_on_target_per_match!==undefined)?'Statistiques disponibles — à recouper':'En attente de statistiques vérifiées';
+  markets.find(x=>x[0].startsWith('Corners'))[1]=(m.statistics?.home?.corners_per_match!==undefined&&m.statistics?.away?.corners_per_match!==undefined)?'Statistiques disponibles — à recouper':'En attente de statistiques vérifiées';
+ }
  $('marketChoice').innerHTML='<div class="market featured"><span class="market-kicker">MARCHÉ À PRIVILÉGIER POUR L’ANALYSE</span><strong>'+esc(preferred[0])+'</strong><small>'+esc(preferred[1])+'</small><p class="hint" style="margin:7px 0 0">'+esc(preferred[2])+'</p><p style="margin:9px 0 0;color:var(--amber);font-size:12px"><strong>'+(evidenceReady?'À confirmer avec les statistiques disponibles.':'Aucune statistique de forme dans cette fiche : ne pas transformer ce marché en pari conseillé.')+'</strong></p></div>';
  $('marketlist').innerHTML=markets.slice(1).map(x=>'<div class="market"><strong>'+esc(x[0])+'</strong><small>'+esc(x[1])+'</small><p class="hint" style="margin:6px 0 0">'+esc(x[2])+'</p></div>').join('');
  const q=(site,terms)=>'https://www.google.com/search?q='+encodeURIComponent('site:'+site+' "'+m.home+'" "'+m.away+'" '+terms+' '+(m.competition||''));
