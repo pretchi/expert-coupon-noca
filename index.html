@@ -37,8 +37,8 @@ function competitionInfo(m){
  if(m.sport!=='football')return {country:'',flag:''};
  const c=String(m.competition||'').toLowerCase();
  const rules=[
-  [/premier league|championship|league one|league two|fa cup|carabao|efl/,'Angleterre','🏴'],
-  [/scottish|scotland/,'Écosse','🏴'],[/bundesliga|dfb|germany/,'Allemagne','🇩🇪'],
+  [/premier league|championship|league one|league two|fa cup|carabao|efl/,'Angleterre',String.fromCodePoint(0x1F3F4,0xE0067,0xE0062,0xE0065,0xE006E,0xE0067,0xE007F)],
+  [/scottish|scotland/,'Écosse',String.fromCodePoint(0x1F3F4,0xE0067,0xE0062,0xE0073,0xE0063,0xE0074,0xE007F)],[/bundesliga|dfb|germany/,'Allemagne','🇩🇪'],
   [/serie a|coppa italia|italy/,'Italie','🇮🇹'],[/ligue 1|coupe de france|france/,'France','🇫🇷'],
   [/la liga|copa del rey|spain/,'Espagne','🇪🇸'],[/eredivisie|netherlands|dutch/,'Pays-Bas','🇳🇱'],
   [/belgian|pro league|jupiler/,'Belgique','🇧🇪'],[/primeira liga|portugal/,'Portugal','🇵🇹'],
