@@ -261,6 +261,27 @@
       ],
       "api_key_required": false,
       "admission": "Retain as a tournament-discovery reference only; never manufacture player fixtures from a tournament listing."
+    },
+    {
+      "id": "api-sports-football",
+      "name": "API-Sports / API-Football",
+      "domain": "api-football.com",
+      "role": [
+        "fixtures",
+        "match_status",
+        "results",
+        "league_metadata"
+      ],
+      "sports": [
+        "football"
+      ],
+      "status": "registered_key_pending_endpoint_test",
+      "mode": "scheduled_collector_pending_validation",
+      "api": "https://v3.football.api-sports.io",
+      "api_key_secret": "API_FOOTBALL_KEY",
+      "api_key_required": true,
+      "request_policy": "One limited validation request first; no retry on HTTP 429, quota exhaustion or provider error. Respect the user's free-tier/no-overage constraint.",
+      "publication_review": "Do not activate ingestion or publish provider data until endpoint response, competition coverage, free-tier limits, attribution and reuse terms are checked. Fixtures only; never collect odds or bookmaker promotions."
     }
   ],
   "policies": {
@@ -944,7 +965,7 @@
       ]
     }
   ],
-  "updated_at": "2026-12-24T16:48:29.527Z",
+  "updated_at": "2026-12-24T16:51:30.818Z",
   "discovery_summary": {
     "domains_catalogued": 7,
     "newly_discovered_pending_review": 3,
