@@ -227,38 +227,58 @@ const additionalEspnLeagues = [
   { sport: "tennis", slug: "atp", label: "ATP Tour" },
   { sport: "tennis", slug: "wta", label: "WTA Tour" }
 ];
+const additionalSportCounts = Object.fromEntries(additionalEspnLeagues.map(league => [league.slug, 0]));
 async function appendAdditionalSportEvents(events, league) {
+  const rows = [];
   for (const event of events || []) {
-    const competition = event.competitions?.[0];
+    if (league.sport === "tennis") {
+      for (const grouping of event.groupings || []) {
+        for (const competition of grouping.competitions || []) {
+          rows.push({ event, competition, division: grouping.grouping?.displayName || null });
+        }
+      }
+    } else {
+      rows.push({ event, competition: event.competitions?.[0] || null, division: null });
+    }
+  }
+  for (const row of rows) {
+    const { event, competition, division } = row;
     const competitors = competition?.competitors || [];
     const first = competitors.find(item => item.homeAway === "home") || competitors[0];
     const second = competitors.find(item => item.homeAway === "away") || competitors[1];
     const competitorName = item => item?.team?.displayName || item?.athlete?.displayName
       || item?.displayName || item?.name || null;
     const home = competitorName(first), away = competitorName(second);
-    const date = new Date(competition?.date || event.date || "");
-    if (!event.id || !home || !away || !Number.isFinite(date.getTime())) continue;
+    const date = new Date(competition?.date || competition?.startDate || event.date || "");
+    const externalId = league.sport === "tennis" ? competition?.id : event.id;
+    if (!externalId || !home || !away || !Number.isFinite(date.getTime())) continue;
     if (date < now || date > future) continue;
     const state = competition?.status?.type?.state || event.status?.type?.state;
+    const tournament = league.sport === "tennis" ? (event.name || league.label) : null;
+    const competitionName = league.sport === "tennis"
+      ? [tournament, division].filter(Boolean).join(" — ")
+      : (event.league?.name || league.label);
     all.push({
-      id: `espn-${league.sport}-${event.id}`,
+      id: `espn-${league.sport}-${externalId}`,
       sport: league.sport,
       home, away,
       home_team_id: first?.team?.id || first?.athlete?.id || first?.id || null,
       away_team_id: second?.team?.id || second?.athlete?.id || second?.id || null,
       date: date.toISOString(),
-      competition: event.league?.name || league.label,
+      competition: competitionName,
+      round: competition?.round?.displayName || null,
       status: state === "in" ? "live" : state === "post" ? "finished" : "upcoming",
       venue: competition?.venue?.fullName || null,
       source: "ESPN",
       source_url: `https://www.espn.com/${league.sport}/scoreboard/_/league/${league.slug}`,
       verified_at: new Date().toISOString()
     });
+    additionalSportCounts[league.slug]++;
   }
 }
 for (const league of additionalEspnLeagues) {
   try {
-    const endpoint = `https://site.api.espn.com/apis/site/v2/sports/${league.sport}/${league.slug}/scoreboard?limit=500`;
+    const groupsParam = league.slug === "mens-college-basketball" ? "&groups=50" : "";\n    const endpoint = `https://site.api.espn.com/apis/site/v2/sports/${league.sport}/${league.slug}/scoreboard?limit=500${groupsParam}`;
     const response = await fetch(endpoint, {
       headers: { accept: "application/json", "user-agent": "ExpertCoupon-free-fixture-collector/1.0" },
       signal: AbortSignal.timeout(20000)
@@ -276,7 +296,7 @@ for (const league of additionalEspnLeagues) {
       for (const day of days) {
         await sleep(350);
         try {
-          const dayResponse = await fetch(`https://site.api.espn.com/apis/site/v2/sports/${league.sport}/${league.slug}/scoreboard?dates=${day}&limit=500`, {
+          const dayResponse = await fetch(`https://site.api.espn.com/apis/site/v2/sports/${league.sport}/${league.slug}/scoreboard?dates=${day}&limit=500${groupsParam}`, {
             headers: { accept: "application/json", "user-agent": "ExpertCoupon-free-fixture-collector/1.0" },
             signal: AbortSignal.timeout(15000)
           });
@@ -478,7 +498,7 @@ await fs.writeFile("data/matches.json", JSON.stringify({
   matches,
   count: matches.length,
   sports_covered: [...new Set(matches.map(match => match.sport))],
-  additional_competitions_checked: additionalEspnLeagues,
+  additional_competitions_checked: additionalEspnLeagues.map(league => ({ ...league, fixtures_collected: additionalSportCounts[league.slug] || 0 })),
   competitions_checked: leagues.map(({ id, label, expectedSport }) => ({ id, label, sport: expectedSport })),
   sources: ["TheSportsDB", "ESPN"],
   generated_at: new Date().toISOString(),
