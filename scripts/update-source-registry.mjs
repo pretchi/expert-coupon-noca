@@ -2,10 +2,13 @@ import fs from "node:fs/promises";
 
 const registryPath = "data/source-registry.json";
 const matchesPath = "data/matches.json";
+const observationsPath = "data/source-observations.json";
 const now = new Date().toISOString();
 const registry = JSON.parse(await fs.readFile(registryPath, "utf8"));
 const data = JSON.parse(await fs.readFile(matchesPath, "utf8"));
 const matches = Array.isArray(data.matches) ? data.matches : [];
+let sourceInbox = { observations: [] };
+try { sourceInbox = JSON.parse(await fs.readFile(observationsPath, "utf8")); } catch {}
 const known = new Map((registry.sources || []).map(source => [String(source.domain || "").toLowerCase(), source]));
 const discovered = new Map((registry.discovered_sources || []).map(source => [String(source.domain || "").toLowerCase(), source]));
 const observations = new Map();
@@ -20,7 +23,7 @@ function add(url, meta = {}) {
   const item = observations.get(domain) || {
     domain, urls: new Set(), endpoints: new Set(), sports: new Set(),
     roles: new Set(), competitions: new Set(), matchIds: new Set(),
-    verifiedAt: [], observations: 0
+    verifiedAt: [], agents: new Set(), notes: new Set(), observations: 0
   };
   item.observations++;
   if (item.urls.size < 100) item.urls.add(url);
@@ -28,6 +31,9 @@ function add(url, meta = {}) {
   if (meta.sport) item.sports.add(meta.sport);
   if (meta.competition) item.competitions.add(meta.competition);
   if (meta.matchId) item.matchIds.add(String(meta.matchId));
+  if (meta.agent) item.agents.add(String(meta.agent));
+  if (meta.notes) item.notes.add(String(meta.notes));
+  if (meta.role) item.roles.add(String(meta.role));
   if (meta.verifiedAt && Number.isFinite(Date.parse(meta.verifiedAt))) item.verifiedAt.push(meta.verifiedAt);
   const path = parsed.pathname.toLowerCase();
   if (/scoreboard|events|fixtures|calendar/.test(path)) item.roles.add("fixtures_and_match_status");
@@ -49,6 +55,14 @@ function visit(value, meta, seen = new Set()) {
       visit(child, { ...meta, verifiedAt: value.verified_at || value.verifiedAt || meta.verifiedAt }, seen);
     }
   }
+}
+
+for (const observation of (Array.isArray(sourceInbox.observations) ? sourceInbox.observations : [])) {
+  add(observation.url, {
+    sport: observation.sport, competition: observation.competition,
+    matchId: observation.match_id, verifiedAt: observation.verified_at,
+    agent: observation.discovered_by, notes: observation.notes, role: observation.role
+  });
 }
 
 for (const match of matches) {
@@ -81,6 +95,8 @@ for (const [domain, item] of observations) {
     endpoint_patterns: sorted(new Set([...(prior.endpoint_patterns || []), ...item.endpoints])),
     example_urls: sorted(new Set([...(prior.example_urls || []), ...item.urls])).slice(0, 100),
     match_ids_sample: sorted(new Set([...(prior.match_ids_sample || []), ...item.matchIds])).slice(0, 100),
+    discovered_by: sorted(new Set([...(prior.discovered_by || []), ...item.agents])),
+    notes: sorted(new Set([...(prior.notes || []), ...item.notes])).slice(0, 50),
     first_seen: firstSeen,
     last_seen: now,
     last_verified: verified,
@@ -98,6 +114,7 @@ registry.discovery_summary = {
   domains_catalogued: registry.discovered_sources.length,
   newly_discovered_pending_review: registry.discovered_sources.filter(source => source.status === "discovered_pending_review").length,
   observed_this_run: observations.size,
+  source_observations_processed: Array.isArray(sourceInbox.observations) ? sourceInbox.observations.length : 0,
   match_records_scanned: matches.length
 };
 await fs.writeFile(registryPath, JSON.stringify(registry, null, 2) + "\n");
