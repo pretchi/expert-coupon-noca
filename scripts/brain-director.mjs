@@ -4,13 +4,14 @@ const read = async (path, fallback = {}) => {
   try { return JSON.parse(await fs.readFile(path, "utf8")); }
   catch { return fallback; }
 };
-const [matchesData, board, health, registry, calendar, archive] = await Promise.all([
+const [matchesData, board, health, registry, calendar, archive, simulation] = await Promise.all([
   read("data/matches.json", { matches: [] }),
   read("data/agent-board.json", { agents: [], messages: [], task_queue: [], priority_queue: [] }),
   read("data/agent-health.json", { summary: {}, agents: [] }),
   read("data/source-registry.json", { sources: [] }),
   read("data/calendar.json", {}),
-  read("data/archive/index.json", {})
+  read("data/archive/index.json", {}),
+  read("data/simulation-lab.json", { predictions: [], generated_at: null })
 ]);
 const now = new Date();
 const nowIso = now.toISOString();
@@ -97,6 +98,13 @@ add("fixture-sanity-agent", "detect_stale_and_invalid_fixtures", "high",
   targetIds, "scripts/quality-agents.mjs",
   healthFresh ? (anomalyCount ? "review_required" : "completed") : "queued",
   "Anomalies classées par gravité; aucune correction automatique.");
+const simulationFresh = freshHours(simulation.generated_at, 8);
+const simulationCount = Array.isArray(simulation.predictions) ? simulation.predictions.length : 0;
+add("independent-simulator", "simulate_independent_match_outcomes", "critical",
+  "Produire des probabilités autonomes à partir des seules données sportives antérieures au coup d'envoi; transmettre ensuite le diagnostic aux autres agents pour débat.",
+  targetIds, "scripts/simulate-matches.mjs",
+  simulationFresh && simulationCount > 0 ? "completed" : "queued",
+  "Simulation horodatée, probabilités par marché documenté, échantillon et sources; aucune entrée bookmaker.");
 const archiveAt = archive.generated_at || summary.archive_generated_at;
 add("archive-watch-agent", "check_archive_freshness", "normal",
   "Contrôler la fraîcheur de l'archive et les rencontres terminées.",
