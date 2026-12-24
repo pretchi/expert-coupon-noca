@@ -7,6 +7,8 @@ on:
   push:
     branches: [main]
     paths:
+      - "scripts/collect.mjs"
+      - ".github/workflows/collect.yml"
       - "scripts/coordinate-agents.mjs"
       - "scripts/calendar-organizer.mjs"
       - "scripts/analyze-priority-matches.mjs"
