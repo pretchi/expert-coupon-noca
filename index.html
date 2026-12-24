@@ -304,6 +304,12 @@ th,td{padding:7px 5px!important;overflow-wrap:anywhere}
 (()=>{'use strict';
 const API='./data/matches.json';let all=[],sport='all',status='all',selectedDay='all',searchQuery='';
 const collapsedDays=new Set();
+const MATCHES_PER_BATCH=80;
+let visibleMatchLimit=MATCHES_PER_BATCH;
+let searchRenderTimer=null;
+const searchIndexCache=new WeakMap();
+const matchDateFormatter=new Intl.DateTimeFormat('fr-FR',{weekday:'short',day:'numeric',month:'short',year:'numeric',timeZone:'Africa/Algiers'});
+const matchTimeFormatter=new Intl.DateTimeFormat('fr-FR',{hour:'2-digit',minute:'2-digit',timeZone:'Africa/Algiers'});
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const fmt=d=>{const x=new Date(d);return Number.isNaN(+x)?'Date non précisée':new Intl.DateTimeFormat('fr-FR',{dateStyle:'medium',timeStyle:'short',timeZone:'Africa/Algiers'}).format(x)};
@@ -342,8 +348,19 @@ function priorityScore(m){
 function dayKey(value){const parts=new Intl.DateTimeFormat('en-CA',{timeZone:'Africa/Algiers',year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(new Date(value));const get=t=>parts.find(p=>p.type===t)?.value||'';return get('year')+'-'+get('month')+'-'+get('day');}
 function dayTitle(key){const [y,mo,d]=key.split('-').map(Number);return new Intl.DateTimeFormat('fr-FR',{weekday:'long',day:'numeric',month:'long',year:'numeric',timeZone:'Africa/Algiers'}).format(new Date(Date.UTC(y,mo-1,d,12)));}
 function dayShort(key){const [y,mo,d]=key.split('-').map(Number);return {weekday:new Intl.DateTimeFormat('fr-FR',{weekday:'short',timeZone:'Africa/Algiers'}).format(new Date(Date.UTC(y,mo-1,d,12))),date:new Intl.DateTimeFormat('fr-FR',{day:'2-digit',month:'short',timeZone:'Africa/Algiers'}).format(new Date(Date.UTC(y,mo-1,d,12)))};}
-function timeLabel(value){return new Intl.DateTimeFormat('fr-FR',{hour:'2-digit',minute:'2-digit',timeZone:'Africa/Algiers'}).format(new Date(value));}
-function filtered(){return all.filter(m=>{const base=(sport==='all'||m.sport===sport)&&(status==='all'||m.status===status);if(!base)return false;if(!searchQuery)return true;const haystack=[m.home,m.away,m.competition,m.sport,m.home_country,m.away_country,m.venue,m.date,m.kickoff_local].filter(Boolean).join(' ').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLocaleLowerCase('fr');return haystack.includes(searchQuery);}).sort((a,b)=>Date.parse(a.date)-Date.parse(b.date));}
+function timeLabel(value){return matchTimeFormatter.format(new Date(value));}
+function searchableText(m){
+ let cached=searchIndexCache.get(m);
+ if(cached!==undefined)return cached;
+ cached=[m.home,m.away,m.competition,m.sport,m.home_country,m.away_country,m.venue,m.date,m.kickoff_local].filter(Boolean).join(' ').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLocaleLowerCase('fr');
+ searchIndexCache.set(m,cached);
+ return cached;
+}
+function filtered(){return all.filter(m=>{
+ const matchesFilters=(sport==='all'||m.sport===sport)&&(status==='all'||m.status===status);
+ if(!matchesFilters)return false;
+ return !searchQuery||searchableText(m).includes(searchQuery);
+}).sort((a,b)=>Date.parse(a.date)-Date.parse(b.date));}
 function sourceConfirmationCount(m){
  const records=Array.isArray(m.source_records)?m.source_records:[];
  const domains=[...new Set(records.map(record=>{
@@ -356,7 +373,7 @@ function sourceConfirmationMarkup(m){
  const label=count>=2?count+' sources distinctes':count===1?'1 source · à recouper':'Source non confirmée';
  return '<div class="matchmeta"><span>'+esc(label)+'</span></div>';
 }
-function matchCard(m,i){return '<article class="match compact-match '+(priorityScore(m)>=4?'priority':'')+'" data-compact-match="'+i+'" tabindex="0" role="button" aria-label="Ouvrir les détails de '+esc(m.home)+' contre '+esc(m.away)+'"><div class="matchtop"><div class="compact-competition">'+competitionMarkup(m)+'</div><span class="compact-status '+esc(m.status||'unknown')+'">'+esc(({upcoming:'À venir',live:'En direct',finished:'Terminée'})[m.status]||'Statut inconnu')+'</span></div><div class="teams">'+teamMarkup(m.home,m.home_country,m.home_flag,'home')+'<div class="vs">VS</div>'+teamMarkup(m.away,m.away_country,m.away_flag,'away')+'</div>'+sourceConfirmationMarkup(m)+'<div class="compact-footer"><span class="compact-date">'+esc(new Intl.DateTimeFormat('fr-FR',{weekday:'short',day:'numeric',month:'short',year:'numeric',timeZone:'Africa/Algiers'}).format(new Date(m.date)))+' · '+esc(timeLabel(m.date))+'</span><button type="button" class="details" data-detail="'+i+'">Détails du match <span aria-hidden="true">↗</span></button></div></article>';}
+function matchCard(m,i){return '<article class="match compact-match '+(priorityScore(m)>=4?'priority':'')+'" data-compact-match="'+i+'" tabindex="0" role="button" aria-label="Ouvrir les détails de '+esc(m.home)+' contre '+esc(m.away)+'"><div class="matchtop"><div class="compact-competition">'+competitionMarkup(m)+'</div><span class="compact-status '+esc(m.status||'unknown')+'">'+esc(({upcoming:'À venir',live:'En direct',finished:'Terminée'})[m.status]||'Statut inconnu')+'</span></div><div class="teams">'+teamMarkup(m.home,m.home_country,m.home_flag,'home')+'<div class="vs">VS</div>'+teamMarkup(m.away,m.away_country,m.away_flag,'away')+'</div>'+sourceConfirmationMarkup(m)+'<div class="compact-footer"><span class="compact-date">'+esc(matchDateFormatter.format(new Date(m.date)))+' · '+esc(timeLabel(m.date))+'</span><button type="button" class="details" data-detail="'+i+'">Détails du match <span aria-hidden="true">↗</span></button></div></article>';}
 function predictionMarkup(m){
  if(m?.sport==='cricket'){
   const live=m.status==='live',hasScore=Boolean(m.home_score||m.away_score);
@@ -473,14 +490,52 @@ function renderAnalysisShelf(base){
  shelf.innerHTML='<div class="dossier-overview"><strong>ANALYSES ENRICHIES · '+upcoming.length+' RENCONTRES</strong><span>'+both+' dossiers avec les deux équipes documentées · '+partial+' partiels</span><small>Matchs classés par date et heure · période des 7 prochains jours · statistiques historiques sourcées, non prédictives</small></div>'+html;
  shelf.querySelectorAll('[data-analysis-detail]').forEach(b=>b.addEventListener('click',()=>detail(base[+b.dataset.analysisDetail])));
 }
-function render(){const base=filtered(),days=[...new Set(base.map(m=>dayKey(m.date)))];if(selectedDay!=='all'&&!days.includes(selectedDay))selectedDay='all';const list=selectedDay==='all'?base:base.filter(m=>dayKey(m.date)===selectedDay);$('received').textContent=all.length;$('shown').textContent=list.length;$('matchSearchStatus').textContent=searchQuery?(list.length+' résultat(s) pour « '+$('matchSearchInput').value+' »'):'Recherche dans toutes les rencontres disponibles.';$('priorityCount').textContent=list.filter(m=>priorityScore(m)>=4).length;$('heading').textContent=({all:'Toutes les rencontres',football:'Football',basketball:'Basket',cricket:'Cricket',tennis:'Tennis'})[sport];
-$('calendarDays').innerHTML='<button class="daychip '+(selectedDay==='all'?'active':'')+'" data-day="all"><strong>Tous</strong><small>'+base.length+' matchs</small></button>'+days.map(key=>{const short=dayShort(key),count=base.filter(m=>dayKey(m.date)===key).length;return '<button class="daychip '+(selectedDay===key?'active':'')+'" data-day="'+key+'"><strong>'+esc(short.weekday)+'</strong><small>'+esc(short.date)+' · '+count+'</small></button>';}).join('');
-const groups=new Map();for(const m of list){const key=dayKey(m.date);if(!groups.has(key))groups.set(key,[]);groups.get(key).push(m);}
-let html='';for(const [key,items] of groups){const collapsed=collapsedDays.has(key);html+='<div class="daygroup"><button type="button" class="dayheading" data-toggle-day="'+key+'" aria-expanded="'+(!collapsed)+'" aria-controls="day-matches-'+key+'"><strong>📅 '+esc(dayTitle(key))+'</strong><span class="day-toggle"><span>'+items.length+' rencontre'+(items.length>1?'s':'')+' · horaires locaux</span><span class="day-chevron" aria-hidden="true">⌄</span></span></button><div class="daymatches" id="day-matches-'+key+'" '+(collapsed?'hidden':'')+'>'+items.map(m=>matchCard(m,base.indexOf(m))).join('')+'</div></div>';}
-$('matches').innerHTML=html||'<div class="empty"><strong>Aucune rencontre vérifiée</strong><p>Pas de résultat pour ces filtres. Actualisez ou choisissez un autre sport/statut.</p></div>';
-renderAnalysisShelf(base);
-$('analysisCards').querySelectorAll('[data-analysis-detail]').forEach(b=>b.addEventListener('click',()=>detail(base[+b.dataset.analysisDetail])));
-$('matches').querySelectorAll('[data-detail]').forEach(b=>b.addEventListener('click',e=>{e.stopPropagation();const card=b.closest('[data-compact-match]');toggleMatchDetails(base[+b.dataset.detail],card);}));$('matches').querySelectorAll('[data-compact-match]').forEach(card=>{const open=()=>toggleMatchDetails(base[+card.dataset.compactMatch],card);card.addEventListener('click',e=>{if(!e.target.closest('button'))open();});card.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();open();}});});}
+function render(){
+ const base=filtered();
+ const dayByMatch=new Map(),dayCounts=new Map(),baseIndexByMatch=new Map();
+ base.forEach((m,index)=>{
+  const key=dayKey(m.date);
+  dayByMatch.set(m,key);
+  dayCounts.set(key,(dayCounts.get(key)||0)+1);
+  baseIndexByMatch.set(m,index);
+ });
+ const days=[...dayCounts.keys()];
+ if(selectedDay!=='all'&&!days.includes(selectedDay))selectedDay='all';
+ const list=selectedDay==='all'?base:base.filter(m=>dayByMatch.get(m)===selectedDay);
+ const visibleList=list.slice(0,visibleMatchLimit);
+ const listDayCounts=new Map();
+ for(const m of list){const key=dayByMatch.get(m);listDayCounts.set(key,(listDayCounts.get(key)||0)+1);}
+ $('received').textContent=all.length;
+ $('shown').textContent=list.length;
+ $('matchSearchStatus').textContent=searchQuery?(list.length+' résultat(s) pour « '+$('matchSearchInput').value+' »'):'Recherche dans toutes les rencontres disponibles.';
+ $('priorityCount').textContent=list.filter(m=>priorityScore(m)>=4).length;
+ $('heading').textContent=({all:'Toutes les rencontres',football:'Football',basketball:'Basket',cricket:'Cricket',tennis:'Tennis'})[sport];
+ $('calendarDays').innerHTML='<button class="daychip '+(selectedDay==='all'?'active':'')+'" data-day="all"><strong>Tous</strong><small>'+base.length+' matchs</small></button>'+days.map(key=>{
+  const short=dayShort(key),count=dayCounts.get(key)||0;
+  return '<button class="daychip '+(selectedDay===key?'active':'')+'" data-day="'+key+'"><strong>'+esc(short.weekday)+'</strong><small>'+esc(short.date)+' · '+count+'</small></button>';
+ }).join('');
+ const groups=new Map();
+ for(const m of visibleList){const key=dayByMatch.get(m);if(!groups.has(key))groups.set(key,[]);groups.get(key).push(m);}
+ let html='';
+ for(const [key,items] of groups){
+  const collapsed=collapsedDays.has(key),count=listDayCounts.get(key)||items.length;
+  html+='<div class="daygroup"><button type="button" class="dayheading" data-toggle-day="'+key+'" aria-expanded="'+(!collapsed)+'" aria-controls="day-matches-'+key+'"><strong>📅 '+esc(dayTitle(key))+'</strong><span class="day-toggle"><span>'+count+' rencontre'+(count>1?'s':'')+' · horaires locaux</span><span class="day-chevron" aria-hidden="true">⌄</span></span></button><div class="daymatches" id="day-matches-'+key+'" '+(collapsed?'hidden':'')+'>'+items.map(m=>matchCard(m,baseIndexByMatch.get(m))).join('')+'</div></div>';
+ }
+ const empty='<div class="empty"><strong>Aucune rencontre vérifiée</strong><p>Pas de résultat pour ces filtres. Actualisez ou choisissez un autre sport/statut.</p></div>';
+ const more=visibleList.length<list.length?'<div class="load-more-wrap"><button type="button" class="primary" data-load-more>Afficher plus de rencontres · '+visibleList.length+' / '+list.length+'</button></div>':'';
+ $('matches').innerHTML=(html||empty)+more;
+ renderAnalysisShelf(base);
+ $('matches').querySelectorAll('[data-detail]').forEach(b=>b.addEventListener('click',e=>{
+  e.stopPropagation();
+  const card=b.closest('[data-compact-match]');
+  toggleMatchDetails(base[+b.dataset.detail],card);
+ }));
+ $('matches').querySelectorAll('[data-compact-match]').forEach(card=>{
+  const open=()=>toggleMatchDetails(base[+card.dataset.compactMatch],card);
+  card.addEventListener('click',e=>{if(!e.target.closest('button'))open();});
+  card.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();open();}});
+ });
+}
 function toggleMatchDetails(m,card){const modal=$('modal');if(!m)return;detail(m);modal.dataset.matchId=String(m.id??(m.home+'-'+m.away+'-'+m.date));}
 function detail(m,inlineCard=null){
  const info=competitionInfo(m);
@@ -604,13 +659,13 @@ function loadTeamAnalysis(m){
  box.innerHTML='<strong>Collecte en attente.</strong><p class="hint" style="margin:6px 0 0">Les résultats récents vérifiés ne sont pas encore disponibles pour cette rencontre. Le site attend une collecte depuis ses sources autorisées ; aucune donnée ne sera inventée ni récupérée depuis un fournisseur non validé.</p>';
 }
 const CACHE_KEY='expert-coupon-matches-cache-v1';
-async function load(){const btn=$('refresh');btn.disabled=true;btn.textContent='Chargement…';$('connection').textContent='● Connexion…';try{const r=await fetch(API,{headers:{accept:'application/json'},cache:'no-store'});if(!r.ok)throw Error('HTTP '+r.status);const data=await r.json();const rows=Array.isArray(data)?data:data.matches;if(!Array.isArray(rows))throw Error('Format API invalide');all=rows.filter(valid);if(rows.length){try{localStorage.setItem(CACHE_KEY,JSON.stringify({matches:rows,generated_at:data.generated_at||null}));}catch(cacheError){}}$('connection').textContent='● Serveur connecté';$('connection').style.color='var(--green)';$('updated').textContent=data.generated_at?fmt(data.generated_at):'Non communiquée';render();}catch(e){let cachedAt=null;try{const cached=JSON.parse(localStorage.getItem(CACHE_KEY)||'null');if(cached&&Array.isArray(cached.matches)&&cached.matches.length){all=cached.matches.filter(valid);cachedAt=cached.generated_at||null;}}catch(cacheError){}$('connection').textContent=all.length?'● Données sauvegardées':'● API indisponible';$('connection').style.color='var(--amber)';if(cachedAt)$('updated').textContent=fmt(cachedAt);else if(!all.length)$('updated').textContent='—';render();$('matches').insertAdjacentHTML('beforeend','<p class="hint">Connexion calendrier impossible ('+esc(e.message)+'). '+(all.length?'Les dernières rencontres valides sont conservées ; leur date de collecte est indiquée ci-dessus.':'Aucune donnée sauvegardée disponible pour le moment.')+' Réessayez après le rétablissement de la collecte.</p>');}finally{btn.disabled=false;btn.textContent='↻ Actualiser';}}
-$('matchSearchInput').addEventListener('input',e=>{searchQuery=String(e.target.value||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLocaleLowerCase('fr').trim();selectedDay='all';render();});
-$('clearMatchSearch').addEventListener('click',()=>{$('matchSearchInput').value='';searchQuery='';selectedDay='all';render();$('matchSearchInput').focus();});
-$('sports').addEventListener('click',e=>{const b=e.target.closest('[data-sport]');if(!b)return;sport=b.dataset.sport;selectedDay='all';document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('active',x===b));render();});
-$('matches').addEventListener('click',e=>{const b=e.target.closest('[data-toggle-day]');if(!b)return;const key=b.dataset.toggleDay;if(collapsedDays.has(key))collapsedDays.delete(key);else collapsedDays.add(key);const expanded=!collapsedDays.has(key);b.setAttribute('aria-expanded',String(expanded));const panel=$('day-matches-'+key);if(panel)panel.hidden=!expanded;});
-$('calendarDays').addEventListener('click',e=>{const b=e.target.closest('[data-day]');if(!b)return;selectedDay=b.dataset.day;render();});
-$('filters').addEventListener('click',e=>{const b=e.target.closest('[data-status]');if(b){status=b.dataset.status;document.querySelectorAll('.filter').forEach(x=>x.classList.toggle('active',x===b));render();}});
+async function load(){const btn=$('refresh');btn.disabled=true;btn.textContent='Chargement…';$('connection').textContent='● Connexion…';try{const r=await fetch(API,{headers:{accept:'application/json'},cache:'no-store'});if(!r.ok)throw Error('HTTP '+r.status);const data=await r.json();const rows=Array.isArray(data)?data:data.matches;if(!Array.isArray(rows))throw Error('Format API invalide');all=rows.filter(valid);visibleMatchLimit=MATCHES_PER_BATCH;if(rows.length){try{localStorage.setItem(CACHE_KEY,JSON.stringify({matches:rows,generated_at:data.generated_at||null}));}catch(cacheError){}}$('connection').textContent='● Serveur connecté';$('connection').style.color='var(--green)';$('updated').textContent=data.generated_at?fmt(data.generated_at):'Non communiquée';render();}catch(e){let cachedAt=null;try{const cached=JSON.parse(localStorage.getItem(CACHE_KEY)||'null');if(cached&&Array.isArray(cached.matches)&&cached.matches.length){all=cached.matches.filter(valid);cachedAt=cached.generated_at||null;}}catch(cacheError){}$('connection').textContent=all.length?'● Données sauvegardées':'● API indisponible';$('connection').style.color='var(--amber)';if(cachedAt)$('updated').textContent=fmt(cachedAt);else if(!all.length)$('updated').textContent='—';render();$('matches').insertAdjacentHTML('beforeend','<p class="hint">Connexion calendrier impossible ('+esc(e.message)+'). '+(all.length?'Les dernières rencontres valides sont conservées ; leur date de collecte est indiquée ci-dessus.':'Aucune donnée sauvegardée disponible pour le moment.')+' Réessayez après le rétablissement de la collecte.</p>');}finally{btn.disabled=false;btn.textContent='↻ Actualiser';}}
+$('matchSearchInput').addEventListener('input',e=>{searchQuery=String(e.target.value||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLocaleLowerCase('fr').trim();selectedDay='all';visibleMatchLimit=MATCHES_PER_BATCH;clearTimeout(searchRenderTimer);searchRenderTimer=setTimeout(render,180);});
+$('clearMatchSearch').addEventListener('click',()=>{clearTimeout(searchRenderTimer);$('matchSearchInput').value='';searchQuery='';selectedDay='all';visibleMatchLimit=MATCHES_PER_BATCH;render();$('matchSearchInput').focus();});
+$('sports').addEventListener('click',e=>{const b=e.target.closest('[data-sport]');if(!b)return;sport=b.dataset.sport;selectedDay='all';visibleMatchLimit=MATCHES_PER_BATCH;document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('active',x===b));render();});
+$('matches').addEventListener('click',e=>{const more=e.target.closest('[data-load-more]');if(more){visibleMatchLimit+=MATCHES_PER_BATCH;render();return;}const b=e.target.closest('[data-toggle-day]');if(!b)return;const key=b.dataset.toggleDay;if(collapsedDays.has(key))collapsedDays.delete(key);else collapsedDays.add(key);const expanded=!collapsedDays.has(key);b.setAttribute('aria-expanded',String(expanded));const panel=$('day-matches-'+key);if(panel)panel.hidden=!expanded;});
+$('calendarDays').addEventListener('click',e=>{const b=e.target.closest('[data-day]');if(!b)return;selectedDay=b.dataset.day;visibleMatchLimit=MATCHES_PER_BATCH;render();});
+$('filters').addEventListener('click',e=>{const b=e.target.closest('[data-status]');if(b){status=b.dataset.status;visibleMatchLimit=MATCHES_PER_BATCH;document.querySelectorAll('.filter').forEach(x=>x.classList.toggle('active',x===b));render();}});
 $('refresh').addEventListener('click',load);$('close').addEventListener('click',()=>{const modal=$('modal');modal.close();delete modal.dataset.matchId;modal.classList.remove('inline-details');document.body.appendChild(modal);});load();
 })();
 </script></body></html>
