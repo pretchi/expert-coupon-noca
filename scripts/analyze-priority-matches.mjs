@@ -327,11 +327,208 @@ for (const match of matches) {
   if (homeResults.length || awayResults.length) enriched++;
 }
 
+
+const basketballLeagueSlugs = new Map([
+  ["NBA", "nba"],
+  ["NCAA Men's Basketball", "mens-college-basketball"]
+]);
+const basketballWindowStart = Date.parse(retrievedAt);
+const basketballWindowEnd = basketballWindowStart + 7 * 24 * 60 * 60 * 1000;
+const basketballSelected = matches.filter(match =>
+  match.sport === "basketball" &&
+  Number.isFinite(Date.parse(match.date)) &&
+  Date.parse(match.date) >= basketballWindowStart &&
+  Date.parse(match.date) <= basketballWindowEnd
+).sort((a, b) => Date.parse(a.date) - Date.parse(b.date));
+const basketballTeams = new Map();
+for (const match of basketballSelected) {
+  const slug = basketballLeagueSlugs.get(match.competition);
+  if (!slug) continue;
+  for (const [teamId, teamName] of [
+    [match.home_team_id, match.home],
+    [match.away_team_id, match.away]
+  ]) {
+    if (teamId) basketballTeams.set(slug + "|" + String(teamId), {
+      slug, team_id: String(teamId), team: teamName
+    });
+  }
+}
+const basketballCache = new Map();
+const basketballErrors = [];
+const basketballBase = "https://site.api.espn.com/apis/site/v2/sports/basketball";
+function basketballScore(competitor) {
+  let value = competitor?.score;
+  if (value && typeof value === "object") value = value.displayValue ?? value.value;
+  const number = Number(value);
+  return value !== null && value !== undefined && value !== "" && Number.isFinite(number) ? number : null;
+}
+function parseBasketballSchedule(payload, teamId, teamName, slug) {
+  const results = [];
+  for (const event of Array.isArray(payload.events) ? payload.events : []) {
+    const competition = event.competitions?.[0];
+    const competitors = competition?.competitors || [];
+    const own = competitors.find(item => String(item.team?.id || item.id) === String(teamId));
+    const opponent = competitors.find(item => item !== own);
+    const ownScore = basketballScore(own);
+    const opponentScore = basketballScore(opponent);
+    const date = new Date(competition?.date || event.date || "");
+    const state = competition?.status?.type?.state || event.status?.type?.state;
+    const completed = state === "post" || competition?.status?.type?.completed === true;
+    if (!own || !opponent || !completed || ownScore === null || opponentScore === null ||
+        !Number.isFinite(date.getTime())) continue;
+    results.push({
+      event_id: String(event.id || ""),
+      date: date.toISOString(),
+      opponent: opponent.team?.displayName || opponent.team?.name || "Adversaire non communiqué",
+      venue: own.homeAway || null,
+      points_for: ownScore,
+      points_against: opponentScore,
+      total_points: ownScore + opponentScore,
+      point_difference: ownScore - opponentScore,
+      result: ownScore > opponentScore ? "W" : "L",
+      source: "ESPN",
+      source_url: `${basketballBase}/${slug}/teams/${teamId}/schedule`,
+      verified_at: retrievedAt
+    });
+  }
+  return results.sort((a, b) => Date.parse(b.date) - Date.parse(a.date)).slice(0, 10);
+}
+const basketballTeamEntries = [...basketballTeams.entries()];
+for (let offset = 0; offset < basketballTeamEntries.length; offset += 8) {
+  const batch = basketballTeamEntries.slice(offset, offset + 8);
+  await Promise.all(batch.map(async ([key, team]) => {
+    try {
+      const response = await fetch(`${basketballBase}/${team.slug}/teams/${encodeURIComponent(team.team_id)}/schedule`, {
+        headers: { accept: "application/json", "user-agent": "ExpertCoupon-free-basketball-analysis/1.0" },
+        signal: AbortSignal.timeout(12000)
+      });
+      if (!response.ok) throw new Error(`HTTP ${response.status}`);
+      const payload = await response.json();
+      basketballCache.set(key, parseBasketballSchedule(payload, team.team_id, team.team, team.slug));
+    } catch (error) {
+      basketballErrors.push({ team: team.team, team_id: team.team_id, league: team.slug, message: String(error) });
+      basketballCache.set(key, []);
+    }
+  }));
+}
+function summarizeBasketball(results, slug) {
+  const sample = results.length;
+  const wins = results.filter(item => item.result === "W").length;
+  const losses = results.filter(item => item.result === "L").length;
+  const pointsFor = results.reduce((sum, item) => sum + item.points_for, 0);
+  const pointsAgainst = results.reduce((sum, item) => sum + item.points_against, 0);
+  const totals = results.map(item => item.total_points);
+  const lastFive = results.slice(0, 5);
+  const lastFiveWins = lastFive.filter(item => item.result === "W").length;
+  const split = side => {
+    const rows = results.filter(item => item.venue === side);
+    const n = rows.length;
+    const pf = rows.reduce((sum, item) => sum + item.points_for, 0);
+    const pa = rows.reduce((sum, item) => sum + item.points_against, 0);
+    return {
+      sample_size: n,
+      wins: rows.filter(item => item.result === "W").length,
+      losses: rows.filter(item => item.result === "L").length,
+      average_points_for: n ? Number((pf / n).toFixed(1)) : null,
+      average_points_against: n ? Number((pa / n).toFixed(1)) : null
+    };
+  };
+  const thresholds = slug === "nba" ? [210, 220, 230, 240] : [120, 130, 140, 150];
+  return {
+    sample_size: sample,
+    wins, losses,
+    win_rate: sample ? Number((wins / sample * 100).toFixed(1)) : null,
+    average_points_for: sample ? Number((pointsFor / sample).toFixed(1)) : null,
+    average_points_against: sample ? Number((pointsAgainst / sample).toFixed(1)) : null,
+    average_total_points: sample ? Number((totals.reduce((sum, value) => sum + value, 0) / sample).toFixed(1)) : null,
+    average_point_difference: sample ? Number(((pointsFor - pointsAgainst) / sample).toFixed(1)) : null,
+    last5: {
+      sample_size: lastFive.length,
+      form: lastFive.map(item => item.result).join(""),
+      wins: lastFiveWins,
+      losses: lastFive.length - lastFiveWins,
+      win_rate: lastFive.length ? Number((lastFiveWins / lastFive.length * 100).toFixed(1)) : null
+    },
+    venue_split: { home: split("home"), away: split("away") },
+    total_thresholds: thresholds.map(line => ({
+      line,
+      over_count: totals.filter(value => value > line).length,
+      over_rate: sample ? Number((totals.filter(value => value > line).length / sample * 100).toFixed(1)) : null
+    })),
+    recent_results: results
+  };
+}
+const blendedBasketballRate = (splitValue, splitCount, overallValue) =>
+  splitCount >= 3 && Number.isFinite(splitValue)
+    ? splitValue * 0.65 + overallValue * 0.35
+    : overallValue;
+let basketballEnriched = 0;
+for (const match of basketballSelected) {
+  const slug = basketballLeagueSlugs.get(match.competition);
+  if (!slug) continue;
+  const homeKey = match.home_team_id ? slug + "|" + String(match.home_team_id) : null;
+  const awayKey = match.away_team_id ? slug + "|" + String(match.away_team_id) : null;
+  const homeResults = homeKey ? (basketballCache.get(homeKey) || []) : [];
+  const awayResults = awayKey ? (basketballCache.get(awayKey) || []) : [];
+  const home = summarizeBasketball(homeResults, slug);
+  const away = summarizeBasketball(awayResults, slug);
+  const enough = homeResults.length >= 5 && awayResults.length >= 5;
+  let projection = null;
+  let confidence = "limitée";
+  if (enough) {
+    const homeAttack = blendedBasketballRate(home.venue_split.home.average_points_for, home.venue_split.home.sample_size, home.average_points_for);
+    const homeDefence = blendedBasketballRate(home.venue_split.home.average_points_against, home.venue_split.home.sample_size, home.average_points_against);
+    const awayAttack = blendedBasketballRate(away.venue_split.away.average_points_for, away.venue_split.away.sample_size, away.average_points_for);
+    const awayDefence = blendedBasketballRate(away.venue_split.away.average_points_against, away.venue_split.away.sample_size, away.average_points_against);
+    const homePoints = (homeAttack + awayDefence) / 2;
+    const awayPoints = (awayAttack + homeDefence) / 2;
+    const margin = homePoints - awayPoints;
+    projection = {
+      home_points: Number(homePoints.toFixed(1)),
+      away_points: Number(awayPoints.toFixed(1)),
+      total_points: Number((homePoints + awayPoints).toFixed(1)),
+      home_margin: Number(margin.toFixed(1)),
+      lean: Math.abs(margin) < 3 ? "match_serre" : margin > 0 ? "avantage_domicile" : "avantage_exterieur"
+    };
+    confidence = homeResults.length >= 8 && awayResults.length >= 8 &&
+      home.venue_split.home.sample_size >= 3 && away.venue_split.away.sample_size >= 3
+      ? "modérée" : "limitée";
+  }
+  match.basketball_analysis = {
+    status: enough ? "available" : "insufficient_data",
+    model: "Expert Coupon Basket v1",
+    generated_at: retrievedAt,
+    sample: {
+      home: homeResults.length, away: awayResults.length,
+      home_at_home: home.venue_split.home.sample_size,
+      away_away: away.venue_split.away.sample_size
+    },
+    home, away, projection, confidence,
+    note: "Modèle basket distinct du football : résultats récents, points marqués/encaissés et correction domicile/extérieur. Projection indicative non calibrée ; blessures, rotations, rythme de jeu et temps de repos ne sont pas intégrés."
+  };
+  match.analysis_evidence = {
+    ...(match.analysis_evidence || {}),
+    basketball_provider: "ESPN",
+    basketball_retrieved_at: retrievedAt,
+    basketball_home_schedule_url: homeKey ? `${basketballBase}/${slug}/teams/${match.home_team_id}/schedule` : null,
+    basketball_away_schedule_url: awayKey ? `${basketballBase}/${slug}/teams/${match.away_team_id}/schedule` : null
+  };
+  if (homeResults.length || awayResults.length) basketballEnriched++;
+}
+const basketballAnalysisCollection = {
+  provider: "ESPN public basketball team schedules",
+  selected_matches: basketballSelected.length,
+  enriched_matches: basketballEnriched,
+  teams_requested: basketballTeams.size,
+  team_schedule_errors: basketballErrors,
+  retrieved_at: retrievedAt
+};
+
 await fs.writeFile(matchesFile, JSON.stringify({
   ...input,
   matches,
   generated_at: retrievedAt,
-  analysis_collection: {
+  basketball_analysis_collection: basketballAnalysisCollection,\n  analysis_collection: {
     provider: "ESPN public team schedules",
     selected_matches: selected.length,
     analysis_window_days: 7,
