@@ -4,7 +4,7 @@ Plateforme sportive multi-sports : football, basketball, cricket et tennis.
 
 ## Architecture 100 % GitHub (sans Cloudflare)
 - **GitHub Pages** héberge le site statique.
-- **GitHub Actions** exécute le collecteur automatiquement toutes les 6 heures et sur demande.
+- **GitHub Actions** exécute la collecte toutes les 4 heures. Après une collecte réussie, le coordinateur, les contrôles qualité, le cerveau central et le rapport d'état s'exécutent automatiquement.
 - Le collecteur enregistre les rencontres dans `data/matches.json`, versionné dans ce dépôt.
 - Le site lit directement `./data/matches.json` : aucun serveur externe, Worker, secret ou abonnement n'est nécessaire.
 
@@ -20,8 +20,8 @@ Plateforme sportive multi-sports : football, basketball, cricket et tennis.
 - Les cotes et promotions des bookmakers ne sont jamais utilisées pour les analyses ou prédictions.
 
 ## Collecte automatique
-Le workflow `.github/workflows/collect.yml` s'exécute toutes les 6 heures. Il peut aussi être lancé manuellement depuis **Actions → Collect sports fixtures → Run workflow**.
-Le fichier généré est `data/matches.json`.
+Le workflow `.github/workflows/collect.yml` s'exécute toutes les 4 heures. Le workflow `.github/workflows/agents.yml` démarre après chaque collecte réussie. Il peut aussi être lancé manuellement depuis **Actions → Collect sports fixtures → Run workflow**.
+Les fichiers produits comprennent `data/matches.json`, `data/agent-board.json`, `data/brain-orders.json`, `data/agent-health.json` et `data/system-status.json`. Le tableau de pilotage est disponible dans `status.html`.
 
 ## Publication du site
 Dans **Settings → Pages → Build and deployment**, sélectionner **GitHub Actions** comme source. Le workflow `.github/workflows/pages.yml` publie ensuite le site.

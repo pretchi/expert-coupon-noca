@@ -3,8 +3,12 @@ name: Deploy Expert Coupon to GitHub Pages
 on:
   push:
     branches: [main]
+    paths:
+      - "*.html"
+      - "scripts/validate-site.mjs"
+      - ".github/workflows/pages.yml"
   workflow_run:
-    workflows: ["Collect sports fixtures", "Archive finished fixtures", "Recurring sports agent coordination"]
+    workflows: ["Recurring sports agent coordination"]
     types: [completed]
     branches: [main]
   workflow_dispatch:

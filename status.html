@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#071426"><title>Pilotage général · Expert Coupon</title>
+<style>
+:root{color-scheme:dark;--bg:#071426;--panel:#10233a;--line:#203b59;--muted:#9bb0c8;--text:#edf5ff;--green:#67e6ae;--amber:#ffd17c;--red:#ff8d8d;--blue:#86c7ff}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 15% 0,#12345a 0,transparent 32%),var(--bg);color:var(--text);font:15px/1.55 system-ui,-apple-system,Segoe UI,sans-serif}
+.wrap{max-width:1180px;margin:auto;padding:22px 18px 55px}.top{display:flex;align-items:center;justify-content:space-between;gap:15px;flex-wrap:wrap;padding:13px 16px;border:1px solid var(--line);border-radius:17px;background:#0c1d31}
+.brand{font-weight:900;letter-spacing:.08em}.brand span{color:var(--green)}nav{display:flex;gap:13px;flex-wrap:wrap}a{color:#b7d9ff;text-decoration:none}a:hover{color:white}
+.hero{padding:30px 0 20px}.eyebrow{font-size:11px;letter-spacing:.17em;color:var(--green);font-weight:850}.hero h1{font-size:clamp(29px,5vw,48px);line-height:1.05;margin:9px 0}.hero p{color:var(--muted);max-width:740px;margin:0}
+.toolbar{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:12px 0 18px}.pill{display:inline-flex;align-items:center;gap:7px;border:1px solid var(--line);border-radius:99px;padding:7px 12px;font-size:12px;font-weight:800}
+.pill.ok{color:var(--green);border-color:#286c53;background:#0b2a23}.pill.warn{color:var(--amber);border-color:#6a5229;background:#302512}.pill.bad{color:var(--red);border-color:#703b43;background:#321a20}
+button{border:1px solid #315579;background:#163453;color:white;border-radius:10px;padding:9px 13px;font-weight:800;cursor:pointer}
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}.metric,.panel{background:linear-gradient(155deg,#122941,#0d1c30);border:1px solid var(--line);border-radius:16px;padding:16px;min-width:0}.metric small,.muted{color:var(--muted)}.metric strong{display:block;font-size:27px;line-height:1.2;margin-top:5px;overflow-wrap:anywhere}.section{margin-top:23px}.section h2{font-size:18px;margin:0 0 11px}.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+ul{margin:8px 0 0;padding-left:20px}li{margin:7px 0}.critical{color:var(--red)}.high{color:var(--amber)}.normal{color:var(--blue)}
+table{width:100%;border-collapse:collapse;font-size:13px}th,td{text-align:left;padding:10px 8px;border-bottom:1px solid var(--line);vertical-align:top}th{color:var(--muted);font-weight:700}.tag{font-size:11px;font-weight:850;border-radius:99px;padding:4px 8px;background:#1a314b;white-space:nowrap}.tag.completed{color:var(--green)}.tag.queued{color:#b8c9df}.tag.review_required{color:var(--amber)}.tag.in_progress{color:var(--blue)}
+.footer{margin-top:22px;color:var(--muted);font-size:12px}
+@media(max-width:850px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.two{grid-template-columns:1fr}}
+@media(max-width:480px){.wrap{padding:12px 11px 35px}.grid{gap:8px}.metric,.panel{padding:12px}.metric strong{font-size:23px}table{font-size:12px}th,td{padding:8px 5px}}
+</style>
+</head>
+<body><main class="wrap">
+<header class="top"><div class="brand">EXPERT <span>COUPON</span> · PILOTAGE</div><nav><a href="./index.html">Accueil</a><a href="./calendar.html">Calendrier</a><a href="./database.html">Base de données</a><a href="./archive.html">Archives</a></nav></header>
+<section class="hero"><div class="eyebrow">CENTRE DE CONTRÔLE · ÉTAT GÉNÉRAL</div><h1>Automatisation & coordination</h1><p>Suivi des collectes, des agents, des sources, des missions et de la qualité des données. Les statuts reflètent les sorties vérifiées, pas des tâches simplement attribuées.</p></section>
+<div class="toolbar"><span id="overall" class="pill">Chargement de l'état général…</span><span id="updated" class="muted">En attente des données</span><button id="refresh" type="button">Actualiser</button></div>
+<section class="grid" id="metrics"><div class="metric">Chargement…</div></section>
+<section class="section two"><article class="panel"><h2>Couverture sportive</h2><div id="sports" class="muted">Chargement…</div></article><article class="panel"><h2>Automatisation</h2><div id="automation" class="muted">Chargement…</div></article></section>
+<section class="section two"><article class="panel"><h2>Alertes & points à traiter</h2><div id="issues" class="muted">Chargement…</div></article><article class="panel"><h2>Sources & fraîcheur</h2><div id="sources" class="muted">Chargement…</div></article></section>
+<section class="section panel"><h2>État des agents</h2><div style="overflow-x:auto"><table><thead><tr><th>Agent</th><th>Mission</th><th>État</th></tr></thead><tbody id="agents"><tr><td colspan="3">Chargement…</td></tr></tbody></table></div></section>
+<section class="section panel"><h2>Règles de fiabilité</h2><ul id="guardrails"></ul></section>
+<p class="footer">Rapport généré automatiquement par Expert Coupon · Fuseau de référence : Africa/Algiers. Un agent sans exécuteur réel reste en attente.</p>
+</main>
+<script>
+const $=id=>document.getElementById(id),esc=value=>String(value??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const labels={completed:"Terminé",in_progress:"En cours",queued:"En attente",review_required:"À vérifier",monitoring:"Surveillance"};
+const number=value=>Number(value||0).toLocaleString("fr-FR");
+async function load(){
+ const button=$("refresh");button.disabled=true;button.textContent="Actualisation…";
+ try{
+  const response=await fetch("./data/system-status.json?v="+Date.now(),{cache:"no-store"});if(!response.ok)throw Error("Rapport indisponible ("+response.status+")");
+  const s=await response.json(),m=s.metrics||{},f=s.freshness||{},a=s.automation||{};
+  const overall=s.overall_status==="operational"?["Système opérationnel","ok"]:["Attention requise","warn"];
+  $("overall").className="pill "+overall[1];$("overall").textContent="● "+overall[0];
+  $("updated").textContent="Mis à jour le "+new Intl.DateTimeFormat("fr-FR",{dateStyle:"medium",timeStyle:"short",timeZone:"Africa/Algiers"}).format(new Date(s.generated_at));
+  const cards=[["Rencontres actives",m.matches_active],["Rencontres archivées",m.archived_matches],["Observations de sources",m.source_observations],["Agents suivis",s.agents?.length],["Missions en attente",s.missions?.queued],["À vérifier",s.missions?.review_required],["Sources actives",m.active_sources],["Anomalies détectées",m.anomalies_detected]];
+  $("metrics").innerHTML=cards.map(([label,value])=>'<article class="metric"><small>'+esc(label)+'</small><strong>'+number(value)+'</strong></article>').join("");
+  const sports=["football","basketball","tennis","cricket"];
+  $("sports").innerHTML=sports.map(sport=>'<p><b>'+sport.toUpperCase()+'</b> · '+number(m.sport_counts?.[sport])+(m.missing_sports?.includes(sport)?' <span class="tag review_required">Absent</span>':' <span class="tag completed">Présent</span>')+'</p>').join("");
+  $("automation").innerHTML='<p><b>Collecte :</b> toutes les 4 heures.</p><p><b>Coordination :</b> après chaque collecte réussie.</p><p><b>Publication :</b> après la coordination.</p><p class="muted">'+esc((a.sequence||[]).join(" → "))+'</p>';
+  $("issues").innerHTML=s.issues?.length?'<ul>'+s.issues.map(issue=>'<li><b class="'+esc(issue.severity)+'">'+esc(issue.title)+'</b><br>'+esc(issue.detail)+'</li>').join("")+'</ul>':'<p>Aucune alerte enregistrée.</p>';
+  $("sources").innerHTML='<p><b>Source dominante :</b> '+esc(m.top_source)+' ('+esc(m.top_source_share_percent)+'%).</p><p><b>Sources candidates :</b> '+number(m.candidate_sources)+'</p><p><b>Sources découvertes à examiner :</b> '+number(m.discovered_sources_pending_review)+'</p><p><b>Âge des données :</b> '+esc(f.matches_age_hours??"—")+' h · <b>Contrôle qualité :</b> '+esc(f.health_age_hours??"—")+' h · <b>Calendrier :</b> '+esc(f.calendar_age_hours??"—")+' h</p>';
+  $("agents").innerHTML=(s.agents||[]).map(agent=>'<tr><td><b>'+esc(agent.role||agent.id)+'</b><br><span class="muted">'+esc(agent.id)+'</span></td><td>'+number(agent.orders)+' ordre(s)</td><td><span class="tag '+esc(agent.status)+'">'+esc(labels[agent.status]||agent.status)+'</span></td></tr>').join("");
+  $("guardrails").innerHTML=(s.guardrails||[]).map(rule=>'<li>'+esc(rule)+'</li>').join("");
+ }catch(error){$("overall").className="pill bad";$("overall").textContent="Rapport indisponible";$("issues").textContent=error.message}
+ finally{button.disabled=false;button.textContent="Actualiser"}
+}
+$("refresh").addEventListener("click",load);load();
+</script></body></html>

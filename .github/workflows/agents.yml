@@ -1,8 +1,10 @@
 name: Recurring sports agent coordination
 
 on:
-  schedule:
-    - cron: "35 */4 * * *"
+  workflow_run:
+    workflows: ["Collect sports fixtures"]
+    types: [completed]
+    branches: [main]
   workflow_dispatch:
 
 permissions:
@@ -14,6 +16,7 @@ concurrency:
 
 jobs:
   coordinate:
+    if: github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success'
     runs-on: ubuntu-latest
     steps:
       - name: Checkout latest main
@@ -65,9 +68,11 @@ jobs:
         run: node scripts/calendar-organizer.mjs
       - name: Issue adaptive orders from the central brain
         run: node scripts/brain-director.mjs
-      - name: Validate generated communication board and brain orders
+      - name: Build the general system status report
+        run: node scripts/system-status.mjs
+      - name: Validate generated communication board, brain orders and system status
         run: |
-          node -e "const b=require('./data/agent-board.json'); const o=require('./data/brain-orders.json'); if(!Array.isArray(b.messages)||!Array.isArray(b.agents)||!b.coordinator||!Array.isArray(o.orders)||!b.brain_director) process.exit(1); console.log(b.agents.length,'agents,',b.messages.length,'messages,',o.orders.length,'brain orders')"
+          node -e "const b=require('./data/agent-board.json'); const o=require('./data/brain-orders.json'); const s=require('./data/system-status.json'); if(!Array.isArray(b.messages)||!Array.isArray(b.agents)||!b.coordinator||!Array.isArray(o.orders)||!b.brain_director||s.schema_version!==1||!Array.isArray(s.issues)) process.exit(1); console.log(b.agents.length,'agents,',b.messages.length,'messages,',o.orders.length,'brain orders,',s.issues.length,'system issues')"
       - name: Compact active fixture data for faster downloads
         run: node scripts/compact-matches.mjs
       - name: Commit daily agent reports
@@ -76,7 +81,7 @@ jobs:
           set -euo pipefail
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add -f data/matches.json data/agent-board.json data/agent-reports.json data/calendar.json data/source-registry.json data/match-knowledge.json data/source-observations.json data/agent-health.json data/brain-orders.json data/archive/
+          git add -f data/matches.json data/agent-board.json data/agent-reports.json data/calendar.json data/source-registry.json data/match-knowledge.json data/source-observations.json data/agent-health.json data/brain-orders.json data/system-status.json data/archive/
           for file in data/openai-review.json data/openai-review-status.json data/grok-review.json data/grok-review-status.json; do
             if [ -f "$file" ]; then git add -f "$file"; fi
           done
