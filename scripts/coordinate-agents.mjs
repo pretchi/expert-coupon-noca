@@ -8,7 +8,6 @@ const sports = ["football", "basketball", "tennis", "cricket"];
 const promptCatalog = JSON.parse(await fs.readFile("config/agent-prompts.json", "utf8"));
 const messages = [];
 const reports = [];
-const DEEP_REVIEW_LIMIT = 100;
 const DEEP_REVIEW_WINDOW_HOURS = 24 * 7;
 // Toutes les rencontres des 7 prochains jours sont retenues, sans couper à 30.
 // L'ordre reste strictement chronologique pour traiter le prochain coup d'envoi d'abord.
@@ -130,7 +129,7 @@ for (const sport of sports) {
       `Pré-contrôle structurel uniquement (pas une analyse sportive approfondie). État : ${state}. Éléments à documenter : ${missingEvidence.length ? missingEvidence.join("; ") : "aucun champ critique détecté"}. ${priorityById.has(String(match.id)) ? "Une mission approfondie est affectée dans la file du coordinateur." : "Hors fenêtre des 7 prochains jours."}`);
   }
   addMessage(agent, "central-coordinator", "sport_summary", null,
-    `Contrôle léger : ${reviewed} rencontres. Fiches nécessitant des données sportives supplémentaires : ${needsData}. Les analyses approfondies sont réservées aux ${priorityQueue.length} rencontres les plus proches, dans une fenêtre de 7 jours.`);
+    `Contrôle léger : ${reviewed} rencontres. Fiches nécessitant des données sportives supplémentaires : ${needsData}. Toutes les ${priorityQueue.length} rencontres des 7 prochains jours sont traitées par ordre de coup d'envoi.`);
 }
 
 const duplicateGroups = new Map();
@@ -188,7 +187,7 @@ const board = {
   task_queue: taskQueue,
   orchestration: {
     brain: "central-coordinator",
-    policy: "Priorité au prochain coup d'envoi dans les 7 jours, toutes les rencontres des 7 prochains jours, classées par coup d'envoi.",
+    policy: "Toutes les rencontres des 7 prochains jours, classées par prochain coup d'envoi.",
     pipeline: ["spécialiste du sport : collecte", "form-analyst : forme récente", "statistics-analyst : comparaison statistique", "team-news-verifier : actualités et compositions", "verification-agent : contrôle des preuves", "central-coordinator : décision finale"],
     queued_tasks: taskQueue.filter(task => task.status === "queued").length,
     completed_tasks: taskQueue.filter(task => task.status === "completed").length,
