@@ -2,7 +2,7 @@ import fs from "node:fs/promises";
 
 const sports = {
   football: ["4328"],
-  basketball: ["4387"],
+  basketball: ["4367"],
   cricket: ["4424"],
   tennis: ["4464"]
 };
@@ -11,9 +11,11 @@ const all = [];
 const errors = [];
 
 function eventToMatch(event, sport) {
-  const date = event.dateEvent && event.strTime
-    ? new Date(`${event.dateEvent}T${event.strTime}Z`)
-    : new Date(event.dateEvent || "");
+  const date = event.strTimestamp
+    ? new Date(`${event.strTimestamp}Z`)
+    : event.dateEvent && event.strTime
+      ? new Date(`${event.dateEvent}T${event.strTime}Z`)
+      : new Date(event.dateEvent || "");
   if (!event.strHomeTeam || !event.strAwayTeam || !Number.isFinite(date.getTime())) return null;
   const statusText = String(event.strStatus || "").toLowerCase();
   const status = /live|in.?progress|1st|2nd|quarter|inning/.test(statusText) ? "live"
