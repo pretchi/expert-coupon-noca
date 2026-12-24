@@ -223,6 +223,59 @@ for (const match of all) {
   if (!unique.has(fixtureKey)) unique.set(fixtureKey, match);
 }
 const matches = [...unique.values()].sort((a, b) => Date.parse(a.date) - Date.parse(b.date));
+// Country metadata: domestic league affiliation is used only when unambiguous.
+// International fixtures use explicit club-country mappings; unknown teams stay unlabelled.
+const countryInfo = {
+  ENG: { name: "Angleterre", flag: "🏴" }, SCO: { name: "Écosse", flag: "🏴" },
+  BEL: { name: "Belgique", flag: "🇧🇪" }, POR: { name: "Portugal", flag: "🇵🇹" },
+  ITA: { name: "Italie", flag: "🇮🇹" }, ESP: { name: "Espagne", flag: "🇪🇸" },
+  FRA: { name: "France", flag: "🇫🇷" }, NED: { name: "Pays-Bas", flag: "🇳🇱" },
+  GER: { name: "Allemagne", flag: "🇩🇪" }, MEX: { name: "Mexique", flag: "🇲🇽" },
+  TUR: { name: "Turquie", flag: "🇹🇷" }, NOR: { name: "Norvège", flag: "🇳🇴" }
+};
+function competitionCountry(competition) {
+  const value = String(competition || "").toLowerCase();
+  if (/scottish/.test(value)) return "SCO";
+  if (/english/.test(value)) return "ENG";
+  if (/belgian/.test(value)) return "BEL";
+  if (/primeira liga|portuguese/.test(value)) return "POR";
+  if (/italian|serie a/.test(value)) return "ITA";
+  if (/spanish|la liga/.test(value)) return "ESP";
+  if (/french|ligue 1/.test(value)) return "FRA";
+  if (/dutch|eredivisie/.test(value)) return "NED";
+  if (/german|bundesliga/.test(value)) return "GER";
+  if (/liga mx|mexican/.test(value)) return "MEX";
+  if (/turkish|süper lig|super lig/.test(value)) return "TUR";
+  return null;
+}
+const clubCountries = new Map([
+  ["bodo glimt", "NOR"], ["atletico madrid", "ESP"],
+  ["real madrid", "ESP"], ["barcelona", "ESP"], ["athletic club", "ESP"],
+  ["arsenal", "ENG"], ["chelsea", "ENG"], ["liverpool", "ENG"],
+  ["manchester city", "ENG"], ["manchester united", "ENG"], ["tottenham hotspur", "ENG"],
+  ["bayern munich", "GER"], ["borussia dortmund", "GER"], ["bayer leverkusen", "GER"],
+  ["internazionale", "ITA"], ["inter", "ITA"], ["ac milan", "ITA"], ["juventus", "ITA"],
+  ["napoli", "ITA"], ["benfica", "POR"], ["fc porto", "POR"], ["sporting cp", "POR"],
+  ["psv eindhoven", "NED"], ["ajax amsterdam", "NED"], ["feyenoord rotterdam", "NED"],
+  ["paris saint germain", "FRA"], ["psg", "FRA"], ["marseille", "FRA"], ["monaco", "FRA"],
+  ["club brugge", "BEL"], ["anderlecht", "BEL"], ["union saint gilloise", "BEL"],
+  ["galatasaray", "TUR"], ["fenerbahce", "TUR"], ["besiktas", "TUR"], ["celtic", "SCO"], ["rangers", "SCO"]
+]);
+function resolveCountry(team, competition) {
+  const normalized = canonicalTeam(team);
+  const code = clubCountries.get(normalized) || competitionCountry(competition);
+  return code ? { code, ...countryInfo[code] } : null;
+}
+for (const match of matches) {
+  const homeCountry = resolveCountry(match.home, match.competition);
+  const awayCountry = resolveCountry(match.away, match.competition);
+  match.home_country = homeCountry?.name || null;
+  match.home_country_code = homeCountry?.code || null;
+  match.home_flag = homeCountry?.flag || null;
+  match.away_country = awayCountry?.name || null;
+  match.away_country_code = awayCountry?.code || null;
+  match.away_flag = awayCountry?.flag || null;
+}
 await fs.mkdir("data", { recursive: true });
 await fs.writeFile("data/matches.json", JSON.stringify({
   matches,
