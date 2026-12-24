@@ -58,10 +58,60 @@ dialog{background:#0b1a2e;border-color:#2a4d72;border-radius:20px}
 .predictionlinks a{background:#0a1a2e;border-color:#24415f;color:#a9d5ff}
 footer{border-top:1px solid #1a3552;padding-top:20px;color:#8096b2}
 @media(max-width:650px){.wrap{width:calc(100% - 22px);padding:11px 0 32px}.top{padding:11px 12px;border-radius:14px}.hero{min-height:330px;padding:23px 19px;border-radius:18px;background:radial-gradient(ellipse at 85% 30%,#1658a0 0,#0d2c55 24%,transparent 57%),linear-gradient(115deg,#061225,#0a1d37)}.hero-copy{width:100%}.hero-copy h2{font-size:clamp(36px,10vw,54px)}.hero:after{font-size:250px;right:1%;bottom:-7%}.status{font-size:10px;padding:6px 8px}.stats{gap:8px}.match{padding:15px}.toolbar{gap:7px}.tab,.filter{padding:9px 11px;font-size:12px}}
+
+/* EXPERT COUPON — premium sports intelligence layout */
+:root{--amber:#f4c64f;--blue:#168bff;--green:#36d99a}
+body{background:radial-gradient(ellipse at 55% -22%,#16477d 0,transparent 46%),linear-gradient(180deg,#071326,#030813 90%);font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif}
+.wrap{width:min(1540px,calc(100% - 44px));padding:17px 0 48px}
+.top{display:flex;align-items:center;gap:22px;padding:13px 18px;margin-bottom:18px;border:1px solid #244b75;border-radius:17px;background:#061326ed;box-shadow:0 12px 38px #0007;backdrop-filter:blur(14px)}
+.brand{flex:none}.logo{border-radius:14px;background:linear-gradient(145deg,#ffe58a,#c58b16);color:#081426;box-shadow:0 0 25px #e9b94338}.brand h1{font-weight:1000;letter-spacing:.07em}.brand h1 span{color:var(--amber)}.brand p{font-size:10px;letter-spacing:.12em}
+.mainnav{display:flex;align-items:center;justify-content:center;gap:5px;flex:1;flex-wrap:wrap}
+.mainnav a{padding:10px 12px;border-radius:10px;color:#b8c9df;text-decoration:none;font-size:12px;font-weight:750;white-space:nowrap;border:1px solid transparent}
+.mainnav a:hover,.mainnav a.navactive{color:white;background:linear-gradient(120deg,#1265c0,#07366e);border-color:#287ed0;box-shadow:0 5px 18px #087bff2a}
+.status{font-size:11px;white-space:nowrap;border-color:#286b51;background:#09271f;color:#71efb5}
+.hero-premium{min-height:clamp(330px,36vw,480px);padding:clamp(25px,5vw,68px);margin-bottom:20px;border:1px solid #2865a1;border-radius:23px;background:radial-gradient(ellipse at 78% 50%,#135aa3 0,#0b2c54 27%,transparent 57%),linear-gradient(110deg,#061326,#0a1e39 64%,#061326);box-shadow:0 22px 60px #0008}
+.hero-premium:before{background:linear-gradient(90deg,#061326 0%,#061326ed 42%,#06132650 76%,transparent),repeating-linear-gradient(125deg,transparent 0 72px,#ffffff08 73px 74px)}
+.hero-premium:after{content:"";right:0;bottom:0;width:55%;height:100%;background:linear-gradient(0deg,#07132655,transparent 55%);font-size:0}
+.hero-copy{z-index:3;width:min(620px,65%)}
+.hero-copy .eyebrow{color:var(--amber);letter-spacing:.2em}
+.hero-copy h2{font-size:clamp(38px,6.5vw,82px);line-height:.91;letter-spacing:-.055em;margin:18px 0;font-weight:1000}
+.hero-copy h2 span{color:var(--amber)}
+.hero-copy p:first-of-type{font-size:clamp(17px,2vw,23px);font-weight:850;color:#fff}
+.hero-copy p{font-size:14px;line-height:1.7;color:#c4d5e9}
+.hero-cta{display:inline-flex;gap:28px;align-items:center;margin-top:12px;padding:12px 17px;border-radius:9px;background:linear-gradient(110deg,#ffe17c,#d9a52d);color:#081426;text-decoration:none;font-size:12px;font-weight:950;box-shadow:0 8px 22px #d7a52d33}
+.hero-artwork{position:absolute;inset:0 0 0 42%;overflow:hidden;pointer-events:none}
+.stadium-ring{position:absolute;width:76%;height:140%;right:-2%;top:-20%;border:2px solid #58b6ff33;border-radius:50%;transform:rotate(-25deg);box-shadow:0 0 40px #168bff16,inset 0 0 35px #168bff13}
+.ring-two{width:58%;height:112%;right:8%;top:-6%;border-color:#f4c64f42}
+.hero-number{position:absolute;right:13%;top:-8%;font-size:clamp(220px,33vw,450px);line-height:1;font-weight:1000;font-style:italic;letter-spacing:-.12em;color:#ffffff0b;text-shadow:0 0 60px #168bff25}
+.hero-ball{position:absolute;right:28%;top:29%;font-size:clamp(76px,10vw,138px);filter:drop-shadow(0 10px 28px #0009);opacity:.82}
+.hero-sidecard{position:absolute;right:5%;bottom:15%;padding:15px 18px;border:1px solid #4389c5;border-radius:12px;background:#061326bd;box-shadow:0 10px 28px #0006;backdrop-filter:blur(10px)}
+.hero-sidecard span,.hero-sidecard small{display:block;color:#f4c64f;font-size:9px;font-weight:900;letter-spacing:.16em}
+.hero-sidecard strong{display:block;margin:7px 0;font-size:19px;line-height:1.1;letter-spacing:.06em}
+.hero-sidecard small{color:#a9c4e3;font-size:8px}
+.hero-foot{position:absolute;left:clamp(25px,5vw,68px);right:clamp(25px,5vw,68px);bottom:15px;display:flex;justify-content:space-between;gap:10px;color:#8ea8c6;font-size:9px;font-weight:850;letter-spacing:.12em}
+.stats{gap:12px;margin:18px 0 22px}.stat{border-color:#20456d;border-radius:15px;background:linear-gradient(145deg,#102a47,#08172b);box-shadow:0 9px 26px #0004}.stat strong{font-size:clamp(23px,3vw,31px)}.stat span{font-size:11px}
+.sectionhead{margin:26px 0 13px}.sectionhead h3{font-size:19px;font-weight:900;letter-spacing:-.02em}
+.match{border-color:#1d4165;background:linear-gradient(145deg,#102641,#081629)}.match:hover{border-color:#2b83d2;box-shadow:0 14px 30px #0005}
+.dayheading{background:linear-gradient(100deg,#12365f,#0a1b30);border-color:#28517a}
+.daychip.active{background:linear-gradient(120deg,#1265c0,#07366e);border-color:#258bff}
+.matchtime{background:#0b315a;border-color:#1c5c99;color:#c0e0ff}
+.notice{border:1px solid #203e60;background:#091a2d}
+footer{border-top:1px solid #1b3552;padding-top:18px}
+@media(max-width:950px){.top{flex-wrap:wrap}.mainnav{order:3;flex-basis:100%;justify-content:flex-start}.status{margin-left:auto}}
+@media(max-width:650px){.wrap{width:calc(100% - 22px);padding:10px 0 32px}.top{padding:10px 12px;gap:10px}.mainnav{gap:3px}.mainnav a{padding:8px 9px;font-size:11px}.hero-premium{min-height:370px;padding:24px 18px 54px;border-radius:18px}.hero-copy{width:100%}.hero-copy h2{font-size:clamp(37px,10vw,54px)}.hero-artwork{left:24%;opacity:.58}.hero-number{font-size:260px;right:0;top:5%}.hero-ball{right:25%;top:30%;font-size:74px}.hero-sidecard{right:4%;bottom:19%;padding:9px 10px}.hero-sidecard strong{font-size:13px}.hero-foot{left:18px;right:18px;bottom:12px;font-size:7px}.hero-foot span:last-child{max-width:48%;text-align:right}.stats{gap:8px}.sectionhead{flex-wrap:wrap}}
+
 </style></head>
 <body><main class="wrap">
-<header class="top"><div class="brand"><div class="logo">EC</div><div><h1>EXPERT COUPON</h1><p>Analyse sportive indépendante · Multi-sports</p></div></div><div class="status" id="connection">● Serveur non configuré</div></header>
-<section class="hero" aria-label="Accueil Expert Coupon"><div class="hero-copy"><div class="eyebrow">LA DONNÉE AU SERVICE DU JEU</div><h2>EXPERT <span>COUPON</span></h2><p>Votre centre d’analyse sportive, pensé pour aller à l’essentiel.</p><p>Calendrier intelligent, informations recoupées et mémoire sportive enrichie à chaque cycle.</p></div></section>
+<header class="top">
+<div class="brand"><div class="logo">♛</div><div><h1>EXPERT <span>COUPON</span></h1><p>ANALYSE · CONSEIL · PERFORMANCE</p></div></div>
+<nav class="mainnav" aria-label="Navigation principale"><a class="navactive" href="./index.html">⌂ Accueil</a><a href="./calendar.html">▦ Calendrier</a><a href="#matches">▥ Analyses</a><a href="./database.html">▤ Banque de données</a><a href="./archive.html">Rapports & archives</a></nav>
+<div class="status" id="connection">● Serveur non configuré</div>
+</header>
+<section class="hero hero-premium" aria-label="Accueil Expert Coupon">
+<div class="hero-copy"><div class="eyebrow">CENTRE D’INTELLIGENCE SPORTIVE</div><h2>ANALYSEZ.<br><span>COMPRENEZ.</span><br>ANTICIPEZ.</h2><p>La donnée avant la décision.</p><p>Rencontres classées par coup d’envoi, informations recoupées et une banque de connaissances qui s’enrichit à chaque cycle.</p><a class="hero-cta" href="./calendar.html">Explorer le calendrier <span>↗</span></a></div>
+<div class="hero-artwork" aria-hidden="true"><div class="stadium-ring"></div><div class="stadium-ring ring-two"></div><div class="hero-number">10</div><div class="hero-ball">⚽</div><div class="hero-sidecard"><span>EXPERT INSIGHT</span><strong>SPORT<br>INTELLIGENCE</strong><small>FOOTBALL · BASKET · TENNIS</small></div></div>
+<div class="hero-foot"><span>EXPERT COUPON / 2026</span><span>DES DONNÉES. DES PREUVES. PAS DE PROMESSES.</span></div>
+</section>
 <nav class="toolbar" id="sports"><button class="tab active" data-sport="all">🌐 Tous</button><button class="tab" data-sport="football">⚽ Football</button><button class="tab" data-sport="basketball">🏀 Basket</button><button class="tab" data-sport="cricket">🏏 Cricket</button><button class="tab" data-sport="tennis">🎾 Tennis</button></nav>
 <div class="toolbar" id="filters"><button class="filter active" data-status="all">Toutes</button><button class="filter" data-status="upcoming">À venir</button><button class="filter" data-status="live">En direct</button><button class="filter" data-status="finished">Terminées</button><button class="primary" id="refresh">↻ Actualiser</button></div>
 <section class="stats"><div class="stat"><strong id="received">—</strong><span>Rencontres reçues</span></div><div class="stat"><strong id="shown">—</strong><span>Après filtres</span></div><div class="stat"><strong id="updated">—</strong><span>Dernière actualisation</span></div><div class="stat"><strong id="priorityCount">—</strong><span>À analyser d’abord</span></div></section>
