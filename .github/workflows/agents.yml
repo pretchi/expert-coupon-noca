@@ -1,8 +1,8 @@
-name: Daily sports agent coordination
+name: Recurring sports agent coordination
 
 on:
   schedule:
-    - cron: "35 5 * * *"
+    - cron: "35 */4 * * *"
   workflow_dispatch:
   push:
     branches: [main]
