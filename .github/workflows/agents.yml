@@ -9,6 +9,7 @@ on:
     paths:
       - "scripts/collect.mjs"
       - "scripts/archive.mjs"
+      - "scripts/compact-matches.mjs"
       - ".github/workflows/collect.yml"
       - "scripts/coordinate-agents.mjs"
       - "scripts/calendar-organizer.mjs"
@@ -55,6 +56,8 @@ jobs:
       - name: Validate generated communication board
         run: |
           node -e "const b=require('./data/agent-board.json'); if(!Array.isArray(b.messages)||!Array.isArray(b.agents)||!b.coordinator) process.exit(1); console.log(b.agents.length,'agents,',b.messages.length,'messages')"
+      - name: Compact active fixture data for faster downloads
+        run: node scripts/compact-matches.mjs
       - name: Commit daily agent reports
         shell: bash
         run: |
