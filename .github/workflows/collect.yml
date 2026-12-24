@@ -7,6 +7,7 @@ on:
       - "scripts/collect.mjs"
       - "scripts/validate-data.mjs"
       - "scripts/archive.mjs"
+      - "scripts/compact-matches.mjs"
       - "scripts/update-source-registry.mjs"
       - "scripts/build-knowledge-base.mjs"
       - ".github/workflows/collect.yml"
@@ -48,6 +49,8 @@ jobs:
         run: node scripts/calendar-organizer.mjs
       - name: Validate organized calendar
         run: node -e "const c=require('./data/calendar.json'); if(!Array.isArray(c.days)||c.scheduled_matches+c.unscheduled_count!==c.total_matches) process.exit(1); console.log(c.scheduled_matches,'fixtures organized across',c.days.length,'days')"
+      - name: Compact active fixture data for faster downloads
+        run: node scripts/compact-matches.mjs
       - name: Commit updated calendar safely
         shell: bash
         run: |
