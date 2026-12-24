@@ -7,6 +7,7 @@ on:
       - "scripts/collect.mjs"
       - "config/api-keys.json"
       - "scripts/check-api-keys.mjs"
+      - "scripts/test-api-sports.mjs"
       - "scripts/collect-tavily-discovery.mjs"
       - "scripts/collect-tennis-fallback.mjs"
       - "scripts/validate-data.mjs"
@@ -50,6 +51,11 @@ jobs:
           XAI_API_KEY: ${{ secrets.XAI_API_KEY }}
           GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
         run: node scripts/check-api-keys.mjs
+      - name: Test API-Sports key (one request, no retry)
+        continue-on-error: true
+        env:
+          API_FOOTBALL_KEY: ${{ secrets.API_FOOTBALL_KEY }}
+        run: node scripts/test-api-sports.mjs
       - name: Collect public fixtures
         run: node scripts/collect.mjs
       - name: Discover distant fixture calendars with Tavily (optional, quota-limited)
