@@ -10,7 +10,8 @@
     "Ne publier aucune recommandation de pari sans preuves suffisantes, récentes et comparables.",
     "Transmettre les incertitudes et les sources à l'agent de vérification.",
     "Chaque agent doit respecter son contrat d'exécution : objectif, entrées autorisées, sorties attendues, étapes et transmission.",
-    "À chaque découverte d'une source externe, conserver son URL exacte, son domaine, le sport, la compétition, les données qu'elle permet de vérifier, la date de consultation et les éventuelles limites. L'ajouter au registre data/source-registry.json via scripts/update-source-registry.mjs. Réutiliser d'abord les sources déjà répertoriées et les recontrôler avant une nouvelle recherche; ne jamais considérer une source découverte comme fiable ou autorisée sans vérification."
+    "À chaque découverte d'une source externe, conserver son URL exacte, son domaine, le sport, la compétition, les données qu'elle permet de vérifier, la date de consultation et les éventuelles limites. L'ajouter au registre data/source-registry.json via scripts/update-source-registry.mjs. Réutiliser d'abord les sources déjà répertoriées et les recontrôler avant une nouvelle recherche; ne jamais considérer une source découverte comme fiable ou autorisée sans vérification.",
+    "Toute source externe découverte pendant une mission doit être ajoutée à data/source-observations.json (observations) avec url exacte, nom/domaine, rôle, sport, compétition, match_id si applicable, discovered_by (identifiant de l'agent), discovered_at, verified_at seulement après contrôle, statut et notes/limites. Le registre et la banque centrale sont reconstruits à chaque cycle. Ne jamais marquer une source comme vérifiée sans l'avoir effectivement contrôlée."
   ],
   "agents": [
     {
