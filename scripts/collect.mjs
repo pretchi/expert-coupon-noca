@@ -225,14 +225,81 @@ try {
   const previous = JSON.parse(await fs.readFile("data/matches.json", "utf8"));
   if (Array.isArray(previous.matches)) previousMatches = previous.matches;
 } catch {}
+// Central fixture manager: preserve provenance and merge records from independent
+// providers instead of letting the last collector silently overwrite earlier data.
 const unique = new Map();
-for (const match of [...previousMatches, ...all]) {
-  const fixtureKey = `${canonicalTeam(match.home)}|${canonicalTeam(match.away)}|${new Date(match.date).toISOString()}`;
-  // Later fresh source records replace older records for the same fixture.
-  unique.set(fixtureKey, match);
+const sourceNames = match => [...new Set([
+  ...(Array.isArray(match.sources) ? match.sources : []),
+  ...(match.source ? [match.source] : [])
+].filter(Boolean))];
+const fixtureIdentity = match => [
+  canonicalTeam(match.home), canonicalTeam(match.away),
+  String(match.competition || "").normalize("NFKD").replace(/[\\u0300-\\u036f]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, " ").trim()
+].join("|");
+function findExisting(match) {
+  if (match.id) {
+    for (const [key, item] of unique) {
+      if (String(item.id) === String(match.id)) return key;
+      if ((item.source_records || []).some(record => String(record.external_id) === String(match.id))) return key;
+    }
+  }
+  const identity = fixtureIdentity(match);
+  const timestamp = Date.parse(match.date);
+  for (const [key, item] of unique) {
+    if (key !== identity || !Number.isFinite(timestamp)) continue;
+    const existingTime = Date.parse(item.date);
+    if (Number.isFinite(existingTime) && Math.abs(existingTime - timestamp) <= 36 * 60 * 60 * 1000) return key;
+  }
+  return null;
 }
-const matches = [...unique.values()].sort((a, b) => Date.parse(a.date) - Date.parse(b.date));
-// Country metadata. Domestic leagues identify the club country; international
+for (const incoming of [...previousMatches, ...all]) {
+  const identity = fixtureIdentity(incoming);
+  const existingKey = findExisting(incoming);
+  if (!existingKey) {
+    unique.set(identity, {
+      ...incoming,
+      sources: sourceNames(incoming),
+      source_records: [{
+        source: incoming.source || "unknown",
+        source_url: incoming.source_url || null,
+        verified_at: incoming.verified_at || null,
+        external_id: incoming.id || null
+      }],
+      source_urls: incoming.source_url ? [incoming.source_url] : []
+    });
+    continue;
+  }
+  const current = unique.get(existingKey);
+  const incomingTime = Date.parse(incoming.verified_at || incoming.date || 0);
+  const currentTime = Date.parse(current.verified_at || current.date || 0);
+  const preferred = Number.isFinite(incomingTime) && (!Number.isFinite(currentTime) || incomingTime >= currentTime)
+    ? incoming : current;
+  const records = [...(current.source_records || []), {
+    source: incoming.source || "unknown",
+    source_url: incoming.source_url || null,
+    verified_at: incoming.verified_at || null,
+    external_id: incoming.id || null
+  }];
+  const dedupedRecords = [...new Map(records.map(record => [
+    [record.source, record.external_id || record.source_url || ""].join("|"), record
+  ])).values()];
+  const merged = {
+    ...current,
+    ...incoming,
+    ...preferred,
+    id: current.id || incoming.id,
+    sources: [...new Set([...sourceNames(current), ...sourceNames(incoming)])],
+    source_records: dedupedRecords,
+    source_urls: [...new Set([
+      ...(current.source_urls || []), current.source_url,
+      ...(incoming.source_urls || []), incoming.source_url
+    ].filter(Boolean))],
+    verified_at: [current.verified_at, incoming.verified_at].filter(Boolean).sort().at(-1) || null
+  };
+  unique.delete(existingKey);
+  unique.set(identity, merged);
+}
+const matches = [...unique.values()].sort((a, b) => Date.parse(a.date) - Date.parse(b.date));// Country metadata. Domestic leagues identify the club country; international
 // competitions use explicit team mappings. Unknown teams are never guessed.
 const countryInfo = {
   ENG:{name:"Angleterre",flag:String.fromCodePoint(0x1F3F4,0xE0067,0xE0062,0xE0065,0xE006E,0xE0067,0xE007F)}, SCO:{name:"Écosse",flag:String.fromCodePoint(0x1F3F4,0xE0067,0xE0062,0xE0073,0xE0063,0xE0074,0xE007F)}, BEL:{name:"Belgique",flag:"🇧🇪"},
