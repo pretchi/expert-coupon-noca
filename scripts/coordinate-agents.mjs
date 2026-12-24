@@ -5,6 +5,7 @@ const matches = Array.isArray(input.matches) ? input.matches : [];
 const now = new Date();
 const generatedAt = now.toISOString();
 const sports = ["football", "basketball", "tennis", "cricket"];
+const promptCatalog = JSON.parse(await fs.readFile("config/agent-prompts.json", "utf8"));
 const messages = [];
 const reports = [];
 const DEEP_REVIEW_LIMIT = 30;
@@ -126,15 +127,9 @@ const board = {
   generated_at: generatedAt,
   workflow: "daily-agent-coordination",
   communication: "Les agents échangent des messages structurés dans ce tableau partagé ; le coordinateur lit leurs retours et produit la synthèse.",
-  agents: [
-    { id: "fixture-auditor", role: "Contrôle des rencontres, dates, équipes et provenance" },
-    { id: "football-specialist", role: "Contrôle des preuves et données football" },
-    { id: "basketball-specialist", role: "Contrôle des preuves et données basket" },
-    { id: "tennis-specialist", role: "Contrôle des preuves et données tennis" },
-    { id: "cricket-specialist", role: "Contrôle des preuves et données cricket" },
-    { id: "verification-agent", role: "Contrôle croisé et signalement des contradictions" },
-    { id: "central-coordinator", role: "Agrégation des messages et décision de publication" }
-  ],
+  agents: promptCatalog.agents,
+  agent_execution_mode: promptCatalog.execution_mode,
+  shared_agent_rules: promptCatalog.shared_rules,
   messages,
   coordinator: decisions,
   sport_summaries: sportSummaries,
