@@ -9,7 +9,6 @@ on:
       - "data/source-registry.json"
       - "scripts/update-source-registry.mjs"
       - "scripts/build-knowledge-base.mjs"
-      - "data/match-knowledge.json"
       - ".github/workflows/collect.yml"
   schedule:
     - cron: "17 3 * * 1"
