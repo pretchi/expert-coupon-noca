@@ -1,0 +1,18 @@
+{
+  "version": 1,
+  "description": "Liste des noms de secrets GitHub Actions connus. Ajouter chaque nouveau nom ici et le transmettre dans l'étape env du workflow concerné. Ne jamais stocker de valeur de clé dans ce fichier.",
+  "keys": [
+    {
+      "name": "TAVILY_API_KEY",
+      "provider": "Tavily",
+      "purpose": "Recherche documentaire indépendante",
+      "required": false
+    },
+    {
+      "name": "LIVE_TENNIS_API_KEY",
+      "provider": "Live Tennis API",
+      "purpose": "Calendrier tennis gratuit",
+      "required": false
+    }
+  ]
+}
