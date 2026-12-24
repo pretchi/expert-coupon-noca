@@ -48,7 +48,7 @@ for (const item of priorityQueue) {
       : stage.task === "compare_recent_form"
         ? Array.isArray(match.recent_results) && match.recent_results.length === 2 && match.recent_results.every(team => Array.isArray(team.results) && team.results.length > 0)
         : stage.task === "build_statistical_comparison"
-          ? Boolean(match.statistics && match.statistics.source && match.statistics.verified_at)
+          ? Boolean(match.statistics && match.statistics.home?.sample_size > 0 && match.statistics.away?.sample_size > 0 && match.statistics.source && match.statistics.verified_at)
           : false;
     taskQueue.push({
       task_id: `deep-${matchId}-${stage.task}`,
@@ -94,8 +94,10 @@ for (const sport of sports) {
   for (const match of own) {
     reviewed++;
     const issues = auditFixture(match);
-    const hasRecentResults = Array.isArray(match.recent_results) && match.recent_results.length > 0;
-    const hasStats = Boolean(match.statistics || match.team_statistics || match.xg);
+    const hasRecentResults = Array.isArray(match.recent_results) && match.recent_results.length === 2 &&
+      match.recent_results.every(team => Array.isArray(team.results) && team.results.length > 0);
+    const hasStats = Boolean(match.statistics && match.statistics.home?.sample_size > 0 &&
+      match.statistics.away?.sample_size > 0) || Boolean(match.team_statistics || match.xg);
     const hasLineups = Boolean(match.lineups || match.confirmed_lineups);
     const missingEvidence = [];
     if (!hasRecentResults) missingEvidence.push("résultats récents des deux équipes");
