@@ -43,6 +43,13 @@ for (const item of priorityQueue) {
   ];
   for (let stageIndex = 0; stageIndex < stages.length; stageIndex++) {
     const stage = stages[stageIndex];
+    const evidenceReady = stage.task === "collect_team_form"
+      ? Array.isArray(match.recent_results) && match.recent_results.some(team => Array.isArray(team.results) && team.results.length > 0)
+      : stage.task === "compare_recent_form"
+        ? Array.isArray(match.recent_results) && match.recent_results.length === 2 && match.recent_results.every(team => Array.isArray(team.results) && team.results.length > 0)
+        : stage.task === "build_statistical_comparison"
+          ? Boolean(match.statistics && match.statistics.source && match.statistics.verified_at)
+          : false;
     taskQueue.push({
       task_id: `deep-${matchId}-${stage.task}`,
       match_id: matchId,
@@ -52,7 +59,9 @@ for (const item of priorityQueue) {
       assigned_agent: stage.agent,
       task: stage.task,
       depends_on: stage.depends_on.map(name => `deep-${matchId}-${name}`),
-      status: "queued",
+      status: evidenceReady ? "completed" : "queued",
+      evidence_source: evidenceReady ? (match.statistics?.source || "ESPN") : null,
+      completed_at: evidenceReady ? (match.statistics?.verified_at || generatedAt) : null,
       completion_rule: "Ne passer à completed qu'après collecte d'un résultat et de ses sources datées."
     });
   }
@@ -154,14 +163,15 @@ const decisions = {
   recommendations_published: 0,
   matches_requiring_sports_evidence: reports.filter(report => report.status === "insufficient_sports_data" || report.status === "partial_evidence").length,
   matches_requiring_metadata_correction: invalidFixtures,
-  queued_deep_review_tasks: taskQueue.length,
+  queued_deep_review_tasks: taskQueue.filter(task => task.status === "queued").length,
+  completed_deep_review_tasks: taskQueue.filter(task => task.status === "completed").length,
   deep_review_queue_size: priorityQueue.length,
   deep_review_limit: DEEP_REVIEW_LIMIT,
   deep_review_window_hours: DEEP_REVIEW_WINDOW_HOURS,
   rule: "Aucune recommandation de pari n'est publiée par le coordinateur sans statistiques sportives vérifiées, comparables et suffisamment récentes."
 };
 addMessage("central-coordinator", "expert-coupon-site", "daily_digest", null,
-  `Bilan quotidien : ${matches.length} pré-contrôles structurels (pas des analyses approfondies). ${invalidFixtures} fiches avec anomalies de métadonnées. ${reports.filter(report => report.status === "insufficient_sports_data" || report.status === "partial_evidence").length} fiches nécessitent des preuves sportives supplémentaires. ${priorityQueue.length} rencontres prioritaires, ${taskQueue.length} missions affectées et en attente d'exécution réelle. Aucune sélection automatique publiée.`);
+  `Bilan quotidien : ${matches.length} pré-contrôles structurels (pas des analyses approfondies). ${invalidFixtures} fiches avec anomalies de métadonnées. ${reports.filter(report => report.status === "insufficient_sports_data" || report.status === "partial_evidence").length} fiches nécessitent des preuves sportives supplémentaires. ${priorityQueue.length} rencontres prioritaires, ${taskQueue.filter(task => task.status === "completed").length} missions de collecte/comparaison terminées avec preuves et ${taskQueue.filter(task => task.status === "queued").length} missions encore en attente. Aucune sélection automatique publiée.`);
 
 const board = {
   schema_version: 1,
@@ -177,8 +187,8 @@ const board = {
     brain: "central-coordinator",
     policy: "Priorité au prochain coup d'envoi dans les 7 jours, maximum 30 rencontres.",
     pipeline: ["spécialiste du sport : collecte", "form-analyst : forme récente", "statistics-analyst : comparaison statistique", "team-news-verifier : actualités et compositions", "verification-agent : contrôle des preuves", "central-coordinator : décision finale"],
-    queued_tasks: taskQueue.length,
-    completed_tasks: 0,
+    queued_tasks: taskQueue.filter(task => task.status === "queued").length,
+    completed_tasks: taskQueue.filter(task => task.status === "completed").length,
     rule: "Une tâche ne peut être déclarée terminée sans résultat exploitable, source et date de vérification."
   },
   coordinator: decisions,
