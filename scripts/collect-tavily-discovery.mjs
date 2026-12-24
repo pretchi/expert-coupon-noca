@@ -19,6 +19,9 @@ const status = {
   errors: []
 };
 
+let previousStatus = {};
+try { previousStatus = JSON.parse(await fs.readFile(statusPath, "utf8")); } catch {}
+
 let registry = {};
 try { registry = JSON.parse(await fs.readFile(registryPath, "utf8")); } catch {}
 registry.candidate_sources ||= [];
@@ -53,6 +56,13 @@ if (!key) {
   process.exit(0);
 }
 
+if (previousStatus.blocked_until_manual_review) {
+  status = { ...previousStatus, generated_at: generatedAt, note: "Source désactivée après erreur de quota ou d'accès; vérification manuelle requise avant réactivation." };
+  await fs.writeFile(statusPath, JSON.stringify(status, null, 2) + "\n");
+  console.log("Tavily blocked until free quota and access are manually re-verified.");
+  process.exit(0);
+}
+
 if (!freeQuotaConfirmed) {
   status.note = "Aucun appel envoyé : quota gratuit et absence de facturation au dépassement non confirmés.";
   status.state = "waiting_for_free_quota_confirmation";
@@ -64,8 +74,6 @@ if (!freeQuotaConfirmed) {
 
 // One basic-credit search per UTC day. Existing status prevents repeat calls
 // during manual reruns on the same day.
-let previousStatus = {};
-try { previousStatus = JSON.parse(await fs.readFile(statusPath, "utf8")); } catch {}
 if (previousStatus.last_search_date === day && previousStatus.requests_made > 0) {
   status.last_search_date = day;
   status.note = "Recherche déjà effectuée aujourd'hui; quota préservé.";
@@ -74,6 +82,10 @@ if (previousStatus.last_search_date === day && previousStatus.requests_made > 0)
   console.log(status.note);
   process.exit(0);
 }
+
+status.last_search_date = day;
+status.requests_made = 1;
+await fs.writeFile(statusPath, JSON.stringify(status, null, 2) + "\n");
 
 const year = now.getUTCFullYear();
 const query = `official published future fixtures schedule calendar ${year} ${year + 1} football basketball tennis international competitions dates teams kickoff`;
@@ -134,6 +146,12 @@ try {
   status.credits_used = payload.usage?.credits ?? 1;
   status.note = "Recherche Tavily exécutée en basic, cinq résultats maximum. Résultats stockés comme pistes à vérifier, jamais comme fixtures validées.";
 } catch (error) {
+  const httpStatus = Number(String(error).match(/Tavily HTTP (\\d+)/)?.[1] || 0);
+  if ([401, 402, 403, 429].includes(httpStatus)) {
+    status.blocked_until_manual_review = true;
+    status.block_reason = httpStatus === 429 || httpStatus === 402 ? "quota_or_billing_limit" : "authentication_or_access_error";
+    status.http_status = httpStatus;
+  }
   status.errors.push(String(error).slice(0, 240));
   status.note = "Tavily indisponible; collecte principale conservée et étape non bloquante.";
   console.warn(status.note, status.errors[0]);
