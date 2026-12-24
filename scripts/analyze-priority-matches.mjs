@@ -68,15 +68,16 @@ function parseTeamResults(payload, teamId) {
   for (const event of events) {
     const competition = event.competitions?.[0];
     const competitors = competition?.competitors || [];
-    const own = competitors.find(item => String(item.team?.id || item.id) === String(teamId));
-    const opponent = competitors.find(item => String(item.team?.id || item.id) !== String(teamId));
-    const state = competition?.status?.type?.state || event.status?.type?.state;
+    const targetName = normalize(payload.team?.displayName || payload.team?.name || "");
+    const own = competitors.find(item => String(item.team?.id || item.id) === String(teamId))
+      || competitors.find(item => targetName && normalize(item.team?.displayName || item.team?.name) === targetName);
+    const opponent = competitors.find(item => item !== own);
     const scoreValue = competitor => Number(typeof competitor?.score === "object"
       ? (competitor.score.displayValue ?? competitor.score.value) : competitor?.score);
     const ownScore = scoreValue(own);
     const opponentScore = scoreValue(opponent);
     const date = new Date(competition?.date || event.date || "");
-    if (state !== "post" || !own || !opponent || !Number.isFinite(ownScore) ||
+    if (!own || !opponent || !Number.isFinite(ownScore) ||
         !Number.isFinite(opponentScore) || !Number.isFinite(date.getTime())) continue;
     results.push({
       event_id: String(event.id || ""),
