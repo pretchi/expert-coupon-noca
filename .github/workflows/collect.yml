@@ -36,13 +36,17 @@ jobs:
         run: node scripts/collect.mjs
       - name: Validate merged sports data
         run: node scripts/validate-data.mjs
+      - name: Organize matches by Algerian local day and kickoff time
+        run: node scripts/calendar-organizer.mjs
+      - name: Validate organized calendar
+        run: node -e "const c=require('./data/calendar.json'); if(!Array.isArray(c.days)||c.scheduled_matches+c.unscheduled_count!==c.total_matches) process.exit(1); console.log(c.scheduled_matches,'fixtures organized across',c.days.length,'days')"
       - name: Commit updated calendar safely
         shell: bash
         run: |
           set -euo pipefail
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add -f data/matches.json
+          git add -f data/matches.json data/calendar.json
           if git diff --cached --quiet; then
             echo "Calendar unchanged."
             exit 0
