@@ -17,7 +17,7 @@ permissions:
   contents: write
 
 concurrency:
-  group: sports-collector
+  group: expert-coupon-data-writers
   cancel-in-progress: false
 
 jobs:
@@ -60,14 +60,25 @@ jobs:
           for attempt in 1 2 3; do
             git fetch origin main
             if ! git rebase origin/main; then
-              if git status --short | grep -q 'data/matches.json'; then
-                git checkout --theirs -- data/matches.json
-                git add data/matches.json
-                GIT_EDITOR=true git rebase --continue
-              else
+              conflicts="$(git diff --name-only --diff-filter=U)"
+              if [ -z "$conflicts" ]; then
                 git rebase --abort
                 exit 1
               fi
+              while IFS= read -r file; do
+                case "$file" in
+                  data/matches.json|data/calendar.json|data/source-registry.json|data/match-knowledge.json|data/source-observations.json)
+                    git checkout --theirs -- "$file"
+                    git add "$file"
+                    ;;
+                  *)
+                    echo "Unexpected rebase conflict: $file"
+                    git rebase --abort
+                    exit 1
+                    ;;
+                esac
+              done <<< "$conflicts"
+              GIT_EDITOR=true git rebase --continue
             fi
             if git push origin HEAD:main; then
               echo "Weekly calendar committed and pushed."
