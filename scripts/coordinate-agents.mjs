@@ -23,6 +23,13 @@ const priorityById = new Map(priorityQueue.map((item, index) => [String(item.mat
 // Le coordinateur central agit comme cerveau d'orchestration : il attribue les missions,
 // fixe leur ordre et conserve les dépendances. Les missions restent "queued" tant qu'un
 // collecteur réel n'a pas fourni de preuves ; une affectation n'est jamais une analyse terminée.
+const hasVerifiedBasketballAnalysis = match => Boolean(
+  match?.sport === "basketball" &&
+  match.basketball_analysis?.status === "available" &&
+  Number(match.basketball_analysis.home?.sample_size) >= 5 &&
+  Number(match.basketball_analysis.away?.sample_size) >= 5 &&
+  Number.isFinite(Number(match.basketball_analysis.projection?.total_points))
+);
 const taskQueue = [];
 const specialistBySport = {
   football: "football-specialist",
@@ -43,12 +50,13 @@ for (const item of priorityQueue) {
   ];
   for (let stageIndex = 0; stageIndex < stages.length; stageIndex++) {
     const stage = stages[stageIndex];
+    const basketballEvidence = hasVerifiedBasketballAnalysis(match);
     const evidenceReady = stage.task === "collect_team_form"
-      ? Array.isArray(match.recent_results) && match.recent_results.some(team => Array.isArray(team.results) && team.results.length > 0)
+      ? basketballEvidence || (Array.isArray(match.recent_results) && match.recent_results.some(team => Array.isArray(team.results) && team.results.length > 0))
       : stage.task === "compare_recent_form"
-        ? Array.isArray(match.recent_results) && match.recent_results.length === 2 && match.recent_results.every(team => Array.isArray(team.results) && team.results.length > 0)
+        ? basketballEvidence || (Array.isArray(match.recent_results) && match.recent_results.length === 2 && match.recent_results.every(team => Array.isArray(team.results) && team.results.length > 0))
         : stage.task === "build_statistical_comparison"
-          ? Boolean(match.statistics && match.statistics.home?.sample_size > 0 && match.statistics.away?.sample_size > 0 && match.statistics.source && match.statistics.verified_at)
+          ? basketballEvidence || Boolean(match.statistics && match.statistics.home?.sample_size > 0 && match.statistics.away?.sample_size > 0 && match.statistics.source && match.statistics.verified_at)
           : false;
     taskQueue.push({
       task_id: `deep-${matchId}-${stage.task}`,
@@ -94,15 +102,16 @@ for (const sport of sports) {
   for (const match of own) {
     reviewed++;
     const issues = auditFixture(match);
-    const hasRecentResults = Array.isArray(match.recent_results) && match.recent_results.length === 2 &&
-      match.recent_results.every(team => Array.isArray(team.results) && team.results.length > 0);
-    const hasStats = Boolean(match.statistics && match.statistics.home?.sample_size > 0 &&
+    const hasBasketballAnalysis = hasVerifiedBasketballAnalysis(match);
+    const hasRecentResults = hasBasketballAnalysis || (Array.isArray(match.recent_results) && match.recent_results.length === 2 &&
+      match.recent_results.every(team => Array.isArray(team.results) && team.results.length > 0));
+    const hasStats = hasBasketballAnalysis || Boolean(match.statistics && match.statistics.home?.sample_size > 0 &&
       match.statistics.away?.sample_size > 0) || Boolean(match.team_statistics || match.xg);
     const hasLineups = Boolean(match.lineups || match.confirmed_lineups);
     const missingEvidence = [];
     if (!hasRecentResults) missingEvidence.push("résultats récents des deux équipes");
     if (!hasStats) missingEvidence.push("statistiques comparables des équipes");
-    if (!hasLineups) missingEvidence.push("compositions confirmées");
+    if (!hasLineups) missingEvidence.push(sport === "basketball" ? "disponibilité des joueurs et rotations confirmées" : "compositions confirmées");
     if (issues.length) missingEvidence.push("correction des métadonnées : " + issues.join(", "));
     if (missingEvidence.length) needsData++;
     const state = issues.length ? "fixture_to_verify" : (hasStats || hasRecentResults ? "partial_evidence" : "insufficient_sports_data");
@@ -119,7 +128,8 @@ for (const sport of sports) {
         recent_results: hasRecentResults,
         team_statistics: hasStats,
         confirmed_lineups: hasLineups,
-        head_to_head: Boolean(match.head_to_head)
+        head_to_head: Boolean(match.head_to_head),
+        sport_specific_analysis: hasBasketballAnalysis
       },
       missing_evidence: missingEvidence,
       betting_decision: "no_recommendation_without_verified_evidence"
