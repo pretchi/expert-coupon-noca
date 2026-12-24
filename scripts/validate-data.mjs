@@ -8,6 +8,15 @@ const registry = JSON.parse(await fs.readFile(registryPath, "utf8"));
 if (!Array.isArray(matchesPayload.matches)) fail("data/matches.json must contain a matches array");
 if (!Array.isArray(registry.sources) || !Array.isArray(registry.candidate_sources)) fail("source registry is incomplete");
 const allowed = new Set(registry.sources.flatMap(source => [source.name, source.id, ...(Array.isArray(source.aliases) ? source.aliases : [])]).filter(Boolean));
+const competitionAliases = new Map([
+  ["english league championship", "english championship"],
+  ["scottish premier league", "scottish premiership"]
+]);
+const normalizeCompetition = value => {
+  const normalized = String(value || "").normalize("NFKD")
+    .replace(/[\\u0300-\\u036f]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, " ").trim();
+  return competitionAliases.get(normalized) || normalized;
+};
 const seen = new Set();
 let provenanceMissing = 0;
 for (const match of matchesPayload.matches || []) {
@@ -15,7 +24,7 @@ for (const match of matchesPayload.matches || []) {
     fail("fixture missing ID, team or valid date");
     continue;
   }
-  const key = [match.sport, match.competition, match.home, match.away, match.date].join("|").toLowerCase();
+  const key = [match.sport, normalizeCompetition(match.competition), match.home, match.away, match.date].join("|").toLowerCase();
   if (seen.has(key)) fail("duplicate fixture: " + key);
   seen.add(key);
   if (!Array.isArray(match.sources) || !match.sources.length) provenanceMissing++;
