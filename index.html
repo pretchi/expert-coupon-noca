@@ -224,6 +224,26 @@ function recentCard(target,summary){
 }
 async function loadTeamAnalysis(m){
  const request=++analysisRequest,box=$('liveAnalysis');
+ const collected=Array.isArray(m.recent_results)?m.recent_results:[];
+ const hasCollected=collected.some(team=>Array.isArray(team.results)&&team.results.length>0);
+ if(hasCollected||m.analysis_evidence){
+  const teamCards=collected.map(team=>{
+   const results=Array.isArray(team.results)?team.results:[];
+   const summary=team.summary||{};
+   const rows=results.slice(0,10).map(item=>{
+    const score=Number.isFinite(Number(item.goals_for))&&Number.isFinite(Number(item.goals_against))?item.goals_for+' – '+item.goals_against:'score indisponible';
+    const resultLabel=item.result==='W'?'Victoire':item.result==='D'?'Nul':item.result==='L'?'Défaite':'Résultat non classé';
+    return '<li>'+esc(new Date(item.date).toLocaleDateString('fr-FR',{timeZone:'Africa/Algiers'}))+' · '+esc(item.opponent)+' · '+esc(score)+' · '+esc(resultLabel)+'</li>';
+   }).join('');
+   const form=esc(summary.form||'—');
+   const record=[summary.wins??0,summary.draws??0,summary.losses??0].join(' / ');
+   return '<div class="market" style="margin-top:10px"><strong>'+esc(team.team||'Équipe')+'</strong><p class="hint">Forme récente : '+form+' · V/N/D : '+record+' · Buts : '+(summary.goals_for??'—')+' pour, '+(summary.goals_against??'—')+' contre</p>'+(rows?'<ul style="margin:8px 0 0;padding-left:18px">'+rows+'</ul>':'<p class="hint">Aucun résultat terminé exploitable reçu pour cette équipe.</p>')+'</div>';
+  }).join('');
+  const sourceLinks=collected.map(team=>team.results||[]).flat().map(item=>item.source_url).filter(Boolean);
+  const sourceUrl=sourceLinks[0]||m.analysis_evidence?.home_schedule_url||m.analysis_evidence?.away_schedule_url||'https://www.espn.com/soccer/';
+  box.innerHTML=(hasCollected?'<p><strong>Analyse progressive :</strong> résultats récents collectés pour cette rencontre.</p>':'<p><strong>Analyse en attente :</strong> la source ESPN n’a pas encore fourni de résultats récents exploitables pour les deux équipes.</p>')+teamCards+'<p class="hint" style="margin-top:10px">Source : <a href="'+esc(sourceUrl)+'" target="_blank" rel="noopener noreferrer" style="color:var(--green)">ESPN — calendriers et résultats des équipes</a>. Les statistiques sont limitées aux matchs terminés effectivement renvoyés par la source. Aucune valeur n’est estimée.</p>';
+  return;
+ }
  box.innerHTML='Recherche des équipes et de leurs derniers résultats…';
  try{
   const sportName=m.sport;
