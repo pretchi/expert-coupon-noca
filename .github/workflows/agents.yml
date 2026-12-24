@@ -18,6 +18,8 @@ on:
       - "scripts/quality-agents.mjs"
       - "scripts/build-knowledge-base.mjs"
       - "config/agent-prompts.json"
+      - "config/api-keys.json"
+      - "scripts/check-api-keys.mjs"
       - ".github/workflows/agents.yml"
 
 permissions:
