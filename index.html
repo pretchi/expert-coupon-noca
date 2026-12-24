@@ -421,10 +421,6 @@ function loadTeamAnalysis(m){
  const collected=Array.isArray(m.recent_results)?m.recent_results:[];
  const hasCollected=collected.some(team=>Array.isArray(team.results)&&team.results.length>0);
  if(hasCollected||m.analysis_evidence){
- const request=++analysisRequest,box=$('liveAnalysis');
- const collected=Array.isArray(m.recent_results)?m.recent_results:[];
- const hasCollected=collected.some(team=>Array.isArray(team.results)&&team.results.length>0);
- if(hasCollected||m.analysis_evidence){
   const teamCards=collected.map(team=>{
    const results=Array.isArray(team.results)?team.results:[];
    const summary=team.summary||{};
