@@ -11,27 +11,24 @@
       "venue": "Villa Park",
       "source": "TheSportsDB",
       "source_url": "https://www.thesportsdb.com/",
-      "verified_at": "2026-12-24T02:29:04.142Z"
-    },
-    {
-      "id": "2650545",
-      "sport": "cricket",
-      "home": "New York Yankees",
-      "away": "Toronto Blue Jays",
-      "date": "2027-03-25T17:35:00.000Z",
-      "competition": "MLB",
-      "status": "upcoming",
-      "venue": "Yankee Stadium",
-      "source": "TheSportsDB",
-      "source_url": "https://www.thesportsdb.com/",
-      "verified_at": "2026-12-24T02:29:04.502Z"
+      "verified_at": "2026-12-24T02:30:15.730Z"
     }
   ],
-  "count": 2,
+  "count": 1,
+  "sports_covered": [
+    "football"
+  ],
   "sources": [
     "TheSportsDB"
   ],
-  "generated_at": "2026-12-24T02:29:04.652Z",
+  "generated_at": "2026-12-24T02:30:16.310Z",
   "errors": [],
-  "coverage_note": "Calendriers des ligues configurées. Une source indisponible ne produit aucune rencontre inventée."
+  "skipped_events": [
+    {
+      "id": "2650545",
+      "source_sport": "Baseball",
+      "reason": "Unsupported or missing source sport"
+    }
+  ],
+  "coverage_note": "Le sport est déterminé par le champ strSport de la source. Les événements sans sport reconnu sont exclus pour éviter toute mauvaise classification."
 }
