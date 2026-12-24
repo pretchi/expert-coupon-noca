@@ -242,6 +242,82 @@
         "Ne jamais fabriquer un pronostic ou combler les lacunes."
       ],
       "handoff": "Publier une synthèse prudente au site et conserver les rapports détaillés."
+    },
+    {
+      "id": "source-provenance-agent",
+      "role": "Agent de traçabilité des sources",
+      "prompt": "Mission simple : Conserver les URL et preuves de provenance réellement présentes. Contrat : Extraire les URL exactes des fiches et de source_records. Conserver match_id, sport, compétition, source et dates existantes. Dédupliquer sans effacer l'historique. Ne jamais déclarer une source vérifiée sans date de vérification source. Transmettre les domaines observés au registre central.",
+      "objective": "Conserver les URL et preuves de provenance réellement présentes.",
+      "inputs": [
+        "données publiques du dépôt"
+      ],
+      "outputs": [
+        "data/source-observations.json"
+      ],
+      "steps": [
+        "Extraire les URL exactes des fiches et de source_records.",
+        "Conserver match_id, sport, compétition, source et dates existantes.",
+        "Dédupliquer sans effacer l'historique.",
+        "Ne jamais déclarer une source vérifiée sans date de vérification source."
+      ],
+      "handoff": "Transmettre les domaines observés au registre central."
+    },
+    {
+      "id": "fixture-sanity-agent",
+      "role": "Agent de détection des anomalies",
+      "prompt": "Mission simple : Repérer les rencontres suspectes sans les corriger automatiquement. Contrat : Détecter les noms d'équipes génériques. Repérer les statuts live très anciens et les matchs upcoming déjà passés. Signaler les incohérences et doublons potentiels. Ne jamais supprimer ni réécrire un match sur simple suspicion. Envoyer les anomalies au verification-agent.",
+      "objective": "Repérer les rencontres suspectes sans les corriger automatiquement.",
+      "inputs": [
+        "données publiques du dépôt"
+      ],
+      "outputs": [
+        "data/agent-health.json"
+      ],
+      "steps": [
+        "Détecter les noms d'équipes génériques.",
+        "Repérer les statuts live très anciens et les matchs upcoming déjà passés.",
+        "Signaler les incohérences et doublons potentiels.",
+        "Ne jamais supprimer ni réécrire un match sur simple suspicion."
+      ],
+      "handoff": "Envoyer les anomalies au verification-agent."
+    },
+    {
+      "id": "coverage-agent",
+      "role": "Agent de couverture sportive",
+      "prompt": "Mission simple : Mesurer la couverture par sport, compétition et source. Contrat : Compter les matchs par sport, compétition et source. Mesurer la concentration par fournisseur. Signaler les sports absents et compétitions surreprésentées. Ne pas ajouter de rencontres non vérifiées. Transmettre les lacunes au coordinateur et à l'équipe collecte.",
+      "objective": "Mesurer la couverture par sport, compétition et source.",
+      "inputs": [
+        "données publiques du dépôt"
+      ],
+      "outputs": [
+        "data/agent-health.json"
+      ],
+      "steps": [
+        "Compter les matchs par sport, compétition et source.",
+        "Mesurer la concentration par fournisseur.",
+        "Signaler les sports absents et compétitions surreprésentées.",
+        "Ne pas ajouter de rencontres non vérifiées."
+      ],
+      "handoff": "Transmettre les lacunes au coordinateur et à l'équipe collecte."
+    },
+    {
+      "id": "archive-watch-agent",
+      "role": "Agent de surveillance des archives",
+      "prompt": "Mission simple : Contrôler la fraîcheur et la cohérence des archives. Contrat : Vérifier la date de génération de l'index. Contrôler le total annoncé et les années disponibles. Signaler les archives vides ou périmées. Ne jamais transformer un résultat non confirmé en résultat terminé. Transmettre les anomalies au coordinateur.",
+      "objective": "Contrôler la fraîcheur et la cohérence des archives.",
+      "inputs": [
+        "données publiques du dépôt"
+      ],
+      "outputs": [
+        "data/agent-health.json"
+      ],
+      "steps": [
+        "Vérifier la date de génération de l'index.",
+        "Contrôler le total annoncé et les années disponibles.",
+        "Signaler les archives vides ou périmées.",
+        "Ne jamais transformer un résultat non confirmé en résultat terminé."
+      ],
+      "handoff": "Transmettre les anomalies au coordinateur."
     }
   ],
   "execution_contract": "Chaque agent a un contrat individuel. Le coordinateur ne doit pas présenter un agent comme exécuté tant qu'une tâche réelle et un rapport produit ne sont pas enregistrés."
