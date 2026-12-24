@@ -11,7 +11,7 @@
       "venue": "Villa Park",
       "source": "TheSportsDB",
       "source_url": "https://www.thesportsdb.com/",
-      "verified_at": "2026-12-24T02:59:21.653Z"
+      "verified_at": "2026-12-24T03:01:40.411Z"
     },
     {
       "id": "2501517",
@@ -24,7 +24,7 @@
       "venue": "Bramall Lane",
       "source": "TheSportsDB",
       "source_url": "https://www.thesportsdb.com/",
-      "verified_at": "2026-12-24T02:59:24.312Z"
+      "verified_at": "2026-12-24T03:01:43.069Z"
     },
     {
       "id": "2496828",
@@ -37,7 +37,7 @@
       "venue": "Jan Breydel Stadium",
       "source": "TheSportsDB",
       "source_url": "https://www.thesportsdb.com/",
-      "verified_at": "2026-12-24T02:59:42.791Z"
+      "verified_at": "2026-12-24T03:02:01.747Z"
     },
     {
       "id": "2494524",
@@ -50,7 +50,7 @@
       "venue": "Celtic Park",
       "source": "TheSportsDB",
       "source_url": "https://www.thesportsdb.com/",
-      "verified_at": "2026-12-24T02:59:26.930Z"
+      "verified_at": "2026-12-24T03:01:45.729Z"
     },
     {
       "id": "2482298",
@@ -63,7 +63,7 @@
       "venue": "Unipol Domus",
       "source": "TheSportsDB",
       "source_url": "https://www.thesportsdb.com/",
-      "verified_at": "2026-12-24T02:59:32.209Z"
+      "verified_at": "2026-12-24T03:01:51.079Z"
     },
     {
       "id": "2506347",
@@ -76,7 +76,7 @@
       "venue": "Estadio de Vallecas",
       "source": "TheSportsDB",
       "source_url": "https://www.thesportsdb.com/",
-      "verified_at": "2026-12-24T02:59:37.472Z"
+      "verified_at": "2026-12-24T03:01:56.407Z"
     },
     {
       "id": "2489592",
@@ -89,7 +89,7 @@
       "venue": "Stade Francis-Le Blé",
       "source": "TheSportsDB",
       "source_url": "https://www.thesportsdb.com/",
-      "verified_at": "2026-12-24T02:59:34.838Z"
+      "verified_at": "2026-12-24T03:01:53.728Z"
     },
     {
       "id": "2489219",
@@ -102,7 +102,7 @@
       "venue": "De Grolsch Veste",
       "source": "TheSportsDB",
       "source_url": "https://www.thesportsdb.com/",
-      "verified_at": "2026-12-24T02:59:40.142Z"
+      "verified_at": "2026-12-24T03:01:59.075Z"
     },
     {
       "id": "2508857",
@@ -115,7 +115,7 @@
       "venue": "Signal Iduna Park",
       "source": "TheSportsDB",
       "source_url": "https://www.thesportsdb.com/",
-      "verified_at": "2026-12-24T02:59:29.584Z"
+      "verified_at": "2026-12-24T03:01:48.402Z"
     },
     {
       "id": "2594601",
@@ -128,10 +128,23 @@
       "venue": "Aspmyra Stadion",
       "source": "TheSportsDB",
       "source_url": "https://www.thesportsdb.com/",
-      "verified_at": "2026-12-24T02:59:45.422Z"
+      "verified_at": "2026-12-24T03:02:04.420Z"
+    },
+    {
+      "id": "2594852",
+      "sport": "football",
+      "home": "Lillestrøm",
+      "away": "Bournemouth",
+      "date": "2027-01-21T17:45:00.000Z",
+      "competition": "UEFA Europa League",
+      "status": "upcoming",
+      "venue": "Åråsen Stadion",
+      "source": "TheSportsDB",
+      "source_url": "https://www.thesportsdb.com/",
+      "verified_at": "2026-12-24T03:02:07.097Z"
     }
   ],
-  "count": 10,
+  "count": 11,
   "sports_covered": [
     "football"
   ],
@@ -193,14 +206,130 @@
     }
   ],
   "sources": [
-    "TheSportsDB"
+    "TheSportsDB",
+    "ESPN"
   ],
-  "generated_at": "2026-12-24T03:00:23.085Z",
+  "generated_at": "2026-12-24T03:02:22.211Z",
   "errors": [
     {
+      "league": "English Premier League",
+      "source": "ESPN",
+      "leagueId": "eng.1",
+      "message": "Error: HTTP 400"
+    },
+    {
+      "league": "English Championship",
+      "source": "ESPN",
+      "leagueId": "eng.2",
+      "message": "Error: HTTP 400"
+    },
+    {
+      "league": "Scottish Premiership",
+      "source": "ESPN",
+      "leagueId": "sco.1",
+      "message": "Error: HTTP 400"
+    },
+    {
+      "league": "German Bundesliga",
+      "source": "ESPN",
+      "leagueId": "ger.1",
+      "message": "Error: HTTP 400"
+    },
+    {
+      "league": "Italian Serie A",
+      "source": "ESPN",
+      "leagueId": "ita.1",
+      "message": "Error: HTTP 400"
+    },
+    {
+      "league": "French Ligue 1",
+      "source": "ESPN",
+      "leagueId": "fra.1",
+      "message": "Error: HTTP 400"
+    },
+    {
+      "league": "Spanish La Liga",
+      "source": "ESPN",
+      "leagueId": "esp.1",
+      "message": "Error: HTTP 400"
+    },
+    {
+      "league": "Dutch Eredivisie",
+      "source": "ESPN",
+      "leagueId": "ned.1",
+      "message": "Error: HTTP 400"
+    },
+    {
+      "league": "Belgian Pro League",
+      "source": "ESPN",
+      "leagueId": "bel.1",
+      "message": "Error: HTTP 400"
+    },
+    {
+      "league": "UEFA Champions League",
+      "source": "ESPN",
+      "leagueId": "uefa.champions",
+      "message": "Error: HTTP 400"
+    },
+    {
       "league": "UEFA Europa League",
-      "leagueId": "4481",
-      "message": "Error: HTTP 429 after retries"
+      "source": "ESPN",
+      "leagueId": "uefa.europa",
+      "message": "Error: HTTP 400"
+    },
+    {
+      "league": "MLS",
+      "source": "ESPN",
+      "leagueId": "usa.1",
+      "message": "Error: HTTP 400"
+    },
+    {
+      "league": "Liga MX",
+      "source": "ESPN",
+      "leagueId": "mex.1",
+      "message": "Error: HTTP 400"
+    },
+    {
+      "league": "Brazilian Serie A",
+      "source": "ESPN",
+      "leagueId": "bra.1",
+      "message": "Error: HTTP 400"
+    },
+    {
+      "league": "Argentine Primera División",
+      "source": "ESPN",
+      "leagueId": "arg.1",
+      "message": "Error: HTTP 400"
+    },
+    {
+      "league": "Portuguese Primeira Liga",
+      "source": "ESPN",
+      "leagueId": "por.1",
+      "message": "Error: HTTP 400"
+    },
+    {
+      "league": "Turkish Süper Lig",
+      "source": "ESPN",
+      "leagueId": "tur.1",
+      "message": "Error: HTTP 400"
+    },
+    {
+      "league": "Saudi Pro League",
+      "source": "ESPN",
+      "leagueId": "sau.1",
+      "message": "Error: HTTP 400"
+    },
+    {
+      "league": "UEFA Nations League",
+      "source": "ESPN",
+      "leagueId": "uefa.nations",
+      "message": "Error: HTTP 400"
+    },
+    {
+      "league": "FIFA World Cup",
+      "source": "ESPN",
+      "leagueId": "fifa.world",
+      "message": "Error: HTTP 400"
     }
   ],
   "skipped_events": [],
