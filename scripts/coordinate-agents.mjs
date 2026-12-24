@@ -64,7 +64,9 @@ for (const item of priorityQueue) {
         ? basketballEvidence || (Array.isArray(match.recent_results) && match.recent_results.length === 2 && match.recent_results.every(team => Array.isArray(team.results) && team.results.length > 0))
         : stage.task === "build_statistical_comparison"
           ? basketballEvidence || Boolean(match.statistics && match.statistics.home?.sample_size > 0 && match.statistics.away?.sample_size > 0 && match.statistics.source && match.statistics.verified_at)
-          : false;
+          : stage.task === "simulate_independent_match_outcomes"
+            ? simulationFresh && simulationByMatch.has(matchId)
+            : false;
     taskQueue.push({
       task_id: `deep-${matchId}-${stage.task}`,
       match_id: matchId,
