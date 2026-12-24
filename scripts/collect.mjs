@@ -349,6 +349,7 @@ function competitionCountry(competition) {
   return null;
 }
 const clubCountries = new Map([
+  ["lillestrom","NOR"],["bournemouth","ENG"],
   ["mc alger","ALG"],["mouloudia alger","ALG"],["cr belouizdad","ALG"],["js kabylie","ALG"],["usm alger","ALG"],["es setif","ALG"],["cs constantine","ALG"],["mc oran","ALG"],["js saoura","ALG"],["paradou ac","ALG"],["aso chlef","ALG"],["olympique akbou","ALG"],["us biskra","ALG"],["es mostaganem","ALG"],["mb rouissat","ALG"],
   ["bodo glimt","NOR"],["atletico madrid","ESP"],["real madrid","ESP"],["barcelona","ESP"],["athletic club","ESP"],
   ["arsenal","ENG"],["chelsea","ENG"],["liverpool","ENG"],["manchester city","ENG"],["manchester united","ENG"],["tottenham hotspur","ENG"],
