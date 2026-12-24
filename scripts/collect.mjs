@@ -122,6 +122,61 @@ for (const [index, league] of leagues.entries()) {
   }
 }
 
+// Independent free source: ESPN public scoreboard API (no API key).
+// Collect the current and next season's published fixtures, never odds or promotions.
+const espnLeagues = [
+  ["eng.1", "English Premier League"], ["eng.2", "English Championship"],
+  ["sco.1", "Scottish Premiership"], ["ger.1", "German Bundesliga"],
+  ["ita.1", "Italian Serie A"], ["fra.1", "French Ligue 1"],
+  ["esp.1", "Spanish La Liga"], ["ned.1", "Dutch Eredivisie"],
+  ["bel.1", "Belgian Pro League"], ["uefa.champions", "UEFA Champions League"],
+  ["uefa.europa", "UEFA Europa League"], ["usa.1", "MLS"],
+  ["mex.1", "Liga MX"], ["bra.1", "Brazilian Serie A"],
+  ["arg.1", "Argentine Primera División"], ["por.1", "Portuguese Primeira Liga"],
+  ["tur.1", "Turkish Süper Lig"], ["sau.1", "Saudi Pro League"],
+  ["uefa.nations", "UEFA Nations League"], ["fifa.world", "FIFA World Cup"]
+];
+const espnBase = "https://site.api.espn.com/apis/site/v2/sports/soccer";
+const now = new Date();
+const dateStart = now.toISOString().slice(0, 10).replaceAll("-", "");
+const future = new Date(now.getTime() + 365 * 24 * 60 * 60 * 1000);
+const dateEnd = future.toISOString().slice(0, 10).replaceAll("-", "");
+for (const [index, [slug, label]] of espnLeagues.entries()) {
+  if (index > 0) await sleep(700);
+  try {
+    const url = `${espnBase}/${slug}/scoreboard?dates=${dateStart}-${dateEnd}&limit=500`;
+    const response = await fetch(url, {
+      headers: { accept: "application/json", "user-agent": "ExpertCoupon-free-fixture-collector/1.0" },
+      signal: AbortSignal.timeout(25000)
+    });
+    if (!response.ok) throw new Error(`HTTP ${response.status}`);
+    const payload = await response.json();
+    if (!Array.isArray(payload.events)) throw new Error("Unexpected ESPN events payload");
+    for (const event of payload.events) {
+      const competition = event.competitions?.[0];
+      const competitors = competition?.competitors || [];
+      const home = competitors.find(team => team.homeAway === "home")?.team?.displayName;
+      const away = competitors.find(team => team.homeAway === "away")?.team?.displayName;
+      const date = new Date(competition?.date || event.date || "");
+      if (!event.id || !home || !away || !Number.isFinite(date.getTime())) continue;
+      if (date < now || date > future) continue;
+      const state = competition?.status?.type?.state || event.status?.type?.state;
+      all.push({
+        id: `espn-${event.id}`, sport: "football", home, away,
+        date: date.toISOString(),
+        competition: event.league?.name || event.season?.name || label,
+        status: state === "in" ? "live" : state === "post" ? "finished" : "upcoming",
+        venue: competition?.venue?.fullName || null,
+        source: "ESPN",
+        source_url: `https://www.espn.com/soccer/scoreboard/_/league/${slug}`,
+        verified_at: new Date().toISOString()
+      });
+    }
+  } catch (error) {
+    errors.push({ league: label, source: "ESPN", leagueId: slug, message: String(error) });
+    console.warn(`ESPN source error ${slug} (${label}): ${error}`);
+  }
+}
 const unique = new Map();
 for (const match of all) unique.set(match.id, match);
 const matches = [...unique.values()].sort((a, b) => Date.parse(a.date) - Date.parse(b.date));
@@ -131,10 +186,10 @@ await fs.writeFile("data/matches.json", JSON.stringify({
   count: matches.length,
   sports_covered: [...new Set(matches.map(match => match.sport))],
   competitions_checked: leagues.map(({ id, label, expectedSport }) => ({ id, label, sport: expectedSport })),
-  sources: ["TheSportsDB"],
+  sources: ["TheSportsDB", "ESPN"],
   generated_at: new Date().toISOString(),
   errors,
   skipped_events: skipped,
   coverage_note: "Chaque rencontre doit avoir un sport source reconnu et correspondre au sport attendu de sa compétition. Les événements incohérents ou incomplets sont exclus."
 }, null, 2) + "\n");
-console.log(`Wrote ${matches.length} verified fixtures across ${new Set(matches.map(m => m.sport)).size} sports; source errors: ${errors.length}; skipped: ${skipped.length}`);
+console.log(`Wrote ${matches.length} verified football fixtures from TheSportsDB + ESPN; source errors: ${errors.length}; skipped: ${skipped.length}`);
