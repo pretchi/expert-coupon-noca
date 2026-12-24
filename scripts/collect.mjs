@@ -311,7 +311,7 @@ for (const league of additionalEspnLeagues) {
     const endpoint = `https://site.api.espn.com/apis/site/v2/sports/${league.sport}/${league.slug}/scoreboard?limit=500${groupsParam}`;
     const response = await fetch(endpoint, {
       headers: { accept: "application/json", "user-agent": "ExpertCoupon-free-fixture-collector/1.0" },
-      signal: AbortSignal.timeout(20000)
+      signal: AbortSignal.timeout(8000)
     });
     if (!response.ok) throw new Error(`HTTP ${response.status}`);
     const payload = await response.json();
@@ -356,7 +356,7 @@ for (const league of additionalEspnLeagues) {
  try {
    const response = await fetch(
      "https://site.api.espn.com/apis/personalized/v2/scoreboard/header?sport=cricket&region=in&tz=Asia/Calcutta",
-     { headers: { accept: "application/json", "user-agent": "ExpertCoupon-free-fixture-collector/1.0" }, signal: AbortSignal.timeout(20000) }
+     { headers: { accept: "application/json", "user-agent": "ExpertCoupon-free-fixture-collector/1.0" }, signal: AbortSignal.timeout(8000) }
    );
    if (!response.ok) throw new Error(`HTTP ${response.status}`);
    const payload = await response.json();
