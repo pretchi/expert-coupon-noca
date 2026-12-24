@@ -1,0 +1,112 @@
+{
+  "generated_at": "2026-12-24T15:28:09.978Z",
+  "execution_mode": "deterministic_lightweight_audits_not_autonomous_llm",
+  "summary": {
+    "matches_reviewed": 1028,
+    "source_observations_added": 1042,
+    "source_observations_total": 1042,
+    "anomalies_detected": 4,
+    "missing_sports": [
+      "tennis"
+    ],
+    "top_source": "ESPN",
+    "top_source_share_percent": 99.1,
+    "archive_total": 0,
+    "archive_generated_at": "2026-12-24T03:19:48.147Z"
+  },
+  "agents": [
+    {
+      "id": "source-provenance-agent",
+      "status": "completed",
+      "items_added": 1042
+    },
+    {
+      "id": "fixture-sanity-agent",
+      "status": "completed",
+      "anomalies": 4
+    },
+    {
+      "id": "coverage-agent",
+      "status": "completed",
+      "missing_sports": [
+        "tennis"
+      ],
+      "top_source": "ESPN"
+    },
+    {
+      "id": "archive-watch-agent",
+      "status": "completed",
+      "archive_total": 0,
+      "generated_at": "2026-12-24T03:19:48.147Z"
+    }
+  ],
+  "source_counts": {
+    "ESPN": 1019,
+    "TheSportsDB": 13,
+    "MediaFootDZ": 5,
+    "Algerie-foot.com": 5
+  },
+  "sport_counts": {
+    "cricket": 6,
+    "football": 553,
+    "basketball": 469
+  },
+  "competition_counts": {
+    "National T20 Cup Silver League 2026/27": 3,
+    "BCB D3 Trophy T20 2026/27": 1,
+    "Sri Lanka tour of India 2026/27": 1,
+    "Indian Street Premier League": 1,
+    "Algerian League 2": 1,
+    "NBA": 59,
+    "Algerian Ligue 1": 5,
+    "English Premier League": 49,
+    "English Championship": 73,
+    "Belgian Pro League": 36,
+    "Scottish Premiership": 38,
+    "Portuguese Primeira Liga": 26,
+    "NCAA Men's Basketball": 410,
+    "Saudi Pro League": 36,
+    "Italian Serie A": 40,
+    "Spanish La Liga": 68,
+    "French Ligue 1": 44,
+    "Dutch Eredivisie": 36,
+    "German Bundesliga": 36,
+    "Liga MX": 36,
+    "Turkish Süper Lig": 27,
+    "UEFA Champions League": 1,
+    "UEFA Europa League": 1
+  },
+  "anomalies": [
+    {
+      "match_id": "espn-cricket-1567251",
+      "type": "stale_live_status",
+      "severity": "high",
+      "age_hours": 9,
+      "note": "Résultat non confirmé; ne pas convertir automatiquement en terminé."
+    },
+    {
+      "match_id": "espn-cricket-1567254",
+      "type": "stale_live_status",
+      "severity": "high",
+      "age_hours": 9,
+      "note": "Résultat non confirmé; ne pas convertir automatiquement en terminé."
+    },
+    {
+      "match_id": "espn-cricket-1567252",
+      "type": "stale_live_status",
+      "severity": "high",
+      "age_hours": 9,
+      "note": "Résultat non confirmé; ne pas convertir automatiquement en terminé."
+    },
+    {
+      "match_id": "espn-cricket-1568159",
+      "type": "generic_team_name",
+      "severity": "review",
+      "teams": [
+        "Acme",
+        "Citizens Bank"
+      ],
+      "note": "Vérifier la source officielle; aucune correction automatique."
+    }
+  ]
+}
