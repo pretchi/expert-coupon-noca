@@ -13,6 +13,18 @@ const statusPath = "data/openai-review-status.json";
 const reportPath = "data/openai-review.json";
 let status = { schema_version: 1, last_attempt_date: null, last_success_date: null, state: "never_run" };
 try { status = { ...status, ...JSON.parse(await fs.readFile(statusPath, "utf8")) }; } catch {}
+if ((status.http_status === 429 || status.error === "quota_or_rate_limit") && process.env.OPENAI_QUOTA_REVERIFIED !== "true") {
+  status.state = "blocked_quota_reverification_required";
+  status.note = "HTTP 429 déjà observé : aucun nouvel appel tant qu'une nouvelle vérification du quota gratuit n'est pas explicitement confirmée.";
+  await fs.writeFile(statusPath, JSON.stringify(status, null, 2) + "\n");
+  console.log("OpenAI review blocked after HTTP 429; explicit quota re-verification required.");
+  process.exit(0);
+}
+if (process.env.OPENAI_QUOTA_REVERIFIED === "true") {
+  delete status.http_status;
+  delete status.error;
+  status.quota_reverified_at = now.toISOString();
+}
 if (!freeQuotaConfirmed) {
   status.state = "waiting_for_free_quota_confirmation";
   status.note = "Aucun appel envoyé : quota gratuit et absence de facturation au dépassement non confirmés.";
