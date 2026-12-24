@@ -170,6 +170,8 @@ for (const tour of tours) {
   } catch (error) {
     status.errors.push({ tour, message: String(error) });
     console.warn("Live Tennis API " + tour + " error: " + error);
+    // Stop after the first provider error to avoid repeated quota-consuming calls.
+    break;
   }
 }
 
