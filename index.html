@@ -100,6 +100,33 @@ footer{border-top:1px solid #1b3552;padding-top:18px}
 @media(max-width:950px){.top{flex-wrap:wrap}.mainnav{order:3;flex-basis:100%;justify-content:flex-start}.status{margin-left:auto}}
 @media(max-width:650px){.wrap{width:calc(100% - 22px);padding:10px 0 32px}.top{padding:10px 12px;gap:10px}.mainnav{gap:3px}.mainnav a{padding:8px 9px;font-size:11px}.hero-premium{min-height:370px;padding:24px 18px 54px;border-radius:18px}.hero-copy{width:100%}.hero-copy h2{font-size:clamp(37px,10vw,54px)}.hero-artwork{left:24%;opacity:.58}.hero-number{font-size:260px;right:0;top:5%}.hero-ball{right:25%;top:30%;font-size:74px}.hero-sidecard{right:4%;bottom:19%;padding:9px 10px}.hero-sidecard strong{font-size:13px}.hero-foot{left:18px;right:18px;bottom:12px;font-size:7px}.hero-foot span:last-child{max-width:48%;text-align:right}.stats{gap:8px}.sectionhead{flex-wrap:wrap}}
 
+
+/* Fond ludique : ambiance stade nocturne, touches néon et énergie sportive */
+body{
+ background-color:#050b18;
+ background-image:
+  radial-gradient(ellipse at 12% 18%,rgba(0,220,180,.19),transparent 27%),
+  radial-gradient(ellipse at 88% 12%,rgba(255,190,45,.16),transparent 25%),
+  radial-gradient(ellipse at 78% 72%,rgba(20,125,255,.19),transparent 31%),
+  radial-gradient(ellipse at 18% 88%,rgba(151,65,255,.12),transparent 28%),
+  repeating-linear-gradient(135deg,rgba(255,255,255,.018) 0 1px,transparent 1px 46px),
+  linear-gradient(145deg,#07152a 0%,#050b18 48%,#091b30 100%);
+ background-attachment:fixed;
+}
+body:before{
+ content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.34;
+ background:
+  radial-gradient(circle at 8% 42%,#23d9bd 0 2px,transparent 3px),
+  radial-gradient(circle at 91% 55%,#ffc94e 0 3px,transparent 4px),
+  radial-gradient(circle at 73% 22%,#399dff 0 2px,transparent 3px),
+  radial-gradient(circle at 29% 79%,#b47bff 0 2px,transparent 3px),
+  radial-gradient(circle at 55% 92%,#22d7a1 0 2px,transparent 3px);
+ background-size:190px 190px,230px 230px,170px 170px,210px 210px,250px 250px;
+}
+@keyframes stadiumGlow{0%,100%{filter:saturate(1)}50%{filter:saturate(1.22)}}
+.hero-premium{animation:stadiumGlow 9s ease-in-out infinite}
+@media(prefers-reduced-motion:reduce){.hero-premium{animation:none}}
+
 </style></head>
 <body><main class="wrap">
 <header class="top">
