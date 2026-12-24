@@ -27,6 +27,7 @@ dialog{width:min(560px,calc(100% - 28px));border:1px solid var(--line);border-ra
 <footer>EXPERT COUPON · Horaires Africa/Algiers · Données manquantes = aucune prédiction générée.<br><a href="https://sportscore.com/" rel="dofollow" style="color:#91a3ba">Powered by SportScore</a></footer>
 </main>
 <dialog id="modal"><button class="details close" id="close">✕ Fermer</button><h3 id="modalTitle">Analyse de la rencontre</h3><p id="modalSub" class="hint"></p><div class="detailgrid" id="detailgrid"></div><p class="hint">Aucune statistique ou probabilité n’est inventée. Les données absentes restent signalées comme indisponibles.</p></dialog>
+<script src="./config.js"></script>
 <script>
 (()=>{'use strict';
 const apiBase=(window.EXPERT_COUPON_API_URL||'').replace(/\/$/,'');const API=(apiBase||'')+'/api/matches';let all=[],sport='all',status='all';
