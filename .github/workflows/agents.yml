@@ -40,6 +40,15 @@ jobs:
         uses: actions/setup-node@v4
         with:
           node-version: 22
+      - name: Check registered API secrets (values never exposed)
+        env:
+          TAVILY_API_KEY: ${{ secrets.TAVILY_API_KEY }}
+          LIVE_TENNIS_API_KEY: ${{ secrets.LIVE_TENNIS_API_KEY }}
+          API_FOOTBALL_KEY: ${{ secrets.API_FOOTBALL_KEY }}
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+          XAI_API_KEY: ${{ secrets.XAI_API_KEY }}
+          GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+        run: node scripts/check-api-keys.mjs
       - name: Build priority queue from earliest kickoffs
         run: node scripts/coordinate-agents.mjs
       - name: Collect recent team results for priority fixtures
