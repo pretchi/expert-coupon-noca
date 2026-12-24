@@ -263,6 +263,7 @@ th,td{padding:7px 5px!important;overflow-wrap:anywhere}
 *,*::before,*::after{scroll-behavior:auto!important;animation:none!important;transition:none!important}
 @media(min-width:521px){body{max-width:520px!important;min-height:100vh;border-left:1px solid #203b59;border-right:1px solid #203b59}}
 @media(max-width:360px){.mainnav,.site-nav{grid-template-columns:repeat(2,minmax(0,1fr))!important}.hero-copy h2{font-size:29px!important}.metric strong,.stat b{font-size:19px!important}}
+.load-more-wrap{grid-column:1/-1;display:flex;justify-content:center;padding:18px 8px}.load-more-wrap button{width:min(100%,360px);padding:13px 16px}
 </style>
 </head>
 <body><main class="wrap">
@@ -659,7 +660,27 @@ function loadTeamAnalysis(m){
  box.innerHTML='<strong>Collecte en attente.</strong><p class="hint" style="margin:6px 0 0">Les résultats récents vérifiés ne sont pas encore disponibles pour cette rencontre. Le site attend une collecte depuis ses sources autorisées ; aucune donnée ne sera inventée ni récupérée depuis un fournisseur non validé.</p>';
 }
 const CACHE_KEY='expert-coupon-matches-cache-v1';
-async function load(){const btn=$('refresh');btn.disabled=true;btn.textContent='Chargement…';$('connection').textContent='● Connexion…';try{const r=await fetch(API,{headers:{accept:'application/json'},cache:'no-store'});if(!r.ok)throw Error('HTTP '+r.status);const data=await r.json();const rows=Array.isArray(data)?data:data.matches;if(!Array.isArray(rows))throw Error('Format API invalide');all=rows.filter(valid);visibleMatchLimit=MATCHES_PER_BATCH;if(rows.length){try{localStorage.setItem(CACHE_KEY,JSON.stringify({matches:rows,generated_at:data.generated_at||null}));}catch(cacheError){}}$('connection').textContent='● Serveur connecté';$('connection').style.color='var(--green)';$('updated').textContent=data.generated_at?fmt(data.generated_at):'Non communiquée';render();}catch(e){let cachedAt=null;try{const cached=JSON.parse(localStorage.getItem(CACHE_KEY)||'null');if(cached&&Array.isArray(cached.matches)&&cached.matches.length){all=cached.matches.filter(valid);cachedAt=cached.generated_at||null;}}catch(cacheError){}$('connection').textContent=all.length?'● Données sauvegardées':'● API indisponible';$('connection').style.color='var(--amber)';if(cachedAt)$('updated').textContent=fmt(cachedAt);else if(!all.length)$('updated').textContent='—';render();$('matches').insertAdjacentHTML('beforeend','<p class="hint">Connexion calendrier impossible ('+esc(e.message)+'). '+(all.length?'Les dernières rencontres valides sont conservées ; leur date de collecte est indiquée ci-dessus.':'Aucune donnée sauvegardée disponible pour le moment.')+' Réessayez après le rétablissement de la collecte.</p>');}finally{btn.disabled=false;btn.textContent='↻ Actualiser';}}
+async function load(){
+ const btn=$('refresh');
+ btn.disabled=true;
+ btn.textContent='Chargement…';
+ $('connection').textContent='● Connexion…';
+ if(!all.length){
+  try{
+   const cached=JSON.parse(localStorage.getItem(CACHE_KEY)||'null');
+   if(cached&&Array.isArray(cached.matches)&&cached.matches.length){
+    all=cached.matches.filter(valid);
+    if(all.length){
+     visibleMatchLimit=MATCHES_PER_BATCH;
+     $('connection').textContent='● Cache local · actualisation';
+     $('connection').style.color='var(--amber)';
+     if(cached.generated_at)$('updated').textContent=fmt(cached.generated_at);
+     render();
+    }
+   }
+  }catch(cacheError){}
+ }
+ try{const r=await fetch(API,{headers:{accept:'application/json'},cache:'no-store'});if(!r.ok)throw Error('HTTP '+r.status);const data=await r.json();const rows=Array.isArray(data)?data:data.matches;if(!Array.isArray(rows))throw Error('Format API invalide');all=rows.filter(valid);visibleMatchLimit=MATCHES_PER_BATCH;if(rows.length){try{localStorage.setItem(CACHE_KEY,JSON.stringify({matches:rows,generated_at:data.generated_at||null}));}catch(cacheError){}}$('connection').textContent='● Serveur connecté';$('connection').style.color='var(--green)';$('updated').textContent=data.generated_at?fmt(data.generated_at):'Non communiquée';render();}catch(e){let cachedAt=null;try{const cached=JSON.parse(localStorage.getItem(CACHE_KEY)||'null');if(cached&&Array.isArray(cached.matches)&&cached.matches.length){all=cached.matches.filter(valid);cachedAt=cached.generated_at||null;}}catch(cacheError){}$('connection').textContent=all.length?'● Données sauvegardées':'● API indisponible';$('connection').style.color='var(--amber)';if(cachedAt)$('updated').textContent=fmt(cachedAt);else if(!all.length)$('updated').textContent='—';render();$('matches').insertAdjacentHTML('beforeend','<p class="hint">Connexion calendrier impossible ('+esc(e.message)+'). '+(all.length?'Les dernières rencontres valides sont conservées ; leur date de collecte est indiquée ci-dessus.':'Aucune donnée sauvegardée disponible pour le moment.')+' Réessayez après le rétablissement de la collecte.</p>');}finally{btn.disabled=false;btn.textContent='↻ Actualiser';}}
 $('matchSearchInput').addEventListener('input',e=>{searchQuery=String(e.target.value||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLocaleLowerCase('fr').trim();selectedDay='all';visibleMatchLimit=MATCHES_PER_BATCH;clearTimeout(searchRenderTimer);searchRenderTimer=setTimeout(render,180);});
 $('clearMatchSearch').addEventListener('click',()=>{clearTimeout(searchRenderTimer);$('matchSearchInput').value='';searchQuery='';selectedDay='all';visibleMatchLimit=MATCHES_PER_BATCH;render();$('matchSearchInput').focus();});
 $('sports').addEventListener('click',e=>{const b=e.target.closest('[data-sport]');if(!b)return;sport=b.dataset.sport;selectedDay='all';visibleMatchLimit=MATCHES_PER_BATCH;document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('active',x===b));render();});
