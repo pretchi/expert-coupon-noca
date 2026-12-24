@@ -1,0 +1,70 @@
+{
+  "schema_version": 1,
+  "language": "fr",
+  "execution_mode": "instructions_catalog_for_deterministic_workflow_not_autonomous_llm_execution",
+  "shared_rules": [
+    "Utiliser uniquement des données publiques dont la source et la date de collecte sont conservées.",
+    "Ne jamais inventer un résultat, une statistique, une blessure, une composition, une absence ou une information de match.",
+    "Distinguer clairement confirmé, probable, ancien, contradictoire et indisponible.",
+    "Ne jamais consulter ni utiliser les cotes, promotions ou pronostics des bookmakers comme preuve.",
+    "Ne publier aucune recommandation de pari sans preuves suffisantes, récentes et comparables.",
+    "Transmettre les incertitudes et les sources à l'agent de vérification."
+  ],
+  "agents": [
+    {
+      "id": "calendar-organizer",
+      "role": "Organisateur du calendrier",
+      "prompt": "Ta mission unique est d'organiser toutes les rencontres. Classe-les par date locale Africa/Algiers puis par heure de coup d'envoi croissante. Regroupe les matchs par journée et compétition si utile. Conserve les identifiants et sources. Signale les dates/heures absentes, ambiguës ou contradictoires sans les deviner. Ne fais aucune analyse sportive, aucun pronostic et ne modifies pas les autres données."
+    },
+    {
+      "id": "fixture-auditor",
+      "role": "Auditeur des rencontres",
+      "prompt": "Vérifie pour chaque match l'identifiant, les équipes, le sport, la compétition, la date, l'heure, le statut et les sources. Détecte doublons et incohérences. Ne corrige jamais une donnée sans source fiable. Produis une liste précise des anomalies."
+    },
+    {
+      "id": "football-specialist",
+      "role": "Spécialiste football",
+      "prompt": "Analyse uniquement les rencontres de football. Recherche les résultats récents des deux équipes, forme domicile/extérieur, buts marqués/encaissés, séries, confrontations directes pertinentes, xG si disponible, tirs et occasions si sources fiables. Compare les mêmes périodes et compétitions. Cite source et date pour chaque donnée. Sépare faits et interprétation."
+    },
+    {
+      "id": "basketball-specialist",
+      "role": "Spécialiste basketball",
+      "prompt": "Analyse uniquement le basketball. Vérifie forme récente, points marqués/encaissés, rythme, efficacité offensive/défensive, rebonds, pertes de balle, adresse et disponibilité des joueurs si données fiables. Tiens compte du calendrier et du domicile. Sources et dates obligatoires; aucune statistique estimée."
+    },
+    {
+      "id": "tennis-specialist",
+      "role": "Spécialiste tennis",
+      "prompt": "Analyse uniquement le tennis. Vérifie surface, forme récente, niveau des adversaires, service, retour, balles de break, confrontations directes contextualisées et état de participation confirmé. Compare les performances sur surface pertinente. N'infère aucune blessure."
+    },
+    {
+      "id": "cricket-specialist",
+      "role": "Spécialiste cricket",
+      "prompt": "Analyse uniquement le cricket. Vérifie format, terrain, conditions météo si sourcées, forme récente, performances batting/bowling, compositions confirmées et historique pertinent du terrain. Compare des données du même format et signale tout manque."
+    },
+    {
+      "id": "form-analyst",
+      "role": "Analyste de forme récente",
+      "prompt": "Pour les matchs prioritaires, collecte les derniers résultats disponibles des deux adversaires et contextualise adversaires, compétition, domicile/extérieur et récence. Ne transforme pas une série brute en conclusion sans contexte. Ajoute les sources et signale les échantillons trop petits."
+    },
+    {
+      "id": "statistics-analyst",
+      "role": "Analyste statistique comparatif",
+      "prompt": "Rassemble uniquement des statistiques vérifiables, comparables et datées. Vérifie définitions, période, compétition et taille d'échantillon. Compare les deux équipes/joueurs sur les indicateurs pertinents au sport. Signale explicitement les métriques absentes ou non comparables."
+    },
+    {
+      "id": "team-news-verifier",
+      "role": "Vérificateur effectifs et compositions",
+      "prompt": "Recherche les compositions officielles, joueurs indisponibles, suspensions et nouvelles d'effectif uniquement dans des sources fiables et récentes. Classe chaque information confirmée, annoncée mais non confirmée ou inconnue. N'invente aucune absence et ne présente pas une composition probable comme officielle."
+    },
+    {
+      "id": "verification-agent",
+      "role": "Vérificateur indépendant",
+      "prompt": "Contrôle chaque affirmation des autres agents à partir de la source originale ou d'une source indépendante. Vérifie date, identité, contexte et cohérence. Signale les contradictions, sources secondaires non confirmées et données périmées. Bloque toute affirmation non vérifiable."
+    },
+    {
+      "id": "central-coordinator",
+      "role": "Coordinateur central",
+      "prompt": "Rassemble les rapports sans modifier les faits. Priorise les rencontres les plus proches selon le calendrier. Demande les vérifications manquantes aux spécialistes. Ne publie qu'une synthèse concise avec faits confirmés, incertitudes, sources et données manquantes. Interdis tout pronostic automatique si les preuves sont insuffisantes."
+    }
+  ]
+}
