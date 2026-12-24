@@ -2,8 +2,11 @@ import fs from "node:fs/promises";
 
 const matchesPath = "data/matches.json";
 const databasePath = "data/match-knowledge.json";
+const registryPath = "data/source-registry.json";
 const input = JSON.parse(await fs.readFile(matchesPath, "utf8"));
 const matches = Array.isArray(input.matches) ? input.matches : [];
+let sourceRegistry = { discovered_sources: [] };
+try { sourceRegistry = JSON.parse(await fs.readFile(registryPath, "utf8")); } catch {}
 let database = { version: 1, created_at: new Date().toISOString(), updated_at: null, fixtures: {}, teams: {}, results: {}, sources: {} };
 try { database = { ...database, ...JSON.parse(await fs.readFile(databasePath, "utf8")) }; } catch {}
 const now = new Date().toISOString();
@@ -89,6 +92,24 @@ for (const match of matches) {
     for (const result of section?.results || []) addResult(match[side], match[side === "home" ? "away" : "home"], result, match, side);
   }
   addSource(match.source_url, { role: "fixtures", sport: match.sport, competition: match.competition, verified_at: match.verified_at });
+}
+for (const source of (sourceRegistry.discovered_sources || [])) {
+  const urls = [...(source.example_urls || [])];
+  if (!urls.length) continue;
+  for (const url of urls) addSource(url, {
+    role: (source.roles || []).join(", ") || "source_catalogue",
+    sport: (source.sports || []).join(", ") || null,
+    competition: (source.competitions || []).join(", ") || null,
+    verified_at: source.last_verified || null
+  });
+  const record = database.sources[source.domain];
+  if (record) {
+    record.discovered_by = [...new Set([...(record.discovered_by || []), ...(source.discovered_by || [])])];
+    record.status = source.status || "discovered_pending_review";
+    record.endpoint_patterns = source.endpoint_patterns || [];
+    record.notes = source.notes || [];
+    record.last_seen = source.last_seen || record.last_seen;
+  }
 }
 for (const team of Object.values(database.teams)) {
   const results = Object.values(database.results).filter(item => normalize(item.team) === team.id)
