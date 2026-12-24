@@ -80,7 +80,7 @@ function eventToMatch(event, league) {
 const sleep = ms => new Promise(resolve => setTimeout(resolve, ms));
 for (const [index, league] of leagues.entries()) {
   // Space requests to respect the free source's rate limits.
-  if (index > 0) await sleep(2500);
+  if (index > 0) await sleep(6500);
   let succeeded = false;
   for (let attempt = 0; attempt < 4 && !succeeded; attempt++) {
     try {
@@ -90,7 +90,8 @@ for (const [index, league] of leagues.entries()) {
       });
       if (response.status === 429 || response.status >= 500) {
         if (attempt < 3) {
-          const wait = Math.min(30000, 5000 * (2 ** attempt));
+          const retryAfter = Number(response.headers.get("retry-after")) * 1000;
+          const wait = retryAfter > 0 ? Math.min(60000, retryAfter) : Math.min(30000, 5000 * (2 ** attempt));
           console.warn(`Temporary HTTP ${response.status} for ${league.label}; retrying in ${wait}ms`);
           await sleep(wait);
           continue;
@@ -135,7 +136,7 @@ const espnLeagues = [
   ["uefa.europa", "UEFA Europa League"], ["usa.1", "MLS"],
   ["mex.1", "Liga MX"], ["bra.1", "Brazilian Serie A"],
   ["arg.1", "Argentine Primera División"], ["por.1", "Portuguese Primeira Liga"],
-  ["tur.1", "Turkish Süper Lig"], ["sau.1", "Saudi Pro League"],
+  ["tur.1", "Turkish Süper Lig"], ["ksa.1", "Saudi Pro League"],
   ["uefa.nations", "UEFA Nations League"], ["fifa.world", "FIFA World Cup"]
 ];
 const espnBase = "https://site.api.espn.com/apis/site/v2/sports/soccer";
@@ -315,6 +316,62 @@ for (const league of additionalEspnLeagues) {
   }
 }
 
+
+ // ESPN Cricket publishes active series through its personalized public header.
+ // Only scheduled or live fixtures are retained; finished/recent events are excluded.
+ let cricketSeriesChecked = 0;
+ let cricketFixturesCollected = 0;
+ try {
+   const response = await fetch(
+     "https://site.api.espn.com/apis/personalized/v2/scoreboard/header?sport=cricket&region=in&tz=Asia/Calcutta",
+     { headers: { accept: "application/json", "user-agent": "ExpertCoupon-free-fixture-collector/1.0" }, signal: AbortSignal.timeout(20000) }
+   );
+   if (!response.ok) throw new Error(`HTTP ${response.status}`);
+   const payload = await response.json();
+   const series = (payload.sports || []).flatMap(item => item.leagues || []);
+   cricketSeriesChecked = series.length;
+   for (const competition of series) {
+     for (const event of competition.events || []) {
+       const competitors = event.competitors || [];
+       const homeCompetitor = competitors.find(item => item.homeAway === "home") || competitors[0];
+       const awayCompetitor = competitors.find(item => item.homeAway === "away") || competitors[1];
+       const nameOf = item => item?.displayName || item?.team?.displayName || item?.name || null;
+       const home = nameOf(homeCompetitor), away = nameOf(awayCompetitor);
+       const date = new Date(event.date || event.startDate || "");
+       const state = event.fullStatus?.type?.state || event.status?.type?.state || "";
+       const statusText = String(event.status || event.fullStatus?.type?.description || "").toLowerCase();
+       const live = state === "in" || statusText === "live";
+       const finished = state === "post" || state === "final" || statusText.includes("final");
+       if (!event.id || !home || !away || !Number.isFinite(date.getTime()) || finished) continue;
+       if (date > future || date < new Date(now.getTime() - 24 * 60 * 60 * 1000)) continue;
+       if (date < now && !live && state !== "pre") continue;
+       all.push({
+         id: `espn-cricket-${event.id}`,
+         sport: "cricket",
+         home,
+         away,
+         home_team_id: homeCompetitor?.id || homeCompetitor?.team?.id || null,
+         away_team_id: awayCompetitor?.id || awayCompetitor?.team?.id || null,
+         date: date.toISOString(),
+         competition: competition.name || "Cricket",
+         round: event.title || event.name || null,
+         cricket_series_id: String(competition.id || ""),
+         cricket_event_type: event.eventType || event.class?.name || null,
+         status: live ? "live" : "upcoming",
+         venue: event.location || event.venue?.fullName || null,
+         source: "ESPN",
+         source_url: event.link || event.links?.find(link => (link.rel || []).includes("event"))?.href || null,
+         verified_at: new Date().toISOString()
+       });
+       cricketFixturesCollected++;
+     }
+   }
+   console.log(`ESPN Cricket: ${cricketSeriesChecked} active series checked, ${cricketFixturesCollected} scheduled/live fixtures added.`);
+ } catch (error) {
+   errors.push({ league: "ESPN Cricket active series", source: "ESPN", sport: "cricket", message: String(error) });
+   console.warn(`ESPN Cricket source error: ${error}`);
+ }
+
 // Conservative aliases for known source naming differences. Avoid broad
 // suffix stripping that could accidentally merge distinct clubs.
 const teamAliases = new Map([
@@ -352,7 +409,7 @@ const canonicalCompetition = value => {
   return competitionAliases.get(normalized) || normalized;
 };
 const fixtureIdentity = match => [
-  canonicalTeam(match.home), canonicalTeam(match.away),
+  match.sport || "unknown", canonicalTeam(match.home), canonicalTeam(match.away),
   canonicalCompetition(match.competition)
 ].join("|");
 function findExisting(match) {
@@ -435,6 +492,9 @@ const countryInfo = {
   KOR:{name:"Corée du Sud",flag:"🇰🇷"}, AUS:{name:"Australie",flag:"🇦🇺"}, CAN:{name:"Canada",flag:"🇨🇦"},
   MAR:{name:"Maroc",flag:"🇲🇦"}, ALG:{name:"Algérie",flag:"🇩🇿"}, TUN:{name:"Tunisie",flag:"🇹🇳"},
   EGY:{name:"Égypte",flag:"🇪🇬"}, RSA:{name:"Afrique du Sud",flag:"🇿🇦"}, IRL:{name:"Irlande",flag:"🇮🇪"},
+  IND:{name:"Inde",flag:"🇮🇳"}, PAK:{name:"Pakistan",flag:"🇵🇰"}, BAN:{name:"Bangladesh",flag:"🇧🇩"},
+  SRI:{name:"Sri Lanka",flag:"🇱🇰"}, NZL:{name:"Nouvelle-Zélande",flag:"🇳🇿"}, AFG:{name:"Afghanistan",flag:"🇦🇫"},
+  ZIM:{name:"Zimbabwe",flag:"🇿🇼"}, UAE:{name:"Émirats arabes unis",flag:"🇦🇪"},
   WAL:{name:"Pays de Galles",flag:"🏴"}, NIR:{name:"Irlande du Nord",flag:"🇬🇧"}
 };
 function competitionCountry(competition) {
@@ -451,7 +511,7 @@ function competitionCountry(competition) {
   if (/german|germany|bundesliga/.test(value)) return "GER";
   if (/liga mx|mexican|mexico/.test(value)) return "MEX";
   if (/turkish|turkey|super lig/.test(value)) return "TUR";
-  if (/mls|major league soccer|united states/.test(value)) return "USA";
+  if (/mls|major league soccer|united states|nba|ncaa|college basketball/.test(value)) return "USA";
   if (/brazilian|brazil|serie a brazil/.test(value)) return "BRA";
   if (/argentine|argentina|primera division argentina/.test(value)) return "ARG";
   if (/saudi|saudi arabia/.test(value)) return "KSA";
@@ -468,7 +528,7 @@ function competitionCountry(competition) {
   return null;
 }
 const clubCountries = new Map([
-  ["lillestrom","NOR"],["bournemouth","ENG"],
+  ["lillestrom","NOR"],["bournemouth","ENG"],["toronto raptors","CAN"],
   ["mc alger","ALG"],["mouloudia alger","ALG"],["cr belouizdad","ALG"],["js kabylie","ALG"],["usm alger","ALG"],["es setif","ALG"],["cs constantine","ALG"],["mc oran","ALG"],["js saoura","ALG"],["paradou ac","ALG"],["aso chlef","ALG"],["olympique akbou","ALG"],["us biskra","ALG"],["es mostaganem","ALG"],["mb rouissat","ALG"],
   ["bodo glimt","NOR"],["atletico madrid","ESP"],["real madrid","ESP"],["barcelona","ESP"],["athletic club","ESP"],
   ["arsenal","ENG"],["chelsea","ENG"],["liverpool","ENG"],["manchester city","ENG"],["manchester united","ENG"],["tottenham hotspur","ENG"],
@@ -483,7 +543,7 @@ const clubCountries = new Map([
   ["salzburg","AUT"],["red bull salzburg","AUT"],["young boys","SUI"],["basel","SUI"],["dinamo zagreb","CRO"],["shakhtar donetsk","UKR"]
 ]);
 const nationalTeams = new Map([
-  ["algeria","ALG"],["algerie","ALG"],["morocco","MAR"],["maroc","MAR"],["tunisia","TUN"],["tunisie","TUN"],
+  ["algeria","ALG"],["algerie","ALG"],["india","IND"],["pakistan","PAK"],["bangladesh","BAN"],["sri lanka","SRI"],["new zealand","NZL"],["afghanistan","AFG"],["west indies","WI"],["zimbabwe","ZIM"],["united arab emirates","UAE"],["morocco","MAR"],["maroc","MAR"],["tunisia","TUN"],["tunisie","TUN"],
   ["egypt","EGY"],["senegal","SEN"],["nigeria","NGA"],["ghana","GHA"],["ivory coast","CIV"],["cote d ivoire","CIV"],
   ["france","FRA"],["england","ENG"],["scotland","SCO"],["wales","WAL"],["northern ireland","NIR"],["spain","ESP"],
   ["germany","GER"],["italy","ITA"],["portugal","POR"],["netherlands","NED"],["belgium","BEL"],["brazil","BRA"],
@@ -509,6 +569,8 @@ await fs.writeFile("data/matches.json", JSON.stringify({
   count: matches.length,
   sports_covered: [...new Set(matches.map(match => match.sport))],
   additional_competitions_checked: additionalEspnLeagues.map(league => ({ ...league, fixtures_collected: additionalSportCounts[league.slug] || 0 })),
+  cricket_series_checked: cricketSeriesChecked,
+  cricket_fixtures_collected: cricketFixturesCollected,
   competitions_checked: leagues.map(({ id, label, expectedSport }) => ({ id, label, sport: expectedSport })),
   sources: ["TheSportsDB", "ESPN"],
   generated_at: new Date().toISOString(),
