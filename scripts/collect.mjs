@@ -239,8 +239,10 @@ const fixtureIdentity = match => [
 function findExisting(match) {
   if (match.id) {
     for (const [key, item] of unique) {
-      if (String(item.id) === String(match.id)) return key;
-      if ((item.source_records || []).some(record => String(record.external_id) === String(match.id))) return key;
+      if (String(item.id) === String(match.id) && item.source === match.source) return key;
+      if ((item.source_records || []).some(record =>
+        String(record.external_id) === String(match.id) && record.source === match.source
+      )) return key;
     }
   }
   const identity = fixtureIdentity(match);
