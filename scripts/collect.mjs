@@ -218,6 +218,82 @@ for (const [index, [slug, label]] of espnLeagues.entries()) {
   }
 }
 
+
+// Additional ESPN public scoreboards: basketball and tennis.
+// These are fixture-only records; no odds or promotional data are requested.
+const additionalEspnLeagues = [
+  { sport: "basketball", slug: "nba", label: "NBA" },
+  { sport: "basketball", slug: "mens-college-basketball", label: "NCAA Men's Basketball" },
+  { sport: "tennis", slug: "atp", label: "ATP Tour" },
+  { sport: "tennis", slug: "wta", label: "WTA Tour" }
+];
+async function appendAdditionalSportEvents(events, league) {
+  for (const event of events || []) {
+    const competition = event.competitions?.[0];
+    const competitors = competition?.competitors || [];
+    const first = competitors.find(item => item.homeAway === "home") || competitors[0];
+    const second = competitors.find(item => item.homeAway === "away") || competitors[1];
+    const competitorName = item => item?.team?.displayName || item?.athlete?.displayName
+      || item?.displayName || item?.name || null;
+    const home = competitorName(first), away = competitorName(second);
+    const date = new Date(competition?.date || event.date || "");
+    if (!event.id || !home || !away || !Number.isFinite(date.getTime())) continue;
+    if (date < now || date > future) continue;
+    const state = competition?.status?.type?.state || event.status?.type?.state;
+    all.push({
+      id: `espn-${league.sport}-${event.id}`,
+      sport: league.sport,
+      home, away,
+      home_team_id: first?.team?.id || first?.athlete?.id || first?.id || null,
+      away_team_id: second?.team?.id || second?.athlete?.id || second?.id || null,
+      date: date.toISOString(),
+      competition: event.league?.name || league.label,
+      status: state === "in" ? "live" : state === "post" ? "finished" : "upcoming",
+      venue: competition?.venue?.fullName || null,
+      source: "ESPN",
+      source_url: `https://www.espn.com/${league.sport}/scoreboard/_/league/${league.slug}`,
+      verified_at: new Date().toISOString()
+    });
+  }
+}
+for (const league of additionalEspnLeagues) {
+  try {
+    const endpoint = `https://site.api.espn.com/apis/site/v2/sports/${league.sport}/${league.slug}/scoreboard?limit=500`;
+    const response = await fetch(endpoint, {
+      headers: { accept: "application/json", "user-agent": "ExpertCoupon-free-fixture-collector/1.0" },
+      signal: AbortSignal.timeout(20000)
+    });
+    if (!response.ok) throw new Error(`HTTP ${response.status}`);
+    const payload = await response.json();
+    if (!Array.isArray(payload.events)) throw new Error("Unexpected ESPN payload");
+    await appendAdditionalSportEvents(payload.events, league);
+    const calendar = payload.leagues?.[0]?.calendar;
+    if (Array.isArray(calendar)) {
+      const days = [...new Set(calendar
+        .map(value => String(value).slice(0, 10).replaceAll("-", ""))
+        .filter(value => /^\\d{8}$/.test(value) && value >= dateStart && value <= dateEnd))]
+        .sort().slice(0, 8);
+      for (const day of days) {
+        await sleep(350);
+        try {
+          const dayResponse = await fetch(`https://site.api.espn.com/apis/site/v2/sports/${league.sport}/${league.slug}/scoreboard?dates=${day}&limit=500`, {
+            headers: { accept: "application/json", "user-agent": "ExpertCoupon-free-fixture-collector/1.0" },
+            signal: AbortSignal.timeout(15000)
+          });
+          if (!dayResponse.ok) throw new Error(`HTTP ${dayResponse.status}`);
+          const dayPayload = await dayResponse.json();
+          if (Array.isArray(dayPayload.events)) await appendAdditionalSportEvents(dayPayload.events, league);
+        } catch (dayError) {
+          console.warn(`ESPN ${league.sport} calendar day error ${league.slug} ${day}: ${dayError}`);
+        }
+      }
+    }
+  } catch (error) {
+    errors.push({ league: league.label, source: "ESPN", sport: league.sport, leagueId: league.slug, message: String(error) });
+    console.warn(`ESPN additional sport error ${league.slug} (${league.label}): ${error}`);
+  }
+}
+
 // Conservative aliases for known source naming differences. Avoid broad
 // suffix stripping that could accidentally merge distinct clubs.
 const teamAliases = new Map([
@@ -401,7 +477,7 @@ await fs.mkdir("data", { recursive: true });
 await fs.writeFile("data/matches.json", JSON.stringify({
   matches,
   count: matches.length,
-  sports_covered: [...new Set(matches.map(match => match.sport))],
+  sports_covered: [...new Set(matches.map(match => match.sport))],\n  additional_competitions_checked: additionalEspnLeagues,
   competitions_checked: leagues.map(({ id, label, expectedSport }) => ({ id, label, sport: expectedSport })),
   sources: ["TheSportsDB", "ESPN"],
   generated_at: new Date().toISOString(),
@@ -409,4 +485,4 @@ await fs.writeFile("data/matches.json", JSON.stringify({
   skipped_events: skipped,
   coverage_note: "Chaque rencontre doit avoir un sport source reconnu et correspondre au sport attendu de sa compétition. Les événements incohérents ou incomplets sont exclus."
 }, null, 2) + "\n");
-console.log(`Wrote ${matches.length} verified football fixtures from TheSportsDB + ESPN; source errors: ${errors.length}; skipped: ${skipped.length}`);
+console.log(`Wrote ${matches.length} verified fixtures across ${[...new Set(matches.map(match => match.sport))].join(", ")} from TheSportsDB + ESPN; source errors: ${errors.length}; skipped: ${skipped.length}`);
