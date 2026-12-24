@@ -1,0 +1,181 @@
+{
+  "schema_version": 1,
+  "generated_at": "2026-12-24T17:26:31.077Z",
+  "timezone": "Africa/Algiers",
+  "overall_status": "attention_required",
+  "automation": {
+    "collector": "scheduled_every_4_hours",
+    "coordinator": "runs_after_successful_collection",
+    "publication": "runs_after_successful_coordination",
+    "sequence": [
+      "Collecte des rencontres",
+      "Contrôle et coordination des agents",
+      "Cerveau central et état général",
+      "Publication GitHub Pages"
+    ],
+    "api_policy": "APIs facultatives uniquement avec quota gratuit confirmé; aucune facturation autorisée."
+  },
+  "metrics": {
+    "matches_active": 1987,
+    "matches_reviewed": 1987,
+    "archived_matches": 2959,
+    "source_observations": 12000,
+    "source_observations_added_last_cycle": 2189,
+    "anomalies_detected": 1,
+    "missing_sports": [
+      "tennis"
+    ],
+    "sport_counts": {
+      "cricket": 6,
+      "football": 1512,
+      "basketball": 469
+    },
+    "active_sources": 5,
+    "candidate_sources": 10,
+    "discovered_sources_pending_review": 3,
+    "top_source": "ESPN",
+    "top_source_share_percent": 51.3,
+    "priority_fixtures": 294,
+    "queued_deep_review_tasks": 779
+  },
+  "freshness": {
+    "matches_generated_at": "2026-12-24T17:26:23.799Z",
+    "matches_age_hours": 1.8,
+    "health_generated_at": "2026-12-24T17:26:31.077Z",
+    "health_age_hours": 1.8,
+    "calendar_generated_at": "2026-12-24T17:26:31.528Z",
+    "calendar_age_hours": 1.8
+  },
+  "missions": {
+    "total": 13,
+    "completed": 5,
+    "in_progress": 0,
+    "queued": 6,
+    "review_required": 2
+  },
+  "agents": [
+    {
+      "id": "calendar-organizer",
+      "role": "Organisateur du calendrier",
+      "status": "completed",
+      "orders": 1
+    },
+    {
+      "id": "fixture-auditor",
+      "role": "Auditeur des rencontres",
+      "status": "completed",
+      "orders": 1
+    },
+    {
+      "id": "football-specialist",
+      "role": "Spécialiste football",
+      "status": "review_required",
+      "orders": 1
+    },
+    {
+      "id": "basketball-specialist",
+      "role": "Spécialiste basketball",
+      "status": "review_required",
+      "orders": 1
+    },
+    {
+      "id": "tennis-specialist",
+      "role": "Spécialiste tennis",
+      "status": "queued",
+      "orders": 1
+    },
+    {
+      "id": "cricket-specialist",
+      "role": "Spécialiste cricket",
+      "status": "monitoring",
+      "orders": 0
+    },
+    {
+      "id": "form-analyst",
+      "role": "Analyste de forme récente",
+      "status": "queued",
+      "orders": 1
+    },
+    {
+      "id": "statistics-analyst",
+      "role": "Analyste statistique comparatif",
+      "status": "queued",
+      "orders": 1
+    },
+    {
+      "id": "team-news-verifier",
+      "role": "Vérificateur effectifs et compositions",
+      "status": "queued",
+      "orders": 1
+    },
+    {
+      "id": "verification-agent",
+      "role": "Vérificateur indépendant",
+      "status": "queued",
+      "orders": 1
+    },
+    {
+      "id": "central-coordinator",
+      "role": "Coordinateur central",
+      "status": "completed",
+      "orders": 1
+    },
+    {
+      "id": "source-provenance-agent",
+      "role": "Agent de traçabilité des sources",
+      "status": "completed",
+      "orders": 0
+    },
+    {
+      "id": "fixture-sanity-agent",
+      "role": "Agent de détection des anomalies",
+      "status": "completed",
+      "orders": 1
+    },
+    {
+      "id": "coverage-agent",
+      "role": "Agent de couverture sportive",
+      "status": "queued",
+      "orders": 1
+    },
+    {
+      "id": "archive-watch-agent",
+      "role": "Agent de surveillance des archives",
+      "status": "completed",
+      "orders": 1
+    }
+  ],
+  "issues": [
+    {
+      "severity": "critical",
+      "code": "missing_sports",
+      "title": "Sports absents",
+      "detail": "tennis"
+    },
+    {
+      "severity": "high",
+      "code": "data_anomalies",
+      "title": "Anomalies à vérifier",
+      "detail": "1 anomalie détectée."
+    },
+    {
+      "severity": "normal",
+      "code": "pending_sources",
+      "title": "Sources découvertes à examiner",
+      "detail": "3 domaines en attente de revue."
+    },
+    {
+      "severity": "normal",
+      "code": "queued_missions",
+      "title": "Missions en attente",
+      "detail": "6 ordres non exécutés par un agent dédié."
+    }
+  ],
+  "guardrails": [
+    "Aucune cote ou promotion de bookmaker utilisée comme variable prédictive.",
+    "Aucune donnée manquante inventée; incertitudes signalées.",
+    "Une source en échec est écartée pour le cycle courant.",
+    "Quota gratuit et absence de risque de facturation exigés avant activation d'une API.",
+    "Une mission n'est terminée qu'après une sortie vérifiable."
+  ]
+}

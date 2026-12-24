@@ -6,6 +6,7 @@ on:
     paths:
       - "*.html"
       - "scripts/validate-site.mjs"
+      - "data/system-status.json"
       - ".github/workflows/pages.yml"
   workflow_run:
     workflows: ["Recurring sports agent coordination"]
