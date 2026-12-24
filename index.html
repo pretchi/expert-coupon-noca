@@ -63,6 +63,7 @@ dialog{border-radius:26px;background:linear-gradient(145deg,#172a42,#0f1c2e);box
 <nav class="toolbar" id="sports"><button class="tab active" data-sport="all">🌐 Tous</button><button class="tab" data-sport="football">⚽ Football</button><button class="tab" data-sport="basketball">🏀 Basket</button><button class="tab" data-sport="cricket">🏏 Cricket</button><button class="tab" data-sport="tennis">🎾 Tennis</button></nav>
 <div class="toolbar" id="filters"><button class="filter active" data-status="all">Toutes</button><button class="filter" data-status="upcoming">À venir</button><button class="filter" data-status="live">En direct</button><button class="filter" data-status="finished">Terminées</button><button class="primary" id="refresh">↻ Actualiser</button></div>
 <section class="stats"><div class="stat"><strong id="received">—</strong><span>Rencontres reçues</span></div><div class="stat"><strong id="shown">—</strong><span>Après filtres</span></div><div class="stat"><strong id="updated">—</strong><span>Dernière actualisation</span></div><div class="stat"><strong id="priorityCount">—</strong><span>À analyser d’abord</span></div></section>
+<section class="notice" id="agentPanel" style="margin:22px 0"><div style="display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:center"><strong>🤝 Équipe d’agents — coordination quotidienne</strong><span class="hint" id="agentUpdated">En attente du premier rapport</span></div><p id="agentSummary" style="margin:8px 0">Les agents spécialisés transmettent leurs contrôles au coordinateur central.</p><div id="agentMessages" class="hint">Chargement des échanges entre agents…</div></section>
 <div class="sectionhead"><h3 id="heading">Rencontres disponibles</h3><span class="hint" id="period">Priorité = informations vérifiables + échéance proche</span></div><section class="matches" id="matches"><div class="empty"><strong>En attente des données sportives</strong><p>Le calendrier gratuit est actualisé automatiquement par GitHub Actions.</p></div></section>
 <div class="notice">Les analyses sont informatives et ne garantissent aucun résultat. Les statistiques ne sont affichées que si elles sont fournies par une source vérifiable. Les cotes et promotions des bookmakers sont exclues des calculs.</div>
 <footer>EXPERT COUPON · Horaires Africa/Algiers · Données manquantes = aucune prédiction générée.<br><a href="./archive.html" style="color:var(--green)">Consulter les archives des rencontres</a><br><a href="https://sportscore.com/" rel="dofollow" style="color:#91a3ba">Powered by SportScore</a></footer>
@@ -274,9 +275,24 @@ async function loadTeamAnalysis(m){
  }
 }
 
+async function loadAgentBoard(){
+ const box=$('agentMessages'),summary=$('agentSummary'),stamp=$('agentUpdated');
+ try{
+  const response=await fetch('./data/agent-board.json',{headers:{accept:'application/json'},cache:'no-store'});
+  if(!response.ok)throw new Error('Rapport quotidien pas encore publié');
+  const board=await response.json(),c=board.coordinator||{},agents=board.agents||[],messages=board.messages||[];
+  stamp.textContent='Dernier échange : '+fmt(board.generated_at);
+  summary.textContent='Bilan : '+(c.matches_reviewed??0)+' rencontres contrôlées · '+(c.fixture_quality_issues??0)+' fiches à vérifier · '+(c.multi_source_matches??0)+' rencontres recoupées par plusieurs sources · '+(c.recommendations_published??0)+' pari publié automatiquement.';
+  box.innerHTML='<div style="display:flex;gap:7px;flex-wrap:wrap;margin:10px 0">'+agents.map(a=>'<span class="statepill">'+esc(a.id)+'</span>').join('')+'</div><strong>Derniers messages échangés</strong><ul style="margin:7px 0 0;padding-left:20px">'+messages.slice(-7).reverse().map(m=>'<li style="margin:5px 0"><b>'+esc(m.from)+' → '+esc(m.to)+'</b> : '+esc(m.content)+'</li>').join('')+'</ul>';
+ }catch(error){
+  stamp.textContent='Rapport en attente';
+  summary.textContent='La coordination quotidienne est configurée. Le premier rapport apparaîtra après la réussite du workflow GitHub Actions.';
+  box.textContent=error.message;
+ }
+}
 async function load(){const btn=$('refresh');btn.disabled=true;btn.textContent='Chargement…';$('connection').textContent='● Connexion…';try{const r=await fetch(API,{headers:{accept:'application/json'},cache:'no-store'});if(!r.ok)throw Error('HTTP '+r.status);const data=await r.json();const rows=Array.isArray(data)?data:data.matches;if(!Array.isArray(rows))throw Error('Format API invalide');all=rows.filter(valid);$('connection').textContent='● Serveur connecté';$('connection').style.color='var(--green)';$('updated').textContent=new Date().toLocaleTimeString('fr-FR',{hour:'2-digit',minute:'2-digit'});render();}catch(e){all=[];$('connection').textContent='● API indisponible';$('connection').style.color='var(--amber)';$('updated').textContent='—';render();$('matches').insertAdjacentHTML('beforeend','<p class="hint">Connexion calendrier impossible ('+esc(e.message)+'). GitHub Actions actualise automatiquement le fichier du calendrier. Réessayez après la prochaine collecte.</p>');}finally{btn.disabled=false;btn.textContent='↻ Actualiser';}}
 $('sports').addEventListener('click',e=>{const b=e.target.closest('[data-sport]');if(!b)return;sport=b.dataset.sport;document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('active',x===b));render();});
 $('filters').addEventListener('click',e=>{const b=e.target.closest('[data-status]');if(b){status=b.dataset.status;document.querySelectorAll('.filter').forEach(x=>x.classList.toggle('active',x===b));render();}});
-$('refresh').addEventListener('click',load);$('close').addEventListener('click',()=>$('modal').close());load();
+$('refresh').addEventListener('click',load);$('close').addEventListener('click',()=>$('modal').close());load();loadAgentBoard();
 })();
 </script></body></html>
