@@ -25,6 +25,13 @@ try {
     console.log("Grok review skipped: XAI_API_KEY is not configured.");
     process.exit(0);
   }
+  if (!freeQuotaConfirmed) {
+    status.state = "waiting_for_free_quota_confirmation";
+    status.note = "No request sent: confirm in the xAI console that this key has a free allowance and that overages cannot be billed.";
+    await saveStatus(status);
+    console.log("Grok review skipped: free quota and no-billing condition are not confirmed.");
+    process.exit(0);
+  }
   if (status.last_attempt_date === day) {
     console.log("Grok review skipped: daily request limit already reached.");
     process.exit(0);
