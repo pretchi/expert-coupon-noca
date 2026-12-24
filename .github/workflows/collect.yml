@@ -27,6 +27,8 @@ jobs:
           node-version: 22
       - name: Collect public fixtures
         run: node scripts/collect.mjs
+      - name: Validate merged sports data
+        run: node scripts/validate-data.mjs
       - name: Commit updated calendar safely
         shell: bash
         run: |
