@@ -56,7 +56,7 @@ jobs:
           set -euo pipefail
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add -f data/matches.json data/agent-board.json data/agent-reports.json data/calendar.json data/source-registry.json data/match-knowledge.json
+          git add -f data/matches.json data/agent-board.json data/agent-reports.json data/calendar.json data/source-registry.json data/match-knowledge.json data/source-observations.json
           if git diff --cached --quiet; then
             echo "Agent reports unchanged."
             exit 0
