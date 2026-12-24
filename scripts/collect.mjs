@@ -144,7 +144,7 @@ const dateEnd = future.toISOString().slice(0, 10).replaceAll("-", "");
 for (const [index, [slug, label]] of espnLeagues.entries()) {
   if (index > 0) await sleep(700);
   try {
-    const url = `${espnBase}/${slug}/scoreboard?dates=${dateStart}-${dateEnd}&limit=500`;
+    const url = `${espnBase}/${slug}/scoreboard?limit=500`;
     const response = await fetch(url, {
       headers: { accept: "application/json", "user-agent": "ExpertCoupon-free-fixture-collector/1.0" },
       signal: AbortSignal.timeout(25000)
@@ -178,7 +178,10 @@ for (const [index, [slug, label]] of espnLeagues.entries()) {
   }
 }
 const unique = new Map();
-for (const match of all) unique.set(match.id, match);
+for (const match of all) {
+  const fixtureKey = `${match.home.trim().toLowerCase()}|${match.away.trim().toLowerCase()}|${new Date(match.date).toISOString()}`;
+  if (!unique.has(fixtureKey)) unique.set(fixtureKey, match);
+}
 const matches = [...unique.values()].sort((a, b) => Date.parse(a.date) - Date.parse(b.date));
 await fs.mkdir("data", { recursive: true });
 await fs.writeFile("data/matches.json", JSON.stringify({
