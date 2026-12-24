@@ -8,7 +8,7 @@ const registryPath = "data/source-registry.json";
 const now = new Date();
 const generatedAt = now.toISOString();
 const day = generatedAt.slice(0, 10);
-const status = {
+let status = {
   source: "Tavily Search",
   generated_at: generatedAt,
   mode: "optional_daily_fixture_discovery",
@@ -50,7 +50,7 @@ if (!Array.isArray(inbox.observations)) inbox.observations = [];
 
 if (!key) {
   status.note = "Secret absent; étape facultative ignorée sans appel externe.";
-  await fs.writeFile(statusPath, JSON.stringify(status, null, 2) + "\n");
+  await fs.writeFile(statusPath, JSON.stringify({ ...status, ...previousStatus, generated_at: generatedAt, api_key_configured: false }, null, 2) + "\n");
   await fs.writeFile(observationsPath, JSON.stringify(inbox, null, 2) + "\n");
   console.log(status.note);
   process.exit(0);
@@ -146,7 +146,7 @@ try {
   status.credits_used = payload.usage?.credits ?? 1;
   status.note = "Recherche Tavily exécutée en basic, cinq résultats maximum. Résultats stockés comme pistes à vérifier, jamais comme fixtures validées.";
 } catch (error) {
-  const httpStatus = Number(String(error).match(/Tavily HTTP (\\d+)/)?.[1] || 0);
+  const httpStatus = Number(String(error).match(/Tavily HTTP (\d+)/)?.[1] || 0);
   if ([401, 402, 403, 429].includes(httpStatus)) {
     status.blocked_until_manual_review = true;
     status.block_reason = httpStatus === 429 || httpStatus === 402 ? "quota_or_billing_limit" : "authentication_or_access_error";
