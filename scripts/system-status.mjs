@@ -4,14 +4,21 @@ const read = async (path, fallback = {}) => {
   try { return JSON.parse(await fs.readFile(path, "utf8")); }
   catch { return fallback; }
 };
-const [matchesData, board, health, registry, calendar, orders, archive] = await Promise.all([
+const [matchesData, board, health, registry, calendar, orders, archive,
+  thesportsdbStatus, openligadbStatus, tavilyStatus, tennisStatus, openaiStatus, grokStatus] = await Promise.all([
   read("data/matches.json", { matches: [] }),
   read("data/agent-board.json", { agents: [], task_queue: [], priority_queue: [] }),
   read("data/agent-health.json", { summary: {}, agents: [] }),
   read("data/source-registry.json", { sources: [], candidate_sources: [], discovered_sources: [] }),
   read("data/calendar.json", {}),
   read("data/brain-orders.json", { orders: [], summary: {} }),
-  read("data/archive/index.json", {})
+  read("data/archive/index.json", {}),
+  read("data/thesportsdb-status.json", {}),
+  read("data/openligadb-status.json", {}),
+  read("data/tavily-discovery-status.json", {}),
+  read("data/tennis-source-status.json", {}),
+  read("data/openai-review-status.json", {}),
+  read("data/grok-review-status.json", {})
 ]);
 const now = new Date();
 const nowIso = now.toISOString();
@@ -26,6 +33,24 @@ const missingSports = ["football", "basketball", "tennis", "cricket"].filter(spo
 const activeSources = (registry.sources || []).filter(source => source.status === "active");
 const discoveredSources = registry.discovered_sources || [];
 const pendingSources = discoveredSources.filter(source => source.status === "discovered_pending_review");
+const apiRecord = (id, name, status, requestsMade, lastActivity) => ({
+  id, name,
+  state: status.blocked_until_manual_review ? "blocked_until_manual_review"
+    : status.state || (status.api_key_configured ? "configured" : "not_configured"),
+  requests_made: Number(requestsMade || 0),
+  last_activity: lastActivity || null,
+  blocked_until_manual_review: Boolean(status.blocked_until_manual_review)
+});
+const apiSources = [
+  apiRecord("thesportsdb", "TheSportsDB", thesportsdbStatus, thesportsdbStatus.requests_made, thesportsdbStatus.last_attempt_at || thesportsdbStatus.completed_at),
+  apiRecord("openligadb", "OpenLigaDB", openligadbStatus, openligadbStatus.requests_made, openligadbStatus.last_attempt_at || openligadbStatus.completed_at),
+  apiRecord("tavily", "Tavily", tavilyStatus, tavilyStatus.requests_made, tavilyStatus.last_search_date || tavilyStatus.generated_at),
+  apiRecord("livetennis", "Live Tennis API", tennisStatus, tennisStatus.tours_checked?.length, tennisStatus.last_attempt_date || tennisStatus.verified_at || tennisStatus.generated_at),
+  apiRecord("openai", "OpenAI", openaiStatus, openaiStatus.last_attempt_date ? 1 : 0, openaiStatus.last_attempt_date || openaiStatus.last_success_date),
+  apiRecord("grok", "xAI Grok", grokStatus, grokStatus.last_attempt_date ? 1 : 0, grokStatus.last_attempt_date || grokStatus.last_success_date)
+];
+const blockedApiSources = apiSources.filter(source => source.blocked_until_manual_review);
+const waitingQuotaSources = apiSources.filter(source => source.state === "waiting_for_free_quota_confirmation");
 const orderCounts = orders.summary || {};
 const anomalyCount = Number(healthSummary.anomalies_detected || 0);
 const issues = [];
@@ -34,6 +59,8 @@ if (anomalyCount) issues.push({ severity: "high", code: "data_anomalies", title:
 if (Number(healthSummary.top_source_share_percent || 0) >= 70) issues.push({ severity: "high", code: "source_concentration", title: "Source trop dominante", detail: healthSummary.top_source + " représente " + healthSummary.top_source_share_percent + "% des observations comptées." });
 if (pendingSources.length) issues.push({ severity: "normal", code: "pending_sources", title: "Sources découvertes à examiner", detail: pendingSources.length + " domaine(s) en attente de revue des conditions et de la couverture." });
 if (Number(orderCounts.queued || 0)) issues.push({ severity: "normal", code: "queued_missions", title: "Missions en attente", detail: orderCounts.queued + " ordre(s) non exécuté(s) par un agent dédié." });
+if (blockedApiSources.length) issues.push({ severity: "normal", code: "api_sources_blocked", title: "Sources API mises en sécurité", detail: blockedApiSources.map(source => source.name).join(", ") + " : réactivation après vérification manuelle uniquement." });
+if (waitingQuotaSources.length) issues.push({ severity: "normal", code: "api_quota_unconfirmed", title: "Quotas API non confirmés", detail: waitingQuotaSources.map(source => source.name).join(", ") + " : aucun appel n'est autorisé avant confirmation de la gratuité et de l'absence de facturation." });
 const generatedAge = ageHours(matchesData.generated_at);
 const healthAge = ageHours(health.generated_at);
 const calendarAge = ageHours(calendar.generated_at);
@@ -69,8 +96,12 @@ const report = {
     top_source: healthSummary.top_source || "Non déterminée",
     top_source_share_percent: Number(healthSummary.top_source_share_percent || 0),
     priority_fixtures: (board.priority_queue || []).length,
-    queued_deep_review_tasks: Number(board.coordinator?.queued_deep_review_tasks || 0)
+    queued_deep_review_tasks: Number(board.coordinator?.queued_deep_review_tasks || 0),
+    api_sources_total: apiSources.length,
+    api_sources_blocked: blockedApiSources.length,
+    api_sources_waiting_for_quota: waitingQuotaSources.length
   },
+  api_sources: apiSources,
   freshness: {
     matches_generated_at: matchesData.generated_at || null, matches_age_hours: generatedAge,
     health_generated_at: health.generated_at || null, health_age_hours: healthAge,
@@ -87,6 +118,8 @@ const report = {
     "Aucune donnée manquante inventée; incertitudes signalées.",
     "Une source en échec est écartée pour le cycle courant.",
     "Quota gratuit et absence de risque de facturation exigés avant activation d'une API.",
+    "Les API bloquées après une erreur de quota nécessitent une vérification manuelle avant réactivation.",
+    "Aucun secret API n'est exposé dans le tableau de bord.",
     "Une mission n'est terminée qu'après une sortie vérifiable."
   ]
 };
