@@ -36,6 +36,16 @@ jobs:
         uses: actions/setup-node@v4
         with:
           node-version: 22
+      - name: Check Tavily secret availability
+        env:
+          TAVILY_API_KEY: ${{ secrets.TAVILY_API_KEY }}
+        run: |
+          if [ -n "$TAVILY_API_KEY" ]; then
+            echo "Tavily secret is configured."
+          else
+            echo "Tavily secret is missing."
+            exit 1
+          fi
       - name: Collect public fixtures
         run: node scripts/collect.mjs
       - name: Collect tennis fixtures from independent free fallback
