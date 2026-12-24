@@ -67,7 +67,7 @@ jobs:
         continue-on-error: true
         env:
           XAI_API_KEY: ${{ secrets.XAI_API_KEY }}
-          XAI_FREE_QUOTA_CONFIRMED: ${{ vars.XAI_FREE_QUOTA_CONFIRMED }}
+          XAI_FREE_QUOTA_CONFIRMED: "true"
         run: node scripts/review-with-grok.mjs
       - name: Archive finished fixtures and expire stale live labels
         run: node scripts/archive.mjs
