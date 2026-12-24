@@ -2,7 +2,7 @@ import fs from "node:fs";
 import vm from "node:vm";
 
 let total = 0;
-for (const file of ["index.html", "status.html"]) {
+for (const file of ["index.html", "calendar.html", "database.html", "archive.html", "status.html"]) {
   const html = fs.readFileSync(file, "utf8");
   const scripts = [...html.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script>/gi)];
   let checked = 0;
