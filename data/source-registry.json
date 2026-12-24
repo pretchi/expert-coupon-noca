@@ -1,0 +1,74 @@
+{
+  "version": 1,
+  "policy": {
+    "free_only": true,
+    "no_bookmaker_odds": true,
+    "publish_only_when_provider_terms_allow": true,
+    "keep_source_provenance": true,
+    "never_invent_missing_data": true
+  },
+  "sources": [
+    {
+      "id": "espn-fixtures",
+      "name": "ESPN public scoreboard",
+      "domain": "espn.com",
+      "role": ["fixtures", "match_status", "venue"],
+      "sports": ["football"],
+      "mode": "scheduled_collector",
+      "status": "active",
+      "schedule": "weekly",
+      "api_key_required": false,
+      "publication_review": "Public endpoints are undocumented; keep requests modest and review provider terms before expanding republication."
+    },
+    {
+      "id": "thesportsdb-fixtures",
+      "name": "TheSportsDB",
+      "domain": "thesportsdb.com",
+      "role": ["fixtures", "competition_metadata"],
+      "sports": ["football", "basketball", "cricket", "tennis"],
+      "mode": "scheduled_collector",
+      "status": "active",
+      "schedule": "weekly",
+      "api_key_required": false,
+      "publication_review": "Respect free-tier limits, attribution and current provider terms."
+    },
+    {
+      "id": "sportscore-match-details",
+      "name": "SportScore",
+      "domain": "sportscore.com",
+      "role": ["recent_results", "team_form", "head_to_head"],
+      "sports": ["football", "basketball", "cricket", "tennis"],
+      "mode": "on_demand",
+      "status": "limited_test",
+      "schedule": "on match detail open",
+      "api_key_required": false,
+      "publication_review": "Do not bulk-republish or persist provider data until the current API terms and redistribution rights are verified."
+    }
+  ],
+  "candidate_sources": [
+    {
+      "id": "statsbomb-open-data",
+      "name": "StatsBomb Open Data",
+      "role": ["event_data", "lineups", "match_statistics"],
+      "sports": ["football"],
+      "status": "candidate",
+      "condition": "Use only the competitions and datasets covered by its research licence and attribution rules; not a general live fixture feed."
+    },
+    {
+      "id": "cricsheet",
+      "name": "Cricsheet",
+      "role": ["historical_ball_by_ball", "player_statistics"],
+      "sports": ["cricket"],
+      "status": "candidate",
+      "condition": "Check current Open Data Commons attribution terms and dataset coverage before publishing derived or raw data."
+    },
+    {
+      "id": "football-data-co-uk",
+      "name": "football-data.co.uk",
+      "role": ["historical_results", "match_statistics"],
+      "sports": ["football"],
+      "status": "candidate",
+      "condition": "Review site terms, attribution and permitted reuse before ingestion."
+    }
+  ]
+}
