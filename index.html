@@ -286,6 +286,19 @@ function timeLabel(value){return new Intl.DateTimeFormat('fr-FR',{hour:'2-digit'
 function filtered(){return all.filter(m=>{const base=(sport==='all'||m.sport===sport)&&(status==='all'||m.status===status);if(!base)return false;if(!searchQuery)return true;const haystack=[m.home,m.away,m.competition,m.sport,m.home_country,m.away_country,m.venue,m.date,m.kickoff_local].filter(Boolean).join(' ').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLocaleLowerCase('fr');return haystack.includes(searchQuery);}).sort((a,b)=>Date.parse(a.date)-Date.parse(b.date));}
 function matchCard(m,i){return '<article class="match '+(priorityScore(m)>=4?'priority':'')+'"><div class="matchtop">'+competitionMarkup(m)+'<span>'+(priorityScore(m)>=4?'<b class="prioritytag">★ À ANALYSER D’ABORD</b>':'')+' <span class="statuslabel">'+esc(({upcoming:'À venir',live:'En direct',finished:'Terminée'})[m.status]||'Statut inconnu')+'</span></span></div><div class="teams">'+teamMarkup(m.home,m.home_country,m.home_flag,'home')+'<div class="vs">VS</div>'+teamMarkup(m.away,m.away_country,m.away_flag,'away')+'</div><div class="matchmeta"><span>📅 '+esc(new Intl.DateTimeFormat('fr-FR',{weekday:'long',day:'numeric',month:'long',year:'numeric',timeZone:'Africa/Algiers'}).format(new Date(m.date)))+'</span><span>📍 '+esc(m.venue||'Lieu non communiqué')+'</span><span>🌍 '+esc([m.home_country,m.away_country].filter(Boolean).join(' · ')||'Pays à confirmer')+'</span><span>Source : '+esc(m.source||'non précisée')+'</span></div>'+matchPredictionPreview(m)+'<div class="matchbottom"><span class="matchtime">🕒 '+esc(timeLabel(m.date))+' · heure d’Algérie</span><button class="details" data-detail="'+i+'">Voir l’analyse ↗</button></div></article>';}
 function predictionMarkup(m){
+ const basketball=m?.basketball_analysis;
+ if(m?.sport==='basketball'){
+  const sample=basketball?.sample||{},home=basketball?.home||{},away=basketball?.away||{},projection=basketball?.projection;
+  if(basketball?.status!=='available'||!projection){
+   return '<section class="prediction-panel"><h5>ANALYSE BASKET · EN ATTENTE</h5><div class="prediction-wait">'+esc(sample.home??0)+' résultats récents pour '+esc(m.home)+' · '+esc(sample.away??0)+' pour '+esc(m.away)+'.</div><p class="prediction-note">La projection sera affichée lorsque cinq résultats terminés et vérifiés au minimum seront disponibles pour chaque équipe.</p></section>';
+  }
+  const n=x=>Number.isFinite(Number(x))?Number(x).toFixed(1):'—';
+  const pct=x=>Number.isFinite(Number(x))?Number(x).toFixed(1)+'%':'—';
+  const lean=projection.lean==='avantage_domicile'?'Avantage domicile':projection.lean==='avantage_exterieur'?'Avantage extérieur':'Match serré';
+  const trends=s=>(s.total_thresholds||[]).map(t=>'<span class="prediction-score-chip">+ '+t.line+' pts <b>'+pct(t.over_rate)+'</b></span>').join('');
+  const teamCard=(name,s)=>'<div class="prediction-form-row"><strong>'+esc(name)+'</strong><span class="prediction-form-code">'+esc(s.last5?.form||'—')+'</span><small>'+esc(s.wins??0)+' V / '+esc(s.losses??0)+' D · '+pct(s.win_rate)+' de victoires</small><small>'+n(s.average_points_for)+' pts marqués · '+n(s.average_points_against)+' encaissés · '+n(s.average_point_difference)+' de différentiel</small><small>'+esc(s.sample_size??0)+' matchs · '+esc(s.venue_split?.home?.sample_size??0)+' domicile / '+esc(s.venue_split?.away?.sample_size??0)+' extérieur</small><div class="prediction-score-list">'+trends(s)+'</div></div>';
+  return '<section class="prediction-panel"><div class="prediction-headline"><h5>ANALYSE STATISTIQUE BASKET</h5><span class="prediction-confidence">'+esc(basketball.confidence||'limitée').toUpperCase()+'</span></div><div class="prediction-lead"><span>Lecture de la projection</span><strong>'+lean+'</strong><small>Modèle basket distinct · sans cotes ni données de bookmakers</small></div><div class="prediction-grid prediction-grid-main"><div><small>'+esc(m.home)+' · points projetés</small><b>'+n(projection.home_points)+'</b></div><div><small>'+esc(m.away)+' · points projetés</small><b>'+n(projection.away_points)+'</b></div><div><small>Total projeté</small><b>'+n(projection.total_points)+'</b></div><div><small>Écart projeté</small><b>'+n(projection.home_margin)+'</b></div></div><div class="prediction-subtitle">Forme et statistiques récentes</div><div class="prediction-form-grid">'+teamCard(m.home,home)+teamCard(m.away,away)+'</div><p class="prediction-note">Échantillon : '+esc(sample.home??0)+' matchs pour '+esc(m.home)+' dont '+esc(sample.home_at_home??0)+' à domicile · '+esc(sample.away??0)+' pour '+esc(m.away)+' dont '+esc(sample.away_away??0)+' à l’extérieur. '+esc(basketball.note||'Projection indicative, non garantie.')+'</p></section>';
+ }
  const p=m?.prediction||{},sample=p.sample||{},v=p.probabilities||{},g=p.expected_goals||{},form=p.form_comparison||{};
  const pct=x=>Number.isFinite(Number(x))?Number(x).toFixed(1)+'%':'—',val=x=>Number.isFinite(Number(x))?Number(x).toFixed(2):'—';
  const bar=(label,value)=>{const n=Number(value),w=Number.isFinite(n)?Math.max(0,Math.min(100,n)):0;return '<div class="prediction-bar-row"><span>'+label+'</span><b>'+pct(value)+'</b><i><em style="width:'+w+'%"></em></i></div>';};
@@ -295,6 +308,13 @@ function predictionMarkup(m){
  return '<section class="prediction-panel"><div class="prediction-headline"><h5>PRONOSTIC STATISTIQUE APPROFONDI</h5><span class="prediction-confidence">'+esc(p.confidence||'limitée').toUpperCase()+'</span></div><div class="prediction-lead"><span>Tendance statistique principale</span><strong>'+esc(({home_win:'Victoire à domicile',draw:'Match nul',away_win:'Victoire à l’extérieur'})[lean.outcome]||'Équilibre')+'</strong><small>'+pct(lean.probability)+' · écart avec la deuxième issue : '+pct(lean.margin_vs_second)+'</small></div><div class="prediction-grid prediction-grid-main"><div><small>'+esc(m.home)+' · buts attendus</small><b>'+val(g.home)+'</b></div><div><small>'+esc(m.away)+' · buts attendus</small><b>'+val(g.away)+'</b></div><div><small>Total attendu</small><b>'+val(g.total)+'</b></div><div><small>Score le plus probable</small><b class="prediction-score">'+esc(p.most_likely_score||'—')+'</b></div></div><div class="prediction-subtitle">Probabilités 1N2</div>'+bar('Victoire '+esc(m.home),v.home_win)+bar('Match nul',v.draw)+bar('Victoire '+esc(m.away),v.away_win)+'<div class="prediction-subtitle">Buts et marchés de total</div><div class="prediction-grid"><div><small>Plus de 1,5 but</small><b>'+pct(v.over_1_5)+'</b></div><div><small>Plus de 2,5 buts</small><b>'+pct(v.over_2_5)+'</b></div><div><small>Plus de 3,5 buts</small><b>'+pct(v.over_3_5)+'</b></div><div><small>Moins de 2,5 buts</small><b>'+pct(v.under_2_5)+'</b></div><div><small>Les deux marquent</small><b>'+pct(v.both_teams_score)+'</b></div><div><small>Au moins une équipe muette</small><b>'+pct(100-Number(v.both_teams_score))+'</b></div></div><div class="prediction-subtitle">Options complémentaires</div><div class="prediction-grid"><div><small>'+esc(m.home)+' marque</small><b>'+pct(v.home_to_score)+'</b></div><div><small>'+esc(m.away)+' marque</small><b>'+pct(v.away_to_score)+'</b></div><div><small>Double chance 1X</small><b>'+pct(v.home_or_draw)+'</b></div><div><small>Double chance X2</small><b>'+pct(v.draw_or_away)+'</b></div><div><small>Clean sheet '+esc(m.home)+'</small><b>'+pct(v.home_clean_sheet)+'</b></div><div><small>Clean sheet '+esc(m.away)+'</small><b>'+pct(v.away_clean_sheet)+'</b></div></div><div class="prediction-subtitle">Scores exacts les plus probables</div><div class="prediction-score-list">'+(top||'<span>Non disponible</span>')+'</div><div class="prediction-subtitle">Forme récente comparée · 5 derniers matchs</div><div class="prediction-form-grid">'+formRow(form.home,m.home)+formRow(form.away,m.away)+'</div><p class="prediction-note">Échantillon : '+esc(sample.home??0)+' résultats pour '+esc(m.home)+' dont '+esc(sample.home_at_home??0)+' à domicile · '+esc(sample.away??0)+' pour '+esc(m.away)+' dont '+esc(sample.away_away??0)+' à l’extérieur. Modèle '+esc(p.model||'statistique')+'. '+esc(p.note||'Estimation indicative, non garantie.')+'</p><p class="prediction-warning">Aucun pronostic n’est une garantie. Tirs cadrés, corners, absences et compositions ne sont pas intégrés faute de données confirmées.</p></section>';
 }
 function matchPredictionPreview(m){
+ const basketball=m?.basketball_analysis;
+ if(m?.sport==='basketball'){
+  if(basketball?.status!=='available'||!basketball.projection)return '';
+  const p=basketball.projection,n=x=>Number.isFinite(Number(x))?Number(x).toFixed(1):'—';
+  const label=p.lean==='avantage_domicile'?'Avantage domicile':p.lean==='avantage_exterieur'?'Avantage extérieur':'Match serré';
+  return '<div class="match-prediction-preview"><div><small>BASKET · '+label.toUpperCase()+'</small><strong>'+n(p.home_points)+' – '+n(p.away_points)+'</strong></div><div><small>TOTAL PROJETÉ</small><strong>'+n(p.total_points)+'</strong></div><div><small>ÉCART</small><strong>'+n(p.home_margin)+'</strong></div><div><small>ÉCHANTILLON</small><strong>'+esc(basketball.sample?.home??0)+' / '+esc(basketball.sample?.away??0)+'</strong></div></div>';
+ }
  const p=m?.prediction||{};if(p.status!=='available')return '';
  const v=p.probabilities||{},g=p.expected_goals||{},lean=p.statistical_lean||{};
  const label=({home_win:'Tendance domicile',draw:'Tendance nul',away_win:'Tendance extérieur'})[lean.outcome]||'Tendance statistique';
@@ -333,6 +353,13 @@ function renderAnalysisShelf(base){
  for(const [key,items] of grouped){
   html+='<div class="dossier-day"><div class="dossier-day-title"><strong>📅 '+esc(dayTitle(key))+'</strong><span>'+items.length+' rencontre'+(items.length>1?'s':'')+'</span></div>';
   for(const m of items){
+   if(m.sport==='basketball'){
+    const ba=m.basketball_analysis||{},sample=ba.sample||{},hc=Number(sample.home)||0,ac=Number(sample.away)||0,covered=(hc>0?1:0)+(ac>0?1:0);
+    if(covered===2)both++;else if(covered===1)partial++;
+    const statusText=covered===2?'Deux équipes documentées':covered===1?'Dossier partiel':'Collecte en attente';
+    html+='<article class="analysis-card dossier-card"><div class="analysis-card-top"><span>'+esc(m.competition||m.sport)+'</span><b>📅 '+esc(new Intl.DateTimeFormat('fr-FR',{day:'numeric',month:'long',year:'numeric',timeZone:'Africa/Algiers'}).format(new Date(m.date)))+' · '+esc(timeLabel(m.date))+'</b></div><h4>'+esc(m.home)+' <span>VS</span> '+esc(m.away)+'</h4><div class="dossier-status '+(covered===2?'complete':covered===1?'partial':'pending')+'">'+statusText+' · '+covered+'/2 équipes</div>'+predictionMarkup(m)+'<div class="dossier-footer"><span>Source : ESPN · résultats terminés</span><button class="details" data-analysis-detail="'+base.indexOf(m)+'">Diagnostic complet ↗</button></div></article>';
+    continue;
+   }
    const teams=Array.isArray(m.recent_results)?m.recent_results:[];
    const home=teams.find(t=>t.team===m.home)||teams[0]||null;
    const away=teams.find(t=>t.team===m.away)||teams[1]||null;
@@ -360,8 +387,9 @@ function detail(m){
  $('predictionPanel').innerHTML=predictionMarkup(m);
  $('modalTitle').textContent=m.home+' — '+m.away;
  $('modalSub').textContent=(m.competition||m.sport)+' · '+fmt(m.date);
- const hasStats=!!((m.statistics&&typeof m.statistics==='object'&&Object.keys(m.statistics).length)||m.home_record||m.away_record);
- const hasForm=!!(m.home_form||m.away_form||m.recent_form);
+ const basketball=m.sport==='basketball'?m.basketball_analysis:null;
+ const hasStats=m.sport==='basketball'?!!(basketball?.home?.sample_size&&basketball?.away?.sample_size):!!((m.statistics&&typeof m.statistics==='object'&&Object.keys(m.statistics).length)||m.home_record||m.away_record);
+ const hasForm=m.sport==='basketball'?!!(basketball?.home?.last5?.sample_size||basketball?.away?.last5?.sample_size):!!(m.home_form||m.away_form||m.recent_form);
  const hasH2H=!!(m.head_to_head||m.h2h);
  const checks=[
   ['Affiche et calendrier',!!(m.home&&m.away&&m.date)],
@@ -418,6 +446,10 @@ function detail(m){
 
 function loadTeamAnalysis(m){
  const box=$('liveAnalysis');
+ if(m.sport==='basketball'&&m.basketball_analysis){
+  box.innerHTML='<strong>Analyse basket issue des résultats vérifiés.</strong><p class="hint" style="margin:6px 0 0">Les statistiques et la projection ci-dessus reposent sur les calendriers ESPN des deux équipes. Les blessures, rotations et temps de repos ne sont pas intégrés.</p>';
+  return;
+ }
  const collected=Array.isArray(m.recent_results)?m.recent_results:[];
  const hasCollected=collected.some(team=>Array.isArray(team.results)&&team.results.length>0);
  if(hasCollected||m.analysis_evidence){
