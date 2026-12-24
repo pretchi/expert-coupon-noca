@@ -1,0 +1,188 @@
+import fs from "node:fs/promises";
+
+const API = "https://api.openligadb.de";
+const now = new Date();
+const currentSeason = now.getUTCFullYear();
+const supportedSports = new Map([
+  [1, "football"],
+  [13, "basketball"],
+  [69, "cricket"],
+  [79, "football"]
+]);
+const excludedName = /test|dummy|spende|private|tipp|meine liga|selbsteinschaetzung/i;
+const MAX_LEAGUE_REQUESTS = 120;
+const REQUEST_SPACING_MS = 1250;
+const sleep = ms => new Promise(resolve => setTimeout(resolve, ms));
+
+async function getJson(path) {
+  const response = await fetch(`${API}${path}`, {
+    headers: {
+      accept: "application/json",
+      "user-agent": "ExpertCoupon/1.0 (free public fixture collector; contact via GitHub)"
+    },
+    signal: AbortSignal.timeout(25000)
+  });
+  if (response.status === 429) throw new Error("OpenLigaDB HTTP 429; stop this source for this cycle without retry");
+  if (!response.ok) throw new Error(`OpenLigaDB HTTP ${response.status} for ${path}`);
+  return response.json();
+}
+
+const catalogue = await getJson("/getavailableleagues");
+if (!Array.isArray(catalogue)) throw new Error("OpenLigaDB league catalogue is not an array");
+
+const selected = new Map();
+for (const league of catalogue) {
+  const sportId = Number(league.sport?.sportId);
+  const sport = supportedSports.get(sportId);
+  const season = Number(league.leagueSeason);
+  const shortcut = String(league.leagueShortcut || "").trim();
+  const name = String(league.leagueName || "").trim();
+  if (!sport || !shortcut || !name || !Number.isInteger(season)) continue;
+  if (![currentSeason, currentSeason - 1].includes(season) || excludedName.test(name)) continue;
+  const key = `${shortcut}|${season}`;
+  if (!selected.has(key)) selected.set(key, {
+    leagueId: Number(league.leagueId),
+    leagueName: name,
+    leagueShortcut: shortcut,
+    leagueSeason: season,
+    sportId,
+    sport
+  });
+}
+
+const targets = [...selected.values()]
+  .sort((a, b) => a.sport.localeCompare(b.sport) || a.leagueName.localeCompare(b.leagueName))
+  .slice(0, MAX_LEAGUE_REQUESTS);
+
+const collected = [];
+const failures = [];
+let requestsMade = 1;
+for (const [index, league] of targets.entries()) {
+  if (index > 0) await sleep(REQUEST_SPACING_MS);
+  try {
+    const path = `/getmatchdata/${encodeURIComponent(league.leagueShortcut)}/${league.leagueSeason}`;
+    const rows = await getJson(path);
+    requestsMade++;
+    if (!Array.isArray(rows)) throw new Error("Unexpected match payload");
+    for (const row of rows) {
+      const home = row.team1?.teamName;
+      const away = row.team2?.teamName;
+      const rawDate = row.matchDateTimeUTC || row.matchDateTime;
+      const date = new Date(rawDate || "");
+      if (!row.matchID || !home || !away || !Number.isFinite(date.getTime())) continue;
+      const finished = row.matchIsFinished === true;
+      const status = finished ? "finished" : date.getTime() >= now.getTime() ? "upcoming" : "unknown";
+      collected.push({
+        id: `openligadb-${row.matchID}`,
+        external_id: String(row.matchID),
+        openligadb_match_id: row.matchID,
+        sport: league.sport,
+        home,
+        away,
+        date: date.toISOString(),
+        competition: row.leagueName || league.leagueName,
+        league_shortcut: row.leagueShortcut || league.leagueShortcut,
+        league_season: Number(row.leagueSeason || league.leagueSeason),
+        round: row.group?.groupName || null,
+        status,
+        venue: row.location?.locationName || null,
+        home_team_id: row.team1?.teamId || null,
+        away_team_id: row.team2?.teamId || null,
+        home_team_short_name: row.team1?.shortName || null,
+        away_team_short_name: row.team2?.shortName || null,
+        home_team_tla: row.team1?.tla || null,
+        away_team_tla: row.team2?.tla || null,
+        match_is_finished: finished,
+        openligadb_results: Array.isArray(row.matchResults) ? row.matchResults : [],
+        openligadb_goals: Array.isArray(row.goals) ? row.goals : [],
+        source: "OpenLigaDB",
+        sources: ["OpenLigaDB"],
+        source_url: `${API}/getmatchdata/${encodeURIComponent(league.leagueShortcut)}/${league.leagueSeason}`,
+        source_records: [{
+          source: "OpenLigaDB",
+          source_url: `${API}/getmatchdata/${encodeURIComponent(league.leagueShortcut)}/${league.leagueSeason}`,
+          verified_at: now.toISOString(),
+          external_id: String(row.matchID),
+          license: "ODbL-1.0"
+        }],
+        verified_at: now.toISOString()
+      });
+    }
+  } catch (error) {
+    failures.push({ league: league.leagueName, shortcut: league.leagueShortcut, season: league.leagueSeason, error: String(error) });
+    console.warn(`OpenLigaDB skipped ${league.leagueName}: ${error}`);
+    if (String(error).includes("HTTP 429")) break;
+  }
+}
+
+const snapshot = {
+  provider: "OpenLigaDB",
+  api: API,
+  attribution: "Data from OpenLigaDB (www.openligadb.de), licensed under ODbL 1.0",
+  license: "ODbL-1.0",
+  generated_at: now.toISOString(),
+  catalogue_count: catalogue.length,
+  supported_catalogue_count: catalogue.filter(item => supportedSports.has(Number(item.sport?.sportId))).length,
+  selected_competitions: targets,
+  requests_made: requestsMade,
+  request_limit_per_run: MAX_LEAGUE_REQUESTS,
+  matches_count: collected.length,
+  matches: collected,
+  failures
+};
+await fs.mkdir("data", { recursive: true });
+await fs.writeFile("data/openligadb-data.json", JSON.stringify(snapshot, null, 2) + "\n");
+
+let current = { matches: [] };
+try { current = JSON.parse(await fs.readFile("data/matches.json", "utf8")); } catch {}
+const matches = Array.isArray(current.matches) ? current.matches : [];
+const normalize = value => String(value || "").normalize("NFKD").replace(/[\u0300-\u036f]/g, "")
+  .toLowerCase().replace(/[^a-z0-9]+/g, " ").trim();
+let added = 0, enriched = 0;
+for (const incoming of collected) {
+  const incomingTime = Date.parse(incoming.date);
+  const existing = matches.find(item => {
+    const hasSameId = String(item.id || "") === incoming.id ||
+      (item.source_records || []).some(record => record.source === "OpenLigaDB" && String(record.external_id) === incoming.external_id);
+    if (hasSameId) return true;
+    const sameTeams = normalize(item.home) === normalize(incoming.home) && normalize(item.away) === normalize(incoming.away);
+    const existingTime = Date.parse(item.date || "");
+    return sameTeams && Number.isFinite(existingTime) && Math.abs(existingTime - incomingTime) <= 36 * 60 * 60 * 1000;
+  });
+  if (!existing) {
+    matches.push(incoming);
+    added++;
+    continue;
+  }
+  const records = [...(existing.source_records || []), ...incoming.source_records];
+  existing.source_records = [...new Map(records.map(record => [
+    `${record.source}|${record.external_id || record.source_url || ""}`, record
+  ])).values()];
+  existing.sources = [...new Set([...(existing.sources || (existing.source ? [existing.source] : [])), "OpenLigaDB"])];
+  existing.source_urls = [...new Set([...(existing.source_urls || []), incoming.source_url])];
+  existing.openligadb_match_id = incoming.openligadb_match_id;
+  existing.openligadb_results = incoming.openligadb_results;
+  existing.openligadb_goals = incoming.openligadb_goals;
+  existing.openligadb_round = incoming.round;
+  existing.openligadb_season = incoming.league_season;
+  existing.openligadb_team_ids = { home: incoming.home_team_id, away: incoming.away_team_id };
+  existing.verified_at = [existing.verified_at, incoming.verified_at].filter(Boolean).sort().at(-1);
+  enriched++;
+}
+current.matches = matches.sort((a, b) => Date.parse(a.date || 0) - Date.parse(b.date || 0));
+current.count = matches.length;
+current.generated_at = now.toISOString();
+current.sources = [...new Set([...(current.sources || []), "OpenLigaDB"])];
+current.openligadb_summary = {
+  catalogue_count: catalogue.length,
+  supported_catalogue_count: snapshot.supported_catalogue_count,
+  competitions_requested: targets.length,
+  matches_retrieved: collected.length,
+  matches_added: added,
+  existing_matches_enriched: enriched,
+  failures: failures.length,
+  attribution: snapshot.attribution,
+  license: snapshot.license
+};
+await fs.writeFile("data/matches.json", JSON.stringify(current, null, 2) + "\n");
+console.log(`OpenLigaDB: ${catalogue.length} leagues catalogued; ${targets.length} competitions requested; ${collected.length} matches retrieved; ${added} added; ${enriched} cross-source matches enriched; ${failures.length} errors.`);
