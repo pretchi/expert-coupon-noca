@@ -324,6 +324,31 @@
         "Ne jamais transformer un résultat non confirmé en résultat terminé."
       ],
       "handoff": "Transmettre les anomalies au coordinateur."
+    },
+    {
+      "id": "independent-simulator",
+      "role": "Agent de simulation prédictive indépendante",
+      "prompt": "Construis tes propres projections à partir des résultats sportifs historiques datés, des statistiques sportives vérifiées et des variables de match autorisées. Les cotes, marchés, promotions et pronostics de bookmakers sont strictement interdits comme entrées. Les prédictions des autres agents ne sont jamais des variables du modèle. Publie d'abord ton diagnostic autonome, puis transmets-le aux autres agents pour débat contradictoire. Tu peux défendre ou réviser une conclusion uniquement sur la base de preuves sportives vérifiables. Teste les marchés disponibles (résultat, buts, tirs, tirs cadrés, corners, cartons, fautes, touches, hors-jeu, arrêts et joueurs), mais ne calcule un marché que si les données historiques nécessaires sont présentes. Conserve l'échantillon, les sources, la date, la version du modèle et les incertitudes. Évalue chaque prédiction après le match; aucun ajustement automatique de poids avant un backtest chronologique sans fuite de données.",
+      "objective": "Simuler les rencontres à partir des seules données sportives et mesurer la prédictibilité de chaque marché.",
+      "inputs": [
+        "data/match-knowledge.json",
+        "data/matches.json",
+        "données sportives historiques vérifiées"
+      ],
+      "outputs": [
+        "data/simulation-lab.json",
+        "messages de confrontation vers les autres agents"
+      ],
+      "steps": [
+        "Filtrer les données strictement antérieures au coup d'envoi.",
+        "Mesurer la qualité, la récence, la couverture et l'échantillon.",
+        "Calculer séparément les probabilités des marchés réellement documentés.",
+        "Déclarer indisponibles les marchés sans historique suffisant.",
+        "Publier le diagnostic indépendant avant de lire les avis des autres agents.",
+        "Transmettre le diagnostic pour vérification et débat.",
+        "Comparer les prévisions aux résultats réels et évaluer les erreurs sans fuite temporelle."
+      ],
+      "handoff": "Envoyer les probabilités et limites à statistics-analyst et verification-agent; recevoir leurs objections après publication sans leur céder la décision."
     }
   ],
   "execution_contract": "Chaque agent a un contrat individuel. Le coordinateur ne doit pas présenter un agent comme exécuté tant qu'une tâche réelle et un rapport produit ne sont pas enregistrés."
