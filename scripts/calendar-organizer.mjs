@@ -1,0 +1,76 @@
+import fs from "node:fs/promises";
+
+const source = JSON.parse(await fs.readFile("data/matches.json", "utf8"));
+const matches = Array.isArray(source.matches) ? source.matches : [];
+const timeZone = "Africa/Algiers";
+const generatedAt = new Date().toISOString();
+const dayMap = new Map();
+const unscheduled = [];
+
+function parts(date, options) {
+  const values = new Intl.DateTimeFormat("en-CA", { timeZone, ...options }).formatToParts(date);
+  return Object.fromEntries(values.map(part => [part.type, part.value]));
+}
+
+for (const match of matches) {
+  const timestamp = Date.parse(match.date);
+  if (!Number.isFinite(timestamp)) {
+    unscheduled.push({
+      id: match.id ?? null,
+      sport: match.sport ?? "unknown",
+      home: match.home ?? "Équipe inconnue",
+      away: match.away ?? "Équipe inconnue",
+      competition: match.competition ?? "",
+      date: match.date ?? null,
+      reason: "Date ou heure absente/invalide"
+    });
+    continue;
+  }
+
+  const date = new Date(timestamp);
+  const p = parts(date, { year: "numeric", month: "2-digit", day: "2-digit" });
+  const key = `${p.year}-${p.month}-${p.day}`;
+  const time = parts(date, { hour: "2-digit", minute: "2-digit", hourCycle: "h23" });
+  if (!dayMap.has(key)) dayMap.set(key, []);
+  dayMap.get(key).push({
+    id: match.id ?? null,
+    sport: match.sport ?? "unknown",
+    home: match.home ?? "Équipe inconnue",
+    away: match.away ?? "Équipe inconnue",
+    competition: match.competition ?? "",
+    status: match.status ?? "unknown",
+    venue: match.venue ?? null,
+    source: match.source ?? null,
+    source_url: match.source_url ?? null,
+    kickoff_utc: date.toISOString(),
+    kickoff_local: `${time.hour}:${time.minute}`,
+    day_key: key
+  });
+}
+
+const days = [...dayMap.entries()]
+  .sort(([a], [b]) => a.localeCompare(b))
+  .map(([key, items]) => {
+    items.sort((a, b) => Date.parse(a.kickoff_utc) - Date.parse(b.kickoff_utc));
+    const [year, month, day] = key.split("-").map(Number);
+    const localNoon = new Date(Date.UTC(year, month - 1, day, 12));
+    const title = new Intl.DateTimeFormat("fr-FR", {
+      weekday: "long", day: "numeric", month: "long", year: "numeric", timeZone
+    }).format(localNoon);
+    return { date: key, title, match_count: items.length, matches: items };
+  });
+
+const output = {
+  generated_at: generatedAt,
+  timezone: timeZone,
+  organizer: "calendar-organizer",
+  purpose: "Organisation des rencontres uniquement par journée et heure locale.",
+  total_matches: matches.length,
+  scheduled_matches: matches.length - unscheduled.length,
+  unscheduled_count: unscheduled.length,
+  days,
+  unscheduled
+};
+
+await fs.writeFile("data/calendar.json", JSON.stringify(output, null, 2) + "\n");
+console.log(`Calendar organizer: ${output.scheduled_matches}/${matches.length} rencontres rangées sur ${days.length} journées; ${unscheduled.length} sans date/heure valide.`);
