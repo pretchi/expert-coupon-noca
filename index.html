@@ -127,6 +127,23 @@ body:before{
 .hero-premium{animation:stadiumGlow 9s ease-in-out infinite}
 @media(prefers-reduced-motion:reduce){.hero-premium{animation:none}}
 
+
+.analysis-shelf{margin:24px 0 28px;padding:18px;border:1px solid #28517a;border-radius:18px;background:linear-gradient(145deg,#0b1d33dd,#071326ef);box-shadow:0 12px 32px #0004}
+.analysis-shelf .sectionhead{margin:0 0 14px}
+.analysis-shelf-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.analysis-card{min-width:0;padding:15px;border:1px solid #285078;border-radius:14px;background:linear-gradient(145deg,#102944,#09182b)}
+.analysis-card-top,.analysis-card-bottom{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.analysis-card-top{font-size:10px;color:#a9c1dc}.analysis-card-top b{color:#f4c64f}
+.analysis-card h4{font-size:15px;margin:12px 0;font-weight:900;line-height:1.4}.analysis-card h4 span{color:#8ba8c8;font-size:10px;margin:0 5px}
+.analysis-form{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.analysis-form>div{min-width:0;padding:10px;border-radius:10px;background:#071629;border:1px solid #1e3b5b}
+.analysis-form small,.analysis-form strong,.analysis-form span{display:block;overflow-wrap:anywhere}
+.analysis-form small{font-size:10px;color:#9eb4cf}.analysis-form strong{font-size:14px;letter-spacing:.06em;color:#55e4b0;margin:6px 0}.analysis-form span{font-size:10px;color:#b5c8df}
+.analysis-card-bottom{margin-top:12px;padding-top:10px;border-top:1px solid #203d5c}
+.analysis-status{font-size:10px;color:#7ee9b7;font-weight:800}.analysis-card .details{color:#9dccff;font-size:11px}
+.analysis-more{display:inline-block;margin-top:13px;color:#9dccff;font-size:12px;font-weight:800;text-decoration:none}
+@media(max-width:650px){.analysis-shelf{padding:12px}.analysis-shelf-grid{grid-template-columns:1fr}.analysis-card{padding:13px}}
+
 </style></head>
 <body><main class="wrap">
 <header class="top">
@@ -142,6 +159,7 @@ body:before{
 <nav class="toolbar" id="sports"><button class="tab active" data-sport="all">🌐 Tous</button><button class="tab" data-sport="football">⚽ Football</button><button class="tab" data-sport="basketball">🏀 Basket</button><button class="tab" data-sport="cricket">🏏 Cricket</button><button class="tab" data-sport="tennis">🎾 Tennis</button></nav>
 <div class="toolbar" id="filters"><button class="filter active" data-status="all">Toutes</button><button class="filter" data-status="upcoming">À venir</button><button class="filter" data-status="live">En direct</button><button class="filter" data-status="finished">Terminées</button><button class="primary" id="refresh">↻ Actualiser</button></div>
 <section class="stats"><div class="stat"><strong id="received">—</strong><span>Rencontres reçues</span></div><div class="stat"><strong id="shown">—</strong><span>Après filtres</span></div><div class="stat"><strong id="updated">—</strong><span>Dernière actualisation</span></div><div class="stat"><strong id="priorityCount">—</strong><span>À analyser d’abord</span></div></section>
+<section class="analysis-shelf" id="analysisShelf"><div class="sectionhead"><h3>Analyses enrichies</h3><span class="hint">Dossiers avec résultats vérifiés</span></div><div class="analysis-shelf-grid" id="analysisCards"><div class="empty"><strong>Chargement des dossiers…</strong></div></div></section>
 <div class="sectionhead"><h3>Calendrier des rencontres</h3><a href="./calendar.html" style="color:var(--green);font-weight:800;text-decoration:none">Calendrier ↗</a> · <a href="./database.html" style="color:var(--green);font-weight:800;text-decoration:none">Banque de données ↗</a><span class="hint">Triées par jour puis par heure · heure d’Algérie</span></div><nav class="calendarbar" id="calendarDays" aria-label="Choisir un jour"><button class="daychip active" data-day="all"><strong>Tous</strong><small>Les dates</small></button></nav><div class="sectionhead"><h3 id="heading">Rencontres disponibles</h3><span class="hint" id="period">Priorité = informations vérifiables + échéance proche</span></div><section class="matches" id="matches"><div class="empty"><strong>En attente des données sportives</strong><p>Le calendrier gratuit est actualisé automatiquement par GitHub Actions.</p></div></section>
 <div class="notice">Les analyses sont informatives et ne garantissent aucun résultat. Les statistiques ne sont affichées que si elles sont fournies par une source vérifiable. Les cotes et promotions des bookmakers sont exclues des calculs.</div>
 <footer>EXPERT COUPON · Horaires Africa/Algiers · Données manquantes = aucune prédiction générée.<br><a href="./archive.html" style="color:var(--green)">Consulter les archives des rencontres</a><br><a href="https://sportscore.com/" rel="dofollow" style="color:#91a3ba">Powered by SportScore</a></footer>
@@ -191,11 +209,31 @@ function dayShort(key){const [y,mo,d]=key.split('-').map(Number);return {weekday
 function timeLabel(value){return new Intl.DateTimeFormat('fr-FR',{hour:'2-digit',minute:'2-digit',timeZone:'Africa/Algiers'}).format(new Date(value));}
 function filtered(){return all.filter(m=>(sport==='all'||m.sport===sport)&&(status==='all'||m.status===status)).sort((a,b)=>Date.parse(a.date)-Date.parse(b.date));}
 function matchCard(m,i){return '<article class="match '+(priorityScore(m)>=4?'priority':'')+'"><div class="matchtop">'+competitionMarkup(m)+'<span>'+(priorityScore(m)>=4?'<b class="prioritytag">★ À ANALYSER D’ABORD</b>':'')+' <span class="statuslabel">'+esc(({upcoming:'À venir',live:'En direct',finished:'Terminée'})[m.status]||'Statut inconnu')+'</span></span></div><div class="teams">'+teamMarkup(m.home,m.home_country,m.home_flag,'home')+'<div class="vs">VS</div>'+teamMarkup(m.away,m.away_country,m.away_flag,'away')+'</div><div class="matchmeta"><span>📍 '+esc(m.venue||'Lieu non communiqué')+'</span><span>🌍 '+esc([m.home_country,m.away_country].filter(Boolean).join(' · ')||'Pays à confirmer')+'</span><span>Source : '+esc(m.source||'non précisée')+'</span></div><div class="matchbottom"><span class="matchtime">🕒 '+esc(timeLabel(m.date))+'</span><button class="details" data-detail="'+i+'">Voir l’analyse ↗</button></div></article>';}
+function renderAnalysisShelf(base){
+ const enriched=base.filter(m=>(m.recent_results||[]).some(t=>(t.results||[]).length)||m.statistics);
+ const shelf=$('analysisCards');
+ if(!enriched.length){shelf.innerHTML='<div class="empty"><strong>Aucun dossier enrichi dans cette sélection</strong><p>Les rencontres restent au calendrier ; leurs analyses apparaîtront après collecte de résultats vérifiés.</p></div>';return;}
+ const cards=enriched.slice(0,8).map(m=>{
+  const teams=Array.isArray(m.recent_results)?m.recent_results:[];
+  const home=teams.find(t=>t.team===m.home)||teams[0];
+  const away=teams.find(t=>t.team===m.away)||teams[1];
+  const hs=home?.summary||m.statistics?.home||{};
+  const as=away?.summary||m.statistics?.away||{};
+  const count=t=>(t?.results||[]).length;
+  const form=s=>s?.form?esc(s.form):'Données non collectées';
+  const vnd=s=>[s?.wins??'—',s?.draws??'—',s?.losses??'—'].join(' / ');
+  const idx=base.indexOf(m);
+  return '<article class="analysis-card"><div class="analysis-card-top"><span>'+esc(m.competition||m.sport)+'</span><b>'+esc(timeLabel(m.date))+'</b></div><h4>'+esc(m.home)+' <span>VS</span> '+esc(m.away)+'</h4><div class="analysis-form"><div><small>'+esc(m.home)+' · '+count(home)+' résultats</small><strong>'+form(hs)+'</strong><span>V/N/D : '+vnd(hs)+'</span></div><div><small>'+esc(m.away)+' · '+count(away)+' résultats</small><strong>'+form(as)+'</strong><span>V/N/D : '+vnd(as)+'</span></div></div><div class="analysis-card-bottom"><span class="analysis-status">● '+(count(home)&&count(away)?'Deux équipes documentées':'Données partielles')+'</span><button class="details" data-analysis-detail="'+idx+'">Ouvrir le dossier ↗</button></div></article>';
+ }).join('');
+ shelf.innerHTML=cards+(enriched.length>8?'<a class="analysis-more" href="#matches">Voir les '+enriched.length+' dossiers enrichis dans le calendrier ↓</a>':'');
+}
 function render(){const base=filtered(),days=[...new Set(base.map(m=>dayKey(m.date)))];if(selectedDay!=='all'&&!days.includes(selectedDay))selectedDay='all';const list=selectedDay==='all'?base:base.filter(m=>dayKey(m.date)===selectedDay);$('received').textContent=all.length;$('shown').textContent=list.length;$('priorityCount').textContent=list.filter(m=>priorityScore(m)>=4).length;$('heading').textContent=({all:'Toutes les rencontres',football:'Football',basketball:'Basket',cricket:'Cricket',tennis:'Tennis'})[sport];
 $('calendarDays').innerHTML='<button class="daychip '+(selectedDay==='all'?'active':'')+'" data-day="all"><strong>Tous</strong><small>'+base.length+' matchs</small></button>'+days.map(key=>{const short=dayShort(key),count=base.filter(m=>dayKey(m.date)===key).length;return '<button class="daychip '+(selectedDay===key?'active':'')+'" data-day="'+key+'"><strong>'+esc(short.weekday)+'</strong><small>'+esc(short.date)+' · '+count+'</small></button>';}).join('');
 const groups=new Map();for(const m of list){const key=dayKey(m.date);if(!groups.has(key))groups.set(key,[]);groups.get(key).push(m);}
 let html='';for(const [key,items] of groups){html+='<div class="daygroup"><div class="dayheading"><strong>📅 '+esc(dayTitle(key))+'</strong><span>'+items.length+' rencontre'+(items.length>1?'s':'')+' · horaires locaux</span></div></div>'+items.map(m=>matchCard(m,base.indexOf(m))).join('');}
 $('matches').innerHTML=html||'<div class="empty"><strong>Aucune rencontre vérifiée</strong><p>Pas de résultat pour ces filtres. Actualisez ou choisissez un autre sport/statut.</p></div>';
+renderAnalysisShelf(base);
+$('analysisCards').querySelectorAll('[data-analysis-detail]').forEach(b=>b.addEventListener('click',()=>detail(base[+b.dataset.analysisDetail])));
 $('matches').querySelectorAll('[data-detail]').forEach(b=>b.addEventListener('click',()=>detail(base[+b.dataset.detail])));}
 function detail(m){
  const info=competitionInfo(m);
