@@ -7,6 +7,17 @@ const generatedAt = now.toISOString();
 const sports = ["football", "basketball", "tennis", "cricket"];
 const messages = [];
 const reports = [];
+const DEEP_REVIEW_LIMIT = 30;
+const DEEP_REVIEW_WINDOW_HOURS = 24 * 7;
+const priorityQueue = matches
+  .map(match => ({ match, kickoff: Date.parse(match.date) }))
+  .filter(item => Number.isFinite(item.kickoff) && item.kickoff >= now.getTime() && item.kickoff <= now.getTime() + DEEP_REVIEW_WINDOW_HOURS * 60 * 60 * 1000)
+  .sort((a, b) => a.kickoff - b.kickoff)
+  .slice(0, DEEP_REVIEW_LIMIT);
+const priorityById = new Map(priorityQueue.map((item, index) => [String(item.match.id), {
+  rank: index + 1,
+  hours_until_kickoff: Math.round((item.kickoff - now.getTime()) / 3600000 * 10) / 10
+}]));
 
 const addMessage = (from, to, type, matchId, content) => messages.push({
   id: `${messages.length + 1}`,
@@ -48,6 +59,9 @@ for (const sport of sports) {
     const finding = {
       match_id: match.id,
       sport,
+      deep_review_selected: priorityById.has(String(match.id)),
+      priority_rank: priorityById.get(String(match.id))?.rank ?? null,
+      hours_until_kickoff: Number.isFinite(Date.parse(match.date)) ? Math.round((Date.parse(match.date) - now.getTime()) / 3600000 * 10) / 10 : null,
       agent,
       status: state,
       source_count: new Set([...(Array.isArray(match.sources) ? match.sources : []), ...(match.source ? [match.source] : [])]).size,
@@ -65,7 +79,7 @@ for (const sport of sports) {
       `Contrôle ${sport} terminé. État : ${state}. Éléments manquants : ${missingEvidence.length ? missingEvidence.join("; ") : "aucun élément critique détecté"}.`);
   }
   addMessage(agent, "central-coordinator", "sport_summary", null,
-    `Rencontres examinées : ${reviewed}. Fiches nécessitant des données sportives supplémentaires : ${needsData}. Aucune statistique manquante n'a été inventée.`);
+    `Contrôle léger : ${reviewed} rencontres. Fiches nécessitant des données sportives supplémentaires : ${needsData}. Les analyses approfondies sont réservées aux ${priorityQueue.length} rencontres les plus proches, dans une fenêtre de 7 jours.`);
 }
 
 const duplicateGroups = new Map();
@@ -99,6 +113,9 @@ const decisions = {
   strict_duplicate_groups: duplicates.length,
   multi_source_matches: conflictFixtures,
   recommendations_published: 0,
+  deep_review_queue_size: priorityQueue.length,
+  deep_review_limit: DEEP_REVIEW_LIMIT,
+  deep_review_window_hours: DEEP_REVIEW_WINDOW_HOURS,
   rule: "Aucune recommandation de pari n'est publiée par le coordinateur sans statistiques sportives vérifiées, comparables et suffisamment récentes."
 };
 addMessage("central-coordinator", "expert-coupon-site", "daily_digest", null,
@@ -121,13 +138,15 @@ const board = {
   messages,
   coordinator: decisions,
   sport_summaries: sportSummaries,
-  duplicate_groups: duplicates
+  duplicate_groups: duplicates,
+  priority_queue: priorityQueue.map((item, index) => ({ rank: index + 1, match_id: item.match.id, sport: item.match.sport, home: item.match.home, away: item.match.away, date: item.match.date }))
 };
 await fs.writeFile("data/agent-board.json", JSON.stringify(board, null, 2) + "\n");
 await fs.writeFile("data/agent-reports.json", JSON.stringify({
   generated_at: generatedAt,
   summary: decisions,
   sports: sportSummaries,
+  priority_queue: board.priority_queue,
   matches: reports
 }, null, 2) + "\n");
 console.log(`Daily coordination completed: ${matches.length} fixtures, ${messages.length} agent messages, ${reports.length} match reviews.`);
