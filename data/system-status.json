@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-24T17:26:31.077Z",
+  "generated_at": "2026-12-24T18:33:55.242Z",
   "timezone": "Africa/Algiers",
   "overall_status": "attention_required",
   "automation": {
@@ -35,23 +35,76 @@
     "discovered_sources_pending_review": 3,
     "top_source": "ESPN",
     "top_source_share_percent": 51.3,
-    "priority_fixtures": 294,
-    "queued_deep_review_tasks": 779
+    "priority_fixtures": 300,
+    "queued_deep_review_tasks": 1097,
+    "api_sources_total": 6,
+    "api_sources_blocked": 0,
+    "api_sources_waiting_for_quota": 3
   },
+  "api_sources": [
+    {
+      "id": "thesportsdb",
+      "name": "TheSportsDB",
+      "state": "ready",
+      "requests_made": 0,
+      "last_activity": null,
+      "blocked_until_manual_review": false
+    },
+    {
+      "id": "openligadb",
+      "name": "OpenLigaDB",
+      "state": "ready",
+      "requests_made": 0,
+      "last_activity": null,
+      "blocked_until_manual_review": false
+    },
+    {
+      "id": "tavily",
+      "name": "Tavily",
+      "state": "waiting_for_free_quota_confirmation",
+      "requests_made": 0,
+      "last_activity": "2026-12-24T17:26:02.974Z",
+      "blocked_until_manual_review": false
+    },
+    {
+      "id": "livetennis",
+      "name": "Live Tennis API",
+      "state": "not_configured",
+      "requests_made": 0,
+      "last_activity": "2026-12-24T16:19:00.173Z",
+      "blocked_until_manual_review": false
+    },
+    {
+      "id": "openai",
+      "name": "OpenAI",
+      "state": "waiting_for_free_quota_confirmation",
+      "requests_made": 1,
+      "last_activity": "2026-12-24",
+      "blocked_until_manual_review": false
+    },
+    {
+      "id": "grok",
+      "name": "xAI Grok",
+      "state": "waiting_for_free_quota_confirmation",
+      "requests_made": 1,
+      "last_activity": "2026-12-24",
+      "blocked_until_manual_review": false
+    }
+  ],
   "freshness": {
-    "matches_generated_at": "2026-12-24T17:26:23.799Z",
-    "matches_age_hours": 0.1,
-    "health_generated_at": "2026-12-24T17:26:31.077Z",
-    "health_age_hours": 0.1,
-    "calendar_generated_at": "2026-12-24T17:26:31.528Z",
-    "calendar_age_hours": 0.1
+    "matches_generated_at": "2026-12-24T18:33:52.571Z",
+    "matches_age_hours": 0,
+    "health_generated_at": "2026-12-24T18:33:53.281Z",
+    "health_age_hours": 0,
+    "calendar_generated_at": "2026-12-24T18:33:54.197Z",
+    "calendar_age_hours": 0
   },
   "missions": {
-    "total": 13,
+    "total": 15,
     "completed": 5,
     "in_progress": 0,
-    "queued": 6,
-    "review_required": 2
+    "queued": 5,
+    "review_required": 5
   },
   "agents": [
     {
@@ -63,7 +116,7 @@
     {
       "id": "fixture-auditor",
       "role": "Auditeur des rencontres",
-      "status": "completed",
+      "status": "review_required",
       "orders": 1
     },
     {
@@ -124,23 +177,29 @@
       "id": "source-provenance-agent",
       "role": "Agent de traçabilité des sources",
       "status": "completed",
-      "orders": 0
+      "orders": 1
     },
     {
       "id": "fixture-sanity-agent",
       "role": "Agent de détection des anomalies",
-      "status": "completed",
+      "status": "review_required",
       "orders": 1
     },
     {
       "id": "coverage-agent",
       "role": "Agent de couverture sportive",
-      "status": "queued",
+      "status": "review_required",
       "orders": 1
     },
     {
       "id": "archive-watch-agent",
       "role": "Agent de surveillance des archives",
+      "status": "completed",
+      "orders": 1
+    },
+    {
+      "id": "independent-simulator",
+      "role": "Agent de simulation prédictive indépendante",
       "status": "completed",
       "orders": 1
     }
@@ -156,19 +215,25 @@
       "severity": "high",
       "code": "data_anomalies",
       "title": "Anomalies à vérifier",
-      "detail": "1 anomalie détectée."
+      "detail": "1 anomalie(s) détectée(s)."
     },
     {
       "severity": "normal",
       "code": "pending_sources",
       "title": "Sources découvertes à examiner",
-      "detail": "3 domaines en attente de revue."
+      "detail": "3 domaine(s) en attente de revue des conditions et de la couverture."
     },
     {
       "severity": "normal",
       "code": "queued_missions",
       "title": "Missions en attente",
-      "detail": "6 ordres non exécutés par un agent dédié."
+      "detail": "5 ordre(s) non exécuté(s) par un agent dédié."
+    },
+    {
+      "severity": "normal",
+      "code": "api_quota_unconfirmed",
+      "title": "Quotas API non confirmés",
+      "detail": "Tavily, OpenAI, xAI Grok : aucun appel n'est autorisé avant confirmation de la gratuité et de l'absence de facturation."
     }
   ],
   "guardrails": [
@@ -176,6 +241,8 @@
     "Aucune donnée manquante inventée; incertitudes signalées.",
     "Une source en échec est écartée pour le cycle courant.",
     "Quota gratuit et absence de risque de facturation exigés avant activation d'une API.",
+    "Les API bloquées après une erreur de quota nécessitent une vérification manuelle avant réactivation.",
+    "Aucun secret API n'est exposé dans le tableau de bord.",
     "Une mission n'est terminée qu'après une sortie vérifiable."
   ]
 }
