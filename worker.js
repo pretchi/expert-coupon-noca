@@ -25,7 +25,7 @@ function pick(obj, keys) {
 function normalize(raw, sport, source) {
   const home = pick(raw, ["home", "home_team", "homeTeam", "team_home", "participants.0.name", "participants.0", "strHomeTeam"]);
   const away = pick(raw, ["away", "away_team", "awayTeam", "team_away", "participants.1.name", "participants.1", "strAwayTeam"]);
-  let date = pick(raw, ["date", "start_time", "startTime", "kickoff", "scheduled", "timestamp", "match_date", "dateEvent"]);
+  let date = pick(raw, ["date", "start_time", "startTime", "kickoff", "scheduled", "timestamp", "match_date", "dateEvent", "strTimestamp"]);
   if (date && raw.strTime && /^\\d{4}-\\d{2}-\\d{2}$/.test(String(date))) date = String(date) + "T" + raw.strTime + "Z";
   if (typeof date === "number") date = new Date(date < 1e12 ? date * 1000 : date).toISOString();
   if (typeof home !== "string" || typeof away !== "string" || !date || !Number.isFinite(Date.parse(date))) return null;
