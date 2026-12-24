@@ -10,7 +10,7 @@ on:
       - "scripts/build-knowledge-base.mjs"
       - ".github/workflows/collect.yml"
   schedule:
-    - cron: "17 3 * * 1"
+    - cron: "17 */4 * * *"
   workflow_dispatch:
 
 permissions:
