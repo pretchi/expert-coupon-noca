@@ -4,7 +4,7 @@ on:
   push:
     branches: [main]
   workflow_run:
-    workflows: ["Collect sports fixtures"]
+    workflows: ["Collect sports fixtures", "Archive finished fixtures"]
     types: [completed]
     branches: [main]
   workflow_dispatch:
