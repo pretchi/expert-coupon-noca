@@ -223,58 +223,85 @@ for (const match of all) {
   if (!unique.has(fixtureKey)) unique.set(fixtureKey, match);
 }
 const matches = [...unique.values()].sort((a, b) => Date.parse(a.date) - Date.parse(b.date));
-// Country metadata: domestic league affiliation is used only when unambiguous.
-// International fixtures use explicit club-country mappings; unknown teams stay unlabelled.
+// Country metadata. Domestic leagues identify the club country; international
+// competitions use explicit team mappings. Unknown teams are never guessed.
 const countryInfo = {
-  ENG: { name: "Angleterre", flag: "\u{1F3F4}\u{E0067}\u{E0062}\u{E0065}\u{E006E}\u{E0067}\u{E007F}" }, SCO: { name: "Écosse", flag: "\u{1F3F4}\u{E0067}\u{E0062}\u{E0073}\u{E0063}\u{E0074}\u{E007F}" },
-  BEL: { name: "Belgique", flag: "🇧🇪" }, POR: { name: "Portugal", flag: "🇵🇹" },
-  ITA: { name: "Italie", flag: "🇮🇹" }, ESP: { name: "Espagne", flag: "🇪🇸" },
-  FRA: { name: "France", flag: "🇫🇷" }, NED: { name: "Pays-Bas", flag: "🇳🇱" },
-  GER: { name: "Allemagne", flag: "🇩🇪" }, MEX: { name: "Mexique", flag: "🇲🇽" },
-  TUR: { name: "Turquie", flag: "🇹🇷" }, NOR: { name: "Norvège", flag: "🇳🇴" }
+  ENG:{name:"Angleterre",flag:"🏴"}, SCO:{name:"Écosse",flag:"🏴"}, BEL:{name:"Belgique",flag:"🇧🇪"},
+  POR:{name:"Portugal",flag:"🇵🇹"}, ITA:{name:"Italie",flag:"🇮🇹"}, ESP:{name:"Espagne",flag:"🇪🇸"},
+  FRA:{name:"France",flag:"🇫🇷"}, NED:{name:"Pays-Bas",flag:"🇳🇱"}, GER:{name:"Allemagne",flag:"🇩🇪"},
+  MEX:{name:"Mexique",flag:"🇲🇽"}, TUR:{name:"Turquie",flag:"🇹🇷"}, NOR:{name:"Norvège",flag:"🇳🇴"},
+  USA:{name:"États-Unis",flag:"🇺🇸"}, BRA:{name:"Brésil",flag:"🇧🇷"}, ARG:{name:"Argentine",flag:"🇦🇷"},
+  KSA:{name:"Arabie saoudite",flag:"🇸🇦"}, AUT:{name:"Autriche",flag:"🇦🇹"}, SUI:{name:"Suisse",flag:"🇨🇭"},
+  DEN:{name:"Danemark",flag:"🇩🇰"}, SWE:{name:"Suède",flag:"🇸🇪"}, GRE:{name:"Grèce",flag:"🇬🇷"},
+  CRO:{name:"Croatie",flag:"🇭🇷"}, SRB:{name:"Serbie",flag:"🇷🇸"}, UKR:{name:"Ukraine",flag:"🇺🇦"},
+  POL:{name:"Pologne",flag:"🇵🇱"}, CZE:{name:"Tchéquie",flag:"🇨🇿"}, JPN:{name:"Japon",flag:"🇯🇵"},
+  KOR:{name:"Corée du Sud",flag:"🇰🇷"}, AUS:{name:"Australie",flag:"🇦🇺"}, CAN:{name:"Canada",flag:"🇨🇦"},
+  MAR:{name:"Maroc",flag:"🇲🇦"}, ALG:{name:"Algérie",flag:"🇩🇿"}, TUN:{name:"Tunisie",flag:"🇹🇳"},
+  EGY:{name:"Égypte",flag:"🇪🇬"}, RSA:{name:"Afrique du Sud",flag:"🇿🇦"}, IRL:{name:"Irlande",flag:"🇮🇪"},
+  WAL:{name:"Pays de Galles",flag:"🏴"}, NIR:{name:"Irlande du Nord",flag:"🇬🇧"}
 };
 function competitionCountry(competition) {
-  const value = String(competition || "").toLowerCase();
-  if (/scottish/.test(value)) return "SCO";
-  if (/english/.test(value)) return "ENG";
-  if (/belgian/.test(value)) return "BEL";
-  if (/primeira liga|portuguese/.test(value)) return "POR";
-  if (/italian|serie a/.test(value)) return "ITA";
-  if (/spanish|la liga/.test(value)) return "ESP";
-  if (/french|ligue 1/.test(value)) return "FRA";
-  if (/dutch|eredivisie/.test(value)) return "NED";
-  if (/german|bundesliga/.test(value)) return "GER";
-  if (/liga mx|mexican/.test(value)) return "MEX";
-  if (/turkish|süper lig|super lig/.test(value)) return "TUR";
+  const value=String(competition||"").normalize("NFKD").replace(/[\u0300-\u036f]/g,"").toLowerCase();
+  if (/scottish|scotland/.test(value)) return "SCO";
+  if (/english|england|premier league|championship/.test(value)) return "ENG";
+  if (/belgian|belgium|jupiler/.test(value)) return "BEL";
+  if (/primeira liga|portuguese|portugal/.test(value)) return "POR";
+  if (/italian|italy|serie a/.test(value)) return "ITA";
+  if (/spanish|spain|la liga/.test(value)) return "ESP";
+  if (/french|france|ligue 1/.test(value)) return "FRA";
+  if (/dutch|netherlands|eredivisie/.test(value)) return "NED";
+  if (/german|germany|bundesliga/.test(value)) return "GER";
+  if (/liga mx|mexican|mexico/.test(value)) return "MEX";
+  if (/turkish|turkey|super lig/.test(value)) return "TUR";
+  if (/mls|major league soccer|united states/.test(value)) return "USA";
+  if (/brazilian|brazil|serie a brazil/.test(value)) return "BRA";
+  if (/argentine|argentina|primera division argentina/.test(value)) return "ARG";
+  if (/saudi|saudi arabia/.test(value)) return "KSA";
+  if (/austrian|austria/.test(value)) return "AUT";
+  if (/swiss|switzerland/.test(value)) return "SUI";
+  if (/danish|denmark/.test(value)) return "DEN";
+  if (/swedish|sweden/.test(value)) return "SWE";
+  if (/greek|greece/.test(value)) return "GRE";
+  if (/croatian|croatia/.test(value)) return "CRO";
+  if (/serbian|serbia/.test(value)) return "SRB";
+  if (/ukrainian|ukraine/.test(value)) return "UKR";
+  if (/polish|poland/.test(value)) return "POL";
+  if (/czech|czechia/.test(value)) return "CZE";
   return null;
 }
 const clubCountries = new Map([
-  ["bodo glimt", "NOR"], ["atletico madrid", "ESP"],
-  ["real madrid", "ESP"], ["barcelona", "ESP"], ["athletic club", "ESP"],
-  ["arsenal", "ENG"], ["chelsea", "ENG"], ["liverpool", "ENG"],
-  ["manchester city", "ENG"], ["manchester united", "ENG"], ["tottenham hotspur", "ENG"],
-  ["bayern munich", "GER"], ["borussia dortmund", "GER"], ["bayer leverkusen", "GER"],
-  ["internazionale", "ITA"], ["inter", "ITA"], ["ac milan", "ITA"], ["juventus", "ITA"],
-  ["napoli", "ITA"], ["benfica", "POR"], ["fc porto", "POR"], ["sporting cp", "POR"],
-  ["psv eindhoven", "NED"], ["ajax amsterdam", "NED"], ["feyenoord rotterdam", "NED"],
-  ["paris saint germain", "FRA"], ["psg", "FRA"], ["marseille", "FRA"], ["monaco", "FRA"],
-  ["club brugge", "BEL"], ["anderlecht", "BEL"], ["union saint gilloise", "BEL"],
-  ["galatasaray", "TUR"], ["fenerbahce", "TUR"], ["besiktas", "TUR"], ["celtic", "SCO"], ["rangers", "SCO"]
+  ["bodo glimt","NOR"],["atletico madrid","ESP"],["real madrid","ESP"],["barcelona","ESP"],["athletic club","ESP"],
+  ["arsenal","ENG"],["chelsea","ENG"],["liverpool","ENG"],["manchester city","ENG"],["manchester united","ENG"],["tottenham hotspur","ENG"],
+  ["bayern munich","GER"],["borussia dortmund","GER"],["bayer leverkusen","GER"],["rb leipzig","GER"],
+  ["internazionale","ITA"],["inter","ITA"],["ac milan","ITA"],["juventus","ITA"],["napoli","ITA"],["roma","ITA"],
+  ["benfica","POR"],["fc porto","POR"],["sporting cp","POR"],["psv eindhoven","NED"],["ajax amsterdam","NED"],["feyenoord rotterdam","NED"],
+  ["paris saint germain","FRA"],["psg","FRA"],["marseille","FRA"],["monaco","FRA"],["lille","FRA"],
+  ["club brugge","BEL"],["anderlecht","BEL"],["union saint gilloise","BEL"],["royal antwerp","BEL"],["charleroi","BEL"],
+  ["galatasaray","TUR"],["fenerbahce","TUR"],["besiktas","TUR"],["celtic","SCO"],["rangers","SCO"],
+  ["inter miami","USA"],["la galaxy","USA"],["los angeles fc","USA"],["flamengo","BRA"],["palmeiras","BRA"],["river plate","ARG"],["boca juniors","ARG"],
+  ["al hilal","KSA"],["al nassr","KSA"],["al ittihad","KSA"],["al ahli","KSA"],["fc copenhagen","DEN"],["fc midtjylland","DEN"],
+  ["salzburg","AUT"],["red bull salzburg","AUT"],["young boys","SUI"],["basel","SUI"],["dinamo zagreb","CRO"],["shakhtar donetsk","UKR"]
 ]);
+const nationalTeams = new Map([
+  ["algeria","ALG"],["algerie","ALG"],["morocco","MAR"],["maroc","MAR"],["tunisia","TUN"],["tunisie","TUN"],
+  ["egypt","EGY"],["senegal","SEN"],["nigeria","NGA"],["ghana","GHA"],["ivory coast","CIV"],["cote d ivoire","CIV"],
+  ["france","FRA"],["england","ENG"],["scotland","SCO"],["wales","WAL"],["northern ireland","NIR"],["spain","ESP"],
+  ["germany","GER"],["italy","ITA"],["portugal","POR"],["netherlands","NED"],["belgium","BEL"],["brazil","BRA"],
+  ["argentina","ARG"],["united states","USA"],["usa","USA"],["mexico","MEX"],["japan","JPN"],["south korea","KOR"],
+  ["australia","AUS"],["canada","CAN"],["saudi arabia","KSA"],["croatia","CRO"],["serbia","SRB"],["denmark","DEN"],
+  ["sweden","SWE"],["norway","NOR"],["poland","POL"],["ukraine","UKR"],["switzerland","SUI"],["austria","AUT"],
+  ["greece","GRE"],["czech republic","CZE"],["czechia","CZE"],["south africa","RSA"],["ireland","IRL"]
+]);
+for (const [code, meta] of Object.entries({SEN:{name:"Sénégal",flag:"🇸🇳"},NGA:{name:"Nigeria",flag:"🇳🇬"},GHA:{name:"Ghana",flag:"🇬🇭"},CIV:{name:"Côte d’Ivoire",flag:"🇨🇮"}})) countryInfo[code]=meta;
 function resolveCountry(team, competition) {
-  const normalized = canonicalTeam(team);
-  const code = clubCountries.get(normalized) || competitionCountry(competition);
-  return code ? { code, ...countryInfo[code] } : null;
+  const normalized=canonicalTeam(team);
+  const code=nationalTeams.get(normalized)||clubCountries.get(normalized)||competitionCountry(competition);
+  return code&&countryInfo[code]?{code,...countryInfo[code]}:null;
 }
 for (const match of matches) {
-  const homeCountry = resolveCountry(match.home, match.competition);
-  const awayCountry = resolveCountry(match.away, match.competition);
-  match.home_country = homeCountry?.name || null;
-  match.home_country_code = homeCountry?.code || null;
-  match.home_flag = homeCountry?.flag || null;
-  match.away_country = awayCountry?.name || null;
-  match.away_country_code = awayCountry?.code || null;
-  match.away_flag = awayCountry?.flag || null;
+  const homeCountry=resolveCountry(match.home,match.competition), awayCountry=resolveCountry(match.away,match.competition);
+  match.home_country=homeCountry?.name||null; match.home_country_code=homeCountry?.code||null; match.home_flag=homeCountry?.flag||null;
+  match.away_country=awayCountry?.name||null; match.away_country_code=awayCountry?.code||null; match.away_flag=awayCountry?.flag||null;
 }
 await fs.mkdir("data", { recursive: true });
 await fs.writeFile("data/matches.json", JSON.stringify({
