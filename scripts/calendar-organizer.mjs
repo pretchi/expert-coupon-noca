@@ -13,7 +13,10 @@ const trustSummary = { multi_source: 0, single_source: 0, no_source_evidence: 0 
 function sourceEvidence(match) {
   const records = Array.isArray(match.source_records) ? match.source_records : [];
   const domains = [...new Set(records.map(record => {
-    try { return new URL(record.source_url || record.url || "").hostname.toLowerCase().replace(/^www\./, ""); }
+    try {
+      const host = new URL(record.source_url || record.url || "").hostname.toLowerCase().replace(/^www\./, "");
+      return /(^|\\.)espn\\./.test(host) ? "espn.com" : host;
+    }
     catch { return null; }
   }).filter(Boolean))];
   const count = domains.length;
