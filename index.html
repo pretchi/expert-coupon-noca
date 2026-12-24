@@ -25,17 +25,6 @@
 .dayheading strong{font-size:15px;text-transform:capitalize}.dayheading span{font-size:11px;color:var(--muted)}
 .matchtime{display:inline-flex;align-items:center;gap:5px;color:#8ff0c4;font-weight:850;font-variant-numeric:tabular-nums;background:#10382f;border:1px solid #286c5b;border-radius:8px;padding:5px 9px;white-space:nowrap}
 @media(max-width:650px){.dayheading{padding:10px 12px}.dayheading strong{font-size:14px}}
-/* Accès discret aux agents : petit raccourci fermé, détails sur demande */
-.agent-panel{position:fixed;right:14px;bottom:14px;z-index:50;width:auto;max-width:calc(100vw - 28px);margin:0;padding:0;border:0;border-radius:999px;background:transparent;box-shadow:none}
-.agent-panel summary{display:flex;align-items:center;justify-content:center;gap:7px;cursor:pointer;list-style:none;padding:8px 11px;border:1px solid #2b5260;border-radius:999px;background:#101d30e8;color:#aebfd3;font-size:11px;box-shadow:0 4px 16px #0005}
-.agent-panel summary::-webkit-details-marker{display:none}
-.agent-panel summary:after{content:"＋";color:var(--green);font-weight:900}
-.agent-panel[open]{width:min(360px,calc(100vw - 28px));padding:10px 12px;border:1px solid #2b5260;border-radius:15px;background:#0e1d2bf5;box-shadow:0 12px 36px #0008;backdrop-filter:blur(14px);max-height:min(60vh,440px);overflow:auto}
-.agent-panel[open] summary{justify-content:space-between;padding:3px 2px 9px;border:0;border-radius:0;background:transparent;box-shadow:none;color:var(--text);font-size:13px}
-.agent-panel[open] summary:after{content:"－"}
-.agent-panel>p{margin:9px 0;font-size:12px}
-.agent-panel #agentMessages{font-size:11px;max-height:220px;overflow:auto}
-@media(max-width:650px){.agent-panel{right:10px;bottom:10px}.agent-panel[open]{width:calc(100vw - 20px);max-height:55vh}}
 </style></head>
 <body><main class="wrap">
 <header class="top"><div class="brand"><div class="logo">EC</div><div><h1>EXPERT COUPON</h1><p>Analyse sportive indépendante · Multi-sports</p></div></div><div class="status" id="connection">● Serveur non configuré</div></header>
@@ -43,12 +32,11 @@
 <nav class="toolbar" id="sports"><button class="tab active" data-sport="all">🌐 Tous</button><button class="tab" data-sport="football">⚽ Football</button><button class="tab" data-sport="basketball">🏀 Basket</button><button class="tab" data-sport="cricket">🏏 Cricket</button><button class="tab" data-sport="tennis">🎾 Tennis</button></nav>
 <div class="toolbar" id="filters"><button class="filter active" data-status="all">Toutes</button><button class="filter" data-status="upcoming">À venir</button><button class="filter" data-status="live">En direct</button><button class="filter" data-status="finished">Terminées</button><button class="primary" id="refresh">↻ Actualiser</button></div>
 <section class="stats"><div class="stat"><strong id="received">—</strong><span>Rencontres reçues</span></div><div class="stat"><strong id="shown">—</strong><span>Après filtres</span></div><div class="stat"><strong id="updated">—</strong><span>Dernière actualisation</span></div><div class="stat"><strong id="priorityCount">—</strong><span>À analyser d’abord</span></div></section>
-<details class="notice agent-panel" id="agentPanel"><summary><strong>🤝 Équipe d’agents</strong><span class="hint" id="agentUpdated">Rapport en attente</span></summary><p id="agentSummary">Les agents spécialisés transmettent leurs contrôles au coordinateur central.</p><div id="agentMessages" class="hint">Chargement des échanges entre agents…</div></details>
 <div class="sectionhead"><h3>Calendrier des rencontres</h3><a href="./calendar.html" style="color:var(--green);font-weight:800;text-decoration:none">Ouvrir le calendrier complet ↗</a><span class="hint">Triées par jour puis par heure · heure d’Algérie</span></div><nav class="calendarbar" id="calendarDays" aria-label="Choisir un jour"><button class="daychip active" data-day="all"><strong>Tous</strong><small>Les dates</small></button></nav><div class="sectionhead"><h3 id="heading">Rencontres disponibles</h3><span class="hint" id="period">Priorité = informations vérifiables + échéance proche</span></div><section class="matches" id="matches"><div class="empty"><strong>En attente des données sportives</strong><p>Le calendrier gratuit est actualisé automatiquement par GitHub Actions.</p></div></section>
 <div class="notice">Les analyses sont informatives et ne garantissent aucun résultat. Les statistiques ne sont affichées que si elles sont fournies par une source vérifiable. Les cotes et promotions des bookmakers sont exclues des calculs.</div>
 <footer>EXPERT COUPON · Horaires Africa/Algiers · Données manquantes = aucune prédiction générée.<br><a href="./archive.html" style="color:var(--green)">Consulter les archives des rencontres</a><br><a href="https://sportscore.com/" rel="dofollow" style="color:#91a3ba">Powered by SportScore</a></footer>
 </main>
-<dialog id="modal"><button class="details close" id="close">✕ Fermer</button><div class="analysishead"><span class="eyebrow">DOSSIER MATCH</span><span class="statepill" id="analysisState">Diagnostic en cours</span></div><h3 id="modalTitle">Analyse de la rencontre</h3><p id="modalSub" class="hint"></p><div class="detailgrid" id="detailgrid"></div><section class="predictionbox"><h4>1. Diagnostic rapide</h4><div id="diagnostic" class="analysisnote"></div></section><section class="predictionbox"><h4>2. Marchés à examiner en priorité</h4><p class="hint">Ordre de vérification, pas une recommandation automatique. Un marché ne sera retenu qu’avec des statistiques récentes et concordantes.</p><div id="marketChoice"></div><div id="marketlist" class="marketlist"></div></section><section class="predictionbox"><h4>3. Forme récente et statistiques des équipes</h4><p class="hint">Recherche en direct des derniers résultats et confrontations via SportScore. Les chiffres ne sont affichés que si la source les fournit.</p><div id="liveAnalysis" class="analysisnote">Chargement des données sportives…</div></section><section class="predictionbox"><h4>4. Échanges des agents spécialisés</h4><p class="hint">Chaque spécialiste transmet son contrôle au vérificateur, puis le coordinateur central rassemble les constats.</p><div id="matchAgentReport" class="analysisnote">Chargement du rapport des agents…</div></section><section class="predictionbox"><h4>5. Sources et avis externes</h4><p class="hint">Ouvrir les sources pour comparer les analyses. Une prédiction éditoriale reste un avis, pas une donnée officielle.</p><div id="sourcegroups"></div></section><p class="hint">Règle Expert Coupon : si les preuves sont insuffisantes ou contradictoires, la meilleure décision est de ne pas sélectionner ce match. Les cotes et promotions ne servent jamais au diagnostic.</p></dialog>
+<dialog id="modal"><button class="details close" id="close">✕ Fermer</button><div class="analysishead"><span class="eyebrow">DOSSIER MATCH</span><span class="statepill" id="analysisState">Diagnostic en cours</span></div><h3 id="modalTitle">Analyse de la rencontre</h3><p id="modalSub" class="hint"></p><div class="detailgrid" id="detailgrid"></div><section class="predictionbox"><h4>1. Diagnostic rapide</h4><div id="diagnostic" class="analysisnote"></div></section><section class="predictionbox"><h4>2. Marchés à examiner en priorité</h4><p class="hint">Ordre de vérification, pas une recommandation automatique. Un marché ne sera retenu qu’avec des statistiques récentes et concordantes.</p><div id="marketChoice"></div><div id="marketlist" class="marketlist"></div></section><section class="predictionbox"><h4>3. Forme récente et statistiques des équipes</h4><p class="hint">Recherche en direct des derniers résultats et confrontations via SportScore. Les chiffres ne sont affichés que si la source les fournit.</p><div id="liveAnalysis" class="analysisnote">Chargement des données sportives…</div></section><section class="predictionbox"><h4>4. Sources et avis externes</h4><p class="hint">Ouvrir les sources pour comparer les analyses. Une prédiction éditoriale reste un avis, pas une donnée officielle.</p><div id="sourcegroups"></div></section><p class="hint">Règle Expert Coupon : si les preuves sont insuffisantes ou contradictoires, la meilleure décision est de ne pas sélectionner ce match. Les cotes et promotions ne servent jamais au diagnostic.</p></dialog>
 <script>
 (()=>{'use strict';
 const API='./data/matches.json';let all=[],sport='all',status='all',selectedDay='all';
@@ -150,23 +138,8 @@ function detail(m){
  $('detailgrid').innerHTML=rows.map(([k,v])=>'<div><small>'+esc(k)+'</small>'+esc(v||'Non disponible')+'</div>').join('');
  $('modal').showModal();
  loadTeamAnalysis(m);
- loadMatchAgentReport(m);
 }
 
-async function loadMatchAgentReport(match){
- const box=$('matchAgentReport');
- box.textContent='Recherche du dernier rapport des agents…';
- try{
-  const response=await fetch('./data/agent-reports.json',{headers:{accept:'application/json'},cache:'no-store'});
-  if(!response.ok)throw new Error('Rapport quotidien pas encore publié');
-  const data=await response.json();
-  const report=(data.matches||[]).find(item=>String(item.match_id)===String(match.id));
-  if(!report){box.textContent='Aucun rapport quotidien disponible pour cette rencontre.';return;}
-  const evidence=report.available_evidence||{},missing=report.missing_evidence||[];
-  const priority=report.deep_review_selected?'Priorité approfondie n°'+report.priority_rank+' · '+esc(report.hours_until_kickoff)+' h avant le coup d’envoi':'Contrôle léger · analyse approfondie différée jusqu’au tour de priorité';
-  box.innerHTML='<strong>'+esc(report.agent)+' · '+esc(report.status)+'</strong><p style="margin:7px 0"><b>Ordre de travail :</b> '+priority+'</p><p style="margin:7px 0">Sources recensées : '+esc(report.source_count)+' · Résultats récents : '+(evidence.recent_results?'oui':'non')+' · Statistiques : '+(evidence.team_statistics?'oui':'non')+' · Compositions confirmées : '+(evidence.confirmed_lineups?'oui':'non')+' · H2H : '+(evidence.head_to_head?'oui':'non')+'</p><p style="margin:0"><b>À compléter :</b> '+(missing.length?missing.map(esc).join(' · '):'aucun manque critique détecté')+'</p><p class="hint" style="margin:8px 0 0">Décision du coordinateur : aucune recommandation automatique sans preuves suffisantes.</p>';
- }catch(error){box.textContent='Le rapport apparaîtra après la première exécution réussie de la coordination quotidienne.';}
-}
 let analysisRequest=0;
 const ssBase='https://sportscore.com/api';
 const normTeam=s=>String(s||'').normalize('NFKD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,' ').trim();
@@ -280,27 +253,10 @@ async function loadTeamAnalysis(m){
  }
 }
 
-async function loadAgentBoard(){
- const box=$('agentMessages'),summary=$('agentSummary'),stamp=$('agentUpdated');
- try{
-  const response=await fetch('./data/agent-board.json',{headers:{accept:'application/json'},cache:'no-store'});
-  if(!response.ok)throw new Error('Rapport quotidien pas encore publié');
-  const board=await response.json(),c=board.coordinator||{},agents=board.agents||[],messages=board.messages||[];
-  stamp.textContent='Dernier échange : '+fmt(board.generated_at);
-  const orchestration=board.orchestration||{},tasks=board.task_queue||[];
-  summary.textContent='Pré-contrôle structurel : '+(c.matches_reviewed??0)+' rencontres · '+(c.matches_requiring_sports_evidence??0)+' fiches nécessitent encore des preuves sportives · '+(c.matches_requiring_metadata_correction??0)+' anomalies de calendrier · '+(c.deep_review_queue_size??0)+' rencontres prioritaires sur 7 jours · '+(orchestration.queued_tasks??tasks.length)+' missions en attente · '+(c.recommendations_published??0)+' pari publié automatiquement.';
-  const counts={};tasks.forEach(t=>{counts[t.assigned_agent]=(counts[t.assigned_agent]||0)+1;});
-  box.innerHTML='<section style="padding:9px;margin:8px 0;border:1px solid #2b5260;border-radius:10px;background:#101d30"><strong>🧠 Cerveau central : '+esc(orchestration.brain||'central-coordinator')+'</strong><p style="margin:6px 0;font-size:11px">Il fixe les priorités, distribue les missions, impose leur ordre et attend les preuves avant validation.</p><div class="hint">File de travail : '+tasks.length+' missions en attente · '+(orchestration.completed_tasks??0)+' terminées</div></section><strong>Répartition des missions</strong><ul style="margin:6px 0 10px;padding-left:20px">'+Object.entries(counts).map(([id,n])=>'<li>'+esc(id)+' : '+n+' mission(s)</li>').join('')+'</ul><p class="hint">Ordre : spécialiste du sport → forme récente et statistiques → actualités/compositions → vérification des sources → décision du coordinateur.</p><p class="hint">Important : les scripts actuels organisent et affectent les missions automatiquement. Ils ne sont pas encore des IA autonomes qui effectuent elles-mêmes toutes les recherches statistiques.</p><div style="display:flex;gap:7px;flex-wrap:wrap;margin:10px 0">'+agents.map(a=>'<span class="statepill">'+esc(a.id)+'</span>').join('')+'</div><strong>Derniers messages échangés</strong><ul style="margin:7px 0 0;padding-left:20px">'+messages.slice(-7).reverse().map(m=>'<li style="margin:5px 0"><b>'+esc(m.from)+' → '+esc(m.to)+'</b> : '+esc(m.content)+'</li>').join('')+'</ul>';
- }catch(error){
-  stamp.textContent='Rapport en attente';
-  summary.textContent='La coordination quotidienne est configurée. Le premier rapport apparaîtra après la réussite du workflow GitHub Actions.';
-  box.textContent=error.message;
- }
-}
 async function load(){const btn=$('refresh');btn.disabled=true;btn.textContent='Chargement…';$('connection').textContent='● Connexion…';try{const r=await fetch(API,{headers:{accept:'application/json'},cache:'no-store'});if(!r.ok)throw Error('HTTP '+r.status);const data=await r.json();const rows=Array.isArray(data)?data:data.matches;if(!Array.isArray(rows))throw Error('Format API invalide');all=rows.filter(valid);$('connection').textContent='● Serveur connecté';$('connection').style.color='var(--green)';$('updated').textContent=new Date().toLocaleTimeString('fr-FR',{hour:'2-digit',minute:'2-digit'});render();}catch(e){all=[];$('connection').textContent='● API indisponible';$('connection').style.color='var(--amber)';$('updated').textContent='—';render();$('matches').insertAdjacentHTML('beforeend','<p class="hint">Connexion calendrier impossible ('+esc(e.message)+'). GitHub Actions actualise automatiquement le fichier du calendrier. Réessayez après la prochaine collecte.</p>');}finally{btn.disabled=false;btn.textContent='↻ Actualiser';}}
 $('sports').addEventListener('click',e=>{const b=e.target.closest('[data-sport]');if(!b)return;sport=b.dataset.sport;selectedDay='all';document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('active',x===b));render();});
 $('calendarDays').addEventListener('click',e=>{const b=e.target.closest('[data-day]');if(!b)return;selectedDay=b.dataset.day;render();});
 $('filters').addEventListener('click',e=>{const b=e.target.closest('[data-status]');if(b){status=b.dataset.status;document.querySelectorAll('.filter').forEach(x=>x.classList.toggle('active',x===b));render();}});
-$('refresh').addEventListener('click',load);$('close').addEventListener('click',()=>$('modal').close());load();loadAgentBoard();
+$('refresh').addEventListener('click',load);$('close').addEventListener('click',()=>$('modal').close());load();
 })();
 </script></body></html>
