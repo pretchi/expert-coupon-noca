@@ -21,6 +21,7 @@ on:
       - "config/api-keys.json"
       - "scripts/check-api-keys.mjs"
       - "scripts/review-with-openai.mjs"
+      - "scripts/review-with-grok.mjs"
       - ".github/workflows/agents.yml"
 
 permissions:
@@ -57,9 +58,16 @@ jobs:
       - name: Collect recent team results for priority fixtures
         run: node scripts/analyze-priority-matches.mjs
       - name: Run quota-limited OpenAI secondary review
+        continue-on-error: true
         env:
           OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
         run: node scripts/review-with-openai.mjs
+      - name: Run quota-limited independent Grok secondary review
+        continue-on-error: true
+        env:
+          XAI_API_KEY: ${{ secrets.XAI_API_KEY }}
+          XAI_FREE_QUOTA_CONFIRMED: ${{ vars.XAI_FREE_QUOTA_CONFIRMED }}
+        run: node scripts/review-with-grok.mjs
       - name: Archive finished fixtures and expire stale live labels
         run: node scripts/archive.mjs
       - name: Build the reusable sports knowledge base
