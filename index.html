@@ -144,6 +144,24 @@ body:before{
 .analysis-more{display:inline-block;margin-top:13px;color:#9dccff;font-size:12px;font-weight:800;text-decoration:none}
 @media(max-width:650px){.analysis-shelf{padding:12px}.analysis-shelf-grid{grid-template-columns:1fr}.analysis-card{padding:13px}}
 
+
+/* Dossiers complets des rencontres à venir : classement par date et données visibles */
+.dossier-overview{display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px;padding:13px 15px;margin:0 0 14px;border:1px solid #28517a;border-radius:12px;background:#0a1c31}
+.dossier-overview strong{font-size:17px;color:#fff}.dossier-overview span{font-size:12px;color:#7ee9b7;font-weight:800}.dossier-overview small{flex-basis:100%;font-size:11px;color:#9eb4cf}
+.dossier-day{margin:15px 0}.dossier-day-title{display:flex;justify-content:space-between;align-items:center;padding:10px 13px;margin-bottom:10px;border:1px solid #28517a;border-radius:11px;background:linear-gradient(100deg,#12365f,#0a1b30)}
+.dossier-day-title strong{font-size:14px;text-transform:capitalize}.dossier-day-title span{font-size:11px;color:#b8cbe0}
+.dossier-card{margin-bottom:11px}.dossier-status{display:inline-flex;padding:5px 9px;border-radius:20px;font-size:10px;font-weight:850;margin:0 0 11px}
+.dossier-status.complete{color:#83f0bd;background:#103b30;border:1px solid #286b51}.dossier-status.partial{color:#ffd27a;background:#3a2b12;border:1px solid #775b28}.dossier-status.pending{color:#b8c9df;background:#17283b;border:1px solid #30465f}
+.dossier-teams{display:grid;grid-template-columns:1fr 1fr;gap:10px}.dossier-team{min-width:0;padding:11px;border:1px solid #203e60;border-radius:11px;background:#071629}
+.dossier-team-head{display:flex;justify-content:space-between;align-items:flex-start;gap:8px}.dossier-team-head strong{font-size:13px}.dossier-team-head span{font-size:10px;color:#9eb4cf;text-align:right}
+.dossier-form{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;margin:9px 0}.dossier-form b{color:#55e4b0;font-size:13px;letter-spacing:.07em}.dossier-form span{font-size:10px;color:#b5c8df}
+.dossier-metrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}.dossier-metrics div{padding:7px 6px;background:#0d2037;border-radius:7px}.dossier-metrics small,.dossier-metrics b{display:block}.dossier-metrics small{font-size:9px;color:#9eb4cf}.dossier-metrics b{font-size:12px;margin-top:3px;color:#f2f6ff}
+.dossier-split{display:grid;gap:4px;margin-top:8px}.dossier-split span,.dossier-missing{font-size:10px;color:#9eb4cf}.dossier-missing{margin:8px 0 0}
+.dossier-results{margin-top:9px;border-top:1px solid #203e60;padding-top:8px}.dossier-results summary{font-size:10px;color:#a9d5ff;cursor:pointer;font-weight:800}.dossier-results ul{list-style:none;padding:0;margin:8px 0 0}.dossier-results li{display:grid;grid-template-columns:auto minmax(0,1fr) auto auto;gap:7px;align-items:center;padding:6px 0;border-top:1px solid #172e49;font-size:10px}.dossier-results li span{color:#9eb4cf}.dossier-results li b{overflow-wrap:anywhere}.dossier-results li strong{white-space:nowrap}.dossier-results li em{font-style:normal;font-weight:800}.dossier-results .win{color:#68e5a5}.dossier-results .draw{color:#ffd27a}.dossier-results .loss{color:#ff9292}.dossier-results .no-evidence{display:block;color:#9eb4cf}
+.dossier-footer{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:11px;padding-top:9px;border-top:1px solid #203e60}.dossier-footer span{font-size:10px;color:#9eb4cf}.dossier-footer .details{font-size:11px}
+@media(max-width:760px){.dossier-teams{grid-template-columns:1fr}.dossier-metrics{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:420px){.dossier-results li{grid-template-columns:1fr auto;gap:4px}.dossier-results li b{grid-column:1}.dossier-results li strong{grid-column:2;grid-row:1}.dossier-results li em{grid-column:2;grid-row:2;text-align:right}}
+
 </style></head>
 <body><main class="wrap">
 <header class="top">
@@ -210,23 +228,52 @@ function timeLabel(value){return new Intl.DateTimeFormat('fr-FR',{hour:'2-digit'
 function filtered(){return all.filter(m=>(sport==='all'||m.sport===sport)&&(status==='all'||m.status===status)).sort((a,b)=>Date.parse(a.date)-Date.parse(b.date));}
 function matchCard(m,i){return '<article class="match '+(priorityScore(m)>=4?'priority':'')+'"><div class="matchtop">'+competitionMarkup(m)+'<span>'+(priorityScore(m)>=4?'<b class="prioritytag">★ À ANALYSER D’ABORD</b>':'')+' <span class="statuslabel">'+esc(({upcoming:'À venir',live:'En direct',finished:'Terminée'})[m.status]||'Statut inconnu')+'</span></span></div><div class="teams">'+teamMarkup(m.home,m.home_country,m.home_flag,'home')+'<div class="vs">VS</div>'+teamMarkup(m.away,m.away_country,m.away_flag,'away')+'</div><div class="matchmeta"><span>📍 '+esc(m.venue||'Lieu non communiqué')+'</span><span>🌍 '+esc([m.home_country,m.away_country].filter(Boolean).join(' · ')||'Pays à confirmer')+'</span><span>Source : '+esc(m.source||'non précisée')+'</span></div><div class="matchbottom"><span class="matchtime">🕒 '+esc(timeLabel(m.date))+'</span><button class="details" data-detail="'+i+'">Voir l’analyse ↗</button></div></article>';}
 function renderAnalysisShelf(base){
- const enriched=base.filter(m=>(m.recent_results||[]).some(t=>(t.results||[]).length)||m.statistics);
+ const now=Date.now(),limit=now+7*86400000;
+ const upcoming=base.filter(m=>Number.isFinite(Date.parse(m.date))&&Date.parse(m.date)>=now&&Date.parse(m.date)<=limit)
+  .sort((a,b)=>Date.parse(a.date)-Date.parse(b.date));
  const shelf=$('analysisCards');
- if(!enriched.length){shelf.innerHTML='<div class="empty"><strong>Aucun dossier enrichi dans cette sélection</strong><p>Les rencontres restent au calendrier ; leurs analyses apparaîtront après collecte de résultats vérifiés.</p></div>';return;}
- const cards=enriched.slice(0,8).map(m=>{
-  const teams=Array.isArray(m.recent_results)?m.recent_results:[];
-  const home=teams.find(t=>t.team===m.home)||teams[0];
-  const away=teams.find(t=>t.team===m.away)||teams[1];
-  const hs=home?.summary||m.statistics?.home||{};
-  const as=away?.summary||m.statistics?.away||{};
-  const count=t=>(t?.results||[]).length;
-  const form=s=>s?.form?esc(s.form):'Données non collectées';
-  const vnd=s=>[s?.wins??'—',s?.draws??'—',s?.losses??'—'].join(' / ');
-  const metrics=s=>s?.sample_size?('Moy. buts '+(s.average_goals_for??'—')+' · encaissés '+(s.average_goals_against??'—')+' · victoire '+(s.win_rate??'—')+'% · +2,5 buts '+(s.over_2_5_rate??'—')+'% · BTTS '+(s.both_teams_scored_rate??'—')+'%'):'Statistiques en attente';
-  const idx=base.indexOf(m);
-  return '<article class="analysis-card"><div class="analysis-card-top"><span>'+esc(m.competition||m.sport)+'</span><b>'+esc(timeLabel(m.date))+'</b></div><h4>'+esc(m.home)+' <span>VS</span> '+esc(m.away)+'</h4><div class="analysis-form"><div><small>'+esc(m.home)+' · '+count(home)+' résultats</small><strong>'+form(hs)+'</strong><span>V/N/D : '+vnd(hs)+'</span><small>'+metrics(hs)+'</small></div><div><small>'+esc(m.away)+' · '+count(away)+' résultats</small><strong>'+form(as)+'</strong><span>V/N/D : '+vnd(as)+'</span><small>'+metrics(as)+'</small></div></div><div class="analysis-card-bottom"><span class="analysis-status">● '+(count(home)&&count(away)?'Deux équipes documentées':'Données partielles')+'</span><button class="details" data-analysis-detail="'+idx+'">Ouvrir le dossier ↗</button></div></article>';
- }).join('');
- shelf.innerHTML=cards+(enriched.length>8?'<a class="analysis-more" href="#matches">Voir les '+enriched.length+' dossiers enrichis dans le calendrier ↓</a>':'');
+ if(!upcoming.length){shelf.innerHTML='<div class="empty"><strong>Aucune rencontre dans les 7 prochains jours</strong><p>Les dossiers apparaîtront ici dès que le calendrier sera actualisé.</p></div>';return;}
+ const pct=v=>Number.isFinite(Number(v))?Number(v)+'%':'—';
+ const num=v=>Number.isFinite(Number(v))?Number(v):'—';
+ const resultLabel=v=>v==='W'?'Victoire':v==='D'?'Nul':v==='L'?'Défaite':'—';
+ const resultColor=v=>v==='W'?'win':v==='D'?'draw':v==='L'?'loss':'';
+ const teamPanel=(team,summaryFallback)=>{
+  const results=Array.isArray(team?.results)?team.results:[];
+  const summary=team?.summary||summaryFallback||{};
+  const last5=results.slice(0,5);
+  const split=summary.venue_split||{};
+  const homeSplit=split.home||{},awaySplit=split.away||{};
+  const rows=last5.length?last5.map(r=>'<li><span>'+esc(fmt(r.date))+'</span><b>'+esc(r.opponent||'Adversaire')+'</b><strong>'+num(r.goals_for)+' – '+num(r.goals_against)+'</strong><em class="'+resultColor(r.result)+'">'+resultLabel(r.result)+'</em></li>').join(''):'<li class="no-evidence">Aucun résultat récent vérifié</li>';
+  const hasSummary=Number(summary.sample_size)>0;
+  const metrics=hasSummary?
+   '<div class="dossier-metrics"><div><small>Victoires</small><b>'+pct(summary.win_rate)+'</b></div><div><small>Buts marqués / match</small><b>'+num(summary.average_goals_for)+'</b></div><div><small>Buts encaissés / match</small><b>'+num(summary.average_goals_against)+'</b></div><div><small>Matchs sans encaisser</small><b>'+pct(summary.clean_sheet_rate)+'</b></div><div><small>Les 2 équipes marquent</small><b>'+pct(summary.both_teams_scored_rate)+'</b></div><div><small>Plus de 2,5 buts</small><b>'+pct(summary.over_2_5_rate)+'</b></div></div>'+
+   '<div class="dossier-split"><span>Domicile : '+num(homeSplit.sample_size)+' matchs · '+pct(homeSplit.win_rate)+' victoires</span><span>Extérieur : '+num(awaySplit.sample_size)+' matchs · '+pct(awaySplit.win_rate)+' victoires</span></div>'
+   :'<p class="dossier-missing">Statistiques de saison et tendances : collecte en attente.</p>';
+  const form=summary.form||'—';
+  const record=hasSummary?[num(summary.wins)+' V · '+num(summary.draws)+' N · '+num(summary.losses)+' D'].join(''):'Bilan V/N/D indisponible';
+  return '<section class="dossier-team"><div class="dossier-team-head"><strong>'+esc(team?.team||'Équipe')+'</strong><span>'+results.length+' résultats collectés</span></div><div class="dossier-form"><b>'+esc(form)+'</b><span>'+record+'</span><span>5 derniers : '+esc(summary.last5?.form||last5.map(r=>r.result||'—').join(' ')||'—')+'</span></div>'+metrics+'<details class="dossier-results" '+(last5.length?'':'')+'><summary>Voir les '+results.length+' résultats récents</summary><ul>'+rows+(results.length>5?results.slice(5,10).map(r=>'<li><span>'+esc(fmt(r.date))+'</span><b>'+esc(r.opponent||'Adversaire')+'</b><strong>'+num(r.goals_for)+' – '+num(r.goals_against)+'</strong><em class="'+resultColor(r.result)+'">'+resultLabel(r.result)+'</em></li>').join(''):'')+'</ul></details></section>';
+ };
+ const grouped=new Map();
+ for(const m of upcoming){const key=dayKey(m.date);if(!grouped.has(key))grouped.set(key,[]);grouped.get(key).push(m);}
+ let html='',documented=0;
+ for(const [key,items] of grouped){
+  html+='<div class="dossier-day"><div class="dossier-day-title"><strong>'+esc(dayTitle(key))+'</strong><span>'+items.length+' rencontre'+(items.length>1?'s':'')+'</span></div>';
+  for(const m of items){
+   const teams=Array.isArray(m.recent_results)?m.recent_results:[];
+   const home=teams.find(t=>t.team===m.home)||teams[0]||null;
+   const away=teams.find(t=>t.team===m.away)||teams[1]||null;
+   const homeStats=m.statistics?.home||{},awayStats=m.statistics?.away||{};
+   const hCount=(home?.results||[]).length,aCount=(away?.results||[]).length;
+   const covered=(hCount>0?1:0)+(aCount>0?1:0);
+   if(covered===2)documented++;
+   const status=covered===2?'Deux équipes documentées':covered===1?'Dossier partiel':'Collecte en attente';
+   const idx=base.indexOf(m);
+   html+='<article class="analysis-card dossier-card"><div class="analysis-card-top"><span>'+esc(m.competition||m.sport)+'</span><b>'+esc(fmt(m.date))+' · '+esc(timeLabel(m.date))+'</b></div><h4>'+esc(m.home)+' <span>VS</span> '+esc(m.away)+'</h4><div class="dossier-status '+(covered===2?'complete':covered===1?'partial':'pending')+'">'+status+' · '+covered+'/2 équipes</div><div class="dossier-teams">'+teamPanel(home,homeStats)+teamPanel(away,awayStats)+'</div><div class="dossier-footer"><span>Source des résultats : '+esc(m.statistics?.source||home?.results?.[0]?.source||'non communiquée')+'</span><button class="details" data-analysis-detail="'+idx+'">Ouvrir le diagnostic complet ↗</button></div></article>';
+  }
+  html+='</div>';
+ }
+ shelf.innerHTML='<div class="dossier-overview"><strong>'+upcoming.length+' dossiers à suivre</strong><span>'+documented+' avec résultats récents pour les deux équipes</span><small>Classement par prochain coup d’envoi · fenêtre de 7 jours · données sourcées uniquement</small></div>'+html;
+ shelf.querySelectorAll('[data-analysis-detail]').forEach(b=>b.addEventListener('click',()=>detail(base[+b.dataset.analysisDetail])));
 }
 function render(){const base=filtered(),days=[...new Set(base.map(m=>dayKey(m.date)))];if(selectedDay!=='all'&&!days.includes(selectedDay))selectedDay='all';const list=selectedDay==='all'?base:base.filter(m=>dayKey(m.date)===selectedDay);$('received').textContent=all.length;$('shown').textContent=list.length;$('priorityCount').textContent=list.filter(m=>priorityScore(m)>=4).length;$('heading').textContent=({all:'Toutes les rencontres',football:'Football',basketball:'Basket',cricket:'Cricket',tennis:'Tennis'})[sport];
 $('calendarDays').innerHTML='<button class="daychip '+(selectedDay==='all'?'active':'')+'" data-day="all"><strong>Tous</strong><small>'+base.length+' matchs</small></button>'+days.map(key=>{const short=dayShort(key),count=base.filter(m=>dayKey(m.date)===key).length;return '<button class="daychip '+(selectedDay===key?'active':'')+'" data-day="'+key+'"><strong>'+esc(short.weekday)+'</strong><small>'+esc(short.date)+' · '+count+'</small></button>';}).join('');
