@@ -30,6 +30,22 @@ const matches = Array.isArray(matchesData.matches) ? matchesData.matches : [];
 const healthSummary = health.summary || {};
 const sportCounts = health.sport_counts || {};
 const missingSports = ["football", "basketball", "tennis", "cricket"].filter(sport => !Number(sportCounts[sport] || 0));
+const sportCollectionDiagnostics = {
+  additional_competitions_checked: Array.isArray(matchesData.additional_competitions_checked) ? matchesData.additional_competitions_checked : [],
+  additional_sport_diagnostics: matchesData.additional_sport_diagnostics || {},
+  cricket_series_checked: Number(matchesData.cricket_series_checked || 0),
+  cricket_fixtures_collected: Number(matchesData.cricket_fixtures_collected || 0)
+};
+const missingSportDetails = missingSports.map(sport => {
+  if (sport !== "tennis") return sport + " : aucune rencontre source dans le cycle.";
+  const tours = ["atp", "wta"].map(tour => {
+    const d = sportCollectionDiagnostics.additional_sport_diagnostics[tour] || {};
+    return tour.toUpperCase() + " : " + Number(d.fixtures_accepted || 0) + " retenue(s), " +
+      Number(d.rejected_outside_collection_window || 0) + " hors fenêtre, " +
+      Number(d.rejected_missing_id_or_players || 0) + " sans identifiants/joueurs.";
+  });
+  return "Tennis — contrôle ESPN effectué, aucune rencontre future exploitable : " + tours.join(" ");
+}).join(" | ");
 const activeSources = (registry.sources || []).filter(source => source.status === "active");
 const discoveredSources = registry.discovered_sources || [];
 const pendingSources = discoveredSources.filter(source => source.status === "discovered_pending_review");
@@ -53,7 +69,7 @@ const waitingQuotaSources = apiSources.filter(source => source.state === "waitin
 const orderCounts = orders.summary || {};
 const anomalyCount = Number(healthSummary.anomalies_detected || 0);
 const issues = [];
-if (missingSports.length) issues.push({ severity: "critical", code: "missing_sports", title: "Sports absents", detail: missingSports.join(", ") });
+if (missingSports.length) issues.push({ severity: "high", code: "missing_sports", title: "Couverture sportive à compléter", detail: missingSportDetails });
 if (anomalyCount) issues.push({ severity: "high", code: "data_anomalies", title: "Anomalies à vérifier", detail: anomalyCount + " anomalie(s) détectée(s)." });
 if (Number(healthSummary.top_source_share_percent || 0) >= 70) issues.push({ severity: "high", code: "source_concentration", title: "Source trop dominante", detail: healthSummary.top_source + " représente " + healthSummary.top_source_share_percent + "% des observations comptées." });
 if (pendingSources.length) issues.push({ severity: "normal", code: "pending_sources", title: "Sources découvertes à examiner", detail: pendingSources.length + " domaine(s) en attente de revue des conditions et de la couverture." });
@@ -92,7 +108,8 @@ const report = {
     source_observations: Number(healthSummary.source_observations_total || 0),
     source_observations_added_last_cycle: Number(healthSummary.source_observations_added || 0),
     anomalies_detected: anomalyCount, missing_sports: missingSports,
-    sport_counts: sportCounts, active_sources: activeSources.length,
+    sport_counts: sportCounts,
+    sport_collection_diagnostics: sportCollectionDiagnostics, active_sources: activeSources.length,
     candidate_sources: (registry.candidate_sources || []).length,
     discovered_sources_pending_review: pendingSources.length,
     top_source: healthSummary.top_source || "Non déterminée",
