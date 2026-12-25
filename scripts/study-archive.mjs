@@ -5,7 +5,7 @@ const nowIso = now.toISOString();
 const index = JSON.parse(await fs.readFile("data/archive/index.json", "utf8"));
 const years = Array.isArray(index.years) ? index.years : [];
 const normalize = value => String(value || "").normalize("NFKD").toLowerCase()
-  .replace(/[\\u0300-\\u036f]/g, "").replace(/[^a-z0-9]+/g, " ").trim();
+   .replace(/[^a-z0-9]+/g, " ").trim();
 const teams = new Map();
 const headToHead = new Map();
 const coverage = { archive_entries: 0, explicitly_finished: 0, verified_finished: 0,
@@ -13,7 +13,7 @@ const coverage = { archive_entries: 0, explicitly_finished: 0, verified_finished
 const sportCounts = {};
 const sourceCounts = {};
 const scorerCounts = {};
-const validUrl = value => typeof value === "string" && /^https?:\\/\\//i.test(value);
+const validUrl = value => { try { const url = new URL(value); return url.protocol === "http:" || url.protocol === "https:"; } catch { return false; } };
 const numeric = value => value !== null && value !== undefined && value !== "" && Number.isFinite(Number(value)) && Number(value) >= 0;
 function finalScore(match) {
   const results = Array.isArray(match.openligadb_results) ? match.openligadb_results : [];
