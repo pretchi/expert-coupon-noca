@@ -556,18 +556,17 @@ async function requestLocalAi(match){
  if(localAiBusy||!match)return;
  localAiBusy=true;button.disabled=true;output.textContent='';
  state.textContent='Analyse express en cours…';
- // Envoi minimal : identite du match + 3 derniers resultats par equipe.
+ // Envoi ultra-court : uniquement les équipes et 2 résultats récents chacune.
  const compactMatch={
   sport:match.sport||null,
   competition:match.competition||null,
-  date:match.date||null,
   home:match.home||null,
   away:match.away||null,
   recent_results:Array.isArray(match.recent_results)?match.recent_results.slice(0,2).map(team=>({
    team:team.team||team.name||null,
-   results:Array.isArray(team.results)?team.results.slice(0,3).map(item=>({
-    date:item.date||null,opponent:item.opponent||null,
-    result:item.result||null,goals_for:item.goals_for??null,
+   results:Array.isArray(team.results)?team.results.slice(0,2).map(item=>({
+    result:item.result||null,
+    goals_for:item.goals_for??null,
     goals_against:item.goals_against??null
    })): []
   })): []
