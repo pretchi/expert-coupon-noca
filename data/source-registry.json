@@ -54,27 +54,6 @@
       "publication_review": "Free API terms permit lookup for development/testing; confirm that the current public GitHub Pages website deployment is covered before treating this source as unrestricted public production data. App-store publication requires Premium/Business. Verify image-by-image third-party rights; do not use artwork with unknown licence."
     },
     {
-      "id": "sportscore-match-details",
-      "name": "SportScore",
-      "domain": "sportscore.com",
-      "role": [
-        "recent_results",
-        "team_form",
-        "head_to_head"
-      ],
-      "sports": [
-        "football",
-        "basketball",
-        "cricket",
-        "tennis"
-      ],
-      "mode": "not_used",
-      "status": "disabled",
-      "schedule": "none",
-      "api_key_required": false,
-      "publication_review": "Removed from the public site and data pipeline. Do not reactivate without a fresh terms-of-use and legal review for the intended jurisdiction."
-    },
-    {
       "id": "mediafootdz-fixtures",
       "name": "MediaFootDZ",
       "domain": "mediafootdz.dz",
@@ -613,6 +592,47 @@
       "request_policy": "Cache responses; stay below 5 requests per minute; stop on HTTP 401/403/429 and do not retry quota errors.",
       "publication_review": "Free account documentation lists basic teams, players and games for NBA, NFL, MLB and EPL. Advanced game/player statistics and many analytical endpoints are paid. Confirm public redistribution/display terms before publishing.",
       "admission": "Candidate only. Validate one free games endpoint per selected league and public reuse terms before activation. Exclude all odds and paid endpoints."
+    },
+    {
+      "id": "sportscore-public-api",
+      "name": "SportScore public sports API",
+      "domain": "sportscore.com",
+      "api": "https://sportscore.com/api/widget/",
+      "documentation": "https://sportscore.com/developers/",
+      "terms": "https://sportscore.com/developers/terms/",
+      "role": [
+        "fixtures",
+        "live_scores",
+        "recent_results",
+        "standings",
+        "top_scorers",
+        "player_statistics",
+        "match_details",
+        "team_fixtures"
+      ],
+      "sports": [
+        "football",
+        "basketball",
+        "cricket",
+        "tennis"
+      ],
+      "status": "candidate_derived_data_and_attribution_review",
+      "mode": "candidate_only_not_collected",
+      "api_key_required": false,
+      "free_tier": {
+        "price": 0,
+        "requests_per_24_hours_per_ip": 10000,
+        "signup_required": false,
+        "cache_seconds": 60
+      },
+      "attribution_required": {
+        "text": "Powered by SportScore",
+        "url": "https://sportscore.com/",
+        "placement": "Visible link on every page or screen that displays SportScore data"
+      },
+      "allowed_use": "Terms permit caching, combining data into derived dashboards/analytics and monetized applications when attribution is displayed.",
+      "restrictions": "Do not mirror/rehost raw API responses as a competing sports-data feed or redistribute bulk datasets. Use only selected normalized/derived match facts; retain source provenance and visible attribution. Do not treat as sole source of truth.",
+      "admission": "Before activation, verify a small live response for each supported sport, confirm the normalized GitHub calendar is a permitted derived use (not raw feed mirroring), add the visible attribution link to all relevant site surfaces, and validate freshness/coverage. No collector enabled yet."
     }
   ],
   "policies": {
