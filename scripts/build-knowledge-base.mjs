@@ -197,48 +197,6 @@ database.archive_research = {
 
 
 // Les résultats historiques sont intégrés exclusivement depuis le rapport contrôlé de study-archive.mjs.
-// Injecter les résultats historiques issus exclusivement de l'agent d'archives vérifiées.
-for (const [teamKey, profile] of Object.entries(archiveResearch.teams || {})) {
-  const team = database.teams[teamKey] || {
-    id: teamKey, name: profile.name || teamKey, aliases: [], sports: [], competitions: [],
-    first_seen: now, fixture_ids: []
-  };
-  team.archive_matches = Number(profile.archive_matches || 0);
-  team.archive_record = {
-    wins: Number(profile.wins || 0), draws: Number(profile.draws || 0), losses: Number(profile.losses || 0),
-    goals_for: Number(profile.goals_for || 0), goals_against: Number(profile.goals_against || 0),
-    average_goals_for: profile.average_goals_for ?? null,
-    average_goals_against: profile.average_goals_against ?? null,
-    form_last_5: profile.form_last_5 || ""
-  };
-  for (const sport of profile.sports || []) if (!team.sports.includes(sport)) team.sports.push(sport);
-  for (const competition of profile.competitions || []) if (!team.competitions.includes(competition)) team.competitions.push(competition);
-  database.teams[teamKey] = team;
-  for (const result of profile.last_results || []) {
-    let validSource = false;
-    try { const url = new URL(result.source_url || ""); validSource = (url.protocol === "http:" || url.protocol === "https:") && Number.isFinite(Date.parse(result.verified_at || "")); } catch {}
-    if (!validSource || !Number.isFinite(Date.parse(result.date || "")) ||
-        !Number.isFinite(Number(result.goals_for)) || !Number.isFinite(Number(result.goals_against))) continue;
-    const eventId = String(result.event_id || "");
-    const key = [teamKey, eventId, result.date].join("|");
-    const old = database.results[key] || {};
-    database.results[key] = {
-      ...old, ...result, id: key, event_id: eventId, team: profile.name || result.team,
-      side: result.venue || result.side || null, result: result.result || null,
-      archived: true, last_seen: now
-    };
-    addSource(result.source_url, { role: "verified_archived_results", sport: result.sport,
-      competition: result.competition, verified_at: result.verified_at });
-  }
-}
-database.archive_research = {
-  generated_at: archiveResearch.generated_at || null,
-  archive_generated_at: archiveResearch.archive?.generated_at || null,
-  coverage: archiveResearch.coverage || {},
-  sports: archiveResearch.sports || {},
-  source_counts: archiveResearch.source_counts || {},
-  policy: archiveResearch.policy || "Only source-verified finished results; unconfirmed records excluded."
-};
 for (const source of (sourceRegistry.discovered_sources || [])) {
   const urls = [...(source.example_urls || [])];
   if (!urls.length) continue;
@@ -291,7 +249,6 @@ database.stats = {
   verified_archived_results: Number(archiveResearch.coverage?.verified_finished || 0),
   external_national_team_results: (externalSports.team_results || []).length,
   external_cricket_matches: (externalSports.cricket_match_summaries || []).length,
-  verified_archived_results: Number(archiveResearch.coverage?.verified_finished || 0),
   archived_teams_profiled: Object.keys(archiveResearch.teams || {}).length
 };
 await fs.writeFile(databasePath, JSON.stringify(database, null, 2) + "\n");
