@@ -675,7 +675,7 @@ Lecture des archives annuelles :
 
 ### Audit de couverture multi-sports des archives
 
-- Les archives annuelles actuellement indexées contiennent 3 899 fiches football et 6 fiches cricket ; aucune fiche basketball n'est actuellement présente dans les fichiers annuels examinés.
+- Les archives annuelles actuellement indexées contiennent 3 917 fiches football et 6 fiches cricket ; aucune fiche basketball n'est actuellement présente dans les fichiers annuels examinés.
 - Les 6 fiches cricket sont au statut `unknown` / `past_result_unconfirmed`. Deux contiennent des scores d'innings partiels ou en cours, mais aucune ne porte une confirmation de fin exploitable. Elles ne doivent donc pas être intégrées aux bilans historiques comme résultats définitifs.
 - La mémoire historique vérifiée actuelle est donc essentiellement football. L'agent sait traiter les sports selon les champs disponibles, mais la couverture multi-sports dépend d'abord de l'archivage de rencontres terminées et confirmées pour basketball, cricket, tennis et les autres sports.
 - **Prochaine extension après stabilisation du pipeline :** enrichir les sources historiques multi-sports et leurs statuts de fin ; ne jamais convertir un score partiel de cricket ou un statut inconnu en résultat final.
