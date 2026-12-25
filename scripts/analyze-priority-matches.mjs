@@ -16,7 +16,7 @@ const priorityIds = new Set(priority.map(item => String(item.match_id)));
 const selected = matches.filter(match => priorityIds.has(String(match.id)) && match.sport === "football");
 const scheduleBase = "https://site.api.espn.com/apis/site/v2/sports/soccer";
 const leagueSlugs = new Map([
-  ["English Premier League","eng.1"],["English Championship","eng.2"],
+  ["English Premier League","eng.1"],["Premier League 2026/2027","eng.1"],["English Championship","eng.2"],
   ["Scottish Premiership","sco.1"],["German Bundesliga","ger.1"],
   ["Italian Serie A","ita.1"],["French Ligue 1","fra.1"],
   ["Spanish La Liga","esp.1"],["Dutch Eredivisie","ned.1"],
