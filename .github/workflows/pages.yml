@@ -16,7 +16,7 @@ on:
       - "data/basketball-simulation-lab.json"
       - ".github/workflows/pages.yml"
   workflow_run:
-    workflows: ["Collect sports fixtures", "Recurring sports agent coordination"]
+    workflows: ["Collect sports fixtures", "Recurring sports agent coordination", "Collect official team badges"]
     types: [completed]
     branches: [main]
   workflow_dispatch:
