@@ -936,3 +936,13 @@ Le second agent d'étude indexe maintenant séparément le catalogue de référe
 - Elle est actuellement cataloguée pour la recherche future ; elle ne modifie pas automatiquement les probabilités du simulateur.
 
 Le cycle de simulation du 18:42:30Z a aussi confirmé 43 rencontres avec au moins un historique d'équipe archivé et 15 confrontations directes vérifiées, sur 105 simulations produites parmi 112 candidates. La couverture de l'archive canonique de résultats reste football/OpenLigaDB ; les autres sports sont des références séparées en attendant leur validation et leur intégration adaptées.
+
+
+### Validation finale du raccordement historique — 25 décembre 2026, 18:44 UTC
+
+- **GitHub Actions :** le cycle complet de coordination a terminé avec succès, y compris validation de la mémoire d'archives, simulation indépendante, coordinateur central, rapport système et commit des résultats.
+- **Mémoire :** 3 923 archives lues ; 3 173 résultats confirmés ; 408 profils d'équipes ; 2 240 confrontations directes ; 36 compétitions indexées ; 500 buteurs indexés au maximum disponible ; 3 140 mi-temps et 3 028 rencontres avec événements de but.
+- **Banque de connaissances :** 3 173 résultats archivés vérifiés importés ; 408 profils d'équipes.
+- **Simulateur :** 105 simulations sur 112 rencontres considérées ; 7 sans historique suffisant ; mémoire d'archives fraîche et utilisée ; **43 rencontres simulées ont effectivement retenu au moins un résultat d'archive** dans leur échantillon.
+- **Règle de séparation :** la mémoire historique est disponible en interne et ne devient pas une donnée publique du site. Les probabilités restent indépendantes des cotes de bookmakers.
+- **Prochaine amélioration :** enrichir progressivement les archives multi-sports et les événements détaillés lorsque les sources les publient ; tennis reste absent du flux actuel. Ne jamais combler les lacunes par estimation non documentée.
