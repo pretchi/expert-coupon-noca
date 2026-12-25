@@ -105,7 +105,15 @@ const report = {
   },
   archive_research: {
     agent_id: "archive-research-agent", generated_at: archiveResearch.generated_at || null,
-    execution_mode: archiveResearch.execution_mode || "not_run", coverage: archiveResearch.coverage || {},
+    execution_mode: archiveResearch.execution_mode || "not_run",
+    coverage: {
+      ...(archiveResearch.coverage || {}),
+      teams_profiled: Object.keys(archiveResearch.teams || {}).length,
+      head_to_head_pairs: Object.keys(archiveResearch.head_to_head || {}).length,
+      competitions_indexed: Object.keys(archiveResearch.competitions || {}).length,
+      retrieval_entries: Array.isArray(archiveResearch.retrieval_index) ? archiveResearch.retrieval_index.length : 0,
+      scorers_indexed: Array.isArray(archiveResearch.scorers) ? archiveResearch.scorers.length : 0
+    },
     teams_profiled: Object.keys(archiveResearch.teams || {}).length,
     policy: "Only source-verified finished results feed historical analysis."
   },
