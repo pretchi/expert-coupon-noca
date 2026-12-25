@@ -127,7 +127,7 @@ try {
         for (const wicket of delivery.wickets || []) {
           wickets++;
           const credited = !["run out", "retired hurt", "obstructing the field"].includes(String(wicket.kind || "").toLowerCase());
-          if (credited && delivery bowler) bowlers[delivery.bowler].wickets++;
+          if (credited && delivery.bowler) bowlers[delivery.bowler].wickets++;
         }
       }
       const date = (info.dates || [])[0] || null;
