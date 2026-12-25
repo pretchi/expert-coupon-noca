@@ -51,7 +51,7 @@ for (const [index, league] of leagues.entries()) {
 }
 
 const unique = [...new Map(teams.map(team =>
-  [${team.sport}|${team.team_id || team.names[0]}|${team.logo}, team]
+  [`${team.sport}|${team.team_id || team.names[0]}|${team.logo}`, team]
 )).values()];
 if (!unique.length) throw new Error("Aucun blason officiel récupéré ; fichier précédent conservé.");
 
@@ -67,9 +67,9 @@ function normalizeName(value) {
 const byId = new Map();
 const byName = new Map();
 for (const team of unique) {
-  if (team.team_id) byId.set(${team.sport}|${team.team_id}, team);
+  if (team.team_id) byId.set(`${team.sport}|${team.team_id}`, team);
   for (const name of team.names) {
-    const key = ${team.sport}|${normalizeName(name)};
+    const key = `${team.sport}|${normalizeName(name)}`;
     if (!byName.has(key)) byName.set(key, team);
   }
 }
@@ -88,12 +88,12 @@ if (matchesDocument) {
     if (!["football", "basketball"].includes(sport)) continue;
     let changed = false;
     for (const side of ["home", "away"]) {
-      if (match[${side}_badge_url] || match[${side}_logo]) continue;
-      const id = match[${side}_team_id];
-      const found = (id ? byId.get(${sport}|${String(id)}) : null)
-        || byName.get(${sport}|${normalizeName(match[side])});
+      if (match[`${side}_badge_url`] || match[`${side}_logo`]) continue;
+      const id = match[`${side}_team_id`];
+      const found = (id ? byId.get(`${sport}|${String(id)}`) : null)
+        || byName.get(`${sport}|${normalizeName(match[side])}`);
       if (!found?.logo) continue;
-      match[${side}_badge_url] = found.logo;
+      match[`${side}_badge_url`] = found.logo;
       enrichedSides++;
       changed = true;
     }
@@ -121,4 +121,4 @@ await fs.writeFile("data/team-badges.json", JSON.stringify({
   teams: unique,
   errors
 }, null, 2) + "\n");
-console.log(${Blasons récupérés : ${unique.length} équipes ; rencontres enrichies : ${enrichedMatches} ; logos associés : ${enrichedSides} ; ligues consultées : ${leagues.length} ; erreurs : ${errors.length}});
+console.log(`Blasons récupérés : ${unique.length} équipes ; rencontres enrichies : ${enrichedMatches} ; logos associés : ${enrichedSides} ; ligues consultées : ${leagues.length} ; erreurs : ${errors.length}`);
