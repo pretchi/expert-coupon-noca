@@ -7,14 +7,14 @@ on:
       - "scripts/collect-team-badges.mjs"
       - ".github/workflows/team-badges.yml"
   schedule:
-    - cron: "37 */4 * * *"
+    - cron: "37 3 * * *"
   workflow_dispatch:
 
 permissions:
   contents: write
 
 concurrency:
-  group: expert-coupon-data-writers
+  group: expert-coupon-team-badge-catalogue
   cancel-in-progress: true
 
 jobs:
@@ -39,9 +39,9 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/team-badges.json data/matches.json
+          git add data/team-badges.json
           if git diff --cached --quiet; then
-            echo "Badge catalogue and match logos unchanged."
+            echo "Badge catalogue unchanged."
           else
             git commit -m "Refresh official team badge catalogue"
             git push origin HEAD:main
