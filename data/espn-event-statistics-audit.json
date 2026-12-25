@@ -1,21 +1,21 @@
 {
   "schema_version": 1,
-  "audited_at": "2026-12-25T20:12:23.795Z",
+  "audited_at": "2026-12-25T20:17:05.798Z",
   "purpose": "One-sample internal validation only; no odds, no prediction inputs, no public publication.",
   "provider": "ESPN public event summary",
   "status": "sample_received_with_statistics",
   "requests_made": 1,
   "sample": {
     "sport": "football",
-    "slug": "bel.1",
-    "event_id": "401878934",
-    "match_id": "espn-401878905",
-    "upcoming_match": "Racing Genk - Lommel SK",
-    "historical_team": "Lommel SK",
-    "historical_opponent": "Standard Liege",
-    "historical_competition": "Belgian Pro League",
-    "historical_date": "2026-11-22T18:15:00.000Z",
-    "source_url": "https://site.api.espn.com/apis/site/v2/sports/soccer/bel.1/summary?event=401878934"
+    "slug": "sco.1",
+    "event_id": "401878338",
+    "match_id": "espn-401878301",
+    "upcoming_match": "Dundee - St Mirren",
+    "historical_team": "St Mirren",
+    "historical_opponent": "Celtic",
+    "historical_competition": "Scottish Premiership",
+    "historical_date": "2026-11-21T15:00:00.000Z",
+    "source_url": "https://site.api.espn.com/apis/site/v2/sports/soccer/sco.1/summary?event=401878338"
   },
   "available_team_statistics": [
     "accuratePasses",
@@ -60,7 +60,7 @@
   "leader_player_count": 8,
   "leader_group_shapes": [
     {
-      "team": "Lommel SK",
+      "team": "Celtic",
       "categories": [
         {
           "name": "Total Shots",
@@ -81,7 +81,7 @@
       ]
     },
     {
-      "team": "Standard Liege",
+      "team": "St Mirren",
       "categories": [
         {
           "name": "Total Shots",
@@ -118,6 +118,7 @@
     "odds",
     "pickcenter",
     "rosters",
+    "seasonseries",
     "standings",
     "videos",
     "wallclockAvailable"
