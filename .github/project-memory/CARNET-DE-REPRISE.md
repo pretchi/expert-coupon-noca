@@ -570,3 +570,13 @@ L'audit du dépôt a montré que plusieurs anciennes notes mentionnaient des scr
 - Limite persistante : couverture d'archives observée uniquement en football et provenant d'OpenLigaDB ; les autres sports nécessitent leurs propres résultats archivés vérifiés.
 - Publication Pages : les fichiers internes restent exclus de l'artefact public ; le dépôt GitHub reste public.
 - Prochaine priorité : augmenter la couverture historique d'autres sports et vérifier les performances du simulateur sur des prédictions réglées, sans modifier automatiquement ses paramètres.
+
+
+### Audit de composition des archives par sport
+
+Lecture des archives annuelles :
+- 2026 : 2 905 fiches, dont 2 899 football et 6 cricket ; 2 268 statuts terminés confirmés et 637 résultats non confirmés.
+- 2025 : 976 fiches football ; 933 terminées et 43 non confirmées.
+- 2024 : 42 fiches football ; 21 terminées et 21 non confirmées.
+- L'agent d'étude a validé 3 173 scores historiques sourcés, actuellement tous football. Les 6 fiches cricket n'ont pas encore de résultat final réutilisable selon le contrat actuel.
+- **Décision qualité :** ne pas interpréter les scores football comme des scores d'autres sports. Ajouter ensuite des parseurs historiques propres à chaque sport (cricket, basket, tennis, etc.), avec champs, règles et sources adaptés ; tant qu'ils n'existent pas, les données restent en attente et n'alimentent pas les calculs.
