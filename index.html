@@ -411,57 +411,121 @@ body,.wrap,#matches,#analysisShelf,#analysisCards{overflow-anchor:none}
 </style>
 
 <style id="professional-modal-system">
-/* Fiche de rencontre — hiérarchie éditoriale mobile */
+/* EXPERT COUPON — modern match dossier */
 dialog#modal{
- display:block;width:min(900px,calc(100vw - 28px));max-width:900px;max-height:93dvh;
+ width:min(1040px,calc(100vw - 24px));max-width:1040px;max-height:95dvh;
  margin:auto;padding:0;overflow:auto;overscroll-behavior:contain;scrollbar-width:thin;
- color:var(--text);background:var(--bg);border:1px solid var(--line);
- border-radius:20px;box-shadow:0 28px 90px #000b
+ color:#17212b;background:#f3f5f7;border:1px solid #dce2e8;border-radius:22px;
+ box-shadow:0 32px 100px #02081770
 }
-dialog#modal::backdrop{background:#020711df;backdrop-filter:blur(6px)}
-dialog#modal .match-modal-head{position:sticky;top:0;z-index:20;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:13px 17px;background:#0c1a2b;border-bottom:1px solid var(--line)}
-dialog#modal .analysishead{display:flex;align-items:center;gap:10px;flex-wrap:wrap;min-width:0}
-dialog#modal .analysishead .eyebrow{font-size:10px;letter-spacing:.15em;color:var(--green);font-weight:900}
-dialog#modal .statepill{margin-left:0;border-color:#286b51;background:#09271f;color:#71efb5}
-dialog#modal .close{position:static;flex:none;margin:0;padding:8px 11px;border:1px solid var(--line);border-radius:10px;background:var(--panel2);color:var(--text);font-size:12px;font-weight:800}
-dialog#modal .match-overview{padding:20px 20px 16px;background:linear-gradient(145deg,#122b43,#0d1d30);border-bottom:1px solid var(--line)}
-dialog#modal>h3{margin:0 0 5px;font-size:clamp(23px,4vw,34px);line-height:1.12;letter-spacing:-.035em}
-dialog#modal>#modalSub{margin:0 0 15px;color:var(--muted);font-size:12px}
-dialog#modal>.match-overview>.detailgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:0 0 14px}
-dialog#modal .detailgrid>div{min-width:0;padding:10px 11px;border:1px solid var(--line);border-radius:11px;background:#0b1a2b}
-dialog#modal .detailgrid strong{display:block;font-size:14px;line-height:1.3;overflow-wrap:anywhere}
-dialog#modal .detailgrid small{display:block;margin-bottom:5px;color:var(--muted);font-size:9px;letter-spacing:.08em;text-transform:uppercase}
-dialog#modal>.predictionbox{min-width:0;margin:12px 16px;padding:15px;border:1px solid var(--line);border-radius:14px;background:var(--panel)}
-dialog#modal>.prediction-feature{margin:0;padding:17px;border-color:#2a7159;background:linear-gradient(140deg,#102e2a,#10243a)}
-dialog#modal>.predictionbox h4{display:flex;align-items:center;gap:9px;margin:0 0 12px;padding:0 0 9px;border-bottom:1px solid var(--line);color:var(--text);font-size:13px;font-weight:900;line-height:1.4}
-dialog#modal>.predictionbox h4:before{content:"";flex:none;width:4px;height:18px;border-radius:5px;background:var(--green)}
-dialog#modal .analysis-sections{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 12px;padding:0 4px 12px}
-dialog#modal .analysis-sections>.predictionbox{min-width:0;margin:12px 8px 0;padding:15px;border:1px solid var(--line);border-radius:14px;background:var(--panel)}
-dialog#modal .analysis-sections>.event-stats-section,
-dialog#modal .analysis-sections>#localAiBox,
-dialog#modal .analysis-sections>.sources-section{grid-column:1/-1}
-dialog#modal .analysisnote{padding:12px;border:1px solid var(--line);border-radius:10px;background:#091827;line-height:1.65}
-dialog#modal .marketlist{gap:8px}
-dialog#modal .market{padding:11px;border:1px solid var(--line);border-radius:10px;background:#0b1b2c}
-dialog#modal .market.featured{border-color:#32866d;background:linear-gradient(120deg,#10382f,#10243b)}
-dialog#modal .sourcegroup{padding:12px;border:1px solid var(--line);border-radius:10px;background:#091827}
-dialog#modal .predictionlinks{gap:8px}
-dialog#modal .predictionlinks a{padding:11px;border-radius:9px;background:#0b1d32}
-dialog#modal pre{white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.6}
-dialog#modal.inline-details{display:block;width:100%;max-width:none;max-height:none;margin:12px 0;padding:12px;border-radius:14px;box-shadow:none;background:var(--panel)}
+dialog#modal::backdrop{background:#07111dcc;backdrop-filter:blur(9px)}
+dialog#modal .dossier-shell{min-width:0;background:#f3f5f7}
+dialog#modal .dossier-toolbar{position:sticky;top:0;z-index:30;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 18px;background:#fff;border-bottom:1px solid #e6eaf0}
+dialog#modal .dossier-brand{display:flex;align-items:center;gap:10px;min-width:0}
+dialog#modal .dossier-mark{display:grid;place-items:center;width:32px;height:32px;border-radius:10px;background:#c8f36a;color:#14210c;font-size:16px;font-weight:1000}
+dialog#modal .dossier-brand strong{display:block;color:#111827;font-size:11px;letter-spacing:.12em}
+dialog#modal .dossier-brand small{display:block;margin-top:2px;color:#7b8794;font-size:10px}
+dialog#modal #analysisState{display:inline-flex;align-items:center;gap:6px;margin-left:4px;padding:6px 9px;border:1px solid #d8e8b6;border-radius:30px;background:#f4f9e9;color:#48651c;font-size:10px;font-weight:800}
+dialog#modal .close{flex:none;padding:8px 12px;border:1px solid #e1e6ec;border-radius:10px;background:#fff;color:#263241;font-size:12px;font-weight:800}
+dialog#modal .match-hero{position:relative;overflow:hidden;padding:24px 25px 21px;background:radial-gradient(ellipse at 50% -20%,#315348 0%,transparent 48%),linear-gradient(120deg,#101d2b,#142d2c 70%,#1e382b);color:#fff}
+dialog#modal .match-hero:after{content:"";position:absolute;right:-65px;bottom:-150px;width:310px;height:310px;border:1px solid #d4f77b24;border-radius:50%;box-shadow:0 0 0 28px #d4f77b0b,0 0 0 58px #d4f77b08;pointer-events:none}
+dialog#modal .match-hero-top{position:relative;z-index:1;display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:22px}
+dialog#modal .match-hero-top span{padding:6px 9px;border:1px solid #ffffff25;border-radius:7px;background:#ffffff0d;color:#d7e4df;font-size:10px;font-weight:800;letter-spacing:.07em;text-transform:uppercase}
+dialog#modal .match-hero-top span:first-child{border-color:#c8f36a55;background:#c8f36a18;color:#d8f89b}
+dialog#modal .match-versus{position:relative;z-index:1;display:grid;grid-template-columns:minmax(0,1fr) 112px minmax(0,1fr);align-items:center;gap:14px}
+dialog#modal .team-identity{display:flex;flex-direction:column;align-items:center;gap:9px;min-width:0;text-align:center}
+dialog#modal .team-badge{display:grid;place-items:center;width:70px;height:70px;border:1px solid #ffffff2b;border-radius:22px;background:linear-gradient(145deg,#ffffff24,#ffffff0b);box-shadow:inset 0 1px #ffffff20;color:#e2f5ad;font-size:22px;font-weight:950;letter-spacing:-.04em}
+dialog#modal .team-identity strong{max-width:100%;color:#fff;font-size:clamp(15px,2.4vw,21px);line-height:1.18;overflow-wrap:anywhere}
+dialog#modal .team-identity small{color:#a8b9b4;font-size:9px;font-weight:850;letter-spacing:.15em}
+dialog#modal .versus-center{display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center}
+dialog#modal .versus-center span{display:grid;place-items:center;width:42px;height:42px;border:1px solid #d6f58c55;border-radius:50%;background:#c8f36a;color:#182411;font-size:12px;font-weight:1000;box-shadow:0 0 28px #c8f36a25}
+dialog#modal .versus-center strong{color:#e7f0e8;font-size:11px;line-height:1.35}
+dialog#modal #modalSub{position:relative;z-index:1;margin:20px 0 0;color:#b9c8c2;font-size:11px;text-align:center}
+dialog#modal .match-info{margin:0;padding:15px 20px;background:#fff;border-bottom:1px solid #e7ebef}
+dialog#modal .match-info summary{display:flex;align-items:center;justify-content:space-between;gap:10px;cursor:pointer;list-style:none;color:#263241;font-size:12px;font-weight:850}
+dialog#modal .match-info summary::-webkit-details-marker{display:none}
+dialog#modal .match-info summary:after{content:"＋";display:grid;place-items:center;width:25px;height:25px;border-radius:8px;background:#f0f3f5;color:#42505d;font-size:16px}
+dialog#modal .match-info[open] summary:after{content:"−"}
+dialog#modal .detailgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:13px}
+dialog#modal .detailgrid>div{min-width:0;padding:10px 11px;border:1px solid #e8edf0;border-radius:10px;background:#f8fafb}
+dialog#modal .detailgrid small{display:block;margin-bottom:5px;color:#7b8794;font-size:9px;font-weight:800;letter-spacing:.07em;text-transform:uppercase}
+dialog#modal .detailgrid strong{display:block;color:#263241;font-size:12px;line-height:1.35;overflow-wrap:anywhere}
+dialog#modal .prediction-feature{margin:16px 18px 0;padding:17px;border:1px solid #dce5d0;border-radius:16px;background:#fff;box-shadow:0 5px 18px #14202b08}
+dialog#modal .prediction-feature>h4{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0 0 13px;color:#17212b;font-size:14px;font-weight:950}
+dialog#modal .prediction-feature>h4:after{content:"MODÈLE INDÉPENDANT";padding:5px 8px;border-radius:6px;background:#f1f8e5;color:#5a7429;font-size:8px;letter-spacing:.08em}
+dialog#modal .dossier-nav{position:sticky;top:57px;z-index:15;display:flex;gap:7px;overflow:auto;padding:11px 18px;background:#f3f5f7eF;border-bottom:1px solid #e2e7ec;scrollbar-width:none}
+dialog#modal .dossier-nav a{flex:none;padding:8px 11px;border:1px solid #dfe5e9;border-radius:9px;background:#fff;color:#536171;font-size:10px;font-weight:800;text-decoration:none;white-space:nowrap}
+dialog#modal .dossier-nav a:active{background:#eaf5d5;border-color:#b7d86a;color:#314b12}
+dialog#modal .dossier-body{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px;padding:3px 18px 20px}
+dialog#modal .predictionbox{min-width:0;margin:0;padding:16px;border:1px solid #e2e7eb;border-radius:15px;background:#fff;box-shadow:0 4px 16px #15202b08}
+dialog#modal .predictionbox h4{display:flex;align-items:center;gap:9px;margin:0 0 12px;padding:0 0 10px;border-bottom:1px solid #edf0f2;color:#1a2632;font-size:13px;font-weight:900;line-height:1.35}
+dialog#modal .predictionbox h4:before{content:"";width:5px;height:17px;flex:none;border-radius:8px;background:#b8e957}
+dialog#modal .dossier-body>.predictionbox:nth-child(5),dialog#modal .dossier-body>#localAiBox,dialog#modal .dossier-body>.sources-section{grid-column:1/-1}
+dialog#modal .hint,dialog#modal .prediction-note,dialog#modal .prediction-wait{color:#6b7785;font-size:11px;line-height:1.6}
+dialog#modal .prediction-panel{color:#24303b}
+dialog#modal .prediction-headline{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px}
+dialog#modal .prediction-headline h5{margin:0;color:#25313c;font-size:10px;font-weight:950;letter-spacing:.1em}
+dialog#modal .prediction-confidence{padding:5px 8px;border-radius:6px;background:#f1f7e7;color:#526d22;font-size:9px;font-weight:900}
+dialog#modal .prediction-lead{display:flex;flex-direction:column;gap:5px;margin:0 0 12px;padding:13px;border-radius:11px;background:#f4f8ed}
+dialog#modal .prediction-lead span,dialog#modal .prediction-lead small{color:#66734f;font-size:10px}
+dialog#modal .prediction-lead strong{color:#23351a;font-size:17px}
+dialog#modal .prediction-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:10px 0}
+dialog#modal .prediction-grid>div{padding:12px;border:1px solid #e7ecef;border-radius:11px;background:#f8fafb}
+dialog#modal .prediction-grid small{display:block;color:#778391;font-size:9px}
+dialog#modal .prediction-grid b{display:block;margin-top:4px;color:#18232e;font-size:22px;font-weight:950}
+dialog#modal .prediction-bar-row{display:grid;grid-template-columns:1fr auto;gap:5px 10px;margin:11px 0;color:#4d5a67;font-size:11px}
+dialog#modal .prediction-bar-row i{grid-column:1/-1;height:7px;border-radius:20px;background:#e9edf0;overflow:hidden}
+dialog#modal .prediction-bar-row em{display:block;height:100%;border-radius:20px;background:linear-gradient(90deg,#a9dc43,#d1f37a)}
+dialog#modal .prediction-form-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+dialog#modal .prediction-form-row{min-width:0;padding:12px;border:1px solid #e6ebee;border-radius:11px;background:#f9fafb}
+dialog#modal .prediction-form-row>strong{display:block;color:#1e2b36;font-size:12px}
+dialog#modal .prediction-form-row small{display:block;margin-top:5px;color:#6b7785;font-size:10px;line-height:1.5}
+dialog#modal .prediction-score-list{display:flex;flex-wrap:wrap;gap:5px;margin-top:7px}
+dialog#modal .prediction-score-chip{display:inline-flex;padding:5px 7px;border:1px solid #e4e9ed;border-radius:7px;background:#fff;color:#536170;font-size:9px}
+dialog#modal .analysisnote,dialog#modal .analysis-checklist{padding:12px;border:1px solid #e6ebee;border-radius:11px;background:#f8fafb;color:#354251;font-size:11px;line-height:1.65}
+dialog#modal .market{margin:8px 0;padding:12px;border:1px solid #e6ebee;border-radius:11px;background:#fafbfc}
+dialog#modal .market strong{display:block;color:#25313c;font-size:12px}
+dialog#modal .market small{display:block;margin-top:4px;color:#778391;font-size:10px}
+dialog#modal .market.featured{border-color:#d7e8b5;background:#f5faeb}
+dialog#modal .market-kicker{display:block;margin-bottom:6px;color:#6c853b;font-size:9px;font-weight:900;letter-spacing:.08em}
+dialog#modal .sourcegroup{margin:9px 0;padding:13px;border:1px solid #e6ebee;border-radius:11px;background:#fafbfc}
+dialog#modal .sourcegroup h4{margin:0 0 9px;color:#273441;font-size:11px}
+dialog#modal .predictionlinks{display:flex;flex-wrap:wrap;gap:7px}
+dialog#modal .predictionlinks a{padding:8px 10px;border:1px solid #e3e9ed;border-radius:8px;background:#fff;color:#3f6274;font-size:10px;text-decoration:none}
+dialog#modal .analysis-evidence-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+dialog#modal .analysis-evidence-item{padding:10px;border:1px solid #e6ebee;border-radius:9px;background:#fff}
+dialog#modal .analysis-evidence-item strong{display:block;color:#293541;font-size:11px}
+dialog#modal .analysis-evidence-item small{display:block;margin-top:4px;color:#7b8794;font-size:9px}
+dialog#modal .primary{border:0;border-radius:9px;background:#c8f36a;color:#1b2a0c;font-weight:900}
+dialog#modal .secondary{border:1px solid #dce4e9;border-radius:9px;background:#f7f9fa;color:#344252;font-weight:800}
+dialog#modal pre{white-space:pre-wrap;overflow-wrap:anywhere;color:#334155;font-size:11px;line-height:1.65}
+dialog#modal .dossier-foot{padding:12px 18px 18px;color:#7b8794;font-size:10px;line-height:1.5}
+dialog#modal.inline-details{display:block;position:relative;inset:auto;width:100%;max-width:none;max-height:none;margin:12px 0;padding:0;border-radius:15px;box-shadow:none}
+dialog#modal.inline-details .dossier-nav{position:static}
 @media(max-width:680px){
- dialog#modal{width:calc(100vw - 10px);max-height:95dvh;border-radius:16px}
- dialog#modal .match-modal-head{padding:10px 12px}
- dialog#modal .analysishead .eyebrow{font-size:9px}
- dialog#modal .match-overview{padding:15px 12px 12px}
- dialog#modal>h3{font-size:23px}
- dialog#modal>.match-overview>.detailgrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
- dialog#modal .detailgrid>div{padding:9px}
- dialog#modal>.predictionbox{margin:10px 10px;padding:13px}
- dialog#modal .analysis-sections{display:block;padding:0 0 10px}
- dialog#modal .analysis-sections>.predictionbox{margin:10px;padding:13px}
+ dialog#modal{width:calc(100vw - 8px);max-height:96dvh;border-radius:17px}
+ dialog#modal .dossier-toolbar{padding:10px 12px}
+ dialog#modal .dossier-brand small{display:none}
+ dialog#modal .match-hero{padding:18px 12px 16px}
+ dialog#modal .match-hero-top{margin-bottom:18px}
+ dialog#modal .match-versus{grid-template-columns:minmax(0,1fr) 54px minmax(0,1fr);gap:5px}
+ dialog#modal .team-badge{width:54px;height:54px;border-radius:17px;font-size:17px}
+ dialog#modal .team-identity strong{font-size:14px}
+ dialog#modal .versus-center span{width:34px;height:34px}
+ dialog#modal .versus-center strong{font-size:9px}
+ dialog#modal #modalSub{margin-top:15px}
+ dialog#modal .match-info{padding:12px}
+ dialog#modal .detailgrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+ dialog#modal .detailgrid>div{padding:8px}
+ dialog#modal .prediction-feature{margin:10px 10px 0;padding:13px}
+ dialog#modal .dossier-nav{top:52px;padding:9px 10px}
+ dialog#modal .dossier-body{display:block;padding:2px 10px 14px}
+ dialog#modal .dossier-body>.predictionbox{margin:9px 0;padding:13px}
+ dialog#modal .prediction-form-grid{grid-template-columns:1fr}
+ dialog#modal .analysis-evidence-grid{grid-template-columns:1fr}
+ dialog#modal .dossier-foot{padding:10px 12px 14px}
 }
-@media(prefers-reduced-motion:no-preference){dialog#modal[open]:not(.inline-details){animation:ecHomeModalIn .18s ease-out}@keyframes ecHomeModalIn{from{opacity:0;transform:translateY(9px)}to{opacity:1;transform:translateY(0)}}}
+@media(prefers-reduced-motion:no-preference){dialog#modal[open]:not(.inline-details){animation:ecDossierEnter .22s cubic-bezier(.2,.8,.2,1)}@keyframes ecDossierEnter{from{opacity:0;transform:translateY(14px) scale(.985)}to{opacity:1;transform:translateY(0) scale(1)}}}
 </style>
 </head>
 <body><main class="wrap">
@@ -506,27 +570,41 @@ dialog#modal.inline-details{display:block;width:100%;max-width:none;max-height:n
 <footer>EXPERT COUPON · Horaires Africa/Algiers · Données manquantes = aucune prédiction générée.<br><br>Football data provided by the <a href="https://www.football-data.org/" target="_blank" rel="noopener noreferrer">Football-Data.org API</a>. Références secondaires : <a href="https://sporting-events.org/data/" target="_blank" rel="noopener noreferrer">Sporting Events</a> · <a href="https://github.com/openfootball/football.json" target="_blank" rel="noopener noreferrer">OpenFootball (CC0)</a>.</footer>
 </main>
 <dialog id="modal" aria-labelledby="modalTitle">
-<header class="match-modal-head">
- <div class="analysishead"><span class="eyebrow">DOSSIER DE RENCONTRE</span><span class="statepill" id="analysisState">Vérification des données</span></div>
- <button class="details close" id="close" type="button">✕ Fermer</button>
-</header>
-<section class="match-overview" aria-label="Résumé de la rencontre">
- <h3 id="modalTitle">Analyse de la rencontre</h3>
- <p id="modalSub" class="hint"></p>
- <div class="detailgrid" id="detailgrid"></div>
- <section class="predictionbox prediction-feature"><h4>Pronostic et projection statistique</h4><div id="predictionPanel"></div></section>
-</section>
-<div class="analysis-sections">
- <section class="predictionbox"><h4>Diagnostic et décision</h4><div id="diagnostic" class="analysisnote"></div></section>
- <section class="predictionbox"><h4>Marchés à examiner</h4><p class="hint">Les marchés ne sont évalués que si l’historique nécessaire est disponible et vérifié.</p><div id="marketChoice"></div><div id="marketlist" class="marketlist"></div></section>
- <section class="predictionbox"><h4>Forme récente et comparaison</h4><p class="hint">Jusqu’à 10 rencontres terminées par équipe, avec séparation domicile/extérieur lorsque disponible.</p><div id="liveAnalysis" class="analysisnote">Chargement des données sportives…</div></section>
- <section class="predictionbox"><h4>Confrontations directes</h4><p class="hint">Historique confirmé par identifiant ; contexte descriptif, jamais injecté dans les probabilités.</p><div id="headToHeadPanel" class="analysisnote">Vérification des confrontations…</div></section>
- <section class="predictionbox event-stats-section"><h4>Statistiques détaillées et événements</h4><p class="hint">Tirs, tirs cadrés, corners, cartons, fautes, touches, coups francs, possession et buts par mi-temps, uniquement si vérifiés.</p><div id="eventStatsPanel" class="analysisnote"></div></section>
- <section class="predictionbox" id="localAiBox"><h4>Joueurs, buteurs et passeurs</h4><p class="hint">Joueurs identifiés, buts, passes décisives et minutes si la source fournit ces données.</p><div id="playerStatsPanel" class="analysisnote"><p class="hint">Chargement des données individuelles vérifiées…</p></div>
- <h4 style="margin-top:16px">Interprétation par IA locale</h4><p class="hint">L’IA reformule les données disponibles ; elle ne peut pas ajouter de statistiques.</p><button type="button" class="primary" id="instantDiagnostic">Afficher le diagnostic instantané</button><pre id="instantResult" style="white-space:pre-wrap;overflow-wrap:anywhere;font:inherit;margin:8px 0 0"></pre><div style="height:1px;background:var(--line);margin:14px 0"></div><button type="button" class="secondary" id="askLocalAi">Demander une analyse à l’IA locale</button><p class="hint" id="localAiStatus" aria-live="polite">IA locale en attente.</p><pre id="localAiResult" style="white-space:pre-wrap;overflow-wrap:anywhere;font:inherit;margin:8px 0 0"></pre></section>
- <section class="predictionbox sources-section"><h4>Sources et preuves</h4><p class="hint">Sources de calendrier, historiques et statistiques réellement utilisées.</p><div id="sourcegroups"></div></section>
+<div class="dossier-shell">
+ <header class="dossier-toolbar">
+  <div class="dossier-brand"><span class="dossier-mark">EC</span><div><strong>EXPERT COUPON</strong><small>DOSSIER D’ANALYSE SPORTIVE</small></div><span id="analysisState">Données à vérifier</span></div>
+  <button class="details close" id="close" type="button">✕ Fermer</button>
+ </header>
+ <section class="match-hero" aria-label="Affiche de la rencontre">
+  <div class="match-hero-top"><span id="matchSport">SPORT</span><span id="matchCompetition">Compétition</span></div>
+  <div class="match-versus">
+   <div class="team-identity"><span class="team-badge" id="homeBadge">DOM</span><strong id="homeName">Équipe domicile</strong><small>DOMICILE</small></div>
+   <div class="versus-center"><span>VS</span><strong id="matchKickoff">Coup d’envoi</strong></div>
+   <div class="team-identity"><span class="team-badge" id="awayBadge">EXT</span><strong id="awayName">Équipe extérieure</strong><small>EXTÉRIEUR</small></div>
+  </div>
+  <p id="modalSub" class="hint"></p>
+ </section>
+ <details class="match-info">
+  <summary>Informations complètes de la rencontre</summary>
+  <div class="detailgrid" id="detailgrid"></div>
+ </details>
+ <section class="prediction-feature"><h4>Projection et lecture statistique</h4><div id="predictionPanel"></div></section>
+ <nav class="dossier-nav" aria-label="Sections du dossier">
+  <a href="#diagnosticSection">Diagnostic</a><a href="#marketsSection">Marchés</a><a href="#formSection">Forme</a><a href="#h2hSection">Confrontations</a><a href="#eventSection">Statistiques</a><a href="#localAiBox">IA locale</a><a href="#sourcesSection">Sources</a>
+ </nav>
+ <div class="dossier-body">
+  <section class="predictionbox" id="diagnosticSection"><h4>Diagnostic et décision</h4><div id="diagnostic" class="analysisnote"></div></section>
+  <section class="predictionbox" id="marketsSection"><h4>Marchés à examiner</h4><p class="hint">Les marchés ne sont évalués que si l’historique nécessaire est disponible et vérifié.</p><div id="marketChoice"></div><div id="marketlist" class="marketlist"></div></section>
+  <section class="predictionbox" id="formSection"><h4>Forme récente et comparaison</h4><p class="hint">Résultats terminés, bilans et indicateurs par équipe lorsque les données sont disponibles.</p><div id="liveAnalysis" class="analysisnote">Chargement des données sportives…</div></section>
+  <section class="predictionbox" id="h2hSection"><h4>Confrontations directes</h4><p class="hint">Historique confirmé par identifiant ; contexte descriptif, jamais injecté dans les probabilités.</p><div id="headToHeadPanel" class="analysisnote">Vérification des confrontations…</div></section>
+  <section class="predictionbox" id="eventSection"><h4>Statistiques détaillées et événements</h4><p class="hint">Tirs, tirs cadrés, corners, cartons, fautes, touches, coups francs, possession et buts par mi-temps, uniquement si vérifiés.</p><div id="eventStatsPanel" class="analysisnote"></div></section>
+  <section class="predictionbox" id="localAiBox"><h4>Joueurs, buteurs et passeurs</h4><p class="hint">Joueurs identifiés, buts, passes décisives et minutes si la source fournit ces données.</p><div id="playerStatsPanel" class="analysisnote"><p class="hint">Chargement des données individuelles vérifiées…</p></div>
+   <h4 style="margin-top:16px">Interprétation par IA locale</h4><p class="hint">L’IA reformule les données disponibles ; elle ne peut pas ajouter de statistiques.</p><button type="button" class="primary" id="instantDiagnostic">Afficher le diagnostic instantané</button><pre id="instantResult"></pre><div class="dossier-divider"></div><button type="button" class="secondary" id="askLocalAi">Demander une analyse à l’IA locale</button><p class="hint" id="localAiStatus" aria-live="polite">IA locale en attente.</p><pre id="localAiResult"></pre>
+  </section>
+  <section class="predictionbox sources-section" id="sourcesSection"><h4>Sources et preuves</h4><p class="hint">Sources de calendrier, historiques et statistiques réellement utilisées.</p><div id="sourcegroups"></div></section>
+ </div>
+ <p class="dossier-foot">Données manquantes = non disponibles, jamais remplacées par des chiffres inventés. Les cotes des bookmakers ne dictent pas le diagnostic.</p>
 </div>
-<p class="hint" style="padding:0 18px 18px">Données manquantes = non disponibles, jamais remplacées par des chiffres inventés. Les cotes des bookmakers ne dictent pas le diagnostic.</p>
 </dialog><script>
 (()=>{'use strict';
 const API='./data/calendar.json';let all=[],sport='all',status='all',selectedDay='all',searchQuery='',homeWindowSignature='';let simulationByMatch=new Map(),simulationCoverage=null,basketballSimulationByMatch=new Map();
@@ -1029,6 +1107,14 @@ function detail(m,inlineCard=null){
  $('predictionPanel').innerHTML=predictionMarkup(m)+simulationMarkup(m);
  $('modalTitle').textContent=m.home+' — '+m.away;
  $('modalSub').textContent=(m.competition||m.sport)+' · '+fmt(m.date);
+ $('matchSport').textContent=String(m.sport||'SPORT').replace(/_/g,' ').toUpperCase();
+ $('matchCompetition').textContent=m.competition||'Compétition non communiquée';
+ $('homeName').textContent=m.home||'Équipe domicile';
+ $('awayName').textContent=m.away||'Équipe extérieure';
+ const initials=name=>String(name||'?').trim().split(/\\s+/).filter(Boolean).slice(0,2).map(part=>part.slice(0,1)).join('').toUpperCase();
+ $('homeBadge').textContent=initials(m.home);
+ $('awayBadge').textContent=initials(m.away);
+ $('matchKickoff').textContent=fmt(m.date);
  const basketball=m.sport==='basketball'?m.basketball_analysis:null;
  const hasStats=m.sport==='basketball'?!!(basketball?.home?.sample_size&&basketball?.away?.sample_size):!!((m.statistics&&typeof m.statistics==='object'&&Object.keys(m.statistics).length)||m.home_record||m.away_record);
  const hasForm=m.sport==='basketball'?!!(basketball?.home?.last5?.sample_size||basketball?.away?.last5?.sample_size):!!(m.home_form||m.away_form||m.recent_form);
