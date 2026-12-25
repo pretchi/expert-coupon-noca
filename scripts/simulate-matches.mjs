@@ -6,10 +6,15 @@ const readJson = async (path, fallback) => {
   try { return JSON.parse(await fs.readFile(path, "utf8")); }
   catch { return fallback; }
 };
-const [matchesData, knowledge] = await Promise.all([
+const [matchesData, knowledge, archiveStudy] = await Promise.all([
   readJson("data/matches.json", { matches: [] }),
-  readJson("data/match-knowledge.json", { fixtures: {}, results: {}, teams: {} })
+  readJson("data/match-knowledge.json", { fixtures: {}, results: {}, teams: {} }),
+  readJson("data/archive-study.json", { generated_at: null, reusable_knowledge: { team_profiles: [] } })
 ]);
+const archiveStudyAge = Date.now() - Date.parse(archiveStudy.generated_at || "");
+const archiveStudyFresh = Number.isFinite(archiveStudyAge) && archiveStudyAge >= 0 && archiveStudyAge <= 36 * 60 * 60 * 1000;
+const archiveProfiles = new Map((archiveStudyFresh ? archiveStudy.reusable_knowledge?.team_profiles || [] : [])
+  .map(profile => [String(profile.name || "").normalize("NFKD").toLowerCase().replace(/[\\u0300-\\u036f]/g, "").replace(/[^a-z0-9]+/g, " ").trim(), profile]));
 const now = new Date();
 const nowIso = now.toISOString();
 const normalize = value => String(value || "").normalize("NFKD").toLowerCase()
@@ -67,6 +72,8 @@ for (const fixture of candidates) {
 candidates.splice(0, candidates.length, ...uniqueFixtures.values());
 const predictions = [];
 const coverage = { football_fixtures_considered: candidates.length, simulated: 0, insufficient_history: 0,
+  archive_study_used: archiveStudyFresh, archive_study_generated_at: archiveStudyFresh ? archiveStudy.generated_at : null,
+  fixtures_with_archived_history: 0,
   fixtures_with_verified_head_to_head: candidates.filter(item => (item.head_to_head?.matches || []).length > 0).length,
   markets_predicted: ["1X2", "double_chance", "total_goals", "both_teams_to_score", "top_exact_scores"],
   markets_waiting_for_event_data: ["shots", "shots_on_target", "corners", "yellow_cards", "red_cards",
@@ -80,6 +87,9 @@ for (const fixture of candidates) {
     coverage.insufficient_history++;
     continue;
   }
+  const homeArchived = homeRows.filter(row => row.dataset === "confirmed_archive").length;
+  const awayArchived = awayRows.filter(row => row.dataset === "confirmed_archive").length;
+  if (homeArchived || awayArchived) coverage.fixtures_with_archived_history++;
   const homeAttack = venueRate(homeRows, "goals_for", "home", weightedMean(homeRows.map(x => Number(x.goals_for))));
   const homeDefence = venueRate(homeRows, "goals_against", "home", weightedMean(homeRows.map(x => Number(x.goals_against))));
   const awayAttack = venueRate(awayRows, "goals_for", "away", weightedMean(awayRows.map(x => Number(x.goals_for))));
@@ -136,6 +146,8 @@ for (const fixture of candidates) {
     },
     evidence: { home_recent_matches: homeRows.length, away_recent_matches: awayRows.length,
       minimum_sample: sample, source_urls: sourceUrls, source_count: sourceUrls.length, source_domain_count: sourceDomains.length,
+      home_confirmed_archive_sample: homeArchived, away_confirmed_archive_sample: awayArchived,
+      archive_study_generated_at: archiveStudyFresh ? archiveStudy.generated_at : null,
       latest_result_date: [...homeRows, ...awayRows].map(row => row.date).sort().at(-1) || null },
     confidence: sample >= 8 && sourceDomains.length >= 2 ? "moderate" : "limited",
     limitations: ["Probabilités exploratoires, non garanties et non encore validées par backtest walk-forward.",
