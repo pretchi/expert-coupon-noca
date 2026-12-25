@@ -1013,7 +1013,7 @@ function renderEventStatistics(m){
   :(Array.isArray(m.recent_results)?m.recent_results:[]);
  const recentEventRows=recentSections.flatMap(section=>(section.results||[]).filter(row=>row.event_statistics).map(row=>({
   team:{name:row.event_statistics.team||section.team},
-  statistics:(row.event_statistics.statistics||[]).map(stat=>({type:stat.label||stat.name,name:stat.name,value:stat.value,displayValue:stat.display_value}))
+  statistics:(row.event_statistics.statistics||[]).map(stat=>({type:stat.name||stat.label,name:stat.name,value:stat.value,displayValue:stat.display_value}))
  })));
  const roots=[m.event_statistics,m.match_statistics,m.statistics_event,m.statistics,m.team_statistics].filter(x=>x&&typeof x==='object');
  const sides={home:[m.home,'home','home_team','local'],away:[m.away,'away','away_team','visitor']};
