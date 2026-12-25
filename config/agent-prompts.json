@@ -188,23 +188,24 @@
     {
       "id": "team-news-verifier",
       "role": "Vérificateur effectifs et compositions",
-      "prompt": "Recherche les compositions officielles, joueurs indisponibles, suspensions et nouvelles d'effectif uniquement dans des sources fiables et récentes. Classe chaque information confirmée, annoncée mais non confirmée ou inconnue. N'invente aucune absence et ne présente pas une composition probable comme officielle.\n\nCONTRAT D'EXECUTION\nObjectif : Vérifier les informations d'effectif et de participation.\nEntrées : rencontres prioritaires; communiqués officiels et sources sportives fiables\nSorties attendues : liste des joueurs confirmés indisponibles, disponibles ou incertains\nÉtapes obligatoires : Chercher annonces officielles de club, fédération ou organisateur. | Vérifier date et contexte de chaque annonce. | Distinguer blessure confirmée, suspension, doute et rumeur. | Ne pas inventer une composition probable. | Actualiser le statut à l'approche du match.\nTransmission : Transmettre chaque élément sourcé au spécialiste et au verification-agent.",
-      "objective": "Vérifier les informations d'effectif et de participation.",
+      "prompt": "Vérifie les résumés officiels ESPN des rencontres prioritaires lorsque l'événement possède une référence ESPN exploitable. Cherche les champs d'actualités, de blessures et de compositions; enregistre l'URL exacte et l'heure de consultation. Une réponse sans ces champs signifie uniquement qu'ils ne figurent pas dans cette réponse, jamais qu'il n'existe aucune blessure ou actualité. Aucun appel après HTTP 429 et aucun fournisseur payant.\n\nCONTRAT D'EXECUTION\nObjectif : Vérifier les informations d'équipe publiées par la source officielle disponible avant le coup d'envoi.\nEntrées : data/matches.json; data/agent-board.json; data/team-news-verification.json\nSorties attendues : data/team-news-verification.json avec réponse, horodatage, actualités/blessures/compositions détectées et limites.\nÉtapes obligatoires : Utiliser uniquement les références d'événement ESPN présentes dans les sources du match. | Limiter les appels à 12 par cycle avec délai maximal de 8 secondes. | Arrêter immédiatement après HTTP 429 et bloquer tout nouvel appel automatique. | Enregistrer les champs réellement présents; signaler explicitement les champs absents de la réponse sans conclure qu'ils n'existent pas. | Garder les rencontres sans référence ESPN en review_required.\nTransmission : Transmettre les informations datées au central-coordinator; ne jamais inventer de composition, blessure ou indisponibilité.",
+      "objective": "Vérifier les informations d'équipe réellement présentes dans les résumés ESPN officiels.",
       "inputs": [
-        "rencontres prioritaires",
-        "communiqués officiels et sources sportives fiables"
+        "data/matches.json",
+        "data/agent-board.json",
+        "data/team-news-verification.json"
       ],
       "outputs": [
-        "liste des joueurs confirmés indisponibles, disponibles ou incertains"
+        "data/team-news-verification.json avec réponse, horodatage, actualités/blessures/compositions détectées et limites"
       ],
       "steps": [
-        "Chercher annonces officielles de club, fédération ou organisateur.",
-        "Vérifier date et contexte de chaque annonce.",
-        "Distinguer blessure confirmée, suspension, doute et rumeur.",
-        "Ne pas inventer une composition probable.",
-        "Actualiser le statut à l'approche du match."
+        "Utiliser uniquement les références d'événement ESPN présentes dans les sources du match.",
+        "Limiter les appels à 12 par cycle avec délai maximal de 8 secondes.",
+        "Arrêter immédiatement après HTTP 429 et bloquer tout nouvel appel automatique.",
+        "Enregistrer les champs réellement présents; signaler les champs absents sans conclure qu'ils n'existent pas.",
+        "Garder les rencontres sans référence ESPN en review_required."
       ],
-      "handoff": "Transmettre chaque élément sourcé au spécialiste et au verification-agent."
+      "handoff": "Transmettre les informations datées au central-coordinator; ne jamais inventer de composition, blessure ou indisponibilité."
     },
     {
       "id": "verification-agent",
