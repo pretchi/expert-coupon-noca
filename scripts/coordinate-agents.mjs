@@ -99,6 +99,7 @@ const externalSummary = {
   generated_at: externalSports.generated_at || null,
   national_team_results: (externalSports.team_results || []).length,
   cricket_ball_by_ball_matches: (externalSports.cricket_match_summaries || []).length,
+  nfl_weekly_player_stat_rows: (externalSports.nfl_player_stats || []).length,
   nflverse_status: externalSports.nfl_reference?.status || "not_loaded",
   sources: externalSports.sources || {}
 };
@@ -108,7 +109,7 @@ for (const agent of (promptCatalog.agents || [])) {
     "Banque commune disponible dans data/external-sports-knowledge.json et data/match-knowledge.json.external_sports. " +
     JSON.stringify(externalSummary) +
     " Règles : données historiques seulement; rapprocher équipe/sport/format/date avant usage; conserver licence, source et retrieved_at; ne jamais présenter comme composition ou statistique confirmée du match à venir. " +
-    "Cricsheet fournit des résumés dérivés des livraisons récentes; EloCross couvre uniquement les sélections nationales; nflverse est actuellement au stade de découverte de release."
+    "Cricsheet fournit des résumés dérivés des livraisons récentes; EloCross couvre uniquement les sélections nationales; nflverse fournit des statistiques hebdomadaires de joueurs NFL, par match."
   );
 }
 
