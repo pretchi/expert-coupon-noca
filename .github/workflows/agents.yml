@@ -75,6 +75,8 @@ jobs:
         run: node scripts/review-with-grok.mjs
       - name: Archive finished fixtures and expire stale live labels
         run: node scripts/archive.mjs
+      - name: Study and index verified historical archives
+        run: node scripts/archive-research-agent.mjs
       - name: Study read-only sports archives and build historical retrieval index
         run: node scripts/study-archive.mjs
       - name: Build the reusable sports knowledge base
