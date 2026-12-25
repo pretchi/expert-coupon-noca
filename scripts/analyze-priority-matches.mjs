@@ -216,16 +216,26 @@ const footballSummaryQueue = [...footballEventIds.entries()].slice(0, 120);
 let footballSummaryRateLimited = false;
 const canonicalStatAliases = {
   shots: ["totalshots", "shots"],
-  shots_on_target: ["shotsontarget", "shotsongoal", "shotsontargetontarget"],
+  shots_on_target: ["shotsontarget", "shotsongoal"],
+  shots_off_target: ["shotsofftarget", "shotsoffgoal"],
+  blocked_shots: ["blockedshots"],
   corners: ["woncorners", "cornerkicks", "corners"],
   fouls: ["foulscommitted", "fouls"],
   yellow_cards: ["yellowcards"],
   red_cards: ["redcards"],
   possession: ["possessionpct", "possession"],
   offsides: ["offsides"],
-  saves: ["saves"],
+  saves: ["saves", "goalkeepersaves"],
   completed_passes: ["completedpasses"],
-  pass_accuracy: ["passcompletion", "passcompletionpct", "passingaccuracy"]
+  total_passes: ["totalpasses", "passes"],
+  pass_accuracy: ["passcompletion", "passcompletionpct", "passingaccuracy"],
+  tackles: ["totaltackles", "tackles"],
+  interceptions: ["interceptions"],
+  clearances: ["totalclearance", "clearances"],
+  crosses: ["totalcrosses", "crosses"],
+  throw_ins: ["throwins"],
+  free_kicks: ["freekicks"],
+  penalties: ["penalties"]
 };
 const numericStat = value => {
   if (value === null || value === undefined || value === "") return null;
