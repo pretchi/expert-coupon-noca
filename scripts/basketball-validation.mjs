@@ -3,7 +3,7 @@ const normalize = value => String(value || "").normalize("NFKD").toLowerCase()
 
 const competitionSlugs = new Map([
   ["nba", "nba"],
-  ["ncaa mens basketball", "mens-college-basketball"]
+  ["ncaa men s basketball", "mens-college-basketball"]
 ]);
 
 export function isBasketballResultFromCompetition(row, expectedCompetition, expectedTeamName = null) {

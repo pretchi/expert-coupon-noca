@@ -238,7 +238,7 @@ const basketballSlugFromUrl = value =>
   String(value || "").match(/\/sports\/basketball\/(nba|mens-college-basketball)\//i)?.[1] || null;
 const basketballCompetitionSlugs = new Map([
   ["nba", "nba"],
-  ["ncaa mens basketball", "mens-college-basketball"]
+  ["ncaa men s basketball", "mens-college-basketball"]
 ]);
 // Discard legacy rows without a verifiable league path, or whose source league
 // contradicts the competition of the fixture for which the row was retrieved.
