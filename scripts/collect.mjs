@@ -666,7 +666,7 @@ if (!teamBadgeCache.teams.length || !Number.isFinite(badgeCacheAge) || badgeCach
       )).values()],
       errors: badgeErrors
     };
-    await fs.writeFile(teamBadgeCachePath, JSON.stringify(teamBadgeCache, null, 2) + "\\n");
+    await fs.writeFile(teamBadgeCachePath, JSON.stringify(teamBadgeCache, null, 2) + "\n");
   } else if (badgeErrors.length) {
     console.warn("No new ESPN team badges collected; preserving previous cache.");
   }
