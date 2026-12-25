@@ -478,7 +478,7 @@ function competitionMarkup(m){
  const info=competitionInfo(m);
  return '<span class="competition">'+(info.flag?'<span class="competition-flag" title="'+esc(info.country)+'">'+info.flag+'</span>':'')+'<span class="competition-name">'+esc(m.competition||m.sport)+'</span></span>';
 }
-function valid(m){return m&&typeof m.home==='string'&&typeof m.away==='string'&&m.home.trim()&&m.away.trim()&&['football','basketball','cricket','tennis'].includes(m.sport)&&m.date&&Number.isFinite(Date.parse(m.date));}
+function valid(m){const hasSource=Boolean(/^https?:\\/\\//i.test(m?.source_url||'')||(Array.isArray(m?.source_records)&&m.source_records.some(x=>/^https?:\\/\\//i.test(x?.source_url||x?.url||''))));return m&&hasSource&&typeof m.home==='string'&&typeof m.away==='string'&&m.home.trim()&&m.away.trim()&&['football','basketball','cricket','tennis'].includes(m.sport)&&m.date&&Number.isFinite(Date.parse(m.date));}
 function priorityScore(m){
  const now=Date.now(),kick=Date.parse(m.date),hours=(kick-now)/3600000;
  if(m.status!=='upcoming'||!Number.isFinite(kick)||hours<0)return 0;
