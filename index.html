@@ -224,7 +224,25 @@ body:before{
 #modal.inline-details .predictionbox{margin-top:12px}
 #modal.inline-details .detailgrid{grid-template-columns:repeat(2,minmax(0,1fr))}
 @media(max-width:650px){#modal.inline-details[open]{padding:12px}#modal.inline-details .detailgrid{grid-template-columns:1fr}}
-\n/* Réorganisation accueil : priorité aux rencontres, interface compacte et lisible */\n.hero-premium{min-height:clamp(220px,25vw,300px);padding:clamp(22px,3.5vw,42px);margin-bottom:14px}.hero-copy{width:min(590px,72%)}.hero-copy h2{font-size:clamp(32px,4.5vw,58px);margin:10px 0;line-height:.98}.hero-copy p{max-width:520px}.hero-foot{bottom:10px}.workspace-nav{grid-template-columns:repeat(3,minmax(0,1fr));margin-bottom:14px}.workspace-nav a{padding:9px 11px}.workspace-kicker{margin-top:13px}.stats{margin:12px 0 18px}.sectionhead{margin:20px 0 10px}.analysis-shelf{margin-top:28px;padding-top:18px;border-top:1px solid #1d3554}@media(max-width:650px){.hero-premium{min-height:245px;padding:20px 16px 42px}.hero-copy{width:100%}.hero-copy h2{font-size:clamp(32px,8vw,45px);margin:9px 0}.hero-artwork{left:30%;opacity:.35}.hero-sidecard{display:none}.hero-foot{left:16px;right:16px}.workspace-nav{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}.workspace-nav a{justify-content:center;gap:5px;padding:8px 5px;font-size:10px}.workspace-nav b{width:22px;height:22px}.analysis-shelf{margin-top:22px}}
+\n/* Rubrique Analyse : uniquement les matchs réellement simulés ou analysés */
+.analysis-shelf-grid.analysis-square-grid{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:10px!important;width:100%!important}
+.analysis-tile{aspect-ratio:1/1!important;min-width:0!important;width:100%!important;display:flex!important;flex-direction:column!important;justify-content:space-between!important;gap:8px!important;padding:12px!important;text-align:left!important;border:1px solid #285078!important;border-radius:15px!important;background:linear-gradient(150deg,#102944,#071629)!important;color:var(--text)!important;white-space:normal!important;overflow:hidden!important}
+.analysis-tile:active{transform:scale(.98)}
+.analysis-tile-top{display:flex;flex-direction:column;gap:5px;min-width:0;color:#a9c1dc;font-size:10px;line-height:1.35}
+.analysis-tile-top span{font-weight:850;color:#f4c64f;overflow-wrap:anywhere}
+.analysis-tile-top b{font-size:10px;color:#9eb4cf}
+.analysis-tile-teams{display:grid;gap:5px;min-width:0;text-align:center}
+.analysis-tile-teams strong{font-size:clamp(12px,1.2vw,15px);line-height:1.2;overflow-wrap:anywhere}
+.analysis-tile-teams i{font-size:9px;font-style:normal;color:#7fa0c3;font-weight:900;letter-spacing:.18em}
+.analysis-tile-signal{display:block;padding:7px 6px;border:1px solid #286b5c;border-radius:9px;background:#0b302b;color:#8ff0c4;font-size:10px;font-weight:850;line-height:1.35;overflow-wrap:anywhere}
+.analysis-tile-bottom{display:flex;flex-direction:column;gap:4px;border-top:1px solid #203d5c;padding-top:7px;min-width:0}
+.analysis-tile-bottom span{font-size:10px;color:#ffd27a;font-weight:800;overflow-wrap:anywhere}
+.analysis-tile-bottom small{font-size:9px;color:#9eb4cf;overflow-wrap:anywhere}
+.analysis-empty{grid-column:1/-1}
+@media(max-width:900px){.analysis-shelf-grid.analysis-square-grid{grid-template-columns:repeat(3,minmax(0,1fr))!important}}
+@media(max-width:650px){.analysis-shelf-grid.analysis-square-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:8px!important}.analysis-tile{padding:10px!important;border-radius:12px!important}.analysis-tile-teams strong{font-size:12px}.analysis-tile-signal{font-size:9px;padding:6px 5px}.analysis-tile-top,.analysis-tile-top b{font-size:9px}}
+@media(max-width:340px){.analysis-tile{padding:8px!important}.analysis-tile-teams strong{font-size:11px}}
+/* Réorganisation accueil : priorité aux rencontres, interface compacte et lisible */\n.hero-premium{min-height:clamp(220px,25vw,300px);padding:clamp(22px,3.5vw,42px);margin-bottom:14px}.hero-copy{width:min(590px,72%)}.hero-copy h2{font-size:clamp(32px,4.5vw,58px);margin:10px 0;line-height:.98}.hero-copy p{max-width:520px}.hero-foot{bottom:10px}.workspace-nav{grid-template-columns:repeat(3,minmax(0,1fr));margin-bottom:14px}.workspace-nav a{padding:9px 11px}.workspace-kicker{margin-top:13px}.stats{margin:12px 0 18px}.sectionhead{margin:20px 0 10px}.analysis-shelf{margin-top:28px;padding-top:18px;border-top:1px solid #1d3554}@media(max-width:650px){.hero-premium{min-height:245px;padding:20px 16px 42px}.hero-copy{width:100%}.hero-copy h2{font-size:clamp(32px,8vw,45px);margin:9px 0}.hero-artwork{left:30%;opacity:.35}.hero-sidecard{display:none}.hero-foot{left:16px;right:16px}.workspace-nav{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}.workspace-nav a{justify-content:center;gap:5px;padding:8px 5px;font-size:10px}.workspace-nav b{width:22px;height:22px}.analysis-shelf{margin-top:22px}}
 
 /* Rubrique analyses : carrés tactiles, une carte = un dossier complet */
 .analysis-shelf-grid{display:block}
@@ -524,45 +542,58 @@ function matchPredictionPreview(m){
 function renderAnalysisShelf(base){
  const shelf=$('analysisCards');
  if(!shelf)return;
- const analyzed=base.filter(m=>{
-  if(m.status!=='upcoming'||!Number.isFinite(Date.parse(m.date))||Date.parse(m.date)<Date.now())return false;
-  if(m.sport==='football')return simulationByMatch.has(String(m.id));
-  if(m.sport==='basketball'){
-   const ba=m.basketball_analysis||{},sample=ba.sample||{};
-   return ba.status==='available'&&!!ba.projection&&Number(sample.home)>0&&Number(sample.away)>0;
-  }
-  return m.analysis?.status==='available'&&m.analysis?.verified===true;
+ const now=Date.now();
+ const analyzed=(base||[]).filter(m=>{
+  if(!m||!['upcoming','live'].includes(m.status)||!Number.isFinite(Date.parse(m.date))||Date.parse(m.date)<now)return false;
+  const independent=simulationByMatch.get(String(m.id));
+  const footballReady=m.sport==='football'&&(!!independent||m.prediction?.status==='available');
+  const basketballReady=m.sport==='basketball'&&m.basketball_analysis?.status==='available'&&!!m.basketball_analysis?.projection;
+  const otherReady=m.analysis_status==='available'||m.analysis?.status==='available'||m.sport_analysis?.status==='available';
+  return footballReady||basketballReady||otherReady;
  }).sort((a,b)=>Date.parse(a.date)-Date.parse(b.date));
  if(!analyzed.length){
-  shelf.innerHTML='<div class="empty"><strong>Aucune rencontre analysée actuellement</strong><p>Les matchs qui disposent d’une analyse statistique réellement calculée apparaîtront ici. Les simples affiches restent dans le calendrier.</p></div>';
+  shelf.classList.add('analysis-square-grid');
+  shelf.innerHTML='<div class="empty analysis-empty"><strong>Aucune rencontre analysée pour le moment</strong><p>Cette rubrique affichera uniquement les matchs ayant reçu une analyse statistique réelle. Les rencontres simplement programmées restent dans le calendrier.</p></div>';
+  const count=$('analysisCount');if(count)count.textContent='0';
   return;
  }
- const dayGroups=new Map();
- for(const match of analyzed){
-  const key=dayKey(match.date);
-  if(!dayGroups.has(key))dayGroups.set(key,[]);
-  dayGroups.get(key).push(match);
- }
- shelf.innerHTML='<div class="dossier-overview"><strong>'+analyzed.length+' RENCONTRE'+(analyzed.length>1?'S':'')+' ANALYSÉE'+(analyzed.length>1?'S':'')+'</strong><span>Les matchs sans analyse calculée sont exclus de cette rubrique.</span><small>Classés par date et heure d’Algérie · un clic ouvre le dossier détaillé.</small></div>'+[...dayGroups.entries()].map(([key,items])=>'<section class="analysis-day"><div class="dossier-day-title"><strong>📅 '+esc(dayTitle(key))+'</strong><span>'+items.length+' analyse'+(items.length>1?'s':'')+'</span></div><div class="analysis-squares">'+items.map(m=>tilesFor(m)).join('')+'</div></section>').join('');
- function tilesFor(match){
-  const sim=simulationByMatch.get(String(match.id));
-  const date=new Intl.DateTimeFormat('fr-FR',{day:'2-digit',month:'short',timeZone:'Africa/Algiers'}).format(new Date(match.date));
-  const time=timeLabel(match.date);
-  let signal='Analyse statistique disponible',confidence='Analyse vérifiée';
+ const pct=v=>Number.isFinite(Number(v))?Number(v).toFixed(1)+'%':'—';
+ const card=m=>{
+  const sim=simulationByMatch.get(String(m.id));
+  const p=m.prediction||{};
+  const basket=m.basketball_analysis||{};
+  let signal='Analyse disponible',confidence='Confiance limitée',sample='';
   if(sim){
-   const outcomes=(sim.markets?.result_1x2||[]).filter(x=>Number.isFinite(Number(x.probability_percent)));
-   const best=[...outcomes].sort((x,y)=>Number(y.probability_percent)-Number(x.probability_percent))[0];
-   const labels={'1':match.home,'X':'Match nul','2':match.away};
-   if(best)signal=labels[best.selection]+' · '+Number(best.probability_percent).toFixed(1)+'%';
+   const choices=(sim.markets?.result_1x2||[]).filter(x=>['1','X','2'].includes(String(x.selection))&&Number.isFinite(Number(x.probability_percent))).sort((a,b)=>Number(b.probability_percent)-Number(a.probability_percent));
+   const best=choices[0];
+   signal=best?(best.selection==='1'?'Tendance '+m.home:best.selection==='2'?'Tendance '+m.away:'Tendance match nul')+' · '+pct(best.probability_percent):'Simulation disponible';
    confidence='Confiance '+String(sim.confidence||'limitée');
-  }else if(match.sport==='basketball'){signal='Projection basket disponible';confidence='Échantillon vérifié';}
-  return '<button type="button" class="analysis-tile" data-analysis-detail="'+base.indexOf(match)+'" aria-label="Ouvrir l’analyse de '+esc(match.home)+' contre '+esc(match.away)+'"><span class="analysis-tile-top"><span>'+esc(match.competition||match.sport)+'</span><b>'+esc(date)+' · '+esc(time)+'</b></span><span class="analysis-tile-sport">'+esc(String(match.sport||'sport').toUpperCase())+'</span><strong class="analysis-tile-teams">'+esc(match.home)+'<i>VS</i>'+esc(match.away)+'</strong><span class="analysis-tile-signal">'+esc(signal)+'</span><span class="analysis-tile-bottom"><span>'+esc(confidence)+'</span><b>OUVRIR ↗</b></span></button>';
- }
- shelf.querySelectorAll('[data-analysis-detail]').forEach(button=>button.addEventListener('click',()=>{
-  const match=base[Number(button.dataset.analysisDetail)];
-  if(match)toggleMatchDetails(match,null);
+   sample=(sim.evidence?.home_recent_matches??0)+' / '+(sim.evidence?.away_recent_matches??0)+' résultats';
+  }else if(p.status==='available'){
+   const lean=p.statistical_lean||{};
+   signal=({home_win:'Tendance '+m.home,draw:'Tendance match nul',away_win:'Tendance '+m.away})[lean.outcome]||'Pronostic statistique disponible';
+   if(lean.probability!==undefined)signal+=' · '+pct(lean.probability);
+   confidence='Confiance '+String(p.confidence||'limitée');
+   sample=(p.sample?.home??'—')+' / '+(p.sample?.away??'—')+' résultats';
+  }else if(basket.status==='available'){
+   signal=basket.projection?.lean==='avantage_domicile'?'Avantage '+m.home:basket.projection?.lean==='avantage_exterieur'?'Avantage '+m.away:'Projection basket disponible';
+   confidence='Confiance '+String(basket.confidence||'limitée');
+   sample=(basket.sample?.home??'—')+' / '+(basket.sample?.away??'—')+' résultats';
+  }
+  const info=competitionInfo(m);
+  const date=new Intl.DateTimeFormat('fr-FR',{weekday:'short',day:'2-digit',month:'short',timeZone:'Africa/Algiers'}).format(new Date(m.date));
+  const source=esc(m.statistics?.source||m.source||'Source non communiquée');
+  return '<button type="button" class="analysis-tile" data-analysis-id="'+esc(m.id)+'" aria-label="Ouvrir l’analyse de '+esc(m.home)+' contre '+esc(m.away)+'"><span class="analysis-tile-top"><span>'+esc(info.flag||'🏟️')+' '+esc(m.competition||m.sport)+'</span><b>'+esc(date)+' · '+esc(timeLabel(m.date))+'</b></span><span class="analysis-tile-teams"><strong>'+esc(m.home)+'</strong><i>VS</i><strong>'+esc(m.away)+'</strong></span><span class="analysis-tile-signal">'+esc(signal)+'</span><span class="analysis-tile-bottom"><span>'+esc(confidence)+'</span><small>'+esc(sample||source)+'</small></span></button>';
+ };
+ shelf.classList.add('analysis-square-grid');
+ shelf.innerHTML=analyzed.map(card).join('');
+ const count=$('analysisCount');if(count)count.textContent=String(analyzed.length);
+ shelf.querySelectorAll('[data-analysis-id]').forEach(button=>button.addEventListener('click',()=>{
+  const match=analyzed.find(m=>String(m.id)===button.dataset.analysisId);
+  if(match)detail(match);
  }));
 }
+
 function render(){
  const base=filtered();
  const dayByMatch=new Map(),dayCounts=new Map(),baseIndexByMatch=new Map();
