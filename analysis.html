@@ -29,6 +29,43 @@ dialog.dialog#detail #detailContent th,dialog.dialog#detail #detailContent td{pa
 @media(max-width:680px){dialog.dialog#detail{width:calc(100vw - 8px);max-height:96dvh;border-radius:17px}dialog.dialog#detail>#close{top:7px;margin:8px 9px -40px 8px;padding:7px 10px}dialog.dialog#detail #detailContent{display:block;padding:12px 10px}dialog.dialog#detail #detailContent>h2{font-size:23px;padding:16px 100px 18px 14px}dialog.dialog#detail #detailContent>p{margin:-10px 0 0;padding:0 14px 10px}dialog.dialog#detail #detailContent section{margin:9px 0;padding:13px}}
 @media(prefers-reduced-motion:no-preference){dialog.dialog#detail[open]{animation:ecReportEnter .22s cubic-bezier(.2,.8,.2,1)}@keyframes ecReportEnter{from{opacity:0;transform:translateY(14px) scale(.985)}to{opacity:1;transform:translateY(0) scale(1)}}}
 </style>
+
+<style id="expert-coupon-report-redesign">
+/* Dossier d'analyse — structure et hiérarchie dédiées */
+dialog#detail.dialog{width:min(980px,calc(100vw - 20px));max-width:980px;max-height:94dvh;padding:0;overflow:auto;border:1px solid #dce4e9;border-radius:22px;background:#f4f6f7;color:#17232d;box-shadow:0 30px 90px #02081770}
+dialog#detail.dialog::backdrop{background:#06111dcc;backdrop-filter:blur(8px)}
+dialog#detail.dialog>#close{position:sticky;top:10px;float:right;z-index:40;margin:10px 12px -43px 0;padding:8px 12px;border:1px solid #dfe6e8;border-radius:10px;background:#fff;color:#24313c;font-size:11px;font-weight:850;box-shadow:0 3px 12px #06111d22}
+#detailContent{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;padding:0 17px 18px}
+#detailContent .report-hero{grid-column:1/-1;margin:0 -17px 4px;padding:18px 22px 24px;background:radial-gradient(ellipse at 50% -30%,#456e54 0,transparent 54%),linear-gradient(120deg,#101d2b,#18382e 72%,#203b2c);color:#fff}
+.report-topline,.report-brand{display:flex;align-items:center}.report-topline{justify-content:space-between;gap:12px}.report-brand{gap:9px}.report-mark{display:grid;place-items:center;width:34px;height:34px;border-radius:11px;background:#c9ed72;color:#17240e;font-weight:1000}.report-brand b,.report-brand small{display:block}.report-brand b{font-size:10px;letter-spacing:.14em}.report-brand small{margin-top:2px;color:#b8c9bf;font-size:9px;letter-spacing:.1em}.report-status{padding:6px 9px;border:1px solid #d2ed8b55;border-radius:30px;background:#d2ed8b14;color:#e1f4b1;font-size:9px;font-weight:850;letter-spacing:.06em}
+.report-context{display:flex;flex-wrap:wrap;gap:7px;margin:22px 0 17px}.report-context span{padding:5px 8px;border:1px solid #ffffff24;border-radius:7px;background:#ffffff0c;color:#d4e1d9;font-size:9px;font-weight:800;letter-spacing:.08em;text-transform:uppercase}
+.report-versus{display:grid;grid-template-columns:minmax(0,1fr) 120px minmax(0,1fr);align-items:center;gap:12px}.report-team{display:flex;flex-direction:column;align-items:center;gap:8px;min-width:0;text-align:center}.report-badge{display:grid;place-items:center;width:62px;height:62px;border:1px solid #ffffff35;border-radius:19px;background:linear-gradient(145deg,#ffffff24,#ffffff0a);color:#e0f3a9;font-size:20px;font-weight:950}.report-team strong{max-width:100%;color:#fff;font-size:clamp(14px,2.3vw,20px);line-height:1.2;overflow-wrap:anywhere}.report-team small{color:#b4c4ba;font-size:9px;font-weight:850;letter-spacing:.14em}.report-middle{display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center}.report-middle span{display:grid;place-items:center;width:38px;height:38px;border-radius:50%;background:#c9ed72;color:#17240e;font-size:11px;font-weight:1000}.report-middle b{color:#dce8e0;font-size:10px;line-height:1.4}
+#detailContent .detail{min-width:0;margin:0;padding:15px;border:1px solid #e0e6e9;border-radius:14px;background:#fff;box-shadow:0 4px 14px #10203008;overflow-wrap:anywhere}
+#detailContent .detail h3{display:flex;align-items:center;gap:9px;margin:0 0 11px;padding:0 0 10px;border-bottom:1px solid #edf0f2;color:#1b2934;font-size:12px;font-weight:900;line-height:1.4}
+#detailContent .section-index{display:grid;place-items:center;flex:none;width:23px;height:23px;border-radius:7px;background:#eff6df;color:#536d22;font-size:9px;font-weight:950}
+#detailContent .detail p{margin:7px 0;color:#4c5b67;font-size:11px;line-height:1.65}
+#detailContent .detail b{color:#1b2934;font-weight:850}
+#detailContent .detail .muted{color:#77838d}
+#detailContent .detail a{color:#326b78;overflow-wrap:anywhere}
+#detailContent .detail ul{padding-left:18px;color:#4c5b67;font-size:11px;line-height:1.7}
+#detailContent .detail table{width:100%;border-collapse:collapse}
+#detailContent .detail th,#detailContent .detail td{padding:9px 7px;border-bottom:1px solid #edf0f2;color:#46545f;text-align:left;font-size:10px}
+#detailContent .detail:nth-of-type(n+7){grid-column:1/-1}
+@media(max-width:650px){
+ dialog#detail.dialog{width:calc(100vw - 8px);max-height:96dvh;border-radius:17px}
+ dialog#detail.dialog>#close{top:7px;margin:8px 9px -41px 0;padding:7px 9px}
+ #detailContent{display:block;padding:0 10px 13px}
+ #detailContent .report-hero{margin:0 -10px 4px;padding:14px 12px 18px}
+ .report-brand small{display:none}.report-status{font-size:8px;padding:5px 7px}
+ .report-context{margin:17px 0 14px}
+ .report-versus{grid-template-columns:minmax(0,1fr) 62px minmax(0,1fr);gap:4px}
+ .report-badge{width:50px;height:50px;border-radius:15px;font-size:17px}
+ .report-team strong{font-size:13px}
+ .report-middle span{width:31px;height:31px;font-size:10px}
+ .report-middle b{font-size:8px}
+ #detailContent .detail{margin:9px 0;padding:13px;border-radius:12px}
+}
+</style>
 </head><body><main class="wrap"><header class="top"><b>EXPERT COUPON · DOSSIERS ANALYTIQUES</b></header><nav class="site-nav" aria-label="Navigation principale"><a href="./index.html">⌂ Accueil</a><a href="./calendar.html">▦ À venir</a><a href="./live.html">● En direct</a><a href="./analysis.html">▥ Analyses</a><a href="./status.html">◉ Pilotage</a><a href="./local-ai.html">✦ IA locale</a></nav>
 <section class="hero"><small>RUBRIQUE INDÉPENDANTE</small><h1>Analyses vérifiées</h1><p class="muted">Cette page ne montre que les rencontres pour lesquelles un calcul ou une analyse réellement disponible a été publié. Une fiche s’ouvre au toucher. Les informations absentes restent absentes : aucune statistique n’est complétée artificiellement.</p><p class="muted" id="state">Chargement des analyses et simulations…</p></section>
 <div id="content"><div class="empty">Chargement…</div></div>
@@ -40,7 +77,7 @@ const date=v=>{const d=new Date(v);return Number.isFinite(+d)?new Intl.DateTimeF
 const pct=v=>Number.isFinite(Number(v))?Number(v).toFixed(1)+' %':'Non disponible';
 const sourceLinks=(m,p)=>{const h2h=p.contextual_evidence?.head_to_head?.matches||[];const urls=[...(m.source_urls||[]),...(m.source_records||[]).map(x=>x.source_url),...(m.statistics?.source_url?[m.statistics.source_url]:[]),...(p.evidence?.source_urls||[]),...h2h.map(x=>x.source_url),...(p.home?.recent_results||[]).map(x=>x.source_url),...(p.away?.recent_results||[]).map(x=>x.source_url)].filter(u=>typeof u==='string'&&/^https?:\/\//i.test(u));return [...new Set(urls)].map(u=>'<p class="source"><a href="'+esc(u)+'" target="_blank" rel="noopener noreferrer">'+esc(u)+'</a></p>').join('')||'<p class="muted">Aucune URL de source publiée avec cette analyse.</p>';};
 const sampleLabel=p=>{const e=p.evidence||{};if(p.sample)return (p.sample.home??'—')+' / '+(p.sample.away??'—')+' matchs';if(Number.isFinite(Number(e.home_recent_matches))||Number.isFinite(Number(e.away_recent_matches)))return (e.home_recent_matches??'—')+' / '+(e.away_recent_matches??'—')+' matchs · archives '+(e.home_confirmed_archive_sample??0)+' / '+(e.away_confirmed_archive_sample??0);return 'Échantillon non communiqué';};
-const marketSection=(title,body)=>body?'<section class="detail"><h3>'+esc(title)+'</h3>'+body+'</section>':'';
+let reportSectionIndex=0;const initials=v=>String(v||'EC').trim().split(/\\s+/).slice(0,2).map(x=>x[0]).join('').toUpperCase()||'EC';const marketSection=(title,body)=>body?'<section class="detail" id="report-section-'+(++reportSectionIndex)+'"><h3><span class="section-index">'+String(reportSectionIndex).padStart(2,'0')+'</span>'+esc(title)+'</h3>'+body+'</section>':'';
 async function load(){
  try{
   const [mr,sr,br]=await Promise.all([fetch('./data/matches.json',{cache:'no-store'}),fetch('./data/simulation-lab.json',{cache:'no-store'}),fetch('./data/basketball-simulation-lab.json',{cache:'no-store'})]);
@@ -128,7 +165,7 @@ async function load(){
    const inputText=Array.isArray(p.independence?.inputs)?p.independence.inputs.join(' · '):'Non communiqué';
    const limits=Array.isArray(p.limitations)?'<ul>'+p.limitations.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul>':'<p class="muted">Les statistiques absentes ne sont pas estimées.</p>';
    const recentSourceRows=[...(p.home?.recent_results||[]),...(p.away?.recent_results||[])];const recentSourceUrls=[...new Set(recentSourceRows.map(x=>x.source_url).filter(u=>typeof u==='string'&&/^https?:\/\//i.test(u)))];const recentDates=recentSourceRows.map(x=>Date.parse(x.date||'')).filter(Number.isFinite);const latestEvidenceDate=e.latest_result_date||(recentDates.length?new Date(Math.max(...recentDates)).toISOString():null);const sourceCount=e.source_count??recentSourceUrls.length;const sourceDomainCount=e.source_domain_count??new Set(recentSourceUrls.map(u=>new URL(u).hostname)).size;const model=p.model||modelPrediction?.model||'non communiqué';
-   $('detailContent').innerHTML='<h2>'+esc(m.home)+' — '+esc(m.away)+'</h2><p class="muted">'+esc(m.competition||m.sport)+' · '+esc(date(m.date))+'</p>'+
+   $('detailContent').innerHTML='<header class="report-hero"><div class="report-topline"><div class="report-brand"><span class="report-mark">EC</span><span><b>EXPERT COUPON</b><small>DOSSIER D’ANALYSE</small></span></div><span class="report-status">ANALYSE DISPONIBLE</span></div><div class="report-context"><span>'+esc(String(m.sport||row.kind||'SPORT').toUpperCase())+'</span><span>'+esc(m.competition||'Compétition non précisée')+'</span></div><div class="report-versus"><div class="report-team"><span class="report-badge">'+esc(initials(m.home))+'</span><strong>'+esc(m.home)+'</strong><small>DOMICILE</small></div><div class="report-middle"><span>VS</span><b>'+esc(new Intl.DateTimeFormat('fr-FR',{day:'2-digit',month:'short',hour:'2-digit',minute:'2-digit',timeZone:'Africa/Algiers'}).format(new Date(m.date)))+'</b></div><div class="report-team"><span class="report-badge">'+esc(initials(m.away))+'</span><strong>'+esc(m.away)+'</strong><small>EXTÉRIEUR</small></div></div></header>'+
     marketSection('Résultat 1X2',outcomes)+marketSection('Double chance',doubleChance)+marketSection('Total de buts',totals)+marketSection('Les deux équipes marquent',btts)+marketSection('Scores exacts les plus probables',scores)+
     (p.expected_goals?marketSection('Buts attendus','<p>'+esc(m.home)+' : <b>'+esc(p.expected_goals.home)+'</b> · '+esc(m.away)+' : <b>'+esc(p.expected_goals.away)+'</b></p>'):'')+
     (p.projection?marketSection(row.kind==='basketball'?'Projection de points':'Projection',row.kind==='basketball'?'<p>'+esc(m.home)+' : <b>'+esc(p.projection.home_points)+'</b> points · '+esc(m.away)+' : <b>'+esc(p.projection.away_points)+'</b> points</p><p>Total estimé : <b>'+esc(p.projection.total_points)+'</b> points · écart domicile : '+esc(p.projection.home_margin)+' · '+esc(p.projection.lean)+'</p>':'<p>'+esc(JSON.stringify(p.projection))+'</p>'):'')+
