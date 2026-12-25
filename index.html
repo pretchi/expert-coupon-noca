@@ -612,48 +612,7 @@ async function requestLocalAi(match){
   clearTimeout(timeout);
   localAiBusy=false;button.disabled=false;
  }
- const controller=new AbortController();
- const timeout=setTimeout(()=>controller.abort(),10*60*1000);
- try{
-  state.textContent='Recherche du modèle IA installé sur le téléphone…';
-  const tagsResponse=await fetch(ollamaBase+'/api/tags',{method:'GET',signal:controller.signal});
-  if(!tagsResponse.ok)throw new Error('Ollama a répondu HTTP '+tagsResponse.status+' sur le téléphone.');
-  const tags=await tagsResponse.json();
-  const models=Array.isArray(tags.models)?tags.models:[];
-  if(!models.length)throw new Error('Aucun modèle Ollama installé. Vérifie que le serveur Ollama fonctionne sur le téléphone.');
-  const model=models[0].name||models[0].model;
-  if(!model)throw new Error('Ollama a répondu, mais aucun nom de modèle exploitable n’a été trouvé.');
-  state.textContent='Analyse en cours sur le téléphone avec '+model+'…';
-  const response=await fetch(ollamaBase+'/api/chat',{
-   method:'POST',
-   headers:{'Content-Type':'application/json'},
-   signal:controller.signal,
-   body:JSON.stringify({
-    model,
-    stream:false,
-    keep_alive:'5m',
-    messages:[
-     {role:'system',content:payload.instructions+' Réponds en français, de façon structurée et prudente.'},
-     {role:'user',content:'Effectue une analyse indépendante de cette rencontre à partir de ces données JSON :\n'+JSON.stringify(payload.match)}
-    ],
-    options:{temperature:0.2}
-   })
-  });
-  const data=await response.json().catch(()=>({}));
-  if(!response.ok)throw new Error(data.error||('Erreur Ollama HTTP '+response.status+'.'));
-  const result=data.message?.content;
-  if(!result)throw new Error('Ollama a répondu sans contenu d’analyse.');
-  output.textContent=result;
-  state.textContent='Analyse terminée directement sur le téléphone ('+model+'). Aucun passage par Supabase.';
- }catch(error){
-  state.textContent='Connexion directe à l’IA locale impossible.';
-  if(error?.name==='AbortError')output.textContent='Délai dépassé pendant la connexion ou l’analyse. Vérifie que le serveur Ollama est actif.';
-  else if(error instanceof TypeError)output.textContent='Le navigateur ne peut pas joindre Ollama à http://127.0.0.1:11434. Vérifie que le serveur Ollama est actif sur le téléphone et autorise l’origine du site dans OLLAMA_ORIGINS (CORS). Détail : '+error.message;
-  else output.textContent=error instanceof Error?error.message:String(error);
- }finally{
-  clearTimeout(timeout);
-  localAiBusy=false;button.disabled=false;
- }
+
 }
 
 function detail(m,inlineCard=null){
