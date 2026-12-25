@@ -656,23 +656,25 @@
         "MLB",
         "EPL"
       ],
-      "status": "candidate_free_key_endpoint_and_terms_review",
-      "mode": "scheduled_collector_pending_validation",
+      "status": "candidate_waiting_for_secret",
+      "mode": "optional_scheduled_collector",
       "api_key_required": true,
       "secret_name": "BALLDONTLIE_API_KEY",
       "free_tier": {
         "price": 0,
         "requests_per_minute": 5,
-        "available_basic_endpoints": [
+        "free_endpoints": [
           "teams",
           "players",
           "games"
         ],
         "advanced_game_statistics": false
       },
-      "request_policy": "Cache responses; stay below 5 requests per minute; stop on HTTP 401/403/429 and do not retry quota errors.",
-      "publication_review": "Free account documentation lists basic teams, players and games for NBA, NFL, MLB and EPL. Advanced game/player statistics and many analytical endpoints are paid. Confirm public redistribution/display terms before publishing.",
-      "admission": "Candidate only. Validate one free games endpoint per selected league and public reuse terms before activation. Exclude all odds and paid endpoints."
+      "request_policy": "One GET /v1/games per four-hour slot, seven-day window, maximum 100 records; no pagination; no retry after 401/403/429; stop until manual review.",
+      "publication_review": "Provider Terms of Service section 6 (updated 2026-12-20) expressly permits personal/commercial copying, caching, storing, publishing, displaying and distributing lawfully obtained data. Provider disclaims official status and guarantees; independently cross-check. Free games endpoint only. Never request odds, props or paid statistics.",
+      "admission": "Collector integrated but remains inactive until BALLDONTLIE_API_KEY is configured. No request is sent without the secret.",
+      "priority_order": 1,
+      "api_key_secret": "BALLDONTLIE_API_KEY"
     },
     {
       "id": "api-sports-basketball-free",
