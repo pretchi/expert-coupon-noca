@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-25T18:58:39.146Z",
+  "generated_at": "2026-12-25T18:59:28.792Z",
   "timezone": "Africa/Algiers",
   "overall_status": "attention_required",
   "automation": {
@@ -110,11 +110,13 @@
     "queued_deep_review_tasks": 1288,
     "api_sources_total": 5,
     "api_sources_blocked": 0,
-    "api_sources_waiting_for_quota": 3
+    "api_sources_waiting_for_quota": 3,
+    "agent_steps_total": 19,
+    "agent_steps_failed": 0
   },
   "archive_research": {
     "agent_id": "archive-research-agent",
-    "generated_at": "2026-12-25T18:58:25.214Z",
+    "generated_at": "2026-12-25T18:59:18.683Z",
     "execution_mode": "deterministic_archive_research_not_autonomous_llm",
     "coverage": {
       "archive_records_read": 3923,
@@ -153,10 +155,10 @@
       "retrieval_entries": 3923,
       "scorers_indexed": 500,
       "external_team_profiles": 927,
-      "external_cricket_matches": 60,
+      "external_cricket_matches": 0,
       "external_player_statistics_rows": 19400,
       "external_reference_records": 20372,
-      "archive_intelligence_generated_at": "2026-12-25T18:58:30.563Z"
+      "archive_intelligence_generated_at": "2026-12-25T18:59:22.315Z"
     },
     "teams_profiled": 408,
     "policy": "Only source-verified finished results feed historical analysis."
@@ -203,14 +205,230 @@
       "blocked_until_manual_review": false
     }
   ],
+  "agent_execution": {
+    "generated_at": "2026-12-25T18:59:28.548Z",
+    "total": 19,
+    "failed": 0,
+    "executions": [
+      {
+        "agent_id": "check-api-keys",
+        "label": "Check registered API secrets (values never exposed)",
+        "script": "scripts/check-api-keys.mjs",
+        "status": "completed",
+        "exit_code": 0,
+        "started_at": "2026-12-25T18:59:06.956Z",
+        "completed_at": "2026-12-25T18:59:06.979Z",
+        "duration_ms": 23,
+        "error": null
+      },
+      {
+        "agent_id": "api-football-audit",
+        "label": "Audit API-Football detailed statistics (free quota, one sample)",
+        "script": "scripts/audit-api-football.mjs",
+        "status": "completed",
+        "exit_code": 0,
+        "started_at": "2026-12-25T18:59:07.012Z",
+        "completed_at": "2026-12-25T18:59:07.493Z",
+        "duration_ms": 481,
+        "error": null
+      },
+      {
+        "agent_id": "calendar-priority",
+        "label": "Build priority queue from earliest kickoffs",
+        "script": "scripts/coordinate-agents.mjs",
+        "status": "completed",
+        "exit_code": 0,
+        "started_at": "2026-12-25T18:59:07.527Z",
+        "completed_at": "2026-12-25T18:59:07.908Z",
+        "duration_ms": 381,
+        "error": null
+      },
+      {
+        "agent_id": "recent-form-analysis",
+        "label": "Collect recent team results for priority fixtures",
+        "script": "scripts/analyze-priority-matches.mjs",
+        "status": "completed",
+        "exit_code": 0,
+        "started_at": "2026-12-25T18:59:07.944Z",
+        "completed_at": "2026-12-25T18:59:18.366Z",
+        "duration_ms": 10422,
+        "error": null
+      },
+      {
+        "agent_id": "openai-review",
+        "label": "Run quota-limited OpenAI secondary review",
+        "script": "scripts/review-with-openai.mjs",
+        "status": "completed",
+        "exit_code": 0,
+        "started_at": "2026-12-25T18:59:18.402Z",
+        "completed_at": "2026-12-25T18:59:18.425Z",
+        "duration_ms": 23,
+        "error": null
+      },
+      {
+        "agent_id": "grok-review",
+        "label": "Run quota-limited independent Grok secondary review",
+        "script": "scripts/review-with-grok.mjs",
+        "status": "completed",
+        "exit_code": 0,
+        "started_at": "2026-12-25T18:59:18.457Z",
+        "completed_at": "2026-12-25T18:59:18.481Z",
+        "duration_ms": 24,
+        "error": null
+      },
+      {
+        "agent_id": "archive",
+        "label": "Archive finished fixtures and expire stale live labels",
+        "script": "scripts/archive.mjs",
+        "status": "completed",
+        "exit_code": 0,
+        "started_at": "2026-12-25T18:59:18.512Z",
+        "completed_at": "2026-12-25T18:59:18.633Z",
+        "duration_ms": 120,
+        "error": null
+      },
+      {
+        "agent_id": "archive-research",
+        "label": "Study verified archives and build reusable historical memory",
+        "script": "scripts/archive-research-agent.mjs",
+        "status": "completed",
+        "exit_code": 0,
+        "started_at": "2026-12-25T18:59:18.666Z",
+        "completed_at": "2026-12-25T18:59:18.922Z",
+        "duration_ms": 256,
+        "error": null
+      },
+      {
+        "agent_id": "external-sports-collection",
+        "label": "Refresh free external multi-sport historical references",
+        "script": "scripts/collect-external-sports-data.mjs",
+        "status": "completed",
+        "exit_code": 0,
+        "started_at": "2026-12-25T18:59:18.956Z",
+        "completed_at": "2026-12-25T18:59:21.962Z",
+        "duration_ms": 3006,
+        "error": null
+      },
+      {
+        "agent_id": "archive-study",
+        "label": "Audit archive quality and build the retrieval index",
+        "script": "scripts/archive-study-agent.mjs",
+        "status": "completed",
+        "exit_code": 0,
+        "started_at": "2026-12-25T18:59:22.181Z",
+        "completed_at": "2026-12-25T18:59:22.734Z",
+        "duration_ms": 553,
+        "error": null
+      },
+      {
+        "agent_id": "knowledge-base",
+        "label": "Build the reusable sports knowledge base",
+        "script": "scripts/build-knowledge-base.mjs",
+        "status": "completed",
+        "exit_code": 0,
+        "started_at": "2026-12-25T18:59:22.769Z",
+        "completed_at": "2026-12-25T18:59:26.303Z",
+        "duration_ms": 3534,
+        "error": null
+      },
+      {
+        "agent_id": "archive-memory-validation",
+        "label": "Validate internal archive memory and simulator retrieval data",
+        "script": "scripts/validate-archive-memory.mjs",
+        "status": "completed",
+        "exit_code": 0,
+        "started_at": "2026-12-25T18:59:26.339Z",
+        "completed_at": "2026-12-25T18:59:26.665Z",
+        "duration_ms": 326,
+        "error": null
+      },
+      {
+        "agent_id": "match-simulation",
+        "label": "Run independent sports-only match simulations using refreshed archive memory",
+        "script": "scripts/simulate-matches.mjs",
+        "status": "completed",
+        "exit_code": 0,
+        "started_at": "2026-12-25T18:59:26.698Z",
+        "completed_at": "2026-12-25T18:59:26.957Z",
+        "duration_ms": 259,
+        "error": null
+      },
+      {
+        "agent_id": "prediction-outcomes",
+        "label": "Reconcile predictions with verified final scores",
+        "script": "scripts/track-prediction-outcomes.mjs",
+        "status": "completed",
+        "exit_code": 0,
+        "started_at": "2026-12-25T18:59:26.990Z",
+        "completed_at": "2026-12-25T18:59:27.080Z",
+        "duration_ms": 90,
+        "error": null
+      },
+      {
+        "agent_id": "quality-agents",
+        "label": "Run lightweight independent quality agents",
+        "script": "scripts/quality-agents.mjs",
+        "status": "completed",
+        "exit_code": 0,
+        "started_at": "2026-12-25T18:59:27.113Z",
+        "completed_at": "2026-12-25T18:59:27.301Z",
+        "duration_ms": 188,
+        "error": null
+      },
+      {
+        "agent_id": "source-registry",
+        "label": "Update the central source catalogue",
+        "script": "scripts/update-source-registry.mjs",
+        "status": "completed",
+        "exit_code": 0,
+        "started_at": "2026-12-25T18:59:27.334Z",
+        "completed_at": "2026-12-25T18:59:27.539Z",
+        "duration_ms": 204,
+        "error": null
+      },
+      {
+        "agent_id": "agent-reconciliation",
+        "label": "Reconcile agent tasks against collected evidence",
+        "script": "scripts/coordinate-agents.mjs",
+        "status": "completed",
+        "exit_code": 0,
+        "started_at": "2026-12-25T18:59:27.573Z",
+        "completed_at": "2026-12-25T18:59:27.938Z",
+        "duration_ms": 366,
+        "error": null
+      },
+      {
+        "agent_id": "calendar-organizer",
+        "label": "Run dedicated calendar organizer agent",
+        "script": "scripts/calendar-organizer.mjs",
+        "status": "completed",
+        "exit_code": 0,
+        "started_at": "2026-12-25T18:59:27.971Z",
+        "completed_at": "2026-12-25T18:59:28.351Z",
+        "duration_ms": 380,
+        "error": null
+      },
+      {
+        "agent_id": "brain-director",
+        "label": "Issue adaptive orders from the central brain",
+        "script": "scripts/brain-director.mjs",
+        "status": "completed",
+        "exit_code": 0,
+        "started_at": "2026-12-25T18:59:28.384Z",
+        "completed_at": "2026-12-25T18:59:28.547Z",
+        "duration_ms": 163,
+        "error": null
+      }
+    ]
+  },
   "freshness": {
-    "matches_generated_at": "2026-12-25T18:57:58.923Z",
+    "matches_generated_at": "2026-12-25T18:59:08.142Z",
     "matches_age_hours": 0,
-    "health_generated_at": "2026-12-25T18:58:36.888Z",
+    "health_generated_at": "2026-12-25T18:59:27.129Z",
     "health_age_hours": 0,
-    "calendar_generated_at": "2026-12-25T18:58:38.039Z",
+    "calendar_generated_at": "2026-12-25T18:59:28.030Z",
     "calendar_age_hours": 0,
-    "archive_research_generated_at": "2026-12-25T18:58:25.214Z"
+    "archive_research_generated_at": "2026-12-25T18:59:18.683Z"
   },
   "missions": {
     "total": 17,
