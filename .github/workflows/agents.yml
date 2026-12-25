@@ -77,7 +77,7 @@ jobs:
       - name: Archive finished fixtures and expire stale live labels
         run: node scripts/archive.mjs
       - name: Study verified archives and build reusable historical memory
-      - name: Audit archive quality and prepare internal retrieval intelligence
+        run: node scripts/archive-research-agent.mjs
       - name: Build the reusable sports knowledge base
         run: node scripts/build-knowledge-base.mjs
       - name: Run independent sports-only match simulations using refreshed archive memory
