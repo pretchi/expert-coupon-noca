@@ -34,6 +34,8 @@ jobs:
           while IFS= read -r -d '' file; do
             node --check "$file"
           done < <(find scripts -type f -name '*.mjs' -print0)
+      - name: Run unit and evidence regression tests
+        run: node --test tests/*.test.mjs
       - name: Validate inline JavaScript in the site
         run: node scripts/validate-site.mjs
       - name: Validate all tracked JSON data
