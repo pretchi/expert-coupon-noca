@@ -129,6 +129,54 @@
       "data_license": "ODbL-1.0",
       "attribution": "Data from OpenLigaDB (www.openligadb.de), licensed under ODbL 1.0",
       "publication_review": "Free API, but community-entered coverage and quality vary. ODbL share-alike applies if redistributing a modified database; club logos and crests are not covered. Respect fair-use polling, caching and User-Agent requirements."
+    },
+    {
+      "id": "cricsheet-recent-ball-by-ball",
+      "name": "Cricsheet",
+      "domain": "cricsheet.org",
+      "role": [
+        "historical_results",
+        "ball_by_ball",
+        "batting_statistics",
+        "bowling_statistics",
+        "player_of_match"
+      ],
+      "sports": [
+        "cricket"
+      ],
+      "mode": "scheduled_collector",
+      "status": "active",
+      "schedule": "every 4 hours; recent-played 7-day archive only",
+      "api_key_required": false,
+      "data_license": "ODbL-1.0",
+      "attribution": "Cricsheet data, licensed under ODC Attribution License 1.0",
+      "publication_review": "Only recent-played JSON archive ingested; preserve attribution and ODbL obligations. Do not ingest full 150 MB archive in routine cycles."
+    },
+    {
+      "id": "elocross-national-results",
+      "name": "EloCross",
+      "domain": "elocross.com",
+      "role": [
+        "national_team_results",
+        "head_to_head",
+        "elo_ratings_reference"
+      ],
+      "sports": [
+        "football",
+        "rugby",
+        "basketball",
+        "volleyball",
+        "handball",
+        "ice_hockey",
+        "cricket"
+      ],
+      "mode": "scheduled_collector",
+      "status": "active",
+      "schedule": "every 4 hours",
+      "api_key_required": false,
+      "data_license": "CC0-1.0 for men's football; Unlicense for women's football; CC-BY-SA-4.0 for other listed sports",
+      "attribution": "EloCross and Wikipedia contributors where CC BY-SA 4.0 applies",
+      "publication_review": "National teams only; eight-year history window in collector. Apply the exact per-sport licence, attribution and share-alike terms. Results may lag and source errors/duplicates are possible."
     }
   ],
   "candidate_sources": [
@@ -145,19 +193,6 @@
       ],
       "status": "candidate",
       "condition": "Use only the competitions and datasets covered by its research licence and attribution rules; not a general live fixture feed."
-    },
-    {
-      "id": "cricsheet",
-      "name": "Cricsheet",
-      "role": [
-        "historical_ball_by_ball",
-        "player_statistics"
-      ],
-      "sports": [
-        "cricket"
-      ],
-      "status": "candidate",
-      "condition": "Check current Open Data Commons attribution terms and dataset coverage before publishing derived or raw data."
     },
     {
       "id": "football-data-co-uk",
@@ -393,6 +428,43 @@
       "api_key_required": false,
       "free": true,
       "condition": "La page data annonce CC BY 4.0, mais les conditions interdisent le scraping, la collecte ou le téléchargement en masse sauf autorisation légale et les données sous-jacentes relèvent de fournisseurs tiers. Ne pas automatiser ni télécharger en masse sans autorisation écrite."
+    },
+    {
+      "id": "nflverse-pbp",
+      "name": "nflverse",
+      "domain": "github.com/nflverse",
+      "role": [
+        "american_football_play_by_play",
+        "player_statistics",
+        "team_statistics"
+      ],
+      "sports": [
+        "american_football"
+      ],
+      "status": "candidate",
+      "condition": "Release asset is currently identified by metadata only; bounded PBP download, field mapping and CC BY 4.0 attribution checks remain before activation. Exclude FTN-labelled data."
+    },
+    {
+      "id": "statyx-free-api",
+      "name": "Statyx",
+      "domain": "api.statyx.io",
+      "role": [
+        "fixtures",
+        "results",
+        "standings",
+        "player_profiles",
+        "injuries",
+        "depth_charts"
+      ],
+      "sports": [
+        "football",
+        "american_football",
+        "basketball",
+        "baseball",
+        "hockey"
+      ],
+      "status": "candidate",
+      "condition": "Free API key required. Terms allow use in own app and derived analysis but prohibit raw data feed/bulk redistribution and sharing keys. Activate only after a key is configured and endpoints/quotas are tested."
     }
   ],
   "policies": {
@@ -1284,7 +1356,7 @@
       ]
     }
   ],
-  "updated_at": "2026-12-25T15:49:57.647Z",
+  "updated_at": "2026-12-25T16:10:50.828Z",
   "discovery_summary": {
     "domains_catalogued": 8,
     "newly_discovered_pending_review": 3,
