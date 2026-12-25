@@ -242,6 +242,7 @@ Ne pas présenter une mission « attribuée » comme « exécutée ».
 - Les horaires restent en fuseau `Africa/Algiers`.
 - L'Accueil doit se renouveler avec une fenêtre glissante de 24 heures. Le rafraîchissement de l'horloge/du filtrage ne doit pas déclencher des appels inutiles aux API : respecter les quotas gratuits et la fraîcheur réelle des données.
 - La classification live et terminée doit reposer sur un statut de source confirmé, jamais sur le seul passage de l'heure de coup d'envoi.
+- Les données brutes et la mémoire historique ne doivent pas être affichées comme des rubriques publiques ; les agents y accèdent en interne.
 
 ### État de réalisation de cette organisation
 
@@ -686,3 +687,19 @@ Le simulateur a consommé cette mémoire fraîche : `archive_research_used: true
 ### Limite importante de confidentialité
 
 Le dépôt GitHub `pretchi/expert-coupon-noca` est actuellement public. Le workflow Pages exclut bien les archives et bases internes de l'artefact du site, mais les fichiers versionnés dans le dépôt public restent consultables sur GitHub. « Interne au site » ne signifie donc pas « privé/confidentiel ». Pour empêcher aussi l'accès public aux archives sur GitHub, le propriétaire devra rendre le dépôt privé depuis les paramètres GitHub ou déplacer les données vers un stockage privé autorisé. Ne pas prétendre que le dépôt actuel est privé.
+
+
+## 5.4 Décision du propriétaire — Banque de données et Archives exclusivement internes
+
+Décision confirmée le 25 décembre 2026 : **la Banque de données et les Archives ne sont pas des rubriques destinées à la navigation de l'utilisateur.** Elles constituent la mémoire de travail interne de la plateforme.
+
+- **Banque de données interne :** conserver les rencontres, résultats, profils d'équipes, statistiques réellement disponibles, historiques, identifiants, sources, URL, licences et dates de vérification. Elle alimente les spécialistes, les contrôles et le simulateur.
+- **Archives internes :** conserver l'historique par année sans supprimer les preuves ni transformer une rencontre passée non confirmée en résultat final.
+- **Agent mémoire historique :** à chaque cycle de données, étudier les archives, vérifier le statut terminé, le score numérique, la provenance et l'horodatage ; construire des index par sport, équipe, compétition et confrontation ; mesurer les lacunes et la couverture.
+- **Réutilisation :** transmettre au simulateur et aux spécialistes les résultats confirmés pertinents, avec taille d'échantillon, période, sport, compétition et source. Exclure les résultats sans preuve.
+- **Limites :** un score ne permet pas de déduire les tirs, corners, cartons, fautes, compositions ou blessures. L'historique ne prouve pas la forme actuelle. Aucun apprentissage automatique ne doit modifier les paramètres du simulateur sans backtest chronologique suffisant.
+- **Navigation :** seules six pages restent accessibles depuis le menu : Accueil, À venir, En direct, Analyses, Pilotage et IA locale. Les fichiers de données internes ne sont pas présentés comme des pages du site.
+
+**Architecture actuelle :** `data/archive/` pour les fichiers historiques ; `data/archive-research.json` pour l'étude et l'index de recherche ; `data/archive-study.json` pour l'audit de couverture ; `data/archive-intelligence.json` pour la récupération historique ; `data/match-knowledge.json` pour la banque centrale consommée par les agents et le simulateur. Le workflow doit exécuter l'agent d'étude des archives avant la construction de la banque centrale et la simulation, puis valider les sorties avant réutilisation.
+
+**Précision de confidentialité :** « interne » signifie ici non exposé dans la navigation et utilisé par les processus de la plateforme. Les fichiers JSON conservés dans un dépôt GitHub Pages public restent techniquement consultables par URL ; ils ne constituent pas un stockage confidentiel.
