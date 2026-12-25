@@ -827,7 +827,7 @@ await fs.writeFile("data/team-badges.json",JSON.stringify({
   matches_with_both_badges:matches.filter(match=>match.home_logo&&match.away_logo).length,
   matches_with_one_or_more_badges:matches.filter(match=>match.home_logo||match.away_logo).length,
   teams:teamBadges
-},null,2)+"\\n");
+},null,2)+"\n");
 console.log(`Collected ${teamBadges.length} team crests; ${matches.filter(match=>match.home_logo||match.away_logo).length}/${matches.length} matches have at least one crest.`);
 await fs.mkdir("data", { recursive: true });
 await fs.writeFile("data/matches.json", JSON.stringify({
