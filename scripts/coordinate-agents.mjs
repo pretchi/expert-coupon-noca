@@ -98,6 +98,7 @@ for (const item of priorityQueue) {
       completedTaskIds.has(`deep-${matchId}-${name}`)
     );
     const completed = evidenceReady && dependenciesReady;
+    const requiresDedicatedReview = ["check_team_news_and_lineups", "verify_sources_and_facts"].includes(stage.task);
     if (completed) completedTaskIds.add(taskId);
     taskQueue.push({
       task_id: taskId,
@@ -108,7 +109,10 @@ for (const item of priorityQueue) {
       assigned_agent: stage.agent,
       task: stage.task,
       depends_on: stage.depends_on.map(name => `deep-${matchId}-${name}`),
-      status: completed ? "completed" : "queued",
+      status: completed ? "completed" : requiresDedicatedReview ? "review_required" : "queued",
+      blocked_reason: requiresDedicatedReview
+        ? "Aucun exécuteur dédié ne collecte actuellement les actualités/compositions et ne réalise la vérification approfondie par rencontre."
+        : null,
       evidence_source: completed ? (stage.task === "simulate_independent_match_outcomes" ? "independent-simulator / historical sports data" : (match.statistics?.source || "ESPN")) : null,
       completed_at: completed ? (stage.task === "simulate_independent_match_outcomes"
         ? (match.sport === "basketball" ? basketballSimulationLab.generated_at : simulationLab.generated_at)
@@ -274,6 +278,7 @@ const decisions = {
   matches_requiring_metadata_correction: invalidFixtures,
   queued_deep_review_tasks: taskQueue.filter(task => task.status === "queued").length,
   completed_deep_review_tasks: taskQueue.filter(task => task.status === "completed").length,
+  review_required_deep_review_tasks: taskQueue.filter(task => task.status === "review_required").length,
   deep_review_queue_size: priorityQueue.length,
   deep_review_limit: priorityQueue.length,
   deep_review_window_hours: DEEP_REVIEW_WINDOW_HOURS,
@@ -298,6 +303,7 @@ const board = {
     pipeline: ["spécialiste du sport : collecte", "form-analyst : forme récente", "statistics-analyst : comparaison statistique", "independent-simulator : simulation autonome publiée avant débat", "team-news-verifier : actualités et compositions", "verification-agent : contrôle des preuves et confrontation", "central-coordinator : décision finale"],
     queued_tasks: taskQueue.filter(task => task.status === "queued").length,
     completed_tasks: taskQueue.filter(task => task.status === "completed").length,
+    review_required_tasks: taskQueue.filter(task => task.status === "review_required").length,
     rule: "Une tâche ne peut être déclarée terminée sans résultat exploitable, source et date de vérification."
   },
   coordinator: decisions,
