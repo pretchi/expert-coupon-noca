@@ -7,6 +7,8 @@ on:
       - "scripts/audit-api-football.mjs"
       - "scripts/simulate-matches.mjs"
       - "scripts/simulate-basketball.mjs"
+      - "scripts/basketball-validation.mjs"
+      - "tests/**/*.test.mjs"
       - "scripts/analyze-priority-matches.mjs"
       - "scripts/audit-espn-event-statistics.mjs"
       - "scripts/collect-espn-event-statistics.mjs"
@@ -64,6 +66,7 @@ jobs:
           node --check scripts/audit-api-football.mjs
           node --check scripts/simulate-matches.mjs
           node --check scripts/simulate-basketball.mjs
+          node --check scripts/basketball-validation.mjs
           node --check scripts/analyze-priority-matches.mjs
           node --check scripts/audit-espn-event-statistics.mjs
           node --check scripts/collect-espn-event-statistics.mjs
