@@ -48,8 +48,24 @@ jobs:
         uses: actions/setup-node@v4
         with:
           node-version: 22
-      - name: Validate brain, status and simulator script syntax
-        run: node --check scripts/brain-director.mjs && node --check scripts/system-status.mjs && node --check scripts/audit-api-football.mjs && node --check scripts/simulate-matches.mjs && node --check scripts/analyze-priority-matches.mjs && node --check scripts/track-prediction-outcomes.mjs && node --check scripts/archive-research-agent.mjs && node --check scripts/archive-study-agent.mjs && node --check scripts/collect-external-sports-data.mjs && node --check scripts/build-knowledge-base.mjs && node --check scripts/validate-archive-memory.mjs
+      - name: Initialize isolated agent execution report
+        run: node -e "require('fs').writeFileSync('data/agent-execution-errors.json', JSON.stringify({schema_version:1,generated_at:new Date().toISOString(),executions:[]},null,2)+'\\n')"
+      - name: Validate scripts and run focused evidence tests
+        run: |
+          node --check scripts/brain-director.mjs
+          node --check scripts/system-status.mjs
+          node --check scripts/audit-api-football.mjs
+          node --check scripts/simulate-matches.mjs
+          node --check scripts/analyze-priority-matches.mjs
+          node --check scripts/analysis-validation.mjs
+          node --check scripts/run-agent-step.mjs
+          node --check scripts/track-prediction-outcomes.mjs
+          node --check scripts/archive-research-agent.mjs
+          node --check scripts/archive-study-agent.mjs
+          node --check scripts/collect-external-sports-data.mjs
+          node --check scripts/build-knowledge-base.mjs
+          node --check scripts/validate-archive-memory.mjs
+          node --test tests/*.test.mjs
       - name: Check registered API secrets (values never exposed)
         env:
           TAVILY_API_KEY: ${{ secrets.TAVILY_API_KEY }}
@@ -58,69 +74,69 @@ jobs:
           OPENAI_FREE_QUOTA_CONFIRMED: ${{ vars.OPENAI_FREE_QUOTA_CONFIRMED }}
           XAI_API_KEY: ${{ secrets.XAI_API_KEY }}
           GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
-        run: node scripts/check-api-keys.mjs
+        run: node scripts/run-agent-step.mjs "check-api-keys" "Check registered API secrets (values never exposed)" "scripts/check-api-keys.mjs"
       - name: Audit API-Football detailed statistics (free quota, one sample)
         continue-on-error: true
         env:
           API_FOOTBALL_KEY: ${{ secrets.API_FOOTBALL_KEY }}
-        run: node scripts/audit-api-football.mjs
+        run: node scripts/run-agent-step.mjs "api-football-audit" "Audit API-Football detailed statistics (free quota, one sample)" "scripts/audit-api-football.mjs"
       - name: Build priority queue from earliest kickoffs
-        run: node scripts/coordinate-agents.mjs
+        run: node scripts/run-agent-step.mjs "calendar-priority" "Build priority queue from earliest kickoffs" "scripts/coordinate-agents.mjs"
       - name: Collect recent team results for priority fixtures
-        run: node scripts/analyze-priority-matches.mjs
+        run: node scripts/run-agent-step.mjs "recent-form-analysis" "Collect recent team results for priority fixtures" "scripts/analyze-priority-matches.mjs"
       - name: Run quota-limited OpenAI secondary review
         continue-on-error: true
         env:
           OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
           OPENAI_FREE_QUOTA_CONFIRMED: ${{ vars.OPENAI_FREE_QUOTA_CONFIRMED }}
-        run: node scripts/review-with-openai.mjs
+        run: node scripts/run-agent-step.mjs "openai-review" "Run quota-limited OpenAI secondary review" "scripts/review-with-openai.mjs"
       - name: Run quota-limited independent Grok secondary review
         continue-on-error: true
         env:
           XAI_API_KEY: ${{ secrets.XAI_API_KEY }}
           XAI_FREE_QUOTA_CONFIRMED: ${{ vars.XAI_FREE_QUOTA_CONFIRMED }}
-        run: node scripts/review-with-grok.mjs
+        run: node scripts/run-agent-step.mjs "grok-review" "Run quota-limited independent Grok secondary review" "scripts/review-with-grok.mjs"
       - name: Archive finished fixtures and expire stale live labels
-        run: node scripts/archive.mjs
+        run: node scripts/run-agent-step.mjs "archive" "Archive finished fixtures and expire stale live labels" "scripts/archive.mjs"
       - name: Study verified archives and build reusable historical memory
-        run: node scripts/archive-research-agent.mjs
+        run: node scripts/run-agent-step.mjs "archive-research" "Study verified archives and build reusable historical memory" "scripts/archive-research-agent.mjs"
       - name: Refresh free external multi-sport historical references
         continue-on-error: true
-        run: node scripts/collect-external-sports-data.mjs
+        run: node scripts/run-agent-step.mjs "external-sports-collection" "Refresh free external multi-sport historical references" "scripts/collect-external-sports-data.mjs"
       - name: Audit archive quality and build the retrieval index
-        run: node scripts/archive-study-agent.mjs
+        run: node scripts/run-agent-step.mjs "archive-study" "Audit archive quality and build the retrieval index" "scripts/archive-study-agent.mjs"
       - name: Build the reusable sports knowledge base
-        run: node scripts/build-knowledge-base.mjs
+        run: node scripts/run-agent-step.mjs "knowledge-base" "Build the reusable sports knowledge base" "scripts/build-knowledge-base.mjs"
       - name: Validate internal archive memory and simulator retrieval data
-        run: node scripts/validate-archive-memory.mjs
+        run: node scripts/run-agent-step.mjs "archive-memory-validation" "Validate internal archive memory and simulator retrieval data" "scripts/validate-archive-memory.mjs"
       - name: Run independent sports-only match simulations using refreshed archive memory
-        run: node scripts/simulate-matches.mjs
+        run: node scripts/run-agent-step.mjs "match-simulation" "Run independent sports-only match simulations using refreshed archive memory" "scripts/simulate-matches.mjs"
       - name: Reconcile predictions with verified final scores
-        run: node scripts/track-prediction-outcomes.mjs
+        run: node scripts/run-agent-step.mjs "prediction-outcomes" "Reconcile predictions with verified final scores" "scripts/track-prediction-outcomes.mjs"
       - name: Run lightweight independent quality agents
-        run: node scripts/quality-agents.mjs
+        run: node scripts/run-agent-step.mjs "quality-agents" "Run lightweight independent quality agents" "scripts/quality-agents.mjs"
       - name: Update the central source catalogue
-        run: node scripts/update-source-registry.mjs
+        run: node scripts/run-agent-step.mjs "source-registry" "Update the central source catalogue" "scripts/update-source-registry.mjs"
       - name: Reconcile agent tasks against collected evidence
-        run: node scripts/coordinate-agents.mjs
+        run: node scripts/run-agent-step.mjs "agent-reconciliation" "Reconcile agent tasks against collected evidence" "scripts/coordinate-agents.mjs"
       - name: Run dedicated calendar organizer agent
-        run: node scripts/calendar-organizer.mjs
+        run: node scripts/run-agent-step.mjs "calendar-organizer" "Run dedicated calendar organizer agent" "scripts/calendar-organizer.mjs"
       - name: Issue adaptive orders from the central brain
-        run: node scripts/brain-director.mjs
+        run: node scripts/run-agent-step.mjs "brain-director" "Issue adaptive orders from the central brain" "scripts/brain-director.mjs"
       - name: Build the general system status report
-        run: node scripts/system-status.mjs
+        run: node scripts/run-agent-step.mjs "system-status" "Build the general system status report" "scripts/system-status.mjs"
       - name: Validate generated communication board, brain orders and system status
         run: |
           node -e "const b=require('./data/agent-board.json'); const o=require('./data/brain-orders.json'); const s=require('./data/system-status.json'); if(!Array.isArray(b.messages)||!Array.isArray(b.agents)||!b.coordinator||!Array.isArray(o.orders)||!b.brain_director||s.schema_version!==1||!Array.isArray(s.issues)) process.exit(1); console.log(b.agents.length,'agents,',b.messages.length,'messages,',o.orders.length,'brain orders,',s.issues.length,'system issues')"
       - name: Compact active fixture data for faster downloads
-        run: node scripts/compact-matches.mjs
+        run: node scripts/run-agent-step.mjs "compact-matches" "Compact active fixture data for faster downloads" "scripts/compact-matches.mjs"
       - name: Commit daily agent reports
         shell: bash
         run: |
           set -euo pipefail
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add -f data/api-football-audit.json data/matches.json data/agent-board.json data/agent-reports.json data/calendar.json data/source-registry.json data/match-knowledge.json data/archive-research.json data/archive-study.json data/archive-intelligence.json data/external-sports-knowledge.json data/source-observations.json data/agent-health.json data/brain-orders.json data/system-status.json data/simulation-lab.json data/prediction-ledger.json data/archive/
+          git add -f data/api-football-audit.json data/matches.json data/agent-board.json data/agent-reports.json data/calendar.json data/source-registry.json data/match-knowledge.json data/archive-research.json data/archive-study.json data/archive-intelligence.json data/external-sports-knowledge.json data/source-observations.json data/agent-health.json data/agent-execution-errors.json data/brain-orders.json data/system-status.json data/simulation-lab.json data/prediction-ledger.json data/archive/
           for file in data/openai-review.json data/openai-review-status.json data/grok-review.json data/grok-review-status.json; do
             if [ -f "$file" ]; then git add -f "$file"; fi
           done
