@@ -28,6 +28,9 @@ on:
     workflows: ["Collect sports fixtures"]
     types: [completed]
     branches: [main]
+  schedule:
+    # Autonomous recovery/refresh cycle even if the fixture workflow is delayed.
+    - cron: "17 */2 * * *"
   workflow_dispatch:
 
 permissions:
