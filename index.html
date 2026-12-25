@@ -867,7 +867,7 @@ function loadTeamAnalysis(m){
 }
 async function refreshSimulationData(){
  try{
-  const response=await fetch('./data/simulation-lab.json',{headers:{accept:'application/json'},cache:'no-store'});
+  const response=await fetch('./data/simulation-lab.json',{headers:{accept:'application/json'},cache:'default'});
   if(!response.ok)throw Error('Simulation indisponible');
   const data=await response.json();
   simulationByMatch=new Map((Array.isArray(data.predictions)?data.predictions:[]).map(item=>[String(item.match_id),item]));
