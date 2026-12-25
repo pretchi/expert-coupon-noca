@@ -58,7 +58,7 @@ function ensureTeam(name, sport, competition) {
   teams[id] = row;
   return row;
 }
-function addTeamResult(teamName, opponent, match, side, score, sourceUrl, license) {
+function addTeamResult(teamName, opponent, match, side, score, sourceUrl, license, verifiedAt) {
   const team = ensureTeam(teamName, match.sport, match.competition);
   if (!team || !score) return;
   const own = side === "home" ? score.home : score.away;
@@ -131,8 +131,8 @@ for (const yearInfo of (index.years || [])) {
     ensureTeam(match.away, sport, match.competition);
     if (!match.home || !match.away) continue;
     if (score) {
-      addTeamResult(match.home, match.away, match, "home", score, sourceUrl, sourceRecord?.license);
-      addTeamResult(match.away, match.home, match, "away", score, sourceUrl, sourceRecord?.license);
+      addTeamResult(match.home, match.away, match, "home", score, sourceUrl, sourceRecord?.license, verifiedAt);
+      addTeamResult(match.away, match.home, match, "away", score, sourceUrl, sourceRecord?.license, verifiedAt);
       const pairKey = [normalize(match.home), normalize(match.away)].sort().join("|");
       const pair = headToHead[pairKey] || {
         teams: [match.home, match.away].sort((a, b) => a.localeCompare(b)),
