@@ -129,6 +129,8 @@ for (const yearInfo of (index.years || [])) {
     competitions[competitionKey] = competition;
     ensureTeam(match.home, sport, match.competition);
     ensureTeam(match.away, sport, match.competition);
+    if (match.home) teams[normalize(match.home)].archive_matches++;
+    if (match.away) teams[normalize(match.away)].archive_matches++;
     if (!match.home || !match.away) continue;
     if (score) {
       addTeamResult(match.home, match.away, match, "home", score, sourceUrl, sourceRecord?.license, verifiedAt);
