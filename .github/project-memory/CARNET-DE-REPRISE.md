@@ -593,3 +593,12 @@ Lecture des archives annuelles :
 - **Pages publiques :** les six rubriques publiques ne présentent pas Banque de données ni Archives ; l'artefact Pages n'embarque pas les archives ni la base sportive.
 - **Limite de confidentialité :** dépôt GitHub public ; exclusion de Pages ≠ confidentialité du dépôt.
 - **Prochaine action :** attendre le workflow déclenché par l'alignement du simulateur sur le rapport canonique ; vérifier la validation d'archive, la fraîcheur, le nombre de matchs avec historique réellement utilisé et le succès de la coordination centrale. Ensuite, améliorer le raccordement des échantillons d'archives sans compter deux fois les mêmes rencontres.
+
+
+### Résultat du dernier contrôle de publication et des rapports locaux
+
+- **GitHub Pages :** déploiement `51830525846` terminé avec succès ; les étapes de validation JavaScript, assemblage de la liste blanche, upload et déploiement sont toutes vertes.
+- **Pilotage et IA locale :** `data/system-status.json` contient maintenant 10 ordres récents expurgés ; `local-ai.html` ne charge plus que ce résumé public et n'appelle plus les JSON internes non publiés.
+- **Accueil :** le rendu périodique inconditionnel a été supprimé ; seul le contrôle de la fenêtre glissante reconstruit les cartes si la liste change.
+- **Workflow des agents :** le run `51830505102` a réussi les étapes de collecte, d'étude d'archives, de validation de mémoire, de simulation, de statut et de validation des rapports ; il a échoué uniquement à la dernière publication Git après trois courses de push concurrentes sur `main`. Les sorties vérifiées sont présentes dans le dépôt, mais le prochain cycle doit confirmer une publication propre sans course.
+- **Test téléphone :** pas encore réalisé ; le scroll mobile ne doit pas être déclaré définitivement validé sans contrôle sur Android.
