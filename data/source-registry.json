@@ -167,7 +167,6 @@
         "basketball",
         "volleyball",
         "handball",
-        "ice_hockey",
         "cricket"
       ],
       "mode": "scheduled_collector",
@@ -176,7 +175,7 @@
       "api_key_required": false,
       "data_license": "CC0-1.0 for men's football; Unlicense for women's football; CC-BY-SA-4.0 for other listed sports",
       "attribution": "EloCross and Wikipedia contributors where CC BY-SA 4.0 applies",
-      "publication_review": "National teams only; eight-year history window in collector. Apply the exact per-sport licence, attribution and share-alike terms. Results may lag and source errors/duplicates are possible."
+      "publication_review": "National teams only; eight-year history window in collector. Apply the exact per-sport licence, attribution and share-alike terms. Results may lag and source errors/duplicates are possible. La branche ice-hockey a été retirée après HTTP 404 confirmé le 25/12/2026; ne pas réessayer sans nouvel endpoint vérifié."
     },
     {
       "id": "nflverse-weekly-player-stats",
@@ -469,6 +468,38 @@
       ],
       "status": "candidate",
       "condition": "Free API key required. Terms allow use in own app and derived analysis but prohibit raw data feed/bulk redistribution and sharing keys. Activate only after a key is configured and endpoints/quotas are tested."
+    },
+    {
+      "id": "sportsevents24-public-events",
+      "name": "SportsEvents24",
+      "domain": "sportsevents24.com",
+      "sports": [
+        "football",
+        "basketball",
+        "cricket",
+        "ice_hockey",
+        "volleyball",
+        "handball",
+        "rugby",
+        "american_football",
+        "baseball"
+      ],
+      "role": [
+        "fixtures",
+        "results",
+        "tournaments"
+      ],
+      "status": "candidate_terms_and_endpoint_review",
+      "mode": "manual_validation_required",
+      "api_key_required": false,
+      "free_tier": {
+        "price": 0,
+        "requests_per_day": 100,
+        "records_per_month_without_key": 500,
+        "records_per_month_with_free_key": 1000
+      },
+      "documentation": "https://sportsevents24.com/api",
+      "admission": "Ne pas activer avant vérification de la réponse réelle, des conditions de réutilisation/publication et de l'apport net par sport. Quotas modestes; pas de collecte massive."
     }
   ],
   "policies": {
@@ -1360,7 +1391,7 @@
       ]
     }
   ],
-  "updated_at": "2026-12-25T16:16:31.317Z",
+  "updated_at": "2026-12-25T16:49:21.365Z",
   "discovery_summary": {
     "domains_catalogued": 8,
     "newly_discovered_pending_review": 3,
