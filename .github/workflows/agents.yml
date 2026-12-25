@@ -82,7 +82,9 @@ jobs:
         run: node scripts/archive-study-agent.mjs
       - name: Build the reusable sports knowledge base
         run: node scripts/build-knowledge-base.mjs
-      - name: Run independent sports-only match simulations
+      - name: Study archives and prepare the internal retrieval index
+        run: node scripts/archive-study-agent.mjs
+      - name: Run independent sports-only match simulations using refreshed archive memory
         run: node scripts/simulate-matches.mjs
       - name: Reconcile predictions with verified final scores
         run: node scripts/track-prediction-outcomes.mjs
