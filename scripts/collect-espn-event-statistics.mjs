@@ -200,6 +200,17 @@ const leaderPlayerRows = payload => {
   }
   return rows;
 };
+
+// Reuse cached ESPN leader cards as verified player evidence. This fills
+// older football summaries without spending another API request.
+for (const event of Object.values(cache.events || {})) {
+  if (!Array.isArray(event.players) || event.players.length) continue;
+  const players = leaderPlayerRows({ leaders: Array.isArray(event.leaders) ? event.leaders : [] });
+  if (players.length) {
+    event.players = players;
+    event.player_statistics_source = "event_leaders_cache_migration";
+  }
+}
 let requests = 0;
 let succeeded = 0;
 let noStats = 0;
