@@ -54,27 +54,6 @@
       "publication_review": "Respect free-tier limits, attribution and current provider terms; requests are deliberately spaced to avoid rate limiting."
     },
     {
-      "id": "sportscore-match-details",
-      "name": "SportScore",
-      "domain": "sportscore.com",
-      "role": [
-        "recent_results",
-        "team_form",
-        "head_to_head"
-      ],
-      "sports": [
-        "football",
-        "basketball",
-        "cricket",
-        "tennis"
-      ],
-      "mode": "not_used",
-      "status": "disabled",
-      "schedule": "none",
-      "api_key_required": false,
-      "publication_review": "Removed from the public site and data pipeline. Do not reactivate without a fresh terms-of-use and legal review for the intended jurisdiction."
-    },
-    {
       "id": "mediafootdz-fixtures",
       "name": "MediaFootDZ",
       "domain": "mediafootdz.dz",
@@ -500,6 +479,38 @@
       },
       "documentation": "https://sportsevents24.com/api",
       "admission": "Ne pas activer avant vérification de la réponse réelle, des conditions de réutilisation/publication et de l'apport net par sport. Quotas modestes; pas de collecte massive."
+    },
+    {
+      "id": "api-tennis-free",
+      "name": "api.tennis",
+      "domain": "api.tennis",
+      "role": [
+        "tennis_fixtures",
+        "tennis_results",
+        "set_scores",
+        "official_rankings"
+      ],
+      "sports": [
+        "tennis"
+      ],
+      "status": "candidate_free_key_required",
+      "mode": "optional_monthly_quota",
+      "api": "https://api.tennis/v1/matches/upcoming",
+      "documentation": "https://api.tennis/docs.html",
+      "api_key_required": true,
+      "secret_name": "API_TENNIS_KEY",
+      "free_tier": {
+        "price": 0,
+        "requests_per_month": 250,
+        "requests_per_second": 1,
+        "commercial_use": false
+      },
+      "limitations": [
+        "Le calendrier gratuit ne couvre que 1 à 2 jours à venir.",
+        "Quota mensuel limité; appels regroupés et mis en cache.",
+        "Aucun appel avant configuration d'une clé gratuite et confirmation d'un usage non commercial."
+      ],
+      "admission": "Activer uniquement après ajout d'une clé gratuite, validation réelle du format de réponse et contrôle du quota. Ne jamais utiliser les estimations calculées par le fournisseur."
     }
   ],
   "policies": {
@@ -1391,12 +1402,37 @@
       ]
     }
   ],
-  "updated_at": "2026-12-25T16:49:21.365Z",
+  "updated_at": "2026-12-25T16:50:00.832Z",
   "discovery_summary": {
     "domains_catalogued": 8,
     "newly_discovered_pending_review": 3,
     "observed_this_run": 8,
     "source_observations_processed": 12000,
     "match_records_scanned": 2994
-  }
+  },
+  "retired_sources": [
+    {
+      "id": "sportscore-match-details",
+      "name": "SportScore",
+      "domain": "sportscore.com",
+      "role": [
+        "recent_results",
+        "team_form",
+        "head_to_head"
+      ],
+      "sports": [
+        "football",
+        "basketball",
+        "cricket",
+        "tennis"
+      ],
+      "mode": "not_used",
+      "status": "retired",
+      "schedule": "none",
+      "api_key_required": false,
+      "publication_review": "Removed from the public site and data pipeline. Do not reactivate without a fresh terms-of-use and legal review for the intended jurisdiction.",
+      "retired_at": "2026-12-25",
+      "retirement_reason": "Conditions publiques interdisant l'extraction automatisée, l'agrégation et la republication sans consentement exprès; aucune activation sans autorisation écrite."
+    }
+  ]
 }
