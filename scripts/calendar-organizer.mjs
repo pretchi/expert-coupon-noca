@@ -201,5 +201,5 @@ const output = {
   unscheduled
 };
 
-await fs.writeFile("data/calendar.json", JSON.stringify(output, null, 2) + "\n");
+await fs.writeFile("data/calendar.json", JSON.stringify(output) + "\n");
 console.log(`Calendar organizer: ${output.scheduled_matches}/${output.total_matches} rencontres rangées sur ${days.length} journées; ${unscheduled.length} sans date/heure valide.`);
