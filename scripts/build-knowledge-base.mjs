@@ -192,6 +192,50 @@ database.archive_research = {
   policy: archiveResearch.policy || "Only verified final results may inform historical analysis."
 };
 
+// Importer les résultats historiques explicitement terminés depuis les archives.
+const archiveIndex = await (async () => {
+  try { return JSON.parse(await fs.readFile("data/archive/index.json", "utf8")); }
+  catch { return { years: [] }; }
+})();
+for (const yearInfo of (archiveIndex.years || [])) {
+  let archived = [];
+  try {
+    const data = JSON.parse(await fs.readFile(yearInfo.file, "utf8"));
+    archived = Array.isArray(data.matches) ? data.matches : [];
+  } catch {}
+  for (const match of archived) {
+    if (match.archive_status !== "finished" || match.status !== "finished") continue;
+    const sourceUrl = match.source_url || (match.source_records || []).find(item => /^https?:\\/\\//i.test(item?.source_url || ""))?.source_url;
+    if (!sourceUrl || !/^https?:\\/\\//i.test(sourceUrl)) continue;
+    const final = (match.openligadb_results || []).find(item =>
+      String(item.resultTypeKind || "").toLowerCase() === "after90minutes" ||
+      /endresult|final result|full time/i.test(String(item.resultName || "")));
+    const homeGoals = final && Number.isFinite(Number(final.pointsTeam1)) ? Number(final.pointsTeam1) : null;
+    const awayGoals = final && Number.isFinite(Number(final.pointsTeam2)) ? Number(final.pointsTeam2) : null;
+    if (homeGoals === null || awayGoals === null || !match.home || !match.away || !Number.isFinite(Date.parse(match.date || ""))) continue;
+    const verified = {
+      event_id: String(match.id || match.external_id || ""),
+      date: match.date,
+      competition: match.competition || null,
+      goals_for: homeGoals,
+      goals_against: awayGoals,
+      result: homeGoals > awayGoals ? "W" : homeGoals < awayGoals ? "L" : "D",
+      venue: "home",
+      source: match.source || "unknown",
+      source_url: sourceUrl,
+      verified_at: match.verified_at || null
+    };
+    addResult(match.home, match.away, verified, match, "home");
+    addResult(match.away, match.home, {
+      ...verified,
+      goals_for: awayGoals,
+      goals_against: homeGoals,
+      result: awayGoals > homeGoals ? "W" : awayGoals < homeGoals ? "L" : "D",
+      venue: "away"
+    }, match, "away");
+  }
+}
+
 for (const source of (sourceRegistry.discovered_sources || [])) {
   const urls = [...(source.example_urls || [])];
   if (!urls.length) continue;
