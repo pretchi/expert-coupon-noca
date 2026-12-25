@@ -9,7 +9,6 @@ on:
       - "scripts/collect-football-data-org.mjs"
       - "scripts/collect-external-sports-data.mjs"
       - "scripts/collect-balldontlie.mjs"
-      - "scripts/collect-football-data-org.mjs"
       - "config/api-keys.json"
       - "scripts/update-source-registry.mjs"
       - "scripts/calendar-organizer.mjs"
@@ -48,6 +47,7 @@ jobs:
           XAI_API_KEY: ${{ secrets.XAI_API_KEY }}
           BALLDONTLIE_API_KEY: ${{ secrets.BALLDONTLIE_API_KEY }}
           GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+          FOOTBALL_DATA_API_KEY: ${{ secrets.FOOTBALL_DATA_API_KEY }}
         run: node scripts/check-api-keys.mjs
       - name: Check primary collector syntax
         run: |
@@ -74,13 +74,6 @@ jobs:
       - name: Collect OpenLigaDB fixtures, results and supported competitions
         continue-on-error: true
         run: node scripts/collect-openligadb.mjs
-      - name: Check and collect optional football-data.org free-tier fixtures
-        continue-on-error: true
-        env:
-          FOOTBALL_DATA_API_KEY: ${{ secrets.FOOTBALL_DATA_API_KEY }}
-        run: |
-          node --check scripts/collect-football-data-org.mjs
-          node scripts/collect-football-data-org.mjs
       - name: Discover distant fixture calendars with Tavily (optional, quota-limited)
         continue-on-error: true
         env:
@@ -159,7 +152,7 @@ jobs:
               fi
               while IFS= read -r file; do
                 case "$file" in
-                  data/matches.json|data/calendar.json|data/match-knowledge.json|data/external-sports-knowledge.json|data/openligadb-data.json|data/openligadb-status.json|data/thesportsdb-status.json|data/tavily-discovery-status.json|data/balldontlie-data.json|data/balldontlie-status.json|data/football-data-org-status.json|data/source-observations.json|data/source-registry.json|data/archive/*)
+                  data/matches.json|data/calendar.json|data/match-knowledge.json|data/external-sports-knowledge.json|data/openligadb-data.json|data/openligadb-status.json|data/thesportsdb-status.json|data/tavily-discovery-status.json|data/balldontlie-data.json|data/balldontlie-status.json|data/football-data-org-status.json|data/sporting-events-cache.json|data/sporting-events-status.json|data/openfootball-cache.json|data/openfootball-status.json|data/football-statistical-priors.json|data/forecast-zone-status.json|data/sportsevents24-cache.json|data/sportsevents24-status.json|data/source-observations.json|data/source-registry.json|data/archive/*)
                     git checkout --theirs -- "$file"
                     git add "$file"
                     ;;
