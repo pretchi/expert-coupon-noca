@@ -9,7 +9,7 @@ const readJson = async (path, fallback) => {
 const [matchesData, knowledge, archiveStudy] = await Promise.all([
   readJson("data/matches.json", { matches: [] }),
   readJson("data/match-knowledge.json", { fixtures: {}, results: {}, teams: {} }),
-  readJson("data/archive-intelligence.json", { generated_at: null, teams: {} })
+  readJson("data/archive-research.json", { generated_at: null, teams: {}, head_to_head: {} })
 ]);
 const archiveResearchAge = Date.now() - Date.parse(archiveStudy.generated_at || "");
 const archiveResearchFresh = Number.isFinite(archiveResearchAge) && archiveResearchAge >= 0 && archiveResearchAge <= 36 * 60 * 60 * 1000;
@@ -22,11 +22,12 @@ const archiveProfiles = new Map(Object.values(archiveResearchFresh ? archiveStud
 const validResult = item => Number.isFinite(Date.parse(item?.date || "")) &&
   Number.isFinite(Number(item?.goals_for)) && Number.isFinite(Number(item?.goals_against)) &&
   Number(item.goals_for) >= 0 && Number(item.goals_against) >= 0 &&
-  typeof (item.source_url || item.url) === "string" && /^https?:\/\//i.test(item.source_url || item.url);
+  typeof (item.source_url || item.url) === "string" && /^https?:\/\//i.test(item.source_url || item.url) &&
+  Number.isFinite(Date.parse(item.verified_at || ""));
 const recentFor = (fixture, team, kickoff) => {
   const section = (fixture.recent_results || []).find(row => normalize(row.team) === normalize(team));
   const archived = knowledge.teams?.[normalize(team)]?.last_results || [];
-  const studied = archiveProfiles.get(normalize(team))?.last_matches || [];
+  const studied = (archiveProfiles.get(normalize(team))?.last_results || []).map(row => ({ ...row, dataset: "confirmed_archive" }));
   const combined = [...(section?.results || []), ...archived,
     ...studied.map(row => ({ ...row, team, event_id: row.match_id, dataset: "confirmed_archive" }))];
   const unique = new Map();
