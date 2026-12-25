@@ -1,48 +1,41 @@
 {
   "schema_version": 1,
   "provider": "ESPN public event summaries",
-  "generated_at": "2026-12-25T20:08:15.149Z",
-  "updated_at": "2026-12-25T20:08:15.149Z",
+  "generated_at": "2026-12-25T20:11:02.646Z",
+  "updated_at": "2026-12-25T20:11:02.646Z",
   "blocked": false,
-  "total_events": 391,
+  "total_events": 427,
   "by_sport": {
     "basketball": {
-      "events": 210,
-      "players": 3648,
-      "team_stat_rows": 9028,
-      "events_with_player_stats": 169,
-      "events_with_team_stats": 169
+      "events": 228,
+      "players": 4072,
+      "team_stat_rows": 10044,
+      "events_with_player_stats": 187,
+      "events_with_team_stats": 187
     },
     "football": {
-      "events": 181,
-      "players": 1430,
-      "team_stat_rows": 10100,
-      "events_with_player_stats": 181,
-      "events_with_team_stats": 181
+      "events": 199,
+      "players": 1572,
+      "team_stat_rows": 11150,
+      "events_with_player_stats": 199,
+      "events_with_team_stats": 199
     }
   },
   "totals": {
-    "players": 5078,
-    "team_stat_rows": 19128,
-    "events_with_player_stats": 350,
-    "events_with_team_stats": 350
+    "players": 5644,
+    "team_stat_rows": 21194,
+    "events_with_player_stats": 386,
+    "events_with_team_stats": 386
   },
   "last_run": {
     "requests": 36,
-    "succeeded": 35,
+    "succeeded": 36,
     "no_statistics": 0,
-    "not_found": 1,
-    "errors": [
-      {
-        "event_id": "401918060",
-        "sport": "basketball",
-        "status": 404,
-        "message": "Event summary not found; cached to avoid repeated requests."
-      }
-    ],
+    "not_found": 0,
+    "errors": [],
     "candidate_counts_by_sport": {
-      "football": 208,
-      "basketball": 160
+      "football": 190,
+      "basketball": 142
     },
     "requested_by_sport": {
       "football": 18,
@@ -50,27 +43,27 @@
     },
     "succeeded_by_sport": {
       "football": 18,
-      "basketball": 17
+      "basketball": 18
     },
     "not_found_by_sport": {
       "football": 0,
-      "basketball": 1
+      "basketball": 0
     },
     "attached_by_sport": {
-      "football": 434,
-      "basketball": 384
+      "football": 471,
+      "basketball": 413
     },
     "queue_counts_by_sport": {
       "football": 18,
       "basketball": 18
     },
     "candidate_remaining_by_sport": {
-      "football": 190,
-      "basketball": 142
+      "football": 172,
+      "basketball": 124
     },
-    "queued_remaining": 332,
+    "queued_remaining": 296,
     "max_requests_per_run": 36,
-    "attached_result_rows": 818,
+    "attached_result_rows": 884,
     "horizon_hours": 72
   },
   "notes": {
