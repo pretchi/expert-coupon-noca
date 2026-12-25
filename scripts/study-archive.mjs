@@ -44,7 +44,7 @@ function finalScore(match) {
     method: final ? "OpenLigaDB final result" : "explicit final numeric score"
   };
 }
-function ensureTeam(name, sport, competition) {
+function ensureTeam(name, sport, competition, countMatch = true) {
   const id = normalize(name);
   if (!id) return null;
   const row = teams[id] || {
@@ -54,12 +54,12 @@ function ensureTeam(name, sport, competition) {
   };
   if (sport && !row.sports.includes(sport)) row.sports.push(sport);
   if (competition && !row.competitions.includes(competition)) row.competitions.push(competition);
-  row.archive_matches++;
+  if (countMatch) row.archive_matches++;
   teams[id] = row;
   return row;
 }
 function addTeamResult(teamName, opponent, match, side, score, sourceUrl, license, verifiedAt) {
-  const team = ensureTeam(teamName, match.sport, match.competition);
+  const team = ensureTeam(teamName, match.sport, match.competition, false);
   if (!team || !score) return;
   const own = side === "home" ? score.home : score.away;
   const against = side === "home" ? score.away : score.home;
@@ -145,7 +145,7 @@ for (const yearInfo of (index.years || [])) {
         home_score: score.home, away_score: score.away,
         halftime_home: score.halftime_home, halftime_away: score.halftime_away,
         competition: match.competition || null, sport,
-        source, source_url: sourceUrl, verified_at: match.verified_at || null
+        source, source_url: sourceUrl, verified_at: verifiedAt
       });
       pair.matches.sort((a, b) => Date.parse(b.date) - Date.parse(a.date));
       pair.matches = pair.matches.slice(0, 30);
