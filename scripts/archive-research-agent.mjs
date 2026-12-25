@@ -68,6 +68,8 @@ const addTeam = (name, opponent, match, side, result) => {
     side,
     competition: match.competition || null,
     score: result ? (side === "home" ? result.home + "-" + result.away : result.away + "-" + result.home) : null,
+    goals_for: result ? (side === "home" ? result.home : result.away) : null,
+    goals_against: result ? (side === "home" ? result.away : result.home) : null,
     outcome: result ? ((side === "home" ? result.home : result.away) > (side === "home" ? result.away : result.home) ? "W" :
       (side === "home" ? result.home : result.away) < (side === "home" ? result.away : result.home) ? "L" : "D") : null,
     source: match.source || null,
@@ -87,8 +89,13 @@ for (const yearInfo of (index.years || [])) {
     quality.archive_records_read++;
     if (match.archive_status !== "finished" || match.status !== "finished") continue;
     quality.explicitly_finished++;
-    const sourceUrl = match.source_url || (match.source_records || []).find(x => /^https?:\\/\\//i.test(x.source_url || ""))?.source_url;
-    if (!sourceUrl || !/^https?:\\/\\//i.test(sourceUrl) || !Date.parse(match.date || "")) {
+    const sourceRecords = Array.isArray(match.source_records) ? match.source_records : [];
+    const proof = sourceRecords.find(item => /^https?:\\/\\//i.test(item?.source_url || item?.url || "") &&
+      Date.parse(item?.verified_at || "")) ||
+      ( /^https?:\\/\\//i.test(match.source_url || "") && Date.parse(match.verified_at || "")
+        ? { source: match.source, source_url: match.source_url, verified_at: match.verified_at } : null );
+    const sourceUrl = proof?.source_url || proof?.url || null;
+    if (!proof || !sourceUrl || !Date.parse(match.date || "")) {
       quality.skipped_unverified_records++;
       continue;
     }
@@ -114,9 +121,9 @@ for (const yearInfo of (index.years || [])) {
         penalty: goal.isPenalty === true,
         own_goal: goal.isOwnGoal === true
       })) : [],
-      source: match.source || (match.sources || [])[0] || null,
+      source: proof.source || match.source || (match.sources || [])[0] || null,
       source_url: sourceUrl,
-      verified_at: match.verified_at || null,
+      verified_at: proof.verified_at || match.verified_at,
       archived_at: match.archived_at || null,
       year: yearInfo.year
     };
