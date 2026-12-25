@@ -68,10 +68,13 @@ function deduplicateMatches(items) {
       sources,
       source_records: sourceRecords,
       source_urls: sourceUrls,
-      source_confirmation_level: new Set(sourceRecords.filter(record => String(record.source || "").toLowerCase() !== "sporting events").map(record => {
-        try { return new URL(record.source_url || record.url).hostname.toLowerCase().replace(/^www\\./, ""); }
-        catch { return null; }
-      }).filter(Boolean)).size > 1 ? "multi_source" : primary.source_confirmation_level,
+      source_confirmation_level: (() => {
+        const count = new Set(sourceRecords.filter(record => String(record.source || "").toLowerCase() !== "sporting events").map(record => {
+          try { return new URL(record.source_url || record.url).hostname.toLowerCase().replace(/^www\\./, ""); }
+          catch { return null; }
+        }).filter(Boolean)).size;
+        return count > 1 ? "multi_source" : count === 1 ? "single_source" : "no_source_evidence";
+      })(),
       independent_source_count: new Set(sourceRecords.filter(record => String(record.source || "").toLowerCase() !== "sporting events").map(record => {
         try { return new URL(record.source_url || record.url).hostname.toLowerCase().replace(/^www\\./, ""); }
         catch { return null; }
