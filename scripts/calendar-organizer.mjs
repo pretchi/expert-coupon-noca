@@ -22,8 +22,10 @@ function deduplicateMatches(items) {
   for (const match of items) {
     const timestamp = Date.parse(match.date);
     if (!Number.isFinite(timestamp) || !match.home || !match.away) continue;
-    const teams = [normalizeTeam(match.home), normalizeTeam(match.away)].sort();
-    const key = [String(match.sport || "unknown").toLowerCase(), ...teams, new Date(timestamp).toISOString()].join("|");
+    const home = normalizeTeam(match.home);
+    const away = normalizeTeam(match.away);
+    // L’ordre domicile/extérieur fait partie de l’identité d’une rencontre.
+    const key = [String(match.sport || "unknown").toLowerCase(), home, away, new Date(timestamp).toISOString()].join("|");
     if (!groups.has(key)) groups.set(key, []);
     groups.get(key).push(match);
   }
