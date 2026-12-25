@@ -1,32 +1,29 @@
 {
   "schema_version": 1,
-  "audited_at": "2026-12-25T20:29:33.356Z",
+  "audited_at": "2026-12-25T20:35:46.113Z",
   "purpose": "One-sample internal validation only; no odds, no prediction inputs, no public publication.",
   "provider": "ESPN public event summary",
   "status": "sample_received_with_statistics",
   "requests_made": 1,
   "sample": {
     "sport": "football",
-    "slug": "por.1",
-    "event_id": "401885407",
-    "match_id": "espn-401885355",
-    "upcoming_match": "Gil Vicente - Arouca",
-    "historical_team": "Gil Vicente",
-    "historical_opponent": "Vitória de Guimaraes",
-    "historical_competition": "Portuguese Primeira Liga",
-    "historical_date": "2026-11-02T20:15:00.000Z",
-    "source_url": "https://site.api.espn.com/apis/site/v2/sports/soccer/por.1/summary?event=401885407"
+    "slug": "sco.1",
+    "event_id": "401878346",
+    "match_id": "espn-401878301",
+    "upcoming_match": "Dundee - St Mirren",
+    "historical_team": "St Mirren",
+    "historical_opponent": "Motherwell",
+    "historical_competition": "Scottish Premiership",
+    "historical_date": "2026-10-31T15:00:00.000Z",
+    "source_url": "https://site.api.espn.com/apis/site/v2/sports/soccer/sco.1/summary?event=401878346"
   },
   "available_team_statistics": [
-    "accurateCrosses",
-    "accurateLongBalls",
     "accuratePasses",
     "blockedShots",
     "crossPct",
     "effectiveClearance",
     "effectiveTackles",
     "foulsCommitted",
-    "interceptions",
     "longballPct",
     "offsides",
     "passPct",
@@ -39,8 +36,6 @@
     "shotsOnTarget",
     "tacklePct",
     "totalClearance",
-    "totalCrosses",
-    "totalLongBalls",
     "totalPasses",
     "totalShots",
     "totalTackles",
@@ -49,9 +44,7 @@
   ],
   "available_player_statistics": [
     "accuratePasses",
-    "bigChanceCreated",
     "defensiveInterventions",
-    "duelsWon",
     "effectiveTackles",
     "goalsConceded",
     "saves",
@@ -67,7 +60,7 @@
   "leader_player_count": 8,
   "leader_group_shapes": [
     {
-      "team": "Gil Vicente",
+      "team": "Motherwell",
       "categories": [
         {
           "name": "Total Shots",
@@ -88,7 +81,7 @@
       ]
     },
     {
-      "team": "Vitória de Guimaraes",
+      "team": "St Mirren",
       "categories": [
         {
           "name": "Total Shots",
