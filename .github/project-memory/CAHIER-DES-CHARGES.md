@@ -924,3 +924,15 @@ Pour le football, la fiche affiche, uniquement lorsque calculés à partir de do
 Les statistiques événementielles (tirs, tirs cadrés, corners, cartons, fautes, touches, joueurs) restent « indisponibles » tant que les observations correspondantes ne sont pas sourcées. Une projection de buts ne permet pas de déduire ces marchés.
 
 Le Pilotage doit présenter les indicateurs réels de l'étude d'archives : rencontres conservées, résultats vérifiés, équipes profilées et confrontations directes. Les compteurs doivent provenir des rapports générés et non de valeurs fixes.
+
+### Catalogue externe multi-sports ajouté à la mémoire interne — 25 décembre 2026
+
+Le second agent d'étude indexe maintenant séparément le catalogue de références externes fourni par `data/external-sports-knowledge.json`. Le cycle du 18:42Z a validé le rapport et l'index.
+
+- 20 372 résultats de sélections nationales avec date, URL, licence et date de collecte : football 7 889 ; rugby 1 373 ; basket 2 336 ; volley 3 013 ; handball 2 298 ; cricket 3 463.
+- 60 rencontres de cricket détaillées provenant de Cricsheet.
+- 19 400 lignes de statistiques de joueurs NFL provenant de nflverse.
+- Cette couche est séparée de l'archive canonique des clubs : elle conserve les périmètres nationaux, les sources et les licences, sans mélanger les sports ni transformer ces références en scores confirmés de rencontres de clubs.
+- Elle est actuellement cataloguée pour la recherche future ; elle ne modifie pas automatiquement les probabilités du simulateur.
+
+Le cycle de simulation du 18:42:30Z a aussi confirmé 43 rencontres avec au moins un historique d'équipe archivé et 15 confrontations directes vérifiées, sur 105 simulations produites parmi 112 candidates. La couverture de l'archive canonique de résultats reste football/OpenLigaDB ; les autres sports sont des références séparées en attendant leur validation et leur intégration adaptées.
