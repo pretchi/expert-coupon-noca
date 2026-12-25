@@ -13,15 +13,11 @@ const now = new Date().toISOString();
 const isHttpUrl = value => { try { const url = new URL(String(value || "")); return url.protocol === "http:" || url.protocol === "https:"; } catch { return false; } };
 const sourceRows = Object.entries(research.source_counts || {}).sort((a, b) => b[1] - a[1]);
 const totalSources = sourceRows.reduce((sum, [, count]) => sum + Number(count || 0), 0);
-const sports = Object.entries(research.sport_counts || {}).map(([sport, stats]) => ({
+const sports = Object.entries(research.sports || research.sport_counts || {}).map(([sport, count]) => ({
   sport,
-  archived_matches: Number(stats.archived_matches || 0),
-  confirmed_results: Number(stats.confirmed_results || 0),
-  result_coverage_percent: stats.archived_matches
-    ? Math.round(stats.confirmed_results / stats.archived_matches * 1000) / 10 : null
+  verified_finished_matches: Number(typeof count === "number" ? count : (count?.verified_finished_matches || count?.confirmed_results || 0))
 }));
-const missingScoreCoverage = Object.values(research.coverage || {}).length
-  ? Number(research.coverage.finished_without_confirmed_score || 0) : 0;
+const missingScoreCoverage = Number(research.coverage?.rejected_without_score ?? research.coverage?.finished_without_confirmed_score ?? 0);
 const pendingCount = Object.keys(ledger.pending || {}).length;
 const settledCount = Object.keys(ledger.settled || {}).length;
 const report = {
@@ -114,7 +110,7 @@ const intelligence = {
     average_goals_against: team.average_goals_against ?? null,
     form_last_5: team.form_last_5 || "",
     form_last_10: (team.last_results || []).slice(0, 10).map(row => row.result).join(""),
-    last_matches: (team.last_results || []).filter(row => isHttpUrl(row.source_url) && Number.isFinite(Date.parse(row.verified_at || "")) && Number.isFinite(Date.parse(row.date || "")) && Number.isFinite(Number(row.goals_for)) && Number.isFinite(Number(row.goals_against))).map(row => ({ event_id: row.event_id || "", date: row.date, sport: row.sport || team.sports?.[0] || "unknown", opponent: row.opponent, score_for: Number(row.goals_for), score_against: Number(row.goals_against), goals_for: Number(row.goals_for), goals_against: Number(row.goals_against), outcome: row.result, competition: row.competition || null, source: row.source || null, source_url: row.source_url, verified_at: row.verified_at, side: row.venue || null, license: row.license || null })),
+    last_matches: (team.last_results || []).filter(row => isHttpUrl(row.source_url) && Number.isFinite(Date.parse(row.verified_at || "")) && Number.isFinite(Date.parse(row.date || "")) && Number.isFinite(Number(row.score_for)) && Number.isFinite(Number(row.score_against))).map(row => ({ event_id: row.event_id || "", date: row.date, sport: row.sport || team.sports?.[0] || "unknown", opponent: row.opponent, score_for: Number(row.score_for), score_against: Number(row.score_against), goals_for: row.sport === "football" ? Number(row.goals_for) : null, goals_against: row.sport === "football" ? Number(row.goals_against) : null, outcome: row.result, competition: row.competition || null, source: row.source || null, source_url: row.source_url, verified_at: row.verified_at, side: row.venue || null, license: row.license || null })),
     last_results: (team.last_results || []).filter(row =>
       isHttpUrl(row.source_url) &&
       Number.isFinite(Date.parse(row.verified_at || "")) &&
