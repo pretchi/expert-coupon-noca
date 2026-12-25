@@ -35,7 +35,7 @@ const validExternalRow = row => Number.isFinite(Date.parse(row?.date || "")) &&
 const externalTeamRows = (external.team_results || []).filter(validExternalRow);
 
 const normalizeExternalTeam = value => String(value || "").normalize("NFKD").toLowerCase()
-  .replace(/[\\u0300-\\u036f]/g, "").replace(/[^a-z0-9]+/g, " ").trim();
+  .replace(/[\u0300-\u036f]/g, "").replace(/[^a-z0-9]+/g, " ").trim();
 const externalScoredRows = externalTeamRows.filter(row => {
   const home = Number(row.home_score), away = Number(row.away_score);
   if (!Number.isFinite(home) || !Number.isFinite(away) || home < 0 || away < 0) return false;
