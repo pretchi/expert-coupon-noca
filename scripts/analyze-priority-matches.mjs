@@ -402,14 +402,19 @@ for (const match of matches) {
     away: summarize(awayResults),
     comparison_status: homeResults.length >= 10 && awayResults.length >= 10 ? "recent_form_complete" : (homeResults.length && awayResults.length ? "partial_evidence" : "insufficient_sample"),
     source: "ESPN",
-    source_url: "https://site.api.espn.com/apis/site/v2/sports/soccer/all/teams/",
+    source_url: (homeId && teamSlugById.get(String(homeId)))
+      ? `${scheduleBase}/${teamSlugById.get(String(homeId))}/teams/${homeId}/schedule`
+      : (awayId && teamSlugById.get(String(awayId)))
+        ? `${scheduleBase}/${teamSlugById.get(String(awayId))}/teams/${awayId}/schedule` : null,
     verified_at: retrievedAt
   };
   match.analysis_evidence = {
     provider: "ESPN",
     retrieved_at: retrievedAt,
-    home_schedule_url: homeId ? `${base}/${homeId}/schedule` : null,
-    away_schedule_url: awayId ? `${base}/${awayId}/schedule` : null,
+    home_schedule_url: homeId && teamSlugById.get(String(homeId))
+      ? `${scheduleBase}/${teamSlugById.get(String(homeId))}/teams/${homeId}/schedule` : null,
+    away_schedule_url: awayId && teamSlugById.get(String(awayId))
+      ? `${scheduleBase}/${teamSlugById.get(String(awayId))}/teams/${awayId}/schedule` : null,
     errors: [homeId && !homeResults.length ? `Aucun résultat récent exploitable pour ${match.home}` : null,
       awayId && !awayResults.length ? `Aucun résultat récent exploitable pour ${match.away}` : null].filter(Boolean)
   };
