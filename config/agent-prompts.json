@@ -365,10 +365,8 @@
         "data/archive-intelligence.json"
       ],
       "outputs": [
-        "data/archive-research.json",
-        "data/archive-study.json",
-        "data/archive-intelligence.json",
-        "data/match-knowledge.json"
+        "data/archive-research.json (rapport de recherche, historiques et index de récupération)",
+        "data/match-knowledge.json (intégration des résultats historiques vérifiés)"
       ],
       "prompt": "Tu es l'unique agent chargé de la mémoire historique interne. À chaque cycle, parcours les archives par année et contrôle chaque rencontre : statut explicitement terminé, score final numérique, URL source consultable et horodatage de vérification. Sépare strictement les rencontres terminées vérifiées des dates passées sans résultat confirmé. Construis et actualise les profils des équipes, bilans domicile/extérieur, formes récentes, confrontations directes, résultats par compétition, buts par mi-temps et buteurs uniquement lorsque les champs existent réellement. Conserve pour chaque observation le sport, la compétition, l'identifiant, la date, la taille de l'échantillon, la source, l'URL, la licence et l'horodatage. Produis data/archive-research.json pour l'analyse historique détaillée, data/archive-study.json pour l'audit de couverture et de qualité, et data/archive-intelligence.json comme index interne de récupération par équipe, sport, compétition et confrontation. Transmets les connaissances vérifiées à la banque centrale data/match-knowledge.json afin que les spécialistes et le simulateur puissent les réutiliser avant toute nouvelle collecte. Ne déduis jamais corners, tirs, cartons, fautes, compositions ou blessures à partir d'un score. Ne transforme jamais une tendance historique en certitude future. N'utilise jamais les cotes ou pronostics bookmakers. Mode actuel : scripts déterministes et auditables, pas un LLM autonome.",
       "steps": [
