@@ -1,25 +1,22 @@
 {
   "provider": "API-Sports / API-Football",
-  "audited_at": "2026-12-25T18:33:02.131Z",
+  "audited_at": "2026-12-25T18:34:42.052Z",
   "dates_checked": [
-    "2026-12-24"
+    "2026-12-24",
+    "2026-12-23",
+    "2026-12-22"
   ],
-  "status": "endpoints_replied_without_statistics",
+  "status": "no_finished_fixture_sample",
   "requests_made": 3,
-  "quota_remaining": "52",
-  "fixtures_found": 72,
-  "sample_fixture": {
-    "id": 1659604,
-    "date": "2026-12-24T01:00:00+00:00",
-    "league": "Friendlies Clubs",
-    "country": "World",
-    "home": "Venados FC",
-    "away": "Club America",
-    "status": "FT"
-  },
+  "quota_remaining": "99",
+  "fixtures_found": 0,
+  "sample_fixture": null,
   "team_statistics": [],
   "player_statistics": [],
   "notes": [
-    "Les endpoints ont répondu, mais cet échantillon ne contient pas de statistiques."
+    "fixtures: réponse fournisseur en erreur (HTTP 200).",
+    "fixtures: réponse fournisseur en erreur (HTTP 200).",
+    "fixtures: réponse fournisseur en erreur (HTTP 200).",
+    "Aucun match terminé exploitable trouvé sur les trois dates contrôlées."
   ]
 }
