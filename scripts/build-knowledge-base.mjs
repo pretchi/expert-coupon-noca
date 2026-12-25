@@ -36,12 +36,19 @@ const addResult = (team, opponent, result, match, side) => {
   const eventId = String(result.event_id || match.id || "");
   const key = [normalize(team), eventId, result.date].join("|");
   const old = database.results[key] || {};
+  const sport = match.sport || result.sport || "unknown";
+  const rawFor = result.score_for ?? result.goals_for ?? result.points_for ?? result.runs_for;
+  const rawAgainst = result.score_against ?? result.goals_against ?? result.points_against ?? result.runs_against;
+  const scoreFor = rawFor !== null && rawFor !== undefined && Number.isFinite(Number(rawFor)) ? Number(rawFor) : null;
+  const scoreAgainst = rawAgainst !== null && rawAgainst !== undefined && Number.isFinite(Number(rawAgainst)) ? Number(rawAgainst) : null;
+  const scoreUnit = sport === "football" ? "goals" : sport === "basketball" ? "points" : sport === "cricket" ? "runs" : "sport_score";
   database.results[key] = {
-    ...old, id: key, event_id: eventId, date: result.date, sport: match.sport || "unknown",
+    ...old, id: key, event_id: eventId, date: result.date, sport,
     competition: result.competition || match.competition || null,
     team, opponent: result.opponent || opponent, side: result.venue || side || null,
-    goals_for: Number.isFinite(Number(result.goals_for)) ? Number(result.goals_for) : null,
-    goals_against: Number.isFinite(Number(result.goals_against)) ? Number(result.goals_against) : null,
+    score_for: scoreFor, score_against: scoreAgainst, score_unit: scoreUnit,
+    goals_for: sport === "football" ? scoreFor : null,
+    goals_against: sport === "football" ? scoreAgainst : null,
     result: result.result || null, source: result.source || match.source || null,
     source_url: result.source_url || match.source_url || null,
     verified_at: result.verified_at || match.verified_at || now,
