@@ -358,9 +358,20 @@ function searchableText(m){
  searchIndexCache.set(m,cached);
  return cached;
 }
+function effectiveStatus(m){
+ const providerStatus=String(m.status||'unknown').toLowerCase();
+ const kickoff=Date.parse(m.date);
+ if(providerStatus==='finished'||providerStatus==='live')return providerStatus;
+ if(providerStatus==='upcoming'&&Number.isFinite(kickoff)&&kickoff>Date.now())return 'upcoming';
+ // Une heure de coup d'envoi dépassée ne prouve pas que le match a commencé.
+ // Sans confirmation de la source, on le retire des rencontres à venir.
+ return 'unconfirmed';
+}
 function filtered(){return all.filter(m=>{
- const matchesFilters=(sport==='all'||m.sport===sport)&&(status==='all'||m.status===status);
- if(!matchesFilters)return false;
+ const currentStatus=effectiveStatus(m);
+ const matchesSport=sport==='all'||m.sport===sport;
+ const matchesStatus=status==='all'?(currentStatus==='upcoming'||currentStatus==='live'):currentStatus===status;
+ if(!matchesSport||!matchesStatus)return false;
  return !searchQuery||searchableText(m).includes(searchQuery);
 }).sort((a,b)=>Date.parse(a.date)-Date.parse(b.date));}
 function sourceConfirmationCount(m){
