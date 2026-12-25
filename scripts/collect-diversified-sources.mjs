@@ -82,7 +82,7 @@ async function collectSportingEvents(existingFixtures) {
     const date = rawDate.slice(0, 10);
     const time = String(event.time_utc || event.kickoff_utc || rawDate.slice(11, 16) || "").slice(0, 5);
     if (!validTeam(home) || !validTeam(away) || home.toLowerCase() === away.toLowerCase()
-      || !/^\\d{4}-\\d{2}-\\d{2}$/.test(date) || !/^([01]\\d|2[0-3]):[0-5]\\d$/.test(time)) { rejected++; continue; }
+      || !/^\d{4}-\d{2}-\d{2}$/.test(date) || !/^([01]\d|2[0-3]):[0-5]\d$/.test(time)) { rejected++; continue; }
     const kickoff = new Date(date + "T" + time + ":00Z");
     if (!Number.isFinite(kickoff.getTime()) || kickoff <= now || kickoff.getTime() > now.getTime() + 60 * 24 * HOUR) { rejected++; continue; }
     const sourceUrl = sport === "basketball" ? "https://sporting-events.org/data/nba/" : "https://sporting-events.org/data/";
