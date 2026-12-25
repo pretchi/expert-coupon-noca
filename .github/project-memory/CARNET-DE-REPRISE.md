@@ -698,3 +698,15 @@ Lecture des archives annuelles :
 - Le rapport conserve les périmètres, sources, licences et horodatages. Ces références ne sont pas converties en résultats de clubs ni utilisées automatiquement pour modifier les prédictions.
 - Validation du cycle d'étude : succès. Simulation du cycle 18:42:30Z : 105/112 candidates simulées, 43 rencontres avec au moins un historique d'équipe archivé, 15 H2H vérifiés.
 - La mémoire canonique de clubs reste limitée au football/OpenLigaDB ; priorité suivante : valider l'identité et le périmètre avant d'exploiter les références multi-sports dans les spécialistes correspondants.
+
+
+### Validation finale — mémoire historique réellement réutilisée
+
+- **Workflow :** exécution complète terminée avec succès le 25 décembre 2026 vers 18:44 UTC. La validation d'archives, le simulateur, le coordinateur central, le rapport système et le commit des données ont tous réussi.
+- **Agent d'archives :** 3 923 enregistrements étudiés ; 3 173 résultats acceptés ; 701 statuts incertains rejetés ; 49 résultats sans score final rejetés ; 408 profils d'équipes ; 2 240 confrontations ; 36 compétitions ; 500 buteurs indexés.
+- **Banque :** `data/match-knowledge.json` importe 3 173 résultats archivés vérifiés et 408 profils.
+- **Simulateur :** `archive_research_used: true`, rapport canonique `data/archive-research.json`, 105 simulations sur 112 rencontres et 7 sans historique suffisant. La nouvelle mesure confirme que 43 rencontres ont effectivement utilisé au moins un résultat archivé dans leur échantillon.
+- **Coordinateur central :** étape terminée avec succès ; l'agent `archive-research-agent` a un ordre terminé et une sortie horodatée vérifiable.
+- **Résultat :** la mémoire d'archives n'est plus seulement stockée : elle est étudiée, contrôlée, importée et effectivement utilisée par le simulateur quand l'échantillon le nécessite.
+- **Limites :** les 3 173 résultats confirmés proviennent d'OpenLigaDB dans ce cycle ; la couverture historique vérifiée est encore principalement football. Tennis reste absent des collectes acceptées.
+- **Prochaine action :** poursuivre l'enrichissement des rubriques publiques et des données multi-sports ; élargir les sources historiques indépendantes et les événements de match (tirs, corners, cartons, fautes) uniquement lorsqu'ils sont réellement disponibles.
