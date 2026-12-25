@@ -1,4 +1,5 @@
 import fs from "node:fs/promises";
+import { isBasketballResultFromCompetition } from "./basketball-validation.mjs";
 
 const read = async (path, fallback) => {
   try { return JSON.parse(await fs.readFile(path, "utf8")); }
@@ -93,9 +94,9 @@ for (const match of fixtures) {
   const kickoff = Date.parse(match.date);
   const homeProfile = teams[normalize(match.home)];
   const awayProfile = teams[normalize(match.away)];
-  const homeRows = (homeProfile?.last_results || []).filter(row => validResult(row, kickoff))
+  const homeRows = (homeProfile?.last_results || []).filter(row => validResult(row, kickoff) && isBasketballResultFromCompetition(row, match.competition))
     .sort((a, b) => Date.parse(b.date) - Date.parse(a.date)).slice(0, 10);
-  const awayRows = (awayProfile?.last_results || []).filter(row => validResult(row, kickoff))
+  const awayRows = (awayProfile?.last_results || []).filter(row => validResult(row, kickoff) && isBasketballResultFromCompetition(row, match.competition))
     .sort((a, b) => Date.parse(b.date) - Date.parse(a.date)).slice(0, 10);
   const home = summarize(homeRows);
   const away = summarize(awayRows);
