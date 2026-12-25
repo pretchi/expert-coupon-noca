@@ -4,7 +4,7 @@ const read = async (path, fallback = {}) => {
   try { return JSON.parse(await fs.readFile(path, "utf8")); }
   catch { return fallback; }
 };
-const [matchesData, board, health, registry, calendar, archive, simulation, archiveResearch, archiveStudy, archiveIntelligence] = await Promise.all([
+const [matchesData, board, health, registry, calendar, archive, simulation, archiveResearch] = await Promise.all([
   read("data/matches.json", { matches: [] }),
   read("data/agent-board.json", { agents: [], messages: [], task_queue: [], priority_queue: [] }),
   read("data/agent-health.json", { summary: {}, agents: [] }),
@@ -12,9 +12,7 @@ const [matchesData, board, health, registry, calendar, archive, simulation, arch
   read("data/calendar.json", {}),
   read("data/archive/index.json", {}),
   read("data/simulation-lab.json", { predictions: [], generated_at: null }),
-  read("data/archive-research.json", { coverage: {}, teams: {}, generated_at: null }),
-  read("data/archive-study.json", { coverage: {}, generated_at: null }),
-  read("data/archive-intelligence.json", { quality: {}, teams: {}, generated_at: null })
+  read("data/archive-research.json", { coverage: {}, teams: {}, generated_at: null })
 ]);
 const now = new Date();
 const nowIso = now.toISOString();
@@ -114,17 +112,14 @@ add("archive-watch-agent", "check_archive_freshness", "normal",
   [], "scripts/archive.mjs", freshHours(archiveAt, 36) ? "completed" : "review_required",
   "Index d'archive horodaté et cohérent.");
 const archiveResearchFresh = freshHours(archiveResearch.generated_at, 36);
-const archiveStudyFresh = freshHours(archiveStudy.generated_at, 36);
-const archiveIntelligenceFresh = freshHours(archiveIntelligence.generated_at, 36);
-const confirmedArchiveScores = Number(archiveResearch.coverage?.confirmed_score_records ?? archiveResearch.coverage?.verified_finished ?? 0);
-const archiveMemoryReady = archiveResearchFresh && archiveStudyFresh && archiveIntelligenceFresh &&
-  Number(archiveResearch.coverage?.archive_records_read || archiveResearch.coverage?.archive_entries || 0) > 0 &&
-  Number(archiveIntelligence.quality?.confirmed_score_records || 0) === confirmedArchiveScores;
+const confirmedArchiveScores = Number(archiveResearch.coverage?.verified_finished || archiveResearch.coverage?.confirmed_score_records || 0);
+const archiveMemoryReady = archiveResearchFresh &&
+  Number(archiveResearch.coverage?.archive_records_read || archiveResearch.coverage?.archive_entries || 0) > 0;
 add("archive-research-agent", "study_and_index_verified_historical_archives", "high",
   "Étudier les archives terminées, extraire les résultats prouvés et préparer une mémoire historique réutilisable par le simulateur.",
-  [], "scripts/archive-research-agent.mjs + scripts/archive-study-agent.mjs",
+  [], "scripts/archive-research-agent.mjs",
   archiveMemoryReady ? "completed" : "review_required",
-  "Étude, audit et index interne horodatés par sport, équipe, compétition et confrontation. Scores confirmés avec provenance : " + confirmedArchiveScores + ".");
+  "Index interne horodaté par sport, équipe, compétition et confrontation. Scores confirmés avec provenance : " + confirmedArchiveScores + ".");
 const counts = Object.fromEntries(["completed", "in_progress", "queued", "review_required"].map(status =>
   [status, orders.filter(order => order.status === status).length]));
 const output = {
