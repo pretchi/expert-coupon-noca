@@ -55,7 +55,8 @@ for(const m of matches){
  if(teams[0]&&teams[1]&&teams[0].toLowerCase()===teams[1].toLowerCase())
   anomalies.push({match_id:m.id,type:"identical_teams",severity:"high"});
 }
-const total=matches.length, ranked=Object.entries(sourceCounts).sort((a,b)=>b[1]-a[1]), top=ranked[0]||["none",0];\nconst anomalyMatches = new Set(anomalies.map(item=>String(item.match_id))).size;
+const total=matches.length, ranked=Object.entries(sourceCounts).sort((a,b)=>b[1]-a[1]), top=ranked[0]||["none",0];
+const anomalyMatches = new Set(anomalies.map(item=>String(item.match_id))).size;
 const missing=["football","basketball"].filter(s=>!sportCounts[s]);
 const archiveTime=Date.parse(archive.generated_at||"");
 const report={generated_at:nowIso,execution_mode:"deterministic_lightweight_audits_not_autonomous_llm",
