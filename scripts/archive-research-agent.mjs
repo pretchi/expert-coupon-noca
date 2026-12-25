@@ -52,7 +52,7 @@ const halfTimeFrom = match => {
   const home = finiteScore(row.pointsTeam1, match.sport), away = finiteScore(row.pointsTeam2, match.sport);
   return home !== null && away !== null ? { home, away } : null;
 };
-const teams = {}, headToHead = {}, competitions = {}, sports = {}, sourceCounts = {}, scorerCounts = {};
+const teams = {}, headToHead = {}, competitions = {}, sports = {}, sportCoverage = {}, sourceCounts = {}, scorerCounts = {};
 const retrievalIndex = [];
 const coverage = { archive_records_read: 0, explicitly_finished: 0, verified_finished: 0,
   rejected_unconfirmed: 0, rejected_without_source: 0, rejected_without_score: 0, rejected_invalid_date: 0,
@@ -67,6 +67,11 @@ for (const yearInfo of (index.years || [])) {
     const id = String(match.id || [match.sport, match.home, match.away, match.date].join("|"));
     if (seen.has(id)) continue;
     seen.add(id);
+    const sport = match.sport || "unknown";
+    const sportRow = sportCoverage[sport] || { archived_records: 0, explicitly_finished: 0, verified_finished: 0,
+      rejected_unconfirmed: 0, rejected_without_source: 0, rejected_without_score: 0, rejected_invalid_date: 0 };
+    sportRow.archived_records++;
+    sportCoverage[sport] = sportRow;
     const sourceUrls = [
       ...(Array.isArray(match.source_records) ? match.source_records.map(item => item?.source_url || item?.url) : []),
       match.source_url,
@@ -83,21 +88,24 @@ for (const yearInfo of (index.years || [])) {
     retrievalIndex.push(searchRow);
     if (match.archive_status !== "finished" || !(match.status === "finished" || match.match_is_finished === true)) {
       coverage.rejected_unconfirmed++;
+      sportRow.rejected_unconfirmed++;
       continue;
     }
     coverage.explicitly_finished++;
+    sportRow.explicitly_finished++;
     if (!Number.isFinite(Date.parse(match.date || "")) || Date.parse(match.date || "") === 0) {
       coverage.rejected_invalid_date++;
+      sportRow.rejected_invalid_date++;
       continue;
     }
     const proof = sourceProof(match);
-    if (!proof) { coverage.rejected_without_source++; continue; }
+    if (!proof) { coverage.rejected_without_source++; sportRow.rejected_without_source++; continue; }
     const score = scoreFrom(match);
-    if (!score) { coverage.rejected_without_score++; continue; }
+    if (!score) { coverage.rejected_without_score++; sportRow.rejected_without_score++; continue; }
     if (!match.home || !match.away || !Number.isFinite(Date.parse(match.date || ""))) continue;
     coverage.verified_finished++;
+    sportRow.verified_finished++;
     searchRow.verified_result = true;
-    const sport = match.sport || "unknown";
     sports[sport] = (sports[sport] || 0) + 1;
     const competition = match.competition || "unknown";
     competitions[competition] = (competitions[competition] || 0) + 1;
@@ -175,7 +183,7 @@ const output = {
   execution_mode: "deterministic_archive_research_not_autonomous_llm",
   policy: "Seules les rencontres explicitement terminées, avec score final et source horodatée, alimentent les historiques. Les statuts incertains sont exclus. Aucune statistique absente n'est estimée.",
   archive: { generated_at: index.generated_at || null, total_archived: Number(index.total_archived || 0), years: index.years || [] },
-  coverage, sports, competitions, source_counts: sourceCounts, teams, head_to_head: headToHead,
+  coverage, sports, sport_coverage: sportCoverage, competitions, source_counts: sourceCounts, teams, head_to_head: headToHead,
   retrieval_index: retrievalIndex,
   scorers: Object.values(scorerCounts).sort((a,b) => b.goals - a.goals).slice(0, 500)
 };
