@@ -264,6 +264,52 @@ th,td{padding:7px 5px!important;overflow-wrap:anywhere}
 @media(min-width:521px){body{max-width:520px!important;min-height:100vh;border-left:1px solid #203b59;border-right:1px solid #203b59}}
 @media(max-width:360px){.mainnav,.site-nav{grid-template-columns:repeat(2,minmax(0,1fr))!important}.hero-copy h2{font-size:29px!important}.metric strong,.stat b{font-size:19px!important}}
 .load-more-wrap{grid-column:1/-1;display:flex;justify-content:center;padding:18px 8px}.load-more-wrap button{width:min(100%,360px);padding:13px 16px}
+
+/* Navigation mobile : ruban horizontal lisible, sans écraser les libellés */
+@media(max-width:650px){
+  .top{align-items:center!important}
+  .mainnav{
+    display:flex!important;
+    flex-wrap:nowrap!important;
+    justify-content:flex-start!important;
+    gap:7px!important;
+    overflow-x:auto!important;
+    overflow-y:hidden!important;
+    overscroll-behavior-x:contain;
+    -webkit-overflow-scrolling:touch;
+    scrollbar-width:none;
+    padding:7px 2px 9px!important;
+    margin:0!important;
+    border-top:1px solid #1b3552;
+    scroll-snap-type:x proximity;
+  }
+  .mainnav::-webkit-scrollbar{display:none}
+  .mainnav a{
+    flex:0 0 auto!important;
+    min-height:40px!important;
+    min-width:max-content!important;
+    padding:9px 12px!important;
+    border:1px solid #244b75!important;
+    border-radius:10px!important;
+    background:linear-gradient(180deg,#102641,#09182b)!important;
+    font-size:11px!important;
+    white-space:nowrap!important;
+    overflow-wrap:normal!important;
+    scroll-snap-align:start;
+  }
+  .mainnav a.navactive{
+    background:linear-gradient(120deg,#1265c0,#07366e)!important;
+    border-color:#3995ed!important;
+  }
+  .brand{min-width:0}
+  .brand h1{font-size:17px!important}
+  .brand p{font-size:9px!important;letter-spacing:.07em!important}
+  .status{max-width:132px;white-space:normal!important;line-height:1.25;text-align:center}
+}
+@media(max-width:360px){
+  .mainnav a{padding:8px 10px!important;font-size:10px!important}
+  .brand h1{font-size:15px!important}
+}
 </style>
 </head>
 <body><main class="wrap">
