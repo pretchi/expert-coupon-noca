@@ -598,48 +598,6 @@
       "admission": "Candidate only. Validate one free games endpoint per selected league and public reuse terms before activation. Exclude all odds and paid endpoints."
     },
     {
-      "id": "sportscore-public-api",
-      "name": "SportScore public sports API",
-      "domain": "sportscore.com",
-      "api": "https://sportscore.com/api/widget/",
-      "documentation": "https://sportscore.com/developers/",
-      "terms": "https://sportscore.com/developers/terms/",
-      "role": [
-        "fixtures",
-        "live_scores",
-        "recent_results",
-        "standings",
-        "top_scorers",
-        "player_statistics",
-        "match_details",
-        "team_fixtures"
-      ],
-      "sports": [
-        "football",
-        "basketball",
-        "cricket",
-        "tennis"
-      ],
-      "status": "candidate_permission_and_api_terms_pending",
-      "mode": "candidate_only_not_collected",
-      "api_key_required": false,
-      "free_tier": {
-        "price": 0,
-        "requests_per_24_hours_per_ip": 10000,
-        "signup_required": false,
-        "cache_seconds": 60
-      },
-      "attribution_required": {
-        "text": "Powered by SportScore",
-        "url": "https://sportscore.com/",
-        "placement": "Visible link on every page or screen that displays SportScore data"
-      },
-      "allowed_use": "Terms permit caching, combining data into derived dashboards/analytics and monetized applications when attribution is displayed.",
-      "restrictions": "Do not mirror/rehost raw API responses as a competing sports-data feed or redistribute bulk datasets. Use only selected normalized/derived match facts; retain source provenance and visible attribution. Do not treat as sole source of truth.",
-      "admission": "Not approved for ingestion. Require explicit confirmation that API access terms permit automated derived use on this public site, then validate attribution and one response per sport.",
-      "condition": "Developer documentation advertises a free API with attribution, but the general terms restrict automated requests, scraping, rehosting and public redistribution. Do not automate or cache responses until API-specific reuse permission is confirmed in writing. Exclude odds fields."
-    },
-    {
       "id": "api-sports-basketball-free",
       "name": "API-Basketball (API-Sports)",
       "domain": "api-sports.io",
