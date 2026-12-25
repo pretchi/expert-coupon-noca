@@ -71,6 +71,7 @@ for (const match of matches) {
     team_ids: { home: match.home_team_id || null, away: match.away_team_id || null },
     sources: [...new Set([...(old.sources || []), ...(match.sources || []), ...(match.source ? [match.source] : [])])],
     evidence, recent_results: match.recent_results || old.recent_results || [],
+    head_to_head: match.head_to_head || old.head_to_head || null,
     statistics: match.statistics || old.statistics || null,
     analysis_evidence: match.analysis_evidence || old.analysis_evidence || null,
     first_seen: old.first_seen || now, last_seen: now,
