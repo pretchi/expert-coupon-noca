@@ -114,10 +114,15 @@ if (!sample && report.status === "not_tested") {
       }
       const playerStats = [];
       for (const group of players) {
-        for (const player of group.statistics || group.athletes || []) {
-          for (const category of player.statistics || []) {
-            for (const stat of category.stats || []) {
-              if (stat.name || stat.abbreviation || stat.label) playerStats.push(String(stat.name || stat.abbreviation || stat.label));
+        const categories = Array.isArray(group.statistics) ? group.statistics : [];
+        for (const category of categories) {
+          const athletes = category.athletes || category.statistics || [];
+          for (const athlete of athletes) {
+            const stats = athlete.stats || athlete.statistics || [];
+            const labels = category.labels || category.keys || [];
+            for (let index = 0; index < stats.length; index++) {
+              const label = labels[index] || stats[index]?.name || stats[index]?.abbreviation || stats[index]?.label;
+              if (label) playerStats.push(String(label));
             }
           }
         }
