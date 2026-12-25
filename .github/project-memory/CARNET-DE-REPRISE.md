@@ -251,3 +251,19 @@ Le propriétaire travaille principalement depuis son téléphone Android. Privil
 - **Validation locale disponible :** le script passe le contrôle de syntaxe en contexte module asynchrone. Son exécution réelle et la génération de `data/archive-study.json` restent à confirmer par le prochain workflow.
 - **Confidentialité :** le dépôt/GitHub Pages étant publics, les JSON restent publiquement accessibles même si les liens sont retirés. Une vraie protection nécessite une architecture privée séparée ; ne pas prétendre le contraire.
 - **Prochaine action :** vérifier le workflow déclenché par les nouveaux commits, lire `data/archive-study.json`, puis corriger la collecte/archivage des scores finaux qui manquent dans les archives.
+
+
+### Rectification de l'architecture Archives / Banque de données — 25 décembre 2026
+
+Le cahier des charges confirme que Banque de données et Archives sont des modules internes de mémoire, non des rubriques de navigation destinées aux visiteurs. Les pages `database.html` et `archive.html` sont conservées sans lien dans la navigation principale et portent `noindex,nofollow`. **Cela ne protège pas les fichiers JSON : le dépôt et GitHub Pages étant publics, les données restent accessibles par URL directe.** Une confidentialité réelle exige une architecture privée distincte.
+
+Vérification du code réel et corrections apportées :
+- L'agent d'étude actuellement présent est `scripts/archive-research-agent.mjs`. Il lit `data/archive/index.json` et les archives annuelles ; il retient seulement les rencontres explicitement terminées avec score final, URL source et date de vérification.
+- Sa sortie réelle est `data/archive-research.json`, avec profils d'équipes, résultats historiques, confrontations directes, buteurs, sports, compétitions, sources et mesures de couverture.
+- Le simulateur lit maintenant cette sortie réelle (`data/archive-research.json`) au lieu de l'ancien chemin inexistant `data/archive-intelligence.json`. Il peut récupérer les derniers résultats vérifiés et les confrontations historiques ; seules les données antérieures au coup d'envoi et dans la fenêtre d'étude sont admissibles.
+- Le coordinateur central lit désormais le même rapport et marque la mission de l'agent d'archives selon la fraîcheur réelle de cette sortie ; la référence à des scripts inexistants `study-archive.mjs` et `archive-study-agent.mjs` a été retirée.
+- Le workflow ne tente plus d'ajouter le fichier inexistant `data/archive-intelligence.json` ; il versionne le vrai rapport `data/archive-research.json`.
+
+**Fichiers modifiés dans ce correctif :** `scripts/simulate-matches.mjs`, `scripts/brain-director.mjs`, `.github/workflows/agents.yml`.
+**Commit workflow :** `c3c739be142074e33b8829f673e62989d8f72194`.
+**Tests en attente :** exécution complète du workflow après ce commit, contrôle de la mission dans `data/brain-orders.json`, confirmation que `data/archive-research.json` est généré et que le simulateur signale `archive_research_used: true` lorsqu'il est assez récent.
