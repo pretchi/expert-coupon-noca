@@ -4,7 +4,7 @@ const read = async (path, fallback = {}) => {
   try { return JSON.parse(await fs.readFile(path, "utf8")); }
   catch { return fallback; }
 };
-const [matchesData, board, health, registry, calendar, orders, archive,
+const [matchesData, board, health, registry, calendar, orders, archive, agentExecutions,
   thesportsdbStatus, openligadbStatus, tavilyStatus, openaiStatus, grokStatus] = await Promise.all([
   read("data/matches.json", { matches: [] }),
   read("data/agent-board.json", { agents: [], task_queue: [], priority_queue: [] }),
@@ -13,6 +13,7 @@ const [matchesData, board, health, registry, calendar, orders, archive,
   read("data/calendar.json", {}),
   read("data/brain-orders.json", { orders: [], summary: {} }),
   read("data/archive/index.json", {}),
+  read("data/agent-execution-errors.json", { executions: [] }),
   read("data/thesportsdb-status.json", {}),
   read("data/openligadb-status.json", {}),
   read("data/tavily-discovery-status.json", {}),
@@ -72,9 +73,12 @@ const blockedApiSources = apiSources.filter(source => source.blocked_until_manua
 const waitingQuotaSources = apiSources.filter(source => source.state === "waiting_for_free_quota_confirmation");
 const orderCounts = orders.summary || {};
 const anomalyCount = Number(healthSummary.anomalies_detected || 0);
+const executionRows = Array.isArray(agentExecutions.executions) ? agentExecutions.executions : [];
+const failedExecutions = executionRows.filter(item => item.status === "failed");
 const issues = [];
 if (missingSports.length) issues.push({ severity: "high", code: "missing_sports", title: "Couverture sportive à compléter", detail: missingSportDetails });
 if (anomalyCount) issues.push({ severity: "high", code: "data_anomalies", title: "Anomalies à vérifier", detail: anomalyCount + " anomalie(s) détectée(s)." });
+if (failedExecutions.length) issues.push({ severity: "high", code: "agent_execution_failures", title: "Étapes agents en échec", detail: failedExecutions.length + " étape(s) isolée(s) : " + failedExecutions.map(item => item.agent_id).join(", ") + ". Les autres étapes ont continué." });
 if (Number(healthSummary.top_source_share_percent || 0) >= 70) issues.push({ severity: "high", code: "source_concentration", title: "Source trop dominante", detail: healthSummary.top_source + " représente " + healthSummary.top_source_share_percent + "% des observations comptées." });
 if (pendingSources.length) issues.push({ severity: "normal", code: "pending_sources", title: "Sources découvertes à examiner", detail: pendingSources.length + " domaine(s) en attente de revue des conditions et de la couverture." });
 if (Number(orderCounts.queued || 0)) issues.push({ severity: "normal", code: "queued_missions", title: "Missions en attente", detail: orderCounts.queued + " ordre(s) non exécuté(s) par un agent dédié." });
@@ -122,7 +126,8 @@ const report = {
     queued_deep_review_tasks: Number(board.coordinator?.queued_deep_review_tasks || 0),
     api_sources_total: apiSources.length,
     api_sources_blocked: blockedApiSources.length,
-    api_sources_waiting_for_quota: waitingQuotaSources.length
+    api_sources_waiting_for_quota: waitingQuotaSources.length,
+    agent_steps_total: executionRows.length, agent_steps_failed: failedExecutions.length
   },
   archive_research: {
     agent_id: "archive-research-agent", generated_at: archiveResearch.generated_at || null,
@@ -145,6 +150,12 @@ const report = {
     policy: "Only source-verified finished results feed historical analysis."
   },
   api_sources: apiSources,
+  agent_execution: {
+    generated_at: agentExecutions.generated_at || null,
+    total: executionRows.length,
+    failed: failedExecutions.length,
+    executions: executionRows.slice(-30)
+  },
   freshness: {
     matches_generated_at: matchesData.generated_at || null, matches_age_hours: generatedAge,
     health_generated_at: health.generated_at || null, health_age_hours: healthAge,
