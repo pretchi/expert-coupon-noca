@@ -31,6 +31,8 @@ function parts(date, options) {
 }
 
 for (const match of matches) {
+  // La rubrique À venir ne contient que les statuts futurs explicitement publiés.
+  if (String(match.status || "").toLowerCase() !== "upcoming") continue;
   const timestamp = Date.parse(match.date);
   if (!Number.isFinite(timestamp)) {
     unscheduled.push({
@@ -44,6 +46,8 @@ for (const match of matches) {
     });
     continue;
   }
+
+  if (timestamp <= Date.now()) continue;
 
   const date = new Date(timestamp);
   const p = parts(date, { year: "numeric", month: "2-digit", day: "2-digit" });
