@@ -537,7 +537,7 @@ for (const match of basketballSelected) {
       home.venue_split.home.sample_size >= 3 && away.venue_split.away.sample_size >= 3
       ? "modérée" : "limitée";
   }
-  const basketballSourceUrls = [...new Set([...homeResults, ...awayResults].map(item => item.source_url).filter(url => /^https?:\\/\\//i.test(url)))];
+  const basketballSourceUrls = [...new Set([...homeResults, ...awayResults].map(item => item.source_url).filter(url => /^https?:\/\//i.test(url)))];
   const basketballLatestResult = [...homeResults, ...awayResults]
     .map(item => Date.parse(item.date || ""))
     .filter(Number.isFinite)
