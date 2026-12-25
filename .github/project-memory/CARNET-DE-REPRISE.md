@@ -236,3 +236,18 @@ Le propriétaire travaille principalement depuis son téléphone Android. Privil
 - Le commit a régénéré notamment `data/calendar.json`, `data/matches.json`, `data/simulation-lab.json`, `data/match-knowledge.json`, les rapports d'agents et les archives.
 - Le workflow de déploiement Pages déclenché par cette exécution est en cours ; attendre sa conclusion avant de considérer le dernier cycle publié.
 - La dernière validation « Validate inline JavaScript » du workflow Pages précédent a réussi ; aucun test tactile Android n'a encore été effectué.
+
+
+### Session — 2026-12-25 — Agent d'étude des archives
+
+- **Demande du propriétaire :** Banque de données et Archives utilisées en interne ; un agent doit étudier l'historique pour le rendre exploitable plus tard par les agents et le simulateur.
+- **Constat technique :** l'index annonce 3 933 archives. Échantillon vérifié des fichiers annuels 2024–2026 : 3 201 rencontres explicitement terminées, 680 passées au résultat non confirmé ; aucune des 3 201 lignes terminées inspectées ne contient actuellement les deux scores numériques nécessaires à l'étude des résultats. Les données récentes vérifiées existent séparément dans `data/match-knowledge.json`, avec notamment des résultats par équipe et leurs sources.
+- **Nouveau fichier :** `scripts/archive-study-agent.mjs`.
+- **Fichiers modifiés :** `.github/workflows/agents.yml`, cahier et carnet.
+- **Fonction de l'agent :** lecture seule ; analyse les archives annuelles, sépare résultats terminés et résultats non confirmés, vérifie score + URL + date de vérification, produit des profils d'équipes à partir des résultats historiques réellement vérifiés, reprend séparément les résultats récents vérifiés de la base de connaissances, résume la qualité de l'archive et les performances évaluées du registre de prévisions.
+- **Sortie attendue :** `data/archive-study.json`, ajoutée au commit automatique des rapports d'agents.
+- **Garde-fous :** aucune utilisation des rencontres non confirmées ; aucun score absent transformé en zéro ; aucune modification automatique du simulateur.
+- **Intégration :** exécution après l'évaluation des prévisions dans le workflow récurrent ; contrôle `node --check` et déclenchement du workflow lors d'une modification de l'agent.
+- **Validation locale disponible :** le script passe le contrôle de syntaxe en contexte module asynchrone. Son exécution réelle et la génération de `data/archive-study.json` restent à confirmer par le prochain workflow.
+- **Confidentialité :** le dépôt/GitHub Pages étant publics, les JSON restent publiquement accessibles même si les liens sont retirés. Une vraie protection nécessite une architecture privée séparée ; ne pas prétendre le contraire.
+- **Prochaine action :** vérifier le workflow déclenché par les nouveaux commits, lire `data/archive-study.json`, puis corriger la collecte/archivage des scores finaux qui manquent dans les archives.
