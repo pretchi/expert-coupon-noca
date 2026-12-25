@@ -32,6 +32,19 @@ test("independent providers are counted once even when a provider has multiple s
   assert.deepEqual(result.providers, ["espn.com", "mediafootdz.dz"]);
 });
 
+test("OpenFootball GitHub URLs are classified without crashing", () => {
+  const result = inspectMatchProvenance({
+    id: "fixture-openfootball",
+    sport: "football",
+    source_records: [
+      record("OpenFootball", "https://github.com/openfootball/football.json/blob/master/2026-27/eng.1.json", "openfootball-123")
+    ]
+  }, now);
+
+  assert.equal(result.status, "single_source_review");
+  assert.deepEqual(result.providers, ["openfootball.org"]);
+});
+
 test("a single valid provider remains explicitly under review", () => {
   const result = inspectMatchProvenance({
     id: "fixture-2",
