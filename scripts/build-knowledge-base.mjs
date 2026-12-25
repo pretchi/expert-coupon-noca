@@ -11,7 +11,9 @@ let externalSports = { team_results: [], cricket_match_summaries: [], nfl_refere
 try { externalSports = JSON.parse(await fs.readFile('data/external-sports-knowledge.json', 'utf8')); } catch {}
 let archiveIntelligence = { generated_at: null, quality: {}, sports: {}, teams: {}, head_to_head: {} };
 try { archiveIntelligence = JSON.parse(await fs.readFile("data/archive-intelligence.json", "utf8")); } catch {}
-let archiveResearch = { generated_at: null, coverage: {}, teams: {} };\ntry { archiveResearch = JSON.parse(await fs.readFile("data/archive-research.json", "utf8")); } catch {}\nlet database = { version: 1, created_at: new Date().toISOString(), updated_at: null, fixtures: {}, teams: {}, results: {}, sources: {}, external_sports: {} };
+let archiveResearch = { generated_at: null, coverage: {}, teams: {} };
+try { archiveResearch = JSON.parse(await fs.readFile("data/archive-research.json", "utf8")); } catch {}
+let database = { version: 1, created_at: new Date().toISOString(), updated_at: null, fixtures: {}, teams: {}, results: {}, sources: {}, external_sports: {} };
 try { database = { ...database, ...JSON.parse(await fs.readFile(databasePath, "utf8")) }; } catch {}
 const now = new Date().toISOString();
 const normalize = value => String(value || "").normalize("NFKD").toLowerCase()
@@ -177,7 +179,7 @@ for (const profile of Object.values(archiveResearch.teams || {})) {
   database.teams[teamKey] = team;
   for (const result of (profile.last_results || [])) {
     if (!result?.event_id || !Number.isFinite(Date.parse(result.date || "")) ||
-        !/^https?:\\/\\//i.test(result.source_url || "") ||
+        !/^https?:\/\//i.test(result.source_url || "") ||
         !["W", "D", "L"].includes(result.result)) continue;
     const resultKey = [teamKey, String(result.event_id), result.date].join("|");
     database.results[resultKey] = {
