@@ -1,0 +1,35 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import { isHttpUrl, isValidFootballResult, isValidBasketballResult, isValidSampleSummary } from "../scripts/analysis-validation.mjs";
+
+test("URL source: accepts only absolute HTTP(S) URLs", () => {
+  assert.equal(isHttpUrl("https://site.api.espn.com/schedule"), true);
+  assert.equal(isHttpUrl("http://example.org"), true);
+  for (const value of ["", null, "ftp://example.org", "//example.org", "javascript:alert(1)", "https://", "not-a-url"]) {
+    assert.equal(isHttpUrl(value), false, String(value));
+  }
+});
+
+test("football evidence: rejects malformed dates, negative scores and missing sources", () => {
+  const valid = { date: "2026-12-20T18:00:00Z", goals_for: 2, goals_against: 1, result: "W", source_url: "https://example.org/match" };
+  assert.equal(isValidFootballResult(valid), true);
+  assert.equal(isValidFootballResult({ ...valid, goals_for: -1 }), false);
+  assert.equal(isValidFootballResult({ ...valid, date: "invalid" }), false);
+  assert.equal(isValidFootballResult({ ...valid, source_url: null }), false);
+  assert.equal(isValidFootballResult({ ...valid, result: "WIN" }), false);
+});
+
+test("basketball evidence: checks score arithmetic and provenance", () => {
+  const valid = { date: "2026-12-20T18:00:00Z", points_for: 102, points_against: 98, total_points: 200, result: "W", source_url: "https://example.org/game" };
+  assert.equal(isValidBasketballResult(valid), true);
+  assert.equal(isValidBasketballResult({ ...valid, total_points: 199 }), false);
+  assert.equal(isValidBasketballResult({ ...valid, points_against: -2 }), false);
+  assert.equal(isValidBasketballResult({ ...valid, source_url: "bad" }), false);
+});
+
+test("sample summaries: reject impossible sample sizes and percentages", () => {
+  assert.equal(isValidSampleSummary({ sample_size: 5, win_rate: 60 }), true);
+  assert.equal(isValidSampleSummary({ sample_size: 0, win_rate: null }), true);
+  assert.equal(isValidSampleSummary({ sample_size: -1, win_rate: 60 }), false);
+  assert.equal(isValidSampleSummary({ sample_size: 5, win_rate: 140 }), false);
+});
