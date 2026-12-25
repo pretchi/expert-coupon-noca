@@ -1,24 +1,24 @@
 {
-  "generated_at": "2026-12-25T16:12:10.650Z",
+  "generated_at": "2026-12-25T16:15:48.612Z",
   "execution_mode": "deterministic_lightweight_audits_not_autonomous_llm",
   "summary": {
-    "matches_reviewed": 2908,
-    "source_observations_added": 3123,
+    "matches_reviewed": 2994,
+    "source_observations_added": 3209,
     "source_observations_total": 12000,
     "anomalies_detected": 5,
     "missing_sports": [
       "tennis"
     ],
     "top_source": "OpenLigaDB",
-    "top_source_share_percent": 53.7,
+    "top_source_share_percent": 52.2,
     "archive_total": 3933,
-    "archive_generated_at": "2026-12-25T16:12:09.837Z"
+    "archive_generated_at": "2026-12-25T16:15:47.729Z"
   },
   "agents": [
     {
       "id": "source-provenance-agent",
       "status": "completed",
-      "items_added": 3123
+      "items_added": 3209
     },
     {
       "id": "fixture-sanity-agent",
@@ -37,11 +37,11 @@
       "id": "archive-watch-agent",
       "status": "completed",
       "archive_total": 3933,
-      "generated_at": "2026-12-25T16:12:09.837Z"
+      "generated_at": "2026-12-25T16:15:47.729Z"
     }
   ],
   "source_counts": {
-    "ESPN": 1374,
+    "ESPN": 1460,
     "TheSportsDB": 13,
     "MediaFootDZ": 5,
     "Algerie-foot.com": 5,
@@ -49,33 +49,33 @@
   },
   "sport_counts": {
     "cricket": 6,
-    "football": 2389,
-    "basketball": 513
+    "football": 2460,
+    "basketball": 528
   },
   "competition_counts": {
     "Uzbekistan in Thailand T20I Series 2026/27": 1,
     "National T20 Cup Silver League 2026/27": 2,
     "BCB D3 Trophy T20 2026/27": 1,
     "Algerian League 2": 1,
-    "NBA": 102,
+    "NBA": 117,
     "Algerian Ligue 1": 5,
     "New Zealand tour of Australia 2026/27": 1,
     "Big Bash League": 1,
-    "English Premier League": 57,
+    "English Premier League": 66,
     "English Championship": 97,
-    "Belgian Pro League": 53,
+    "Belgian Pro League": 58,
     "Premier League 2026/2027": 208,
-    "Scottish Premiership": 62,
+    "Scottish Premiership": 68,
     "Portuguese Primeira Liga": 62,
     "NCAA Men's Basketball": 411,
-    "Saudi Pro League": 66,
+    "Saudi Pro League": 84,
     "Italian Serie A": 60,
-    "Spanish La Liga": 128,
-    "French Ligue 1": 61,
+    "Spanish La Liga": 148,
+    "French Ligue 1": 71,
     "Dutch Eredivisie": 54,
     "Eredivisie 2026/2027": 139,
     "1. Fußball-Bundesliga 2026/2027": 170,
-    "German Bundesliga": 47,
+    "German Bundesliga": 50,
     "Liga MX": 46,
     "Turkish Süper Lig": 63,
     "1. Frauen Fußballbundesliga 2026/2027": 91,
@@ -97,19 +97,19 @@
       "match_id": "espn-cricket-1568026",
       "type": "past_upcoming_status",
       "severity": "review",
-      "age_hours": 9.7
+      "age_hours": 9.8
     },
     {
       "match_id": "espn-cricket-1567256",
       "type": "past_upcoming_status",
       "severity": "review",
-      "age_hours": 9.7
+      "age_hours": 9.8
     },
     {
       "match_id": "espn-cricket-1567255",
       "type": "past_upcoming_status",
       "severity": "review",
-      "age_hours": 9.7
+      "age_hours": 9.8
     },
     {
       "match_id": "espn-basketball-401940318",
