@@ -20,6 +20,10 @@ const [matchesData, board, health, registry, calendar, orders, archive,
   read("data/grok-review-status.json", {})
 ]);
 const archiveResearch = await read("data/archive-research.json", { generated_at: null, coverage: {}, teams: {} });
+const [archiveStudy, archiveIntelligence] = await Promise.all([
+  read("data/archive-study.json", { generated_at: null, external_reference_catalogue: {} }),
+  read("data/archive-intelligence.json", { generated_at: null, external_team_profiles: {}, external_cricket_matches: [], external_player_statistics: {} })
+]);
 const now = new Date();
 const nowIso = now.toISOString();
 const ageHours = value => {
@@ -130,7 +134,12 @@ const report = {
       head_to_head_pairs: Object.keys(archiveResearch.head_to_head || {}).length,
       competitions_indexed: Object.keys(archiveResearch.competitions || {}).length,
       retrieval_entries: Array.isArray(archiveResearch.retrieval_index) ? archiveResearch.retrieval_index.length : 0,
-      scorers_indexed: Array.isArray(archiveResearch.scorers) ? archiveResearch.scorers.length : 0
+      scorers_indexed: Array.isArray(archiveResearch.scorers) ? archiveResearch.scorers.length : 0,
+      external_team_profiles: Object.keys(archiveIntelligence.external_team_profiles || {}).length,
+      external_cricket_matches: Array.isArray(archiveIntelligence.external_cricket_matches) ? archiveIntelligence.external_cricket_matches.length : 0,
+      external_player_statistics_rows: Number(archiveIntelligence.external_player_statistics?.rows || 0),
+      external_reference_records: Number(archiveStudy.external_reference_catalogue?.team_result_records || 0),
+      archive_intelligence_generated_at: archiveIntelligence.generated_at || null
     },
     teams_profiled: Object.keys(archiveResearch.teams || {}).length,
     policy: "Only source-verified finished results feed historical analysis."
