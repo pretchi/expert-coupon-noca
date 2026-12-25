@@ -392,6 +392,9 @@ th,td{padding:7px 5px!important;overflow-wrap:anywhere}
   .brand h1{font-size:15px!important}
 }
 
+/* Stabiliser le défilement sur mobile pendant les actualisations */
+html{scroll-behavior:auto!important;overflow-anchor:none}
+body,.wrap,#matches,#analysisShelf,#analysisCards{overflow-anchor:none}
 /* Présentation finale de la rubrique Analyse : carrés cliquables */
 #analysisCards.analysis-square-grid{display:block!important;width:100%!important}
 #analysisCards .analysis-day{display:block!important;margin:0 0 18px!important;min-width:0}
@@ -692,6 +695,7 @@ function renderAnalysisShelf(base){
  }));
 }
 function render(){
+ const __savedScrollY=window.scrollY;
  const base=filtered();
  const dayByMatch=new Map(),dayCounts=new Map(),baseIndexByMatch=new Map();
  base.forEach((m,index)=>{
@@ -736,6 +740,7 @@ function render(){
   card.addEventListener('click',e=>{if(!e.target.closest('button'))open();});
   card.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();open();}});
  });
+ requestAnimationFrame(()=>window.scrollTo({top:__savedScrollY,left:0,behavior:'auto'}));
 }
 function toggleMatchDetails(m,card){const modal=$('modal');if(!m)return;detail(m);modal.dataset.matchId=String(m.id??(m.home+'-'+m.away+'-'+m.date));}
 function showInstantDiagnostic(match){
