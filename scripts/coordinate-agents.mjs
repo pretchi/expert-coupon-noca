@@ -91,6 +91,25 @@ const addMessage = (from, to, type, matchId, content) => messages.push({
   content
 });
 
+// Broadcast the shared source bank to every agent on every coordination cycle.
+// This is a data handoff, not a claim that an agent has independently analyzed it.
+const externalSummary = {
+  generated_at: externalSports.generated_at || null,
+  national_team_results: (externalSports.team_results || []).length,
+  cricket_ball_by_ball_matches: (externalSports.cricket_match_summaries || []).length,
+  nflverse_status: externalSports.nfl_reference?.status || "not_loaded",
+  sources: externalSports.sources || {}
+};
+for (const agent of (promptCatalog.agents || [])) {
+  addMessage("source-data-hub", agent.id, "shared_external_sports_knowledge",
+    null,
+    "Banque commune disponible dans data/external-sports-knowledge.json et data/match-knowledge.json.external_sports. " +
+    JSON.stringify(externalSummary) +
+    " Règles : données historiques seulement; rapprocher équipe/sport/format/date avant usage; conserver licence, source et retrieved_at; ne jamais présenter comme composition ou statistique confirmée du match à venir. " +
+    "Cricsheet fournit des résumés dérivés des livraisons récentes; EloCross couvre uniquement les sélections nationales; nflverse est actuellement au stade de découverte de release."
+  );
+}
+
 for (const item of priorityQueue) {
   const matchId = String(item.match.id);
   const prediction = simulationFresh ? simulationByMatch.get(matchId) : null;
@@ -211,7 +230,7 @@ const board = {
   schema_version: 1,
   generated_at: generatedAt,
   workflow: "daily-agent-coordination",
-  communication: "Le coordinateur central est le cerveau d'orchestration : il priorise, affecte les missions, impose les dépendances et consolide les retours. Les scripts actuels exécutent des contrôles déterministes et créent des missions ; ils ne sont pas des agents LLM autonomes et une mission affectée n'est pas une recherche terminée.",
+  communication: "Le coordinateur central est le cerveau d'orchestration : il priorise, affecte les missions, impose les dépendances et consolide les retours. Chaque cycle diffuse la banque externe partagée à tous les agents via shared_external_sports_knowledge. Les scripts exécutent des contrôles déterministes ; ils ne sont pas des agents LLM autonomes.",
   agents: promptCatalog.agents,
   agent_execution_mode: promptCatalog.execution_mode,
   shared_agent_rules: promptCatalog.shared_rules,
