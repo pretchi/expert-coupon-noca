@@ -953,3 +953,11 @@ Le cycle de simulation du 18:42:30Z a aussi confirmé 43 rencontres avec au moin
 - Si le score n'est pas communiqué, la carte conserve simplement l'affichage des équipes sans inventer de score.
 - Le statut live reste conditionné à une valeur `live` explicite et à une URL de source consultable.
 - Contrôle syntaxique relancé : les scripts intégrés des six pages publiques compilent sans erreur et chacune possède les six liens de navigation attendus.
+
+
+### Enrichissement des dossiers d'analyse — 25 décembre 2026
+- Les fiches conservent en priorité les marchés et preuves du simulateur indépendant ; les probabilités et la forme du modèle de rencontre sont fusionnées comme contexte complémentaire, sans écraser les marchés simulés.
+- Les dossiers affichent les échantillons d'équipes, forme récente, victoires/nuls/défaites, moyennes de buts ou points, taux disponibles et séparation domicile/extérieur lorsque les données sont présentes.
+- Le basket affiche ses propres points marqués/encaissés, forme récente, seuils de total et résultats récents ; les facteurs non collectés (blessures, rotations, rythme, repos) restent explicitement non estimés.
+- Les statistiques événementielles non intégrées au flux actuel (tirs, tirs cadrés, corners, cartons, fautes, touches, arrêts et données joueurs) sont signalées comme indisponibles au lieu d'être inventées.
+- Contrôle syntaxique des six pages publiques réussi après ces modifications.
