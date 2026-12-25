@@ -528,7 +528,7 @@ Décision du propriétaire :
 - `scripts/study-archive.mjs` parcourt les archives et calcule les profils et résultats historiques vérifiés.
 - `scripts/archive-study-agent.mjs` produit le rapport d'audit de couverture (`data/archive-study.json`) et l'index réutilisable (`data/archive-intelligence.json`).
 - `scripts/build-knowledge-base.mjs` importe les profils de `data/archive-intelligence.json` dans la mémoire sportive réutilisable ; le simulateur consulte aussi `data/archive-research.json`.
-- `.github/workflows/agents.yml` exécute l'étude historique, son audit et la construction de la banque de connaissances après la collecte/coordination ; les rapports `data/archive-research.json` et `data/archive-study.json` sont conservés.
+- `.github/workflows/agents.yml` exécute l'étude historique, son audit et la construction de la banque de connaissances après la collecte/coordination ; le rapport canonique `data/archive-research.json` est conservé.
 - `scripts/brain-director.mjs` suit la fraîcheur et les résultats de l'agent historique.
 
 **Limite de confidentialité :** masquer ces modules dans la navigation et utiliser `noindex` ne rend pas les fichiers privés. Tant que le dépôt GitHub et GitHub Pages sont publics, les données commitées peuvent rester consultables par URL directe. Une confidentialité réelle nécessitera un dépôt privé et/ou un stockage/backend privé authentifié.
