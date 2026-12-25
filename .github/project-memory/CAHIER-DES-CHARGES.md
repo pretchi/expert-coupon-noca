@@ -880,3 +880,31 @@ La banque centrale `data/match-knowledge.json` a intégré les résultats histor
 Les 105 prévisions sont encore en attente de résultats finaux vérifiés ; aucune précision prédictive ni calibration ne peut donc être revendiquée à ce stade. Les marchés tirs, tirs cadrés, corners, cartons, fautes, touches et statistiques joueurs restent indisponibles tant que les données événementielles adéquates ne sont pas couvertes.
 
 Le cerveau central a marqué `archive-research-agent` comme terminé après contrôle des rapports frais et cohérents. L'étape `archive-study-agent.mjs` est un contrôle déterministe de couverture et de récupération, pas un second agent LLM autonome.
+
+## 5.5 Consignes opérationnelles permanentes destinées à ChatGPT
+
+Ces points sont des instructions directes pour ChatGPT, pas seulement une description du produit. Ils doivent guider chaque session de travail et chaque modification du dépôt.
+
+1. Relire ce cahier des charges et le carnet de reprise avant de reprendre une tâche importante.
+2. Examiner l'état réel de la branche `main`, les fichiers concernés, les horodatages des données et les dernières exécutions GitHub Actions avant de décider quoi modifier.
+3. Travailler par petites corrections ciblées sur l'architecture existante. Ne pas recréer un système déjà présent ni supprimer une fonction utile sans preuve.
+4. Ne jamais annoncer qu'un agent, une source, une rubrique ou une correction fonctionne sur la seule base de son nom, de sa configuration ou d'un statut déclaré. Chercher une sortie récente, un contrôle réussi et, lorsque possible, une consommation effective par l'étape suivante.
+5. Distinguer clairement les scripts déterministes des modèles IA autonomes. Ne jamais présenter les contrôles déterministes comme des agents LLM.
+6. Pour la mémoire historique, contrôler la chaîne complète : archives annuelles → index → recherche et audit → mémoire interne → base centrale → récupération par le simulateur. Vérifier les sources, dates, scores, unités, doublons et l'absence de fuite de données.
+7. Ne jamais inventer de résultats, statistiques, sources, quotas ou succès. Si une vérification échoue, identifier le point exact et le signaler.
+8. Préserver la séparation entre les pages publiques et les traitements internes. Vérifier à la fois le contenu publié par GitHub Pages et la visibilité réelle des fichiers dans GitHub.
+9. Après chaque changement, relire le fichier modifié, contrôler le diff ou le commit, puis vérifier le workflow et le résultat publié. Mettre à jour ce cahier et le carnet de reprise avec les résultats confirmés.
+10. Montrer à l'utilisateur des résultats concrets, les preuves et les blocages nécessitant réellement son intervention. Ne pas lui demander de répéter une opération déjà vérifiée.
+
+### Contrôle technique observé — 25 décembre 2026
+
+- Dépôt contrôlé : `pretchi/expert-coupon-noca`, branche `main`, dépôt actuellement **public**.
+- Le workflow Pages assemble explicitement un site réduit : six pages publiques et quelques fichiers de données opérationnelles. Il exclut bien `data/archive/`, `data/archive-research.json`, `data/archive-intelligence.json`, `data/archive-study.json` et la base de connaissances interne.
+- Cette exclusion protège la publication Pages, mais **ne rend pas les fichiers privés sur GitHub** : les fichiers d'archives committés restent accessibles dans le dépôt public. Une confidentialité réelle exige un stockage privé distinct ou un dépôt privé. Ne pas changer la visibilité du dépôt principal sans décision explicite du propriétaire, car cela peut affecter l'accès et le déploiement du site.
+- Le workflow `Recurring sports agent coordination` appelle bien `scripts/archive.mjs`, puis `scripts/archive-research-agent.mjs`, construit la base centrale, valide la mémoire, lance le simulateur et produit les rapports. Son déclenchement est lié au succès de la collecte, aux modifications de fichiers suivis et au lancement manuel. Le workflow séparé `Archive finished fixtures` est seulement manuel ; ne pas le confondre avec l'étape d'archivage du workflow principal.
+- L'agent canonique est déterministe et auditable, pas un LLM autonome. Le script `scripts/archive-study-agent.mjs` reconstruit aussi les rapports d'étude/intelligence, mais il n'est pas appelé dans la séquence observée du workflow ; vérifier son rôle avant de le conserver ou de le supprimer.
+- Dernier instantané de la mémoire lu : index généré à 18:38:08Z, 3 923 archives ; 3 222 rencontres explicitement terminées ; 3 173 scores vérifiés ; 49 rencontres terminées sans score exploitable ; 408 profils d'équipes ; 2 240 paires H2H. Les résultats vérifiés de cet instantané proviennent à 100 % d'OpenLigaDB et couvrent le football uniquement.
+- Dernier simulateur lu : 105 simulations sur 112 candidates ; 39 simulations ont réellement intégré au moins un résultat d'archive ; 15 confrontations vérifiées disponibles. Cela prouve un raccordement effectif de la mémoire, pas une performance prédictive. Aucune prédiction n'était réglée dans le ledger à l'instantané consulté.
+- Historique des exécutions consulté : le workflow d'agents `51830280085` a réussi. Une exécution ultérieure `51830573020` a échoué à l'étape « Validate internal archive memory and simulator retrieval data » après les étapes de collecte, d'archivage et de construction de la base ; le simulateur et les étapes suivantes ont donc été ignorés. Une nouvelle exécution `51830797016` était en attente lors du contrôle. **Ne pas considérer le dernier cycle comme réparé avant lecture de son résultat et de la validation.**
+- Priorité de reprise : diagnostiquer précisément l'échec de validation, vérifier le nouveau cycle, puis contrôler que l'agent d'archives et le simulateur consomment la même version fraîche de la mémoire. Ensuite seulement poursuivre l'enrichissement multi-sports et la confidentialité du stockage.
+
