@@ -183,13 +183,14 @@
       "role": [
         "event_data",
         "lineups",
-        "match_statistics"
+        "match_statistics",
+        "xg"
       ],
       "sports": [
         "football"
       ],
-      "status": "candidate",
-      "condition": "Use only the competitions and datasets covered by its research licence and attribution rules; not a general live fixture feed."
+      "status": "restricted_research_only",
+      "condition": "Public data is subject to a non-commercial research agreement and attribution/logo requirements. Not a general live fixture feed. Do not ingest into the public site's reusable match database without a separate permitted-use review."
     },
     {
       "id": "football-data-co-uk",
@@ -203,21 +204,6 @@
       ],
       "status": "candidate",
       "condition": "Review site terms, attribution and permitted reuse before ingestion."
-    },
-    {
-      "id": "statsbomb-open-data",
-      "name": "StatsBomb Open Data",
-      "role": [
-        "event_data",
-        "lineups",
-        "match_statistics",
-        "xg"
-      ],
-      "sports": [
-        "football"
-      ],
-      "status": "restricted_research_only",
-      "condition": "Public data is subject to a non-commercial research agreement and attribution/logo requirements; do not ingest into the public site's reusable match database without a separate permitted-use review."
     },
     {
       "id": "atp-official-calendar",
