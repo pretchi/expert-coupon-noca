@@ -1,16 +1,16 @@
 {
-  "generated_at": "2026-12-25T19:01:58.758Z",
+  "generated_at": "2026-12-25T19:03:22.047Z",
   "timezone": "Africa/Algiers",
   "organizer": "calendar-organizer",
   "agent_role": "Organisateur du calendrier",
   "agent_prompt": "Ta mission unique est d'organiser toutes les rencontres. Classe-les par date locale Africa/Algiers puis par heure de coup d'envoi croissante. Regroupe les matchs par journée et compétition si utile. Conserve les identifiants et sources. Signale les dates/heures absentes, ambiguës ou contradictoires sans les deviner. Ne fais aucune analyse sportive, aucun pronostic et ne modifies pas les autres données.\n\nCONTRAT D'EXECUTION\nObjectif : Produire le calendrier canonique, rien d'autre.\nEntrées : data/matches.json\nSorties attendues : data/calendar.json\nÉtapes obligatoires : Valider chaque date et fuseau source. | Convertir l'heure en Africa/Algiers sans changer l'instant UTC. | Regrouper par date locale, puis trier par heure. | Mettre à part les fiches sans horaire fiable. | Contrôler que chaque identifiant source apparaît une seule fois.\nTransmission : Transmettre les anomalies de dates à fixture-auditor.",
   "purpose": "Organisation des rencontres uniquement par journée et heure locale.",
-  "total_matches": 2994,
-  "scheduled_matches": 2994,
+  "total_matches": 2923,
+  "scheduled_matches": 2923,
   "unscheduled_count": 0,
   "source_confirmation_summary": {
-    "multi_source": 49,
-    "single_source": 2938,
+    "multi_source": 120,
+    "single_source": 2796,
     "no_source_evidence": 0
   },
   "days": [
@@ -90,7 +90,7 @@
     {
       "date": "2026-12-26",
       "title": "samedi 26 décembre 2026",
-      "match_count": 43,
+      "match_count": 38,
       "matches": [
         {
           "id": "espn-cricket-1528713",
@@ -359,29 +359,31 @@
           "day_key": "2026-12-26"
         },
         {
-          "id": "openligadb-86692",
+          "id": "espn-401879197",
           "sport": "football",
-          "home": "Everton FC",
+          "home": "Everton",
           "away": "Sunderland",
           "home_country": "Angleterre",
           "home_flag": "🏴󠁧󠁢󠁥󠁮󠁧󠁿",
           "away_country": "Angleterre",
           "away_flag": "🏴󠁧󠁢󠁥󠁮󠁧󠁿",
-          "competition": "Premier League 2026/2027",
+          "competition": "English Premier League",
           "status": "upcoming",
-          "venue": null,
-          "source": "OpenLigaDB",
-          "source_url": "https://api.openligadb.de/getmatchdata/pl/2026",
-          "source_confirmation_level": "single_source",
-          "independent_source_count": 1,
+          "venue": "Hill Dickinson Stadium",
+          "source": "ESPN",
+          "source_url": "https://www.espn.com/soccer/scoreboard/_/league/eng.1",
+          "source_confirmation_level": "multi_source",
+          "independent_source_count": 2,
           "source_domains": [
-            "api.openligadb.de"
+            "api.openligadb.de",
+            "espn.com"
           ],
           "information_level": "enriched",
           "available_information": [
             "rencontre",
             "date_heure",
             "competition",
+            "lieu",
             "source",
             "donnees_sportives"
           ],
@@ -391,29 +393,31 @@
           "day_key": "2026-12-26"
         },
         {
-          "id": "openligadb-86693",
+          "id": "espn-401878734",
           "sport": "football",
-          "home": "Fulham FC",
+          "home": "Fulham",
           "away": "Brighton & Hove Albion",
           "home_country": "Angleterre",
           "home_flag": "🏴󠁧󠁢󠁥󠁮󠁧󠁿",
           "away_country": "Angleterre",
           "away_flag": "🏴󠁧󠁢󠁥󠁮󠁧󠁿",
-          "competition": "Premier League 2026/2027",
+          "competition": "English Premier League",
           "status": "upcoming",
-          "venue": null,
-          "source": "OpenLigaDB",
-          "source_url": "https://api.openligadb.de/getmatchdata/pl/2026",
-          "source_confirmation_level": "single_source",
-          "independent_source_count": 1,
+          "venue": "Craven Cottage",
+          "source": "ESPN",
+          "source_url": "https://www.espn.com/soccer/scoreboard/_/league/eng.1",
+          "source_confirmation_level": "multi_source",
+          "independent_source_count": 2,
           "source_domains": [
-            "api.openligadb.de"
+            "api.openligadb.de",
+            "espn.com"
           ],
           "information_level": "enriched",
           "available_information": [
             "rencontre",
             "date_heure",
             "competition",
+            "lieu",
             "source",
             "donnees_sportives"
           ],
@@ -455,87 +459,23 @@
           "day_key": "2026-12-26"
         },
         {
-          "id": "openligadb-86698",
+          "id": "espn-401878731",
           "sport": "football",
-          "home": "Tottenham Hotspur FC",
+          "home": "Tottenham Hotspur",
           "away": "AFC Bournemouth",
           "home_country": "Angleterre",
           "home_flag": "🏴󠁧󠁢󠁥󠁮󠁧󠁿",
           "away_country": "Angleterre",
           "away_flag": "🏴󠁧󠁢󠁥󠁮󠁧󠁿",
-          "competition": "Premier League 2026/2027",
-          "status": "upcoming",
-          "venue": null,
-          "source": "OpenLigaDB",
-          "source_url": "https://api.openligadb.de/getmatchdata/pl/2026",
-          "source_confirmation_level": "single_source",
-          "independent_source_count": 1,
-          "source_domains": [
-            "api.openligadb.de"
-          ],
-          "information_level": "enriched",
-          "available_information": [
-            "rencontre",
-            "date_heure",
-            "competition",
-            "source",
-            "donnees_sportives"
-          ],
-          "analysis_status": "available_or_partial",
-          "kickoff_utc": "2026-12-26T15:00:00.000Z",
-          "kickoff_local": "16:00",
-          "day_key": "2026-12-26"
-        },
-        {
-          "id": "espn-401879197",
-          "sport": "football",
-          "home": "Everton",
-          "away": "Sunderland",
-          "home_country": "Angleterre",
-          "home_flag": "🏴󠁧󠁢󠁥󠁮󠁧󠁿",
-          "away_country": "Angleterre",
-          "away_flag": "🏴󠁧󠁢󠁥󠁮󠁧󠁿",
           "competition": "English Premier League",
           "status": "upcoming",
-          "venue": "Hill Dickinson Stadium",
+          "venue": "Tottenham Hotspur Stadium",
           "source": "ESPN",
           "source_url": "https://www.espn.com/soccer/scoreboard/_/league/eng.1",
-          "source_confirmation_level": "single_source",
-          "independent_source_count": 1,
+          "source_confirmation_level": "multi_source",
+          "independent_source_count": 2,
           "source_domains": [
-            "espn.com"
-          ],
-          "information_level": "enriched",
-          "available_information": [
-            "rencontre",
-            "date_heure",
-            "competition",
-            "lieu",
-            "source",
-            "donnees_sportives"
-          ],
-          "analysis_status": "available_or_partial",
-          "kickoff_utc": "2026-12-26T15:00:00.000Z",
-          "kickoff_local": "16:00",
-          "day_key": "2026-12-26"
-        },
-        {
-          "id": "espn-401878734",
-          "sport": "football",
-          "home": "Fulham",
-          "away": "Brighton & Hove Albion",
-          "home_country": "Angleterre",
-          "home_flag": "🏴󠁧󠁢󠁥󠁮󠁧󠁿",
-          "away_country": "Angleterre",
-          "away_flag": "🏴󠁧󠁢󠁥󠁮󠁧󠁿",
-          "competition": "English Premier League",
-          "status": "upcoming",
-          "venue": "Craven Cottage",
-          "source": "ESPN",
-          "source_url": "https://www.espn.com/soccer/scoreboard/_/league/eng.1",
-          "source_confirmation_level": "single_source",
-          "independent_source_count": 1,
-          "source_domains": [
+            "api.openligadb.de",
             "espn.com"
           ],
           "information_level": "enriched",
@@ -564,39 +504,6 @@
           "competition": "English Premier League",
           "status": "upcoming",
           "venue": "Portman Road",
-          "source": "ESPN",
-          "source_url": "https://www.espn.com/soccer/scoreboard/_/league/eng.1",
-          "source_confirmation_level": "single_source",
-          "independent_source_count": 1,
-          "source_domains": [
-            "espn.com"
-          ],
-          "information_level": "enriched",
-          "available_information": [
-            "rencontre",
-            "date_heure",
-            "competition",
-            "lieu",
-            "source",
-            "donnees_sportives"
-          ],
-          "analysis_status": "available_or_partial",
-          "kickoff_utc": "2026-12-26T15:00:00.000Z",
-          "kickoff_local": "16:00",
-          "day_key": "2026-12-26"
-        },
-        {
-          "id": "espn-401878731",
-          "sport": "football",
-          "home": "Tottenham Hotspur",
-          "away": "AFC Bournemouth",
-          "home_country": "Angleterre",
-          "home_flag": "🏴󠁧󠁢󠁥󠁮󠁧󠁿",
-          "away_country": "Angleterre",
-          "away_flag": "🏴󠁧󠁢󠁥󠁮󠁧󠁿",
-          "competition": "English Premier League",
-          "status": "upcoming",
-          "venue": "Tottenham Hotspur Stadium",
           "source": "ESPN",
           "source_url": "https://www.espn.com/soccer/scoreboard/_/league/eng.1",
           "source_confirmation_level": "single_source",
@@ -1182,38 +1089,6 @@
           "day_key": "2026-12-26"
         },
         {
-          "id": "openligadb-86694",
-          "sport": "football",
-          "home": "Hull City",
-          "away": "FC Liverpool",
-          "home_country": "Angleterre",
-          "home_flag": "🏴󠁧󠁢󠁥󠁮󠁧󠁿",
-          "away_country": "Angleterre",
-          "away_flag": "🏴󠁧󠁢󠁥󠁮󠁧󠁿",
-          "competition": "Premier League 2026/2027",
-          "status": "upcoming",
-          "venue": null,
-          "source": "OpenLigaDB",
-          "source_url": "https://api.openligadb.de/getmatchdata/pl/2026",
-          "source_confirmation_level": "single_source",
-          "independent_source_count": 1,
-          "source_domains": [
-            "api.openligadb.de"
-          ],
-          "information_level": "enriched",
-          "available_information": [
-            "rencontre",
-            "date_heure",
-            "competition",
-            "source",
-            "donnees_sportives"
-          ],
-          "analysis_status": "available_or_partial",
-          "kickoff_utc": "2026-12-26T17:30:00.000Z",
-          "kickoff_local": "18:30",
-          "day_key": "2026-12-26"
-        },
-        {
           "id": "espn-401878733",
           "sport": "football",
           "home": "Hull City",
@@ -1227,9 +1102,10 @@
           "venue": "The MKM Stadium",
           "source": "ESPN",
           "source_url": "https://www.espn.com/soccer/scoreboard/_/league/eng.1",
-          "source_confirmation_level": "single_source",
-          "independent_source_count": 1,
+          "source_confirmation_level": "multi_source",
+          "independent_source_count": 2,
           "source_domains": [
+            "api.openligadb.de",
             "espn.com"
           ],
           "information_level": "enriched",
@@ -1379,38 +1255,6 @@
           "day_key": "2026-12-26"
         },
         {
-          "id": "openligadb-86697",
-          "sport": "football",
-          "home": "Newcastle United FC",
-          "away": "Manchester City",
-          "home_country": "Angleterre",
-          "home_flag": "🏴󠁧󠁢󠁥󠁮󠁧󠁿",
-          "away_country": "Angleterre",
-          "away_flag": "🏴󠁧󠁢󠁥󠁮󠁧󠁿",
-          "competition": "Premier League 2026/2027",
-          "status": "upcoming",
-          "venue": null,
-          "source": "OpenLigaDB",
-          "source_url": "https://api.openligadb.de/getmatchdata/pl/2026",
-          "source_confirmation_level": "single_source",
-          "independent_source_count": 1,
-          "source_domains": [
-            "api.openligadb.de"
-          ],
-          "information_level": "enriched",
-          "available_information": [
-            "rencontre",
-            "date_heure",
-            "competition",
-            "source",
-            "donnees_sportives"
-          ],
-          "analysis_status": "available_or_partial",
-          "kickoff_utc": "2026-12-26T20:00:00.000Z",
-          "kickoff_local": "21:00",
-          "day_key": "2026-12-26"
-        },
-        {
           "id": "espn-401878732",
           "sport": "football",
           "home": "Newcastle United",
@@ -1424,9 +1268,10 @@
           "venue": "St. James' Park",
           "source": "ESPN",
           "source_url": "https://www.espn.com/soccer/scoreboard/_/league/eng.1",
-          "source_confirmation_level": "single_source",
-          "independent_source_count": 1,
+          "source_confirmation_level": "multi_source",
+          "independent_source_count": 2,
           "source_domains": [
+            "api.openligadb.de",
             "espn.com"
           ],
           "information_level": "enriched",
@@ -1514,7 +1359,7 @@
     {
       "date": "2026-12-27",
       "title": "dimanche 27 décembre 2026",
-      "match_count": 22,
+      "match_count": 19,
       "matches": [
         {
           "id": "espn-basketball-401910190",
@@ -1761,42 +1606,10 @@
           "venue": "Coventry Building Society Arena",
           "source": "ESPN",
           "source_url": "https://www.espn.com/soccer/scoreboard/_/league/eng.1",
-          "source_confirmation_level": "single_source",
-          "independent_source_count": 1,
+          "source_confirmation_level": "multi_source",
+          "independent_source_count": 2,
           "source_domains": [
-            "espn.com"
-          ],
-          "information_level": "enriched",
-          "available_information": [
-            "rencontre",
-            "date_heure",
-            "competition",
-            "lieu",
-            "source",
-            "donnees_sportives"
-          ],
-          "analysis_status": "available_or_partial",
-          "kickoff_utc": "2026-12-27T14:00:00.000Z",
-          "kickoff_local": "15:00",
-          "day_key": "2026-12-27"
-        },
-        {
-          "id": "openligadb-86690",
-          "sport": "football",
-          "home": "Coventry City",
-          "away": "Chelsea FC",
-          "home_country": "Angleterre",
-          "home_flag": "🏴󠁧󠁢󠁥󠁮󠁧󠁿",
-          "away_country": "Angleterre",
-          "away_flag": "🏴󠁧󠁢󠁥󠁮󠁧󠁿",
-          "competition": "Premier League 2026/2027",
-          "status": "upcoming",
-          "venue": null,
-          "source": "OpenLigaDB",
-          "source_url": "https://api.openligadb.de/getmatchdata/pl/2026",
-          "source_confirmation_level": "single_source",
-          "independent_source_count": 1,
-          "source_domains": [
+            "espn.com",
             "api.openligadb.de"
           ],
           "information_level": "enriched",
@@ -1804,6 +1617,7 @@
             "rencontre",
             "date_heure",
             "competition",
+            "lieu",
             "source",
             "donnees_sportives"
           ],
@@ -1892,42 +1706,10 @@
           "venue": "Old Trafford",
           "source": "ESPN",
           "source_url": "https://www.espn.com/soccer/scoreboard/_/league/eng.1",
-          "source_confirmation_level": "single_source",
-          "independent_source_count": 1,
+          "source_confirmation_level": "multi_source",
+          "independent_source_count": 2,
           "source_domains": [
-            "espn.com"
-          ],
-          "information_level": "enriched",
-          "available_information": [
-            "rencontre",
-            "date_heure",
-            "competition",
-            "lieu",
-            "source",
-            "donnees_sportives"
-          ],
-          "analysis_status": "available_or_partial",
-          "kickoff_utc": "2026-12-27T16:30:00.000Z",
-          "kickoff_local": "17:30",
-          "day_key": "2026-12-27"
-        },
-        {
-          "id": "openligadb-86696",
-          "sport": "football",
-          "home": "Manchester United FC",
-          "away": "Nottingham Forest",
-          "home_country": "Angleterre",
-          "home_flag": "🏴󠁧󠁢󠁥󠁮󠁧󠁿",
-          "away_country": "Angleterre",
-          "away_flag": "🏴󠁧󠁢󠁥󠁮󠁧󠁿",
-          "competition": "Premier League 2026/2027",
-          "status": "upcoming",
-          "venue": null,
-          "source": "OpenLigaDB",
-          "source_url": "https://api.openligadb.de/getmatchdata/pl/2026",
-          "source_confirmation_level": "single_source",
-          "independent_source_count": 1,
-          "source_domains": [
+            "espn.com",
             "api.openligadb.de"
           ],
           "information_level": "enriched",
@@ -1935,6 +1717,7 @@
             "rencontre",
             "date_heure",
             "competition",
+            "lieu",
             "source",
             "donnees_sportives"
           ],
@@ -2023,42 +1806,10 @@
           "venue": "Selhurst Park",
           "source": "ESPN",
           "source_url": "https://www.espn.com/soccer/scoreboard/_/league/eng.1",
-          "source_confirmation_level": "single_source",
-          "independent_source_count": 1,
+          "source_confirmation_level": "multi_source",
+          "independent_source_count": 2,
           "source_domains": [
-            "espn.com"
-          ],
-          "information_level": "enriched",
-          "available_information": [
-            "rencontre",
-            "date_heure",
-            "competition",
-            "lieu",
-            "source",
-            "donnees_sportives"
-          ],
-          "analysis_status": "available_or_partial",
-          "kickoff_utc": "2026-12-27T19:00:00.000Z",
-          "kickoff_local": "20:00",
-          "day_key": "2026-12-27"
-        },
-        {
-          "id": "openligadb-86691",
-          "sport": "football",
-          "home": "Crystal Palace FC",
-          "away": "FC Arsenal",
-          "home_country": "Angleterre",
-          "home_flag": "🏴󠁧󠁢󠁥󠁮󠁧󠁿",
-          "away_country": "Angleterre",
-          "away_flag": "🏴󠁧󠁢󠁥󠁮󠁧󠁿",
-          "competition": "Premier League 2026/2027",
-          "status": "upcoming",
-          "venue": null,
-          "source": "OpenLigaDB",
-          "source_url": "https://api.openligadb.de/getmatchdata/pl/2026",
-          "source_confirmation_level": "single_source",
-          "independent_source_count": 1,
-          "source_domains": [
+            "espn.com",
             "api.openligadb.de"
           ],
           "information_level": "enriched",
@@ -2066,6 +1817,7 @@
             "rencontre",
             "date_heure",
             "competition",
+            "lieu",
             "source",
             "donnees_sportives"
           ],
@@ -3208,7 +2960,7 @@
     {
       "date": "2026-12-29",
       "title": "mardi 29 décembre 2026",
-      "match_count": 59,
+      "match_count": 57,
       "matches": [
         {
           "id": "espn-basketball-401926861",
@@ -4513,42 +4265,10 @@
           "venue": "Tottenham Hotspur Stadium",
           "source": "ESPN",
           "source_url": "https://www.espn.com/soccer/scoreboard/_/league/eng.1",
-          "source_confirmation_level": "single_source",
-          "independent_source_count": 1,
+          "source_confirmation_level": "multi_source",
+          "independent_source_count": 2,
           "source_domains": [
-            "espn.com"
-          ],
-          "information_level": "enriched",
-          "available_information": [
-            "rencontre",
-            "date_heure",
-            "competition",
-            "lieu",
-            "source",
-            "donnees_sportives"
-          ],
-          "analysis_status": "available_or_partial",
-          "kickoff_utc": "2026-12-29T19:30:00.000Z",
-          "kickoff_local": "20:30",
-          "day_key": "2026-12-29"
-        },
-        {
-          "id": "openligadb-86708",
-          "sport": "football",
-          "home": "Tottenham Hotspur FC",
-          "away": "Brighton & Hove Albion",
-          "home_country": "Angleterre",
-          "home_flag": "🏴󠁧󠁢󠁥󠁮󠁧󠁿",
-          "away_country": "Angleterre",
-          "away_flag": "🏴󠁧󠁢󠁥󠁮󠁧󠁿",
-          "competition": "Premier League 2026/2027",
-          "status": "upcoming",
-          "venue": null,
-          "source": "OpenLigaDB",
-          "source_url": "https://api.openligadb.de/getmatchdata/pl/2026",
-          "source_confirmation_level": "single_source",
-          "independent_source_count": 1,
-          "source_domains": [
+            "espn.com",
             "api.openligadb.de"
           ],
           "information_level": "enriched",
@@ -4556,6 +4276,7 @@
             "rencontre",
             "date_heure",
             "competition",
+            "lieu",
             "source",
             "donnees_sportives"
           ],
@@ -4941,10 +4662,11 @@
           "venue": "Hill Dickinson Stadium",
           "source": "ESPN",
           "source_url": "https://www.espn.com/soccer/scoreboard/_/league/eng.1",
-          "source_confirmation_level": "single_source",
-          "independent_source_count": 1,
+          "source_confirmation_level": "multi_source",
+          "independent_source_count": 2,
           "source_domains": [
-            "espn.com"
+            "espn.com",
+            "api.openligadb.de"
           ],
           "information_level": "enriched",
           "available_information": [
@@ -4985,38 +4707,6 @@
             "date_heure",
             "competition",
             "lieu",
-            "source",
-            "donnees_sportives"
-          ],
-          "analysis_status": "available_or_partial",
-          "kickoff_utc": "2026-12-29T20:15:00.000Z",
-          "kickoff_local": "21:15",
-          "day_key": "2026-12-29"
-        },
-        {
-          "id": "openligadb-86702",
-          "sport": "football",
-          "home": "Everton FC",
-          "away": "Manchester City",
-          "home_country": "Angleterre",
-          "home_flag": "🏴󠁧󠁢󠁥󠁮󠁧󠁿",
-          "away_country": "Angleterre",
-          "away_flag": "🏴󠁧󠁢󠁥󠁮󠁧󠁿",
-          "competition": "Premier League 2026/2027",
-          "status": "upcoming",
-          "venue": null,
-          "source": "OpenLigaDB",
-          "source_url": "https://api.openligadb.de/getmatchdata/pl/2026",
-          "source_confirmation_level": "single_source",
-          "independent_source_count": 1,
-          "source_domains": [
-            "api.openligadb.de"
-          ],
-          "information_level": "enriched",
-          "available_information": [
-            "rencontre",
-            "date_heure",
-            "competition",
             "source",
             "donnees_sportives"
           ],
@@ -5162,7 +4852,7 @@
     {
       "date": "2026-12-30",
       "title": "mercredi 30 décembre 2026",
-      "match_count": 109,
+      "match_count": 103,
       "matches": [
         {
           "id": "espn-basketball-401906778",
@@ -7951,10 +7641,11 @@
           "venue": "Selhurst Park",
           "source": "ESPN",
           "source_url": "https://www.espn.com/soccer/scoreboard/_/league/eng.1",
-          "source_confirmation_level": "single_source",
-          "independent_source_count": 1,
+          "source_confirmation_level": "multi_source",
+          "independent_source_count": 2,
           "source_domains": [
-            "espn.com"
+            "espn.com",
+            "api.openligadb.de"
           ],
           "information_level": "enriched",
           "available_information": [
@@ -7984,10 +7675,11 @@
           "venue": "Craven Cottage",
           "source": "ESPN",
           "source_url": "https://www.espn.com/soccer/scoreboard/_/league/eng.1",
-          "source_confirmation_level": "single_source",
-          "independent_source_count": 1,
+          "source_confirmation_level": "multi_source",
+          "independent_source_count": 2,
           "source_domains": [
-            "espn.com"
+            "espn.com",
+            "api.openligadb.de"
           ],
           "information_level": "enriched",
           "available_information": [
@@ -8017,10 +7709,11 @@
           "venue": "Old Trafford",
           "source": "ESPN",
           "source_url": "https://www.espn.com/soccer/scoreboard/_/league/eng.1",
-          "source_confirmation_level": "single_source",
-          "independent_source_count": 1,
+          "source_confirmation_level": "multi_source",
+          "independent_source_count": 2,
           "source_domains": [
-            "espn.com"
+            "espn.com",
+            "api.openligadb.de"
           ],
           "information_level": "enriched",
           "available_information": [
@@ -8050,10 +7743,11 @@
           "venue": "St. James' Park",
           "source": "ESPN",
           "source_url": "https://www.espn.com/soccer/scoreboard/_/league/eng.1",
-          "source_confirmation_level": "single_source",
-          "independent_source_count": 1,
+          "source_confirmation_level": "multi_source",
+          "independent_source_count": 2,
           "source_domains": [
-            "espn.com"
+            "espn.com",
+            "api.openligadb.de"
           ],
           "information_level": "enriched",
           "available_information": [
@@ -8074,134 +7768,6 @@
           "sport": "football",
           "home": "Coventry City",
           "away": "Brentford F.C.",
-          "home_country": "Angleterre",
-          "home_flag": "🏴󠁧󠁢󠁥󠁮󠁧󠁿",
-          "away_country": "Angleterre",
-          "away_flag": "🏴󠁧󠁢󠁥󠁮󠁧󠁿",
-          "competition": "Premier League 2026/2027",
-          "status": "upcoming",
-          "venue": null,
-          "source": "OpenLigaDB",
-          "source_url": "https://api.openligadb.de/getmatchdata/pl/2026",
-          "source_confirmation_level": "single_source",
-          "independent_source_count": 1,
-          "source_domains": [
-            "api.openligadb.de"
-          ],
-          "information_level": "enriched",
-          "available_information": [
-            "rencontre",
-            "date_heure",
-            "competition",
-            "source",
-            "donnees_sportives"
-          ],
-          "analysis_status": "available_or_partial",
-          "kickoff_utc": "2026-12-30T19:30:00.000Z",
-          "kickoff_local": "20:30",
-          "day_key": "2026-12-30"
-        },
-        {
-          "id": "openligadb-86701",
-          "sport": "football",
-          "home": "Crystal Palace FC",
-          "away": "AFC Bournemouth",
-          "home_country": "Angleterre",
-          "home_flag": "🏴󠁧󠁢󠁥󠁮󠁧󠁿",
-          "away_country": "Angleterre",
-          "away_flag": "🏴󠁧󠁢󠁥󠁮󠁧󠁿",
-          "competition": "Premier League 2026/2027",
-          "status": "upcoming",
-          "venue": null,
-          "source": "OpenLigaDB",
-          "source_url": "https://api.openligadb.de/getmatchdata/pl/2026",
-          "source_confirmation_level": "single_source",
-          "independent_source_count": 1,
-          "source_domains": [
-            "api.openligadb.de"
-          ],
-          "information_level": "enriched",
-          "available_information": [
-            "rencontre",
-            "date_heure",
-            "competition",
-            "source",
-            "donnees_sportives"
-          ],
-          "analysis_status": "available_or_partial",
-          "kickoff_utc": "2026-12-30T19:30:00.000Z",
-          "kickoff_local": "20:30",
-          "day_key": "2026-12-30"
-        },
-        {
-          "id": "openligadb-86703",
-          "sport": "football",
-          "home": "Fulham FC",
-          "away": "FC Arsenal",
-          "home_country": "Angleterre",
-          "home_flag": "🏴󠁧󠁢󠁥󠁮󠁧󠁿",
-          "away_country": "Angleterre",
-          "away_flag": "🏴󠁧󠁢󠁥󠁮󠁧󠁿",
-          "competition": "Premier League 2026/2027",
-          "status": "upcoming",
-          "venue": null,
-          "source": "OpenLigaDB",
-          "source_url": "https://api.openligadb.de/getmatchdata/pl/2026",
-          "source_confirmation_level": "single_source",
-          "independent_source_count": 1,
-          "source_domains": [
-            "api.openligadb.de"
-          ],
-          "information_level": "enriched",
-          "available_information": [
-            "rencontre",
-            "date_heure",
-            "competition",
-            "source",
-            "donnees_sportives"
-          ],
-          "analysis_status": "available_or_partial",
-          "kickoff_utc": "2026-12-30T19:30:00.000Z",
-          "kickoff_local": "20:30",
-          "day_key": "2026-12-30"
-        },
-        {
-          "id": "openligadb-86706",
-          "sport": "football",
-          "home": "Manchester United FC",
-          "away": "Sunderland",
-          "home_country": "Angleterre",
-          "home_flag": "🏴󠁧󠁢󠁥󠁮󠁧󠁿",
-          "away_country": "Angleterre",
-          "away_flag": "🏴󠁧󠁢󠁥󠁮󠁧󠁿",
-          "competition": "Premier League 2026/2027",
-          "status": "upcoming",
-          "venue": null,
-          "source": "OpenLigaDB",
-          "source_url": "https://api.openligadb.de/getmatchdata/pl/2026",
-          "source_confirmation_level": "single_source",
-          "independent_source_count": 1,
-          "source_domains": [
-            "api.openligadb.de"
-          ],
-          "information_level": "enriched",
-          "available_information": [
-            "rencontre",
-            "date_heure",
-            "competition",
-            "source",
-            "donnees_sportives"
-          ],
-          "analysis_status": "available_or_partial",
-          "kickoff_utc": "2026-12-30T19:30:00.000Z",
-          "kickoff_local": "20:30",
-          "day_key": "2026-12-30"
-        },
-        {
-          "id": "openligadb-86707",
-          "sport": "football",
-          "home": "Newcastle United FC",
-          "away": "Nottingham Forest",
           "home_country": "Angleterre",
           "home_flag": "🏴󠁧󠁢󠁥󠁮󠁧󠁿",
           "away_country": "Angleterre",
@@ -8441,10 +8007,11 @@
           "venue": "Villa Park",
           "source": "ESPN",
           "source_url": "https://www.espn.com/soccer/scoreboard/_/league/eng.1",
-          "source_confirmation_level": "single_source",
-          "independent_source_count": 1,
+          "source_confirmation_level": "multi_source",
+          "independent_source_count": 2,
           "source_domains": [
-            "espn.com"
+            "espn.com",
+            "api.openligadb.de"
           ],
           "information_level": "enriched",
           "available_information": [
@@ -8474,10 +8041,11 @@
           "venue": "Portman Road",
           "source": "ESPN",
           "source_url": "https://www.espn.com/soccer/scoreboard/_/league/eng.1",
-          "source_confirmation_level": "single_source",
-          "independent_source_count": 1,
+          "source_confirmation_level": "multi_source",
+          "independent_source_count": 2,
           "source_domains": [
-            "espn.com"
+            "espn.com",
+            "api.openligadb.de"
           ],
           "information_level": "enriched",
           "available_information": [
@@ -8485,70 +8053,6 @@
             "date_heure",
             "competition",
             "lieu",
-            "source",
-            "donnees_sportives"
-          ],
-          "analysis_status": "available_or_partial",
-          "kickoff_utc": "2026-12-30T20:15:00.000Z",
-          "kickoff_local": "21:15",
-          "day_key": "2026-12-30"
-        },
-        {
-          "id": "openligadb-86699",
-          "sport": "football",
-          "home": "Aston Villa",
-          "away": "FC Liverpool",
-          "home_country": "Angleterre",
-          "home_flag": "🏴󠁧󠁢󠁥󠁮󠁧󠁿",
-          "away_country": "Angleterre",
-          "away_flag": "🏴󠁧󠁢󠁥󠁮󠁧󠁿",
-          "competition": "Premier League 2026/2027",
-          "status": "upcoming",
-          "venue": null,
-          "source": "OpenLigaDB",
-          "source_url": "https://api.openligadb.de/getmatchdata/pl/2026",
-          "source_confirmation_level": "single_source",
-          "independent_source_count": 1,
-          "source_domains": [
-            "api.openligadb.de"
-          ],
-          "information_level": "enriched",
-          "available_information": [
-            "rencontre",
-            "date_heure",
-            "competition",
-            "source",
-            "donnees_sportives"
-          ],
-          "analysis_status": "available_or_partial",
-          "kickoff_utc": "2026-12-30T20:15:00.000Z",
-          "kickoff_local": "21:15",
-          "day_key": "2026-12-30"
-        },
-        {
-          "id": "openligadb-86705",
-          "sport": "football",
-          "home": "Ipswich Town",
-          "away": "Chelsea FC",
-          "home_country": "Angleterre",
-          "home_flag": "🏴󠁧󠁢󠁥󠁮󠁧󠁿",
-          "away_country": "Angleterre",
-          "away_flag": "🏴󠁧󠁢󠁥󠁮󠁧󠁿",
-          "competition": "Premier League 2026/2027",
-          "status": "upcoming",
-          "venue": null,
-          "source": "OpenLigaDB",
-          "source_url": "https://api.openligadb.de/getmatchdata/pl/2026",
-          "source_confirmation_level": "single_source",
-          "independent_source_count": 1,
-          "source_domains": [
-            "api.openligadb.de"
-          ],
-          "information_level": "enriched",
-          "available_information": [
-            "rencontre",
-            "date_heure",
-            "competition",
             "source",
             "donnees_sportives"
           ],
@@ -11638,7 +11142,7 @@
     {
       "date": "2027-01-01",
       "title": "vendredi 1 janvier 2027",
-      "match_count": 45,
+      "match_count": 44,
       "matches": [
         {
           "id": "espn-basketball-401910231",
@@ -12842,41 +12346,10 @@
           "venue": "Elland Road",
           "source": "ESPN",
           "source_url": "https://www.espn.com/soccer/scoreboard/_/league/eng.1",
-          "source_confirmation_level": "single_source",
-          "independent_source_count": 1,
+          "source_confirmation_level": "multi_source",
+          "independent_source_count": 2,
           "source_domains": [
-            "espn.com"
-          ],
-          "information_level": "fixture_only",
-          "available_information": [
-            "rencontre",
-            "date_heure",
-            "competition",
-            "lieu",
-            "source"
-          ],
-          "analysis_status": "waiting_for_verified_data",
-          "kickoff_utc": "2027-01-01T20:00:00.000Z",
-          "kickoff_local": "21:00",
-          "day_key": "2027-01-01"
-        },
-        {
-          "id": "openligadb-86714",
-          "sport": "football",
-          "home": "Leeds United",
-          "away": "Everton FC",
-          "home_country": "Angleterre",
-          "home_flag": "🏴󠁧󠁢󠁥󠁮󠁧󠁿",
-          "away_country": "Angleterre",
-          "away_flag": "🏴󠁧󠁢󠁥󠁮󠁧󠁿",
-          "competition": "Premier League 2026/2027",
-          "status": "upcoming",
-          "venue": null,
-          "source": "OpenLigaDB",
-          "source_url": "https://api.openligadb.de/getmatchdata/pl/2026",
-          "source_confirmation_level": "single_source",
-          "independent_source_count": 1,
-          "source_domains": [
+            "espn.com",
             "api.openligadb.de"
           ],
           "information_level": "fixture_only",
@@ -12884,6 +12357,7 @@
             "rencontre",
             "date_heure",
             "competition",
+            "lieu",
             "source"
           ],
           "analysis_status": "waiting_for_verified_data",
@@ -13120,7 +12594,7 @@
     {
       "date": "2027-01-02",
       "title": "samedi 2 janvier 2027",
-      "match_count": 150,
+      "match_count": 146,
       "matches": [
         {
           "id": "espn-basketball-401924768",
@@ -13553,10 +13027,11 @@
           "venue": "American Express Stadium",
           "source": "ESPN",
           "source_url": "https://www.espn.com/soccer/scoreboard/_/league/eng.1",
-          "source_confirmation_level": "single_source",
-          "independent_source_count": 1,
+          "source_confirmation_level": "multi_source",
+          "independent_source_count": 2,
           "source_domains": [
-            "espn.com"
+            "espn.com",
+            "api.openligadb.de"
           ],
           "information_level": "fixture_only",
           "available_information": [
@@ -13596,37 +13071,6 @@
             "date_heure",
             "competition",
             "lieu",
-            "source"
-          ],
-          "analysis_status": "waiting_for_verified_data",
-          "kickoff_utc": "2027-01-02T12:30:00.000Z",
-          "kickoff_local": "13:30",
-          "day_key": "2027-01-02"
-        },
-        {
-          "id": "openligadb-86712",
-          "sport": "football",
-          "home": "Brighton & Hove Albion",
-          "away": "Manchester United FC",
-          "home_country": "Angleterre",
-          "home_flag": "🏴󠁧󠁢󠁥󠁮󠁧󠁿",
-          "away_country": "Angleterre",
-          "away_flag": "🏴󠁧󠁢󠁥󠁮󠁧󠁿",
-          "competition": "Premier League 2026/2027",
-          "status": "upcoming",
-          "venue": null,
-          "source": "OpenLigaDB",
-          "source_url": "https://api.openligadb.de/getmatchdata/pl/2026",
-          "source_confirmation_level": "single_source",
-          "independent_source_count": 1,
-          "source_domains": [
-            "api.openligadb.de"
-          ],
-          "information_level": "fixture_only",
-          "available_information": [
-            "rencontre",
-            "date_heure",
-            "competition",
             "source"
           ],
           "analysis_status": "waiting_for_verified_data",
@@ -13809,10 +13253,11 @@
           "venue": "Emirates Stadium",
           "source": "ESPN",
           "source_url": "https://www.espn.com/soccer/scoreboard/_/league/eng.1",
-          "source_confirmation_level": "single_source",
-          "independent_source_count": 1,
+          "source_confirmation_level": "multi_source",
+          "independent_source_count": 2,
           "source_domains": [
-            "espn.com"
+            "espn.com",
+            "api.openligadb.de"
           ],
           "information_level": "fixture_only",
           "available_information": [
@@ -13873,10 +13318,11 @@
           "venue": "Anfield",
           "source": "ESPN",
           "source_url": "https://www.espn.com/soccer/scoreboard/_/league/eng.1",
-          "source_confirmation_level": "single_source",
-          "independent_source_count": 1,
+          "source_confirmation_level": "multi_source",
+          "independent_source_count": 2,
           "source_domains": [
-            "espn.com"
+            "espn.com",
+            "api.openligadb.de"
           ],
           "information_level": "fixture_only",
           "available_information": [
@@ -13905,10 +13351,11 @@
           "venue": "The City Ground",
           "source": "ESPN",
           "source_url": "https://www.espn.com/soccer/scoreboard/_/league/eng.1",
-          "source_confirmation_level": "single_source",
-          "independent_source_count": 1,
+          "source_confirmation_level": "multi_source",
+          "independent_source_count": 2,
           "source_domains": [
-            "espn.com"
+            "espn.com",
+            "api.openligadb.de"
           ],
           "information_level": "fixture_only",
           "available_information": [
@@ -14053,103 +13500,10 @@
           "day_key": "2027-01-02"
         },
         {
-          "id": "openligadb-86710",
-          "sport": "football",
-          "home": "FC Arsenal",
-          "away": "Ipswich Town",
-          "home_country": "Angleterre",
-          "home_flag": "🏴󠁧󠁢󠁥󠁮󠁧󠁿",
-          "away_country": "Angleterre",
-          "away_flag": "🏴󠁧󠁢󠁥󠁮󠁧󠁿",
-          "competition": "Premier League 2026/2027",
-          "status": "upcoming",
-          "venue": null,
-          "source": "OpenLigaDB",
-          "source_url": "https://api.openligadb.de/getmatchdata/pl/2026",
-          "source_confirmation_level": "single_source",
-          "independent_source_count": 1,
-          "source_domains": [
-            "api.openligadb.de"
-          ],
-          "information_level": "fixture_only",
-          "available_information": [
-            "rencontre",
-            "date_heure",
-            "competition",
-            "source"
-          ],
-          "analysis_status": "waiting_for_verified_data",
-          "kickoff_utc": "2027-01-02T15:00:00.000Z",
-          "kickoff_local": "16:00",
-          "day_key": "2027-01-02"
-        },
-        {
           "id": "openligadb-86711",
           "sport": "football",
           "home": "Brentford F.C.",
           "away": "Crystal Palace FC",
-          "home_country": "Angleterre",
-          "home_flag": "🏴󠁧󠁢󠁥󠁮󠁧󠁿",
-          "away_country": "Angleterre",
-          "away_flag": "🏴󠁧󠁢󠁥󠁮󠁧󠁿",
-          "competition": "Premier League 2026/2027",
-          "status": "upcoming",
-          "venue": null,
-          "source": "OpenLigaDB",
-          "source_url": "https://api.openligadb.de/getmatchdata/pl/2026",
-          "source_confirmation_level": "single_source",
-          "independent_source_count": 1,
-          "source_domains": [
-            "api.openligadb.de"
-          ],
-          "information_level": "fixture_only",
-          "available_information": [
-            "rencontre",
-            "date_heure",
-            "competition",
-            "source"
-          ],
-          "analysis_status": "waiting_for_verified_data",
-          "kickoff_utc": "2027-01-02T15:00:00.000Z",
-          "kickoff_local": "16:00",
-          "day_key": "2027-01-02"
-        },
-        {
-          "id": "openligadb-86715",
-          "sport": "football",
-          "home": "FC Liverpool",
-          "away": "Coventry City",
-          "home_country": "Angleterre",
-          "home_flag": "🏴󠁧󠁢󠁥󠁮󠁧󠁿",
-          "away_country": "Angleterre",
-          "away_flag": "🏴󠁧󠁢󠁥󠁮󠁧󠁿",
-          "competition": "Premier League 2026/2027",
-          "status": "upcoming",
-          "venue": null,
-          "source": "OpenLigaDB",
-          "source_url": "https://api.openligadb.de/getmatchdata/pl/2026",
-          "source_confirmation_level": "single_source",
-          "independent_source_count": 1,
-          "source_domains": [
-            "api.openligadb.de"
-          ],
-          "information_level": "fixture_only",
-          "available_information": [
-            "rencontre",
-            "date_heure",
-            "competition",
-            "source"
-          ],
-          "analysis_status": "waiting_for_verified_data",
-          "kickoff_utc": "2027-01-02T15:00:00.000Z",
-          "kickoff_local": "16:00",
-          "day_key": "2027-01-02"
-        },
-        {
-          "id": "openligadb-86717",
-          "sport": "football",
-          "home": "Nottingham Forest",
-          "away": "Fulham FC",
           "home_country": "Angleterre",
           "home_flag": "🏴󠁧󠁢󠁥󠁮󠁧󠁿",
           "away_country": "Angleterre",
@@ -17927,7 +17281,7 @@
     {
       "date": "2027-01-03",
       "title": "dimanche 3 janvier 2027",
-      "match_count": 80,
+      "match_count": 78,
       "matches": [
         {
           "id": "espn-basketball-401902310",
@@ -19127,10 +18481,11 @@
           "venue": "Stamford Bridge",
           "source": "ESPN",
           "source_url": "https://www.espn.com/soccer/scoreboard/_/league/eng.1",
-          "source_confirmation_level": "single_source",
-          "independent_source_count": 1,
+          "source_confirmation_level": "multi_source",
+          "independent_source_count": 2,
           "source_domains": [
-            "espn.com"
+            "espn.com",
+            "api.openligadb.de"
           ],
           "information_level": "fixture_only",
           "available_information": [
@@ -19234,37 +18589,6 @@
             "date_heure",
             "competition",
             "lieu",
-            "source"
-          ],
-          "analysis_status": "waiting_for_verified_data",
-          "kickoff_utc": "2027-01-03T14:00:00.000Z",
-          "kickoff_local": "15:00",
-          "day_key": "2027-01-03"
-        },
-        {
-          "id": "openligadb-86713",
-          "sport": "football",
-          "home": "Chelsea FC",
-          "away": "Newcastle United FC",
-          "home_country": "Angleterre",
-          "home_flag": "🏴󠁧󠁢󠁥󠁮󠁧󠁿",
-          "away_country": "Angleterre",
-          "away_flag": "🏴󠁧󠁢󠁥󠁮󠁧󠁿",
-          "competition": "Premier League 2026/2027",
-          "status": "upcoming",
-          "venue": null,
-          "source": "OpenLigaDB",
-          "source_url": "https://api.openligadb.de/getmatchdata/pl/2026",
-          "source_confirmation_level": "single_source",
-          "independent_source_count": 1,
-          "source_domains": [
-            "api.openligadb.de"
-          ],
-          "information_level": "fixture_only",
-          "available_information": [
-            "rencontre",
-            "date_heure",
-            "competition",
             "source"
           ],
           "analysis_status": "waiting_for_verified_data",
@@ -19446,41 +18770,10 @@
           "venue": "Etihad Stadium",
           "source": "ESPN",
           "source_url": "https://www.espn.com/soccer/scoreboard/_/league/eng.1",
-          "source_confirmation_level": "single_source",
-          "independent_source_count": 1,
+          "source_confirmation_level": "multi_source",
+          "independent_source_count": 2,
           "source_domains": [
-            "espn.com"
-          ],
-          "information_level": "fixture_only",
-          "available_information": [
-            "rencontre",
-            "date_heure",
-            "competition",
-            "lieu",
-            "source"
-          ],
-          "analysis_status": "waiting_for_verified_data",
-          "kickoff_utc": "2027-01-03T16:30:00.000Z",
-          "kickoff_local": "17:30",
-          "day_key": "2027-01-03"
-        },
-        {
-          "id": "openligadb-86716",
-          "sport": "football",
-          "home": "Manchester City",
-          "away": "Tottenham Hotspur FC",
-          "home_country": "Angleterre",
-          "home_flag": "🏴󠁧󠁢󠁥󠁮󠁧󠁿",
-          "away_country": "Angleterre",
-          "away_flag": "🏴󠁧󠁢󠁥󠁮󠁧󠁿",
-          "competition": "Premier League 2026/2027",
-          "status": "upcoming",
-          "venue": null,
-          "source": "OpenLigaDB",
-          "source_url": "https://api.openligadb.de/getmatchdata/pl/2026",
-          "source_confirmation_level": "single_source",
-          "independent_source_count": 1,
-          "source_domains": [
+            "espn.com",
             "api.openligadb.de"
           ],
           "information_level": "fixture_only",
@@ -19488,6 +18781,7 @@
             "rencontre",
             "date_heure",
             "competition",
+            "lieu",
             "source"
           ],
           "analysis_status": "waiting_for_verified_data",
@@ -20595,7 +19889,7 @@
     {
       "date": "2027-01-05",
       "title": "mardi 5 janvier 2027",
-      "match_count": 11,
+      "match_count": 9,
       "matches": [
         {
           "id": "espn-401875126",
@@ -20740,10 +20034,11 @@
           "venue": "Hill Dickinson Stadium",
           "source": "ESPN",
           "source_url": "https://www.espn.com/soccer/scoreboard/_/league/eng.1",
-          "source_confirmation_level": "single_source",
-          "independent_source_count": 1,
+          "source_confirmation_level": "multi_source",
+          "independent_source_count": 2,
           "source_domains": [
-            "espn.com"
+            "espn.com",
+            "api.openligadb.de"
           ],
           "information_level": "fixture_only",
           "available_information": [
@@ -20823,37 +20118,6 @@
           "day_key": "2027-01-05"
         },
         {
-          "id": "openligadb-86722",
-          "sport": "football",
-          "home": "Everton FC",
-          "away": "Aston Villa",
-          "home_country": "Angleterre",
-          "home_flag": "🏴󠁧󠁢󠁥󠁮󠁧󠁿",
-          "away_country": "Angleterre",
-          "away_flag": "🏴󠁧󠁢󠁥󠁮󠁧󠁿",
-          "competition": "Premier League 2026/2027",
-          "status": "upcoming",
-          "venue": null,
-          "source": "OpenLigaDB",
-          "source_url": "https://api.openligadb.de/getmatchdata/pl/2026",
-          "source_confirmation_level": "single_source",
-          "independent_source_count": 1,
-          "source_domains": [
-            "api.openligadb.de"
-          ],
-          "information_level": "fixture_only",
-          "available_information": [
-            "rencontre",
-            "date_heure",
-            "competition",
-            "source"
-          ],
-          "analysis_status": "waiting_for_verified_data",
-          "kickoff_utc": "2027-01-05T19:30:00.000Z",
-          "kickoff_local": "20:30",
-          "day_key": "2027-01-05"
-        },
-        {
           "id": "espn-401875034",
           "sport": "football",
           "home": "AC Milan",
@@ -20899,10 +20163,11 @@
           "venue": "Stadium of Light",
           "source": "ESPN",
           "source_url": "https://www.espn.com/soccer/scoreboard/_/league/eng.1",
-          "source_confirmation_level": "single_source",
-          "independent_source_count": 1,
+          "source_confirmation_level": "multi_source",
+          "independent_source_count": 2,
           "source_domains": [
-            "espn.com"
+            "espn.com",
+            "api.openligadb.de"
           ],
           "information_level": "fixture_only",
           "available_information": [
@@ -20916,44 +20181,13 @@
           "kickoff_utc": "2027-01-05T20:15:00.000Z",
           "kickoff_local": "21:15",
           "day_key": "2027-01-05"
-        },
-        {
-          "id": "openligadb-86728",
-          "sport": "football",
-          "home": "Sunderland",
-          "away": "FC Liverpool",
-          "home_country": "Angleterre",
-          "home_flag": "🏴󠁧󠁢󠁥󠁮󠁧󠁿",
-          "away_country": "Angleterre",
-          "away_flag": "🏴󠁧󠁢󠁥󠁮󠁧󠁿",
-          "competition": "Premier League 2026/2027",
-          "status": "upcoming",
-          "venue": null,
-          "source": "OpenLigaDB",
-          "source_url": "https://api.openligadb.de/getmatchdata/pl/2026",
-          "source_confirmation_level": "single_source",
-          "independent_source_count": 1,
-          "source_domains": [
-            "api.openligadb.de"
-          ],
-          "information_level": "fixture_only",
-          "available_information": [
-            "rencontre",
-            "date_heure",
-            "competition",
-            "source"
-          ],
-          "analysis_status": "waiting_for_verified_data",
-          "kickoff_utc": "2027-01-05T20:15:00.000Z",
-          "kickoff_local": "21:15",
-          "day_key": "2027-01-05"
         }
       ]
     },
     {
       "date": "2027-01-06",
       "title": "mercredi 6 janvier 2027",
-      "match_count": 24,
+      "match_count": 22,
       "matches": [
         {
           "id": "espn-basketball-401921904",
@@ -21513,10 +20747,11 @@
           "venue": "Selhurst Park",
           "source": "ESPN",
           "source_url": "https://www.espn.com/soccer/scoreboard/_/league/eng.1",
-          "source_confirmation_level": "single_source",
-          "independent_source_count": 1,
+          "source_confirmation_level": "multi_source",
+          "independent_source_count": 2,
           "source_domains": [
-            "espn.com"
+            "espn.com",
+            "api.openligadb.de"
           ],
           "information_level": "fixture_only",
           "available_information": [
@@ -21545,10 +20780,11 @@
           "venue": "Craven Cottage",
           "source": "ESPN",
           "source_url": "https://www.espn.com/soccer/scoreboard/_/league/eng.1",
-          "source_confirmation_level": "single_source",
-          "independent_source_count": 1,
+          "source_confirmation_level": "multi_source",
+          "independent_source_count": 2,
           "source_domains": [
-            "espn.com"
+            "espn.com",
+            "api.openligadb.de"
           ],
           "information_level": "fixture_only",
           "available_information": [
@@ -21589,68 +20825,6 @@
             "date_heure",
             "competition",
             "lieu",
-            "source"
-          ],
-          "analysis_status": "waiting_for_verified_data",
-          "kickoff_utc": "2027-01-06T19:30:00.000Z",
-          "kickoff_local": "20:30",
-          "day_key": "2027-01-06"
-        },
-        {
-          "id": "openligadb-86721",
-          "sport": "football",
-          "home": "Crystal Palace FC",
-          "away": "Chelsea FC",
-          "home_country": "Angleterre",
-          "home_flag": "🏴󠁧󠁢󠁥󠁮󠁧󠁿",
-          "away_country": "Angleterre",
-          "away_flag": "🏴󠁧󠁢󠁥󠁮󠁧󠁿",
-          "competition": "Premier League 2026/2027",
-          "status": "upcoming",
-          "venue": null,
-          "source": "OpenLigaDB",
-          "source_url": "https://api.openligadb.de/getmatchdata/pl/2026",
-          "source_confirmation_level": "single_source",
-          "independent_source_count": 1,
-          "source_domains": [
-            "api.openligadb.de"
-          ],
-          "information_level": "fixture_only",
-          "available_information": [
-            "rencontre",
-            "date_heure",
-            "competition",
-            "source"
-          ],
-          "analysis_status": "waiting_for_verified_data",
-          "kickoff_utc": "2027-01-06T19:30:00.000Z",
-          "kickoff_local": "20:30",
-          "day_key": "2027-01-06"
-        },
-        {
-          "id": "openligadb-86723",
-          "sport": "football",
-          "home": "Fulham FC",
-          "away": "Tottenham Hotspur FC",
-          "home_country": "Angleterre",
-          "home_flag": "🏴󠁧󠁢󠁥󠁮󠁧󠁿",
-          "away_country": "Angleterre",
-          "away_flag": "🏴󠁧󠁢󠁥󠁮󠁧󠁿",
-          "competition": "Premier League 2026/2027",
-          "status": "upcoming",
-          "venue": null,
-          "source": "OpenLigaDB",
-          "source_url": "https://api.openligadb.de/getmatchdata/pl/2026",
-          "source_confirmation_level": "single_source",
-          "independent_source_count": 1,
-          "source_domains": [
-            "api.openligadb.de"
-          ],
-          "information_level": "fixture_only",
-          "available_information": [
-            "rencontre",
-            "date_heure",
-            "competition",
             "source"
           ],
           "analysis_status": "waiting_for_verified_data",
@@ -21728,7 +20902,7 @@
     {
       "date": "2027-01-07",
       "title": "jeudi 7 janvier 2027",
-      "match_count": 7,
+      "match_count": 6,
       "matches": [
         {
           "id": "espn-401900835",
@@ -21904,10 +21078,11 @@
           "venue": "Old Trafford",
           "source": "ESPN",
           "source_url": "https://www.espn.com/soccer/scoreboard/_/league/eng.1",
-          "source_confirmation_level": "single_source",
-          "independent_source_count": 1,
+          "source_confirmation_level": "multi_source",
+          "independent_source_count": 2,
           "source_domains": [
-            "espn.com"
+            "espn.com",
+            "api.openligadb.de"
           ],
           "information_level": "fixture_only",
           "available_information": [
@@ -21921,44 +21096,13 @@
           "kickoff_utc": "2027-01-07T20:00:00.000Z",
           "kickoff_local": "21:00",
           "day_key": "2027-01-07"
-        },
-        {
-          "id": "openligadb-86726",
-          "sport": "football",
-          "home": "Manchester United FC",
-          "away": "Newcastle United FC",
-          "home_country": "Angleterre",
-          "home_flag": "🏴󠁧󠁢󠁥󠁮󠁧󠁿",
-          "away_country": "Angleterre",
-          "away_flag": "🏴󠁧󠁢󠁥󠁮󠁧󠁿",
-          "competition": "Premier League 2026/2027",
-          "status": "upcoming",
-          "venue": null,
-          "source": "OpenLigaDB",
-          "source_url": "https://api.openligadb.de/getmatchdata/pl/2026",
-          "source_confirmation_level": "single_source",
-          "independent_source_count": 1,
-          "source_domains": [
-            "api.openligadb.de"
-          ],
-          "information_level": "fixture_only",
-          "available_information": [
-            "rencontre",
-            "date_heure",
-            "competition",
-            "source"
-          ],
-          "analysis_status": "waiting_for_verified_data",
-          "kickoff_utc": "2027-01-07T20:00:00.000Z",
-          "kickoff_local": "21:00",
-          "day_key": "2027-01-07"
         }
       ]
     },
     {
       "date": "2027-01-08",
       "title": "vendredi 8 janvier 2027",
-      "match_count": 9,
+      "match_count": 8,
       "matches": [
         {
           "id": "espn-401900832",
@@ -22070,10 +21214,11 @@
           "venue": "De Grolsch Veste",
           "source": "ESPN",
           "source_url": "https://www.espn.com/soccer/scoreboard/_/league/ned.1",
-          "source_confirmation_level": "single_source",
-          "independent_source_count": 1,
+          "source_confirmation_level": "multi_source",
+          "independent_source_count": 2,
           "source_domains": [
-            "espn.com"
+            "espn.com",
+            "thesportsdb.com"
           ],
           "information_level": "fixture_only",
           "available_information": [
@@ -22112,38 +21257,6 @@
             "rencontre",
             "date_heure",
             "competition",
-            "source"
-          ],
-          "analysis_status": "waiting_for_verified_data",
-          "kickoff_utc": "2027-01-08T19:00:00.000Z",
-          "kickoff_local": "20:00",
-          "day_key": "2027-01-08"
-        },
-        {
-          "id": "2489219",
-          "sport": "football",
-          "home": "Twente",
-          "away": "Fortuna Sittard",
-          "home_country": "Pays-Bas",
-          "home_flag": "🇳🇱",
-          "away_country": "Pays-Bas",
-          "away_flag": "🇳🇱",
-          "competition": "Dutch Eredivisie",
-          "status": "upcoming",
-          "venue": "De Grolsch Veste",
-          "source": "TheSportsDB",
-          "source_url": "https://www.thesportsdb.com/",
-          "source_confirmation_level": "single_source",
-          "independent_source_count": 1,
-          "source_domains": [
-            "thesportsdb.com"
-          ],
-          "information_level": "fixture_only",
-          "available_information": [
-            "rencontre",
-            "date_heure",
-            "competition",
-            "lieu",
             "source"
           ],
           "analysis_status": "waiting_for_verified_data",
@@ -22252,7 +21365,7 @@
     {
       "date": "2027-01-09",
       "title": "samedi 9 janvier 2027",
-      "match_count": 35,
+      "match_count": 33,
       "matches": [
         {
           "id": "espn-401944096",
@@ -22460,10 +21573,11 @@
           "venue": "Deutsche Bank Park",
           "source": "ESPN",
           "source_url": "https://www.espn.com/soccer/scoreboard/_/league/ger.1",
-          "source_confirmation_level": "single_source",
-          "independent_source_count": 1,
+          "source_confirmation_level": "multi_source",
+          "independent_source_count": 2,
           "source_domains": [
-            "espn.com"
+            "espn.com",
+            "api.openligadb.de"
           ],
           "information_level": "fixture_only",
           "available_information": [
@@ -22613,37 +21727,6 @@
           "sport": "football",
           "home": "TSG Hoffenheim",
           "away": "SV 07 Elversberg",
-          "home_country": "Allemagne",
-          "home_flag": "🇩🇪",
-          "away_country": "Allemagne",
-          "away_flag": "🇩🇪",
-          "competition": "1. Fußball-Bundesliga 2026/2027",
-          "status": "upcoming",
-          "venue": null,
-          "source": "OpenLigaDB",
-          "source_url": "https://api.openligadb.de/getmatchdata/bl1/2026",
-          "source_confirmation_level": "single_source",
-          "independent_source_count": 1,
-          "source_domains": [
-            "api.openligadb.de"
-          ],
-          "information_level": "fixture_only",
-          "available_information": [
-            "rencontre",
-            "date_heure",
-            "competition",
-            "source"
-          ],
-          "analysis_status": "waiting_for_verified_data",
-          "kickoff_utc": "2027-01-09T14:30:00.000Z",
-          "kickoff_local": "15:30",
-          "day_key": "2027-01-09"
-        },
-        {
-          "id": "openligadb-83285",
-          "sport": "football",
-          "home": "Eintracht Frankfurt",
-          "away": "FC Schalke 04",
           "home_country": "Allemagne",
           "home_flag": "🇩🇪",
           "away_country": "Allemagne",
@@ -23321,10 +22404,11 @@
           "venue": "AFAS Stadion",
           "source": "ESPN",
           "source_url": "https://www.espn.com/soccer/scoreboard/_/league/ned.1",
-          "source_confirmation_level": "single_source",
-          "independent_source_count": 1,
+          "source_confirmation_level": "multi_source",
+          "independent_source_count": 2,
           "source_domains": [
-            "espn.com"
+            "espn.com",
+            "api.openligadb.de"
           ],
           "information_level": "fixture_only",
           "available_information": [
@@ -23338,44 +22422,13 @@
           "kickoff_utc": "2027-01-09T20:00:00.000Z",
           "kickoff_local": "21:00",
           "day_key": "2027-01-09"
-        },
-        {
-          "id": "openligadb-88974",
-          "sport": "football",
-          "home": "AZ Alkmaar",
-          "away": "SC Heerenveen",
-          "home_country": "Pays-Bas",
-          "home_flag": "🇳🇱",
-          "away_country": "Pays-Bas",
-          "away_flag": "🇳🇱",
-          "competition": "Eredivisie 2026/2027",
-          "status": "upcoming",
-          "venue": null,
-          "source": "OpenLigaDB",
-          "source_url": "https://api.openligadb.de/getmatchdata/ere/2026",
-          "source_confirmation_level": "single_source",
-          "independent_source_count": 1,
-          "source_domains": [
-            "api.openligadb.de"
-          ],
-          "information_level": "fixture_only",
-          "available_information": [
-            "rencontre",
-            "date_heure",
-            "competition",
-            "source"
-          ],
-          "analysis_status": "waiting_for_verified_data",
-          "kickoff_utc": "2027-01-09T20:00:00.000Z",
-          "kickoff_local": "21:00",
-          "day_key": "2027-01-09"
         }
       ]
     },
     {
       "date": "2027-01-10",
       "title": "dimanche 10 janvier 2027",
-      "match_count": 29,
+      "match_count": 28,
       "matches": [
         {
           "id": "espn-401944068",
@@ -23603,37 +22656,6 @@
           "day_key": "2027-01-10"
         },
         {
-          "id": "openligadb-88976",
-          "sport": "football",
-          "home": "ADO Den Haag",
-          "away": "SC Telstar",
-          "home_country": "Pays-Bas",
-          "home_flag": "🇳🇱",
-          "away_country": "Pays-Bas",
-          "away_flag": "🇳🇱",
-          "competition": "Eredivisie 2026/2027",
-          "status": "upcoming",
-          "venue": null,
-          "source": "OpenLigaDB",
-          "source_url": "https://api.openligadb.de/getmatchdata/ere/2026",
-          "source_confirmation_level": "single_source",
-          "independent_source_count": 1,
-          "source_domains": [
-            "api.openligadb.de"
-          ],
-          "information_level": "fixture_only",
-          "available_information": [
-            "rencontre",
-            "date_heure",
-            "competition",
-            "source"
-          ],
-          "analysis_status": "waiting_for_verified_data",
-          "kickoff_utc": "2027-01-10T13:30:00.000Z",
-          "kickoff_local": "14:30",
-          "day_key": "2027-01-10"
-        },
-        {
           "id": "espn-401875496",
           "sport": "football",
           "home": "ADO Den Haag",
@@ -23647,9 +22669,10 @@
           "venue": "ADO Den Haag Stadium",
           "source": "ESPN",
           "source_url": "https://www.espn.com/soccer/scoreboard/_/league/ned.1",
-          "source_confirmation_level": "single_source",
-          "independent_source_count": 1,
+          "source_confirmation_level": "multi_source",
+          "independent_source_count": 2,
           "source_domains": [
+            "api.openligadb.de",
             "espn.com"
           ],
           "information_level": "fixture_only",
@@ -25714,7 +24737,7 @@
     {
       "date": "2027-01-16",
       "title": "samedi 16 janvier 2027",
-      "match_count": 80,
+      "match_count": 73,
       "matches": [
         {
           "id": "espn-401944067",
@@ -25985,41 +25008,10 @@
           "venue": "Coventry Building Society Arena",
           "source": "ESPN",
           "source_url": "https://www.espn.com/soccer/scoreboard/_/league/eng.1",
-          "source_confirmation_level": "single_source",
-          "independent_source_count": 1,
+          "source_confirmation_level": "multi_source",
+          "independent_source_count": 2,
           "source_domains": [
-            "espn.com"
-          ],
-          "information_level": "fixture_only",
-          "available_information": [
-            "rencontre",
-            "date_heure",
-            "competition",
-            "lieu",
-            "source"
-          ],
-          "analysis_status": "waiting_for_verified_data",
-          "kickoff_utc": "2027-01-16T12:30:00.000Z",
-          "kickoff_local": "13:30",
-          "day_key": "2027-01-16"
-        },
-        {
-          "id": "openligadb-86733",
-          "sport": "football",
-          "home": "Coventry City",
-          "away": "Everton FC",
-          "home_country": "Angleterre",
-          "home_flag": "🏴󠁧󠁢󠁥󠁮󠁧󠁿",
-          "away_country": "Angleterre",
-          "away_flag": "🏴󠁧󠁢󠁥󠁮󠁧󠁿",
-          "competition": "Premier League 2026/2027",
-          "status": "upcoming",
-          "venue": null,
-          "source": "OpenLigaDB",
-          "source_url": "https://api.openligadb.de/getmatchdata/pl/2026",
-          "source_confirmation_level": "single_source",
-          "independent_source_count": 1,
-          "source_domains": [
+            "espn.com",
             "api.openligadb.de"
           ],
           "information_level": "fixture_only",
@@ -26027,6 +25019,7 @@
             "rencontre",
             "date_heure",
             "competition",
+            "lieu",
             "source"
           ],
           "analysis_status": "waiting_for_verified_data",
@@ -27090,10 +26083,11 @@
           "venue": "Stamford Bridge",
           "source": "ESPN",
           "source_url": "https://www.espn.com/soccer/scoreboard/_/league/eng.1",
-          "source_confirmation_level": "single_source",
-          "independent_source_count": 1,
+          "source_confirmation_level": "multi_source",
+          "independent_source_count": 2,
           "source_domains": [
-            "espn.com"
+            "espn.com",
+            "api.openligadb.de"
           ],
           "information_level": "fixture_only",
           "available_information": [
@@ -27122,10 +26116,11 @@
           "venue": "The MKM Stadium",
           "source": "ESPN",
           "source_url": "https://www.espn.com/soccer/scoreboard/_/league/eng.1",
-          "source_confirmation_level": "single_source",
-          "independent_source_count": 1,
+          "source_confirmation_level": "multi_source",
+          "independent_source_count": 2,
           "source_domains": [
-            "espn.com"
+            "espn.com",
+            "api.openligadb.de"
           ],
           "information_level": "fixture_only",
           "available_information": [
@@ -27154,10 +26149,11 @@
           "venue": "Anfield",
           "source": "ESPN",
           "source_url": "https://www.espn.com/soccer/scoreboard/_/league/eng.1",
-          "source_confirmation_level": "single_source",
-          "independent_source_count": 1,
+          "source_confirmation_level": "multi_source",
+          "independent_source_count": 2,
           "source_domains": [
-            "espn.com"
+            "espn.com",
+            "api.openligadb.de"
           ],
           "information_level": "fixture_only",
           "available_information": [
@@ -27219,10 +26215,11 @@
           "venue": "St. James' Park",
           "source": "ESPN",
           "source_url": "https://www.espn.com/soccer/scoreboard/_/league/eng.1",
-          "source_confirmation_level": "single_source",
-          "independent_source_count": 1,
+          "source_confirmation_level": "multi_source",
+          "independent_source_count": 2,
           "source_domains": [
-            "espn.com"
+            "espn.com",
+            "api.openligadb.de"
           ],
           "information_level": "fixture_only",
           "available_information": [
@@ -27230,130 +26227,6 @@
             "date_heure",
             "competition",
             "lieu",
-            "source"
-          ],
-          "analysis_status": "waiting_for_verified_data",
-          "kickoff_utc": "2027-01-16T15:00:00.000Z",
-          "kickoff_local": "16:00",
-          "day_key": "2027-01-16"
-        },
-        {
-          "id": "openligadb-86732",
-          "sport": "football",
-          "home": "Chelsea FC",
-          "away": "Sunderland",
-          "home_country": "Angleterre",
-          "home_flag": "🏴󠁧󠁢󠁥󠁮󠁧󠁿",
-          "away_country": "Angleterre",
-          "away_flag": "🏴󠁧󠁢󠁥󠁮󠁧󠁿",
-          "competition": "Premier League 2026/2027",
-          "status": "upcoming",
-          "venue": null,
-          "source": "OpenLigaDB",
-          "source_url": "https://api.openligadb.de/getmatchdata/pl/2026",
-          "source_confirmation_level": "single_source",
-          "independent_source_count": 1,
-          "source_domains": [
-            "api.openligadb.de"
-          ],
-          "information_level": "fixture_only",
-          "available_information": [
-            "rencontre",
-            "date_heure",
-            "competition",
-            "source"
-          ],
-          "analysis_status": "waiting_for_verified_data",
-          "kickoff_utc": "2027-01-16T15:00:00.000Z",
-          "kickoff_local": "16:00",
-          "day_key": "2027-01-16"
-        },
-        {
-          "id": "openligadb-86734",
-          "sport": "football",
-          "home": "Hull City",
-          "away": "FC Arsenal",
-          "home_country": "Angleterre",
-          "home_flag": "🏴󠁧󠁢󠁥󠁮󠁧󠁿",
-          "away_country": "Angleterre",
-          "away_flag": "🏴󠁧󠁢󠁥󠁮󠁧󠁿",
-          "competition": "Premier League 2026/2027",
-          "status": "upcoming",
-          "venue": null,
-          "source": "OpenLigaDB",
-          "source_url": "https://api.openligadb.de/getmatchdata/pl/2026",
-          "source_confirmation_level": "single_source",
-          "independent_source_count": 1,
-          "source_domains": [
-            "api.openligadb.de"
-          ],
-          "information_level": "fixture_only",
-          "available_information": [
-            "rencontre",
-            "date_heure",
-            "competition",
-            "source"
-          ],
-          "analysis_status": "waiting_for_verified_data",
-          "kickoff_utc": "2027-01-16T15:00:00.000Z",
-          "kickoff_local": "16:00",
-          "day_key": "2027-01-16"
-        },
-        {
-          "id": "openligadb-86735",
-          "sport": "football",
-          "home": "FC Liverpool",
-          "away": "Crystal Palace FC",
-          "home_country": "Angleterre",
-          "home_flag": "🏴󠁧󠁢󠁥󠁮󠁧󠁿",
-          "away_country": "Angleterre",
-          "away_flag": "🏴󠁧󠁢󠁥󠁮󠁧󠁿",
-          "competition": "Premier League 2026/2027",
-          "status": "upcoming",
-          "venue": null,
-          "source": "OpenLigaDB",
-          "source_url": "https://api.openligadb.de/getmatchdata/pl/2026",
-          "source_confirmation_level": "single_source",
-          "independent_source_count": 1,
-          "source_domains": [
-            "api.openligadb.de"
-          ],
-          "information_level": "fixture_only",
-          "available_information": [
-            "rencontre",
-            "date_heure",
-            "competition",
-            "source"
-          ],
-          "analysis_status": "waiting_for_verified_data",
-          "kickoff_utc": "2027-01-16T15:00:00.000Z",
-          "kickoff_local": "16:00",
-          "day_key": "2027-01-16"
-        },
-        {
-          "id": "openligadb-86737",
-          "sport": "football",
-          "home": "Newcastle United FC",
-          "away": "Fulham FC",
-          "home_country": "Angleterre",
-          "home_flag": "🏴󠁧󠁢󠁥󠁮󠁧󠁿",
-          "away_country": "Angleterre",
-          "away_flag": "🏴󠁧󠁢󠁥󠁮󠁧󠁿",
-          "competition": "Premier League 2026/2027",
-          "status": "upcoming",
-          "venue": null,
-          "source": "OpenLigaDB",
-          "source_url": "https://api.openligadb.de/getmatchdata/pl/2026",
-          "source_confirmation_level": "single_source",
-          "independent_source_count": 1,
-          "source_domains": [
-            "api.openligadb.de"
-          ],
-          "information_level": "fixture_only",
-          "available_information": [
-            "rencontre",
-            "date_heure",
-            "competition",
             "source"
           ],
           "analysis_status": "waiting_for_verified_data",
@@ -27457,37 +26330,6 @@
           "day_key": "2027-01-16"
         },
         {
-          "id": "openligadb-88980",
-          "sport": "football",
-          "home": "SC Telstar",
-          "away": "NEC Nijmegen",
-          "home_country": "Pays-Bas",
-          "home_flag": "🇳🇱",
-          "away_country": "Pays-Bas",
-          "away_flag": "🇳🇱",
-          "competition": "Eredivisie 2026/2027",
-          "status": "upcoming",
-          "venue": null,
-          "source": "OpenLigaDB",
-          "source_url": "https://api.openligadb.de/getmatchdata/ere/2026",
-          "source_confirmation_level": "single_source",
-          "independent_source_count": 1,
-          "source_domains": [
-            "api.openligadb.de"
-          ],
-          "information_level": "fixture_only",
-          "available_information": [
-            "rencontre",
-            "date_heure",
-            "competition",
-            "source"
-          ],
-          "analysis_status": "waiting_for_verified_data",
-          "kickoff_utc": "2027-01-16T15:30:00.000Z",
-          "kickoff_local": "16:30",
-          "day_key": "2027-01-16"
-        },
-        {
           "id": "espn-401875676",
           "sport": "football",
           "home": "Telstar",
@@ -27501,9 +26343,10 @@
           "venue": "711 Stadion",
           "source": "ESPN",
           "source_url": "https://www.espn.com/soccer/scoreboard/_/league/ned.1",
-          "source_confirmation_level": "single_source",
-          "independent_source_count": 1,
+          "source_confirmation_level": "multi_source",
+          "independent_source_count": 2,
           "source_domains": [
+            "api.openligadb.de",
             "espn.com"
           ],
           "information_level": "fixture_only",
@@ -27756,41 +26599,10 @@
           "venue": "Villa Park",
           "source": "ESPN",
           "source_url": "https://www.espn.com/soccer/scoreboard/_/league/eng.1",
-          "source_confirmation_level": "single_source",
-          "independent_source_count": 1,
+          "source_confirmation_level": "multi_source",
+          "independent_source_count": 2,
           "source_domains": [
-            "espn.com"
-          ],
-          "information_level": "fixture_only",
-          "available_information": [
-            "rencontre",
-            "date_heure",
-            "competition",
-            "lieu",
-            "source"
-          ],
-          "analysis_status": "waiting_for_verified_data",
-          "kickoff_utc": "2027-01-16T17:30:00.000Z",
-          "kickoff_local": "18:30",
-          "day_key": "2027-01-16"
-        },
-        {
-          "id": "openligadb-86730",
-          "sport": "football",
-          "home": "Aston Villa",
-          "away": "Manchester United FC",
-          "home_country": "Angleterre",
-          "home_flag": "🏴󠁧󠁢󠁥󠁮󠁧󠁿",
-          "away_country": "Angleterre",
-          "away_flag": "🏴󠁧󠁢󠁥󠁮󠁧󠁿",
-          "competition": "Premier League 2026/2027",
-          "status": "upcoming",
-          "venue": null,
-          "source": "OpenLigaDB",
-          "source_url": "https://api.openligadb.de/getmatchdata/pl/2026",
-          "source_confirmation_level": "single_source",
-          "independent_source_count": 1,
-          "source_domains": [
+            "espn.com",
             "api.openligadb.de"
           ],
           "information_level": "fixture_only",
@@ -27798,6 +26610,7 @@
             "rencontre",
             "date_heure",
             "competition",
+            "lieu",
             "source"
           ],
           "analysis_status": "waiting_for_verified_data",
@@ -28259,7 +27072,7 @@
     {
       "date": "2027-01-17",
       "title": "dimanche 17 janvier 2027",
-      "match_count": 52,
+      "match_count": 51,
       "matches": [
         {
           "id": "espn-401944088",
@@ -29230,41 +28043,10 @@
           "venue": "Tottenham Hotspur Stadium",
           "source": "ESPN",
           "source_url": "https://www.espn.com/soccer/scoreboard/_/league/eng.1",
-          "source_confirmation_level": "single_source",
-          "independent_source_count": 1,
+          "source_confirmation_level": "multi_source",
+          "independent_source_count": 2,
           "source_domains": [
-            "espn.com"
-          ],
-          "information_level": "fixture_only",
-          "available_information": [
-            "rencontre",
-            "date_heure",
-            "competition",
-            "lieu",
-            "source"
-          ],
-          "analysis_status": "waiting_for_verified_data",
-          "kickoff_utc": "2027-01-17T16:30:00.000Z",
-          "kickoff_local": "17:30",
-          "day_key": "2027-01-17"
-        },
-        {
-          "id": "openligadb-86738",
-          "sport": "football",
-          "home": "Tottenham Hotspur FC",
-          "away": "Leeds United",
-          "home_country": "Angleterre",
-          "home_flag": "🏴󠁧󠁢󠁥󠁮󠁧󠁿",
-          "away_country": "Angleterre",
-          "away_flag": "🏴󠁧󠁢󠁥󠁮󠁧󠁿",
-          "competition": "Premier League 2026/2027",
-          "status": "upcoming",
-          "venue": null,
-          "source": "OpenLigaDB",
-          "source_url": "https://api.openligadb.de/getmatchdata/pl/2026",
-          "source_confirmation_level": "single_source",
-          "independent_source_count": 1,
-          "source_domains": [
+            "espn.com",
             "api.openligadb.de"
           ],
           "information_level": "fixture_only",
@@ -29272,6 +28054,7 @@
             "rencontre",
             "date_heure",
             "competition",
+            "lieu",
             "source"
           ],
           "analysis_status": "waiting_for_verified_data",
@@ -31835,7 +30618,7 @@
     {
       "date": "2027-01-23",
       "title": "samedi 23 janvier 2027",
-      "match_count": 68,
+      "match_count": 67,
       "matches": [
         {
           "id": "espn-401944154",
@@ -32374,29 +31157,31 @@
           "day_key": "2027-01-23"
         },
         {
-          "id": "openligadb-83316",
+          "id": "espn-401884657",
           "sport": "football",
-          "home": "FC Schalke 04",
+          "home": "Schalke 04",
           "away": "FC Augsburg",
           "home_country": "Allemagne",
           "home_flag": "🇩🇪",
           "away_country": "Allemagne",
           "away_flag": "🇩🇪",
-          "competition": "1. Fußball-Bundesliga 2026/2027",
+          "competition": "German Bundesliga",
           "status": "upcoming",
-          "venue": null,
-          "source": "OpenLigaDB",
-          "source_url": "https://api.openligadb.de/getmatchdata/bl1/2026",
-          "source_confirmation_level": "single_source",
-          "independent_source_count": 1,
+          "venue": "Veltins Arena",
+          "source": "ESPN",
+          "source_url": "https://www.espn.com/soccer/scoreboard/_/league/ger.1",
+          "source_confirmation_level": "multi_source",
+          "independent_source_count": 2,
           "source_domains": [
-            "api.openligadb.de"
+            "api.openligadb.de",
+            "espn.com"
           ],
           "information_level": "fixture_only",
           "available_information": [
             "rencontre",
             "date_heure",
             "competition",
+            "lieu",
             "source"
           ],
           "analysis_status": "waiting_for_verified_data",
@@ -32759,38 +31544,6 @@
           "competition": "German Bundesliga",
           "status": "upcoming",
           "venue": "Home Deluxe Arena",
-          "source": "ESPN",
-          "source_url": "https://www.espn.com/soccer/scoreboard/_/league/ger.1",
-          "source_confirmation_level": "single_source",
-          "independent_source_count": 1,
-          "source_domains": [
-            "espn.com"
-          ],
-          "information_level": "fixture_only",
-          "available_information": [
-            "rencontre",
-            "date_heure",
-            "competition",
-            "lieu",
-            "source"
-          ],
-          "analysis_status": "waiting_for_verified_data",
-          "kickoff_utc": "2027-01-23T14:30:00.000Z",
-          "kickoff_local": "15:30",
-          "day_key": "2027-01-23"
-        },
-        {
-          "id": "espn-401884657",
-          "sport": "football",
-          "home": "Schalke 04",
-          "away": "FC Augsburg",
-          "home_country": "Allemagne",
-          "home_flag": "🇩🇪",
-          "away_country": "Allemagne",
-          "away_flag": "🇩🇪",
-          "competition": "German Bundesliga",
-          "status": "upcoming",
-          "venue": "Veltins Arena",
           "source": "ESPN",
           "source_url": "https://www.espn.com/soccer/scoreboard/_/league/ger.1",
           "source_confirmation_level": "single_source",
@@ -33990,7 +32743,7 @@
     {
       "date": "2027-01-24",
       "title": "dimanche 24 janvier 2027",
-      "match_count": 50,
+      "match_count": 48,
       "matches": [
         {
           "id": "espn-401944063",
@@ -34454,10 +33207,11 @@
           "venue": "Selhurst Park",
           "source": "ESPN",
           "source_url": "https://www.espn.com/soccer/scoreboard/_/league/eng.1",
-          "source_confirmation_level": "single_source",
-          "independent_source_count": 1,
+          "source_confirmation_level": "multi_source",
+          "independent_source_count": 2,
           "source_domains": [
-            "espn.com"
+            "espn.com",
+            "api.openligadb.de"
           ],
           "information_level": "fixture_only",
           "available_information": [
@@ -34563,37 +33317,6 @@
             "date_heure",
             "competition",
             "lieu",
-            "source"
-          ],
-          "analysis_status": "waiting_for_verified_data",
-          "kickoff_utc": "2027-01-24T14:00:00.000Z",
-          "kickoff_local": "15:00",
-          "day_key": "2027-01-24"
-        },
-        {
-          "id": "openligadb-86741",
-          "sport": "football",
-          "home": "Crystal Palace FC",
-          "away": "Tottenham Hotspur FC",
-          "home_country": "Angleterre",
-          "home_flag": "🏴󠁧󠁢󠁥󠁮󠁧󠁿",
-          "away_country": "Angleterre",
-          "away_flag": "🏴󠁧󠁢󠁥󠁮󠁧󠁿",
-          "competition": "Premier League 2026/2027",
-          "status": "upcoming",
-          "venue": null,
-          "source": "OpenLigaDB",
-          "source_url": "https://api.openligadb.de/getmatchdata/pl/2026",
-          "source_confirmation_level": "single_source",
-          "independent_source_count": 1,
-          "source_domains": [
-            "api.openligadb.de"
-          ],
-          "information_level": "fixture_only",
-          "available_information": [
-            "rencontre",
-            "date_heure",
-            "competition",
             "source"
           ],
           "analysis_status": "waiting_for_verified_data",
@@ -34996,41 +33719,10 @@
           "venue": "Old Trafford",
           "source": "ESPN",
           "source_url": "https://www.espn.com/soccer/scoreboard/_/league/eng.1",
-          "source_confirmation_level": "single_source",
-          "independent_source_count": 1,
+          "source_confirmation_level": "multi_source",
+          "independent_source_count": 2,
           "source_domains": [
-            "espn.com"
-          ],
-          "information_level": "fixture_only",
-          "available_information": [
-            "rencontre",
-            "date_heure",
-            "competition",
-            "lieu",
-            "source"
-          ],
-          "analysis_status": "waiting_for_verified_data",
-          "kickoff_utc": "2027-01-24T16:30:00.000Z",
-          "kickoff_local": "17:30",
-          "day_key": "2027-01-24"
-        },
-        {
-          "id": "openligadb-86747",
-          "sport": "football",
-          "home": "Manchester United FC",
-          "away": "FC Liverpool",
-          "home_country": "Angleterre",
-          "home_flag": "🏴󠁧󠁢󠁥󠁮󠁧󠁿",
-          "away_country": "Angleterre",
-          "away_flag": "🏴󠁧󠁢󠁥󠁮󠁧󠁿",
-          "competition": "Premier League 2026/2027",
-          "status": "upcoming",
-          "venue": null,
-          "source": "OpenLigaDB",
-          "source_url": "https://api.openligadb.de/getmatchdata/pl/2026",
-          "source_confirmation_level": "single_source",
-          "independent_source_count": 1,
-          "source_domains": [
+            "espn.com",
             "api.openligadb.de"
           ],
           "information_level": "fixture_only",
@@ -35038,6 +33730,7 @@
             "rencontre",
             "date_heure",
             "competition",
+            "lieu",
             "source"
           ],
           "analysis_status": "waiting_for_verified_data",
@@ -35591,7 +34284,7 @@
     {
       "date": "2027-01-25",
       "title": "lundi 25 janvier 2027",
-      "match_count": 6,
+      "match_count": 5,
       "matches": [
         {
           "id": "espn-401944131",
@@ -35734,41 +34427,10 @@
           "venue": "Elland Road",
           "source": "ESPN",
           "source_url": "https://www.espn.com/soccer/scoreboard/_/league/eng.1",
-          "source_confirmation_level": "single_source",
-          "independent_source_count": 1,
+          "source_confirmation_level": "multi_source",
+          "independent_source_count": 2,
           "source_domains": [
-            "espn.com"
-          ],
-          "information_level": "fixture_only",
-          "available_information": [
-            "rencontre",
-            "date_heure",
-            "competition",
-            "lieu",
-            "source"
-          ],
-          "analysis_status": "waiting_for_verified_data",
-          "kickoff_utc": "2027-01-25T20:00:00.000Z",
-          "kickoff_local": "21:00",
-          "day_key": "2027-01-25"
-        },
-        {
-          "id": "openligadb-86746",
-          "sport": "football",
-          "home": "Leeds United",
-          "away": "Chelsea FC",
-          "home_country": "Angleterre",
-          "home_flag": "🏴󠁧󠁢󠁥󠁮󠁧󠁿",
-          "away_country": "Angleterre",
-          "away_flag": "🏴󠁧󠁢󠁥󠁮󠁧󠁿",
-          "competition": "Premier League 2026/2027",
-          "status": "upcoming",
-          "venue": null,
-          "source": "OpenLigaDB",
-          "source_url": "https://api.openligadb.de/getmatchdata/pl/2026",
-          "source_confirmation_level": "single_source",
-          "independent_source_count": 1,
-          "source_domains": [
+            "espn.com",
             "api.openligadb.de"
           ],
           "information_level": "fixture_only",
@@ -35776,6 +34438,7 @@
             "rencontre",
             "date_heure",
             "competition",
+            "lieu",
             "source"
           ],
           "analysis_status": "waiting_for_verified_data",
@@ -37601,7 +36264,7 @@
     {
       "date": "2027-01-30",
       "title": "samedi 30 janvier 2027",
-      "match_count": 57,
+      "match_count": 56,
       "matches": [
         {
           "id": "espn-401944106",
@@ -38824,37 +37487,6 @@
           "day_key": "2027-01-30"
         },
         {
-          "id": "openligadb-88998",
-          "sport": "football",
-          "home": "Sparta Rotterdam",
-          "away": "SC Telstar",
-          "home_country": "Pays-Bas",
-          "home_flag": "🇳🇱",
-          "away_country": "Pays-Bas",
-          "away_flag": "🇳🇱",
-          "competition": "Eredivisie 2026/2027",
-          "status": "upcoming",
-          "venue": null,
-          "source": "OpenLigaDB",
-          "source_url": "https://api.openligadb.de/getmatchdata/ere/2026",
-          "source_confirmation_level": "single_source",
-          "independent_source_count": 1,
-          "source_domains": [
-            "api.openligadb.de"
-          ],
-          "information_level": "fixture_only",
-          "available_information": [
-            "rencontre",
-            "date_heure",
-            "competition",
-            "source"
-          ],
-          "analysis_status": "waiting_for_verified_data",
-          "kickoff_utc": "2027-01-30T15:30:00.000Z",
-          "kickoff_local": "16:30",
-          "day_key": "2027-01-30"
-        },
-        {
           "id": "espn-401875659",
           "sport": "football",
           "home": "Sparta Rotterdam",
@@ -38868,9 +37500,10 @@
           "venue": "Sparta-Stadion Het Kasteel",
           "source": "ESPN",
           "source_url": "https://www.espn.com/soccer/scoreboard/_/league/ned.1",
-          "source_confirmation_level": "single_source",
-          "independent_source_count": 1,
+          "source_confirmation_level": "multi_source",
+          "independent_source_count": 2,
           "source_domains": [
+            "api.openligadb.de",
             "espn.com"
           ],
           "information_level": "fixture_only",
@@ -39404,7 +38037,7 @@
     {
       "date": "2027-01-31",
       "title": "dimanche 31 janvier 2027",
-      "match_count": 46,
+      "match_count": 45,
       "matches": [
         {
           "id": "espn-401944066",
@@ -40264,37 +38897,6 @@
           "day_key": "2027-01-31"
         },
         {
-          "id": "openligadb-83319",
-          "sport": "football",
-          "home": "Borussia Dortmund",
-          "away": "TSG Hoffenheim",
-          "home_country": "Allemagne",
-          "home_flag": "🇩🇪",
-          "away_country": "Allemagne",
-          "away_flag": "🇩🇪",
-          "competition": "1. Fußball-Bundesliga 2026/2027",
-          "status": "upcoming",
-          "venue": null,
-          "source": "OpenLigaDB",
-          "source_url": "https://api.openligadb.de/getmatchdata/bl1/2026",
-          "source_confirmation_level": "single_source",
-          "independent_source_count": 1,
-          "source_domains": [
-            "api.openligadb.de"
-          ],
-          "information_level": "fixture_only",
-          "available_information": [
-            "rencontre",
-            "date_heure",
-            "competition",
-            "source"
-          ],
-          "analysis_status": "waiting_for_verified_data",
-          "kickoff_utc": "2027-01-31T16:30:00.000Z",
-          "kickoff_local": "17:30",
-          "day_key": "2027-01-31"
-        },
-        {
           "id": "espn-401884654",
           "sport": "football",
           "home": "Borussia Dortmund",
@@ -40308,9 +38910,10 @@
           "venue": "Signal Iduna Park",
           "source": "ESPN",
           "source_url": "https://www.espn.com/soccer/scoreboard/_/league/ger.1",
-          "source_confirmation_level": "single_source",
-          "independent_source_count": 1,
+          "source_confirmation_level": "multi_source",
+          "independent_source_count": 2,
           "source_domains": [
+            "api.openligadb.de",
             "espn.com"
           ],
           "information_level": "fixture_only",
@@ -41113,7 +39716,7 @@
     {
       "date": "2027-02-05",
       "title": "vendredi 5 février 2027",
-      "match_count": 9,
+      "match_count": 8,
       "matches": [
         {
           "id": "openligadb-85828",
@@ -41337,37 +39940,6 @@
           "day_key": "2027-02-05"
         },
         {
-          "id": "openligadb-86766",
-          "sport": "football",
-          "home": "Leeds United",
-          "away": "AFC Bournemouth",
-          "home_country": "Angleterre",
-          "home_flag": "🏴󠁧󠁢󠁥󠁮󠁧󠁿",
-          "away_country": "Angleterre",
-          "away_flag": "🏴󠁧󠁢󠁥󠁮󠁧󠁿",
-          "competition": "Premier League 2026/2027",
-          "status": "upcoming",
-          "venue": null,
-          "source": "OpenLigaDB",
-          "source_url": "https://api.openligadb.de/getmatchdata/pl/2026",
-          "source_confirmation_level": "single_source",
-          "independent_source_count": 1,
-          "source_domains": [
-            "api.openligadb.de"
-          ],
-          "information_level": "fixture_only",
-          "available_information": [
-            "rencontre",
-            "date_heure",
-            "competition",
-            "source"
-          ],
-          "analysis_status": "waiting_for_verified_data",
-          "kickoff_utc": "2027-02-05T20:00:00.000Z",
-          "kickoff_local": "21:00",
-          "day_key": "2027-02-05"
-        },
-        {
           "id": "espn-401878710",
           "sport": "football",
           "home": "Leeds United",
@@ -41381,9 +39953,10 @@
           "venue": "Elland Road",
           "source": "ESPN",
           "source_url": "https://www.espn.com/soccer/scoreboard/_/league/eng.1",
-          "source_confirmation_level": "single_source",
-          "independent_source_count": 1,
+          "source_confirmation_level": "multi_source",
+          "independent_source_count": 2,
           "source_domains": [
+            "api.openligadb.de",
             "espn.com"
           ],
           "information_level": "fixture_only",
@@ -41404,7 +39977,7 @@
     {
       "date": "2027-02-06",
       "title": "samedi 6 février 2027",
-      "match_count": 52,
+      "match_count": 47,
       "matches": [
         {
           "id": "openligadb-85827",
@@ -41438,37 +40011,6 @@
           "day_key": "2027-02-06"
         },
         {
-          "id": "openligadb-86765",
-          "sport": "football",
-          "home": "Ipswich Town",
-          "away": "Tottenham Hotspur FC",
-          "home_country": "Angleterre",
-          "home_flag": "🏴󠁧󠁢󠁥󠁮󠁧󠁿",
-          "away_country": "Angleterre",
-          "away_flag": "🏴󠁧󠁢󠁥󠁮󠁧󠁿",
-          "competition": "Premier League 2026/2027",
-          "status": "upcoming",
-          "venue": null,
-          "source": "OpenLigaDB",
-          "source_url": "https://api.openligadb.de/getmatchdata/pl/2026",
-          "source_confirmation_level": "single_source",
-          "independent_source_count": 1,
-          "source_domains": [
-            "api.openligadb.de"
-          ],
-          "information_level": "fixture_only",
-          "available_information": [
-            "rencontre",
-            "date_heure",
-            "competition",
-            "source"
-          ],
-          "analysis_status": "waiting_for_verified_data",
-          "kickoff_utc": "2027-02-06T12:30:00.000Z",
-          "kickoff_local": "13:30",
-          "day_key": "2027-02-06"
-        },
-        {
           "id": "espn-401879149",
           "sport": "football",
           "home": "Ipswich Town",
@@ -41482,9 +40024,10 @@
           "venue": "Portman Road",
           "source": "ESPN",
           "source_url": "https://www.espn.com/soccer/scoreboard/_/league/eng.1",
-          "source_confirmation_level": "single_source",
-          "independent_source_count": 1,
+          "source_confirmation_level": "multi_source",
+          "independent_source_count": 2,
           "source_domains": [
+            "api.openligadb.de",
             "espn.com"
           ],
           "information_level": "fixture_only",
@@ -42308,7 +40851,7 @@
           "day_key": "2027-02-06"
         },
         {
-          "id": "openligadb-86761",
+          "id": "espn-401878711",
           "sport": "football",
           "home": "Brighton & Hove Albion",
           "away": "Hull City",
@@ -42316,21 +40859,23 @@
           "home_flag": "🏴󠁧󠁢󠁥󠁮󠁧󠁿",
           "away_country": "Angleterre",
           "away_flag": "🏴󠁧󠁢󠁥󠁮󠁧󠁿",
-          "competition": "Premier League 2026/2027",
+          "competition": "English Premier League",
           "status": "upcoming",
-          "venue": null,
-          "source": "OpenLigaDB",
-          "source_url": "https://api.openligadb.de/getmatchdata/pl/2026",
-          "source_confirmation_level": "single_source",
-          "independent_source_count": 1,
+          "venue": "American Express Stadium",
+          "source": "ESPN",
+          "source_url": "https://www.espn.com/soccer/scoreboard/_/league/eng.1",
+          "source_confirmation_level": "multi_source",
+          "independent_source_count": 2,
           "source_domains": [
-            "api.openligadb.de"
+            "api.openligadb.de",
+            "espn.com"
           ],
           "information_level": "fixture_only",
           "available_information": [
             "rencontre",
             "date_heure",
             "competition",
+            "lieu",
             "source"
           ],
           "analysis_status": "waiting_for_verified_data",
@@ -42339,29 +40884,31 @@
           "day_key": "2027-02-06"
         },
         {
-          "id": "openligadb-86762",
+          "id": "espn-401879152",
           "sport": "football",
-          "home": "Crystal Palace FC",
+          "home": "Crystal Palace",
           "away": "Coventry City",
           "home_country": "Angleterre",
           "home_flag": "🏴󠁧󠁢󠁥󠁮󠁧󠁿",
           "away_country": "Angleterre",
           "away_flag": "🏴󠁧󠁢󠁥󠁮󠁧󠁿",
-          "competition": "Premier League 2026/2027",
+          "competition": "English Premier League",
           "status": "upcoming",
-          "venue": null,
-          "source": "OpenLigaDB",
-          "source_url": "https://api.openligadb.de/getmatchdata/pl/2026",
-          "source_confirmation_level": "single_source",
-          "independent_source_count": 1,
+          "venue": "Selhurst Park",
+          "source": "ESPN",
+          "source_url": "https://www.espn.com/soccer/scoreboard/_/league/eng.1",
+          "source_confirmation_level": "multi_source",
+          "independent_source_count": 2,
           "source_domains": [
-            "api.openligadb.de"
+            "api.openligadb.de",
+            "espn.com"
           ],
           "information_level": "fixture_only",
           "available_information": [
             "rencontre",
             "date_heure",
             "competition",
+            "lieu",
             "source"
           ],
           "analysis_status": "waiting_for_verified_data",
@@ -42401,7 +40948,7 @@
           "day_key": "2027-02-06"
         },
         {
-          "id": "openligadb-86769",
+          "id": "espn-401878709",
           "sport": "football",
           "home": "Sunderland",
           "away": "Aston Villa",
@@ -42409,77 +40956,15 @@
           "home_flag": "🏴󠁧󠁢󠁥󠁮󠁧󠁿",
           "away_country": "Angleterre",
           "away_flag": "🏴󠁧󠁢󠁥󠁮󠁧󠁿",
-          "competition": "Premier League 2026/2027",
-          "status": "upcoming",
-          "venue": null,
-          "source": "OpenLigaDB",
-          "source_url": "https://api.openligadb.de/getmatchdata/pl/2026",
-          "source_confirmation_level": "single_source",
-          "independent_source_count": 1,
-          "source_domains": [
-            "api.openligadb.de"
-          ],
-          "information_level": "fixture_only",
-          "available_information": [
-            "rencontre",
-            "date_heure",
-            "competition",
-            "source"
-          ],
-          "analysis_status": "waiting_for_verified_data",
-          "kickoff_utc": "2027-02-06T15:00:00.000Z",
-          "kickoff_local": "16:00",
-          "day_key": "2027-02-06"
-        },
-        {
-          "id": "espn-401878711",
-          "sport": "football",
-          "home": "Brighton & Hove Albion",
-          "away": "Hull City",
-          "home_country": "Angleterre",
-          "home_flag": "🏴󠁧󠁢󠁥󠁮󠁧󠁿",
-          "away_country": "Angleterre",
-          "away_flag": "🏴󠁧󠁢󠁥󠁮󠁧󠁿",
           "competition": "English Premier League",
           "status": "upcoming",
-          "venue": "American Express Stadium",
+          "venue": "Stadium of Light",
           "source": "ESPN",
           "source_url": "https://www.espn.com/soccer/scoreboard/_/league/eng.1",
-          "source_confirmation_level": "single_source",
-          "independent_source_count": 1,
+          "source_confirmation_level": "multi_source",
+          "independent_source_count": 2,
           "source_domains": [
-            "espn.com"
-          ],
-          "information_level": "fixture_only",
-          "available_information": [
-            "rencontre",
-            "date_heure",
-            "competition",
-            "lieu",
-            "source"
-          ],
-          "analysis_status": "waiting_for_verified_data",
-          "kickoff_utc": "2027-02-06T15:00:00.000Z",
-          "kickoff_local": "16:00",
-          "day_key": "2027-02-06"
-        },
-        {
-          "id": "espn-401879152",
-          "sport": "football",
-          "home": "Crystal Palace",
-          "away": "Coventry City",
-          "home_country": "Angleterre",
-          "home_flag": "🏴󠁧󠁢󠁥󠁮󠁧󠁿",
-          "away_country": "Angleterre",
-          "away_flag": "🏴󠁧󠁢󠁥󠁮󠁧󠁿",
-          "competition": "English Premier League",
-          "status": "upcoming",
-          "venue": "Selhurst Park",
-          "source": "ESPN",
-          "source_url": "https://www.espn.com/soccer/scoreboard/_/league/eng.1",
-          "source_confirmation_level": "single_source",
-          "independent_source_count": 1,
-          "source_domains": [
+            "api.openligadb.de",
             "espn.com"
           ],
           "information_level": "fixture_only",
@@ -42507,38 +40992,6 @@
           "competition": "English Premier League",
           "status": "upcoming",
           "venue": "The City Ground",
-          "source": "ESPN",
-          "source_url": "https://www.espn.com/soccer/scoreboard/_/league/eng.1",
-          "source_confirmation_level": "single_source",
-          "independent_source_count": 1,
-          "source_domains": [
-            "espn.com"
-          ],
-          "information_level": "fixture_only",
-          "available_information": [
-            "rencontre",
-            "date_heure",
-            "competition",
-            "lieu",
-            "source"
-          ],
-          "analysis_status": "waiting_for_verified_data",
-          "kickoff_utc": "2027-02-06T15:00:00.000Z",
-          "kickoff_local": "16:00",
-          "day_key": "2027-02-06"
-        },
-        {
-          "id": "espn-401878709",
-          "sport": "football",
-          "home": "Sunderland",
-          "away": "Aston Villa",
-          "home_country": "Angleterre",
-          "home_flag": "🏴󠁧󠁢󠁥󠁮󠁧󠁿",
-          "away_country": "Angleterre",
-          "away_flag": "🏴󠁧󠁢󠁥󠁮󠁧󠁿",
-          "competition": "English Premier League",
-          "status": "upcoming",
-          "venue": "Stadium of Light",
           "source": "ESPN",
           "source_url": "https://www.espn.com/soccer/scoreboard/_/league/eng.1",
           "source_confirmation_level": "single_source",
@@ -42623,37 +41076,6 @@
           "day_key": "2027-02-06"
         },
         {
-          "id": "openligadb-86767",
-          "sport": "football",
-          "home": "Manchester United FC",
-          "away": "Chelsea FC",
-          "home_country": "Angleterre",
-          "home_flag": "🏴󠁧󠁢󠁥󠁮󠁧󠁿",
-          "away_country": "Angleterre",
-          "away_flag": "🏴󠁧󠁢󠁥󠁮󠁧󠁿",
-          "competition": "Premier League 2026/2027",
-          "status": "upcoming",
-          "venue": null,
-          "source": "OpenLigaDB",
-          "source_url": "https://api.openligadb.de/getmatchdata/pl/2026",
-          "source_confirmation_level": "single_source",
-          "independent_source_count": 1,
-          "source_domains": [
-            "api.openligadb.de"
-          ],
-          "information_level": "fixture_only",
-          "available_information": [
-            "rencontre",
-            "date_heure",
-            "competition",
-            "source"
-          ],
-          "analysis_status": "waiting_for_verified_data",
-          "kickoff_utc": "2027-02-06T17:30:00.000Z",
-          "kickoff_local": "18:30",
-          "day_key": "2027-02-06"
-        },
-        {
           "id": "espn-401879148",
           "sport": "football",
           "home": "Manchester United",
@@ -42667,9 +41089,10 @@
           "venue": "Old Trafford",
           "source": "ESPN",
           "source_url": "https://www.espn.com/soccer/scoreboard/_/league/eng.1",
-          "source_confirmation_level": "single_source",
-          "independent_source_count": 1,
+          "source_confirmation_level": "multi_source",
+          "independent_source_count": 2,
           "source_domains": [
+            "api.openligadb.de",
             "espn.com"
           ],
           "information_level": "fixture_only",
@@ -43041,7 +41464,7 @@
     {
       "date": "2027-02-07",
       "title": "dimanche 7 février 2027",
-      "match_count": 19,
+      "match_count": 16,
       "matches": [
         {
           "id": "openligadb-85831",
@@ -43075,68 +41498,6 @@
           "day_key": "2027-02-07"
         },
         {
-          "id": "openligadb-86763",
-          "sport": "football",
-          "home": "Everton FC",
-          "away": "Newcastle United FC",
-          "home_country": "Angleterre",
-          "home_flag": "🏴󠁧󠁢󠁥󠁮󠁧󠁿",
-          "away_country": "Angleterre",
-          "away_flag": "🏴󠁧󠁢󠁥󠁮󠁧󠁿",
-          "competition": "Premier League 2026/2027",
-          "status": "upcoming",
-          "venue": null,
-          "source": "OpenLigaDB",
-          "source_url": "https://api.openligadb.de/getmatchdata/pl/2026",
-          "source_confirmation_level": "single_source",
-          "independent_source_count": 1,
-          "source_domains": [
-            "api.openligadb.de"
-          ],
-          "information_level": "fixture_only",
-          "available_information": [
-            "rencontre",
-            "date_heure",
-            "competition",
-            "source"
-          ],
-          "analysis_status": "waiting_for_verified_data",
-          "kickoff_utc": "2027-02-07T14:00:00.000Z",
-          "kickoff_local": "15:00",
-          "day_key": "2027-02-07"
-        },
-        {
-          "id": "openligadb-86764",
-          "sport": "football",
-          "home": "Fulham FC",
-          "away": "Manchester City",
-          "home_country": "Angleterre",
-          "home_flag": "🏴󠁧󠁢󠁥󠁮󠁧󠁿",
-          "away_country": "Angleterre",
-          "away_flag": "🏴󠁧󠁢󠁥󠁮󠁧󠁿",
-          "competition": "Premier League 2026/2027",
-          "status": "upcoming",
-          "venue": null,
-          "source": "OpenLigaDB",
-          "source_url": "https://api.openligadb.de/getmatchdata/pl/2026",
-          "source_confirmation_level": "single_source",
-          "independent_source_count": 1,
-          "source_domains": [
-            "api.openligadb.de"
-          ],
-          "information_level": "fixture_only",
-          "available_information": [
-            "rencontre",
-            "date_heure",
-            "competition",
-            "source"
-          ],
-          "analysis_status": "waiting_for_verified_data",
-          "kickoff_utc": "2027-02-07T14:00:00.000Z",
-          "kickoff_local": "15:00",
-          "day_key": "2027-02-07"
-        },
-        {
           "id": "espn-401879151",
           "sport": "football",
           "home": "Everton",
@@ -43150,9 +41511,10 @@
           "venue": "Hill Dickinson Stadium",
           "source": "ESPN",
           "source_url": "https://www.espn.com/soccer/scoreboard/_/league/eng.1",
-          "source_confirmation_level": "single_source",
-          "independent_source_count": 1,
+          "source_confirmation_level": "multi_source",
+          "independent_source_count": 2,
           "source_domains": [
+            "api.openligadb.de",
             "espn.com"
           ],
           "information_level": "fixture_only",
@@ -43182,9 +41544,10 @@
           "venue": "Craven Cottage",
           "source": "ESPN",
           "source_url": "https://www.espn.com/soccer/scoreboard/_/league/eng.1",
-          "source_confirmation_level": "single_source",
-          "independent_source_count": 1,
+          "source_confirmation_level": "multi_source",
+          "independent_source_count": 2,
           "source_domains": [
+            "api.openligadb.de",
             "espn.com"
           ],
           "information_level": "fixture_only",
@@ -43294,37 +41657,6 @@
           "day_key": "2027-02-07"
         },
         {
-          "id": "openligadb-86760",
-          "sport": "football",
-          "home": "FC Arsenal",
-          "away": "FC Liverpool",
-          "home_country": "Angleterre",
-          "home_flag": "🏴󠁧󠁢󠁥󠁮󠁧󠁿",
-          "away_country": "Angleterre",
-          "away_flag": "🏴󠁧󠁢󠁥󠁮󠁧󠁿",
-          "competition": "Premier League 2026/2027",
-          "status": "upcoming",
-          "venue": null,
-          "source": "OpenLigaDB",
-          "source_url": "https://api.openligadb.de/getmatchdata/pl/2026",
-          "source_confirmation_level": "single_source",
-          "independent_source_count": 1,
-          "source_domains": [
-            "api.openligadb.de"
-          ],
-          "information_level": "fixture_only",
-          "available_information": [
-            "rencontre",
-            "date_heure",
-            "competition",
-            "source"
-          ],
-          "analysis_status": "waiting_for_verified_data",
-          "kickoff_utc": "2027-02-07T16:30:00.000Z",
-          "kickoff_local": "17:30",
-          "day_key": "2027-02-07"
-        },
-        {
           "id": "espn-401878712",
           "sport": "football",
           "home": "Arsenal",
@@ -43338,9 +41670,10 @@
           "venue": "Emirates Stadium",
           "source": "ESPN",
           "source_url": "https://www.espn.com/soccer/scoreboard/_/league/eng.1",
-          "source_confirmation_level": "single_source",
-          "independent_source_count": 1,
+          "source_confirmation_level": "multi_source",
+          "independent_source_count": 2,
           "source_domains": [
+            "api.openligadb.de",
             "espn.com"
           ],
           "information_level": "fixture_only",
@@ -44212,7 +42545,7 @@
     {
       "date": "2027-02-13",
       "title": "samedi 13 février 2027",
-      "match_count": 61,
+      "match_count": 59,
       "matches": [
         {
           "id": "openligadb-85834",
@@ -45145,7 +43478,7 @@
           "day_key": "2027-02-13"
         },
         {
-          "id": "openligadb-83336",
+          "id": "espn-401884637",
           "sport": "football",
           "home": "Borussia Dortmund",
           "away": "VfB Stuttgart",
@@ -45153,21 +43486,23 @@
           "home_flag": "🇩🇪",
           "away_country": "Allemagne",
           "away_flag": "🇩🇪",
-          "competition": "1. Fußball-Bundesliga 2026/2027",
+          "competition": "German Bundesliga",
           "status": "upcoming",
-          "venue": null,
-          "source": "OpenLigaDB",
-          "source_url": "https://api.openligadb.de/getmatchdata/bl1/2026",
-          "source_confirmation_level": "single_source",
-          "independent_source_count": 1,
+          "venue": "Signal Iduna Park",
+          "source": "ESPN",
+          "source_url": "https://www.espn.com/soccer/scoreboard/_/league/ger.1",
+          "source_confirmation_level": "multi_source",
+          "independent_source_count": 2,
           "source_domains": [
-            "api.openligadb.de"
+            "api.openligadb.de",
+            "espn.com"
           ],
           "information_level": "fixture_only",
           "available_information": [
             "rencontre",
             "date_heure",
             "competition",
+            "lieu",
             "source"
           ],
           "analysis_status": "waiting_for_verified_data",
@@ -45207,7 +43542,7 @@
           "day_key": "2027-02-13"
         },
         {
-          "id": "openligadb-83338",
+          "id": "espn-401884635",
           "sport": "football",
           "home": "TSG Hoffenheim",
           "away": "SC Paderborn 07",
@@ -45215,21 +43550,23 @@
           "home_flag": "🇩🇪",
           "away_country": "Allemagne",
           "away_flag": "🇩🇪",
-          "competition": "1. Fußball-Bundesliga 2026/2027",
+          "competition": "German Bundesliga",
           "status": "upcoming",
-          "venue": null,
-          "source": "OpenLigaDB",
-          "source_url": "https://api.openligadb.de/getmatchdata/bl1/2026",
-          "source_confirmation_level": "single_source",
-          "independent_source_count": 1,
+          "venue": "PreZero Arena",
+          "source": "ESPN",
+          "source_url": "https://www.espn.com/soccer/scoreboard/_/league/ger.1",
+          "source_confirmation_level": "multi_source",
+          "independent_source_count": 2,
           "source_domains": [
-            "api.openligadb.de"
+            "api.openligadb.de",
+            "espn.com"
           ],
           "information_level": "fixture_only",
           "available_information": [
             "rencontre",
             "date_heure",
             "competition",
+            "lieu",
             "source"
           ],
           "analysis_status": "waiting_for_verified_data",
@@ -45611,38 +43948,6 @@
           "day_key": "2027-02-13"
         },
         {
-          "id": "espn-401884637",
-          "sport": "football",
-          "home": "Borussia Dortmund",
-          "away": "VfB Stuttgart",
-          "home_country": "Allemagne",
-          "home_flag": "🇩🇪",
-          "away_country": "Allemagne",
-          "away_flag": "🇩🇪",
-          "competition": "German Bundesliga",
-          "status": "upcoming",
-          "venue": "Signal Iduna Park",
-          "source": "ESPN",
-          "source_url": "https://www.espn.com/soccer/scoreboard/_/league/ger.1",
-          "source_confirmation_level": "single_source",
-          "independent_source_count": 1,
-          "source_domains": [
-            "espn.com"
-          ],
-          "information_level": "fixture_only",
-          "available_information": [
-            "rencontre",
-            "date_heure",
-            "competition",
-            "lieu",
-            "source"
-          ],
-          "analysis_status": "waiting_for_verified_data",
-          "kickoff_utc": "2027-02-13T14:30:00.000Z",
-          "kickoff_local": "15:30",
-          "day_key": "2027-02-13"
-        },
-        {
           "id": "espn-401884632",
           "sport": "football",
           "home": "Mainz",
@@ -45686,38 +43991,6 @@
           "competition": "German Bundesliga",
           "status": "upcoming",
           "venue": "Red Bull Arena",
-          "source": "ESPN",
-          "source_url": "https://www.espn.com/soccer/scoreboard/_/league/ger.1",
-          "source_confirmation_level": "single_source",
-          "independent_source_count": 1,
-          "source_domains": [
-            "espn.com"
-          ],
-          "information_level": "fixture_only",
-          "available_information": [
-            "rencontre",
-            "date_heure",
-            "competition",
-            "lieu",
-            "source"
-          ],
-          "analysis_status": "waiting_for_verified_data",
-          "kickoff_utc": "2027-02-13T14:30:00.000Z",
-          "kickoff_local": "15:30",
-          "day_key": "2027-02-13"
-        },
-        {
-          "id": "espn-401884635",
-          "sport": "football",
-          "home": "TSG Hoffenheim",
-          "away": "SC Paderborn 07",
-          "home_country": "Allemagne",
-          "home_flag": "🇩🇪",
-          "away_country": "Allemagne",
-          "away_flag": "🇩🇪",
-          "competition": "German Bundesliga",
-          "status": "upcoming",
-          "venue": "PreZero Arena",
           "source": "ESPN",
           "source_url": "https://www.espn.com/soccer/scoreboard/_/league/ger.1",
           "source_confirmation_level": "single_source",
@@ -46126,7 +44399,7 @@
     {
       "date": "2027-02-14",
       "title": "dimanche 14 février 2027",
-      "match_count": 42,
+      "match_count": 41,
       "matches": [
         {
           "id": "openligadb-86133",
@@ -47029,37 +45302,6 @@
           "day_key": "2027-02-14"
         },
         {
-          "id": "openligadb-83339",
-          "sport": "football",
-          "home": "SC Freiburg",
-          "away": "Eintracht Frankfurt",
-          "home_country": "Allemagne",
-          "home_flag": "🇩🇪",
-          "away_country": "Allemagne",
-          "away_flag": "🇩🇪",
-          "competition": "1. Fußball-Bundesliga 2026/2027",
-          "status": "upcoming",
-          "venue": null,
-          "source": "OpenLigaDB",
-          "source_url": "https://api.openligadb.de/getmatchdata/bl1/2026",
-          "source_confirmation_level": "single_source",
-          "independent_source_count": 1,
-          "source_domains": [
-            "api.openligadb.de"
-          ],
-          "information_level": "fixture_only",
-          "available_information": [
-            "rencontre",
-            "date_heure",
-            "competition",
-            "source"
-          ],
-          "analysis_status": "waiting_for_verified_data",
-          "kickoff_utc": "2027-02-14T16:30:00.000Z",
-          "kickoff_local": "17:30",
-          "day_key": "2027-02-14"
-        },
-        {
           "id": "espn-401884634",
           "sport": "football",
           "home": "SC Freiburg",
@@ -47073,9 +45315,10 @@
           "venue": "Europa-Park Stadion",
           "source": "ESPN",
           "source_url": "https://www.espn.com/soccer/scoreboard/_/league/ger.1",
-          "source_confirmation_level": "single_source",
-          "independent_source_count": 1,
+          "source_confirmation_level": "multi_source",
+          "independent_source_count": 2,
           "source_domains": [
+            "api.openligadb.de",
             "espn.com"
           ],
           "information_level": "fixture_only",
@@ -47485,7 +45728,7 @@
     {
       "date": "2027-02-19",
       "title": "vendredi 19 février 2027",
-      "match_count": 3,
+      "match_count": 2,
       "matches": [
         {
           "id": "openligadb-85846",
@@ -47519,37 +45762,6 @@
           "day_key": "2027-02-19"
         },
         {
-          "id": "openligadb-83352",
-          "sport": "football",
-          "home": "FC Schalke 04",
-          "away": "SC Freiburg",
-          "home_country": "Allemagne",
-          "home_flag": "🇩🇪",
-          "away_country": "Allemagne",
-          "away_flag": "🇩🇪",
-          "competition": "1. Fußball-Bundesliga 2026/2027",
-          "status": "upcoming",
-          "venue": null,
-          "source": "OpenLigaDB",
-          "source_url": "https://api.openligadb.de/getmatchdata/bl1/2026",
-          "source_confirmation_level": "single_source",
-          "independent_source_count": 1,
-          "source_domains": [
-            "api.openligadb.de"
-          ],
-          "information_level": "fixture_only",
-          "available_information": [
-            "rencontre",
-            "date_heure",
-            "competition",
-            "source"
-          ],
-          "analysis_status": "waiting_for_verified_data",
-          "kickoff_utc": "2027-02-19T19:30:00.000Z",
-          "kickoff_local": "20:30",
-          "day_key": "2027-02-19"
-        },
-        {
           "id": "espn-401884621",
           "sport": "football",
           "home": "Schalke 04",
@@ -47563,9 +45775,10 @@
           "venue": "Veltins Arena",
           "source": "ESPN",
           "source_url": "https://www.espn.com/soccer/scoreboard/_/league/ger.1",
-          "source_confirmation_level": "single_source",
-          "independent_source_count": 1,
+          "source_confirmation_level": "multi_source",
+          "independent_source_count": 2,
           "source_domains": [
+            "api.openligadb.de",
             "espn.com"
           ],
           "information_level": "fixture_only",
@@ -89514,7 +87727,7 @@
     {
       "date": "2027-05-16",
       "title": "dimanche 16 mai 2027",
-      "match_count": 53,
+      "match_count": 47,
       "matches": [
         {
           "id": "openligadb-86181",
@@ -89889,7 +88102,7 @@
           "day_key": "2027-05-16"
         },
         {
-          "id": "openligadb-89106",
+          "id": "espn-401875775",
           "sport": "football",
           "home": "AZ Alkmaar",
           "away": "PEC Zwolle",
@@ -89897,21 +88110,23 @@
           "home_flag": "🇳🇱",
           "away_country": "Pays-Bas",
           "away_flag": "🇳🇱",
-          "competition": "Eredivisie 2026/2027",
+          "competition": "Dutch Eredivisie",
           "status": "upcoming",
-          "venue": null,
-          "source": "OpenLigaDB",
-          "source_url": "https://api.openligadb.de/getmatchdata/ere/2026",
-          "source_confirmation_level": "single_source",
-          "independent_source_count": 1,
+          "venue": "AFAS Stadion",
+          "source": "ESPN",
+          "source_url": "https://www.espn.com/soccer/scoreboard/_/league/ned.1",
+          "source_confirmation_level": "multi_source",
+          "independent_source_count": 2,
           "source_domains": [
-            "api.openligadb.de"
+            "api.openligadb.de",
+            "espn.com"
           ],
           "information_level": "fixture_only",
           "available_information": [
             "rencontre",
             "date_heure",
             "competition",
+            "lieu",
             "source"
           ],
           "analysis_status": "waiting_for_verified_data",
@@ -89920,7 +88135,7 @@
           "day_key": "2027-05-16"
         },
         {
-          "id": "openligadb-89108",
+          "id": "espn-401875777",
           "sport": "football",
           "home": "FC Groningen",
           "away": "SC Cambuur",
@@ -89928,21 +88143,23 @@
           "home_flag": "🇳🇱",
           "away_country": "Pays-Bas",
           "away_flag": "🇳🇱",
-          "competition": "Eredivisie 2026/2027",
+          "competition": "Dutch Eredivisie",
           "status": "upcoming",
-          "venue": null,
-          "source": "OpenLigaDB",
-          "source_url": "https://api.openligadb.de/getmatchdata/ere/2026",
-          "source_confirmation_level": "single_source",
-          "independent_source_count": 1,
+          "venue": "Euroborg",
+          "source": "ESPN",
+          "source_url": "https://www.espn.com/soccer/scoreboard/_/league/ned.1",
+          "source_confirmation_level": "multi_source",
+          "independent_source_count": 2,
           "source_domains": [
-            "api.openligadb.de"
+            "api.openligadb.de",
+            "espn.com"
           ],
           "information_level": "fixture_only",
           "available_information": [
             "rencontre",
             "date_heure",
             "competition",
+            "lieu",
             "source"
           ],
           "analysis_status": "waiting_for_verified_data",
@@ -89951,29 +88168,31 @@
           "day_key": "2027-05-16"
         },
         {
-          "id": "openligadb-89109",
+          "id": "espn-401875779",
           "sport": "football",
           "home": "FC Utrecht",
-          "away": "SC Telstar",
+          "away": "Telstar",
           "home_country": "Pays-Bas",
           "home_flag": "🇳🇱",
           "away_country": "Pays-Bas",
           "away_flag": "🇳🇱",
-          "competition": "Eredivisie 2026/2027",
+          "competition": "Dutch Eredivisie",
           "status": "upcoming",
-          "venue": null,
-          "source": "OpenLigaDB",
-          "source_url": "https://api.openligadb.de/getmatchdata/ere/2026",
-          "source_confirmation_level": "single_source",
-          "independent_source_count": 1,
+          "venue": "Stadion Galgenwaard",
+          "source": "ESPN",
+          "source_url": "https://www.espn.com/soccer/scoreboard/_/league/ned.1",
+          "source_confirmation_level": "multi_source",
+          "independent_source_count": 2,
           "source_domains": [
-            "api.openligadb.de"
+            "api.openligadb.de",
+            "espn.com"
           ],
           "information_level": "fixture_only",
           "available_information": [
             "rencontre",
             "date_heure",
             "competition",
+            "lieu",
             "source"
           ],
           "analysis_status": "waiting_for_verified_data",
@@ -89982,7 +88201,7 @@
           "day_key": "2027-05-16"
         },
         {
-          "id": "openligadb-89110",
+          "id": "espn-401875780",
           "sport": "football",
           "home": "Fortuna Sittard",
           "away": "Willem II",
@@ -89990,21 +88209,23 @@
           "home_flag": "🇳🇱",
           "away_country": "Pays-Bas",
           "away_flag": "🇳🇱",
-          "competition": "Eredivisie 2026/2027",
+          "competition": "Dutch Eredivisie",
           "status": "upcoming",
-          "venue": null,
-          "source": "OpenLigaDB",
-          "source_url": "https://api.openligadb.de/getmatchdata/ere/2026",
-          "source_confirmation_level": "single_source",
-          "independent_source_count": 1,
+          "venue": "Fortuna Sittard Stadion",
+          "source": "ESPN",
+          "source_url": "https://www.espn.com/soccer/scoreboard/_/league/ned.1",
+          "source_confirmation_level": "multi_source",
+          "independent_source_count": 2,
           "source_domains": [
-            "api.openligadb.de"
+            "api.openligadb.de",
+            "espn.com"
           ],
           "information_level": "fixture_only",
           "available_information": [
             "rencontre",
             "date_heure",
             "competition",
+            "lieu",
             "source"
           ],
           "analysis_status": "waiting_for_verified_data",
@@ -90013,29 +88234,31 @@
           "day_key": "2027-05-16"
         },
         {
-          "id": "openligadb-89111",
+          "id": "espn-401875781",
           "sport": "football",
           "home": "Go Ahead Eagles",
-          "away": "SC Heerenveen",
+          "away": "Heerenveen",
           "home_country": "Pays-Bas",
           "home_flag": "🇳🇱",
           "away_country": "Pays-Bas",
           "away_flag": "🇳🇱",
-          "competition": "Eredivisie 2026/2027",
+          "competition": "Dutch Eredivisie",
           "status": "upcoming",
-          "venue": null,
-          "source": "OpenLigaDB",
-          "source_url": "https://api.openligadb.de/getmatchdata/ere/2026",
-          "source_confirmation_level": "single_source",
-          "independent_source_count": 1,
+          "venue": "De Adelaarshorst",
+          "source": "ESPN",
+          "source_url": "https://www.espn.com/soccer/scoreboard/_/league/ned.1",
+          "source_confirmation_level": "multi_source",
+          "independent_source_count": 2,
           "source_domains": [
-            "api.openligadb.de"
+            "api.openligadb.de",
+            "espn.com"
           ],
           "information_level": "fixture_only",
           "available_information": [
             "rencontre",
             "date_heure",
             "competition",
+            "lieu",
             "source"
           ],
           "analysis_status": "waiting_for_verified_data",
@@ -90044,7 +88267,7 @@
           "day_key": "2027-05-16"
         },
         {
-          "id": "openligadb-89112",
+          "id": "espn-401875782",
           "sport": "football",
           "home": "PSV Eindhoven",
           "away": "NEC Nijmegen",
@@ -90052,21 +88275,23 @@
           "home_flag": "🇳🇱",
           "away_country": "Pays-Bas",
           "away_flag": "🇳🇱",
-          "competition": "Eredivisie 2026/2027",
+          "competition": "Dutch Eredivisie",
           "status": "upcoming",
-          "venue": null,
-          "source": "OpenLigaDB",
-          "source_url": "https://api.openligadb.de/getmatchdata/ere/2026",
-          "source_confirmation_level": "single_source",
-          "independent_source_count": 1,
+          "venue": "Philips Stadion",
+          "source": "ESPN",
+          "source_url": "https://www.espn.com/soccer/scoreboard/_/league/ned.1",
+          "source_confirmation_level": "multi_source",
+          "independent_source_count": 2,
           "source_domains": [
-            "api.openligadb.de"
+            "api.openligadb.de",
+            "espn.com"
           ],
           "information_level": "fixture_only",
           "available_information": [
             "rencontre",
             "date_heure",
             "competition",
+            "lieu",
             "source"
           ],
           "analysis_status": "waiting_for_verified_data",
@@ -90169,38 +88394,6 @@
           "day_key": "2027-05-16"
         },
         {
-          "id": "espn-401875775",
-          "sport": "football",
-          "home": "AZ Alkmaar",
-          "away": "PEC Zwolle",
-          "home_country": "Pays-Bas",
-          "home_flag": "🇳🇱",
-          "away_country": "Pays-Bas",
-          "away_flag": "🇳🇱",
-          "competition": "Dutch Eredivisie",
-          "status": "upcoming",
-          "venue": "AFAS Stadion",
-          "source": "ESPN",
-          "source_url": "https://www.espn.com/soccer/scoreboard/_/league/ned.1",
-          "source_confirmation_level": "single_source",
-          "independent_source_count": 1,
-          "source_domains": [
-            "espn.com"
-          ],
-          "information_level": "fixture_only",
-          "available_information": [
-            "rencontre",
-            "date_heure",
-            "competition",
-            "lieu",
-            "source"
-          ],
-          "analysis_status": "waiting_for_verified_data",
-          "kickoff_utc": "2027-05-16T12:30:00.000Z",
-          "kickoff_local": "13:30",
-          "day_key": "2027-05-16"
-        },
-        {
           "id": "espn-401875776",
           "sport": "football",
           "home": "Excelsior",
@@ -90233,38 +88426,6 @@
           "day_key": "2027-05-16"
         },
         {
-          "id": "espn-401875777",
-          "sport": "football",
-          "home": "FC Groningen",
-          "away": "SC Cambuur",
-          "home_country": "Pays-Bas",
-          "home_flag": "🇳🇱",
-          "away_country": "Pays-Bas",
-          "away_flag": "🇳🇱",
-          "competition": "Dutch Eredivisie",
-          "status": "upcoming",
-          "venue": "Euroborg",
-          "source": "ESPN",
-          "source_url": "https://www.espn.com/soccer/scoreboard/_/league/ned.1",
-          "source_confirmation_level": "single_source",
-          "independent_source_count": 1,
-          "source_domains": [
-            "espn.com"
-          ],
-          "information_level": "fixture_only",
-          "available_information": [
-            "rencontre",
-            "date_heure",
-            "competition",
-            "lieu",
-            "source"
-          ],
-          "analysis_status": "waiting_for_verified_data",
-          "kickoff_utc": "2027-05-16T12:30:00.000Z",
-          "kickoff_local": "13:30",
-          "day_key": "2027-05-16"
-        },
-        {
           "id": "espn-401875778",
           "sport": "football",
           "home": "FC Twente",
@@ -90276,134 +88437,6 @@
           "competition": "Dutch Eredivisie",
           "status": "upcoming",
           "venue": "De Grolsch Veste",
-          "source": "ESPN",
-          "source_url": "https://www.espn.com/soccer/scoreboard/_/league/ned.1",
-          "source_confirmation_level": "single_source",
-          "independent_source_count": 1,
-          "source_domains": [
-            "espn.com"
-          ],
-          "information_level": "fixture_only",
-          "available_information": [
-            "rencontre",
-            "date_heure",
-            "competition",
-            "lieu",
-            "source"
-          ],
-          "analysis_status": "waiting_for_verified_data",
-          "kickoff_utc": "2027-05-16T12:30:00.000Z",
-          "kickoff_local": "13:30",
-          "day_key": "2027-05-16"
-        },
-        {
-          "id": "espn-401875779",
-          "sport": "football",
-          "home": "FC Utrecht",
-          "away": "Telstar",
-          "home_country": "Pays-Bas",
-          "home_flag": "🇳🇱",
-          "away_country": "Pays-Bas",
-          "away_flag": "🇳🇱",
-          "competition": "Dutch Eredivisie",
-          "status": "upcoming",
-          "venue": "Stadion Galgenwaard",
-          "source": "ESPN",
-          "source_url": "https://www.espn.com/soccer/scoreboard/_/league/ned.1",
-          "source_confirmation_level": "single_source",
-          "independent_source_count": 1,
-          "source_domains": [
-            "espn.com"
-          ],
-          "information_level": "fixture_only",
-          "available_information": [
-            "rencontre",
-            "date_heure",
-            "competition",
-            "lieu",
-            "source"
-          ],
-          "analysis_status": "waiting_for_verified_data",
-          "kickoff_utc": "2027-05-16T12:30:00.000Z",
-          "kickoff_local": "13:30",
-          "day_key": "2027-05-16"
-        },
-        {
-          "id": "espn-401875780",
-          "sport": "football",
-          "home": "Fortuna Sittard",
-          "away": "Willem II",
-          "home_country": "Pays-Bas",
-          "home_flag": "🇳🇱",
-          "away_country": "Pays-Bas",
-          "away_flag": "🇳🇱",
-          "competition": "Dutch Eredivisie",
-          "status": "upcoming",
-          "venue": "Fortuna Sittard Stadion",
-          "source": "ESPN",
-          "source_url": "https://www.espn.com/soccer/scoreboard/_/league/ned.1",
-          "source_confirmation_level": "single_source",
-          "independent_source_count": 1,
-          "source_domains": [
-            "espn.com"
-          ],
-          "information_level": "fixture_only",
-          "available_information": [
-            "rencontre",
-            "date_heure",
-            "competition",
-            "lieu",
-            "source"
-          ],
-          "analysis_status": "waiting_for_verified_data",
-          "kickoff_utc": "2027-05-16T12:30:00.000Z",
-          "kickoff_local": "13:30",
-          "day_key": "2027-05-16"
-        },
-        {
-          "id": "espn-401875781",
-          "sport": "football",
-          "home": "Go Ahead Eagles",
-          "away": "Heerenveen",
-          "home_country": "Pays-Bas",
-          "home_flag": "🇳🇱",
-          "away_country": "Pays-Bas",
-          "away_flag": "🇳🇱",
-          "competition": "Dutch Eredivisie",
-          "status": "upcoming",
-          "venue": "De Adelaarshorst",
-          "source": "ESPN",
-          "source_url": "https://www.espn.com/soccer/scoreboard/_/league/ned.1",
-          "source_confirmation_level": "single_source",
-          "independent_source_count": 1,
-          "source_domains": [
-            "espn.com"
-          ],
-          "information_level": "fixture_only",
-          "available_information": [
-            "rencontre",
-            "date_heure",
-            "competition",
-            "lieu",
-            "source"
-          ],
-          "analysis_status": "waiting_for_verified_data",
-          "kickoff_utc": "2027-05-16T12:30:00.000Z",
-          "kickoff_local": "13:30",
-          "day_key": "2027-05-16"
-        },
-        {
-          "id": "espn-401875782",
-          "sport": "football",
-          "home": "PSV Eindhoven",
-          "away": "NEC Nijmegen",
-          "home_country": "Pays-Bas",
-          "home_flag": "🇳🇱",
-          "away_country": "Pays-Bas",
-          "away_flag": "🇳🇱",
-          "competition": "Dutch Eredivisie",
-          "status": "upcoming",
-          "venue": "Philips Stadion",
           "source": "ESPN",
           "source_url": "https://www.espn.com/soccer/scoreboard/_/league/ned.1",
           "source_confirmation_level": "single_source",
@@ -92315,7 +90348,7 @@
     {
       "date": "2027-05-23",
       "title": "dimanche 23 mai 2027",
-      "match_count": 71,
+      "match_count": 65,
       "matches": [
         {
           "id": "openligadb-86245",
@@ -92349,7 +90382,7 @@
           "day_key": "2027-05-23"
         },
         {
-          "id": "openligadb-89114",
+          "id": "espn-401875783",
           "sport": "football",
           "home": "ADO Den Haag",
           "away": "AZ Alkmaar",
@@ -92357,21 +90390,23 @@
           "home_flag": "🇳🇱",
           "away_country": "Pays-Bas",
           "away_flag": "🇳🇱",
-          "competition": "Eredivisie 2026/2027",
+          "competition": "Dutch Eredivisie",
           "status": "upcoming",
-          "venue": null,
-          "source": "OpenLigaDB",
-          "source_url": "https://api.openligadb.de/getmatchdata/ere/2026",
-          "source_confirmation_level": "single_source",
-          "independent_source_count": 1,
+          "venue": "ADO Den Haag Stadium",
+          "source": "ESPN",
+          "source_url": "https://www.espn.com/soccer/scoreboard/_/league/ned.1",
+          "source_confirmation_level": "multi_source",
+          "independent_source_count": 2,
           "source_domains": [
-            "api.openligadb.de"
+            "api.openligadb.de",
+            "espn.com"
           ],
           "information_level": "fixture_only",
           "available_information": [
             "rencontre",
             "date_heure",
             "competition",
+            "lieu",
             "source"
           ],
           "analysis_status": "waiting_for_verified_data",
@@ -92380,7 +90415,7 @@
           "day_key": "2027-05-23"
         },
         {
-          "id": "openligadb-89115",
+          "id": "espn-401875784",
           "sport": "football",
           "home": "Feyenoord Rotterdam",
           "away": "FC Groningen",
@@ -92388,21 +90423,23 @@
           "home_flag": "🇳🇱",
           "away_country": "Pays-Bas",
           "away_flag": "🇳🇱",
-          "competition": "Eredivisie 2026/2027",
+          "competition": "Dutch Eredivisie",
           "status": "upcoming",
-          "venue": null,
-          "source": "OpenLigaDB",
-          "source_url": "https://api.openligadb.de/getmatchdata/ere/2026",
-          "source_confirmation_level": "single_source",
-          "independent_source_count": 1,
+          "venue": "De Kuip",
+          "source": "ESPN",
+          "source_url": "https://www.espn.com/soccer/scoreboard/_/league/ned.1",
+          "source_confirmation_level": "multi_source",
+          "independent_source_count": 2,
           "source_domains": [
-            "api.openligadb.de"
+            "api.openligadb.de",
+            "espn.com"
           ],
           "information_level": "fixture_only",
           "available_information": [
             "rencontre",
             "date_heure",
             "competition",
+            "lieu",
             "source"
           ],
           "analysis_status": "waiting_for_verified_data",
@@ -92411,7 +90448,7 @@
           "day_key": "2027-05-23"
         },
         {
-          "id": "openligadb-89116",
+          "id": "espn-401875785",
           "sport": "football",
           "home": "NEC Nijmegen",
           "away": "FC Utrecht",
@@ -92419,21 +90456,23 @@
           "home_flag": "🇳🇱",
           "away_country": "Pays-Bas",
           "away_flag": "🇳🇱",
-          "competition": "Eredivisie 2026/2027",
+          "competition": "Dutch Eredivisie",
           "status": "upcoming",
-          "venue": null,
-          "source": "OpenLigaDB",
-          "source_url": "https://api.openligadb.de/getmatchdata/ere/2026",
-          "source_confirmation_level": "single_source",
-          "independent_source_count": 1,
+          "venue": "Goffertstadion",
+          "source": "ESPN",
+          "source_url": "https://www.espn.com/soccer/scoreboard/_/league/ned.1",
+          "source_confirmation_level": "multi_source",
+          "independent_source_count": 2,
           "source_domains": [
-            "api.openligadb.de"
+            "api.openligadb.de",
+            "espn.com"
           ],
           "information_level": "fixture_only",
           "available_information": [
             "rencontre",
             "date_heure",
             "competition",
+            "lieu",
             "source"
           ],
           "analysis_status": "waiting_for_verified_data",
@@ -92504,29 +90543,31 @@
           "day_key": "2027-05-23"
         },
         {
-          "id": "openligadb-89119",
+          "id": "espn-401875788",
           "sport": "football",
-          "home": "SC Heerenveen",
+          "home": "Heerenveen",
           "away": "PSV Eindhoven",
           "home_country": "Pays-Bas",
           "home_flag": "🇳🇱",
           "away_country": "Pays-Bas",
           "away_flag": "🇳🇱",
-          "competition": "Eredivisie 2026/2027",
+          "competition": "Dutch Eredivisie",
           "status": "upcoming",
-          "venue": null,
-          "source": "OpenLigaDB",
-          "source_url": "https://api.openligadb.de/getmatchdata/ere/2026",
-          "source_confirmation_level": "single_source",
-          "independent_source_count": 1,
+          "venue": "Abe Lenstra Stadion",
+          "source": "ESPN",
+          "source_url": "https://www.espn.com/soccer/scoreboard/_/league/ned.1",
+          "source_confirmation_level": "multi_source",
+          "independent_source_count": 2,
           "source_domains": [
-            "api.openligadb.de"
+            "api.openligadb.de",
+            "espn.com"
           ],
           "information_level": "fixture_only",
           "available_information": [
             "rencontre",
             "date_heure",
             "competition",
+            "lieu",
             "source"
           ],
           "analysis_status": "waiting_for_verified_data",
@@ -92535,7 +90576,7 @@
           "day_key": "2027-05-23"
         },
         {
-          "id": "openligadb-89120",
+          "id": "espn-401875789",
           "sport": "football",
           "home": "Sparta Rotterdam",
           "away": "Fortuna Sittard",
@@ -92543,21 +90584,23 @@
           "home_flag": "🇳🇱",
           "away_country": "Pays-Bas",
           "away_flag": "🇳🇱",
-          "competition": "Eredivisie 2026/2027",
+          "competition": "Dutch Eredivisie",
           "status": "upcoming",
-          "venue": null,
-          "source": "OpenLigaDB",
-          "source_url": "https://api.openligadb.de/getmatchdata/ere/2026",
-          "source_confirmation_level": "single_source",
-          "independent_source_count": 1,
+          "venue": "Sparta-Stadion Het Kasteel",
+          "source": "ESPN",
+          "source_url": "https://www.espn.com/soccer/scoreboard/_/league/ned.1",
+          "source_confirmation_level": "multi_source",
+          "independent_source_count": 2,
           "source_domains": [
-            "api.openligadb.de"
+            "api.openligadb.de",
+            "espn.com"
           ],
           "information_level": "fixture_only",
           "available_information": [
             "rencontre",
             "date_heure",
             "competition",
+            "lieu",
             "source"
           ],
           "analysis_status": "waiting_for_verified_data",
@@ -92566,7 +90609,7 @@
           "day_key": "2027-05-23"
         },
         {
-          "id": "openligadb-89122",
+          "id": "espn-401875791",
           "sport": "football",
           "home": "Willem II",
           "away": "Go Ahead Eagles",
@@ -92574,21 +90617,23 @@
           "home_flag": "🇳🇱",
           "away_country": "Pays-Bas",
           "away_flag": "🇳🇱",
-          "competition": "Eredivisie 2026/2027",
+          "competition": "Dutch Eredivisie",
           "status": "upcoming",
-          "venue": null,
-          "source": "OpenLigaDB",
-          "source_url": "https://api.openligadb.de/getmatchdata/ere/2026",
-          "source_confirmation_level": "single_source",
-          "independent_source_count": 1,
+          "venue": "Koning Willem II Stadion",
+          "source": "ESPN",
+          "source_url": "https://www.espn.com/soccer/scoreboard/_/league/ned.1",
+          "source_confirmation_level": "multi_source",
+          "independent_source_count": 2,
           "source_domains": [
-            "api.openligadb.de"
+            "api.openligadb.de",
+            "espn.com"
           ],
           "information_level": "fixture_only",
           "available_information": [
             "rencontre",
             "date_heure",
             "competition",
+            "lieu",
             "source"
           ],
           "analysis_status": "waiting_for_verified_data",
@@ -92620,134 +90665,6 @@
             "rencontre",
             "date_heure",
             "competition",
-            "source"
-          ],
-          "analysis_status": "waiting_for_verified_data",
-          "kickoff_utc": "2027-05-23T12:30:00.000Z",
-          "kickoff_local": "13:30",
-          "day_key": "2027-05-23"
-        },
-        {
-          "id": "espn-401875783",
-          "sport": "football",
-          "home": "ADO Den Haag",
-          "away": "AZ Alkmaar",
-          "home_country": "Pays-Bas",
-          "home_flag": "🇳🇱",
-          "away_country": "Pays-Bas",
-          "away_flag": "🇳🇱",
-          "competition": "Dutch Eredivisie",
-          "status": "upcoming",
-          "venue": "ADO Den Haag Stadium",
-          "source": "ESPN",
-          "source_url": "https://www.espn.com/soccer/scoreboard/_/league/ned.1",
-          "source_confirmation_level": "single_source",
-          "independent_source_count": 1,
-          "source_domains": [
-            "espn.com"
-          ],
-          "information_level": "fixture_only",
-          "available_information": [
-            "rencontre",
-            "date_heure",
-            "competition",
-            "lieu",
-            "source"
-          ],
-          "analysis_status": "waiting_for_verified_data",
-          "kickoff_utc": "2027-05-23T12:30:00.000Z",
-          "kickoff_local": "13:30",
-          "day_key": "2027-05-23"
-        },
-        {
-          "id": "espn-401875784",
-          "sport": "football",
-          "home": "Feyenoord Rotterdam",
-          "away": "FC Groningen",
-          "home_country": "Pays-Bas",
-          "home_flag": "🇳🇱",
-          "away_country": "Pays-Bas",
-          "away_flag": "🇳🇱",
-          "competition": "Dutch Eredivisie",
-          "status": "upcoming",
-          "venue": "De Kuip",
-          "source": "ESPN",
-          "source_url": "https://www.espn.com/soccer/scoreboard/_/league/ned.1",
-          "source_confirmation_level": "single_source",
-          "independent_source_count": 1,
-          "source_domains": [
-            "espn.com"
-          ],
-          "information_level": "fixture_only",
-          "available_information": [
-            "rencontre",
-            "date_heure",
-            "competition",
-            "lieu",
-            "source"
-          ],
-          "analysis_status": "waiting_for_verified_data",
-          "kickoff_utc": "2027-05-23T12:30:00.000Z",
-          "kickoff_local": "13:30",
-          "day_key": "2027-05-23"
-        },
-        {
-          "id": "espn-401875788",
-          "sport": "football",
-          "home": "Heerenveen",
-          "away": "PSV Eindhoven",
-          "home_country": "Pays-Bas",
-          "home_flag": "🇳🇱",
-          "away_country": "Pays-Bas",
-          "away_flag": "🇳🇱",
-          "competition": "Dutch Eredivisie",
-          "status": "upcoming",
-          "venue": "Abe Lenstra Stadion",
-          "source": "ESPN",
-          "source_url": "https://www.espn.com/soccer/scoreboard/_/league/ned.1",
-          "source_confirmation_level": "single_source",
-          "independent_source_count": 1,
-          "source_domains": [
-            "espn.com"
-          ],
-          "information_level": "fixture_only",
-          "available_information": [
-            "rencontre",
-            "date_heure",
-            "competition",
-            "lieu",
-            "source"
-          ],
-          "analysis_status": "waiting_for_verified_data",
-          "kickoff_utc": "2027-05-23T12:30:00.000Z",
-          "kickoff_local": "13:30",
-          "day_key": "2027-05-23"
-        },
-        {
-          "id": "espn-401875785",
-          "sport": "football",
-          "home": "NEC Nijmegen",
-          "away": "FC Utrecht",
-          "home_country": "Pays-Bas",
-          "home_flag": "🇳🇱",
-          "away_country": "Pays-Bas",
-          "away_flag": "🇳🇱",
-          "competition": "Dutch Eredivisie",
-          "status": "upcoming",
-          "venue": "Goffertstadion",
-          "source": "ESPN",
-          "source_url": "https://www.espn.com/soccer/scoreboard/_/league/ned.1",
-          "source_confirmation_level": "single_source",
-          "independent_source_count": 1,
-          "source_domains": [
-            "espn.com"
-          ],
-          "information_level": "fixture_only",
-          "available_information": [
-            "rencontre",
-            "date_heure",
-            "competition",
-            "lieu",
             "source"
           ],
           "analysis_status": "waiting_for_verified_data",
@@ -92820,38 +90737,6 @@
           "day_key": "2027-05-23"
         },
         {
-          "id": "espn-401875789",
-          "sport": "football",
-          "home": "Sparta Rotterdam",
-          "away": "Fortuna Sittard",
-          "home_country": "Pays-Bas",
-          "home_flag": "🇳🇱",
-          "away_country": "Pays-Bas",
-          "away_flag": "🇳🇱",
-          "competition": "Dutch Eredivisie",
-          "status": "upcoming",
-          "venue": "Sparta-Stadion Het Kasteel",
-          "source": "ESPN",
-          "source_url": "https://www.espn.com/soccer/scoreboard/_/league/ned.1",
-          "source_confirmation_level": "single_source",
-          "independent_source_count": 1,
-          "source_domains": [
-            "espn.com"
-          ],
-          "information_level": "fixture_only",
-          "available_information": [
-            "rencontre",
-            "date_heure",
-            "competition",
-            "lieu",
-            "source"
-          ],
-          "analysis_status": "waiting_for_verified_data",
-          "kickoff_utc": "2027-05-23T12:30:00.000Z",
-          "kickoff_local": "13:30",
-          "day_key": "2027-05-23"
-        },
-        {
           "id": "espn-401875790",
           "sport": "football",
           "home": "Telstar",
@@ -92863,38 +90748,6 @@
           "competition": "Dutch Eredivisie",
           "status": "upcoming",
           "venue": "711 Stadion",
-          "source": "ESPN",
-          "source_url": "https://www.espn.com/soccer/scoreboard/_/league/ned.1",
-          "source_confirmation_level": "single_source",
-          "independent_source_count": 1,
-          "source_domains": [
-            "espn.com"
-          ],
-          "information_level": "fixture_only",
-          "available_information": [
-            "rencontre",
-            "date_heure",
-            "competition",
-            "lieu",
-            "source"
-          ],
-          "analysis_status": "waiting_for_verified_data",
-          "kickoff_utc": "2027-05-23T12:30:00.000Z",
-          "kickoff_local": "13:30",
-          "day_key": "2027-05-23"
-        },
-        {
-          "id": "espn-401875791",
-          "sport": "football",
-          "home": "Willem II",
-          "away": "Go Ahead Eagles",
-          "home_country": "Pays-Bas",
-          "home_flag": "🇳🇱",
-          "away_country": "Pays-Bas",
-          "away_flag": "🇳🇱",
-          "competition": "Dutch Eredivisie",
-          "status": "upcoming",
-          "venue": "Koning Willem II Stadion",
           "source": "ESPN",
           "source_url": "https://www.espn.com/soccer/scoreboard/_/league/ned.1",
           "source_confirmation_level": "single_source",
