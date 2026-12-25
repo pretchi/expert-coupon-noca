@@ -15,6 +15,7 @@ const archiveResearchAge = Date.now() - Date.parse(archiveStudy.generated_at || 
 const archiveResearchFresh = Number.isFinite(archiveResearchAge) && archiveResearchAge >= 0 && archiveResearchAge <= 36 * 60 * 60 * 1000 && Number(archiveStudy.coverage?.verified_finished || archiveStudy.coverage?.confirmed_score_records || 0) > 0;
 const now = new Date();
 const nowIso = now.toISOString();
+const validHttpUrl = value => { try { const url = new URL(String(value || "")); return url.protocol === "http:" || url.protocol === "https:"; } catch { return false; } };
 const normalize = value => String(value || "").normalize("NFKD").toLowerCase()
   .replace(/[\u0300-\u036f]/g, "").replace(/[^a-z0-9]+/g, " ").trim();
 const archiveProfiles = new Map(Object.values(archiveResearchFresh ? archiveStudy.teams || {} : {})
@@ -125,7 +126,7 @@ for (const fixture of candidates) {
   const archivedH2H = archivedHeadToHead[archivePairKey(fixture.home, fixture.away)];
   const h2hMatches = (fixture.head_to_head?.matches?.length ? fixture.head_to_head.matches : archivedH2H?.matches || [])
     .filter(item => item.sport === "football" && Date.parse(item.date || "") < kickoff &&
-      typeof item.source_url === "string" && /^https?:\/\//i.test(item.source_url) &&
+      validHttpUrl(item.source_url) &&
       Number.isFinite(Date.parse(item.verified_at || ""))).slice(0, 5);
   predictions.push({
     match_id: String(fixture.id), sport: "football", competition: fixture.competition || null,
