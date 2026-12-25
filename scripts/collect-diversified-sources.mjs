@@ -137,6 +137,12 @@ async function collectSportsEvents24() {
   const cachePath="data/sportsevents24-cache.json", statusPath="data/sportsevents24-status.json";
   let cache=await readJson(cachePath,{generated_at:null,events:[]});
   let status=await readJson(statusPath,{provider:"SportsEvents24",records_this_month:0});
+  if(process.env.SPORTSEVENTS24_PUBLICATION_APPROVED!=="true"){
+    status={...status,state:"waiting_for_publication_permission",last_checked:now.toISOString(),
+      note:"No API request or public data import until reuse/publication permission is confirmed in writing."};
+    await writeJson(statusPath,status);
+    return [];
+  }
   const month=day.slice(0,7), dayNumber=Number(day.slice(8,10));
   const combos=[
     ["football","DZ",1],["football","GB",1],["football","ES",1],["football","FR",1],
@@ -202,7 +208,8 @@ async function collectOpenFootball(existingFixtures) {
   let cache = await readJson(cachePath, { generated_at: null, fixtures: [] });
   let status = await readJson(statusPath, { provider: "OpenFootball", requests_made: 0 });
   if (status.last_attempt_date !== day) {
-    const season = now.getUTCFullYear() + "-" + String((now.getUTCFullYear() + 1) % 100).padStart(2, "0");
+    const seasonStartYear = now.getUTCMonth() >= 6 ? now.getUTCFullYear() : now.getUTCFullYear() - 1;
+    const season = seasonStartYear + "-" + String((seasonStartYear + 1) % 100).padStart(2, "0");
     const files = ["en.1.json", "en.2.json", "de.1.json", "es.1.json", "fr.1.json", "it.1.json", "nl.1.json", "pt.1.json"];
     const fixtures = [];
     const errors = [];
