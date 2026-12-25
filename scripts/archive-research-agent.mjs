@@ -4,10 +4,18 @@ const index = JSON.parse(await fs.readFile("data/archive/index.json", "utf8"));
 const now = new Date().toISOString();
 const normalize = value => String(value || "").normalize("NFKD").toLowerCase()
   .replace(/[\u0300-\u036f]/g, "").replace(/[^a-z0-9]+/g, " ").trim();
-const finiteScore = value => {
+const finiteScore = (value, sport) => {
   if (typeof value === "number") return Number.isFinite(value) && value >= 0 ? value : null;
-  if (typeof value !== "string" || !/^\d+(?:\.\d+)?$/.test(value.trim())) return null;
-  const number = Number(value.trim());
+  if (typeof value !== "string") return null;
+  const text = value.trim();
+  // Cricket scorecards may publish runs/wickets (for example 152/7).
+  // Only the runs component is a comparable team score; wickets remain separate data.
+  if (sport === "cricket") {
+    const cricket = text.match(/^(\d+)(?:\/\d+)?(?:\s|$)/);
+    return cricket ? Number(cricket[1]) : null;
+  }
+  if (!/^\d+(?:\.\d+)?$/.test(text)) return null;
+  const number = Number(text);
   return Number.isFinite(number) && number >= 0 ? number : null;
 };
 const validUrl = value => {
@@ -31,17 +39,17 @@ const scoreFrom = match => {
     .sort((a,b) => Number(a.resultOrderID || 0) - Number(b.resultOrderID || 0));
   const final = finals.at(-1);
   if (final) {
-    const home = finiteScore(final.pointsTeam1), away = finiteScore(final.pointsTeam2);
+    const home = finiteScore(final.pointsTeam1, match.sport), away = finiteScore(final.pointsTeam2, match.sport);
     if (home !== null && away !== null) return { home, away, method: "source_final_score" };
   }
-  const home = finiteScore(match.home_score), away = finiteScore(match.away_score);
+  const home = finiteScore(match.home_score, match.sport), away = finiteScore(match.away_score, match.sport);
   return home !== null && away !== null ? { home, away, method: "source_numeric_score" } : null;
 };
 const halfTimeFrom = match => {
   const row = (match.openligadb_results || []).find(item =>
     /halftime/i.test(String(item.resultTypeKind || "")) || /halbzeit|half.?time/i.test(String(item.resultName || "")));
   if (!row) return null;
-  const home = finiteScore(row.pointsTeam1), away = finiteScore(row.pointsTeam2);
+  const home = finiteScore(row.pointsTeam1, match.sport), away = finiteScore(row.pointsTeam2, match.sport);
   return home !== null && away !== null ? { home, away } : null;
 };
 const teams = {}, headToHead = {}, competitions = {}, sports = {}, sourceCounts = {}, scorerCounts = {};
@@ -105,9 +113,9 @@ for (const yearInfo of (index.years || [])) {
       [match.home, match.away, "home", score.home, score.away, halftime?.home ?? null, halftime?.away ?? null],
       [match.away, match.home, "away", score.away, score.home, halftime?.away ?? null, halftime?.home ?? null]
     ]) {
-      const key = normalize(name);
+      const key = `${sport}:${normalize(name)}`;
       if (!key) continue;
-      const team = teams[key] || { name, sports: [], competitions: [], archive_matches: 0,
+      const team = teams[key] || { id: key, name, sport, sports: [sport], competitions: [], archive_matches: 0,
         wins: 0, draws: 0, losses: 0, score_for: 0, score_against: 0, last_results: [], last_matches: [], form_by_sport: {} };
       if (!team.sports.includes(sport)) team.sports.push(sport);
       if (match.competition && !team.competitions.includes(match.competition)) team.competitions.push(match.competition);
@@ -132,7 +140,7 @@ for (const yearInfo of (index.years || [])) {
       }
       teams[key] = team;
     }
-    const pair = [normalize(match.home), normalize(match.away)].sort().join("|");
+    const pair = `${sport}|${[normalize(match.home), normalize(match.away)].sort().join("|")}`;
     const h2h = headToHead[pair] || { teams: [match.home, match.away], played: 0, matches: [] };
     h2h.played++;
     h2h.matches.push({ ...base, home: match.home, away: match.away, home_score: score.home, away_score: score.away });
@@ -142,8 +150,8 @@ for (const yearInfo of (index.years || [])) {
     for (const goal of goals) {
       const player = String(goal.goalGetterName || "").trim();
       if (!player) continue;
-      const scorerKey = normalize(player);
-      const scorer = scorerCounts[scorerKey] || { name: player, goals: 0, matches: [], sources: [] };
+      const scorerKey = `${sport}:${normalize(player)}`;
+      const scorer = scorerCounts[scorerKey] || { name: player, sport, goals: 0, matches: [], sources: [] };
       scorer.goals++;
       if (!scorer.matches.includes(id)) scorer.matches.push(id);
       if (!scorer.sources.includes(proof.source)) scorer.sources.push(proof.source);
