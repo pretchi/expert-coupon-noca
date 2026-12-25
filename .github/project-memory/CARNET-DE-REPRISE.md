@@ -740,3 +740,12 @@ Lecture des archives annuelles :
 - Aucune estimation ou reconstitution de score n'est faite.
 - Les six pages publiques ont repassé le contrôle syntaxique et le contrôle des six liens de navigation.
 - Prochaine vérification : déploiement Pages après ce commit et test visuel Android.
+
+
+### Correctif — fiches d'analyse complètes et multi-sports
+- Correction d'un écrasement : lorsqu'une simulation existe, les marchés du simulateur restent prioritaires ; le pronostic de forme de l'équipe est joint comme complément au lieu de remplacer les marchés.
+- Les fiches présentent maintenant les statistiques vérifiées d'équipes disponibles (forme, échantillon, buts/points, taux et domicile/extérieur).
+- Le basket affiche les points, seuils de total et résultats récents ; les facteurs absents sont signalés sans estimation.
+- Les statistiques de match non couvertes par le flux actuel sont explicitement listées comme indisponibles.
+- Compilation syntaxique des scripts des six pages et contrôle des six liens de navigation : succès.
+- Test visuel sur Android et vérification du déploiement Pages : encore à confirmer.
