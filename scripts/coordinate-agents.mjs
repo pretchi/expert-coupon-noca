@@ -1,6 +1,8 @@
 import fs from "node:fs/promises";
 
 const input = JSON.parse(await fs.readFile("data/matches.json", "utf8"));
+let externalSports = { generated_at: null, team_results: [], cricket_match_summaries: [], nfl_reference: { status: "not_loaded" }, sources: {} };
+try { externalSports = JSON.parse(await fs.readFile("data/external-sports-knowledge.json", "utf8")); } catch {}
 const matches = Array.isArray(input.matches) ? input.matches : [];
 const now = new Date();
 const generatedAt = now.toISOString();
