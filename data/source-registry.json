@@ -540,13 +540,17 @@
         "price": 0,
         "competitions": 12,
         "requests_per_minute": 10,
-        "live_scores": false,
-        "delayed_scores": true,
-        "delayed_schedules": true
+        "includes": [
+          "fixtures",
+          "delayed_scores",
+          "results",
+          "league_tables"
+        ]
       },
-      "request_policy": "Use a small cached number of requests; no retries after HTTP 429 or provider errors.",
-      "publication_review": "Free plan is documented for 12 competitions with fixtures, delayed scores/schedules and tables. Confirm that the intended public-site display and caching comply with the provider's current terms before ingestion.",
-      "admission": "Candidate only. Add a free API key, test one endpoint and verify competition coverage and public reuse terms before activation. Never request paid endpoints."
+      "request_policy": "Use only free-tier competitions and endpoints; maximum 10 requests/minute. No paid statistics, lineups, cards, corners or odds add-ons.",
+      "publication_review": "Visible attribution and confirmation of public-site reuse required before activation. Coverage is limited to the 12 competitions listed by the provider.",
+      "admission": "Candidate only: configure a free key, test one permitted competition endpoint, verify attribution/reuse terms and deduplication before activation.",
+      "api_key_secret": "FOOTBALL_DATA_KEY"
     },
     {
       "id": "balldontlie-free-basic-api",
@@ -633,6 +637,37 @@
       "allowed_use": "Terms permit caching, combining data into derived dashboards/analytics and monetized applications when attribution is displayed.",
       "restrictions": "Do not mirror/rehost raw API responses as a competing sports-data feed or redistribute bulk datasets. Use only selected normalized/derived match facts; retain source provenance and visible attribution. Do not treat as sole source of truth.",
       "admission": "Before activation, verify a small live response for each supported sport, confirm the normalized GitHub calendar is a permitted derived use (not raw feed mirroring), add the visible attribution link to all relevant site surfaces, and validate freshness/coverage. No collector enabled yet."
+    },
+    {
+      "id": "api-sports-basketball-free",
+      "name": "API-Basketball (API-Sports)",
+      "domain": "api-sports.io",
+      "api": "https://v1.basketball.api-sports.io",
+      "documentation": "https://api-sports.io/documentation/basketball/v1",
+      "role": [
+        "fixtures",
+        "results",
+        "standings",
+        "teams",
+        "players",
+        "match_statistics"
+      ],
+      "sports": [
+        "basketball"
+      ],
+      "status": "candidate_free_key_endpoint_and_coverage_test",
+      "mode": "scheduled_collector_pending_validation",
+      "api_key_required": true,
+      "api_key_secret": "API_BASKETBALL_KEY",
+      "free_tier": {
+        "price": 0,
+        "requests_per_day": 100,
+        "quota_reset": "00:00 UTC",
+        "access": "All endpoint families advertised; actual data coverage varies by competition"
+      },
+      "request_policy": "GET requests only; read quota headers; cache results; no retry after HTTP 429 or quota exhaustion; never request or store odds.",
+      "publication_review": "Provider terms state that data availability varies by competition and is not guaranteed. Review public-site reuse and attribution for data/assets before publication; exclude paid upgrades.",
+      "admission": "Candidate only: configure a free-tier key, test one low-cost league/fixtures response and one statistics response, verify the competition coverage, quota headers, terms and normalized fields before activation."
     }
   ],
   "policies": {
