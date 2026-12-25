@@ -2,7 +2,7 @@ import fs from "node:fs/promises";
 
 const matchesPath = "data/matches.json";
 const cachePath = "data/espn-event-statistics.json";
-const maxRequests = 24;
+const maxRequests = 36;
 const now = new Date();
 const nowMs = now.getTime();
 const horizon = nowMs + 72 * 60 * 60 * 1000;
