@@ -65,6 +65,8 @@ for (const yearInfo of (index.years || [])) {
   for (const match of (Array.isArray(data.matches) ? data.matches : [])) {
     coverage.archive_records_read++;
     const id = String(match.id || [match.sport, match.home, match.away, match.date].join("|"));
+    if (seen.has(id)) continue;
+    seen.add(id);
     const sourceUrls = [
       ...(Array.isArray(match.source_records) ? match.source_records.map(item => item?.source_url || item?.url) : []),
       match.source_url,
@@ -79,8 +81,6 @@ for (const yearInfo of (index.years || [])) {
       source_urls: [...new Set(sourceUrls)], verified_result: false
     };
     retrievalIndex.push(searchRow);
-    if (seen.has(id)) continue;
-    seen.add(id);
     if (match.archive_status !== "finished" || !(match.status === "finished" || match.match_is_finished === true)) {
       coverage.rejected_unconfirmed++;
       continue;
