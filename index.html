@@ -555,55 +555,51 @@ async function requestLocalAi(match){
  const button=$('askLocalAi'),state=$('localAiStatus'),output=$('localAiResult');
  if(localAiBusy||!match)return;
  localAiBusy=true;button.disabled=true;output.textContent='';
- state.textContent='Connexion au relais local Termux…';
- const payload={
-  source:'expert-coupon-site',
-  task:'independent_match_analysis',
-  instructions:'Analyse cette rencontre de façon indépendante à partir des seules informations fournies. Sépare faits, données manquantes, hypothèses et conclusions. Ne crée aucune statistique ni source. N’utilise aucune cote bookmaker pour former ton diagnostic. Si les preuves sont insuffisantes, dis-le clairement et ne recommande aucun pari.',
-  match:{
-   id:match.id??null,sport:match.sport,competition:match.competition||null,
-   date:match.date,home:match.home,away:match.away,status:match.status||null,
-   venue:match.venue||null,source:match.source||null,verified_at:match.verified_at||null,
-   home_record:match.home_record||null,away_record:match.away_record||null,
-   recent_results:Array.isArray(match.recent_results)?match.recent_results:[],
-   statistics:match.statistics||null,prediction:match.prediction||null,
-   basketball_analysis:match.basketball_analysis||null,
-   head_to_head:match.head_to_head||match.h2h||null,
-   source_records:Array.isArray(match.source_records)?match.source_records:[]
-  }
+ state.textContent='Analyse rapide en cours sur le relais local…';
+ // Dossier volontairement léger : uniquement les éléments utiles au diagnostic.
+ // Les cotes et marchés bookmakers ne sont jamais transmis à l’IA.
+ const compactMatch={
+  sport:match.sport||null,
+  competition:match.competition||null,
+  date:match.date||null,
+  home:match.home||null,
+  away:match.away||null,
+  status:match.status||null,
+  home_record:match.home_record||null,
+  away_record:match.away_record||null,
+  recent_results:Array.isArray(match.recent_results)?match.recent_results.slice(0,3).map(team=>({
+   team:team.team||team.name||null,
+   results:Array.isArray(team.results)?team.results.slice(0,3):[]
+  })):[],
+  statistics:match.statistics||null,
+  basketball_analysis:match.basketball_analysis||null,
+  head_to_head:match.head_to_head||match.h2h||null
  };
+ const matchText=JSON.stringify(compactMatch);
  const controller=new AbortController();
- const timeout=setTimeout(()=>controller.abort(),10*60*1000);
+ const timeout=setTimeout(()=>controller.abort(),120000);
  try{
-  const compactMatch={...payload.match};
-  if(Array.isArray(compactMatch.recent_results)){
-   compactMatch.recent_results=compactMatch.recent_results.map(team=>({...team,results:(team.results||[]).slice(0,5)}));
-  }
-  if(Array.isArray(compactMatch.source_records))compactMatch.source_records=compactMatch.source_records.slice(0,4);
-  const matchText=JSON.stringify(compactMatch);
-  if(matchText.length>10000)throw new Error('Dossier trop volumineux pour le relais local. Réduis les données du match ou réessaie.');
-  state.textContent='Connexion au relais Termux sur ce téléphone…';
+  state.textContent='Connexion au relais Termux…';
   const response=await fetch('http://127.0.0.1:5000/analyze',{
    method:'POST',
    headers:{'Content-Type':'application/json'},
    signal:controller.signal,
-   body:JSON.stringify({match:matchText})
+   body:JSON.stringify({match:matchText,mode:'quick'})
   });
   const data=await response.json().catch(()=>({}));
   if(!response.ok)throw new Error(data.error||('Erreur du relais HTTP '+response.status+'.'));
   if(!data.success||!data.analysis)throw new Error('Le relais a répondu sans contenu d’analyse.');
   output.textContent=data.analysis;
-  state.textContent='Analyse reçue du relais Termux · modèle '+(data.model||'local')+'.';
+  state.textContent='Analyse rapide reçue · modèle '+(data.model||'local')+'.';
  }catch(error){
   state.textContent='Connexion au relais Termux impossible.';
-  if(error?.name==='AbortError')output.textContent='Délai dépassé pendant l’analyse. Vérifie que Termux, le relais et Ollama restent actifs.';
-  else if(error instanceof TypeError)output.textContent='Le navigateur ne peut pas joindre le relais Termux sur ce téléphone. Vérifie que Flask tourne sur le port 5000 et que le navigateur autorise l’accès local depuis le site HTTPS. Détail : '+error.message;
+  if(error?.name==='AbortError')output.textContent='Analyse trop longue (2 minutes). Vérifie que Termux et Ollama fonctionnent.';
+  else if(error instanceof TypeError)output.textContent='Le navigateur ne peut pas joindre le relais Termux. Vérifie que Flask tourne sur le port 5000. Détail : '+error.message;
   else output.textContent=error instanceof Error?error.message:String(error);
  }finally{
   clearTimeout(timeout);
   localAiBusy=false;button.disabled=false;
  }
-
 }
 
 function detail(m,inlineCard=null){
