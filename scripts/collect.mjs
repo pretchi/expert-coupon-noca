@@ -227,6 +227,8 @@ async function appendEspnEvents(events, label, slug) {
       id: `espn-${event.id}`, sport: "football", home, away,
       home_team_id: homeCompetitor?.team?.id || null,
       away_team_id: awayCompetitor?.team?.id || null,
+      home_logo: homeCompetitor?.team?.logos?.[0]?.href || homeCompetitor?.team?.logo || null,
+      away_logo: awayCompetitor?.team?.logos?.[0]?.href || awayCompetitor?.team?.logo || null,
       ...(espnTeamBadge(homeCompetitor?.team) ? { home_badge_url: espnTeamBadge(homeCompetitor?.team) } : {}),
       ...(espnTeamBadge(awayCompetitor?.team) ? { away_badge_url: espnTeamBadge(awayCompetitor?.team) } : {}),
       home_record: seasonRecord(homeCompetitor),
@@ -360,6 +362,8 @@ async function appendAdditionalSportEvents(events, league) {
       home, away,
       home_team_id: first?.team?.id || first?.athlete?.id || first?.id || null,
       away_team_id: second?.team?.id || second?.athlete?.id || second?.id || null,
+      home_logo: first?.team?.logos?.[0]?.href || first?.team?.logo || null,
+      away_logo: second?.team?.logos?.[0]?.href || second?.team?.logo || null,
       ...(espnTeamBadge(first?.team) ? { home_badge_url: espnTeamBadge(first?.team) } : {}),
       ...(espnTeamBadge(second?.team) ? { away_badge_url: espnTeamBadge(second?.team) } : {}),
       date: date.toISOString(),
@@ -595,6 +599,8 @@ for (const rawIncoming of [...previousMatches, ...all]) {
       ...(incoming.source_urls || []), incoming.source_url
     ].filter(Boolean))],
     verified_at: [current.verified_at, incoming.verified_at].filter(Boolean).sort().at(-1) || null,
+    home_logo: preferred.home_logo || current.home_logo || incoming.home_logo || null,
+    away_logo: preferred.away_logo || current.away_logo || incoming.away_logo || null,
     competition: [current.competition, incoming.competition].find(value => value && !/^(football|basketball)$/i.test(String(value).trim()))
       || current.competition || incoming.competition
   };
@@ -706,6 +712,11 @@ await fs.writeFile("data/matches.json", JSON.stringify({
     espn_football_calendar_days_per_competition: 2,
     espn_additional_sport_calendar_days_per_competition: 2,
     slot: rotationSlot
+  },
+  team_badges_summary: {
+    matches_with_both_badges: matches.filter(match => /^https:\/\//i.test(match.home_logo || "") && /^https:\/\//i.test(match.away_logo || "")).length,
+    matches_with_one_or_more_badges: matches.filter(match => match.home_logo || match.away_logo).length,
+    source: "ESPN team metadata; official image URLs retained only when supplied by the source"
   },
   sources: ["TheSportsDB", "ESPN"],
   generated_at: new Date().toISOString(),
