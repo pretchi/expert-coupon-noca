@@ -472,3 +472,18 @@ L'audit du dépôt a montré que plusieurs anciennes notes mentionnaient des scr
 - **Simulation exécutée après l'index :** 112 rencontres considérées, 105 simulées, 7 avec historique insuffisant ; mémoire d'archives marquée disponible ; 15 confrontations directes historiques présentes en contexte. Le rapport indique toutefois `fixtures_with_archived_history: 0` : aucune des 105 simulations n'a compté un résultat d'équipe provenant de l'archive dans son échantillon final de dix matchs. Les résultats récents des sources courantes semblent déjà remplir ces échantillons ; il faut garder ce point mesuré et vérifier les cas où les sources récentes sont insuffisantes.
 - **Limite confirmée :** la mémoire archive est bien construite et validée, mais la couverture historique multi-sports n'est pas acquise. Ne pas annoncer de statistiques d'autres sports tant que les archives et leurs scores spécifiques ne sont pas vérifiés.
 - **Prochaine action exacte :** améliorer le rapprochement des équipes par identifiants/alias et vérifier, sur les prochaines simulations avec moins de résultats récents, que les archives complètent effectivement les échantillons ; élargir ensuite la collecte historique aux autres sports avec preuves et unités de score propres à chaque sport. Continuer séparément le contrôle mobile des six rubriques publiques et du défilement.
+
+
+### Résultat du premier cycle complet de mémoire historique — 25 décembre 2026
+
+- **Workflow GitHub Actions :** le cycle `51830280085` a terminé avec succès.
+- **Contrôle mémoire :** `validate-archive-memory.mjs` a réussi avant la simulation.
+- **Archive canonique :** 3 923 fiches conservées (2024–2026).
+- **Étude de l'agent :** 3 923 fiches parcourues ; 3 222 explicitement terminées ; 3 173 scores finaux confirmés avec source et horodatage ; 49 rencontres terminées sans score exploitable exclues des résultats ; 701 statuts non confirmés écartés.
+- **Index historique :** 408 profils équipe/sport ; 2 240 confrontations directes indexées ; 3 028 rencontres avec événements de but ; 2 088 avec buteur nommé.
+- **Banque centrale :** 1 336 profils d'équipes, 6 026 résultats historiques, 8 domaines de sources. Le nombre de résultats archivés vérifiés est bien 3 173, pas le nombre total de fiches.
+- **Couverture actuelle de l'archive :** football uniquement. Le système est conçu pour plusieurs sports, mais il ne faut pas prétendre que l'historique basketball, tennis ou cricket est déjà couvert.
+- **Réutilisation par le simulateur :** 105 simulations publiées pendant ce cycle ; 39 rencontres ont utilisé au moins un résultat issu de la mémoire d'archives, soit 340 observations archivées utilisées au total. Les autres dossiers ont utilisé d'autres résultats sportifs vérifiés disponibles. Exemple de simulation : échantillon d'archives nul pour certaines équipes, ce qui doit rester explicitement visible.
+- **Agent central :** l'ordre `archive-research-agent` a été marqué `completed` après production des rapports et index frais, avec 3 173 scores confirmés.
+- **Limite connue :** les archives ne fournissent pas à elles seules les tirs, corners, cartons ou autres événements non collectés ; ne jamais les déduire du score.
+- **Correction suivante :** `coordinate-agents.mjs` a été corrigé pour diffuser le vrai décompte sportif de l'archive aux spécialistes (au lieu d'un objet vide). Le workflow suivant doit confirmer cette transmission.
