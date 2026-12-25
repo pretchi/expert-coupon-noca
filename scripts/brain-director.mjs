@@ -13,7 +13,8 @@ const [matchesData, board, health, registry, calendar, archive, simulation, arch
   read("data/archive/index.json", {}),
   read("data/simulation-lab.json", { predictions: [], generated_at: null }),
   read("data/archive-research.json", { coverage: {}, teams: {}, head_to_head: {}, generated_at: null }),
-  read("data/archive-study.json", { archive: {}, generated_at: null })
+  read("data/archive-study.json", { archive: {}, generated_at: null }),
+  read("data/archive-intelligence.json", { generated_at: null, quality: {}, sports: {}, teams: {}, head_to_head: {} })
 ]);
 const now = new Date();
 const nowIso = now.toISOString();
@@ -120,6 +121,14 @@ add("archive-research-agent", "study_and_index_verified_history", "high",
   [], "scripts/study-archive.mjs + scripts/archive-study-agent.mjs",
   researchFresh && studyFresh ? "completed" : "review_required",
   "Profils d'équipes, confrontations, résultats historiques et rapport de couverture, tous traçables. Résultats vérifiés disponibles : " + verifiedArchiveResults + ".");
+const archiveResearchFresh = freshHours(archiveIntelligence.generated_at, 36);
+const archiveResearchReady = archiveResearchFresh &&
+  Number(archiveIntelligence.quality?.archive_records_read || 0) > 0;
+add("archive-research-agent", "study_and_index_verified_historical_archives", "high",
+  "Étudier les archives et préparer les résultats historiques vérifiés pour les futures analyses.",
+  [], "scripts/archive-research-agent.mjs",
+  archiveResearchReady ? "completed" : "review_required",
+  "Index interne par équipe, sport, compétition et confrontation; scores uniquement avec preuve finale, URL et date.");
 const counts = Object.fromEntries(["completed", "in_progress", "queued", "review_required"].map(status =>
   [status, orders.filter(order => order.status === status).length]));
 const output = {
