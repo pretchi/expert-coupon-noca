@@ -102,7 +102,7 @@ const fixtures = Object.values(knowledge.fixtures || {});
 const active = new Map((matchesData.matches || []).map(match => [String(match.id), match]));
 const candidates = fixtures.map(fixture => ({ ...fixture, ...(active.get(String(fixture.id)) || {}) }))
   .filter(match => match.sport === "football" && match.home && match.away &&
-    Date.parse(match.date) > now.getTime() && Date.parse(match.date) <= now.getTime() + 7 * 86_400_000)
+    Date.parse(match.date) > now.getTime() && Date.parse(match.date) <= now.getTime() + 72 * 60 * 60 * 1000)
   .sort((a, b) => Date.parse(a.date) - Date.parse(b.date));
 const uniqueFixtures = new Map();
 for (const fixture of candidates) {
