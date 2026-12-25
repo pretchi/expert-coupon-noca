@@ -298,3 +298,16 @@ Vérification du code réel et corrections apportées :
 - **Contrôle effectué :** compilation syntaxique réussie des scripts Node concernés ; 7 blocs JavaScript des six pages publiques compilés sans erreur ; contrôle des liens de navigation sans lien vers les modules internes ; vérification de la construction sélective de l'artefact Pages.
 - **Limite importante :** dépôt GitHub toujours public. Les fichiers exclus de GitHub Pages restent accessibles depuis le dépôt public. Ne pas appeler cela « privé » ; un dépôt ou stockage privé authentifié est nécessaire pour une confidentialité réelle.
 - **À vérifier après le prochain workflow :** exécution complète de l'étude des archives, génération des trois rapports, statut vert de GitHub Actions et déploiement Pages réussi. Le test visuel Android reste à effectuer.
+
+
+### Correction de continuité — source de vérité de l'agent historique
+
+L'audit du dépôt a montré que plusieurs anciennes notes mentionnaient des scripts d'étude qui ne sont plus présents. Ne pas les réintroduire.
+
+- **Script réel unique :** `scripts/archive-research-agent.mjs`.
+- **Rapport canonique réel :** `data/archive-research.json`.
+- **Ordre du workflow :** archivage `archive.mjs` → agent `archive-research-agent.mjs` → construction de la banque `build-knowledge-base.mjs` → simulateur `simulate-matches.mjs` → évaluation des prévisions.
+- **Consommateurs :** simulateur, banque de connaissances, coordinateur, qualité et état système lisent le rapport canonique.
+- **Schéma réellement consommé :** profils `teams[*].last_results`, avec sport, date, équipe, adversaire, score pour/contre, résultat, source_url et verified_at ; confrontations dans `head_to_head`.
+- **Important :** le simulateur doit lire `data/archive-research.json`, jamais `data/archive-intelligence.json` ni un ancien fichier `archive-study.json`. Les chemins obsolètes ne doivent pas revenir dans le workflow.
+- **Validation en cours :** vérifier la syntaxe Node, les chemins de fichiers du workflow, puis l'exécution réelle et la génération du rapport avant de déclarer le jalon validé.
