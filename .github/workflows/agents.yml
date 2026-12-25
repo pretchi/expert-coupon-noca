@@ -49,6 +49,11 @@ jobs:
           XAI_API_KEY: ${{ secrets.XAI_API_KEY }}
           GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
         run: node scripts/check-api-keys.mjs
+      - name: Audit API-Football detailed statistics (free quota, one sample)
+        continue-on-error: true
+        env:
+          API_FOOTBALL_KEY: ${{ secrets.API_FOOTBALL_KEY }}
+        run: node scripts/audit-api-football.mjs
       - name: Build priority queue from earliest kickoffs
         run: node scripts/coordinate-agents.mjs
       - name: Collect recent team results for priority fixtures
