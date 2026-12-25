@@ -839,61 +839,75 @@ Décision : ${m.decision}`;
 async function requestLocalAi(match){
  const button=$('askLocalAi'),state=$('localAiStatus'),output=$('localAiResult');
  if(localAiBusy||!match)return;
- const simulation=simulationByMatch.get(String(match.id));
- if(match.sport!=='football'||!simulation){
+ let prompt='';
+ if(match.sport==='basketball'){
+  const basket=match.basketball_analysis||{},home=basket.home||{},away=basket.away||{},projection=basket.projection||{};
+  const n=Number(basket.sample?.home??home.sample_size),m=Number(basket.sample?.away??away.sample_size);
+  const validProjection=Number.isFinite(Number(projection.home_points))&&Number.isFinite(Number(projection.away_points));
+  if(basket.status!=='available'||!validProjection||n<1||m<1){
+   state.textContent='Analyse IA non lancée.';
+   output.textContent='Analyse basket non lancée : historique ou projection vérifiée insuffisants. Aucun chiffre ne sera créé.';
+   return;
+  }
+  const pct=x=>Number.isFinite(Number(x))?Number(x).toFixed(1)+'%':'non disponible';
+  const recent=(team)=>Array.isArray(team.recent_results)?team.recent_results.slice(0,5).map(x=>{
+   const score=Number.isFinite(Number(x.points_for))&&Number.isFinite(Number(x.points_against))?x.points_for+'-'+x.points_against:'score indisponible';
+   return (x.date||'date inconnue')+' vs '+(x.opponent||'adversaire inconnu')+' : '+score+' ('+(x.result||'?')+')';
+  }).join(' ; '):'non disponibles';
+  prompt='Tu es analyste indépendant de basketball. Réponds en français, brièvement et uniquement à partir des données ci-dessous.\n'+
+   '1. Forme récente comparée.\n2. Écart domicile/extérieur et points pour/contre.\n3. Lecture prudente de la projection statistique.\n4. Limites et décision : indique clairement si les données ne permettent pas de conclure.\n'+
+   'N’invente aucune statistique, blessure, composition, probabilité ou cote. La projection est indicative, pas une certitude.\n\n'+
+   'RENCONTRE : '+match.home+' — '+match.away+' ('+(match.competition||'compétition non précisée')+')\n'+
+   'ÉCHANTILLON : '+n+' matchs '+match.home+' ; '+m+' matchs '+match.away+'.\n'+
+   match.home+' : '+home.wins+' victoires, '+home.losses+' défaites ; moyenne '+home.average_points_for+' points marqués et '+home.average_points_against+' encaissés ; forme récente '+(home.last5?.form||'non disponible')+'.\n'+
+   match.away+' : '+away.wins+' victoires, '+away.losses+' défaites ; moyenne '+away.average_points_for+' points marqués et '+away.average_points_against+' encaissés ; forme récente '+(away.last5?.form||'non disponible')+'.\n'+
+   'Projection existante : '+match.home+' '+Number(projection.home_points).toFixed(1)+' — '+match.away+' '+Number(projection.away_points).toFixed(1)+' ; total '+(Number.isFinite(Number(projection.total_points))?Number(projection.total_points).toFixed(1):'non disponible')+' ; tendance '+(projection.lean||'non précisée')+'.\n'+
+   'Derniers résultats domicile : '+recent(home)+'\nDerniers résultats extérieur : '+recent(away);
+ }else if(match.sport==='football'){
+  const simulation=simulationByMatch.get(String(match.id));
+  if(!simulation){
+   state.textContent='Analyse IA non lancée.';
+   output.textContent='Aucune simulation football calculée pour cette rencontre. Le moteur IA interprète uniquement les chiffres vérifiés déjà disponibles.';
+   return;
+  }
+  const outcomes=(simulation.markets?.result_1x2||[]).filter(x=>Number.isFinite(Number(x.probability_percent))&&['1','X','2'].includes(String(x.selection)));
+  if(outcomes.length!==3||!Number.isFinite(Number(simulation.expected_goals?.home))||!Number.isFinite(Number(simulation.expected_goals?.away))){
+   state.textContent='Analyse IA non lancée.';
+   output.textContent='Données du simulateur football incomplètes : aucune interprétation ne sera inventée.';
+   return;
+  }
+  const labels={'1':'Victoire de '+match.home,'X':'Match nul','2':'Victoire de '+match.away};
+  const ranked=[...outcomes].sort((a,b)=>Number(b.probability_percent)-Number(a.probability_percent)),best=ranked[0];
+  const confidence=String(simulation.confidence||'limitée');
+  const decision=confidence.toLowerCase()==='moderate'?labels[best.selection]+' — tendance exploratoire, non garantie.':'Aucune sélection fiable à retenir (confiance limitée).';
+  prompt=creerPrompt({
+   dom:String(match.home||'Équipe domicile').slice(0,60),ext:String(match.away||'Équipe extérieure').slice(0,60),
+   pDom:Number(outcomes.find(x=>x.selection==='1').probability_percent).toFixed(1),
+   pNul:Number(outcomes.find(x=>x.selection==='X').probability_percent).toFixed(1),
+   pExt:Number(outcomes.find(x=>x.selection==='2').probability_percent).toFixed(1),
+   butsDom:Number(simulation.expected_goals.home),butsExt:Number(simulation.expected_goals.away),
+   nDom:Number(simulation.evidence?.home_recent_matches)||0,nExt:Number(simulation.evidence?.away_recent_matches)||0,
+   confiance:confidence,decision
+  });
+ }else{
   state.textContent='Analyse IA non lancée.';
-  output.textContent=match.sport==='football'
-   ?'Analyse non lancée : aucune simulation calculée pour cette rencontre. Le moteur IA interprète uniquement les chiffres du simulateur ; il ne crée pas de statistiques manquantes.'
-   :'Le moteur statistique de ce sport n’est pas encore disponible. Aucune conclusion IA sans données calculées et vérifiées.';
-  return;
- }
- const outcomes=(simulation.markets?.result_1x2||[])
-  .filter(x=>Number.isFinite(Number(x.probability_percent))&&['1','X','2'].includes(String(x.selection)));
- if(outcomes.length!==3){
-  state.textContent='Analyse IA non lancée.';
-  output.textContent='Probabilités 1N2 incomplètes : aucune interprétation ne sera inventée.';
-  return;
- }
- const labels={'1':'Victoire de '+match.home,'X':'Match nul','2':'Victoire de '+match.away};
- const ranked=[...outcomes].sort((a,b)=>Number(b.probability_percent)-Number(a.probability_percent));
- const best=ranked[0];
- const confidence=String(simulation.confidence||'limitée');
- const decision=confidence.toLowerCase()==='moderate'
-  ?labels[best.selection]+' — tendance exploratoire du modèle, non garantie.'
-  :'Aucune sélection fiable à retenir (confiance limitée).';
- const prompt=creerPrompt({
-  dom:String(match.home||'Équipe domicile').slice(0,60),
-  ext:String(match.away||'Équipe extérieure').slice(0,60),
-  pDom:Number(outcomes.find(x=>x.selection==='1').probability_percent).toFixed(1),
-  pNul:Number(outcomes.find(x=>x.selection==='X').probability_percent).toFixed(1),
-  pExt:Number(outcomes.find(x=>x.selection==='2').probability_percent).toFixed(1),
-  butsDom:Number(simulation.expected_goals?.home),
-  butsExt:Number(simulation.expected_goals?.away),
-  nDom:Number(simulation.evidence?.home_recent_matches)||0,
-  nExt:Number(simulation.evidence?.away_recent_matches)||0,
-  confiance:confidence,
-  decision
- });
- if(!Number.isFinite(Number(simulation.expected_goals?.home))||!Number.isFinite(Number(simulation.expected_goals?.away))){
-  state.textContent='Analyse IA non lancée.';
-  output.textContent='Buts attendus indisponibles : impossible de construire le prompt demandé.';
+  output.textContent='Interprétation locale disponible uniquement pour le football et le basketball.';
   return;
  }
  localAiBusy=true;button.disabled=true;output.textContent='';
- state.textContent='Interprétation des calculs statistiques…';
+ state.textContent='Interprétation des données vérifiées…';
  const controller=new AbortController();
- const timeout=setTimeout(()=>controller.abort(),45000);
+ const timeout=setTimeout(()=>controller.abort(),60000);
  try{
   const response=await fetch('http://127.0.0.1:5000/analyze',{
    method:'POST',headers:{'Content-Type':'application/json'},
-   signal:controller.signal,
-   body:JSON.stringify({match:prompt,mode:'interpret'})
+   signal:controller.signal,body:JSON.stringify({match:prompt,mode:'interpret'})
   });
   const data=await response.json().catch(()=>({}));
   if(!response.ok)throw new Error(data.error||('Erreur HTTP '+response.status+'.'));
   if(!data.success||!data.analysis)throw new Error('Aucune interprétation reçue.');
   output.textContent=data.analysis;
-  state.textContent='Interprétation · prompt 4 points · modèle statistique indépendant';
+  state.textContent='Interprétation locale · '+(match.sport==='basketball'?'basketball':'football')+' · données statistiques existantes';
  }catch(error){
   state.textContent='Interprétation indisponible.';
   output.textContent=error?.name==='AbortError'?'Interprétation interrompue : réponse trop lente.':error instanceof Error?error.message:String(error);
