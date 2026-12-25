@@ -19,6 +19,9 @@ const normalize = value => String(value || "").normalize("NFKD").toLowerCase()
   .replace(/[\u0300-\u036f]/g, "").replace(/[^a-z0-9]+/g, " ").trim();
 const archiveProfiles = new Map(Object.values(archiveResearchFresh ? archiveStudy.teams || {} : {})
   .map(profile => [normalize(profile.name), profile]));
+const archivedHeadToHead = archiveResearchFresh ? archiveStudy.head_to_head || {} : {};
+const archivePairKey = (home, away) => [normalize(home), normalize(away)].sort().join("|");
+const hasArchivedHeadToHead = fixture => Boolean(archivedHeadToHead[archivePairKey(fixture.home, fixture.away)]?.matches?.length);
 const validResult = item => Number.isFinite(Date.parse(item?.date || "")) &&
   Number.isFinite(Number(item?.goals_for)) && Number.isFinite(Number(item?.goals_against)) &&
   Number(item.goals_for) >= 0 && Number(item.goals_against) >= 0 &&
@@ -77,7 +80,7 @@ const predictions = [];
 const coverage = { football_fixtures_considered: candidates.length, simulated: 0, insufficient_history: 0,
   archive_research_used: archiveResearchFresh, archive_research_generated_at: archiveResearchFresh ? archiveStudy.generated_at : null,
   fixtures_with_archived_history: 0,
-  fixtures_with_verified_head_to_head: candidates.filter(item => (item.head_to_head?.matches || []).length > 0).length,
+  fixtures_with_verified_head_to_head: candidates.filter(item => (item.head_to_head?.matches || []).length > 0 || hasArchivedHeadToHead(item)).length,
   markets_predicted: ["1X2", "double_chance", "total_goals", "both_teams_to_score", "top_exact_scores"],
   markets_waiting_for_event_data: ["shots", "shots_on_target", "corners", "yellow_cards", "red_cards",
     "fouls", "throw_ins", "offsides", "goalkeeper_saves", "player_props"] };
@@ -116,6 +119,9 @@ for (const fixture of candidates) {
   const sourceUrls = [...new Set([...homeRows, ...awayRows].map(row => row.source_url || row.url))];
   const sample = Math.min(homeRows.length, awayRows.length);
   const sourceDomains = [...new Set(sourceUrls.map(url => { try { return new URL(url).hostname.toLowerCase().replace(/^www\\./, ""); } catch { return null; } }).filter(Boolean))];
+  const archivedH2H = archivedHeadToHead[archivePairKey(fixture.home, fixture.away)];
+  const h2hMatches = (fixture.head_to_head?.matches?.length ? fixture.head_to_head.matches : archivedH2H?.matches || [])
+    .filter(item => Date.parse(item.date || "") < kickoff).slice(0, 5);
   predictions.push({
     match_id: String(fixture.id), sport: "football", competition: fixture.competition || null,
     kickoff: fixture.date, home: fixture.home, away: fixture.away,
@@ -125,10 +131,10 @@ for (const fixture of candidates) {
       contextual_evidence_not_used_for_probabilities: ["verified_head_to_head"] },
     contextual_evidence: {
       head_to_head: {
-        sample_size: (fixture.head_to_head?.matches || []).length,
+        sample_size: h2hMatches.length,
         home_team_record: fixture.head_to_head?.home_team_record || null,
-        matches: (fixture.head_to_head?.matches || []).slice(0, 5),
-        status: fixture.head_to_head?.status || "not_found",
+        matches: h2hMatches,
+        status: h2hMatches.length ? "verified_archived_history" : (fixture.head_to_head?.status || "not_found"),
         influence_on_probabilities: false
       }
     },
