@@ -300,7 +300,7 @@ th,td{padding:7px 5px!important;overflow-wrap:anywhere}
 <div class="notice">Les analyses sont informatives et ne garantissent aucun résultat. Les statistiques ne sont affichées que si elles sont fournies par une source vérifiable. Les cotes et promotions des bookmakers sont exclues des calculs.</div>
 <footer>EXPERT COUPON · Horaires Africa/Algiers · Données manquantes = aucune prédiction générée.<br><a href="./archive.html" style="color:var(--green)">Consulter les archives des rencontres</a><br></footer>
 </main>
-<dialog id="modal"><button class="details close" id="close">✕ Fermer</button><div class="analysishead"><span class="eyebrow">DOSSIER MATCH</span><span class="statepill" id="analysisState">Diagnostic en cours</span></div><h3 id="modalTitle">Analyse de la rencontre</h3><p id="modalSub" class="hint"></p><div class="detailgrid" id="detailgrid"></div><section class="predictionbox"><h4>1. Pronostic statistique du match</h4><div id="predictionPanel"></div></section><section class="predictionbox"><h4>2. Diagnostic rapide</h4><div id="diagnostic" class="analysisnote"></div></section><section class="predictionbox"><h4>3. Marchés à examiner en priorité</h4><p class="hint">Ordre de vérification, pas une recommandation automatique. Un marché ne sera retenu qu’avec des statistiques récentes et concordantes.</p><div id="marketChoice"></div><div id="marketlist" class="marketlist"></div></section><section class="predictionbox"><h4>4. Forme récente et statistiques des équipes</h4><p class="hint">Résultats récents et confrontations issus des données vérifiées déjà collectées.</p><div id="liveAnalysis" class="analysisnote">Chargement des données sportives…</div></section><section class="predictionbox" id="localAiBox"><h4>5. Analyse complémentaire par IA locale</h4><p class="hint">Cette demande est envoyée directement à Ollama sur ce téléphone, sans passer par Supabase. Elle ne remplace pas les données vérifiées et ne consulte pas les cotes bookmakers.</p><button type="button" class="primary" id="askLocalAi">Demander une analyse à l’IA locale</button><p class="hint" id="localAiStatus" aria-live="polite">IA locale en attente.</p><pre id="localAiResult" style="white-space:pre-wrap;overflow-wrap:anywhere;font:inherit;margin:8px 0 0"></pre></section><section class="predictionbox"><h4>6. Sources et avis externes</h4><p class="hint">Ouvrir les sources pour comparer les analyses. Une prédiction éditoriale reste un avis, pas une donnée officielle.</p><div id="sourcegroups"></div></section><p class="hint">Règle Expert Coupon : si les preuves sont insuffisantes ou contradictoires, la meilleure décision est de ne pas sélectionner ce match. Les cotes et promotions ne servent jamais au diagnostic.</p></dialog>
+<dialog id="modal"><button class="details close" id="close">✕ Fermer</button><div class="analysishead"><span class="eyebrow">DOSSIER MATCH</span><span class="statepill" id="analysisState">Diagnostic en cours</span></div><h3 id="modalTitle">Analyse de la rencontre</h3><p id="modalSub" class="hint"></p><div class="detailgrid" id="detailgrid"></div><section class="predictionbox"><h4>1. Pronostic statistique du match</h4><div id="predictionPanel"></div></section><section class="predictionbox"><h4>2. Diagnostic rapide</h4><div id="diagnostic" class="analysisnote"></div></section><section class="predictionbox"><h4>3. Marchés à examiner en priorité</h4><p class="hint">Ordre de vérification, pas une recommandation automatique. Un marché ne sera retenu qu’avec des statistiques récentes et concordantes.</p><div id="marketChoice"></div><div id="marketlist" class="marketlist"></div></section><section class="predictionbox"><h4>4. Forme récente et statistiques des équipes</h4><p class="hint">Résultats récents et confrontations issus des données vérifiées déjà collectées.</p><div id="liveAnalysis" class="analysisnote">Chargement des données sportives…</div></section><section class="predictionbox" id="localAiBox"><h4>5. Analyse complémentaire par IA locale</h4><p class="hint">Cette demande passe par le relais Termux de ce téléphone, puis par Ollama local. Le mot de passe reste saisi dans cette page et n’est pas enregistré dans le dépôt.</p><label for="localAiSecret" class="hint" style="display:block;margin:8px 0 5px">Mot de passe du relais (RELAY_SECRET)</label><input id="localAiSecret" type="password" autocomplete="off" placeholder="Mot de passe configuré dans Termux" style="width:100%;box-sizing:border-box;padding:11px;border:1px solid var(--line);border-radius:9px;background:#071426;color:var(--text);margin-bottom:9px"><button type="button" class="primary" id="askLocalAi">Demander une analyse à l’IA locale</button><p class="hint" id="localAiStatus" aria-live="polite">IA locale en attente.</p><pre id="localAiResult" style="white-space:pre-wrap;overflow-wrap:anywhere;font:inherit;margin:8px 0 0"></pre></section><section class="predictionbox"><h4>6. Sources et avis externes</h4><p class="hint">Ouvrir les sources pour comparer les analyses. Une prédiction éditoriale reste un avis, pas une donnée officielle.</p><div id="sourcegroups"></div></section><p class="hint">Règle Expert Coupon : si les preuves sont insuffisantes ou contradictoires, la meilleure décision est de ne pas sélectionner ce match. Les cotes et promotions ne servent jamais au diagnostic.</p></dialog>
 <script>
 (()=>{'use strict';
 const API='./data/matches.json';let all=[],sport='all',status='all',selectedDay='all',searchQuery='';let simulationByMatch=new Map();
@@ -572,7 +572,46 @@ async function requestLocalAi(match){
    source_records:Array.isArray(match.source_records)?match.source_records:[]
   }
  };
- const ollamaBase='http://127.0.0.1:11434';
+ const secret=$('localAiSecret')?.value?.trim()||'';
+ if(!secret){
+  state.textContent='Mot de passe du relais requis.';
+  output.textContent='Saisis le mot de passe RELAY_SECRET configuré dans Termux, puis relance l’analyse.';
+  localAiBusy=false;button.disabled=false;return;
+ }
+ const controller=new AbortController();
+ const timeout=setTimeout(()=>controller.abort(),10*60*1000);
+ try{
+  const compactMatch={...payload.match};
+  if(Array.isArray(compactMatch.recent_results)){
+   compactMatch.recent_results=compactMatch.recent_results.map(team=>({...team,results:(team.results||[]).slice(0,5)}));
+  }
+  if(Array.isArray(compactMatch.source_records))compactMatch.source_records=compactMatch.source_records.slice(0,4);
+  const matchText=JSON.stringify(compactMatch);
+  if(matchText.length>10000)throw new Error('Dossier trop volumineux pour le relais local. Réduis les données du match ou réessaie.');
+  state.textContent='Connexion au relais Termux sur ce téléphone…';
+  const response=await fetch('http://127.0.0.1:5000/analyze',{
+   method:'POST',
+   headers:{
+    'Content-Type':'application/json',
+    'X-Relay-Secret':secret
+   },
+   signal:controller.signal,
+   body:JSON.stringify({match:matchText})
+  });
+  const data=await response.json().catch(()=>({}));
+  if(!response.ok)throw new Error(data.error||('Erreur du relais HTTP '+response.status+'.'));
+  if(!data.success||!data.analysis)throw new Error('Le relais a répondu sans contenu d’analyse.');
+  output.textContent=data.analysis;
+  state.textContent='Analyse reçue du relais Termux · modèle '+(data.model||'local')+'.';
+ }catch(error){
+  state.textContent='Connexion au relais Termux impossible.';
+  if(error?.name==='AbortError')output.textContent='Délai dépassé pendant l’analyse. Vérifie que Termux, le relais et Ollama restent actifs.';
+  else if(error instanceof TypeError)output.textContent='Le navigateur ne peut pas joindre http://127.0.0.1:5000. Vérifie que le relais Termux est lancé et que le navigateur autorise la connexion locale depuis le site HTTPS. Détail : '+error.message;
+  else output.textContent=error instanceof Error?error.message:String(error);
+ }finally{
+  clearTimeout(timeout);
+  localAiBusy=false;button.disabled=false;
+ }
  const controller=new AbortController();
  const timeout=setTimeout(()=>controller.abort(),10*60*1000);
  try{
