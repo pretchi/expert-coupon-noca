@@ -311,3 +311,15 @@ L'audit du dépôt a montré que plusieurs anciennes notes mentionnaient des scr
 - **Schéma réellement consommé :** profils `teams[*].last_results`, avec sport, date, équipe, adversaire, score pour/contre, résultat, source_url et verified_at ; confrontations dans `head_to_head`.
 - **Important :** le simulateur doit lire `data/archive-research.json`, jamais `data/archive-intelligence.json` ni un ancien fichier `archive-study.json`. Les chemins obsolètes ne doivent pas revenir dans le workflow.
 - **Validation en cours :** vérifier la syntaxe Node, les chemins de fichiers du workflow, puis l'exécution réelle et la génération du rapport avant de déclarer le jalon validé.
+
+
+### Session — 25 décembre 2026 — Mémoire historique strictement interne
+
+- **Demande propriétaire :** la Banque de données et les Archives doivent rester internes ; un agent doit étudier les archives en continu pour permettre leur réutilisation ultérieure lorsque les spécialistes ou le simulateur en ont besoin.
+- **Organisation conservée :** les pages Banque de données et Archives ne font pas partie de la navigation publique. Le workflow Pages assemble uniquement Accueil, À venir, En direct, Analyses, Pilotage et IA locale, avec les seuls JSON nécessaires à leur affichage.
+- **Agent actif unique :** `archive-research-agent`, via `scripts/archive-research-agent.mjs`. Son index de recherche interne est `data/archive-research.json`.
+- **Réutilisation :** `scripts/build-knowledge-base.mjs` intègre les résultats vérifiés dans `data/match-knowledge.json`; `scripts/simulate-matches.mjs` lit aussi directement `data/archive-research.json`, avec contrôle de fraîcheur, provenance et date antérieure au coup d'envoi.
+- **Coordination :** `scripts/brain-director.mjs` suit la fraîcheur de la mémoire historique et signale au coordinateur si l'étude n'est pas récente ou si aucune donnée exploitable n'est présente.
+- **Contrôles de code :** compilation syntaxique réussie pour l'agent d'archives, la banque de connaissances, le simulateur, le coordinateur et le validateur ; aucun identifiant d'agent dupliqué ; une seule exécution de l'agent de recherche historique dans le workflow.
+- **Confidentialité :** l'artefact Pages exclut les données internes. Le dépôt GitHub reste public ; cela ne rend pas les fichiers committés confidentiels. Une confidentialité réelle exige un dépôt privé ou un stockage privé authentifié.
+- **À vérifier :** le cycle GitHub Actions déclenché par les dernières modifications est en file d'attente ; confirmer son succès et vérifier que les fichiers `data/archive-research.json` et `data/match-knowledge.json` sont régénérés. Le test mobile reste à faire.
