@@ -1,11 +1,11 @@
 {
   "schema_version": 1,
   "agent_id": "archive-research-agent",
-  "generated_at": "2026-12-25T18:59:22.315Z",
+  "generated_at": "2026-12-25T19:01:48.776Z",
   "execution_mode": "deterministic_archive_coverage_and_prediction_audit_not_autonomous_llm",
   "archive_consistency": {
-    "index_generated_at": "2026-12-25T18:59:18.528Z",
-    "research_generated_at": "2026-12-25T18:59:18.683Z",
+    "index_generated_at": "2026-12-25T19:01:43.920Z",
+    "research_generated_at": "2026-12-25T19:01:44.172Z",
     "total_in_index": 3923,
     "total_years": 3,
     "years": [
@@ -57,10 +57,10 @@
     ]
   },
   "external_reference_catalogue": {
-    "generated_at": "2026-12-25T18:59:18.976Z",
+    "generated_at": "2026-12-25T19:01:44.650Z",
     "policy": "Références historiques externes séparées de l'archive canonique. Elles ne deviennent pas des résultats de club ni des scores finaux vérifiés sans contrôle d'identité, de date et de source.",
     "team_result_records": 20372,
-    "scored_team_result_records": 20372,
+    "verified_team_result_records": 20372,
     "external_team_profiles": 927,
     "team_results_source_file": "data/external-sports-knowledge.json",
     "sports": {
@@ -138,16 +138,20 @@
       }
     },
     "cricket": {
-      "verified_reference_matches": 0,
-      "sources": [],
-      "licenses": []
+      "verified_reference_matches": 60,
+      "sources": [
+        "Cricsheet"
+      ],
+      "licenses": [
+        "ODbL-1.0"
+      ]
     },
     "american_football_player_statistics": {
       "rows": 19400,
       "source": "nflverse",
       "url": "https://github.com/nflverse/nflverse-data/releases/download/stats_player/stats_player_week_2025.csv.gz",
       "license": "CC-BY-4.0",
-      "retrieved_at": "2026-12-25T18:59:18.976Z",
+      "retrieved_at": "2026-12-25T19:01:44.650Z",
       "scope": "weekly player statistics, game keyed"
     },
     "source_catalogue": {
@@ -157,7 +161,7 @@
         "url": "https://elocross.com/soccer/matches.csv",
         "license": "CC0-1.0",
         "scope": "national teams only",
-        "retrieved_at": "2026-12-25T18:59:18.976Z"
+        "retrieved_at": "2026-12-25T19:01:44.650Z"
       },
       "elocross-rugby": {
         "status": "collected",
@@ -165,7 +169,7 @@
         "url": "https://elocross.com/rugby/matches.csv",
         "license": "CC-BY-SA-4.0",
         "scope": "national teams only",
-        "retrieved_at": "2026-12-25T18:59:18.976Z"
+        "retrieved_at": "2026-12-25T19:01:44.650Z"
       },
       "elocross-basketball": {
         "status": "collected",
@@ -173,7 +177,7 @@
         "url": "https://elocross.com/basketball/matches.csv",
         "license": "CC-BY-SA-4.0",
         "scope": "national teams only",
-        "retrieved_at": "2026-12-25T18:59:18.976Z"
+        "retrieved_at": "2026-12-25T19:01:44.650Z"
       },
       "elocross-volleyball": {
         "status": "collected",
@@ -181,7 +185,7 @@
         "url": "https://elocross.com/volleyball/matches.csv",
         "license": "CC-BY-SA-4.0",
         "scope": "national teams only",
-        "retrieved_at": "2026-12-25T18:59:18.976Z"
+        "retrieved_at": "2026-12-25T19:01:44.650Z"
       },
       "elocross-handball": {
         "status": "collected",
@@ -189,7 +193,7 @@
         "url": "https://elocross.com/handball/matches.csv",
         "license": "CC-BY-SA-4.0",
         "scope": "national teams only",
-        "retrieved_at": "2026-12-25T18:59:18.976Z"
+        "retrieved_at": "2026-12-25T19:01:44.650Z"
       },
       "elocross-cricket": {
         "status": "collected",
@@ -197,12 +201,15 @@
         "url": "https://elocross.com/cricket/matches.csv",
         "license": "CC-BY-SA-4.0",
         "scope": "national teams only",
-        "retrieved_at": "2026-12-25T18:59:18.976Z"
+        "retrieved_at": "2026-12-25T19:01:44.650Z"
       },
       "cricsheet": {
-        "status": "error",
-        "error": "Error: Command failed: unzip -oq /tmp/expert-coupon-cricsheet-OsZQYe/recent.zip -d /tmp/expert-coupon-cricsheet-OsZQYe/json\n[/tmp/expert-coupon-cricsheet-OsZQYe/recent.zip]\n  End-of-central-directory signature not found.  Either this file is not\n  a zipfile, or it constitutes one disk of a multi-part archive.  In the\n  latter case the central directory and zipfile comment will be found on\n  the last disk(s) of this archive.\nunzip:  cannot find zipfile directory in one of /tmp/expert-coupon-cricsheet-OsZQYe/recent.zip or\n        /tmp/expert-coupon-cricsheet-OsZQYe/recent.zip.zip, and cannot find /tmp/expert-coupon-cricsheet-OsZQYe/recent.zip.ZIP, period.\n",
-        "retrieved_at": "2026-12-25T18:59:18.976Z"
+        "status": "collected",
+        "matches": 60,
+        "url": "https://cricsheet.org/downloads/recently_played_7_json.zip",
+        "license": "ODbL-1.0",
+        "scope": "recently played matches; ball-by-ball summaries",
+        "retrieved_at": "2026-12-25T19:01:44.650Z"
       },
       "nflverse": {
         "status": "collected",
@@ -210,7 +217,7 @@
         "url": "https://github.com/nflverse/nflverse-data/releases/download/stats_player/stats_player_week_2025.csv.gz",
         "license": "CC-BY-4.0",
         "scope": "weekly player statistics, game keyed",
-        "retrieved_at": "2026-12-25T18:59:18.976Z"
+        "retrieved_at": "2026-12-25T19:01:44.650Z"
       }
     }
   },
@@ -228,7 +235,7 @@
     "accuracy_percent": null,
     "mean_brier_score_1x2": null,
     "mean_log_loss": null,
-    "last_reconciliation_at": "2026-12-25T18:58:36.754Z",
+    "last_reconciliation_at": "2026-12-25T18:59:27.007Z",
     "note": "Aucune prédiction réglée à ce cycle; aucune performance ne peut être revendiquée."
   },
   "findings": [
