@@ -7,7 +7,7 @@ const read = async (path, fallback) => {
 const index = await read("data/archive/index.json", { generated_at: null, total_archived: 0, years: [] });
 const now = new Date().toISOString();
 const normalize = value => String(value || "").normalize("NFKD").toLowerCase()
-  .replace(/[\\u0300-\\u036f]/g, "").replace(/[^a-z0-9]+/g, " ").trim();
+  .replace(/[\u0300-\u036f]/g, "").replace(/[^a-z0-9]+/g, " ").trim();
 const teams = {};
 const headToHead = {};
 const competitions = {};
@@ -23,7 +23,7 @@ const quality = {
 };
 const number = value => {
   if (typeof value === "number" && Number.isFinite(value) && value >= 0) return value;
-  if (typeof value === "string" && /^\\d+(?:\\.\\d+)?$/.test(value.trim())) return Number(value);
+  if (typeof value === "string" && /^\d+(?:\.\d+)?$/.test(value.trim())) return Number(value);
   return null;
 };
 function finalScore(match) {
@@ -83,7 +83,7 @@ function addTeamResult(teamName, opponent, match, side, score, sourceUrl, licens
     result,
     source: match.source || (match.sources || [])[0] || "unknown",
     source_url: sourceUrl,
-    verified_at: match.verified_at || null,
+    verified_at: verifiedAt,
     license: license || null,
     halftime_goals_for: side === "home" ? score.halftime_home : score.halftime_away,
     halftime_goals_against: side === "home" ? score.halftime_away : score.halftime_home
@@ -95,9 +95,13 @@ for (const yearInfo of (index.years || [])) {
   for (const match of (Array.isArray(data.matches) ? data.matches : [])) {
     quality.archive_records_read++;
     if (match.archive_status !== "finished" || match.status !== "finished") continue;
-    const sourceRecord = (match.source_records || []).find(item => /^https?:\\/\\//i.test(item?.source_url || ""));
-    const sourceUrl = match.source_url || sourceRecord?.source_url || "";
-    if (!sourceUrl || !/^https?:\\/\\//i.test(sourceUrl) || !Number.isFinite(Date.parse(match.date || ""))) {
+    const sourceRecord = (match.source_records || []).find(item =>
+      /^https?:\/\//i.test(item?.source_url || "") && Number.isFinite(Date.parse(item?.verified_at || "")));
+    const directSourceValid = /^https?:\/\//i.test(match.source_url || "") &&
+      Number.isFinite(Date.parse(match.verified_at || ""));
+    const sourceUrl = sourceRecord?.source_url || (directSourceValid ? match.source_url : "");
+    const verifiedAt = sourceRecord?.verified_at || (directSourceValid ? match.verified_at : null);
+    if (!sourceUrl || !verifiedAt || !Number.isFinite(Date.parse(match.date || ""))) {
       quality.skipped_without_source_or_date++;
       continue;
     }
