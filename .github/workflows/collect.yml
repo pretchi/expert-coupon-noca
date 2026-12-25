@@ -1,6 +1,11 @@
 name: Collect sports fixtures
 
 on:
+  push:
+    branches: [main]
+    paths:
+      - "scripts/collect-external-sports-data.mjs"
+      - ".github/workflows/collect.yml"
   schedule:
     - cron: "17 */4 * * *"
   workflow_dispatch:
