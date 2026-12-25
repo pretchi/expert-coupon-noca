@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "audited_at": "2026-12-25T19:59:28.561Z",
+  "audited_at": "2026-12-25T20:00:57.580Z",
   "purpose": "One-sample internal validation only; no odds, no prediction inputs, no public publication.",
   "provider": "ESPN public event summary",
   "status": "sample_received_with_statistics",
@@ -8,14 +8,14 @@
   "sample": {
     "sport": "football",
     "slug": "sco.1",
-    "event_id": "401878313",
-    "match_id": "espn-401878300",
-    "upcoming_match": "Falkirk - Dundee United",
-    "historical_team": "Dundee United",
-    "historical_opponent": "St Mirren",
+    "event_id": "401878317",
+    "match_id": "espn-401878299",
+    "upcoming_match": "Heart of Midlothian - Hibernian",
+    "historical_team": "Hibernian",
+    "historical_opponent": "Rangers",
     "historical_competition": "Scottish Premiership",
-    "historical_date": "2026-12-12T15:00:00.000Z",
-    "source_url": "https://site.api.espn.com/apis/site/v2/sports/soccer/sco.1/summary?event=401878313"
+    "historical_date": "2026-12-07T20:00:00.000Z",
+    "source_url": "https://site.api.espn.com/apis/site/v2/sports/soccer/sco.1/summary?event=401878317"
   },
   "available_team_statistics": [
     "accuratePasses",
@@ -42,9 +42,66 @@
     "wonCorners",
     "yellowCards"
   ],
-  "available_player_statistics": [],
+  "available_player_statistics": [
+    "accuratePasses",
+    "defensiveInterventions",
+    "effectiveTackles",
+    "goalsConceded",
+    "saves",
+    "shotsOnGoalAgainst",
+    "shotsOnTarget",
+    "totalGoals",
+    "totalPasses",
+    "totalShots"
+  ],
   "notes": [],
   "player_group_shapes": [],
+  "leader_group_count": 2,
+  "leader_player_count": 8,
+  "leader_group_shapes": [
+    {
+      "team": "Hibernian",
+      "categories": [
+        {
+          "name": "Total Shots",
+          "leaders": 1
+        },
+        {
+          "name": "Accurate Passes",
+          "leaders": 1
+        },
+        {
+          "name": "Defensive Interventions",
+          "leaders": 1
+        },
+        {
+          "name": "Saves",
+          "leaders": 1
+        }
+      ]
+    },
+    {
+      "team": "Rangers",
+      "categories": [
+        {
+          "name": "Total Shots",
+          "leaders": 1
+        },
+        {
+          "name": "Accurate Passes",
+          "leaders": 1
+        },
+        {
+          "name": "Defensive Interventions",
+          "leaders": 1
+        },
+        {
+          "name": "Saves",
+          "leaders": 1
+        }
+      ]
+    }
+  ],
   "payload_sections": [
     "boxscore",
     "broadcasts",

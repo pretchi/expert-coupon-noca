@@ -1,16 +1,16 @@
 {
-  "generated_at": "2026-12-25T19:59:40.565Z",
+  "generated_at": "2026-12-25T20:01:10.856Z",
   "execution_mode": "deterministic_lightweight_audits_not_autonomous_llm",
   "summary": {
     "matches_reviewed": 2987,
     "source_observations_added": 3201,
     "source_observations_total": 12000,
-    "anomalies_detected": 0,
+    "anomalies_detected": 1,
     "missing_sports": [],
     "top_source": "OpenLigaDB",
     "top_source_share_percent": 52.3,
     "archive_total": 3923,
-    "archive_generated_at": "2026-12-25T19:59:32.013Z",
+    "archive_generated_at": "2026-12-25T20:01:02.111Z",
     "archive_verified_results": 3173
   },
   "agents": [
@@ -22,7 +22,7 @@
     {
       "id": "fixture-sanity-agent",
       "status": "completed",
-      "anomalies": 0
+      "anomalies": 1
     },
     {
       "id": "coverage-agent",
@@ -34,14 +34,14 @@
       "id": "archive-watch-agent",
       "status": "completed",
       "archive_total": 3923,
-      "generated_at": "2026-12-25T19:59:32.013Z"
+      "generated_at": "2026-12-25T20:01:02.111Z"
     },
     {
       "id": "archive-research-agent",
       "status": "completed",
       "verified_finished": 3173,
       "rejected_unconfirmed": 701,
-      "generated_at": "2026-12-25T19:59:32.255Z"
+      "generated_at": "2026-12-25T20:01:02.362Z"
     }
   ],
   "source_counts": {
@@ -90,5 +90,13 @@
     "Fußball-Regionalliga Nord": 117,
     "DFB-Pokal Frauen 2026/2027": 4
   },
-  "anomalies": []
+  "anomalies": [
+    {
+      "match_id": "2654286",
+      "type": "past_unconfirmed_status",
+      "severity": "review",
+      "age_hours": 6,
+      "note": "Le coup d'envoi est passé; le résultat reste non confirmé et la rencontre n'est pas présentée comme à venir."
+    }
+  ]
 }
