@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-25T06:20:09.573Z",
+  "generated_at": "2026-12-25T15:49:58.628Z",
   "timezone": "Africa/Algiers",
   "overall_status": "attention_required",
   "automation": {
@@ -16,27 +16,27 @@
     "api_policy": "APIs facultatives uniquement avec quota gratuit confirmé; aucune facturation autorisée."
   },
   "metrics": {
-    "matches_active": 2815,
-    "matches_reviewed": 2815,
-    "archived_matches": 3927,
+    "matches_active": 2908,
+    "matches_reviewed": 2908,
+    "archived_matches": 3933,
     "source_observations": 12000,
-    "source_observations_added_last_cycle": 3030,
-    "anomalies_detected": 3,
+    "source_observations_added_last_cycle": 3123,
+    "anomalies_detected": 5,
     "missing_sports": [
       "tennis"
     ],
     "sport_counts": {
-      "cricket": 10,
-      "football": 2305,
-      "basketball": 500
+      "cricket": 6,
+      "football": 2389,
+      "basketball": 513
     },
     "active_sources": 5,
     "candidate_sources": 14,
     "discovered_sources_pending_review": 3,
     "top_source": "OpenLigaDB",
-    "top_source_share_percent": 55.5,
-    "priority_fixtures": 371,
-    "queued_deep_review_tasks": 1304,
+    "top_source_share_percent": 53.7,
+    "priority_fixtures": 381,
+    "queued_deep_review_tasks": 1312,
     "api_sources_total": 6,
     "api_sources_blocked": 0,
     "api_sources_waiting_for_quota": 3
@@ -47,7 +47,7 @@
       "name": "TheSportsDB",
       "state": "completed",
       "requests_made": 4,
-      "last_activity": "2026-12-25T06:16:38.723Z",
+      "last_activity": "2026-12-25T15:47:11.178Z",
       "blocked_until_manual_review": false
     },
     {
@@ -55,7 +55,7 @@
       "name": "OpenLigaDB",
       "state": "completed",
       "requests_made": 13,
-      "last_activity": "2026-12-25T06:18:25.679Z",
+      "last_activity": "2026-12-25T15:48:53.536Z",
       "blocked_until_manual_review": false
     },
     {
@@ -63,7 +63,7 @@
       "name": "Tavily",
       "state": "waiting_for_free_quota_confirmation",
       "requests_made": 0,
-      "last_activity": "2026-12-25T06:18:45.075Z",
+      "last_activity": "2026-12-25T15:49:16.921Z",
       "blocked_until_manual_review": false
     },
     {
@@ -71,7 +71,7 @@
       "name": "Live Tennis API",
       "state": "not_configured",
       "requests_made": 0,
-      "last_activity": "2026-12-25T06:18:45.178Z",
+      "last_activity": "2026-12-25T15:49:17.014Z",
       "blocked_until_manual_review": false
     },
     {
@@ -92,11 +92,11 @@
     }
   ],
   "freshness": {
-    "matches_generated_at": "2026-12-25T06:19:23.807Z",
+    "matches_generated_at": "2026-12-25T15:49:39.918Z",
     "matches_age_hours": 0,
-    "health_generated_at": "2026-12-25T06:20:07.957Z",
+    "health_generated_at": "2026-12-25T15:49:57.473Z",
     "health_age_hours": 0,
-    "calendar_generated_at": "2026-12-25T06:20:08.684Z",
+    "calendar_generated_at": "2026-12-25T15:49:58.045Z",
     "calendar_age_hours": 0
   },
   "missions": {
@@ -215,7 +215,7 @@
       "severity": "high",
       "code": "data_anomalies",
       "title": "Anomalies à vérifier",
-      "detail": "3 anomalie(s) détectée(s)."
+      "detail": "5 anomalie(s) détectée(s)."
     },
     {
       "severity": "normal",

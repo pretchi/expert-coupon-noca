@@ -1,29 +1,29 @@
 {
-  "generated_at": "2026-12-25T06:20:07.957Z",
+  "generated_at": "2026-12-25T15:49:57.473Z",
   "execution_mode": "deterministic_lightweight_audits_not_autonomous_llm",
   "summary": {
-    "matches_reviewed": 2815,
-    "source_observations_added": 3030,
+    "matches_reviewed": 2908,
+    "source_observations_added": 3123,
     "source_observations_total": 12000,
-    "anomalies_detected": 3,
+    "anomalies_detected": 5,
     "missing_sports": [
       "tennis"
     ],
     "top_source": "OpenLigaDB",
-    "top_source_share_percent": 55.5,
-    "archive_total": 3927,
-    "archive_generated_at": "2026-12-25T06:20:07.194Z"
+    "top_source_share_percent": 53.7,
+    "archive_total": 3933,
+    "archive_generated_at": "2026-12-25T15:49:56.739Z"
   },
   "agents": [
     {
       "id": "source-provenance-agent",
       "status": "completed",
-      "items_added": 3030
+      "items_added": 3123
     },
     {
       "id": "fixture-sanity-agent",
       "status": "completed",
-      "anomalies": 3
+      "anomalies": 5
     },
     {
       "id": "coverage-agent",
@@ -36,46 +36,46 @@
     {
       "id": "archive-watch-agent",
       "status": "completed",
-      "archive_total": 3927,
-      "generated_at": "2026-12-25T06:20:07.194Z"
+      "archive_total": 3933,
+      "generated_at": "2026-12-25T15:49:56.739Z"
     }
   ],
   "source_counts": {
-    "ESPN": 1281,
+    "ESPN": 1374,
     "TheSportsDB": 13,
     "MediaFootDZ": 5,
     "Algerie-foot.com": 5,
     "OpenLigaDB": 1563
   },
   "sport_counts": {
-    "cricket": 10,
-    "football": 2305,
-    "basketball": 500
+    "cricket": 6,
+    "football": 2389,
+    "basketball": 513
   },
   "competition_counts": {
-    "National T20 Cup Silver League 2026/27": 5,
-    "BCB D3 Trophy T20 2026/27": 2,
-    "Sri Lanka tour of India 2026/27": 1,
-    "Indian Street Premier League": 1,
     "Uzbekistan in Thailand T20I Series 2026/27": 1,
+    "National T20 Cup Silver League 2026/27": 2,
+    "BCB D3 Trophy T20 2026/27": 1,
     "Algerian League 2": 1,
-    "NBA": 89,
+    "NBA": 102,
     "Algerian Ligue 1": 5,
-    "English Premier League": 55,
+    "New Zealand tour of Australia 2026/27": 1,
+    "Big Bash League": 1,
+    "English Premier League": 57,
     "English Championship": 97,
-    "Belgian Pro League": 45,
-    "Scottish Premiership": 50,
+    "Belgian Pro League": 53,
     "Premier League 2026/2027": 208,
+    "Scottish Premiership": 62,
     "Portuguese Primeira Liga": 62,
     "NCAA Men's Basketball": 411,
-    "Saudi Pro League": 48,
+    "Saudi Pro League": 66,
     "Italian Serie A": 60,
-    "Spanish La Liga": 108,
-    "French Ligue 1": 44,
+    "Spanish La Liga": 128,
+    "French Ligue 1": 61,
     "Dutch Eredivisie": 54,
     "Eredivisie 2026/2027": 139,
-    "German Bundesliga": 40,
     "1. Fußball-Bundesliga 2026/2027": 170,
+    "German Bundesliga": 47,
     "Liga MX": 46,
     "Turkish Süper Lig": 63,
     "1. Frauen Fußballbundesliga 2026/2027": 91,
@@ -94,14 +94,22 @@
   },
   "anomalies": [
     {
-      "match_id": "espn-cricket-1568159",
-      "type": "generic_team_name",
+      "match_id": "espn-cricket-1568026",
+      "type": "past_upcoming_status",
       "severity": "review",
-      "teams": [
-        "Acme",
-        "Citizens Bank"
-      ],
-      "note": "Vérifier la source officielle; aucune correction automatique."
+      "age_hours": 9.3
+    },
+    {
+      "match_id": "espn-cricket-1567256",
+      "type": "past_upcoming_status",
+      "severity": "review",
+      "age_hours": 9.3
+    },
+    {
+      "match_id": "espn-cricket-1567255",
+      "type": "past_upcoming_status",
+      "severity": "review",
+      "age_hours": 9.3
     },
     {
       "match_id": "espn-basketball-401940318",
