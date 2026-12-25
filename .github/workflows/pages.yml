@@ -7,6 +7,7 @@ on:
       - "*.html"
       - "scripts/validate-site.mjs"
       - "scripts/build-public-match-details.mjs"
+      - "scripts/calendar-organizer.mjs"
       - "data/system-status.json"
       - "data/espn-event-statistics-summary.json"
       - "data/agent-execution-errors.json"
@@ -44,6 +45,8 @@ jobs:
         uses: actions/configure-pages@v5
       - name: Validate inline JavaScript
         run: node scripts/validate-site.mjs
+      - name: Rebuild compact calendar for the public site
+        run: node scripts/calendar-organizer.mjs
       - name: Assemble public site without internal archive and database stores
         run: |
           set -euo pipefail
