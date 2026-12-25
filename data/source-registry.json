@@ -473,7 +473,7 @@
         "cricket",
         "tennis"
       ],
-      "status": "candidate_derived_enrichment_only",
+      "status": "candidate_permission_and_api_terms_pending",
       "mode": "public_api_no_key",
       "api_key_required": false,
       "free_tier": {
@@ -482,8 +482,8 @@
         "cache_seconds": 60
       },
       "attribution": "A visible clickable SportScore link is required on every page/surface rendering its data.",
-      "condition": "Terms permit caching and derived dashboards/analytics, but prohibit mirroring/rehosting raw API responses as a competing data feed and bulk redistribution. Use only for secondary verification or derived indicators; never ingest raw response bodies into data/matches.json. Exclude odds fields entirely.",
-      "admission": "Candidate only: validate one response per supported sport and implement the visible attribution before any use. Not an active calendar collector."
+      "condition": "Developer documentation advertises a free API with attribution, but the general terms restrict automated requests, scraping, rehosting and public redistribution. Do not automate or cache responses until API-specific reuse permission is confirmed in writing. Exclude odds fields.",
+      "admission": "Not approved for ingestion. Require explicit confirmation that API access terms permit automated derived use on this public site, then validate attribution and one response per sport."
     },
     {
       "id": "jolpica-f1-api",
@@ -620,7 +620,7 @@
         "cricket",
         "tennis"
       ],
-      "status": "candidate_derived_data_and_attribution_review",
+      "status": "candidate_permission_and_api_terms_pending",
       "mode": "candidate_only_not_collected",
       "api_key_required": false,
       "free_tier": {
@@ -636,7 +636,8 @@
       },
       "allowed_use": "Terms permit caching, combining data into derived dashboards/analytics and monetized applications when attribution is displayed.",
       "restrictions": "Do not mirror/rehost raw API responses as a competing sports-data feed or redistribute bulk datasets. Use only selected normalized/derived match facts; retain source provenance and visible attribution. Do not treat as sole source of truth.",
-      "admission": "Before activation, verify a small live response for each supported sport, confirm the normalized GitHub calendar is a permitted derived use (not raw feed mirroring), add the visible attribution link to all relevant site surfaces, and validate freshness/coverage. No collector enabled yet."
+      "admission": "Not approved for ingestion. Require explicit confirmation that API access terms permit automated derived use on this public site, then validate attribution and one response per sport.",
+      "condition": "Developer documentation advertises a free API with attribution, but the general terms restrict automated requests, scraping, rehosting and public redistribution. Do not automate or cache responses until API-specific reuse permission is confirmed in writing. Exclude odds fields."
     },
     {
       "id": "api-sports-basketball-free",
@@ -699,6 +700,37 @@
       "request_policy": "Maximum 100 requests/day on lifetime-free plan. Cache responses, track quota, no retries after quota errors, no paid endpoints.",
       "publication_review": "Provider terms restrict free access to personal, non-commercial use. Do not activate on a commercial or monetized public service without a paid licence or written permission. Verify rights for any redistributed scorecard or derived dataset.",
       "admission": "Candidate only: activate only after confirming the site's non-commercial status or obtaining written permission, then test currentMatches and scorecard responses within the free quota."
+    },
+    {
+      "id": "openfootball-football-json",
+      "name": "OpenFootball football.json",
+      "domain": "github.com/openfootball/football.json",
+      "url": "https://github.com/openfootball/football.json",
+      "api": "https://raw.githubusercontent.com/openfootball/football.json/master/",
+      "documentation": "https://github.com/openfootball/football.json#readme",
+      "role": [
+        "fixtures",
+        "historical_results",
+        "matchday",
+        "team_names",
+        "date_level_cross_check"
+      ],
+      "sports": [
+        "football"
+      ],
+      "status": "candidate_free_public_domain_date_level",
+      "mode": "static_json_no_key",
+      "api_key_required": false,
+      "free_tier": {
+        "price": 0,
+        "requests_per_day": null,
+        "authentication": false
+      },
+      "data_license": "CC0-1.0 / Public Domain",
+      "update_note": "Latest season JSON is regenerated daily at 05:00 UTC; upstream Football.TXT inputs are not guaranteed to update daily.",
+      "data_limits": "Provides match date, teams, round and scores when known. Do not assume exact kickoff time, venue, live status or complete coverage.",
+      "condition": "Use only as a supplementary fixture/date/result cross-check. Preserve missing kickoff as unknown; never fabricate a time. Verify each league-season file exists and compare against an independent source before inserting a fixture.",
+      "admission": "Free and public-domain source verified. Candidate only until a small sample of current-season JSON files is fetched, parsed and compared with existing fixtures; no collector enabled yet."
     }
   ],
   "policies": {
