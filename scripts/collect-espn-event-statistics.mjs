@@ -363,6 +363,14 @@ for (const event of eventRows) {
   if (playerCount) { row.events_with_player_stats++; statisticsSummary.totals.events_with_player_stats++; }
   if (teamRows) { row.events_with_team_stats++; statisticsSummary.totals.events_with_team_stats++; }
 }
+const footballSummary = statisticsSummary.by_sport.football || { players: 0, events_with_player_stats: 0 };
+const basketballSummary = statisticsSummary.by_sport.basketball || { players: 0, events_with_player_stats: 0 };
+statisticsSummary.notes.football_player_stats =
+  "ESPN : " + footballSummary.players + " fiches joueurs sur " +
+  footballSummary.events_with_player_stats + " événements avec statistiques joueurs; historique uniquement, pas de compositions en direct.";
+statisticsSummary.notes.basketball_player_stats =
+  "ESPN : " + basketballSummary.players + " fiches joueurs sur " +
+  basketballSummary.events_with_player_stats + " événements avec statistiques joueurs; historique uniquement, pas de blessures/compositions en direct.";
 await fs.writeFile("data/espn-event-statistics-summary.json", JSON.stringify(statisticsSummary, null, 2) + "\n");
 await fs.writeFile(matchesPath, JSON.stringify({ ...input, matches,
   event_statistics_collection: cache.last_run,
