@@ -235,7 +235,7 @@ for (const match of matches) {
       basketballResults[resultKey] = {
         ...old, id: resultKey, event_id: eventId, date: item.date, sport: "basketball",
         competition: item.competition || null, retrieved_for_competition: match.competition || null,
-        team: teamName, opponent, side: item.venue || null,
+        team: teamName, team_id: match[side + "_team_id"] ? String(match[side + "_team_id"]) : null, opponent, side: item.venue || null,
         score_for: Number(pointsFor), score_against: Number(pointsAgainst), score_unit: "points",
         points_for: Number(pointsFor), points_against: Number(pointsAgainst),
         result: item.result, source: item.source || "ESPN", source_url: item.source_url,
@@ -252,8 +252,9 @@ for (const result of Object.values(basketballResults)) {
   if (!key) continue;
   const profile = basketballTeams[key] || (basketballTeams[key] = {
     id: key, name: result.team, sport: "basketball", sports: ["basketball"],
-    competitions: [], source_urls: [], last_results: []
+    team_ids: [], competitions: [], source_urls: [], last_results: []
   });
+  if (result.team_id && !profile.team_ids.includes(result.team_id)) profile.team_ids.push(result.team_id);
   if (result.competition && !profile.competitions.includes(result.competition)) profile.competitions.push(result.competition);
   if (result.source_url && !profile.source_urls.includes(result.source_url)) profile.source_urls.push(result.source_url);
   profile.last_results.push(result);
