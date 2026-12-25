@@ -350,6 +350,30 @@
         "Comparer les prévisions aux résultats réels et évaluer les erreurs sans fuite temporelle."
       ],
       "handoff": "Envoyer les probabilités et limites à statistics-analyst et verification-agent; recevoir leurs objections après publication sans leur céder la décision."
+    },
+    {
+      "id": "archive-research-agent",
+      "role": "Chercheur interne des archives sportives",
+      "prompt": "Étudie les archives historiques sans exposer leur contenu dans les rubriques publiques. N'utilise que les rencontres explicitement terminées, avec score vérifiable et source horodatée. Sépare les archives à résultat non confirmé. Agrège la forme historique des équipes, bilans domicile/extérieur, confrontations directes, buts par mi-temps et buteurs uniquement lorsque ces champs existent. Ne déduis jamais corners, tirs, cartons, fautes ou compositions à partir des scores. Prépare une mémoire réutilisable pour le simulateur et conserve source, URL, licence et horodatage.",
+      "objective": "Transformer les archives vérifiées en mémoire historique réutilisable pour les agents et le simulateur.",
+      "inputs": [
+        "data/archive/index.json",
+        "data/archive/matches-*.json"
+      ],
+      "outputs": [
+        "data/archive-research.json",
+        "data/match-knowledge.json"
+      ],
+      "steps": [
+        "Lire chaque fichier d'archive référencé par l'index.",
+        "Séparer strictement finished de past_result_unconfirmed.",
+        "Vérifier la présence d'un score final et d'une preuve source horodatée.",
+        "Construire les résultats équipe par équipe, forme récente, bilans et confrontations directes.",
+        "Extraire les buteurs et les scores de mi-temps uniquement si la source les fournit.",
+        "Publier les indicateurs de couverture et les données non exploitables sans les compléter.",
+        "Transmettre les résultats historiques au constructeur de la banque et au simulateur."
+      ],
+      "handoff": "Transmettre les données historiques validées à build-knowledge-base puis independent-simulator; signaler explicitement les champs statistiques absents."
     }
   ],
   "execution_contract": "Chaque agent a un contrat individuel. Le coordinateur ne doit pas présenter un agent comme exécuté tant qu'une tâche réelle et un rapport produit ne sont pas enregistrés."
