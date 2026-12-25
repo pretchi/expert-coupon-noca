@@ -532,7 +532,7 @@ function sourceConfirmationCount(m){
  const calendarDomains=Array.isArray(m.source_domains)?m.source_domains.length:0;
  if(calendarCount||calendarDomains)return Math.max(calendarCount,calendarDomains);
  const records=Array.isArray(m.source_records)?m.source_records:[];
- const domains=[...new Set(records.filter(record=>String(record.source||'').toLowerCase()!=='sporting events').map(record=>{
+ const domains=[...new Set(records.filter(record=>String(record.source||'').toLowerCase()!=='sporting events'&&!String(record.independence||'').includes('unverified')).map(record=>{
   try{const host=new URL(record.source_url||record.url||'').hostname.toLowerCase();const normalizedHost=host.startsWith('www.')?host.slice(4):host;return normalizedHost.includes('espn.')?'espn.com':normalizedHost;}catch{return null;}
  }).filter(Boolean))];
  return domains.length;
