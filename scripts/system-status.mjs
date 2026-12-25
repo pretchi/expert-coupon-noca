@@ -5,7 +5,7 @@ const read = async (path, fallback = {}) => {
   catch { return fallback; }
 };
 const [matchesData, board, health, registry, calendar, orders, archive, agentExecutions,
-  thesportsdbStatus, openligadbStatus, tavilyStatus, openaiStatus, grokStatus, apiFootballAudit] = await Promise.all([
+  thesportsdbStatus, openligadbStatus, tavilyStatus, openaiStatus, grokStatus, apiFootballAudit, basketballSimulationLab] = await Promise.all([
   read("data/matches.json", { matches: [] }),
   read("data/agent-board.json", { agents: [], task_queue: [], priority_queue: [] }),
   read("data/agent-health.json", { summary: {}, agents: [] }),
@@ -19,7 +19,8 @@ const [matchesData, board, health, registry, calendar, orders, archive, agentExe
   read("data/tavily-discovery-status.json", {}),
   read("data/openai-review-status.json", {}),
   read("data/grok-review-status.json", {}),
-  read("data/api-football-audit.json", {})
+  read("data/api-football-audit.json", {}),
+  read("data/basketball-simulation-lab.json", { predictions: [] })
 ]);
 const archiveResearch = await read("data/archive-research.json", { generated_at: null, coverage: {}, teams: {} });
 const [archiveStudy, archiveIntelligence] = await Promise.all([
@@ -188,7 +189,7 @@ const report = {
       external_reference_records: Number(archiveStudy.external_reference_catalogue?.team_result_records || 0),
       basketball_historical_results: Object.keys(basketballHistory.results || {}).length,
       basketball_teams_profiled: Object.keys(basketballHistory.teams || {}).length,
-      basketball_analyses_available: matches.filter(match => match.sport === "basketball" && match.basketball_analysis?.status === "available").length,
+      basketball_analyses_available: (basketballSimulationLab.predictions || []).filter(prediction => prediction.status === "available").length,
       archive_intelligence_generated_at: archiveIntelligence.generated_at || null
     },
     teams_profiled: Object.keys(archiveResearch.teams || {}).length,
