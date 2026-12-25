@@ -249,7 +249,9 @@
         "players",
         "tournament",
         "round",
-        "scheduled_start"
+        "scheduled_start",
+        "surface",
+        "draw_status"
       ],
       "sports": [
         "tennis"
@@ -263,11 +265,12 @@
         "price": 0,
         "card_required": false,
         "requests_per_day": 100,
-        "requests_per_minute": 30
+        "requests_per_minute": 30,
+        "history_calls_per_month": 20
       },
       "secret_name": "LIVE_TENNIS_API_KEY",
-      "terms_note": "Use only the free fixtures endpoint and only within its published free quota. Do not call paid history, odds, market, analysis, statistics or ranking endpoints.",
-      "admission": "Activate only after a free key is added and a real response is validated."
+      "terms_note": "Use only the free GET /fixtures endpoint for upcoming fixtures. Free allowance: 100 requests/day and 30/minute. Historical results are separately limited to 20 calls/month on the free key. Do not call history, rankings, statistics, odds, markets or model endpoints.",
+      "admission": "Remain inactive until a free key is configured and a real /fixtures response is validated."
     },
     {
       "id": "atp-official-calendar",
