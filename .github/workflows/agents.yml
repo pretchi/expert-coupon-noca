@@ -86,6 +86,8 @@ jobs:
         run: node scripts/archive-study-agent.mjs
       - name: Build the reusable sports knowledge base
         run: node scripts/build-knowledge-base.mjs
+      - name: Validate internal archive memory and retrieval links
+        run: node scripts/validate-archive-memory.mjs
       - name: Validate internal archive memory and simulator retrieval data
         run: node scripts/validate-archive-memory.mjs
       - name: Run independent sports-only match simulations using refreshed archive memory
