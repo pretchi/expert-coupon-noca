@@ -375,3 +375,18 @@ L'audit du dépôt a montré que plusieurs anciennes notes mentionnaient des scr
 - **Validation à faire :** le prochain workflow doit exécuter les deux agents d'archives, produire `data/archive-study.json` et `data/archive-intelligence.json`, réussir `validate-archive-memory.mjs`, puis transmettre la mémoire au simulateur. Le test de bout en bout n'est pas encore confirmé.
 - **Précision :** données internes au fonctionnement et hors navigation ; les fichiers JSON d'un dépôt GitHub Pages public restent consultables par URL et ne sont pas confidentiels.
 - **Prochaine action exacte :** vérifier le workflow GitHub Actions déclenché par les derniers commits, puis inspecter les compteurs réels de résultats confirmés, les profils d'équipes et les confrontations historiques. Ne jamais présenter le nombre total d'archives comme le nombre de résultats vérifiés.
+
+
+### Session complémentaire — ressources internes et raccordement des archives
+
+- **Demande confirmée :** Banque de données et Archives restent internes au moteur ; l'agent historique étudie les archives pour que les agents et le simulateur puissent réutiliser les résultats plus tard.
+- **Pages publiques :** navigation réduite à six rubriques. Les anciennes pages `database.html` et `archive.html` ont été retirées de la racine du site.
+- **Publication Pages :** le workflow crée `_site` à partir d'une liste blanche. Il copie les six pages publiques et uniquement `matches.json`, `calendar.json`, `simulation-lab.json`, `system-status.json`. Les fichiers d'archives et de mémoire détaillée restent hors de l'artefact Pages.
+- **Pilotage :** le bloc mémoire historique lit désormais le résumé public de `system-status.json`, pas les fichiers internes `archive-research.json` ou `archive-study.json`.
+- **Validation de sécurité de publication :** `scripts/validate-site.mjs` interdit les références directes des pages publiques aux fichiers/dossiers internes d'archives et de connaissances.
+- **Pipeline actif :** `archive.mjs` → `archive-research-agent.mjs` → `archive-study-agent.mjs` → `build-knowledge-base.mjs` → `validate-archive-memory.mjs` → `simulate-matches.mjs`. Un seul agent de recherche parcourt les archives ; l'étape suivante audite la couverture et prépare l'index de récupération.
+- **Raccordement simulateur :** le simulateur lit maintenant `data/archive-research.json` (et non un fichier d'index distinct) ; il exige des résultats antérieurs au coup d'envoi, sourcés et horodatés, et filtre les historiques par football.
+- **Snapshot historique disponible :** 3 923 fiches lues ; 3 222 statuts terminés explicites ; 3 173 résultats avec score et preuve retenus ; 701 statuts non confirmés exclus ; 49 scores manquants ; 408 profils d'équipes ; 2 240 paires H2H. Source observée : OpenLigaDB uniquement, football uniquement.
+- **Tests de code :** compilation syntaxique réussie des scripts actifs d'archives, de mémoire, de simulation, de coordination et du statut ; script inline du Pilotage compilé sans erreur. Le validateur Pages a été renforcé contre l'accès direct aux fichiers internes.
+- **À confirmer au prochain workflow :** la génération précédente indiquait `archive_research_used: false` malgré le rapport existant. Le code est raccordé maintenant ; attendre le nouveau cycle et contrôler `data/simulation-lab.json` pour confirmer `archive_research_used: true` et les résultats réellement consommés.
+- **Confidentialité :** les fichiers internes sont absents du site Pages publié, mais le dépôt GitHub reste public ; aucune confidentialité réelle ne peut être revendiquée avant migration vers un stockage privé.
