@@ -356,7 +356,9 @@
       "priority_order": 1,
       "integration_order": 1,
       "last_validation": "2026-12-25",
-      "validation_note": "Official pricing: €0, 12 competitions, fixtures, delayed scores, tables, 10 requests/minute. Official FAQ requires visible attribution. API terms require private credentials and restrict one application/domain. The collector is guarded at one request/day and no retry on auth/quota failures."
+      "validation_note": "Official pricing: €0, 12 competitions, fixtures, delayed scores, tables, 10 requests/minute. Official FAQ requires visible attribution. API terms require private credentials and restrict one application/domain. The collector is guarded at one request/day and no retry on auth/quota failures.",
+      "integration_decision": "integrated_waiting_for_free_api_key",
+      "integration_reason": "Daily free football fixtures/results; key and visible attribution required."
     },
     {
       "id": "api-sports-basketball-free",
@@ -389,7 +391,9 @@
       "publication_review": "Provider terms state that data availability varies by competition and is not guaranteed. Review public-site reuse and attribution for data/assets before publication; exclude paid upgrades.",
       "admission": "Candidate only: configure a free-tier key, test one low-cost league/fixtures response and one statistics response, verify the competition coverage, quota headers, terms and normalized fields before activation.",
       "priority_order": 3,
-      "integration_order": 6
+      "integration_order": 2,
+      "integration_decision": "blocked_pending_provider_account_review",
+      "integration_reason": "Do not reuse API-Sports credentials while API-Football account suspension is unresolved."
     },
     {
       "id": "statyx-free-api",
@@ -413,7 +417,9 @@
       "status": "candidate",
       "condition": "Free API key required. Terms allow use in own app and derived analysis but prohibit raw data feed/bulk redistribution and sharing keys. Activate only after a key is configured and endpoints/quotas are tested.",
       "priority_order": 4,
-      "integration_order": 7
+      "integration_order": 3,
+      "integration_decision": "defer_architecture",
+      "integration_reason": "Raw feed redistribution is restricted; current static public JSON architecture is not suitable."
     },
     {
       "id": "sportscore-free-api",
@@ -449,7 +455,9 @@
       "condition": "Developer documentation advertises a free API with attribution, but the general terms restrict automated requests, scraping, rehosting and public redistribution. Do not automate or cache responses until API-specific reuse permission is confirmed in writing. Exclude odds fields.",
       "admission": "Not approved for ingestion. Require explicit confirmation that API access terms permit automated derived use on this public site, then validate attribution and one response per sport.",
       "priority_order": 16,
-      "integration_order": 8
+      "integration_order": 16,
+      "integration_decision": "blocked_permission_review",
+      "integration_reason": "Automated requests/rehosting require explicit API-specific permission."
     },
     {
       "id": "forecast-zone-season-priors",
@@ -475,7 +483,9 @@
       "data_license": "CC-BY-4.0",
       "attribution": "Data: Forecast.Zone (forecast.zone), CC BY 4.0",
       "publication_review": "Do not use until file formats, freshness, sample sizes, calculation methodology and attribution are verified. Season-level aggregates only; never treat as match-specific stats or current form.",
-      "integration_order": 9
+      "integration_order": 6,
+      "integration_decision": "offline_methodology_review",
+      "integration_reason": "Season-level aggregates only; assess methodology and license before any public use."
     },
     {
       "id": "wyscout-public-event-dataset",
@@ -499,7 +509,9 @@
       "free": true,
       "condition": "Licence CC BY 4.0 et attribution/citation obligatoires. Environ 1 941 matchs et 3,25 millions d'événements sur les saisons 2016-2018; utile pour taxonomie, priors et backtests de méthode, pas pour la forme actuelle des équipes.",
       "priority_order": 8,
-      "integration_order": 10
+      "integration_order": 8,
+      "integration_decision": "historical_research_only",
+      "integration_reason": "Historical CC-BY dataset for offline backtesting; not current match form."
     },
     {
       "id": "football-data-co-uk",
@@ -514,7 +526,9 @@
       "status": "candidate",
       "condition": "Review site terms, attribution and permitted reuse before ingestion.",
       "priority_order": 5,
-      "integration_order": 11
+      "integration_order": 4,
+      "integration_decision": "do_not_automate_public_site",
+      "integration_reason": "Fair-use limits and research-only use are incompatible with continuous public feed."
     },
     {
       "id": "open-matchday-football-stats",
@@ -539,7 +553,9 @@
       "free": true,
       "condition": "Dataset public quotidien 2026/27 et statistiques détaillées; usage expressément limité à l'information et au non-commercial, avec conditions des fournisseurs amont. Ne pas ingérer dans le site public sans confirmation d'usage non commercial et revue des droits amont. Ignorer complètement les fichiers odds_*.",
       "priority_order": 9,
-      "integration_order": 12
+      "integration_order": 9,
+      "integration_decision": "restricted_noncommercial_pending_review",
+      "integration_reason": "No public ingestion until terms and upstream rights permit."
     },
     {
       "id": "statsbomb-open-data",
@@ -556,7 +572,9 @@
       "status": "restricted_research_only",
       "condition": "Public data is subject to a non-commercial research agreement and attribution/logo requirements. Not a general live fixture feed. Do not ingest into the public site's reusable match database without a separate permitted-use review.",
       "priority_order": 10,
-      "integration_order": 13
+      "integration_order": 10,
+      "integration_decision": "restricted_research_only",
+      "integration_reason": "Research license; not a general live feed or public data source."
     },
     {
       "id": "tavily-search-discovery",
@@ -580,7 +598,9 @@
       "free_tier_note": "Respecter le quota du compte; une seule recherche basic par jour UTC, cinq résultats maximum.",
       "admission": "Les résultats sont des pistes documentaires. Aucun match n'est ajouté sans vérification indépendante.",
       "priority_order": 6,
-      "integration_order": 14
+      "integration_order": 5,
+      "integration_decision": "discovery_only",
+      "integration_reason": "Discovery only; free quota confirmation required; never authoritative fixture evidence."
     },
     {
       "id": "api-sports-football",
@@ -605,7 +625,9 @@
       "last_checked": "2026-12-25T21:37:17.356Z",
       "block_reason": "Provider reports account suspended; do not retry until manually reviewed.",
       "priority_order": 18,
-      "integration_order": 15
+      "integration_order": 18,
+      "integration_decision": "blocked_until_manual_review",
+      "integration_reason": "Provider reports account suspended; no retry until manual review."
     },
     {
       "id": "cornerflick-match-data",
@@ -627,7 +649,9 @@
       "free": true,
       "condition": "La page data annonce CC BY 4.0, mais les conditions interdisent le scraping, la collecte ou le téléchargement en masse sauf autorisation légale et les données sous-jacentes relèvent de fournisseurs tiers. Ne pas automatiser ni télécharger en masse sans autorisation écrite.",
       "priority_order": 17,
-      "integration_order": 16
+      "integration_order": 17,
+      "integration_decision": "blocked_bulk_access_review",
+      "integration_reason": "Bulk collection restricted; rights unclear."
     },
     {
       "id": "atp-official-calendar",
@@ -645,7 +669,9 @@
       "api_key_required": false,
       "admission": "Retain as a tournament-discovery reference only; never manufacture player fixtures from a tournament listing.",
       "priority_order": 12,
-      "integration_order": 17
+      "integration_order": 12,
+      "integration_decision": "paused_tennis_calendar_only",
+      "integration_reason": "Tennis paused; tournament calendar only."
     },
     {
       "id": "wta-official-calendar",
@@ -682,7 +708,9 @@
       "api_key_required": false,
       "admission": "Retain as a tournament-discovery reference only; never manufacture player fixtures from a tournament listing.",
       "priority_order": 14,
-      "integration_order": 19
+      "integration_order": 14,
+      "integration_decision": "paused_tennis_calendar_only",
+      "integration_reason": "Tennis paused; tournament calendar only."
     },
     {
       "id": "jolpica-f1-api",
@@ -714,7 +742,9 @@
       "condition": "Free API use is non-commercial only. Public data must be attributed and derived datasets shared under the same licence. Commercial use requires prior contact/licence. Do not use database dumps as current live schedule.",
       "admission": "Candidate for historical F1 results and race calendar only if Expert Coupon remains non-commercial; test endpoints and preserve attribution/share-alike before activation.",
       "priority_order": 11,
-      "integration_order": 20
+      "integration_order": 11,
+      "integration_decision": "paused_sport_scope",
+      "integration_reason": "F1 outside active football/basketball scope."
     },
     {
       "id": "cricketdata-free-live-score-api",
@@ -747,7 +777,9 @@
       "publication_review": "Provider terms restrict free access to personal, non-commercial use. Do not activate on a commercial or monetized public service without a paid licence or written permission. Verify rights for any redistributed scorecard or derived dataset.",
       "admission": "Candidate only: activate only after confirming the site's non-commercial status or obtaining written permission, then test currentMatches and scorecard responses within the free quota.",
       "priority_order": 15,
-      "integration_order": 21
+      "integration_order": 15,
+      "integration_decision": "paused_sport_scope",
+      "integration_reason": "Cricket outside active scope; terms and key not approved."
     }
   ],
   "policies": {
@@ -1630,12 +1662,148 @@
       ]
     }
   ],
-  "updated_at": "2026-12-25T21:43:38.794Z",
+  "updated_at": "2026-12-25T21:45:13.770Z",
   "discovery_summary": {
     "domains_catalogued": 7,
     "newly_discovered_pending_review": 1,
     "observed_this_run": 6,
     "source_observations_processed": 12000,
     "match_records_scanned": 3098
+  },
+  "candidate_integration_order": [
+    {
+      "order": 1,
+      "id": "football-data-org-free-api",
+      "name": "football-data.org Free API",
+      "decision": "integrated_waiting_for_free_api_key",
+      "reason": "Daily free football fixtures/results; key and visible attribution required."
+    },
+    {
+      "order": 2,
+      "id": "api-sports-basketball-free",
+      "name": "API-Basketball (API-Sports)",
+      "decision": "blocked_pending_provider_account_review",
+      "reason": "Do not reuse API-Sports credentials while API-Football account suspension is unresolved."
+    },
+    {
+      "order": 3,
+      "id": "statyx-free-api",
+      "name": "Statyx",
+      "decision": "defer_architecture",
+      "reason": "Raw feed redistribution is restricted; current static public JSON architecture is not suitable."
+    },
+    {
+      "order": 4,
+      "id": "football-data-co-uk",
+      "name": "football-data.co.uk",
+      "decision": "do_not_automate_public_site",
+      "reason": "Fair-use limits and research-only use are incompatible with continuous public feed."
+    },
+    {
+      "order": 5,
+      "id": "tavily-search-discovery",
+      "name": "Tavily Search",
+      "decision": "discovery_only",
+      "reason": "Discovery only; free quota confirmation required; never authoritative fixture evidence."
+    },
+    {
+      "order": 6,
+      "id": "forecast-zone-season-priors",
+      "name": "Forecast.Zone football season datasets",
+      "decision": "offline_methodology_review",
+      "reason": "Season-level aggregates only; assess methodology and license before any public use."
+    },
+    {
+      "order": 8,
+      "id": "wyscout-public-event-dataset",
+      "name": "Soccer Match Event Dataset (Wyscout / Figshare)",
+      "decision": "historical_research_only",
+      "reason": "Historical CC-BY dataset for offline backtesting; not current match form."
+    },
+    {
+      "order": 9,
+      "id": "open-matchday-football-stats",
+      "name": "open-matchday",
+      "decision": "restricted_noncommercial_pending_review",
+      "reason": "No public ingestion until terms and upstream rights permit."
+    },
+    {
+      "order": 10,
+      "id": "statsbomb-open-data",
+      "name": "StatsBomb Open Data",
+      "decision": "restricted_research_only",
+      "reason": "Research license; not a general live feed or public data source."
+    },
+    {
+      "order": 11,
+      "id": "jolpica-f1-api",
+      "name": "Jolpica F1 API",
+      "decision": "paused_sport_scope",
+      "reason": "F1 outside active football/basketball scope."
+    },
+    {
+      "order": 12,
+      "id": "atp-official-calendar",
+      "name": "ATP Tour official calendar",
+      "decision": "paused_tennis_calendar_only",
+      "reason": "Tennis paused; tournament calendar only."
+    },
+    {
+      "order": 14,
+      "id": "itf-official-calendar",
+      "name": "ITF World Tennis calendar",
+      "decision": "paused_tennis_calendar_only",
+      "reason": "Tennis paused; tournament calendar only."
+    },
+    {
+      "order": 15,
+      "id": "cricketdata-free-live-score-api",
+      "name": "Cricket Data / CricAPI",
+      "decision": "paused_sport_scope",
+      "reason": "Cricket outside active scope; terms and key not approved."
+    },
+    {
+      "order": 16,
+      "id": "sportscore-free-api",
+      "name": "SportScore public API",
+      "decision": "blocked_permission_review",
+      "reason": "Automated requests/rehosting require explicit API-specific permission."
+    },
+    {
+      "order": 17,
+      "id": "cornerflick-match-data",
+      "name": "Cornerflick match data",
+      "decision": "blocked_bulk_access_review",
+      "reason": "Bulk collection restricted; rights unclear."
+    },
+    {
+      "order": 18,
+      "id": "api-sports-football",
+      "name": "API-Sports / API-Football",
+      "decision": "blocked_until_manual_review",
+      "reason": "Provider reports account suspended; no retry until manual review."
+    }
+  ],
+  "continuous_integration_policy": {
+    "enabled": true,
+    "schedule": "Existing GitHub Actions collection workflow every 4 hours",
+    "active_sports": [
+      "football",
+      "basketball"
+    ],
+    "paused_sports": [
+      "tennis",
+      "cricket",
+      "american_football",
+      "formula_1"
+    ],
+    "automatic_rules": [
+      "Run only already-integrated collectors on their individual quotas and cooldowns.",
+      "Never make a request without required free-tier secret or explicit permission gate.",
+      "Do not activate a candidate until access, free quota, reuse/publication rights, attribution, coverage, freshness and deduplication are validated.",
+      "On 401/403/429 or provider suspension, stop requests and require manual review; no retry loops.",
+      "Preserve source provenance and never count mirrors of the same upstream as independent confirmation."
+    ],
+    "next_action": "Keep football-data.org dormant until the free API key is configured; next evaluate an independent basketball provider only after API-Sports account status is resolved or an unrelated provider with clear free terms is identified."
   }
 }
