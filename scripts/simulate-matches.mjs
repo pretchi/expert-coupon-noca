@@ -13,12 +13,12 @@ const [matchesData, knowledge, archiveStudy] = await Promise.all([
 ]);
 const archiveResearchAge = Date.now() - Date.parse(archiveStudy.generated_at || "");
 const archiveResearchFresh = Number.isFinite(archiveResearchAge) && archiveResearchAge >= 0 && archiveResearchAge <= 36 * 60 * 60 * 1000;
-const archiveProfiles = new Map(Object.values(archiveResearchFresh ? archiveStudy.teams || {} : {})
-  .map(profile => [normalize(profile.name), profile]));
 const now = new Date();
 const nowIso = now.toISOString();
 const normalize = value => String(value || "").normalize("NFKD").toLowerCase()
   .replace(/[\u0300-\u036f]/g, "").replace(/[^a-z0-9]+/g, " ").trim();
+const archiveProfiles = new Map(Object.values(archiveResearchFresh ? archiveStudy.teams || {} : {})
+  .map(profile => [normalize(profile.name), profile]));
 const validResult = item => Number.isFinite(Date.parse(item?.date || "")) &&
   Number.isFinite(Number(item?.goals_for)) && Number.isFinite(Number(item?.goals_against)) &&
   Number(item.goals_for) >= 0 && Number(item.goals_against) >= 0 &&
@@ -26,7 +26,9 @@ const validResult = item => Number.isFinite(Date.parse(item?.date || "")) &&
 const recentFor = (fixture, team, kickoff) => {
   const section = (fixture.recent_results || []).find(row => normalize(row.team) === normalize(team));
   const archived = knowledge.teams?.[normalize(team)]?.last_results || [];
-  const combined = [...(section?.results || []), ...archived];
+  const studied = archiveProfiles.get(normalize(team))?.last_results || [];
+  const combined = [...(section?.results || []), ...archived,
+    ...studied.map(row => ({ ...row, dataset: "confirmed_archive" }))];
   const unique = new Map();
   for (const row of combined) {
     if (!validResult(row)) continue;
