@@ -10,10 +10,6 @@ on:
       - "data/simulation-lab.json"
       - "data/basketball-simulation-lab.json"
       - ".github/workflows/pages.yml"
-  workflow_run:
-    workflows: ["Recurring sports agent coordination"]
-    types: [completed]
-    branches: [main]
   workflow_dispatch:
 
 permissions:
