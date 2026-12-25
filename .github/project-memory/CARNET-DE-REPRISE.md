@@ -733,3 +733,10 @@ Lecture des archives annuelles :
 - **Mode réel :** traitements déterministes et auditables, pas un LLM autonome. Les données manquantes restent absentes.
 - **Confidentialité :** les archives et bases internes sont exclues de l'artefact Pages. Le dépôt GitHub restant public, les fichiers versionnés demeurent consultables directement sur GitHub ; cela n'est pas une confidentialité complète.
 - **Prochaine action exacte :** brancher progressivement les références nationales, cricket et statistiques joueurs aux spécialistes de leur sport, sans jamais mélanger sélections nationales et clubs. Vérifier ensuite les sources d'événements (tirs, corners, cartons, fautes) avant de les intégrer au simulateur. Étendre la couverture sans prétendre qu'elle est déjà mondiale ou complète.
+
+
+### Correctif interface — scores des rencontres en direct
+- `live.html` affiche le score lorsque les deux valeurs numériques sont fournies ; sinon il affiche « VS ».
+- Aucune estimation ou reconstitution de score n'est faite.
+- Les six pages publiques ont repassé le contrôle syntaxique et le contrôle des six liens de navigation.
+- Prochaine vérification : déploiement Pages après ce commit et test visuel Android.
