@@ -717,3 +717,18 @@ Décision confirmée le 25 décembre 2026 : **la Banque de données et les Archi
 - Dernier rapport disponible au moment de cette mise à jour : 3 923 archives lues, 3 222 explicitement terminées, 3 173 résultats retenus avec score et source horodatée, 701 entrées rejetées pour statut non confirmé, 49 sans score exploitable, 408 profils d'équipes et 2 240 paires de confrontations. Couverture observée : football uniquement, avec OpenLigaDB comme source de ces résultats ; ne pas présenter cela comme une couverture multi-sources ou multi-sports complète.
 - La génération de simulation précédant le dernier raccordement signalait `archive_research_used: false`. Le code est maintenant raccordé au rapport canonique ; le prochain cycle GitHub Actions doit confirmer son utilisation réelle avant de considérer ce point validé.
 - **Confidentialité :** le site Pages n'expose plus les fichiers internes, mais le dépôt GitHub reste public. Les fichiers committés restent consultables depuis GitHub ; une confidentialité réelle exige un dépôt privé ou un stockage privé authentifié.
+
+
+### État actif vérifié — chaîne interne d'étude historique (25 décembre 2026, dernier contrôle)
+
+La chaîne actuellement présente dans `main` comprend deux étapes complémentaires, et non deux études concurrentes :
+
+1. `scripts/archive-research-agent.mjs` lit les archives et produit `data/archive-research.json` avec les résultats finaux vérifiés, les profils, les confrontations, les sources et la couverture.
+2. `scripts/archive-study-agent.mjs` audite cette recherche, mesure la couverture historique et l'évaluation des prévisions, puis produit `data/archive-study.json` et `data/archive-intelligence.json` pour la récupération interne.
+3. `scripts/build-knowledge-base.mjs` intègre les résultats historiques vérifiés à la mémoire sportive.
+4. `scripts/validate-archive-memory.mjs` vérifie la cohérence des archives, les preuves et la mémoire réutilisable.
+5. `scripts/simulate-matches.mjs` consulte l'index d'intelligence historique récent ; les résultats sont filtrés par sport, provenance, vérification et antériorité au coup d'envoi.
+
+Le workflow actif exécute ces étapes dans cet ordre après l'archivage. Le site Pages est assemblé dans `_site` à partir des six pages utilisateur et de quatre fichiers de données nécessaires à l'affichage ; les fichiers annuels d'archives et les rapports internes de recherche ne sont pas copiés dans l'artefact Pages. Le dépôt GitHub reste public : les fichiers versionnés peuvent toutefois être consultés directement dans le dépôt.
+
+Ne pas retirer ces étapes sans vérifier les contrats de fichiers du simulateur et du validateur. Les anciennes notes parlant d'une seule sortie canonique peuvent être lues comme historiques ; la chaîne ci-dessus est la référence opérationnelle la plus récente.
