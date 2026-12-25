@@ -47,7 +47,8 @@ jobs:
           rm -rf _site
           mkdir -p _site/data
           cp index.html calendar.html live.html analysis.html status.html local-ai.html _site/
-          cp data/matches.json data/calendar.json data/simulation-lab.json data/basketball-simulation-lab.json data/system-status.json _site/data/
+          cp data/matches.json data/calendar.json data/simulation-lab.json data/system-status.json _site/data/
+          if [ -f data/basketball-simulation-lab.json ]; then cp data/basketball-simulation-lab.json _site/data/; fi
           touch _site/.nojekyll
       - name: Upload public site
         uses: actions/upload-pages-artifact@v3
