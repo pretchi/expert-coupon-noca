@@ -567,3 +567,17 @@ La chaîne active est simplifiée et le présent paragraphe remplace les référ
 - `scripts/simulate-matches.mjs` lit le rapport historique avec un contrôle de fraîcheur, de source et de date antérieure au coup d'envoi.
 - `scripts/brain-director.mjs` contrôle la fraîcheur de l'agent historique et ne le marque terminé que lorsqu'un rapport récent existe.
 - Le workflow actif exécute une seule fois l'agent historique après l'archivage, puis construit la mémoire et lance le simulateur. Les anciens scripts d'étude séparés ne sont plus des étapes du workflow actif.
+
+
+### Rectification d'architecture — mémoire historique interne (25 décembre 2026)
+
+Cette section prévaut sur les anciennes descriptions de l'agent d'archives si elles citent des scripts ou index désormais non exécutés.
+
+- Un seul agent actif d'étude historique est déclaré : `archive-research-agent`, exécuté par `scripts/archive-research-agent.mjs`.
+- Sa sortie canonique est `data/archive-research.json`, contenant les historiques vérifiés par équipe, les confrontations, les compétitions, les sources, les buteurs disponibles et les métadonnées de couverture.
+- `scripts/build-knowledge-base.mjs` intègre ensuite les résultats historiques admissibles dans `data/match-knowledge.json`.
+- `scripts/simulate-matches.mjs` lit directement `data/archive-research.json` et ne retient que les résultats antérieurs au coup d'envoi, sourcés et vérifiés, dans sa fenêtre de fraîcheur.
+- Le coordinateur central suit la fraîcheur et la couverture de `archive-research-agent` dans `data/brain-orders.json`.
+- La chaîne active est : archivage → agent de recherche historique → banque centrale → simulateur → évaluation des résultats.
+- `scripts/archive-study-agent.mjs` est un ancien module d'audit secondaire et n'est pas requis dans le cycle actif actuel.
+- Les modules Banque de données et Archives restent internes au fonctionnement des agents ; aucune page dédiée ni fichier d'archive brut n'est copié dans l'artefact GitHub Pages.
