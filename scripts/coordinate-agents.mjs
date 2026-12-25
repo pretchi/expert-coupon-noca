@@ -29,7 +29,7 @@ const DEEP_REVIEW_WINDOW_HOURS = 72;
 // Seules les rencontres des 72 prochaines heures entrent dans l'analyse approfondie.
 // Le calendrier général reste indépendant et conserve toutes les rencontres à venir.
 const priorityQueue = canonicalMatches
-  .map(match => ({ match, kickoff: Date.parse(match.date) }))
+  .map(match => ({ match, kickoff: Date.parse(match.kickoff_utc || match.date) }))
   .filter(item => sports.includes(item.match.sport) && Number.isFinite(item.kickoff) && item.kickoff >= now.getTime() && item.kickoff <= now.getTime() + DEEP_REVIEW_WINDOW_HOURS * 60 * 60 * 1000)
   .sort((a, b) => a.kickoff - b.kickoff);
 const priorityById = new Map(priorityQueue.map((item, index) => [String(item.match.id), {
@@ -280,7 +280,7 @@ const board = {
   coordinator: decisions,
   sport_summaries: sportSummaries,
   duplicate_groups: duplicates,
-  priority_queue: priorityQueue.map((item, index) => ({ rank: index + 1, match_id: item.match.id, sport: item.match.sport, home: item.match.home, away: item.match.away, date: item.match.date }))
+  priority_queue: priorityQueue.map((item, index) => ({ rank: index + 1, match_id: item.match.id, sport: item.match.sport, home: item.match.home, away: item.match.away, date: new Date(item.kickoff).toISOString(), kickoff_utc: new Date(item.kickoff).toISOString() }))
 };
 await fs.writeFile("data/agent-board.json", JSON.stringify(board, null, 2) + "\n");
 await fs.writeFile("data/agent-reports.json", JSON.stringify({
