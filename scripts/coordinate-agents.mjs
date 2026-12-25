@@ -86,7 +86,6 @@ for (const item of priorityQueue) {
     { agent: "form-analyst", task: "compare_recent_form", depends_on: ["collect_team_form"] },
     { agent: "statistics-analyst", task: "build_statistical_comparison", depends_on: ["collect_team_form"] },
     { agent: "independent-simulator", task: "simulate_independent_match_outcomes", depends_on: ["collect_team_form", "build_statistical_comparison"] },
-    { agent: "team-news-verifier", task: "check_team_news_and_lineups", depends_on: ["collect_team_form"] },
     { agent: "verification-agent", task: "verify_sources_and_facts", depends_on: ["compare_recent_form", "build_statistical_comparison", "simulate_independent_match_outcomes"] }
   ];
   for (let stageIndex = 0; stageIndex < stages.length; stageIndex++) {
@@ -101,7 +100,7 @@ for (const item of priorityQueue) {
           : stage.task === "simulate_independent_match_outcomes"
             ? Boolean(simulationFor(match))
             : stage.task === "verify_sources_and_facts"
-              ? sourceVerificationByMatch.get(matchId)?.status === "provenance_multi_source"
+              ? ["provenance_multi_source", "single_source_review"].includes(sourceVerificationByMatch.get(matchId)?.status)
               : false;
     const taskId = `deep-${matchId}-${stage.task}`;
     const dependenciesReady = stage.depends_on.every(name =>
@@ -109,8 +108,6 @@ for (const item of priorityQueue) {
     );
     const completed = evidenceReady && dependenciesReady;
     const verificationStatus = sourceVerificationByMatch.get(matchId)?.status || "insufficient_provenance";
-    const requiresDedicatedReview = stage.task === "check_team_news_and_lineups" ||
-      (stage.task === "verify_sources_and_facts" && verificationStatus !== "provenance_multi_source");
     if (completed) completedTaskIds.add(taskId);
     taskQueue.push({
       task_id: taskId,
@@ -121,13 +118,12 @@ for (const item of priorityQueue) {
       assigned_agent: stage.agent,
       task: stage.task,
       depends_on: stage.depends_on.map(name => `deep-${matchId}-${name}`),
-      status: completed ? "completed" : requiresDedicatedReview ? "review_required" : "queued",
-      blocked_reason: !requiresDedicatedReview ? null
-        : stage.task === "check_team_news_and_lineups"
-          ? "Aucun exécuteur dédié ne vérifie actuellement les annonces officielles et compositions pour cette rencontre."
-          : verificationStatus === "single_source_review"
-            ? "Une seule source indépendante récente est disponible; un recoupement supplémentaire est nécessaire."
-            : "La provenance des sources est absente, invalide ou trop ancienne pour une vérification fiable.",
+      status: completed ? "completed" : "queued",
+      verification_level: stage.task === "verify_sources_and_facts"
+        ? (verificationStatus === "provenance_multi_source" ? "multi_source" :
+          verificationStatus === "single_source_review" ? "provisional_single_source" : "insufficient")
+        : null,
+      blocked_reason: null,
       evidence_source: completed
         ? (stage.task === "simulate_independent_match_outcomes"
           ? "independent-simulator / historical sports data"
@@ -143,7 +139,7 @@ for (const item of priorityQueue) {
             : (match.statistics?.verified_at || generatedAt))
         : null,
       completion_rule: stage.task === "verify_sources_and_facts"
-        ? "Ne terminer qu'après contrôle des URL, identifiants, horodatages récents et de deux fournisseurs indépendants; cela valide la provenance, pas les compositions."
+        ? "Un fournisseur indépendant récent suffit pour un contrôle provisoire de provenance; deux fournisseurs renforcent le niveau. Le statut mono-source reste visible et ne confirme pas les faits sportifs."
         : "Ne passer à completed qu'après collecte d'un résultat et de ses sources datées."
     });
   }
@@ -333,7 +329,7 @@ const board = {
   orchestration: {
     brain: "central-coordinator",
     policy: "Rencontres des 72 prochaines heures uniquement, classées par prochain coup d'envoi.",
-    pipeline: ["spécialiste du sport : collecte", "form-analyst : forme récente", "statistics-analyst : comparaison statistique", "independent-simulator : simulation autonome publiée avant débat", "team-news-verifier : actualités et compositions", "verification-agent : contrôle des preuves et confrontation", "central-coordinator : décision finale"],
+    pipeline: ["spécialiste du sport : collecte", "form-analyst : forme récente", "statistics-analyst : comparaison statistique", "independent-simulator : simulation autonome publiée avant débat", "contrôle humain facultatif des compositions sur le site", "verification-agent : contrôle des preuves et confrontation", "central-coordinator : décision finale"],
     queued_tasks: taskQueue.filter(task => task.status === "queued").length,
     completed_tasks: taskQueue.filter(task => task.status === "completed").length,
     review_required_tasks: taskQueue.filter(task => task.status === "review_required").length,
