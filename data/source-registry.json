@@ -689,6 +689,75 @@
       "data_limits": "Provides match date, teams, round and scores when known. Do not assume exact kickoff time, venue, live status or complete coverage.",
       "condition": "Use only as a supplementary fixture/date/result cross-check. Preserve missing kickoff as unknown; never fabricate a time. Verify each league-season file exists and compare against an independent source before inserting a fixture.",
       "admission": "Free and public-domain source verified. Candidate only until a small sample of current-season JSON files is fetched, parsed and compared with existing fixtures; no collector enabled yet."
+    },
+    {
+      "id": "sporting-events-org-fixtures",
+      "name": "Sporting Events public fixture datasets",
+      "domain": "sporting-events.org",
+      "url": "https://sporting-events.org/data/",
+      "api": "https://sporting-events.org/data/",
+      "documentation": "https://sporting-events.org/data/",
+      "role": [
+        "fixtures",
+        "event_dates",
+        "kickoff_times_utc",
+        "teams",
+        "venue_city",
+        "country",
+        "event_links"
+      ],
+      "sports": [
+        "football",
+        "basketball",
+        "ice_hockey",
+        "american_football",
+        "baseball",
+        "tennis",
+        "golf",
+        "mma",
+        "rugby",
+        "motorsport",
+        "winter_sports",
+        "cricket",
+        "formula_one",
+        "athletics",
+        "cycling",
+        "darts",
+        "snooker",
+        "boxing",
+        "table_tennis",
+        "swimming"
+      ],
+      "status": "candidate_free_commercial_attribution_required",
+      "mode": "static_json_csv_datasets",
+      "api_key_required": false,
+      "free_tier": {
+        "price": 0,
+        "signup_required": false,
+        "formats": [
+          "JSON",
+          "CSV"
+        ]
+      },
+      "data_license": "Free for personal and commercial use with a visible attribution link to the dataset page or sporting-events.org.",
+      "attribution": {
+        "required": true,
+        "url": "https://sporting-events.org/data/",
+        "text": "Source: Sporting Events"
+      },
+      "data_fields": [
+        "date_utc",
+        "time_utc",
+        "fixture",
+        "home_team",
+        "away_team",
+        "city",
+        "country",
+        "status",
+        "event_url"
+      ],
+      "limitations": "Fixture/calendar data only; not live scores, team form, match statistics or player performance. Some records are event-level rather than team-vs-team fixtures; reject records without both participants. Verify dataset generated timestamp and freshness on every run. Do not infer a kickoff when time_utc is empty.",
+      "admission": "Rights and free access are documented. Before activation, validate JSON schema, freshness, sport coverage, duplicate handling and the site attribution display. Import only verified match-level fixtures; keep event links and source timestamps."
     }
   ],
   "policies": {
