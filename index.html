@@ -537,6 +537,40 @@ dialog#modal:not(.inline-details)[open]{display:block}
  dialog#modal .dossier-shell{min-height:0}
 }
 </style>
+<style id="match-dialog-final-layout">
+/* Positionnement explicite et stable sur navigateurs Android */
+html:has(dialog#modal[open]),body:has(dialog#modal[open]){overflow:hidden}
+dialog#modal:not(.inline-details){
+ position:fixed!important;top:50%!important;left:50%!important;right:auto!important;bottom:auto!important;
+ inset:auto!important;transform:translate(-50%,-50%)!important;
+ width:min(960px,calc(100vw - 24px))!important;height:min(90dvh,900px)!important;
+ max-width:calc(100vw - 24px)!important;max-height:90dvh!important;
+ margin:0!important;padding:0!important;overflow-x:hidden!important;overflow-y:auto!important;
+ display:none;border:1px solid #dce4e8!important;border-radius:20px!important;
+ background:#f3f5f7!important;box-shadow:0 24px 80px #02081780!important;
+ overscroll-behavior:contain;scrollbar-width:thin
+}
+dialog#modal:not(.inline-details)[open]{display:block!important;animation:none!important}
+dialog#modal:not(.inline-details)::backdrop{background:rgba(5,13,24,.78);backdrop-filter:blur(5px)}
+dialog#modal .dossier-shell{width:100%;min-height:100%;display:flex;flex-direction:column}
+dialog#modal .dossier-toolbar{position:sticky;top:0;z-index:50;flex:none;min-height:58px}
+dialog#modal .match-hero{flex:none}
+dialog#modal .dossier-nav{position:sticky;top:58px;z-index:40;flex:none}
+dialog#modal .dossier-body{flex:none}
+dialog#modal .dossier-foot{margin-top:auto}
+@media(max-width:680px){
+ dialog#modal:not(.inline-details){width:calc(100vw - 16px)!important;max-width:calc(100vw - 16px)!important;height:calc(100dvh - 20px)!important;max-height:calc(100dvh - 20px)!important;border-radius:16px!important}
+ dialog#modal .dossier-toolbar{min-height:52px;padding:8px 10px}
+ dialog#modal .dossier-brand{gap:7px}
+ dialog#modal #analysisState{font-size:9px;padding:5px 7px}
+ dialog#modal .close{padding:7px 9px;font-size:11px}
+ dialog#modal .dossier-nav{top:52px;gap:6px;padding:8px 9px}
+ dialog#modal .dossier-body{display:block;padding:4px 10px 12px}
+ dialog#modal .dossier-body>.predictionbox{margin:8px 0;padding:12px}
+ dialog#modal .prediction-feature{margin:9px 10px 0;padding:12px}
+ dialog#modal .dossier-foot{padding:10px 12px 14px}
+}
+</style>
 </head>
 <body><main class="wrap">
 <header class="top">
@@ -956,17 +990,20 @@ async function toggleMatchDetails(m){
  const modal=$('modal');
  if(modal.open)modal.close();
  modal.dataset.matchId=String(m.id??(m.home+'-'+m.away+'-'+m.date));
- $('analysisState').textContent='Ouverture du dossier…';
+ $('analysisState').textContent='Dossier de rencontre';
+ detail(m);
+ $('analysisState').textContent='Mise à jour des informations…';
  try{
   const full=await loadMatchDetails(m);
-  if(request!==matchOpenRequest)return;
-  if(full)Object.assign(m,full);
-  detail(m);
-  if(!full)$('analysisState').textContent='Détails complémentaires indisponibles · calendrier conservé.';
+  if(request!==matchOpenRequest||!modal.open)return;
+  if(full){
+   Object.assign(m,full);
+   detail(m);
+   $('analysisState').textContent='Dossier actualisé';
+  }else $('analysisState').textContent='Données complémentaires non disponibles';
  }catch(error){
-  if(request!==matchOpenRequest)return;
-  detail(m);
-  $('analysisState').textContent='Détails complémentaires indisponibles · calendrier conservé.';
+  if(request!==matchOpenRequest||!modal.open)return;
+  $('analysisState').textContent='Données complémentaires non disponibles';
  }
 }
 function showInstantDiagnostic(match){
@@ -1212,9 +1249,8 @@ function detail(m){
  renderHeadToHead(m);
  renderEventStatistics(m);
  const modal=$('modal');
- if(modal.open)modal.close();
  modal.classList.remove('inline-details');
- modal.showModal();
+ if(!modal.open)modal.showModal();
  loadTeamAnalysis(m);
  showInstantDiagnostic(m);
 }
@@ -1509,6 +1545,6 @@ $('calendarDays').addEventListener('click',e=>{const b=e.target.closest('[data-d
 $('filters').addEventListener('click',e=>{const b=e.target.closest('[data-status]');if(b){status=b.dataset.status;visibleMatchLimit=MATCHES_PER_BATCH;document.querySelectorAll('.filter').forEach(x=>x.classList.toggle('active',x===b));render();}});
 $('instantDiagnostic').addEventListener('click',()=>{const match=all.find(item=>String(item.id??(item.home+'-'+item.away+'-'+item.date))===$('modal').dataset.matchId);showInstantDiagnostic(match);});
 $('askLocalAi').addEventListener('click',()=>{const match=all.find(item=>String(item.id??(item.home+'-'+item.away+'-'+item.date))===$('modal').dataset.matchId);requestLocalAi(match);});
-$('refresh').addEventListener('click',load);$('close').addEventListener('click',()=>{const modal=$('modal');matchOpenRequest++;modal.close();delete modal.dataset.matchId;modal.classList.remove('inline-details');});/* Chargements effectués au démarrage : aucune reconstruction différée au passage d'une rubrique pendant le défilement. */load();refreshSimulationData();refreshBasketballSimulationData();refreshDataBank();setInterval(()=>{const signature=filtered().map(m=>String(m.id)).join('|');if(signature!==homeWindowSignature)render();},60000);
+$('refresh').addEventListener('click',load);$('close').addEventListener('click',()=>{const modal=$('modal');matchOpenRequest++;if(modal.open)modal.close();delete modal.dataset.matchId;});/* Chargements effectués au démarrage : aucune reconstruction différée au passage d'une rubrique pendant le défilement. */load();refreshSimulationData();refreshBasketballSimulationData();refreshDataBank();setInterval(()=>{const signature=filtered().map(m=>String(m.id)).join('|');if(signature!==homeWindowSignature)render();},60000);
 })();
 </script></body></html>
