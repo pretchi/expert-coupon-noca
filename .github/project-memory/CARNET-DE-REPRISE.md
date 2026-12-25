@@ -440,3 +440,15 @@ L'audit du dépôt a montré que plusieurs anciennes notes mentionnaient des scr
 - Banque de connaissances après intégration : 3 003 fiches, 1 336 équipes, 6 026 résultats historiques, 8 domaines sources.
 - **Point à corriger avant validation finale :** le simulateur d'un cycle antérieur a indiqué `archive_research_used: false`, car le rapport secondaire `archive-intelligence.json` n'avait pas encore été généré dans ce cycle. Le workflow actuel a maintenant les deux étapes ordonnées (`archive-research-agent.mjs` puis `archive-study-agent.mjs`) et un run de coordination est en cours pour vérifier l'utilisation effective de la mémoire par le simulateur.
 - Le site Pages ne copie pas les archives annuelles ni les rapports détaillés internes dans son artefact public ; seul le résumé de Pilotage est exposé. Le dépôt GitHub reste public et les fichiers commités restent consultables directement dans le dépôt.
+
+
+### Vérification réelle de la mémoire historique — 25 décembre 2026
+
+- Le dernier `data/simulation-lab.json` observé confirme `archive_research_used: true` et une référence fraîche à `data/archive-research.json`.
+- Résultat observé : 3 923 archives lues ; 3 173 scores confirmés ; 408 profils d'équipes ; 2 240 paires H2H ; 105 simulations générées sur 112 candidates.
+- Le simulateur a exploité des confrontations directes historiques pour 15 rencontres, mais `fixtures_with_archived_history: 0` : aucune équipe des 105 simulations n'a encore consommé les historiques de forme issus de cette archive. Cause probable : archive actuelle football/compétitions OpenLigaDB, sans recoupement des équipes prioritaires du cycle. À vérifier par correspondance des noms/identifiants et par extension de la couverture des compétitions.
+- Couverture de l'archive : football uniquement ; source unique OpenLigaDB (100 %). L'extension multi-sports et multi-sources reste une priorité.
+- 105 prédictions en attente, 0 réglée dans le rapport d'étude : aucune précision prédictive ne doit être annoncée.
+- La collecte est planifiée toutes les quatre heures et le workflow d'agents est déclenché après succès de la collecte ; l'agent historique travaille donc de façon récurrente.
+- Les pages publiques restent limitées aux six rubriques. Les fichiers historiques et la banque de données ne sont pas copiés dans l'artefact Pages. Attention : le dépôt GitHub est public, donc « interne » ne signifie pas confidentiel.
+- **Prochaine action exacte :** améliorer le rapprochement historique équipe/identifiant/alias et étendre les sources d'archives aux autres sports sans introduire de résultats non vérifiés ; puis mesurer les échantillons réellement consommés par le simulateur.
