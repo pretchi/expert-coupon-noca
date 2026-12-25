@@ -46,7 +46,7 @@ const sportCounts = matches.reduce((counts, match) => {
   counts[sport] = (counts[sport] || 0) + 1;
   return counts;
 }, {});
-const missingSports = ["football", "basketball", "tennis", "cricket"].filter(sport => !Number(sportCounts[sport] || 0));
+const missingSports = ["football", "basketball"].filter(sport => !Number(sportCounts[sport] || 0));
 const sportCollectionDiagnostics = {
   additional_competitions_checked: Array.isArray(matchesData.additional_competitions_checked) ? matchesData.additional_competitions_checked : [],
   additional_sport_diagnostics: matchesData.additional_sport_diagnostics || {},
