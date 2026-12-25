@@ -203,4 +203,33 @@ async function load(){
 }
 $('close').addEventListener('click',()=>$('detail').close());load();
 })();
-</script></body></html>
+</script><style id="analysis-dialog-final-layout">
+/* Mise en page finale du dossier : même langage visuel que la fiche rencontre */
+dialog.dialog#detail{
+ position:fixed!important;inset:50% auto auto 50%!important;transform:translate(-50%,-50%)!important;
+ display:none;width:min(960px,calc(100vw - 24px))!important;height:min(90dvh,900px)!important;
+ max-width:none!important;max-height:90dvh!important;margin:0!important;padding:0!important;
+ overflow:hidden!important;overscroll-behavior:contain;flex-direction:column;
+ border:1px solid #dce4e9!important;border-radius:20px!important;background:#f4f6f7!important;
+ box-shadow:0 30px 100px #02081770!important
+}
+dialog.dialog#detail[open]{display:flex!important;animation:none!important}
+dialog.dialog#detail::backdrop{background:#07111dcc;backdrop-filter:blur(9px)}
+dialog.dialog#detail>.report-toolbar{position:relative!important;top:auto!important;z-index:5;flex:none;min-height:58px;padding:9px 16px}
+dialog.dialog#detail>#detailContent{
+ flex:1 1 auto;min-height:0;width:100%;overflow-y:auto;overflow-x:hidden;
+ overscroll-behavior:contain;scrollbar-width:thin;padding:0 17px 20px
+}
+dialog.dialog#detail #detailContent .report-hero{border-radius:0 0 16px 16px}
+dialog.dialog#detail #detailContent>h2{overflow-wrap:anywhere}
+dialog.dialog#detail #detailContent section{min-width:0}
+@media(max-width:680px){
+ dialog.dialog#detail{width:calc(100vw - 16px)!important;height:calc(100dvh - 20px)!important;max-height:calc(100dvh - 20px)!important;border-radius:17px!important}
+ dialog.dialog#detail>.report-toolbar{min-height:54px;padding:8px 11px}
+ dialog.dialog#detail>.report-toolbar-brand strong{font-size:9px}
+ dialog.dialog#detail>.report-toolbar-brand small{font-size:8px}
+ dialog.dialog#detail>#detailContent{padding:0 10px 14px}
+ dialog.dialog#detail #detailContent .report-hero{margin:0 -10px 4px;padding:14px 12px 18px}
+}
+</style>
+</body></html>
