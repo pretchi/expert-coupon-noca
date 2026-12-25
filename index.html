@@ -898,54 +898,76 @@ function renderHeadToHead(m){
 }
 function renderEventStatistics(m){
  const box=$('eventStatsPanel');if(!box)return;
- const containers=[m.event_statistics,m.match_statistics,m.statistics_event,m.statistics].filter(x=>x&&typeof x==='object');
- const homeKeys=['home','home_team','local'],awayKeys=['away','away_team','visitor'];
+ const roots=[m.event_statistics,m.match_statistics,m.statistics_event,m.statistics,m.team_statistics,m.player_statistics].filter(x=>x&&typeof x==='object');
+ const sideKeys={home:['home','home_team','local'],away:['away','away_team','visitor']};
  const metrics=[
   ['Tirs totaux',['shots','total_shots','shots_total']],
   ['Tirs cadrés',['shots_on_target','on_target','shots_on_goal']],
   ['Tirs non cadrés',['shots_off_target','off_target']],
-  ['Corners',['corners','corner_kicks']],
+  ['Corners totaux',['corners','corner_kicks']],
+  ['Corners – 1re mi-temps',['first_half_corners','corners_first_half','corners_1h']],
+  ['Corners – 2e mi-temps',['second_half_corners','corners_second_half','corners_2h']],
   ['Cartons jaunes',['yellow_cards','yellow']],
   ['Cartons rouges',['red_cards','red']],
   ['Fautes commises',['fouls','fouls_committed']],
+  ['Fautes subies',['fouls_suffered','fouls_drawn']],
   ['Hors-jeu',['offsides','offside']],
   ['Arrêts des gardiens',['saves','goalkeeper_saves']],
   ['Touches',['throw_ins','throwins']],
   ['Coups francs',['free_kicks','free_kick']],
+  ['Penalties',['penalties','penalty_kicks']],
+  ['Remplacements',['substitutions','subs']],
   ['Possession',['possession','possession_pct']],
-  ['Buts en première mi-temps',['first_half_goals','goals_first_half','ht_goals']],
-  ['Buts en deuxième mi-temps',['second_half_goals','goals_second_half']],
+  ['Buts – 1re mi-temps',['first_half_goals','goals_first_half','ht_goals']],
+  ['Buts – 2e mi-temps',['second_half_goals','goals_second_half','second_half_score']]
  ];
- const pick=(side,keys)=>{
-  for(const root of containers){
-   const sideObj=homeKeys.includes(side)?(root.home||root.home_team||root.local):(root.away||root.away_team||root.visitor);
-   if(sideObj&&typeof sideObj==='object')for(const key of keys){const value=sideObj[key]??sideObj[key+'_per_match'];if(value!==undefined&&value!==null&&value!==''&&Number.isFinite(Number(value)))return Number(value);}
-   for(const key of keys){const row=root[key];if(row&&typeof row==='object'){const value=homeKeys.includes(side)?(row.home??row.home_value):(row.away??row.away_value);if(value!==undefined&&value!==null&&Number.isFinite(Number(value)))return Number(value);}}
+ const read=(obj,keys)=>{
+  if(!obj||typeof obj!=='object')return null;
+  for(const key of keys){
+   const v=obj[key]??obj[key+'_per_match'];
+   if(v!==undefined&&v!==null&&v!==''&&Number.isFinite(Number(v)))return Number(v);
   }
   return null;
  };
- const cards=metrics.map(([label,keys])=>{
-  const home=pick('home',keys),away=pick('away',keys);
-  const value=home!==null||away!==null
-   ?esc(m.home)+': '+(home===null?'—':home)+(label==='Possession'?'%':'')+' · '+esc(m.away)+': '+(away===null?'—':away)+(label==='Possession'?'%':'')
-   :'En attente de statistiques événementielles vérifiées';
-  return '<div class="analysis-evidence-item"><strong>'+esc(label)+'</strong><small>'+value+'</small></div>';
- }).join('');
- const playerData=m.player_statistics||m.players||m.lineups||m.player_events;
- const playerRows=Array.isArray(playerData)?playerData:(playerData?.players||playerData?.lineups||playerData?.events||[]);
- const playerMarkup=playerRows.length?'<div class="analysis-evidence-grid">'+playerRows.slice(0,20).map(player=>{
-  const name=player.name||player.player_name||player.athlete?.displayName||'Joueur non nommé';
-  const goals=player.goals??player.goal_count??player.statistics?.goals;
-  const assists=player.assists??player.assist_count??player.statistics?.assists;
-  const minutes=player.minutes??player.played_minutes??player.statistics?.minutes;
-  const details=[goals!==undefined?'Buts '+goals:null,assists!==undefined?'Passes décisives '+assists:null,minutes!==undefined?'Minutes '+minutes:null].filter(Boolean).join(' · ');
-  return '<div class="analysis-evidence-item"><strong>'+esc(name)+'</strong><small>'+esc(details||'Détail joueur non fourni')+'</small></div>';
- }).join('')+'</div>':'';
- const playerText=playerRows.length
-  ?'<p class="analysis-source-note"><strong>Joueurs et événements confirmés par la source :</strong></p>'+playerMarkup
-  :'<p class="analysis-source-note"><strong>Buteurs, passeurs, compositions et temps de jeu :</strong> aucune donnée joueur vérifiée n’est actuellement jointe à cette rencontre.';
- const source=containers.map(root=>root.source||root.provider).find(Boolean)||m.event_statistics?.source||null;
- box.innerHTML='<div class="analysis-evidence-grid">'+cards+'</div>'+playerText+'<p class="hint" style="margin-top:8px">Source événementielle : '+esc(source||'aucune source de statistiques de match confirmée')+'. Les valeurs absentes restent vides : aucune projection de corners, tirs, cartons ou fautes n’est fabriquée.</p>';
+ const pick=(side,keys)=>{
+  for(const root of roots){
+   const sideName=sideKeys[side].find(k=>root[k]&&typeof root[k]==='object');
+   if(sideName){const value=read(root[sideName],keys);if(value!==null)return value;}
+   const value=read(root,keys.map(k=>k+'_'+side).concat(keys.map(k=>side+'_'+k)));
+   if(value!==null)return value;
+   for(const key of keys){
+    const row=root[key];
+    if(row&&typeof row==='object'){
+     const value=read(row,sideKeys[side]);if(value!==null)return value;
+    }
+   }
+  }
+  return null;
+ };
+ const show=(label,keys)=>{
+  const h=pick('home',keys),a=pick('away',keys);
+  const suffix=label==='Possession'?'%':'';
+  const has=h!==null||a!==null;
+  return '<div class="analysis-evidence-item"><strong>'+esc(label)+'</strong><small>'+(has?esc(m.home)+': '+(h===null?'Donnée indisponible':h+suffix)+' · '+esc(m.away)+': '+(a===null?'Donnée indisponible':a+suffix):'Données indisponibles — aucune valeur vérifiée reçue')+'</small></div>';
+ };
+ const cards=metrics.map(([label,keys])=>show(label,keys)).join('');
+ const playerRoot=m.player_statistics||m.players||m.lineups||m.player_events||roots.find(r=>Array.isArray(r.players))?.players;
+ const playerRows=Array.isArray(playerRoot)?playerRoot:Array.isArray(playerRoot?.players)?playerRoot.players:[];
+ const playerField=(p,keys)=>{for(const k of keys){const v=p?.[k];if(v!==undefined&&v!==null&&v!=='')return v;}return null;};
+ const playerMarkup=playerRows.length?'<div class="analysis-evidence-grid">'+playerRows.slice(0,30).map(p=>{
+  const name=playerField(p,['name','player_name','full_name'])||'Joueur non identifié';
+  const team=playerField(p,['team','team_name'])||'Équipe non précisée';
+  const vals=[
+   ['Buts',['goals','scored']],['Passes décisives',['assists','goal_assists']],
+   ['Tirs',['shots','total_shots']],['Tirs cadrés',['shots_on_target','on_target']],
+   ['Fautes commises',['fouls','fouls_committed']],['Fautes subies',['fouls_suffered','fouls_drawn']],
+   ['Cartons jaunes',['yellow_cards']],['Cartons rouges',['red_cards']],['Minutes',['minutes','minutes_played']]
+  ].map(([label,keys])=>{const v=playerField(p,keys);return label+': '+(v===null?'indisponible':v);}).join(' · ');
+  return '<div class="analysis-evidence-item"><strong>'+esc(name)+'</strong><small>'+esc(team)+' · '+esc(vals)+'</small></div>';
+ }).join('')+'</div>':'<p class="analysis-source-note"><strong>Joueurs, buteurs, passeurs et statistiques individuelles :</strong> données indisponibles pour cette rencontre. Aucun joueur ni buteur potentiel ne sera inventé.</p>';
+ const source=roots.map(root=>root.source||root.provider).find(Boolean)||m.event_statistics?.source||m.statistics?.source||null;
+ const mode=m.status==='finished'?'Statistiques du match terminé':'Historique vérifié disponible pour préparer des estimations';
+ box.innerHTML='<p class="hint"><strong>'+esc(mode)+'.</strong> Les chiffres affichés sont ceux fournis par les sources. Une donnée absente n’est jamais remplacée par zéro. Les prévisions d’événements futurs restent distinctes des statistiques historiques.</p><div class="analysis-evidence-grid">'+cards+'</div><h4 style="margin:16px 0 6px">Données individuelles des joueurs</h4>'+playerMarkup+'<p class="analysis-source-note">Source statistique : '+esc(source||'aucune source événementielle confirmée')+'. Les statistiques non couvertes restent indiquées comme indisponibles.</p>';
 }
 function loadTeamAnalysis(m){
  const box=$('liveAnalysis');
