@@ -468,3 +468,18 @@ Premier lot de séparation réellement engagé dans le dépôt :
 - La vérification périodique de la fenêtre de 24 heures ne reconstruit l'Accueil que si la liste des rencontres change. Cela évite de réinjecter inutilement tout le contenu DOM à chaque minute et de réintroduire un saut de défilement.
 - La page En direct compare la signature des rencontres publiées et ne reconstruit les cartes que lorsque les données changent.
 - Le contrôle GitHub Actions a validé l'étape « Validate inline JavaScript » sur un déploiement récent après la correction des expressions de validation des URL. Le dernier déploiement doit encore être vérifié comme terminé.
+
+
+## 5.4 Banque de données et archives — fonctions internes
+
+La Banque de données et les Archives sont des ressources internes de mémoire sportive et de travail des agents. Elles ne doivent pas être traitées comme des rubriques éditoriales destinées aux visiteurs du site.
+
+- La banque conserve les rencontres, résultats, historiques d'équipes et joueurs, statistiques disponibles, observations et preuves de source.
+- Les archives conservent les rencontres terminées et les rencontres passées dont le résultat n'a pas pu être confirmé, en gardant une distinction stricte entre ces deux statuts.
+- Les données brutes et historiques servent aux agents spécialisés et au simulateur ; elles ne doivent pas être mélangées aux analyses présentées comme vérifiées.
+- Un agent permanent d'étude des archives doit parcourir les historiques après les cycles de collecte, produire des profils et constats réutilisables, mesurer la couverture, repérer les lacunes et préparer des données utiles aux futures analyses.
+- L'agent doit exclure les rencontres `past_result_unconfirmed`, les scores absents, les sources non vérifiables et toute donnée sans provenance suffisante.
+- Les résultats d'étude doivent conserver le sport, la compétition, la date, l'échantillon, la source, l'URL et la date de vérification.
+- Aucune modification automatique des probabilités ou paramètres du simulateur à partir des archives : les constats doivent d'abord être évalués et validés.
+
+**Limite de confidentialité à résoudre :** le dépôt et GitHub Pages sont actuellement publics. Retirer Banque de données et Archives de la navigation ne rendrait pas les fichiers JSON privés ; une vraie confidentialité nécessitera un dépôt privé ou un stockage/API authentifié séparé. Ne pas annoncer ces données comme privées tant que cette architecture n'est pas en place.
