@@ -136,9 +136,17 @@ for (const yearInfo of index.years || []) {
       quality.skipped_epoch_sentinel_records++;
       continue;
     }
-    const sourceRecord = (match.source_records || []).find(item => isHttpUrl(item?.source_url || item?.url));
-    const sourceUrl = isHttpUrl(match.source_url) ? match.source_url : sourceRecord?.source_url || sourceRecord?.url || null;
-    if (!sourceUrl || !match.home || !match.away) {
+    const sourceRecord = (match.source_records || []).find(item =>
+      isHttpUrl(item?.source_url || item?.url) && Number.isFinite(Date.parse(item?.verified_at || "")));
+    const topLevelProof = isHttpUrl(match.source_url) && Number.isFinite(Date.parse(match.verified_at || ""));
+    const proof = topLevelProof
+      ? { source: match.source || (match.sources || [])[0] || "unknown", url: match.source_url, verified_at: match.verified_at }
+      : sourceRecord
+        ? { source: sourceRecord.source || match.source || (match.sources || [])[0] || "unknown",
+            url: sourceRecord.source_url || sourceRecord.url, verified_at: sourceRecord.verified_at }
+        : null;
+    const sourceUrl = proof?.url || null;
+    if (!proof || !sourceUrl || !match.home || !match.away) {
       quality.skipped_unverified_records++;
       continue;
     }
@@ -156,9 +164,9 @@ for (const yearInfo of index.years || []) {
       round: match.round || null,
       status: "finished",
       score,
-      source: match.source || (match.sources || [])[0] || null,
+      source: proof.source,
       source_url: sourceUrl,
-      verified_at: match.verified_at || sourceRecord?.verified_at || null,
+      verified_at: proof.verified_at,
       archived_at: match.archived_at || null,
       year: yearInfo.year
     };
@@ -181,8 +189,9 @@ for (const yearInfo of index.years || []) {
 
     const source = record.source || "unknown";
     sourceCounts[source] = (sourceCounts[source] || 0) + 1;
-    addTeam(record.home, record.away, match, "home", score);
-    addTeam(record.away, record.home, match, "away", score);
+    const verifiedMatch = { ...match, source: record.source, source_url: record.source_url, verified_at: record.verified_at };
+    addTeam(record.home, record.away, verifiedMatch, "home", score);
+    addTeam(record.away, record.home, verifiedMatch, "away", score);
 
     const pair = [normalize(record.home), normalize(record.away)].sort().join("|");
     const h2h = headToHead[pair] || {
@@ -263,6 +272,67 @@ const output = {
   recent_finished_matches: recentFinished.slice(0, 5000)
 };
 await fs.writeFile(outputPath, JSON.stringify(output, null, 2) + "\n");
+
+const researchTeams = Object.fromEntries(Object.entries(teams).map(([id, team]) => {
+  const lastResults = (team.last_matches || []).filter(item =>
+    ["W", "D", "L"].includes(item.outcome) &&
+    isHttpUrl(item.source_url) &&
+    Number.isFinite(Date.parse(item.verified_at || ""))
+  ).map(item => ({
+    event_id: item.event_id,
+    date: item.date,
+    sport: item.sport,
+    competition: item.competition,
+    team: team.name,
+    opponent: item.opponent,
+    venue: item.side,
+    goals_for: item.score_for,
+    goals_against: item.score_against,
+    result: item.outcome,
+    source: item.source || "unknown",
+    source_url: item.source_url,
+    verified_at: item.verified_at
+  }));
+  return [id, {
+    name: team.name,
+    sports: team.sports || [],
+    competitions: team.competitions || [],
+    archive_matches: team.confirmed_results || 0,
+    wins: team.wins || 0,
+    draws: team.draws || 0,
+    losses: team.losses || 0,
+    goals_for: team.score_for || 0,
+    goals_against: team.score_against || 0,
+    average_goals_for: team.average_score_for ?? null,
+    average_goals_against: team.average_score_against ?? null,
+    form_last_5: lastResults.slice(0, 5).map(item => item.result).join(""),
+    last_results: lastResults
+  }];
+}));
+const research = {
+  schema_version: 1,
+  agent_id: "archive-research-agent",
+  generated_at: now,
+  execution_mode: "deterministic_verified_archive_research",
+  coverage: {
+    archive_entries: quality.archive_records_read,
+    explicitly_finished: quality.explicitly_finished,
+    verified_finished: quality.confirmed_score_records,
+    records_without_confirmed_score: quality.records_without_confirmed_score,
+    skipped_unverified_records: quality.skipped_unverified_records,
+    skipped_invalid_date_records: quality.skipped_invalid_date_records,
+    skipped_epoch_sentinel_records: quality.skipped_epoch_sentinel_records
+  },
+  sport_counts: sports,
+  source_counts: sourceCounts,
+  teams: researchTeams,
+  competitions,
+  head_to_head: headToHead,
+  recent_finished_matches: recentFinished.filter(item => item.score && item.source_url && item.verified_at).slice(0, 5000),
+  policy: output.policy
+};
+await fs.writeFile(researchOutputPath, JSON.stringify(research, null, 2) + "\n");
+
 console.log("Archive research complete:", JSON.stringify({
   archive_records_read: quality.archive_records_read,
   explicitly_finished: quality.explicitly_finished,
