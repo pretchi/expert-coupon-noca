@@ -537,6 +537,11 @@ for (const match of basketballSelected) {
       home.venue_split.home.sample_size >= 3 && away.venue_split.away.sample_size >= 3
       ? "modérée" : "limitée";
   }
+  const basketballSourceUrls = [...new Set([...homeResults, ...awayResults].map(item => item.source_url).filter(url => /^https?:\\/\\//i.test(url)))];
+  const basketballLatestResult = [...homeResults, ...awayResults]
+    .map(item => Date.parse(item.date || ""))
+    .filter(Number.isFinite)
+    .sort((a, b) => b - a)[0];
   match.basketball_analysis = {
     status: enough ? "available" : "insufficient_data",
     model: "Expert Coupon Basket v1",
@@ -546,8 +551,29 @@ for (const match of basketballSelected) {
       home_at_home: home.venue_split.home.sample_size,
       away_away: away.venue_split.away.sample_size
     },
+    evidence: {
+      home_recent_matches: homeResults.length,
+      away_recent_matches: awayResults.length,
+      home_confirmed_archive_sample: 0,
+      away_confirmed_archive_sample: 0,
+      archive_used: false,
+      source_urls: basketballSourceUrls,
+      source_count: basketballSourceUrls.length,
+      source_domain_count: new Set(basketballSourceUrls.map(url => new URL(url).hostname)).size,
+      latest_result_date: basketballLatestResult ? new Date(basketballLatestResult).toISOString() : null
+    },
+    independence: {
+      bookmaker_data_used: false,
+      inputs: ["Résultats ESPN des dix derniers matchs terminés", "Points marqués et encaissés", "Séparation domicile/extérieur", "Taux de victoire et écarts de points"]
+    },
+    limitations: [
+      "Historique de clubs basket absent de l'archive canonique; seuls les résultats récents ESPN sont utilisés.",
+      "Blessures, rotations, compositions, rythme de jeu et temps de repos non vérifiés.",
+      "Projection indicative non calibrée sur un historique de backtests suffisant.",
+      "Aucune cote ni donnée bookmaker n'entre dans le calcul."
+    ],
     home, away, projection, confidence,
-    note: "Modèle basket distinct du football : résultats récents, points marqués/encaissés et correction domicile/extérieur. Projection indicative non calibrée ; blessures, rotations, rythme de jeu et temps de repos ne sont pas intégrés."
+    note: "Modèle basket distinct du football : résultats récents ESPN, points marqués/encaissés et correction domicile/extérieur. Projection indicative non calibrée ; blessures, rotations, rythme de jeu et temps de repos ne sont pas intégrés."
   };
   match.analysis_evidence = {
     ...(match.analysis_evidence || {}),
