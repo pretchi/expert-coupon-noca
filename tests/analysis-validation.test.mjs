@@ -52,3 +52,18 @@ test("basketball history: rejects a colliding team ID when the team name differs
   assert.equal(isBasketballResultFromCompetition(nbaRow, "NBA", "New York Knicks"), true);
   assert.equal(isBasketballResultFromCompetition(nbaRow, "NBA", "Los Angeles Lakers"), false);
 });
+
+
+test("basketball history: accepts only verified archived club results for the same competition", () => {
+  const archived = {
+    sport: "basketball", archived: true, historical_sample_type: "verified_archive",
+    competition: "NBA", team: "Boston Celtics", date: "2026-12-20T18:00:00Z",
+    verified_at: "2026-12-21T00:00:00Z", points_for: 110, points_against: 101,
+    result: "W", source_url: "https://www.espn.com/nba/boxscore/_/gameId/123"
+  };
+  assert.equal(isBasketballResultFromCompetition(archived, "NBA", "Boston Celtics"), true);
+  assert.equal(isBasketballResultFromCompetition(archived, "NCAA Men's Basketball", "Boston Celtics"), false);
+  assert.equal(isBasketballResultFromCompetition({ ...archived, archived: false }, "NBA"), false);
+  assert.equal(isBasketballResultFromCompetition({ ...archived, verified_at: null }, "NBA"), false);
+  assert.equal(isBasketballResultFromCompetition({ ...archived, sport: "football" }, "NBA"), false);
+});
