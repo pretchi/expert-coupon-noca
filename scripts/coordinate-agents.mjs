@@ -3,6 +3,8 @@ import fs from "node:fs/promises";
 const input = JSON.parse(await fs.readFile("data/matches.json", "utf8"));
 let externalSports = { generated_at: null, team_results: [], cricket_match_summaries: [], nfl_reference: { status: "not_loaded" }, sources: {} };
 try { externalSports = JSON.parse(await fs.readFile("data/external-sports-knowledge.json", "utf8")); } catch {}
+let archiveResearch = { generated_at: null, coverage: {}, teams: {} };
+try { archiveResearch = JSON.parse(await fs.readFile("data/archive-research.json", "utf8")); } catch {}
 const matches = Array.isArray(input.matches) ? input.matches : [];
 const now = new Date();
 const generatedAt = now.toISOString();
@@ -103,6 +105,12 @@ const externalSummary = {
   nflverse_status: externalSports.nfl_reference?.status || "not_loaded",
   sources: externalSports.sources || {}
 };
+const archiveSummary = {
+  generated_at: archiveResearch.generated_at || null,
+  verified_finished: Number(archiveResearch.coverage?.verified_finished || 0),
+  teams_profiled: Object.keys(archiveResearch.teams || {}).length,
+  sports: archiveResearch.sport_counts || {}
+};
 for (const agent of (promptCatalog.agents || [])) {
   addMessage("source-data-hub", agent.id, "shared_external_sports_knowledge",
     null,
@@ -111,6 +119,9 @@ for (const agent of (promptCatalog.agents || [])) {
     " Règles : données historiques seulement; rapprocher équipe/sport/format/date avant usage; conserver licence, source et retrieved_at; ne jamais présenter comme composition ou statistique confirmée du match à venir. " +
     "Cricsheet fournit des résumés dérivés des livraisons récentes; EloCross couvre uniquement les sélections nationales; nflverse fournit des statistiques hebdomadaires de joueurs NFL, par match."
   );
+  addMessage("archive-research-agent", agent.id, "shared_verified_archive_knowledge", null,
+    "Mémoire historique interne disponible dans data/archive-research.json. Couverture : " + JSON.stringify(archiveSummary) +
+    " Utiliser uniquement les résultats confirmés, filtrer par sport/équipe/compétition/date, citer la source et la taille de l’échantillon. Ne jamais assimiler l’historique à une nouvelle ou à une composition actuelle.");
 }
 
 for (const item of priorityQueue) {
