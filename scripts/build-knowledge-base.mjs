@@ -236,10 +236,19 @@ for (const team of Object.values(database.teams)) {
 
 const basketballSlugFromUrl = value =>
   String(value || "").match(/\/sports\/basketball\/(nba|mens-college-basketball)\//i)?.[1] || null;
-// Discard legacy rows without a verifiable NBA/NCAA ESPN schedule path. They cannot be safely assigned.
+const basketballCompetitionSlugs = new Map([
+  ["nba", "nba"],
+  ["ncaa mens basketball", "mens-college-basketball"]
+]);
+// Discard legacy rows without a verifiable league path, or whose source league
+// contradicts the competition of the fixture for which the row was retrieved.
 const basketballResults = Object.fromEntries(
   Object.entries(database.sport_history?.basketball?.results || {})
-    .filter(([, row]) => basketballSlugFromUrl(row.source_url))
+    .filter(([, row]) => {
+      const sourceSlug = basketballSlugFromUrl(row.source_url);
+      const fixtureSlug = basketballCompetitionSlugs.get(normalize(row.retrieved_for_competition || ""));
+      return Boolean(sourceSlug) && (!fixtureSlug || fixtureSlug === sourceSlug);
+    })
 );
 let basketballFixturesWithAnalysis = 0;
 for (const match of matches) {
