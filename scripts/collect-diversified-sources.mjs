@@ -222,8 +222,11 @@ async function collectOpenFootball(existingFixtures) {
     status = { ...status, state: errors.length ? (fixtures.length ? "partial" : "error") : "completed", errors, fixtures_seen: fixtures.length, completed_at: now.toISOString() };
     await writeJson(statusPath, status);
   }
+  const cacheAgeMs = cache.generated_at ? now.getTime() - Date.parse(cache.generated_at) : Infinity;
+  const cacheFresh = Number.isFinite(cacheAgeMs) && cacheAgeMs >= 0 && cacheAgeMs <= 48 * HOUR;
+  const cachedFixtures = cacheFresh && Array.isArray(cache.fixtures) ? cache.fixtures : [];
   const recordsAdded = [];
-  for (const row of cache.fixtures || []) {
+  for (const row of cachedFixtures) {
     const rowTime = Date.parse(row.date + "T12:00:00Z");
     const home = norm(row.home), away = norm(row.away);
     const target = existingFixtures.find(match => {
@@ -246,9 +249,10 @@ async function collectOpenFootball(existingFixtures) {
       recordsAdded.push(externalId);
     }
   }
-  status = { ...status, matched_existing_fixtures: recordsAdded.length, unmatched_fixture_dates: Math.max(0, (cache.fixtures || []).length - recordsAdded.length) };
+  status = { ...status, cache_used: cacheFresh, cache_age_hours: Number.isFinite(cacheAgeMs) ? Math.round(cacheAgeMs / HOUR * 10) / 10 : null,
+    matched_existing_fixtures: recordsAdded.length, unmatched_fixture_dates: Math.max(0, cachedFixtures.length - recordsAdded.length) };
   await writeJson(statusPath, status);
-  return { recordsAdded: recordsAdded.length, fixturesSeen: (cache.fixtures || []).length };
+  return { recordsAdded: recordsAdded.length, fixturesSeen: cachedFixtures.length };
 }
 
 function parseCsv(text) {
