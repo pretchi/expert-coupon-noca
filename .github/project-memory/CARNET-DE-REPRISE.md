@@ -452,3 +452,11 @@ L'audit du dépôt a montré que plusieurs anciennes notes mentionnaient des scr
 - La collecte est planifiée toutes les quatre heures et le workflow d'agents est déclenché après succès de la collecte ; l'agent historique travaille donc de façon récurrente.
 - Les pages publiques restent limitées aux six rubriques. Les fichiers historiques et la banque de données ne sont pas copiés dans l'artefact Pages. Attention : le dépôt GitHub est public, donc « interne » ne signifie pas confidentiel.
 - **Prochaine action exacte :** améliorer le rapprochement historique équipe/identifiant/alias et étendre les sources d'archives aux autres sports sans introduire de résultats non vérifiés ; puis mesurer les échantillons réellement consommés par le simulateur.
+
+
+### Correction après contrôle des dates et correspondances d'équipes
+
+- Le fichier `data/simulation-lab.json` précédemment lu (18:35:40Z) est antérieur au rapport `data/archive-research.json` relu ensuite (18:37:06Z). Son compteur `fixtures_with_archived_history: 0` ne permet pas d'évaluer le nouvel index.
+- Contrôle indépendant : 25 noms d'équipes parmi les 104 équipes distinctes des 105 simulations précédentes correspondent à des profils historiques par normalisation ; 39 rencontres candidates disposent d'au moins un historique d'équipe vérifié dans les 180 jours avant le coup d'envoi.
+- Cela prouve une correspondance potentielle, pas encore une consommation effective par le simulateur. Il faut lire la prochaine simulation créée après l'index historique courant et vérifier `fixtures_with_archived_history`, `home_confirmed_archive_sample` et `away_confirmed_archive_sample`.
+- Ne pas modifier le modèle sur la base de cette vérification manuelle ; elle sert uniquement à contrôler le raccordement des données.
