@@ -5,7 +5,7 @@ const read = async (path, fallback = {}) => {
   catch { return fallback; }
 };
 const [matchesData, board, health, registry, calendar, orders, archive, agentExecutions,
-  thesportsdbStatus, openligadbStatus, tavilyStatus, openaiStatus, grokStatus, apiFootballAudit, basketballSimulationLab] = await Promise.all([
+  thesportsdbStatus, openligadbStatus, tavilyStatus, openaiStatus, grokStatus, apiFootballAudit, basketballSimulationLab, prioritySourceVerification] = await Promise.all([
   read("data/matches.json", { matches: [] }),
   read("data/agent-board.json", { agents: [], task_queue: [], priority_queue: [] }),
   read("data/agent-health.json", { summary: {}, agents: [] }),
@@ -20,7 +20,8 @@ const [matchesData, board, health, registry, calendar, orders, archive, agentExe
   read("data/openai-review-status.json", {}),
   read("data/grok-review-status.json", {}),
   read("data/api-football-audit.json", {}),
-  read("data/basketball-simulation-lab.json", { predictions: [] })
+  read("data/basketball-simulation-lab.json", { predictions: [] }),
+  read("data/priority-source-verification.json", { generated_at: null, summary: {} })
 ]);
 const archiveResearch = await read("data/archive-research.json", { generated_at: null, coverage: {}, teams: {} });
 const [archiveStudy, archiveIntelligence] = await Promise.all([
@@ -171,6 +172,9 @@ const report = {
     priority_fixtures: (board.priority_queue || []).length,
     queued_deep_review_tasks: Number(board.coordinator?.queued_deep_review_tasks || 0),
     review_required_deep_review_tasks: Number(board.coordinator?.review_required_deep_review_tasks || 0),
+    priority_matches_multi_source_verified: Number(prioritySourceVerification.summary?.provenance_multi_source || 0),
+    priority_matches_single_source_review: Number(prioritySourceVerification.summary?.single_source_review || 0),
+    priority_matches_insufficient_provenance: Number(prioritySourceVerification.summary?.insufficient_provenance || 0),
     api_sources_total: apiSources.length,
     api_sources_blocked: blockedApiSources.length,
     api_sources_waiting_for_quota: waitingQuotaSources.length,
