@@ -269,7 +269,16 @@ body:before{
 .analysis-tile-bottom b{color:#ffd66d;letter-spacing:.08em}
 @media(max-width:430px){.analysis-squares{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.analysis-tile{padding:10px;border-radius:13px}.analysis-tile-top{font-size:8px}.analysis-tile-teams{font-size:13px}.analysis-tile-signal{font-size:10px}.analysis-tile-bottom{font-size:8px}}
 @media(min-width:431px) and (max-width:650px){.analysis-squares{grid-template-columns:repeat(2,minmax(0,1fr))}}
-</style><style id="mobile-only-optimization">
+/* Ajustement final des dossiers : deux carrés visibles côte à côte sur téléphone */
+.analysis-squares{grid-template-columns:repeat(auto-fill,minmax(180px,1fr))}
+@media(max-width:650px){
+ .analysis-squares{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+ .analysis-tile{aspect-ratio:1/1;padding:9px;gap:5px;border-radius:12px}
+ .analysis-tile-top{font-size:8px}
+ .analysis-tile-teams{font-size:clamp(11px,3.1vw,14px);gap:4px}
+ .analysis-tile-signal{font-size:9px}
+ .analysis-tile-bottom{font-size:9px;gap:4px}
+}</style><style id="mobile-only-optimization">
 /* Expert Coupon — interface pensée d'abord pour téléphone */
 *{box-sizing:border-box}
 html{width:100%;max-width:100%;overflow-x:hidden;-webkit-text-size-adjust:100%;text-size-adjust:100%}
@@ -575,7 +584,7 @@ function renderAnalysisShelf(base){
    const choices=(sim.markets?.result_1x2||[]).filter(x=>['1','X','2'].includes(String(x.selection))&&Number.isFinite(Number(x.probability_percent))).sort((a,b)=>Number(b.probability_percent)-Number(a.probability_percent));
    const best=choices[0];
    signal=best?(best.selection==='1'?'Tendance '+m.home:best.selection==='2'?'Tendance '+m.away:'Tendance match nul')+' · '+pct(best.probability_percent):'Simulation disponible';
-   confidence='Confiance '+String(sim.confidence||'limitée');
+   confidence='Confiance '+(String(sim.confidence||'limited').toLowerCase()==='moderate'?'modérée':'limitée');
    sample=(sim.evidence?.home_recent_matches??0)+' / '+(sim.evidence?.away_recent_matches??0)+' résultats';
   }else if(p.status==='available'){
    const lean=p.statistical_lean||{};
@@ -923,9 +932,18 @@ function renderEventStatistics(m){
   return '<div class="analysis-evidence-item"><strong>'+esc(label)+'</strong><small>'+value+'</small></div>';
  }).join('');
  const playerData=m.player_statistics||m.players||m.lineups||m.player_events;
- const playerText=playerData
-  ?'<p class="analysis-source-note"><strong>Données joueurs :</strong> informations joueurs reçues pour cette rencontre. Les buteurs, passeurs, titulaires et minutes ne sont affichés que si les détails correspondants sont présents dans la source.</p>'
-  :'<p class="analysis-source-note"><strong>Buteurs, passeurs, compositions et temps de jeu :</strong> aucune donnée joueur vérifiée n’est actuellement jointe à cette rencontre.</p>';
+ const playerRows=Array.isArray(playerData)?playerData:(playerData?.players||playerData?.lineups||playerData?.events||[]);
+ const playerMarkup=playerRows.length?'<div class="analysis-evidence-grid">'+playerRows.slice(0,20).map(player=>{
+  const name=player.name||player.player_name||player.athlete?.displayName||'Joueur non nommé';
+  const goals=player.goals??player.goal_count??player.statistics?.goals;
+  const assists=player.assists??player.assist_count??player.statistics?.assists;
+  const minutes=player.minutes??player.played_minutes??player.statistics?.minutes;
+  const details=[goals!==undefined?'Buts '+goals:null,assists!==undefined?'Passes décisives '+assists:null,minutes!==undefined?'Minutes '+minutes:null].filter(Boolean).join(' · ');
+  return '<div class="analysis-evidence-item"><strong>'+esc(name)+'</strong><small>'+esc(details||'Détail joueur non fourni')+'</small></div>';
+ }).join('')+'</div>':'';
+ const playerText=playerRows.length
+  ?'<p class="analysis-source-note"><strong>Joueurs et événements confirmés par la source :</strong></p>'+playerMarkup
+  :'<p class="analysis-source-note"><strong>Buteurs, passeurs, compositions et temps de jeu :</strong> aucune donnée joueur vérifiée n’est actuellement jointe à cette rencontre.';
  const source=containers.map(root=>root.source||root.provider).find(Boolean)||m.event_statistics?.source||null;
  box.innerHTML='<div class="analysis-evidence-grid">'+cards+'</div>'+playerText+'<p class="hint" style="margin-top:8px">Source événementielle : '+esc(source||'aucune source de statistiques de match confirmée')+'. Les valeurs absentes restent vides : aucune projection de corners, tirs, cartons ou fautes n’est fabriquée.</p>';
 }
