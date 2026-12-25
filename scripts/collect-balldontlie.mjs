@@ -45,7 +45,8 @@ export function normalizeBallDontLieGame(game, retrievedAt = now.toISOString()) 
       source_url: "https://api.balldontlie.io/v1/games",
       external_id: String(game.id),
       verified_at: retrievedAt,
-      role: "independent_nba_fixture_source"
+      role: "secondary_nba_fixture_source",
+      independence: "unverified_upstream_lineage_do_not_count_as_independent_confirmation"
     }],
     verified_at: retrievedAt,
     basketball_score: null
