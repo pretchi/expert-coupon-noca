@@ -1,11 +1,11 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-25T21:37:39.218Z",
+  "generated_at": "2026-12-25T21:54:06.263Z",
   "model": "Expert Coupon Basketball Simulator v1",
   "policy": "No bookmaker inputs; only verified completed ESPN team results stored in the internal basketball history.",
   "coverage": {
-    "fixtures_considered": 38,
-    "simulated": 25,
+    "fixtures_considered": 36,
+    "simulated": 23,
     "insufficient_history": 13,
     "teams_profiled": 336,
     "verified_historical_results": 3349,
@@ -363,7 +363,7 @@
       "date": "2026-12-25T22:00:00.000Z",
       "competition": "NBA",
       "model": "Expert Coupon Basketball Simulator v1",
-      "generated_at": "2026-12-25T21:37:39.218Z",
+      "generated_at": "2026-12-25T21:54:06.263Z",
       "sample": {
         "home": 10,
         "away": 10,
@@ -765,7 +765,7 @@
       "date": "2026-12-26T01:00:00.000Z",
       "competition": "NBA",
       "model": "Expert Coupon Basketball Simulator v1",
-      "generated_at": "2026-12-25T21:37:39.218Z",
+      "generated_at": "2026-12-25T21:54:06.263Z",
       "sample": {
         "home": 10,
         "away": 10,
@@ -1167,7 +1167,7 @@
       "date": "2026-12-26T03:30:00.000Z",
       "competition": "NBA",
       "model": "Expert Coupon Basketball Simulator v1",
-      "generated_at": "2026-12-25T21:37:39.218Z",
+      "generated_at": "2026-12-25T21:54:06.263Z",
       "sample": {
         "home": 10,
         "away": 10,
@@ -1569,7 +1569,7 @@
       "date": "2026-12-26T18:00:00.000Z",
       "competition": "NBA",
       "model": "Expert Coupon Basketball Simulator v1",
-      "generated_at": "2026-12-25T21:37:39.218Z",
+      "generated_at": "2026-12-25T21:54:06.263Z",
       "sample": {
         "home": 10,
         "away": 10,
@@ -1971,7 +1971,7 @@
       "date": "2026-12-26T20:30:00.000Z",
       "competition": "NBA",
       "model": "Expert Coupon Basketball Simulator v1",
-      "generated_at": "2026-12-25T21:37:39.218Z",
+      "generated_at": "2026-12-25T21:54:06.263Z",
       "sample": {
         "home": 10,
         "away": 10,
@@ -2373,7 +2373,7 @@
       "date": "2026-12-26T22:00:00.000Z",
       "competition": "NBA",
       "model": "Expert Coupon Basketball Simulator v1",
-      "generated_at": "2026-12-25T21:37:39.218Z",
+      "generated_at": "2026-12-25T21:54:06.263Z",
       "sample": {
         "home": 10,
         "away": 10,
@@ -2775,7 +2775,7 @@
       "date": "2026-12-26T23:00:00.000Z",
       "competition": "NBA",
       "model": "Expert Coupon Basketball Simulator v1",
-      "generated_at": "2026-12-25T21:37:39.218Z",
+      "generated_at": "2026-12-25T21:54:06.263Z",
       "sample": {
         "home": 10,
         "away": 10,
@@ -3177,7 +3177,7 @@
       "date": "2026-12-27T00:00:00.000Z",
       "competition": "NBA",
       "model": "Expert Coupon Basketball Simulator v1",
-      "generated_at": "2026-12-25T21:37:39.218Z",
+      "generated_at": "2026-12-25T21:54:06.263Z",
       "sample": {
         "home": 10,
         "away": 10,
@@ -3579,7 +3579,7 @@
       "date": "2026-12-27T01:00:00.000Z",
       "competition": "NBA",
       "model": "Expert Coupon Basketball Simulator v1",
-      "generated_at": "2026-12-25T21:37:39.218Z",
+      "generated_at": "2026-12-25T21:54:06.263Z",
       "sample": {
         "home": 10,
         "away": 10,
@@ -3610,408 +3610,6 @@
         "source_count": 2,
         "source_domain_count": 1,
         "latest_result_date": "2026-12-24T00:30:00.000Z",
-        "data_source": "Historique interne des résultats récents ESPN",
-        "historical_window_days": 180
-      },
-      "independence": {
-        "bookmaker_data_used": false,
-        "inputs": [
-          "Résultats terminés ESPN conservés dans la banque interne",
-          "Points marqués et encaissés",
-          "Forme récente",
-          "Séparation domicile/extérieur"
-        ]
-      },
-      "limitations": [
-        "Modèle indicatif non calibré par backtest suffisant.",
-        "Blessures, rotations, compositions, rythme, fatigue et temps de repos non intégrés.",
-        "Aucune cote ni donnée bookmaker n'entre dans le calcul.",
-        "L'historique utilisé est celui du club et ne doit pas être remplacé par des résultats de sélections nationales."
-      ],
-      "note": "Projection indépendante basée sur les résultats ESPN vérifiés enregistrés dans la banque interne."
-    },
-    {
-      "match_id": "espn-basketball-401910193",
-      "sport": "basketball",
-      "status": "available",
-      "home": {
-        "sample_size": 10,
-        "wins": 6,
-        "losses": 4,
-        "win_rate": 0.6,
-        "last5": {
-          "sample_size": 5,
-          "form": "WWWLW",
-          "wins": 4,
-          "losses": 1,
-          "win_rate": 0.8,
-          "average_points_for": 121,
-          "average_points_against": 113
-        },
-        "average_points_for": 117.2,
-        "average_points_against": 112.2,
-        "average_total_points": 229.4,
-        "average_margin": 5,
-        "venue_split": {
-          "home": {
-            "sample_size": 6,
-            "average_points_for": 115.83333333333333,
-            "average_points_against": 110.66666666666667,
-            "win_rate": 0.5
-          },
-          "away": {
-            "sample_size": 4,
-            "average_points_for": 119.25,
-            "average_points_against": 114.5,
-            "win_rate": 0.75
-          }
-        },
-        "total_thresholds": [
-          {
-            "threshold": 160,
-            "over_rate": 1,
-            "sample_size": 10
-          },
-          {
-            "threshold": 180,
-            "over_rate": 1,
-            "sample_size": 10
-          },
-          {
-            "threshold": 200,
-            "over_rate": 0.9,
-            "sample_size": 10
-          },
-          {
-            "threshold": 220,
-            "over_rate": 0.8,
-            "sample_size": 10
-          },
-          {
-            "threshold": 240,
-            "over_rate": 0.3,
-            "sample_size": 10
-          }
-        ],
-        "recent_results": [
-          {
-            "date": "2026-12-24T03:00:00.000Z",
-            "opponent": "Sacramento Kings",
-            "venue": "away",
-            "points_for": 117,
-            "points_against": 111,
-            "result": "W",
-            "source": "ESPN",
-            "source_url": "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/teams/6/schedule",
-            "verified_at": "2026-12-25T19:37:03.290Z"
-          },
-          {
-            "date": "2026-12-23T03:30:00.000Z",
-            "opponent": "Golden State Warriors",
-            "venue": "away",
-            "points_for": 128,
-            "points_against": 118,
-            "result": "W",
-            "source": "ESPN",
-            "source_url": "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/teams/6/schedule",
-            "verified_at": "2026-12-25T19:37:03.290Z"
-          },
-          {
-            "date": "2026-12-20T01:00:00.000Z",
-            "opponent": "Chicago Bulls",
-            "venue": "home",
-            "points_for": 128,
-            "points_against": 107,
-            "result": "W",
-            "source": "ESPN",
-            "source_url": "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/teams/6/schedule",
-            "verified_at": "2026-12-25T19:37:03.290Z"
-          },
-          {
-            "date": "2026-12-18T00:00:00.000Z",
-            "opponent": "Philadelphia 76ers",
-            "venue": "away",
-            "points_for": 108,
-            "points_against": 111,
-            "result": "L",
-            "source": "ESPN",
-            "source_url": "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/teams/6/schedule",
-            "verified_at": "2026-12-25T19:37:03.290Z"
-          },
-          {
-            "date": "2026-12-17T00:30:00.000Z",
-            "opponent": "Brooklyn Nets",
-            "venue": "away",
-            "points_for": 124,
-            "points_against": 118,
-            "result": "W",
-            "source": "ESPN",
-            "source_url": "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/teams/6/schedule",
-            "verified_at": "2026-12-25T19:37:03.290Z"
-          },
-          {
-            "date": "2026-12-15T01:00:00.000Z",
-            "opponent": "Milwaukee Bucks",
-            "venue": "home",
-            "points_for": 119,
-            "points_against": 104,
-            "result": "W",
-            "source": "ESPN",
-            "source_url": "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/teams/6/schedule",
-            "verified_at": "2026-12-25T19:37:03.290Z"
-          },
-          {
-            "date": "2026-12-11T01:00:00.000Z",
-            "opponent": "Portland Trail Blazers",
-            "venue": "home",
-            "points_for": 129,
-            "points_against": 95,
-            "result": "W",
-            "source": "ESPN",
-            "source_url": "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/teams/6/schedule",
-            "verified_at": "2026-12-25T19:37:03.290Z"
-          },
-          {
-            "date": "2026-12-05T02:30:00.000Z",
-            "opponent": "San Antonio Spurs",
-            "venue": "home",
-            "points_for": 122,
-            "points_against": 129,
-            "result": "L",
-            "source": "ESPN",
-            "source_url": "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/teams/6/schedule",
-            "verified_at": "2026-12-25T19:37:03.290Z"
-          },
-          {
-            "date": "2026-12-03T01:00:00.000Z",
-            "opponent": "Orlando Magic",
-            "venue": "home",
-            "points_for": 96,
-            "points_against": 104,
-            "result": "L",
-            "source": "ESPN",
-            "source_url": "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/teams/6/schedule",
-            "verified_at": "2026-12-25T19:37:03.290Z"
-          },
-          {
-            "date": "2026-12-01T01:00:00.000Z",
-            "opponent": "Boston Celtics",
-            "venue": "home",
-            "points_for": 101,
-            "points_against": 125,
-            "result": "L",
-            "source": "ESPN",
-            "source_url": "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/teams/6/schedule",
-            "verified_at": "2026-12-25T19:37:03.290Z"
-          }
-        ]
-      },
-      "away": {
-        "sample_size": 10,
-        "wins": 6,
-        "losses": 4,
-        "win_rate": 0.6,
-        "last5": {
-          "sample_size": 5,
-          "form": "LWWWW",
-          "wins": 4,
-          "losses": 1,
-          "win_rate": 0.8,
-          "average_points_for": 109,
-          "average_points_against": 108.2
-        },
-        "average_points_for": 111.8,
-        "average_points_against": 112.3,
-        "average_total_points": 224.1,
-        "average_margin": -0.5,
-        "venue_split": {
-          "home": {
-            "sample_size": 5,
-            "average_points_for": 109,
-            "average_points_against": 114.4,
-            "win_rate": 0.4
-          },
-          "away": {
-            "sample_size": 5,
-            "average_points_for": 114.6,
-            "average_points_against": 110.2,
-            "win_rate": 0.8
-          }
-        },
-        "total_thresholds": [
-          {
-            "threshold": 160,
-            "over_rate": 1,
-            "sample_size": 10
-          },
-          {
-            "threshold": 180,
-            "over_rate": 1,
-            "sample_size": 10
-          },
-          {
-            "threshold": 200,
-            "over_rate": 0.9,
-            "sample_size": 10
-          },
-          {
-            "threshold": 220,
-            "over_rate": 0.7,
-            "sample_size": 10
-          },
-          {
-            "threshold": 240,
-            "over_rate": 0.1,
-            "sample_size": 10
-          }
-        ],
-        "recent_results": [
-          {
-            "date": "2026-12-24T02:00:00.000Z",
-            "opponent": "Indiana Pacers",
-            "venue": "home",
-            "points_for": 82,
-            "points_against": 111,
-            "result": "L",
-            "source": "ESPN",
-            "source_url": "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/teams/21/schedule",
-            "verified_at": "2026-12-25T19:37:03.290Z"
-          },
-          {
-            "date": "2026-12-22T01:00:00.000Z",
-            "opponent": "Minnesota Timberwolves",
-            "venue": "away",
-            "points_for": 119,
-            "points_against": 113,
-            "result": "W",
-            "source": "ESPN",
-            "source_url": "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/teams/21/schedule",
-            "verified_at": "2026-12-25T19:37:03.290Z"
-          },
-          {
-            "date": "2026-12-20T21:00:00.000Z",
-            "opponent": "Memphis Grizzlies",
-            "venue": "away",
-            "points_for": 105,
-            "points_against": 96,
-            "result": "W",
-            "source": "ESPN",
-            "source_url": "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/teams/21/schedule",
-            "verified_at": "2026-12-25T19:37:03.290Z"
-          },
-          {
-            "date": "2026-12-19T01:00:00.000Z",
-            "opponent": "Milwaukee Bucks",
-            "venue": "away",
-            "points_for": 119,
-            "points_against": 113,
-            "result": "W",
-            "source": "ESPN",
-            "source_url": "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/teams/21/schedule",
-            "verified_at": "2026-12-25T19:37:03.290Z"
-          },
-          {
-            "date": "2026-12-17T00:00:00.000Z",
-            "opponent": "Detroit Pistons",
-            "venue": "away",
-            "points_for": 120,
-            "points_against": 108,
-            "result": "W",
-            "source": "ESPN",
-            "source_url": "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/teams/21/schedule",
-            "verified_at": "2026-12-25T19:37:03.290Z"
-          },
-          {
-            "date": "2026-12-15T02:00:00.000Z",
-            "opponent": "Atlanta Hawks",
-            "venue": "home",
-            "points_for": 124,
-            "points_against": 106,
-            "result": "W",
-            "source": "ESPN",
-            "source_url": "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/teams/21/schedule",
-            "verified_at": "2026-12-25T19:37:03.290Z"
-          },
-          {
-            "date": "2026-12-13T02:00:00.000Z",
-            "opponent": "Minnesota Timberwolves",
-            "venue": "home",
-            "points_for": 119,
-            "points_against": 131,
-            "result": "L",
-            "source": "ESPN",
-            "source_url": "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/teams/21/schedule",
-            "verified_at": "2026-12-25T19:37:03.290Z"
-          },
-          {
-            "date": "2026-12-11T02:00:00.000Z",
-            "opponent": "Oklahoma City Thunder",
-            "venue": "home",
-            "points_for": 104,
-            "points_against": 123,
-            "result": "L",
-            "source": "ESPN",
-            "source_url": "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/teams/21/schedule",
-            "verified_at": "2026-12-25T19:37:03.290Z"
-          },
-          {
-            "date": "2026-12-06T20:30:00.000Z",
-            "opponent": "Houston Rockets",
-            "venue": "away",
-            "points_for": 110,
-            "points_against": 121,
-            "result": "L",
-            "source": "ESPN",
-            "source_url": "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/teams/21/schedule",
-            "verified_at": "2026-12-25T19:37:03.290Z"
-          },
-          {
-            "date": "2026-12-03T02:00:00.000Z",
-            "opponent": "Sacramento Kings",
-            "venue": "home",
-            "points_for": 116,
-            "points_against": 101,
-            "result": "W",
-            "source": "ESPN",
-            "source_url": "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/teams/21/schedule",
-            "verified_at": "2026-12-25T19:37:03.290Z"
-          }
-        ]
-      },
-      "date": "2026-12-27T01:00:00.000Z",
-      "competition": "NBA",
-      "model": "Expert Coupon Basketball Simulator v1",
-      "generated_at": "2026-12-25T21:37:39.218Z",
-      "sample": {
-        "home": 10,
-        "away": 10,
-        "home_at_home": 6,
-        "away_away": 5
-      },
-      "home_team_id": "6",
-      "away_team_id": "21",
-      "projection": {
-        "home_points": 113.6,
-        "away_points": 112.4,
-        "total_points": 226,
-        "home_margin": 1.2,
-        "lean": "match_serre",
-        "method": "moyenne attaque/défense avec pondération domicile/extérieur (65 % venue, 35 % global si échantillon venue ≥ 3)"
-      },
-      "confidence": "modérée",
-      "evidence": {
-        "home_recent_matches": 10,
-        "away_recent_matches": 10,
-        "home_confirmed_archive_sample": 0,
-        "away_confirmed_archive_sample": 0,
-        "archive_used": false,
-        "source_urls": [
-          "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/teams/6/schedule",
-          "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/teams/21/schedule"
-        ],
-        "source_count": 2,
-        "source_domain_count": 1,
-        "latest_result_date": "2026-12-24T03:00:00.000Z",
         "data_source": "Historique interne des résultats récents ESPN",
         "historical_window_days": 180
       },
@@ -4383,7 +3981,7 @@
       "date": "2026-12-27T03:30:00.000Z",
       "competition": "NBA",
       "model": "Expert Coupon Basketball Simulator v1",
-      "generated_at": "2026-12-25T21:37:39.218Z",
+      "generated_at": "2026-12-25T21:54:06.263Z",
       "sample": {
         "home": 10,
         "away": 10,
@@ -4674,7 +4272,7 @@
       "date": "2026-12-27T19:00:00.000Z",
       "competition": "NCAA Men's Basketball",
       "model": "Expert Coupon Basketball Simulator v1",
-      "generated_at": "2026-12-25T21:37:39.218Z",
+      "generated_at": "2026-12-25T21:54:06.263Z",
       "sample": {
         "home": 10,
         "away": 0,
@@ -4957,7 +4555,7 @@
       "date": "2026-12-27T20:00:00.000Z",
       "competition": "NCAA Men's Basketball",
       "model": "Expert Coupon Basketball Simulator v1",
-      "generated_at": "2026-12-25T21:37:39.218Z",
+      "generated_at": "2026-12-25T21:54:06.263Z",
       "sample": {
         "home": 10,
         "away": 0,
@@ -5351,7 +4949,7 @@
       "date": "2026-12-27T20:30:00.000Z",
       "competition": "NBA",
       "model": "Expert Coupon Basketball Simulator v1",
-      "generated_at": "2026-12-25T21:37:39.218Z",
+      "generated_at": "2026-12-25T21:54:06.263Z",
       "sample": {
         "home": 10,
         "away": 10,
@@ -5642,7 +5240,7 @@
       "date": "2026-12-27T20:30:00.000Z",
       "competition": "NCAA Men's Basketball",
       "model": "Expert Coupon Basketball Simulator v1",
-      "generated_at": "2026-12-25T21:37:39.218Z",
+      "generated_at": "2026-12-25T21:54:06.263Z",
       "sample": {
         "home": 10,
         "away": 0,
@@ -5925,7 +5523,7 @@
       "date": "2026-12-27T21:00:00.000Z",
       "competition": "NCAA Men's Basketball",
       "model": "Expert Coupon Basketball Simulator v1",
-      "generated_at": "2026-12-25T21:37:39.218Z",
+      "generated_at": "2026-12-25T21:54:06.263Z",
       "sample": {
         "home": 10,
         "away": 0,
@@ -6319,7 +5917,7 @@
       "date": "2026-12-27T23:00:00.000Z",
       "competition": "NBA",
       "model": "Expert Coupon Basketball Simulator v1",
-      "generated_at": "2026-12-25T21:37:39.218Z",
+      "generated_at": "2026-12-25T21:54:06.263Z",
       "sample": {
         "home": 10,
         "away": 10,
@@ -6350,408 +5948,6 @@
         "source_count": 2,
         "source_domain_count": 1,
         "latest_result_date": "2026-12-24T00:00:00.000Z",
-        "data_source": "Historique interne des résultats récents ESPN",
-        "historical_window_days": 180
-      },
-      "independence": {
-        "bookmaker_data_used": false,
-        "inputs": [
-          "Résultats terminés ESPN conservés dans la banque interne",
-          "Points marqués et encaissés",
-          "Forme récente",
-          "Séparation domicile/extérieur"
-        ]
-      },
-      "limitations": [
-        "Modèle indicatif non calibré par backtest suffisant.",
-        "Blessures, rotations, compositions, rythme, fatigue et temps de repos non intégrés.",
-        "Aucune cote ni donnée bookmaker n'entre dans le calcul.",
-        "L'historique utilisé est celui du club et ne doit pas être remplacé par des résultats de sélections nationales."
-      ],
-      "note": "Projection indépendante basée sur les résultats ESPN vérifiés enregistrés dans la banque interne."
-    },
-    {
-      "match_id": "espn-basketball-401910197",
-      "sport": "basketball",
-      "status": "available",
-      "home": {
-        "sample_size": 10,
-        "wins": 7,
-        "losses": 3,
-        "win_rate": 0.7,
-        "last5": {
-          "sample_size": 5,
-          "form": "LWWWL",
-          "wins": 3,
-          "losses": 2,
-          "win_rate": 0.6,
-          "average_points_for": 116,
-          "average_points_against": 118.2
-        },
-        "average_points_for": 118.3,
-        "average_points_against": 115.7,
-        "average_total_points": 234,
-        "average_margin": 2.6,
-        "venue_split": {
-          "home": {
-            "sample_size": 7,
-            "average_points_for": 120.28571428571429,
-            "average_points_against": 112.28571428571429,
-            "win_rate": 0.8571428571428571
-          },
-          "away": {
-            "sample_size": 3,
-            "average_points_for": 113.66666666666667,
-            "average_points_against": 123.66666666666667,
-            "win_rate": 0.3333333333333333
-          }
-        },
-        "total_thresholds": [
-          {
-            "threshold": 160,
-            "over_rate": 1,
-            "sample_size": 10
-          },
-          {
-            "threshold": 180,
-            "over_rate": 1,
-            "sample_size": 10
-          },
-          {
-            "threshold": 200,
-            "over_rate": 1,
-            "sample_size": 10
-          },
-          {
-            "threshold": 220,
-            "over_rate": 0.8,
-            "sample_size": 10
-          },
-          {
-            "threshold": 240,
-            "over_rate": 0.5,
-            "sample_size": 10
-          }
-        ],
-        "recent_results": [
-          {
-            "date": "2026-12-24T00:30:00.000Z",
-            "opponent": "Chicago Bulls",
-            "venue": "home",
-            "points_for": 110,
-            "points_against": 143,
-            "result": "L",
-            "source": "ESPN",
-            "source_url": "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/teams/14/schedule",
-            "verified_at": "2026-12-25T19:37:03.290Z"
-          },
-          {
-            "date": "2026-12-22T00:30:00.000Z",
-            "opponent": "Chicago Bulls",
-            "venue": "home",
-            "points_for": 128,
-            "points_against": 122,
-            "result": "W",
-            "source": "ESPN",
-            "source_url": "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/teams/14/schedule",
-            "verified_at": "2026-12-25T19:37:03.290Z"
-          },
-          {
-            "date": "2026-12-20T23:00:00.000Z",
-            "opponent": "Sacramento Kings",
-            "venue": "home",
-            "points_for": 119,
-            "points_against": 107,
-            "result": "W",
-            "source": "ESPN",
-            "source_url": "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/teams/14/schedule",
-            "verified_at": "2026-12-25T19:37:03.290Z"
-          },
-          {
-            "date": "2026-12-19T01:00:00.000Z",
-            "opponent": "LA Clippers",
-            "venue": "home",
-            "points_for": 117,
-            "points_against": 106,
-            "result": "W",
-            "source": "ESPN",
-            "source_url": "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/teams/14/schedule",
-            "verified_at": "2026-12-25T19:37:03.290Z"
-          },
-          {
-            "date": "2026-12-17T01:00:00.000Z",
-            "opponent": "Memphis Grizzlies",
-            "venue": "away",
-            "points_for": 106,
-            "points_against": 113,
-            "result": "L",
-            "source": "ESPN",
-            "source_url": "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/teams/14/schedule",
-            "verified_at": "2026-12-25T19:37:03.290Z"
-          },
-          {
-            "date": "2026-12-15T01:00:00.000Z",
-            "opponent": "Chicago Bulls",
-            "venue": "away",
-            "points_for": 125,
-            "points_against": 120,
-            "result": "W",
-            "source": "ESPN",
-            "source_url": "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/teams/14/schedule",
-            "verified_at": "2026-12-25T19:37:03.290Z"
-          },
-          {
-            "date": "2026-12-13T01:30:00.000Z",
-            "opponent": "New York Knicks",
-            "venue": "home",
-            "points_for": 104,
-            "points_against": 98,
-            "result": "W",
-            "source": "ESPN",
-            "source_url": "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/teams/14/schedule",
-            "verified_at": "2026-12-25T19:37:03.290Z"
-          },
-          {
-            "date": "2026-12-11T00:30:00.000Z",
-            "opponent": "Cleveland Cavaliers",
-            "venue": "home",
-            "points_for": 139,
-            "points_against": 89,
-            "result": "W",
-            "source": "ESPN",
-            "source_url": "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/teams/14/schedule",
-            "verified_at": "2026-12-25T19:37:03.290Z"
-          },
-          {
-            "date": "2026-12-08T00:00:00.000Z",
-            "opponent": "Indiana Pacers",
-            "venue": "away",
-            "points_for": 110,
-            "points_against": 138,
-            "result": "L",
-            "source": "ESPN",
-            "source_url": "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/teams/14/schedule",
-            "verified_at": "2026-12-25T19:37:03.290Z"
-          },
-          {
-            "date": "2026-12-04T00:30:00.000Z",
-            "opponent": "Washington Wizards",
-            "venue": "home",
-            "points_for": 125,
-            "points_against": 121,
-            "result": "W",
-            "source": "ESPN",
-            "source_url": "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/teams/14/schedule",
-            "verified_at": "2026-12-25T19:37:03.290Z"
-          }
-        ]
-      },
-      "away": {
-        "sample_size": 10,
-        "wins": 6,
-        "losses": 4,
-        "win_rate": 0.6,
-        "last5": {
-          "sample_size": 5,
-          "form": "WWLWW",
-          "wins": 4,
-          "losses": 1,
-          "win_rate": 0.8,
-          "average_points_for": 114.8,
-          "average_points_against": 104.8
-        },
-        "average_points_for": 109.3,
-        "average_points_against": 104.9,
-        "average_total_points": 214.2,
-        "average_margin": 4.4,
-        "venue_split": {
-          "home": {
-            "sample_size": 6,
-            "average_points_for": 109.66666666666667,
-            "average_points_against": 103.83333333333333,
-            "win_rate": 0.6666666666666666
-          },
-          "away": {
-            "sample_size": 4,
-            "average_points_for": 108.75,
-            "average_points_against": 106.5,
-            "win_rate": 0.5
-          }
-        },
-        "total_thresholds": [
-          {
-            "threshold": 160,
-            "over_rate": 1,
-            "sample_size": 10
-          },
-          {
-            "threshold": 180,
-            "over_rate": 1,
-            "sample_size": 10
-          },
-          {
-            "threshold": 200,
-            "over_rate": 0.8,
-            "sample_size": 10
-          },
-          {
-            "threshold": 220,
-            "over_rate": 0.4,
-            "sample_size": 10
-          },
-          {
-            "threshold": 240,
-            "over_rate": 0.1,
-            "sample_size": 10
-          }
-        ],
-        "recent_results": [
-          {
-            "date": "2026-12-24T00:00:00.000Z",
-            "opponent": "Orlando Magic",
-            "venue": "away",
-            "points_for": 129,
-            "points_against": 114,
-            "result": "W",
-            "source": "ESPN",
-            "source_url": "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/teams/30/schedule",
-            "verified_at": "2026-12-25T19:37:03.290Z"
-          },
-          {
-            "date": "2026-12-22T00:00:00.000Z",
-            "opponent": "Philadelphia 76ers",
-            "venue": "home",
-            "points_for": 107,
-            "points_against": 96,
-            "result": "W",
-            "source": "ESPN",
-            "source_url": "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/teams/30/schedule",
-            "verified_at": "2026-12-25T19:37:03.290Z"
-          },
-          {
-            "date": "2026-12-19T23:00:00.000Z",
-            "opponent": "Portland Trail Blazers",
-            "venue": "home",
-            "points_for": 108,
-            "points_against": 119,
-            "result": "L",
-            "source": "ESPN",
-            "source_url": "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/teams/30/schedule",
-            "verified_at": "2026-12-25T19:37:03.290Z"
-          },
-          {
-            "date": "2026-12-19T00:00:00.000Z",
-            "opponent": "Oklahoma City Thunder",
-            "venue": "home",
-            "points_for": 121,
-            "points_against": 109,
-            "result": "W",
-            "source": "ESPN",
-            "source_url": "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/teams/30/schedule",
-            "verified_at": "2026-12-25T19:37:03.290Z"
-          },
-          {
-            "date": "2026-12-17T00:00:00.000Z",
-            "opponent": "LA Clippers",
-            "venue": "home",
-            "points_for": 109,
-            "points_against": 86,
-            "result": "W",
-            "source": "ESPN",
-            "source_url": "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/teams/30/schedule",
-            "verified_at": "2026-12-25T19:37:03.290Z"
-          },
-          {
-            "date": "2026-12-15T00:00:00.000Z",
-            "opponent": "Toronto Raptors",
-            "venue": "home",
-            "points_for": 110,
-            "points_against": 99,
-            "result": "W",
-            "source": "ESPN",
-            "source_url": "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/teams/30/schedule",
-            "verified_at": "2026-12-25T19:37:03.290Z"
-          },
-          {
-            "date": "2026-12-13T00:00:00.000Z",
-            "opponent": "Washington Wizards",
-            "venue": "away",
-            "points_for": 96,
-            "points_against": 90,
-            "result": "W",
-            "source": "ESPN",
-            "source_url": "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/teams/30/schedule",
-            "verified_at": "2026-12-25T19:37:03.290Z"
-          },
-          {
-            "date": "2026-12-11T00:00:00.000Z",
-            "opponent": "New York Knicks",
-            "venue": "home",
-            "points_for": 103,
-            "points_against": 114,
-            "result": "L",
-            "source": "ESPN",
-            "source_url": "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/teams/30/schedule",
-            "verified_at": "2026-12-25T19:37:03.290Z"
-          },
-          {
-            "date": "2026-12-08T00:30:00.000Z",
-            "opponent": "Toronto Raptors",
-            "venue": "away",
-            "points_for": 111,
-            "points_against": 117,
-            "result": "L",
-            "source": "ESPN",
-            "source_url": "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/teams/30/schedule",
-            "verified_at": "2026-12-25T19:37:03.290Z"
-          },
-          {
-            "date": "2026-12-03T00:30:00.000Z",
-            "opponent": "Boston Celtics",
-            "venue": "away",
-            "points_for": 99,
-            "points_against": 105,
-            "result": "L",
-            "source": "ESPN",
-            "source_url": "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/teams/30/schedule",
-            "verified_at": "2026-12-25T19:37:03.290Z"
-          }
-        ]
-      },
-      "date": "2026-12-27T23:00:00.000Z",
-      "competition": "NBA",
-      "model": "Expert Coupon Basketball Simulator v1",
-      "generated_at": "2026-12-25T21:37:39.218Z",
-      "sample": {
-        "home": 10,
-        "away": 10,
-        "home_at_home": 7,
-        "away_away": 4
-      },
-      "home_team_id": "14",
-      "away_team_id": "30",
-      "projection": {
-        "home_points": 112.8,
-        "away_points": 111.2,
-        "total_points": 224,
-        "home_margin": 1.6,
-        "lean": "match_serre",
-        "method": "moyenne attaque/défense avec pondération domicile/extérieur (65 % venue, 35 % global si échantillon venue ≥ 3)"
-      },
-      "confidence": "modérée",
-      "evidence": {
-        "home_recent_matches": 10,
-        "away_recent_matches": 10,
-        "home_confirmed_archive_sample": 0,
-        "away_confirmed_archive_sample": 0,
-        "archive_used": false,
-        "source_urls": [
-          "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/teams/14/schedule",
-          "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/teams/30/schedule"
-        ],
-        "source_count": 2,
-        "source_domain_count": 1,
-        "latest_result_date": "2026-12-24T00:30:00.000Z",
         "data_source": "Historique interne des résultats récents ESPN",
         "historical_window_days": 180
       },
@@ -7123,7 +6319,7 @@
       "date": "2026-12-27T23:00:00.000Z",
       "competition": "NBA",
       "model": "Expert Coupon Basketball Simulator v1",
-      "generated_at": "2026-12-25T21:37:39.218Z",
+      "generated_at": "2026-12-25T21:54:06.263Z",
       "sample": {
         "home": 10,
         "away": 10,
@@ -7525,7 +6721,7 @@
       "date": "2026-12-27T23:00:00.000Z",
       "competition": "NBA",
       "model": "Expert Coupon Basketball Simulator v1",
-      "generated_at": "2026-12-25T21:37:39.218Z",
+      "generated_at": "2026-12-25T21:54:06.263Z",
       "sample": {
         "home": 10,
         "away": 10,
@@ -7927,7 +7123,7 @@
       "date": "2026-12-27T23:00:00.000Z",
       "competition": "NBA",
       "model": "Expert Coupon Basketball Simulator v1",
-      "generated_at": "2026-12-25T21:37:39.218Z",
+      "generated_at": "2026-12-25T21:54:06.263Z",
       "sample": {
         "home": 10,
         "away": 10,
@@ -8329,7 +7525,7 @@
       "date": "2026-12-28T00:00:00.000Z",
       "competition": "NBA",
       "model": "Expert Coupon Basketball Simulator v1",
-      "generated_at": "2026-12-25T21:37:39.218Z",
+      "generated_at": "2026-12-25T21:54:06.263Z",
       "sample": {
         "home": 10,
         "away": 10,
@@ -8731,7 +7927,7 @@
       "date": "2026-12-28T00:00:00.000Z",
       "competition": "NBA",
       "model": "Expert Coupon Basketball Simulator v1",
-      "generated_at": "2026-12-25T21:37:39.218Z",
+      "generated_at": "2026-12-25T21:54:06.263Z",
       "sample": {
         "home": 10,
         "away": 10,
@@ -9133,7 +8329,7 @@
       "date": "2026-12-28T01:00:00.000Z",
       "competition": "NBA",
       "model": "Expert Coupon Basketball Simulator v1",
-      "generated_at": "2026-12-25T21:37:39.218Z",
+      "generated_at": "2026-12-25T21:54:06.263Z",
       "sample": {
         "home": 10,
         "away": 10,
@@ -9535,7 +8731,7 @@
       "date": "2026-12-28T01:30:00.000Z",
       "competition": "NBA",
       "model": "Expert Coupon Basketball Simulator v1",
-      "generated_at": "2026-12-25T21:37:39.218Z",
+      "generated_at": "2026-12-25T21:54:06.263Z",
       "sample": {
         "home": 10,
         "away": 10,
@@ -9937,7 +9133,7 @@
       "date": "2026-12-28T02:00:00.000Z",
       "competition": "NBA",
       "model": "Expert Coupon Basketball Simulator v1",
-      "generated_at": "2026-12-25T21:37:39.218Z",
+      "generated_at": "2026-12-25T21:54:06.263Z",
       "sample": {
         "home": 10,
         "away": 10,
@@ -10339,7 +9535,7 @@
       "date": "2026-12-28T02:00:00.000Z",
       "competition": "NBA",
       "model": "Expert Coupon Basketball Simulator v1",
-      "generated_at": "2026-12-25T21:37:39.218Z",
+      "generated_at": "2026-12-25T21:54:06.263Z",
       "sample": {
         "home": 10,
         "away": 10,
@@ -10630,7 +9826,7 @@
       "date": "2026-12-28T17:00:00.000Z",
       "competition": "NCAA Men's Basketball",
       "model": "Expert Coupon Basketball Simulator v1",
-      "generated_at": "2026-12-25T21:37:39.218Z",
+      "generated_at": "2026-12-25T21:54:06.263Z",
       "sample": {
         "home": 10,
         "away": 0,
@@ -10913,7 +10109,7 @@
       "date": "2026-12-28T17:00:00.000Z",
       "competition": "NCAA Men's Basketball",
       "model": "Expert Coupon Basketball Simulator v1",
-      "generated_at": "2026-12-25T21:37:39.218Z",
+      "generated_at": "2026-12-25T21:54:06.263Z",
       "sample": {
         "home": 10,
         "away": 0,
@@ -11196,7 +10392,7 @@
       "date": "2026-12-28T18:00:00.000Z",
       "competition": "NCAA Men's Basketball",
       "model": "Expert Coupon Basketball Simulator v1",
-      "generated_at": "2026-12-25T21:37:39.218Z",
+      "generated_at": "2026-12-25T21:54:06.263Z",
       "sample": {
         "home": 10,
         "away": 0,
@@ -11368,7 +10564,7 @@
       "date": "2026-12-28T19:00:00.000Z",
       "competition": "NCAA Men's Basketball",
       "model": "Expert Coupon Basketball Simulator v1",
-      "generated_at": "2026-12-25T21:37:39.218Z",
+      "generated_at": "2026-12-25T21:54:06.263Z",
       "sample": {
         "home": 0,
         "away": 0,
@@ -11654,7 +10850,7 @@
             "result": "L",
             "source": "ESPN",
             "source_url": "https://site.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/teams/3229/schedule",
-            "verified_at": "2026-12-25T21:37:20.816Z"
+            "verified_at": "2026-12-25T21:53:47.583Z"
           },
           {
             "date": "2026-12-19T00:00:00.000Z",
@@ -11665,7 +10861,7 @@
             "result": "L",
             "source": "ESPN",
             "source_url": "https://site.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/teams/3229/schedule",
-            "verified_at": "2026-12-25T21:37:20.816Z"
+            "verified_at": "2026-12-25T21:53:47.583Z"
           },
           {
             "date": "2026-12-12T18:00:00.000Z",
@@ -11676,7 +10872,7 @@
             "result": "L",
             "source": "ESPN",
             "source_url": "https://site.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/teams/3229/schedule",
-            "verified_at": "2026-12-25T21:37:20.816Z"
+            "verified_at": "2026-12-25T21:53:47.583Z"
           },
           {
             "date": "2026-12-04T00:00:00.000Z",
@@ -11687,7 +10883,7 @@
             "result": "L",
             "source": "ESPN",
             "source_url": "https://site.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/teams/3229/schedule",
-            "verified_at": "2026-12-25T21:37:20.816Z"
+            "verified_at": "2026-12-25T21:53:47.583Z"
           },
           {
             "date": "2026-12-02T00:00:00.000Z",
@@ -11698,7 +10894,7 @@
             "result": "L",
             "source": "ESPN",
             "source_url": "https://site.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/teams/3229/schedule",
-            "verified_at": "2026-12-25T21:37:20.816Z"
+            "verified_at": "2026-12-25T21:53:47.583Z"
           },
           {
             "date": "2026-11-21T19:00:00.000Z",
@@ -11709,7 +10905,7 @@
             "result": "L",
             "source": "ESPN",
             "source_url": "https://site.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/teams/3229/schedule",
-            "verified_at": "2026-12-25T21:37:20.816Z"
+            "verified_at": "2026-12-25T21:53:47.583Z"
           },
           {
             "date": "2026-11-17T00:00:00.000Z",
@@ -11720,7 +10916,7 @@
             "result": "L",
             "source": "ESPN",
             "source_url": "https://site.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/teams/3229/schedule",
-            "verified_at": "2026-12-25T21:37:20.816Z"
+            "verified_at": "2026-12-25T21:53:47.583Z"
           },
           {
             "date": "2026-11-13T00:00:00.000Z",
@@ -11731,7 +10927,7 @@
             "result": "L",
             "source": "ESPN",
             "source_url": "https://site.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/teams/3229/schedule",
-            "verified_at": "2026-12-25T21:37:20.816Z"
+            "verified_at": "2026-12-25T21:53:47.583Z"
           },
           {
             "date": "2026-11-11T23:00:00.000Z",
@@ -11742,7 +10938,7 @@
             "result": "L",
             "source": "ESPN",
             "source_url": "https://site.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/teams/3229/schedule",
-            "verified_at": "2026-12-25T21:37:20.816Z"
+            "verified_at": "2026-12-25T21:53:47.583Z"
           },
           {
             "date": "2026-11-11T00:00:00.000Z",
@@ -11753,14 +10949,14 @@
             "result": "L",
             "source": "ESPN",
             "source_url": "https://site.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/teams/3229/schedule",
-            "verified_at": "2026-12-25T21:37:20.816Z"
+            "verified_at": "2026-12-25T21:53:47.583Z"
           }
         ]
       },
       "date": "2026-12-28T19:00:00.000Z",
       "competition": "NCAA Men's Basketball",
       "model": "Expert Coupon Basketball Simulator v1",
-      "generated_at": "2026-12-25T21:37:39.218Z",
+      "generated_at": "2026-12-25T21:54:06.263Z",
       "sample": {
         "home": 10,
         "away": 10,
@@ -12051,7 +11247,7 @@
       "date": "2026-12-28T19:00:00.000Z",
       "competition": "NCAA Men's Basketball",
       "model": "Expert Coupon Basketball Simulator v1",
-      "generated_at": "2026-12-25T21:37:39.218Z",
+      "generated_at": "2026-12-25T21:54:06.263Z",
       "sample": {
         "home": 10,
         "away": 0,
@@ -12334,7 +11530,7 @@
       "date": "2026-12-28T19:00:00.000Z",
       "competition": "NCAA Men's Basketball",
       "model": "Expert Coupon Basketball Simulator v1",
-      "generated_at": "2026-12-25T21:37:39.218Z",
+      "generated_at": "2026-12-25T21:54:06.263Z",
       "sample": {
         "home": 10,
         "away": 0,
@@ -12617,7 +11813,7 @@
       "date": "2026-12-28T19:00:00.000Z",
       "competition": "NCAA Men's Basketball",
       "model": "Expert Coupon Basketball Simulator v1",
-      "generated_at": "2026-12-25T21:37:39.218Z",
+      "generated_at": "2026-12-25T21:54:06.263Z",
       "sample": {
         "home": 10,
         "away": 0,
@@ -12733,7 +11929,7 @@
             "result": "W",
             "source": "ESPN",
             "source_url": "https://site.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/teams/2755/schedule",
-            "verified_at": "2026-12-25T21:37:20.816Z"
+            "verified_at": "2026-12-25T21:53:47.583Z"
           },
           {
             "date": "2026-12-18T01:00:00.000Z",
@@ -12744,7 +11940,7 @@
             "result": "L",
             "source": "ESPN",
             "source_url": "https://site.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/teams/2755/schedule",
-            "verified_at": "2026-12-25T21:37:20.816Z"
+            "verified_at": "2026-12-25T21:53:47.583Z"
           },
           {
             "date": "2026-12-13T20:00:00.000Z",
@@ -12755,7 +11951,7 @@
             "result": "W",
             "source": "ESPN",
             "source_url": "https://site.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/teams/2755/schedule",
-            "verified_at": "2026-12-25T21:37:20.816Z"
+            "verified_at": "2026-12-25T21:53:47.583Z"
           },
           {
             "date": "2026-12-10T01:00:00.000Z",
@@ -12766,7 +11962,7 @@
             "result": "W",
             "source": "ESPN",
             "source_url": "https://site.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/teams/2755/schedule",
-            "verified_at": "2026-12-25T21:37:20.816Z"
+            "verified_at": "2026-12-25T21:53:47.583Z"
           },
           {
             "date": "2026-12-04T23:00:00.000Z",
@@ -12777,7 +11973,7 @@
             "result": "L",
             "source": "ESPN",
             "source_url": "https://site.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/teams/2755/schedule",
-            "verified_at": "2026-12-25T21:37:20.816Z"
+            "verified_at": "2026-12-25T21:53:47.583Z"
           },
           {
             "date": "2026-12-04T01:00:00.000Z",
@@ -12788,7 +11984,7 @@
             "result": "L",
             "source": "ESPN",
             "source_url": "https://site.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/teams/2755/schedule",
-            "verified_at": "2026-12-25T21:37:20.816Z"
+            "verified_at": "2026-12-25T21:53:47.583Z"
           },
           {
             "date": "2026-11-29T21:00:00.000Z",
@@ -12799,7 +11995,7 @@
             "result": "W",
             "source": "ESPN",
             "source_url": "https://site.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/teams/2755/schedule",
-            "verified_at": "2026-12-25T21:37:20.816Z"
+            "verified_at": "2026-12-25T21:53:47.583Z"
           },
           {
             "date": "2026-11-25T21:00:00.000Z",
@@ -12810,7 +12006,7 @@
             "result": "W",
             "source": "ESPN",
             "source_url": "https://site.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/teams/2755/schedule",
-            "verified_at": "2026-12-25T21:37:20.816Z"
+            "verified_at": "2026-12-25T21:53:47.583Z"
           },
           {
             "date": "2026-11-23T20:00:00.000Z",
@@ -12821,7 +12017,7 @@
             "result": "W",
             "source": "ESPN",
             "source_url": "https://site.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/teams/2755/schedule",
-            "verified_at": "2026-12-25T21:37:20.816Z"
+            "verified_at": "2026-12-25T21:53:47.583Z"
           },
           {
             "date": "2026-11-20T02:00:00.000Z",
@@ -12832,7 +12028,7 @@
             "result": "L",
             "source": "ESPN",
             "source_url": "https://site.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/teams/2755/schedule",
-            "verified_at": "2026-12-25T21:37:20.816Z"
+            "verified_at": "2026-12-25T21:53:47.583Z"
           }
         ]
       },
@@ -12967,7 +12163,7 @@
       "date": "2026-12-28T20:00:00.000Z",
       "competition": "NCAA Men's Basketball",
       "model": "Expert Coupon Basketball Simulator v1",
-      "generated_at": "2026-12-25T21:37:39.218Z",
+      "generated_at": "2026-12-25T21:54:06.263Z",
       "sample": {
         "home": 10,
         "away": 6,
@@ -13147,7 +12343,7 @@
       "date": "2026-12-28T20:00:00.000Z",
       "competition": "NCAA Men's Basketball",
       "model": "Expert Coupon Basketball Simulator v1",
-      "generated_at": "2026-12-25T21:37:39.218Z",
+      "generated_at": "2026-12-25T21:54:06.263Z",
       "sample": {
         "home": 0,
         "away": 0,
@@ -13428,7 +12624,7 @@
       "date": "2026-12-28T20:00:00.000Z",
       "competition": "NCAA Men's Basketball",
       "model": "Expert Coupon Basketball Simulator v1",
-      "generated_at": "2026-12-25T21:37:39.218Z",
+      "generated_at": "2026-12-25T21:54:06.263Z",
       "sample": {
         "home": 10,
         "away": 0,

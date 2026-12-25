@@ -1,23 +1,23 @@
 {
-  "generated_at": "2026-12-25T21:37:41.470Z",
+  "generated_at": "2026-12-25T21:54:08.105Z",
   "execution_mode": "deterministic_lightweight_audits_not_autonomous_llm",
   "summary": {
-    "matches_reviewed": 3098,
-    "source_observations_added": 3313,
+    "matches_reviewed": 3410,
+    "source_observations_added": 3743,
     "source_observations_total": 12000,
     "anomalies_detected": 1,
     "missing_sports": [],
-    "top_source": "ESPN",
-    "top_source_share_percent": 50.5,
+    "top_source": "OpenLigaDB",
+    "top_source_share_percent": 45.8,
     "archive_total": 3923,
-    "archive_generated_at": "2026-12-25T21:37:27.437Z",
+    "archive_generated_at": "2026-12-25T21:53:56.423Z",
     "archive_verified_results": 3173
   },
   "agents": [
     {
       "id": "source-provenance-agent",
       "status": "completed",
-      "items_added": 3313
+      "items_added": 3743
     },
     {
       "id": "fixture-sanity-agent",
@@ -28,38 +28,40 @@
       "id": "coverage-agent",
       "status": "completed",
       "missing_sports": [],
-      "top_source": "ESPN"
+      "top_source": "OpenLigaDB"
     },
     {
       "id": "archive-watch-agent",
       "status": "completed",
       "archive_total": 3923,
-      "generated_at": "2026-12-25T21:37:27.437Z"
+      "generated_at": "2026-12-25T21:53:56.423Z"
     },
     {
       "id": "archive-research-agent",
       "status": "completed",
       "verified_finished": 3173,
       "rejected_unconfirmed": 701,
-      "generated_at": "2026-12-25T21:37:27.921Z"
+      "generated_at": "2026-12-25T21:53:56.807Z"
     }
   ],
   "source_counts": {
     "TheSportsDB": 15,
-    "ESPN": 1563,
+    "ESPN": 1552,
     "MediaFootDZ": 5,
     "Algerie-foot.com": 5,
-    "OpenLigaDB": 1563
+    "Sporting Events": 394,
+    "OpenLigaDB": 1563,
+    "OpenFootball": 47
   },
   "sport_counts": {
-    "football": 2538,
-    "basketball": 560
+    "football": 2518,
+    "basketball": 892
   },
   "competition_counts": {
     "Algerian League 2": 2,
-    "NBA": 132,
+    "NBA": 464,
     "Algerian Ligue 1": 5,
-    "English Premier League": 75,
+    "English Premier League": 70,
     "English Championship": 97,
     "Belgian Pro League": 63,
     "Premier League 2026/2027": 208,
@@ -70,10 +72,10 @@
     "Italian Serie A": 60,
     "Spanish La Liga": 168,
     "French Ligue 1": 88,
-    "Dutch Eredivisie": 54,
+    "Dutch Eredivisie": 45,
     "Eredivisie 2026/2027": 139,
     "1. Fußball-Bundesliga 2026/2027": 170,
-    "German Bundesliga": 58,
+    "German Bundesliga": 52,
     "Liga MX": 46,
     "Turkish Süper Lig": 63,
     "1. Frauen Fußballbundesliga 2026/2027": 91,
@@ -95,7 +97,7 @@
       "match_id": "2654286",
       "type": "past_unconfirmed_status",
       "severity": "review",
-      "age_hours": 7.6,
+      "age_hours": 7.9,
       "note": "Le coup d'envoi est passé; le résultat reste non confirmé et la rencontre n'est pas présentée comme à venir."
     }
   ]
