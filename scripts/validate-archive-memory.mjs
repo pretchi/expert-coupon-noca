@@ -127,6 +127,38 @@ if (!intelligence.external_player_statistics || !Number.isFinite(Number(intellig
   fail("external player-statistics retrieval index is missing");
 }
 
+
+const basketballHistory = knowledge.sport_history?.basketball || { teams: {}, results: {}, coverage: {} };
+const basketballResults = Object.values(basketballHistory.results || {});
+const basketballTeams = Object.values(basketballHistory.teams || {});
+const expectedBasketballResults = Number(knowledge.stats?.basketball_historical_results || 0);
+if (expectedBasketballResults !== basketballResults.length) fail("basketball history result count differs from database statistics");
+for (const result of basketballResults) {
+  if (result.sport !== "basketball" || result.score_unit !== "points" ||
+      !finiteScore(result.score_for) || !finiteScore(result.score_against) ||
+      !dateOk(result.date) || !dateOk(result.verified_at) || !urlOk(result.source_url) ||
+      !["W", "L"].includes(result.result)) {
+    fail("unproven or malformed basketball history result");
+    break;
+  }
+}
+for (const profile of basketballTeams) {
+  if (profile.sport !== "basketball" || !Array.isArray(profile.last_results) ||
+      !Number.isFinite(Number(profile.sample_size)) || profile.sample_size < profile.last_results.length) {
+    fail("basketball team profile has invalid sport or sample coverage");
+    break;
+  }
+}
+if (Number(knowledge.sport_history?.national_team_references?.profiles || 0) !== Object.keys(externalProfiles).length) {
+  fail("central knowledge base national-team reference count differs from archive intelligence");
+}
+if (Number(knowledge.sport_history?.cricket_references?.matches || 0) !== (intelligence.external_cricket_matches || []).length) {
+  fail("central knowledge base cricket reference count differs from archive intelligence");
+}
+if (Number(knowledge.sport_history?.american_football_player_references?.rows || 0) !== Number(intelligence.external_player_statistics?.rows || 0)) {
+  fail("central knowledge base NFL player reference count differs from archive intelligence");
+}
+
 if (process.exitCode) process.exit(1);
 console.log("Internal archive memory validated:", JSON.stringify({
   archived_total: index.total_archived,
