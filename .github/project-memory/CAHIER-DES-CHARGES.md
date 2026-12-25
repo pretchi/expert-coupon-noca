@@ -859,3 +859,24 @@ Le cycle suivant a confirmé la consommation effective de l'archive, et remplace
 - **Validation :** `scripts/validate-archive-memory.mjs` vérifie la cohérence index/recherche/base, les scores, dates, URL de source et profils réutilisables. L'étape de validation du cycle observé a réussi.
 - **Simulateur :** le cycle observé a confirmé `archive_research_used: true`, avec 105 simulations produites sur 112 rencontres examinées et 7 sans historique suffisant. Le compteur de résultats archivés dans les 10 derniers matchs sélectionnés était encore nul ; cela signifie que les données archivées étaient disponibles mais n'ont pas encore été retenues dans les échantillons finaux de ce cycle. Le simulateur est aligné sur le rapport canonique `archive-research.json` pour éviter toute divergence de schéma.
 - **Confidentialité :** l'interface et les bases sont exclues de GitHub Pages, mais le dépôt GitHub est public. Les fichiers committés restent consultables dans le dépôt ; une confidentialité réelle nécessitera un dépôt privé ou un stockage privé authentifié.
+
+
+## 5.5 Premier résultat réel de l'agent mémoire historique — 25 décembre 2026
+
+Le cycle GitHub Actions a exécuté avec succès l'étude des archives, l'audit, la construction de la banque centrale et la simulation. État observé dans les fichiers publiés :
+
+- **3 923** rencontres archivées lues.
+- **3 222** rencontres explicitement terminées.
+- **3 173** résultats avec score final numérique, date valide, URL source et horodatage de vérification.
+- **701** fiches au statut non confirmé, exclues des bilans.
+- **49** rencontres terminées sans score final exploitable, exclues des bilans.
+- **408** profils d'équipes, **2 240** paires de confrontations directes et **36** compétitions indexées.
+- Données événementielles présentes dans les archives : mi-temps sur **3 140** rencontres, événements de but sur **3 028**, buteurs nommés sur **2 088**.
+- Couverture actuellement observée : football uniquement dans l'archive vérifiée ; les autres sports ne doivent pas être supposés couverts par ce lot.
+- Source des 3 173 résultats confirmés : OpenLigaDB. Il s'agit d'une preuve source horodatée, **pas encore d'un recoupement indépendant entre plusieurs fournisseurs**.
+
+La banque centrale `data/match-knowledge.json` a intégré les résultats historiques vérifiés et profillé 408 équipes. Le simulateur a produit **105** simulations sur 112 rencontres prioritaires de football ; 7 ont été écartées faute d'historique suffisant. **39** rencontres simulées disposaient d'un historique d'archive exploitable et **15** d'une confrontation directe vérifiée. Les cotes bookmakers utilisées comme entrées du simulateur : **0**.
+
+Les 105 prévisions sont encore en attente de résultats finaux vérifiés ; aucune précision prédictive ni calibration ne peut donc être revendiquée à ce stade. Les marchés tirs, tirs cadrés, corners, cartons, fautes, touches et statistiques joueurs restent indisponibles tant que les données événementielles adéquates ne sont pas couvertes.
+
+Le cerveau central a marqué `archive-research-agent` comme terminé après contrôle des rapports frais et cohérents. L'étape `archive-study-agent.mjs` est un contrôle déterministe de couverture et de récupération, pas un second agent LLM autonome.
