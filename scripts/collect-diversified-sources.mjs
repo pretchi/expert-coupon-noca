@@ -283,11 +283,14 @@ async function collectOpenFootball(existingFixtures) {
     const externalId = `openfootball:${cache.season}:${row.file}:${row.date}:${home}:${away}`;
     target.sources = [...new Set([...(target.sources || []), "OpenFootball"])];
     target.source_urls = [...new Set([...(target.source_urls || []), sourceUrl])];
-    target.source_records = [...(target.source_records || []), {
-      source: "OpenFootball", source_url: sourceUrl, verified_at: cache.generated_at || now.toISOString(),
-      external_id: externalId, date_precision: "date_only", role: "independent_fixture_date_cross_check"
-    }];
-    recordsAdded.push(externalId);
+    const priorRecords = Array.isArray(target.source_records) ? target.source_records : [];
+    if (!priorRecords.some(record => record.source === "OpenFootball" && record.external_id === externalId)) {
+      target.source_records = [...priorRecords, {
+        source: "OpenFootball", source_url: sourceUrl, verified_at: cache.generated_at || now.toISOString(),
+        external_id: externalId, date_precision: "date_only", role: "independent_fixture_date_cross_check"
+      }];
+      recordsAdded.push(externalId);
+    }
   }
   status = { ...status, matched_existing_fixtures: recordsAdded.length, unmatched_fixture_dates: Math.max(0, (cache.fixtures || []).length - recordsAdded.length) };
   await writeJson(statusPath, status);
