@@ -6,6 +6,8 @@ on:
     paths:
       - "scripts/collect.mjs"
       - "scripts/collect-diversified-sources.mjs"
+      - "data/sportsevents24-status.json"
+      - "data/balldontlie-status.json"
       - "scripts/collect-external-sports-data.mjs"
       - "scripts/collect-secondary-fixture-evidence.mjs"
       - "scripts/collect-balldontlie.mjs"
@@ -44,6 +46,7 @@ jobs:
           API_FOOTBALL_KEY: ${{ secrets.API_FOOTBALL_KEY }}
           OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
           XAI_API_KEY: ${{ secrets.XAI_API_KEY }}
+          BALLDONTLIE_API_KEY: ${{ secrets.BALLDONTLIE_API_KEY }}
           GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
           BALLDONTLIE_API_KEY: ${{ secrets.BALLDONTLIE_API_KEY }}
         run: node scripts/check-api-keys.mjs
@@ -112,6 +115,10 @@ jobs:
             data/openligadb-status.json \
             data/thesportsdb-status.json \
             data/tavily-discovery-status.json \\
+            data/sportsevents24-cache.json \\
+            data/sportsevents24-status.json \\
+            data/balldontlie-cache.json \\
+            data/balldontlie-status.json \\
             data/secondary-fixture-evidence.json \\
             data/secondary-sources-status.json \\
             data/balldontlie-data.json \
