@@ -21,16 +21,17 @@ const archiveProfiles = new Map(Object.values(archiveResearchFresh ? archiveStud
   .map(profile => [normalize(profile.name), profile]));
 const archivedHeadToHead = archiveResearchFresh ? archiveStudy.head_to_head || {} : {};
 const archivePairKey = (home, away) => [normalize(home), normalize(away)].sort().join("|");
-const hasArchivedHeadToHead = fixture => Boolean(archivedHeadToHead[archivePairKey(fixture.home, fixture.away)]?.matches?.length);
-const validResult = item => Number.isFinite(Date.parse(item?.date || "")) &&
+const hasArchivedHeadToHead = fixture => Boolean((archivedHeadToHead[archivePairKey(fixture.home, fixture.away)]?.matches || []).some(item => item.sport === "football"));
+const validResult = item => item?.sport === "football" && item.goals_for !== null && item.goals_for !== undefined && item.goals_against !== null && item.goals_against !== undefined &&
+  Number.isFinite(Date.parse(item?.date || "")) &&
   Number.isFinite(Number(item?.goals_for)) && Number.isFinite(Number(item?.goals_against)) &&
   Number(item.goals_for) >= 0 && Number(item.goals_against) >= 0 &&
   typeof (item.source_url || item.url) === "string" && /^https?:\/\//i.test(item.source_url || item.url) &&
   Number.isFinite(Date.parse(item.verified_at || ""));
 const recentFor = (fixture, team, kickoff) => {
   const section = (fixture.recent_results || []).find(row => normalize(row.team) === normalize(team));
-  const archived = knowledge.teams?.[normalize(team)]?.last_results || [];
-  const studied = (archiveProfiles.get(normalize(team))?.last_results || [])
+  const archived = (knowledge.teams?.[normalize(team)]?.last_results || []).filter(row => row.sport === "football");
+  const studied = (archiveProfiles.get(normalize(team))?.last_results || []).filter(row => row.sport === "football")
     .map(row => ({ ...row, team: row.team || team, event_id: row.event_id || row.match_id, dataset: "confirmed_archive" }));
   const combined = [...(section?.results || []), ...archived, ...studied];
   const unique = new Map();
@@ -123,7 +124,9 @@ for (const fixture of candidates) {
   const sourceDomains = [...new Set(sourceUrls.map(url => { try { return new URL(url).hostname.toLowerCase().replace(/^www\\./, ""); } catch { return null; } }).filter(Boolean))];
   const archivedH2H = archivedHeadToHead[archivePairKey(fixture.home, fixture.away)];
   const h2hMatches = (fixture.head_to_head?.matches?.length ? fixture.head_to_head.matches : archivedH2H?.matches || [])
-    .filter(item => Date.parse(item.date || "") < kickoff).slice(0, 5);
+    .filter(item => item.sport === "football" && Date.parse(item.date || "") < kickoff &&
+      typeof item.source_url === "string" && /^https?:\\/\\//i.test(item.source_url) &&
+      Number.isFinite(Date.parse(item.verified_at || ""))).slice(0, 5);
   predictions.push({
     match_id: String(fixture.id), sport: "football", competition: fixture.competition || null,
     kickoff: fixture.date, home: fixture.home, away: fixture.away,
