@@ -562,13 +562,15 @@ for (let offset = 0; offset < basketballTeamEntries.length; offset += 8) {
     }
   }));
 }
-function basketballHistoryFor(teamName, teamId, kickoff) {
+function basketballHistoryFor(teamName, teamId, kickoff, leagueSlug) {
   const teamKey = normalize(teamName);
   return basketballHistoricalRows.filter(row => {
+    // ESPN team IDs are league-scoped; the same numeric ID can identify unrelated NBA and NCAA teams.
+    const sameLeague = String(row.source_url || "").includes(`/sports/basketball/${leagueSlug}/`);
     const date = Date.parse(row.date || "");
     const verified = Date.parse(row.verified_at || "");
-    const sameTeam = (teamId && String(row.team_id || "") === String(teamId)) ||
-      normalize(row.team) === teamKey;
+    const sameTeam = sameLeague && ((teamId && String(row.team_id || "") === String(teamId)) ||
+      normalize(row.team) === teamKey);
     const pointsFor = Number(row.points_for ?? row.score_for);
     const pointsAgainst = Number(row.points_against ?? row.score_against);
     return sameTeam && Number.isFinite(date) && date < kickoff &&
@@ -669,8 +671,8 @@ for (const match of basketballSelected) {
   const kickoff = Date.parse(match.date);
   const homeLive = homeKey ? (basketballCache.get(homeKey) || []) : [];
   const awayLive = awayKey ? (basketballCache.get(awayKey) || []) : [];
-  const homeHistory = basketballHistoryFor(match.home, match.home_team_id, kickoff);
-  const awayHistory = basketballHistoryFor(match.away, match.away_team_id, kickoff);
+  const homeHistory = basketballHistoryFor(match.home, match.home_team_id, kickoff, slug);
+  const awayHistory = basketballHistoryFor(match.away, match.away_team_id, kickoff, slug);
   const homeResults = mergeBasketballResults(homeLive, homeHistory, kickoff);
   const awayResults = mergeBasketballResults(awayLive, awayHistory, kickoff);
   const home = summarizeBasketball(homeResults, slug);
