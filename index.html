@@ -985,7 +985,7 @@ function renderEventStatistics(m){
  const sides={home:[m.home,'home','home_team','local'],away:[m.away,'away','away_team','visitor']};
  const norm=v=>String(v||'').toLowerCase().normalize('NFKD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]+/g,' ').trim();
  const apiRows=roots.flatMap(root=>Array.isArray(root)?root:[]);
- const apiAliases={shots:['Total Shots','Shots'],shots_on_target:['Shots on Goal','Shots on Target'],shots_off_target:['Shots off Goal','Shots off Target'],corners:['Corner Kicks','Corners'],yellow_cards:['Yellow Cards'],red_cards:['Red Cards'],fouls:['Fouls'],offsides:['Offsides'],saves:['Goalkeeper Saves','Saves'],throw_ins:['Throw-ins','Throw Ins'],free_kicks:['Free Kicks'],penalties:['Penalties'],substitutions:['Substitutions'],possession:['Ball Possession','Possession']};
+ const apiAliases={shots:['Total Shots','Shots'],shots_on_target:['Shots on Goal','Shots on Target'],shots_off_target:['Shots off Goal','Shots off Target'],corners:['Corner Kicks','Corners'],yellow_cards:['Yellow Cards'],red_cards:['Red Cards'],fouls:['Fouls'],offsides:['Offsides'],saves:['Goalkeeper Saves','Saves'],throw_ins:['Throw-ins','Throw Ins'],free_kicks:['Free Kicks'],penalties:['Penalties'],substitutions:['Substitutions'],blocked_shots:['Blocked Shots'],possession:['Ball Possession','Possession']};
  const apiValue=(side,key)=>{
   const team=norm(sides[side][0]);
   for(const row of apiRows){
