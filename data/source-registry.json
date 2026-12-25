@@ -1672,70 +1672,70 @@
       "reason": "Season-level aggregates only; assess methodology and license before any public use."
     },
     {
-      "order": 8,
+      "order": 7,
       "id": "wyscout-public-event-dataset",
       "name": "Soccer Match Event Dataset (Wyscout / Figshare)",
       "decision": "historical_research_only",
       "reason": "Historical CC-BY dataset for offline backtesting; not current match form."
     },
     {
-      "order": 9,
+      "order": 8,
       "id": "open-matchday-football-stats",
       "name": "open-matchday",
       "decision": "restricted_noncommercial_pending_review",
       "reason": "No public ingestion until terms and upstream rights permit."
     },
     {
-      "order": 10,
+      "order": 9,
       "id": "statsbomb-open-data",
       "name": "StatsBomb Open Data",
       "decision": "restricted_research_only",
       "reason": "Research license; not a general live feed or public data source."
     },
     {
-      "order": 11,
+      "order": 10,
       "id": "jolpica-f1-api",
       "name": "Jolpica F1 API",
       "decision": "paused_sport_scope",
       "reason": "F1 outside active football/basketball scope."
     },
     {
-      "order": 12,
+      "order": 11,
       "id": "atp-official-calendar",
       "name": "ATP Tour official calendar",
       "decision": "paused_tennis_calendar_only",
       "reason": "Tennis paused; tournament calendar only."
     },
     {
-      "order": 14,
+      "order": 12,
       "id": "itf-official-calendar",
       "name": "ITF World Tennis calendar",
       "decision": "paused_tennis_calendar_only",
       "reason": "Tennis paused; tournament calendar only."
     },
     {
-      "order": 15,
+      "order": 13,
       "id": "cricketdata-free-live-score-api",
       "name": "Cricket Data / CricAPI",
       "decision": "paused_sport_scope",
       "reason": "Cricket outside active scope; terms and key not approved."
     },
     {
-      "order": 16,
+      "order": 14,
       "id": "sportscore-free-api",
       "name": "SportScore public API",
       "decision": "blocked_permission_review",
       "reason": "Automated requests/rehosting require explicit API-specific permission."
     },
     {
-      "order": 17,
+      "order": 15,
       "id": "cornerflick-match-data",
       "name": "Cornerflick match data",
       "decision": "blocked_bulk_access_review",
       "reason": "Bulk collection restricted; rights unclear."
     },
     {
-      "order": 18,
+      "order": 16,
       "id": "api-sports-football",
       "name": "API-Sports / API-Football",
       "decision": "blocked_until_manual_review",
@@ -1762,6 +1762,6 @@
       "On 401/403/429 or provider suspension, stop requests and require manual review; no retry loops.",
       "Preserve source provenance and never count mirrors of the same upstream as independent confirmation."
     ],
-    "next_action": "Keep football-data.org dormant until the free API key is configured; next evaluate an independent basketball provider only after API-Sports account status is resolved or an unrelated provider with clear free terms is identified."
+    "next_action": "Candidate queue is reviewed on each scheduled maintenance cycle; activate only candidates whose free quota and publication rights are verified. Current immediate integration is complete for the sources already coded; football-data.org and BALLDONTLIE wait for their optional free keys."
   }
 }
