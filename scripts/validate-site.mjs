@@ -1,12 +1,31 @@
 import fs from "node:fs";
 import vm from "node:vm";
 
+const publicPages = ["index.html", "calendar.html", "live.html", "analysis.html", "status.html", "local-ai.html"];
+const expectedNavigation = publicPages.map(page => "./" + page);
 let total = 0;
-for (const file of ["index.html", "calendar.html", "live.html", "analysis.html", "status.html", "local-ai.html"]) {
+
+for (const file of publicPages) {
   const html = fs.readFileSync(file, "utf8");
   if (/data\/(?:archive\/|archive-research\.json|archive-study\.json|archive-intelligence\.json|match-knowledge\.json)/i.test(html)) {
     throw new Error("Public page references an internal archive or knowledge store: " + file);
   }
+
+  const nav = html.match(/<nav\b(?=[^>]*\bclass=["'][^"']*\bsite-nav\b[^"']*["'])[^>]*>([\s\S]*?)<\/nav>/i);
+  if (!nav) throw new Error("Main navigation is missing from " + file);
+  const actualNavigation = [...nav[1].matchAll(/<a\b[^>]*\bhref=["']([^"']+)["'][^>]*>/gi)].map(match => match[1]);
+  if (actualNavigation.length !== expectedNavigation.length ||
+      actualNavigation.some((target, index) => target !== expectedNavigation[index])) {
+    throw new Error("Main navigation targets or order are inconsistent in " + file + ": " + actualNavigation.join(", "));
+  }
+  for (const target of actualNavigation) {
+    const destination = target.replace(/^\.\//, "");
+    if (!publicPages.includes(destination) || !fs.existsSync(destination)) {
+      throw new Error("Navigation target does not exist or is not a public page: " + file + " -> " + target);
+    }
+  }
+  console.log("Validated six-page navigation in", file + ".");
+
   const scripts = [...html.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script>/gi)];
   let checked = 0;
   for (const [, attributes, source] of scripts) {
@@ -19,8 +38,10 @@ for (const file of ["index.html", "calendar.html", "live.html", "analysis.html",
   total += checked;
   console.log("Validated", checked, "inline JavaScript block(s) in", file + ".");
 }
+
 const status = JSON.parse(fs.readFileSync("data/system-status.json", "utf8"));
 if (status.schema_version !== 1 || !Array.isArray(status.agents) || !Array.isArray(status.issues)) {
   throw new Error("data/system-status.json has an invalid schema.");
 }
 console.log("Validated general system status:", status.overall_status, "-", status.agents.length, "agents.");
+console.log("Validated", total, "inline JavaScript block(s) across", publicPages.length, "public pages.");
