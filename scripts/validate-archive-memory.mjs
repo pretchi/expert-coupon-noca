@@ -9,9 +9,11 @@ const urlOk = value => {
 };
 const finiteScore = value => typeof value === "number" && Number.isFinite(value) && value >= 0;
 
-const [index, research, knowledge] = await Promise.all([
+const [index, research, study, intelligence, knowledge] = await Promise.all([
   read("data/archive/index.json"),
   read("data/archive-research.json"),
+  read("data/archive-study.json"),
+  read("data/archive-intelligence.json"),
   read("data/match-knowledge.json")
 ]);
 
@@ -52,6 +54,12 @@ for (const [pairKey, pair] of Object.entries(research.head_to_head || {})) {
       fail("unproven or malformed head-to-head result for pair " + pairKey);
     }
   }
+}
+if (!dateOk(study.generated_at) || !dateOk(intelligence.generated_at)) fail("archive study report or intelligence index is missing");
+if (Date.parse(study.generated_at) < Date.parse(research.generated_at) ||
+    Date.parse(intelligence.generated_at) < Date.parse(research.generated_at)) fail("archive study report or intelligence index is stale");
+if (Number(intelligence.quality?.confirmed_score_records || 0) !== Number(coverage.verified_finished || 0)) {
+  fail("archive intelligence confirmed-score count does not match verified research");
 }
 if (!knowledge.archive_research || knowledge.archive_research.generated_at !== research.generated_at) {
   fail("central knowledge base did not import the current archive research");
