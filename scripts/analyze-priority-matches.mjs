@@ -755,6 +755,51 @@ const basketballAnalysisCollection = {
   retrieved_at: retrievedAt
 };
 
+// Purge legacy NBA/NCAA cross-contamination from every stored basketball dossier,
+// not only the 72-hour priority subset. Incorrect historical samples must never remain
+// visible as a valid analysis while waiting for a clean refresh.
+let basketballAnalysesInvalidated = 0;
+for (const match of matches) {
+  if (match.sport !== "basketball" || !match.basketball_analysis) continue;
+  const competition = match.competition || "";
+  const invalidRows = ["home", "away"].reduce((total, side) => {
+    const rows = match.basketball_analysis?.[side]?.recent_results;
+    return total + (Array.isArray(rows)
+      ? rows.filter(row => !isBasketballResultFromCompetition(row, competition)).length
+      : 0);
+  }, 0);
+  if (!invalidRows) continue;
+  const emptyTeam = () => ({
+    sample_size: 0, wins: 0, losses: 0, win_rate: null,
+    last5: { sample_size: 0, form: "", wins: 0, losses: 0, win_rate: null },
+    average_points_for: null, average_points_against: null,
+    average_total_points: null, average_margin: null,
+    venue_split: {
+      home: { sample_size: 0, average_points_for: null, average_points_against: null, win_rate: null },
+      away: { sample_size: 0, average_points_for: null, average_points_against: null, win_rate: null }
+    },
+    recent_results: []
+  });
+  match.basketball_analysis = {
+    ...match.basketball_analysis,
+    status: "insufficient_data",
+    sample: { home: 0, away: 0, home_at_home: 0, away_away: 0 },
+    home: emptyTeam(),
+    away: emptyTeam(),
+    projection: null,
+    confidence: "limitée",
+    evidence: {
+      ...(match.basketball_analysis.evidence || {}),
+      cross_competition_rows_rejected: invalidRows,
+      source_urls: [],
+      source_count: 0,
+      source_domain_count: 0
+    },
+    note: "Analyse suspendue : l'ancien historique mélangeait des calendriers NBA et NCAA. Une nouvelle collecte propre est nécessaire avant toute projection."
+  };
+  basketballAnalysesInvalidated++;
+}
+
 await fs.writeFile(matchesFile, JSON.stringify({
   ...input,
   matches,
@@ -775,4 +820,4 @@ await fs.writeFile(matchesFile, JSON.stringify({
   }
 }, null, 2) + "\n");
 
-console.log(`Priority analysis data: ${enriched}/${selected.length} fixtures enriched from ${teamIds.size} team schedules; ${errors.length} team schedule errors.`);
+console.log(`Priority analysis data: ${enriched}/${selected.length} football fixtures enriched; ${basketballEnriched}/${basketballSelected.length} basketball fixtures enriched; ${basketballAnalysesInvalidated} legacy basketball analyses invalidated; ${errors.length} football team schedule errors; ${basketballErrors.length} basketball team schedule errors.`);
