@@ -175,3 +175,12 @@ Le propriétaire travaille principalement depuis son téléphone Android. Privil
 - **Décisions confirmées par le propriétaire :** conserver les rubriques existantes et corriger la navigation sans refonte globale.
 - **Prochaine action exacte :** ouvrir le site sur téléphone, parcourir Accueil, Calendrier, Analyses, Banque de données et Pilotage pendant plus d'une minute ; vérifier que le défilement reste dans la rubrique consultée.
 - **Commit GitHub :** `c11e17068633fef66601816ded1e3e9434e8b939`.
+
+
+## 2026-12-25 — Correction du saut de défilement mobile (à tester)
+- Fichier modifié : `index.html`.
+- Diagnostic : la fonction `render()` capturait `window.scrollY`, puis exécutait systématiquement `window.scrollTo(...)` dans `requestAnimationFrame` après reconstruction des rencontres. Cette restauration forcée pouvait déplacer la page pendant la consultation sur téléphone.
+- Correction : suppression de la commande de repositionnement forcé. Les liens de navigation, les rubriques et les données ne sont pas modifiés.
+- Commit : `f7d99185c71acd6ebdd152f47201c1f74b37290c`.
+- Validation : modification publiée sur `main`; test réel sur navigateur mobile non effectué.
+- Prochaine étape : ouvrir le site après actualisation complète, entrer dans une rubrique puis faire défiler vers le bas et vers le haut. Si le saut persiste, examiner les événements de navigation et le comportement du navigateur mobile.
