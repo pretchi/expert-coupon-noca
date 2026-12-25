@@ -12,7 +12,7 @@ const [matchesData, knowledge, archiveStudy] = await Promise.all([
   readJson("data/archive-research.json", { generated_at: null, teams: {}, head_to_head: {} })
 ]);
 const archiveResearchAge = Date.now() - Date.parse(archiveStudy.generated_at || "");
-const archiveResearchFresh = Number.isFinite(archiveResearchAge) && archiveResearchAge >= 0 && archiveResearchAge <= 36 * 60 * 60 * 1000 && Number(archiveStudy.quality?.confirmed_score_records || 0) > 0;
+const archiveResearchFresh = Number.isFinite(archiveResearchAge) && archiveResearchAge >= 0 && archiveResearchAge <= 36 * 60 * 60 * 1000 && Number(archiveStudy.coverage?.verified_finished || archiveStudy.coverage?.confirmed_score_records || 0) > 0;
 const now = new Date();
 const nowIso = now.toISOString();
 const normalize = value => String(value || "").normalize("NFKD").toLowerCase()
