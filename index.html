@@ -296,6 +296,13 @@ body:before{
 @media(max-width:900px){.analysis-shelf-grid.analysis-square-grid{grid-template-columns:repeat(3,minmax(0,1fr))!important}}
 @media(max-width:650px){.analysis-shelf-grid.analysis-square-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:8px!important}.analysis-tile{aspect-ratio:1/1!important;padding:9px!important}.analysis-tile-teams strong{font-size:12px!important}.analysis-tile-signal{font-size:9px!important;padding:5px!important}.analysis-tile-bottom small{font-size:8px!important}}
 
+/* Analyses groupées par date et affichées en carrés sur téléphone */
+.analysis-shelf-grid.analysis-square-grid{display:block!important;grid-template-columns:1fr!important;width:100%!important}
+.analysis-day{margin:14px 0 20px}
+.analysis-day>.dayheading{margin-bottom:9px;pointer-events:none}
+.analysis-squares{display:grid!important;grid-template-columns:repeat(auto-fill,minmax(170px,1fr))!important;gap:10px!important}
+.analysis-squares .analysis-tile{aspect-ratio:1/1!important;min-height:0!important;height:auto!important}
+@media(max-width:520px){.analysis-squares{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:8px!important}.analysis-squares .analysis-tile{padding:9px!important;gap:5px!important}.analysis-squares .analysis-tile-teams strong{font-size:clamp(11px,3vw,14px)!important}.analysis-squares .analysis-tile-signal{font-size:9px!important}}
 </style><style id="mobile-only-optimization">
 /* Expert Coupon — interface pensée d'abord pour téléphone */
 *{box-sizing:border-box}
@@ -417,8 +424,16 @@ th,td{padding:7px 5px!important;overflow-wrap:anywhere}
 <div class="notice">Les analyses sont informatives et ne garantissent aucun résultat. Les statistiques ne sont affichées que si elles sont fournies par une source vérifiable. Les cotes et promotions des bookmakers sont exclues des calculs.</div>
 <footer>EXPERT COUPON · Horaires Africa/Algiers · Données manquantes = aucune prédiction générée.<br><a href="./archive.html" style="color:var(--green)">Consulter les archives des rencontres</a><br></footer>
 </main>
-<dialog id="modal"><button class="details close" id="close">✕ Fermer</button><div class="analysishead"><span class="eyebrow">DOSSIER MATCH</span><span class="statepill" id="analysisState">Diagnostic en cours</span></div><h3 id="modalTitle">Analyse de la rencontre</h3><p id="modalSub" class="hint"></p><div class="detailgrid" id="detailgrid"></div><section class="predictionbox"><h4>1. Pronostic statistique du match</h4><div id="predictionPanel"></div></section><section class="predictionbox"><h4>2. Diagnostic rapide</h4><div id="diagnostic" class="analysisnote"></div></section><section class="predictionbox"><h4>3. Marchés à examiner en priorité</h4><p class="hint">Ordre de vérification, pas une recommandation automatique. Un marché ne sera retenu qu’avec des statistiques récentes et concordantes.</p><div id="marketChoice"></div><div id="marketlist" class="marketlist"></div></section><section class="predictionbox"><h4>4. Forme récente et statistiques des équipes</h4><p class="hint">Jusqu’à 10 résultats terminés par équipe, cinq derniers matchs, bilans, buts, tendances et séparation domicile/extérieur.</p><div id="liveAnalysis" class="analysisnote">Chargement des données sportives…</div></section><section class="predictionbox"><h4>5. Confrontations directes</h4><p class="hint">Historique H2H vérifié par identifiant de rencontre ; contexte descriptif uniquement, jamais injecté dans les probabilités.</p><div id="headToHeadPanel" class="analysisnote">Vérification des confrontations…</div></section><section class="predictionbox"><h4>6. Statistiques collectives et événements du match</h4><p class="hint">Tirs totaux, cadrés et non cadrés, corners, cartons, fautes commises et subies, hors-jeu, arrêts, touches, coups francs, penalties et buts par mi-temps.</p><div id="eventStatsPanel" class="analysisnote">Vérification des statistiques événementielles…</div></section><section class="predictionbox"><h4>7. Joueurs, buteurs et actions individuelles</h4><p class="hint">Buteurs, passeurs décisifs, tirs et tirs cadrés par joueur, fautes, cartons, minutes, titulaires, remplacements et penalties, uniquement si la source les fournit.</p><div id="playerStatsPanel" class="analysisnote">Vérification des données joueurs…</div></section><section class="predictionbox" id="localAiBox"><h4>8. Diagnostic statistique instantané</h4><p class="hint">Conclusion calculée directement à partir des probabilités du simulateur. Aucun délai IA et aucune statistique ajoutée.</p><button type="button" class="primary" id="instantDiagnostic">Afficher le diagnostic instantané</button><pre id="instantResult" style="white-space:pre-wrap;overflow-wrap:anywhere;font:inherit;margin:8px 0 0"></pre><div style="height:1px;background:var(--line);margin:14px 0"></div><h4>Analyse complémentaire par IA locale</h4><p class="hint">Facultatif : Ollama peut reformuler les résultats, mais le diagnostic instantané reste disponible sans lui.</p><button type="button" class="secondary" id="askLocalAi">Demander une analyse à l’IA locale</button><p class="hint" id="localAiStatus" aria-live="polite">IA locale en attente.</p><pre id="localAiResult" style="white-space:pre-wrap;overflow-wrap:anywhere;font:inherit;margin:8px 0 0"></pre></section><section class="predictionbox"><h4>9. Sources et avis externes</h4><p class="hint">Ouvrir les sources pour comparer les analyses. Une prédiction éditoriale reste un avis, pas une donnée officielle.</p><div id="sourcegroups"></div></section><p class="hint">Règle Expert Coupon : si les preuves sont insuffisantes ou contradictoires, la meilleure décision est de ne pas sélectionner ce match. Les cotes et promotions ne servent jamais au diagnostic.</p></dialog>
-<script>
+<dialog id="modal"><button class="details close" id="close">✕ Fermer</button><div class="analysishead"><span class="eyebrow">DOSSIER D’ANALYSE COMPLET</span><span class="statepill" id="analysisState">Vérification des données</span></div><h3 id="modalTitle">Analyse de la rencontre</h3><p id="modalSub" class="hint"></p><div class="detailgrid" id="detailgrid"></div>
+<section class="predictionbox"><h4>1. Pronostic et simulation statistique</h4><div id="predictionPanel"></div></section>
+<section class="predictionbox"><h4>2. Diagnostic et décision</h4><div id="diagnostic" class="analysisnote"></div></section>
+<section class="predictionbox"><h4>3. Marchés et indicateurs à examiner</h4><p class="hint">Résultat 1N2, double chance, buts, les deux équipes marquent et scores possibles. Les marchés de tirs, corners, cartons et joueurs ne sont calculés que si l’historique événementiel est vérifié.</p><div id="marketChoice"></div><div id="marketlist" class="marketlist"></div></section>
+<section class="predictionbox"><h4>4. Forme récente et comparaison des équipes</h4><p class="hint">Jusqu’à 10 rencontres terminées par équipe, cinq derniers matchs, victoires/nuls/défaites, buts marqués et encaissés, tendances et séparation domicile/extérieur.</p><div id="liveAnalysis" class="analysisnote">Chargement des données sportives…</div></section>
+<section class="predictionbox"><h4>5. Confrontations directes (H2H)</h4><p class="hint">Historique confirmé par identifiant de rencontre ; contexte descriptif uniquement, jamais injecté dans les probabilités.</p><div id="headToHeadPanel" class="analysisnote">Vérification des confrontations…</div></section>
+<section class="predictionbox"><h4>6. Statistiques détaillées et événements</h4><p class="hint">Tirs totaux et cadrés, corners, cartons jaunes/rouges, fautes commises/subies, hors-jeu, arrêts, touches, coups francs, penalties, possession et buts par mi-temps.</p><div id="eventStatsPanel" class="analysisnote">Vérification des statistiques événementielles…</div></section>
+<section class="predictionbox" id="localAiBox"><h4>7. Joueurs, buteurs et passeurs</h4><p class="hint">Joueurs identifiés, buts, passes décisives, tirs, fautes, cartons et minutes si la source fournit ces données.</p><div id="playerStatsNote" class="analysisnote">Les données individuelles sont affichées dans la section des statistiques détaillées lorsqu’elles sont disponibles.</div><h4 style="margin-top:16px">8. Diagnostic instantané et IA locale</h4><p class="hint">Conclusion courte à partir des probabilités calculées ; l’IA locale ne peut ni ajouter ni inventer des statistiques.</p><button type="button" class="primary" id="instantDiagnostic">Afficher le diagnostic instantané</button><pre id="instantResult" style="white-space:pre-wrap;overflow-wrap:anywhere;font:inherit;margin:8px 0 0"></pre><div style="height:1px;background:var(--line);margin:14px 0"></div><h4>Interprétation complémentaire par IA locale</h4><button type="button" class="secondary" id="askLocalAi">Demander une analyse à l’IA locale</button><p class="hint" id="localAiStatus" aria-live="polite">IA locale en attente.</p><pre id="localAiResult" style="white-space:pre-wrap;overflow-wrap:anywhere;font:inherit;margin:8px 0 0"></pre></section>
+<section class="predictionbox"><h4>9. Sources et preuves</h4><p class="hint">Sources de calendrier, historiques et statistiques réellement utilisées ; les avis éditoriaux externes sont séparés des données officielles.</p><div id="sourcegroups"></div></section>
+<p class="hint">Données manquantes = non disponibles, jamais remplacées par des chiffres inventés. Les cotes et promotions des bookmakers ne servent jamais au diagnostic.</p></dialog><script>
 (()=>{'use strict';
 const API='./data/matches.json';let all=[],sport='all',status='all',selectedDay='all',searchQuery='';let simulationByMatch=new Map(),simulationCoverage=null;
 let localAiBusy=false;
@@ -612,66 +627,57 @@ function analysisQuickVerdictMarkup(m){
 }
 
 function renderAnalysisShelf(base){
- const shelf=$('analysisCards');
- if(!shelf)return;
+ const shelf=$('analysisCards');if(!shelf)return;
  const now=Date.now();
+ const hasSimulation=m=>{
+  const sim=simulationByMatch.get(String(m.id));
+  return !!(sim&&Array.isArray(sim.markets?.result_1x2)&&sim.markets.result_1x2.filter(x=>['1','X','2'].includes(String(x.selection))&&Number.isFinite(Number(x.probability_percent))).length===3);
+ };
  const analyzed=(base||[]).filter(m=>{
-  if(!m||!['upcoming','live'].includes(String(m.status||'').toLowerCase())||!Number.isFinite(Date.parse(m.date)))return false;
-  const isLive=String(m.status||'').toLowerCase()==='live';
-  if(!isLive&&Date.parse(m.date)<now)return false;
-  const independent=simulationByMatch.get(String(m.id));
-  const independentReady=!!(independent&&Array.isArray(independent.markets?.result_1x2)&&independent.markets.result_1x2.length&&independent.expected_goals&&independent.evidence);
-  const footballReady=m.sport==='football'&&(independentReady||m.prediction?.status==='available');
-  const basketballReady=m.sport==='basketball'&&m.basketball_analysis?.status==='available'&&!!m.basketball_analysis?.projection;
-  const otherReady=m.analysis_status==='available'||m.analysis?.status==='available'||m.sport_analysis?.status==='available';
-  return footballReady||basketballReady||otherReady;
+  if(!m||!['upcoming','live'].includes(String(m.status||'').toLowerCase())||!Number.isFinite(Date.parse(m.date))||Date.parse(m.date)<=now)return false;
+  if(m.sport==='football')return hasSimulation(m)||m.prediction?.status==='available';
+  if(m.sport==='basketball')return m.basketball_analysis?.status==='available'&&!!m.basketball_analysis?.projection;
+  return m.analysis_status==='available'||m.analysis?.status==='available'||m.sport_analysis?.status==='available';
  }).sort((a,b)=>Date.parse(a.date)-Date.parse(b.date));
+ const count=$('analysisCount');if(count)count.textContent=String(analyzed.length);
  if(!analyzed.length){
-  shelf.classList.add('analysis-square-grid','analysis-squares');
-  shelf.innerHTML='<div class="empty analysis-empty"><strong>Aucune rencontre analysée pour le moment</strong><p>Cette rubrique affichera uniquement les matchs ayant reçu une analyse statistique réelle. Les rencontres simplement programmées restent dans le calendrier.</p></div>';
-  const count=$('analysisCount');if(count)count.textContent='0';
+  shelf.classList.add('analysis-square-grid');
+  shelf.innerHTML='<div class="empty analysis-empty"><strong>Aucune rencontre analysée pour le moment</strong><p>Seules les rencontres ayant reçu une analyse calculée à partir de données sportives réelles apparaîtront ici. Le calendrier reste séparé.</p></div>';
   return;
  }
  const pct=v=>Number.isFinite(Number(v))?Number(v).toFixed(1)+'%':'—';
+ const groups=new Map();
+ for(const match of analyzed){const key=dayKey(match.date);if(!groups.has(key))groups.set(key,[]);groups.get(key).push(match);}
  const card=m=>{
-  const sim=simulationByMatch.get(String(m.id));
-  const p=m.prediction||{};
-  const basket=m.basketball_analysis||{};
-  let signal='Analyse disponible',confidence='Confiance limitée',sample='';
+  const sim=simulationByMatch.get(String(m.id)),p=m.prediction||{},basket=m.basketball_analysis||{};
+  let signal='Analyse disponible',confidence='limitée',sample='Échantillon non communiqué';
   if(sim){
    const choices=(sim.markets?.result_1x2||[]).filter(x=>['1','X','2'].includes(String(x.selection))&&Number.isFinite(Number(x.probability_percent))).sort((a,b)=>Number(b.probability_percent)-Number(a.probability_percent));
    const best=choices[0];
    signal=best?(best.selection==='1'?'Tendance '+m.home:best.selection==='2'?'Tendance '+m.away:'Tendance match nul')+' · '+pct(best.probability_percent):'Simulation disponible';
-   confidence='Confiance '+(String(sim.confidence||'limited').toLowerCase()==='moderate'?'modérée':'limitée');
+   confidence=String(sim.confidence||'limitée');
    sample=(sim.evidence?.home_recent_matches??0)+' / '+(sim.evidence?.away_recent_matches??0)+' résultats';
   }else if(p.status==='available'){
    const lean=p.statistical_lean||{};
    signal=({home_win:'Tendance '+m.home,draw:'Tendance match nul',away_win:'Tendance '+m.away})[lean.outcome]||'Pronostic statistique disponible';
    if(lean.probability!==undefined)signal+=' · '+pct(lean.probability);
-   confidence='Confiance '+String(p.confidence||'limitée');
+   confidence=String(p.confidence||'limitée');
    sample=(p.sample?.home??'—')+' / '+(p.sample?.away??'—')+' résultats';
   }else if(basket.status==='available'){
    signal=basket.projection?.lean==='avantage_domicile'?'Avantage '+m.home:basket.projection?.lean==='avantage_exterieur'?'Avantage '+m.away:'Projection basket disponible';
-   confidence='Confiance '+String(basket.confidence||'limitée');
+   confidence=String(basket.confidence||'limitée');
    sample=(basket.sample?.home??'—')+' / '+(basket.sample?.away??'—')+' résultats';
   }
-  const info=competitionInfo(m);
-  const date=new Intl.DateTimeFormat('fr-FR',{weekday:'short',day:'2-digit',month:'short',timeZone:'Africa/Algiers'}).format(new Date(m.date));
-  const source=esc(m.statistics?.source||m.source||'Source non communiquée');
-  return '<button type="button" class="analysis-tile" data-analysis-id="'+esc(m.id)+'" aria-label="Ouvrir l’analyse de '+esc(m.home)+' contre '+esc(m.away)+'"><span class="analysis-tile-top"><span>'+esc(info.flag||'🏟️')+' '+esc(m.competition||m.sport)+'</span><b>'+esc(date)+' · '+esc(timeLabel(m.date))+'</b></span><span class="analysis-tile-teams"><strong>'+esc(m.home)+'</strong><i>VS</i><strong>'+esc(m.away)+'</strong></span><span class="analysis-tile-signal">'+esc(signal)+'</span><span class="analysis-tile-bottom"><span>'+esc(confidence)+'</span><small>'+esc(sample||source)+'</small></span></button>';
+  const info=competitionInfo(m),sourceCount=sourceConfirmationCount(m);
+  return '<button type="button" class="analysis-tile" data-analysis-id="'+esc(m.id)+'" aria-label="Ouvrir l’analyse complète de '+esc(m.home)+' contre '+esc(m.away)+'"><span class="analysis-tile-top"><span>'+esc(info.flag||'🏟️')+' '+esc(m.competition||m.sport)+'</span><b>'+esc(timeLabel(m.date))+'</b></span><span class="analysis-tile-teams"><strong>'+esc(m.home)+'</strong><i>VS</i><strong>'+esc(m.away)+'</strong></span><span class="analysis-tile-signal">'+esc(signal)+'</span><span class="analysis-tile-bottom"><span>Confiance '+esc(confidence)+'</span><small>'+esc(sample)+' · '+sourceCount+' source(s) recensée(s)</small></span></button>';
  };
- shelf.classList.add('analysis-square-grid','analysis-squares');
- shelf.innerHTML=analyzed.map(card).join('');
- const count=$('analysisCount');if(count)count.textContent=String(analyzed.length);
+ shelf.classList.add('analysis-square-grid');
+ shelf.innerHTML=[...groups.entries()].map(([key,items])=>'<section class="analysis-day"><div class="dayheading"><strong>📅 '+esc(dayTitle(key))+'</strong><span>'+items.length+' analyse'+(items.length>1?'s':'')+'</span></div><div class="analysis-squares">'+items.map(card).join('')+'</div></section>').join('');
  shelf.querySelectorAll('[data-analysis-id]').forEach(button=>button.addEventListener('click',()=>{
   const match=analyzed.find(m=>String(m.id)===button.dataset.analysisId);
-  if(match){
-   $('modal').dataset.matchId=String(match.id??(match.home+'-'+match.away+'-'+match.date));
-   detail(match);
-  }
+  if(match)detail(match);
  }));
 }
-
 function render(){
  const base=filtered();
  const dayByMatch=new Map(),dayCounts=new Map(),baseIndexByMatch=new Map();
@@ -846,6 +852,8 @@ async function requestLocalAi(match){
 }
 
 function detail(m,inlineCard=null){
+ if(!m)return;
+ $('modal').dataset.matchId=String(m.id??(m.home+'-'+m.away+'-'+m.date));
  const info=competitionInfo(m);
  $('predictionPanel').innerHTML=predictionMarkup(m)+simulationMarkup(m);
  $('modalTitle').textContent=m.home+' — '+m.away;
@@ -1025,6 +1033,7 @@ function renderEventStatistics(m){
   return '<div class="analysis-evidence-item"><strong>'+esc(name)+'</strong><small>'+esc(team)+' · '+esc(fields)+'</small></div>';
  }).join('')+'</div>':'<p class="analysis-source-note"><strong>Joueurs, buteurs possibles, passeurs et statistiques individuelles :</strong> données indisponibles pour cette rencontre. Aucun joueur ni buteur potentiel ne sera inventé.</p>';
  const source=roots.map(root=>root.source||root.provider).find(Boolean)||m.event_statistics?.source||m.statistics?.source||null;
+ const playerNote=$('playerStatsNote');if(playerNote)playerNote.textContent=playerRows.length?'Les données individuelles vérifiées sont détaillées ci-dessus.':'Aucune donnée individuelle vérifiée reçue : aucun buteur ou passeur potentiel ne sera inventé.';
  box.innerHTML='<p class="hint"><strong>Statistiques événementielles vérifiées.</strong> Une donnée absente n’est jamais remplacée par zéro. Les prévisions d’événements futurs restent séparées des statistiques historiques.</p><div class="analysis-evidence-grid">'+cards+'</div><h4 style="margin:16px 0 6px">Données individuelles des joueurs</h4>'+players+'<p class="analysis-source-note">Source statistique : '+esc(source||'aucune source événementielle confirmée')+'. Les statistiques non couvertes restent indiquées comme indisponibles.</p>';
 }
 function loadTeamAnalysis(m){
