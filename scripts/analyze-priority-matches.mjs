@@ -229,7 +229,7 @@ const canonicalStatAliases = {
 };
 const numericStat = value => {
   if (value === null || value === undefined || value === "") return null;
-  const match = String(value).replace(/,/g, "").match(/-?\\d+(?:\\.\\d+)?/);
+  const match = String(value).replace(/,/g, "").match(/-?\d+(?:\.\d+)?/);
   return match ? Number(match[0]) : null;
 };
 const summaryConcurrency = 6;
