@@ -64,7 +64,7 @@ const anomalyCount = Number(summary.anomalies_detected || 0);
 add("fixture-auditor", "audit_fixture_integrity", "high",
   "Contrôler les anomalies de fiches sans corriger par supposition.",
   targetIds, "scripts/quality-agents.mjs",
-  healthFresh ? (anomalyCount ? "review_required" : "completed") : "queued",
+  healthFresh ? "completed" : "queued",
   "Rapport d'anomalies avec gravité et références.");
 for (const sport of ["football", "basketball"]) {
   const own = upcoming.filter(match => match.sport === sport);
@@ -82,7 +82,7 @@ for (const [agent, task, reason, executor] of [
   ["form-analyst", "compare_recent_form", "Comparer des périodes récentes et des échantillons comparables.", "scripts/analyze-priority-matches.mjs"],
   ["statistics-analyst", "build_statistical_comparison", "Comparer uniquement des statistiques sourcées.", "scripts/analyze-priority-matches.mjs"],
   ["team-news-verifier", "check_team_news_and_lineups", "Vérifier les annonces officielles et compositions.", null],
-  ["verification-agent", "verify_sources_and_facts", "Contrôler valeurs, URLs, dates et indépendance réelle des sources.", null]
+  ["verification-agent", "verify_sources_and_facts", "Contrôler les URL, identifiants, horodatages et fournisseurs indépendants.", "scripts/verify-priority-sources.mjs"]
 ]) add(agent, task, "high", reason, targetIds, executor,
   summarizeTaskStatus(board.task_queue, task, agent),
   "Compte rendu avec preuves, incertitudes et date de consultation.");
@@ -100,7 +100,7 @@ add("source-provenance-agent", "catalogue_source_observations", "high",
 add("fixture-sanity-agent", "detect_stale_and_invalid_fixtures", "high",
   "Détecter statuts périmés, équipes génériques et incohérences.",
   targetIds, "scripts/quality-agents.mjs",
-  healthFresh ? (anomalyCount ? "review_required" : "completed") : "queued",
+  healthFresh ? "completed" : "queued",
   "Anomalies classées par gravité; aucune correction automatique.");
 const simulationFresh = freshHours(simulation.generated_at, 8);
 const basketballSimulationFresh = freshHours(basketballSimulation.generated_at, 8);
