@@ -6,9 +6,10 @@ const HOUR = 60 * 60 * 1000;
 const MAX_SOURCE_AGE_HOURS = 72;
 
 function canonicalProvider(sourceUrl) {
+  let url;
   let host;
   try {
-    const url = new URL(String(sourceUrl || ""));
+    url = new URL(String(sourceUrl || ""));
     if (!["http:", "https:"].includes(url.protocol)) return null;
     host = url.hostname.toLowerCase().replace(/^www\./, "");
   } catch {
