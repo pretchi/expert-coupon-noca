@@ -52,7 +52,7 @@ const archiveResultsFor = (teamName, kickoff) => {
       Number.isFinite(verified) && verified <= Date.now() && isHttpUrl(row.source_url) &&
       Number.isFinite(Number(row.goals_for ?? row.score_for)) && Number.isFinite(Number(row.goals_against ?? row.score_against));
   }).map(row => ({
-    event_id: String(row.event_id || row.match_id || ""), date: new Date(row.date).toISOString(),
+    sport: "football", event_id: String(row.event_id || row.match_id || ""), date: new Date(row.date).toISOString(),
     competition: row.competition || null, opponent: row.opponent || null, venue: row.venue || null,
     goals_for: Number(row.goals_for ?? row.score_for), goals_against: Number(row.goals_against ?? row.score_against),
     halftime_goals_for: row.halftime_goals_for ?? null, halftime_goals_against: row.halftime_goals_against ?? null,
@@ -131,6 +131,7 @@ function parseTeamResults(payload, teamId, scheduleUrl) {
     if (!own || !opponent || !Number.isFinite(ownScore) ||
         !Number.isFinite(opponentScore) || !Number.isFinite(date.getTime())) continue;
     results.push({
+      sport: "football",
       event_id: String(event.id || ""),
       date: date.toISOString(),
       competition: event.league?.name || competition?.name || null,

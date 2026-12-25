@@ -43,7 +43,7 @@ const archivedHeadToHeadByCanonical = new Map(Object.values(archivedHeadToHead)
 const getArchiveProfile = team => archiveProfiles.get(normalize(team)) || archiveProfiles.get(normalizeTeam(team));
 const getArchivedHeadToHead = (home, away) => archivedHeadToHeadByCanonical.get(archivePairKey(home, away));
 const hasArchivedHeadToHead = fixture => Boolean((getArchivedHeadToHead(fixture.home, fixture.away)?.matches || []).some(item => item.sport === "football"));
-const validResult = item => item?.sport === "football" && item.goals_for !== null && item.goals_for !== undefined && item.goals_against !== null && item.goals_against !== undefined &&
+const validResult = item => (!item?.sport || item.sport === "football") && item.goals_for !== null && item.goals_for !== undefined && item.goals_against !== null && item.goals_against !== undefined &&
   Number.isFinite(Date.parse(item?.date || "")) &&
   Number.isFinite(Number(item?.goals_for)) && Number.isFinite(Number(item?.goals_against)) &&
   Number(item.goals_for) >= 0 && Number(item.goals_against) >= 0 &&
