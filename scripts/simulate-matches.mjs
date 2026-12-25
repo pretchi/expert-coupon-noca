@@ -6,22 +6,22 @@ const readJson = async (path, fallback) => {
   try { return JSON.parse(await fs.readFile(path, "utf8")); }
   catch { return fallback; }
 };
-const [matchesData, knowledge, archiveStudy] = await Promise.all([
+const [matchesData, knowledge, archiveResearch] = await Promise.all([
   readJson("data/matches.json", { matches: [] }),
   readJson("data/match-knowledge.json", { fixtures: {}, results: {}, teams: {} }),
   readJson("data/archive-research.json", { generated_at: null, coverage: {}, teams: {}, head_to_head: {} })
 ]);
-const archiveResearchAge = Date.now() - Date.parse(archiveStudy.generated_at || "");
-const archiveResearchFresh = Number.isFinite(archiveResearchAge) && archiveResearchAge >= 0 && archiveResearchAge <= 36 * 60 * 60 * 1000 && Number(archiveStudy.coverage?.verified_finished || archiveStudy.coverage?.confirmed_score_records || 0) > 0;
+const archiveResearchAge = Date.now() - Date.parse(archiveResearch.generated_at || "");
+const archiveResearchFresh = Number.isFinite(archiveResearchAge) && archiveResearchAge >= 0 && archiveResearchAge <= 36 * 60 * 60 * 1000 && Number(archiveResearch.coverage?.verified_finished || archiveResearch.coverage?.confirmed_score_records || 0) > 0;
 const now = new Date();
 const nowIso = now.toISOString();
 const validHttpUrl = value => { try { const url = new URL(String(value || "")); return url.protocol === "http:" || url.protocol === "https:"; } catch { return false; } };
 const normalize = value => String(value || "").normalize("NFKD").toLowerCase()
   .replace(/[\u0300-\u036f]/g, "").replace(/[^a-z0-9]+/g, " ").trim();
-const archiveProfiles = new Map(Object.values(archiveResearchFresh ? archiveStudy.teams || {} : {})
+const archiveProfiles = new Map(Object.values(archiveResearchFresh ? archiveResearch.teams || {} : {})
   .filter(profile => profile.sport === "football" || (Array.isArray(profile.sports) && profile.sports.includes("football")))
   .map(profile => [normalize(profile.name), profile]));
-const archivedHeadToHead = archiveResearchFresh ? archiveStudy.head_to_head || {} : {};
+const archivedHeadToHead = archiveResearchFresh ? archiveResearch.head_to_head || {} : {};
 const archivePairKey = (home, away) => `football|${[normalize(home), normalize(away)].sort().join("|")}`;
 const hasArchivedHeadToHead = fixture => Boolean((archivedHeadToHead[archivePairKey(fixture.home, fixture.away)]?.matches || []).some(item => item.sport === "football"));
 const validResult = item => item?.sport === "football" && item.goals_for !== null && item.goals_for !== undefined && item.goals_against !== null && item.goals_against !== undefined &&
@@ -83,7 +83,7 @@ const predictions = [];
 const coverage = { football_fixtures_considered: candidates.length, simulated: 0, insufficient_history: 0,
   archive_research_used: archiveResearchFresh,
   archive_memory_file: "data/archive-research.json",
-  archive_confirmed_score_records: Number(archiveStudy.coverage?.verified_finished || archiveStudy.coverage?.confirmed_score_records || 0), archive_research_generated_at: archiveResearchFresh ? archiveStudy.generated_at : null,
+  archive_confirmed_score_records: Number(archiveResearch.coverage?.verified_finished || archiveResearch.coverage?.confirmed_score_records || 0), archive_research_generated_at: archiveResearchFresh ? archiveResearch.generated_at : null,
   fixtures_with_archived_history: 0,
   fixtures_with_verified_head_to_head: candidates.filter(item => (item.head_to_head?.matches || []).length > 0 || hasArchivedHeadToHead(item)).length,
   markets_predicted: ["1X2", "double_chance", "total_goals", "both_teams_to_score", "top_exact_scores"],
@@ -163,7 +163,7 @@ for (const fixture of candidates) {
     evidence: { home_recent_matches: homeRows.length, away_recent_matches: awayRows.length,
       minimum_sample: sample, source_urls: sourceUrls, source_count: sourceUrls.length, source_domain_count: sourceDomains.length,
       home_confirmed_archive_sample: homeArchived, away_confirmed_archive_sample: awayArchived,
-      archive_research_generated_at: archiveResearchFresh ? archiveStudy.generated_at : null,
+      archive_research_generated_at: archiveResearchFresh ? archiveResearch.generated_at : null,
       latest_result_date: [...homeRows, ...awayRows].map(row => row.date).sort().at(-1) || null },
     confidence: sample >= 8 && sourceDomains.length >= 2 ? "moderate" : "limited",
     limitations: ["Probabilités exploratoires, non garanties et non encore validées par backtest walk-forward.",
