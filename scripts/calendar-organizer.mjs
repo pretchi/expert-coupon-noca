@@ -76,7 +76,7 @@ function deduplicateMatches(items) {
   return merged;
 }
 
-const matches = deduplicateMatches(rawMatches);
+const ACTIVE_SPORTS = new Set(["football", "basketball"]);\nconst matches = deduplicateMatches(rawMatches).filter(match => ACTIVE_SPORTS.has(String(match.sport || "").toLowerCase()));
 function sourceEvidence(match) {
   const records = Array.isArray(match.source_records) ? match.source_records : [];
   const domains = [...new Set(records.map(record => {
