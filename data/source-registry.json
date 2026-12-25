@@ -668,6 +668,37 @@
       "request_policy": "GET requests only; read quota headers; cache results; no retry after HTTP 429 or quota exhaustion; never request or store odds.",
       "publication_review": "Provider terms state that data availability varies by competition and is not guaranteed. Review public-site reuse and attribution for data/assets before publication; exclude paid upgrades.",
       "admission": "Candidate only: configure a free-tier key, test one low-cost league/fixtures response and one statistics response, verify the competition coverage, quota headers, terms and normalized fields before activation."
+    },
+    {
+      "id": "cricketdata-free-live-score-api",
+      "name": "Cricket Data / CricAPI",
+      "domain": "cricketdata.org",
+      "api": "https://api.cricapi.com/v1",
+      "documentation": "https://cricketdata.org/",
+      "role": [
+        "current_matches",
+        "fixtures",
+        "live_scores",
+        "results",
+        "scorecards",
+        "ball_by_ball",
+        "player_details"
+      ],
+      "sports": [
+        "cricket"
+      ],
+      "status": "restricted_noncommercial_free_key_pending_review",
+      "mode": "candidate_secondary_cricket_enrichment",
+      "api_key_required": true,
+      "api_key_secret": "CRICKETDATA_API_KEY",
+      "free_tier": {
+        "price": 0,
+        "requests_per_day": 100,
+        "live_data_delay": "Free data is delayed; registered key reduces the delay according to provider terms"
+      },
+      "request_policy": "Maximum 100 requests/day on lifetime-free plan. Cache responses, track quota, no retries after quota errors, no paid endpoints.",
+      "publication_review": "Provider terms restrict free access to personal, non-commercial use. Do not activate on a commercial or monetized public service without a paid licence or written permission. Verify rights for any redistributed scorecard or derived dataset.",
+      "admission": "Candidate only: activate only after confirming the site's non-commercial status or obtaining written permission, then test currentMatches and scorecard responses within the free quota."
     }
   ],
   "policies": {
