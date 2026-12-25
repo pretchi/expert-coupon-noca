@@ -137,6 +137,7 @@ const playerStatRows = payload => {
 let requests = 0;
 let succeeded = 0;
 let noStats = 0;
+let notFound = 0;
 let blocked = Boolean(cache.blocked);
 const errors = [];
 for (const item of queue) {
@@ -160,8 +161,12 @@ for (const item of queue) {
       break;
     }
     if (response.status === 404) {
-      cache.events[item.key] = { ...item, status: "not_found", retrieved_at: now.toISOString(), source_url: url.toString() };
-      errors.push({ event_id: item.event_id, status: 404, message: "Event summary not found; cached to avoid repeated requests." });
+      cache.events[item.key] = { ...item, status: "not_found", http_status: 404,
+        retrieved_at: now.toISOString(), source_url: url.toString(),
+        note: "ESPN event summary returned 404; no automatic retry." };
+      notFound++;
+      errors.push({ event_id: item.event_id, sport: item.sport, status: 404,
+        message: "Event summary not found; cached to avoid repeated requests." });
       continue;
     }
     if (!response.ok) {
@@ -236,7 +241,7 @@ for (const match of matches) {
 }
 cache.updated_at = now.toISOString();
 cache.last_run = {
-  requests, succeeded, no_statistics: noStats, errors,
+  requests, succeeded, no_statistics: noStats, not_found: notFound, errors,
   queued_remaining: Math.max(0, queue.length - requests),
   max_requests_per_run: maxRequests,
   attached_result_rows: attached,
