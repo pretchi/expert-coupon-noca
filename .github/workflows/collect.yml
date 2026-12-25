@@ -5,6 +5,7 @@ on:
     branches: [main]
     paths:
       - "scripts/collect-external-sports-data.mjs"
+      - "scripts/update-source-registry.mjs"
       - ".github/workflows/collect.yml"
   schedule:
     - cron: "17 */4 * * *"
