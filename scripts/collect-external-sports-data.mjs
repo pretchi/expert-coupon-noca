@@ -50,7 +50,6 @@ const eloSports = [
   ["basketball", "basketball", "CC-BY-SA-4.0"],
   ["volleyball", "volleyball", "CC-BY-SA-4.0"],
   ["handball", "handball", "CC-BY-SA-4.0"],
-  ["ice_hockey", "ice-hockey", "CC-BY-SA-4.0"],
   ["cricket", "cricket", "CC-BY-SA-4.0"]
 ];
 for (const [sport, slug, license] of eloSports) {
