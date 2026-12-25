@@ -48,6 +48,7 @@ try { database = { ...database, ...JSON.parse(await fs.readFile(databasePath, "u
 const now = new Date().toISOString();
 const normalize = value => String(value || "").normalize("NFKD").toLowerCase()
   .replace(/[\u0300-\u036f]/g, "").replace(/[^a-z0-9]+/g, " ").trim();
+const isHttpUrl = value => { try { const parsed = new URL(String(value || "")); return parsed.protocol === "http:" || parsed.protocol === "https:"; } catch { return false; } };
 const addSource = (url, meta = {}) => {
   if (typeof url !== "string" || !/^https?:\/\//i.test(url)) return;
   let parsed; try { parsed = new URL(url); } catch { return; }
@@ -140,22 +141,22 @@ for (const [teamKey, profile] of Object.entries(archiveIntelligence.teams || {})
   for (const sport of profile.sports || []) if (!team.sports.includes(sport)) team.sports.push(sport);
   for (const competition of profile.competitions || []) if (!team.competitions.includes(competition)) team.competitions.push(competition);
   team.archive_profile = {
-    archived_matches: Number(profile.archived_matches || 0),
-    confirmed_results: Number(profile.confirmed_results || 0),
+    archived_matches: Number(profile.archived_matches || profile.archive_matches || 0),
+    confirmed_results: Number(profile.confirmed_results || profile.verified_matches || 0),
     wins: Number(profile.wins || 0), draws: Number(profile.draws || 0), losses: Number(profile.losses || 0),
-    score_for: Number(profile.score_for || 0), score_against: Number(profile.score_against || 0),
-    average_score_for: profile.average_score_for ?? null,
-    average_score_against: profile.average_score_against ?? null,
-    form_last_10: profile.form_last_10 || "",
-    last_results: profile.last_matches || []
+    score_for: Number(profile.score_for ?? profile.goals_for ?? 0), score_against: Number(profile.score_against ?? profile.goals_against ?? 0),
+    average_score_for: profile.average_score_for ?? profile.average_goals_for ?? null,
+    average_score_against: profile.average_score_against ?? profile.average_goals_against ?? null,
+    form_last_10: profile.form_last_10 || profile.form_last_5 || "",
+    last_results: profile.last_matches || profile.last_results || []
   };
   team.last_archive_reviewed_at = archiveIntelligence.generated_at || now;
   database.teams[teamKey] = team;
-  for (const result of profile.last_matches || []) {
+  for (const result of profile.last_matches || profile.last_results || []) {
     if (!result?.event_id || !Number.isFinite(Date.parse(result.date || "")) ||
         !/^https?:\/\//i.test(result.source_url || "") ||
         !["W", "D", "L"].includes(result.outcome) ||
-        !Number.isFinite(result.score_for) || !Number.isFinite(result.score_against)) continue;
+        !Number.isFinite(Number(result.score_for ?? result.goals_for)) || !Number.isFinite(Number(result.score_against ?? result.goals_against))) continue;
     const key = [teamKey, String(result.event_id), result.date].join("|");
     database.results[key] = {
       ...database.results[key],
@@ -163,7 +164,7 @@ for (const [teamKey, profile] of Object.entries(archiveIntelligence.teams || {})
       sport: result.sport || profile.sports?.[0] || "unknown",
       competition: result.competition || null, team: teamName,
       opponent: result.opponent || null, side: result.side || null,
-      score_for: result.score_for, score_against: result.score_against,
+      score_for: Number(result.score_for ?? result.goals_for), score_against: Number(result.score_against ?? result.goals_against),
       score_unit: result.sport === "football" ? "goals" : "sport_score",
       result: result.outcome, source: result.source || "unknown",
       source_url: result.source_url, verified_at: result.verified_at || null,
