@@ -526,9 +526,17 @@ Décision du propriétaire :
 **Implémentation déjà présente dans le dépôt :**
 - `scripts/archive.mjs` classe les rencontres terminées et met à jour `data/archive/`.
 - `scripts/study-archive.mjs` parcourt les archives et calcule les profils et résultats historiques vérifiés.
-- `scripts/archive-study-agent.mjs` produit le rapport d'audit de couverture et d'évaluation historique.
-- `scripts/build-knowledge-base.mjs` importe les résultats de `data/archive-research.json` dans la mémoire sportive réutilisable.
+- `scripts/archive-study-agent.mjs` produit le rapport d'audit de couverture (`data/archive-study.json`) et l'index réutilisable (`data/archive-intelligence.json`).
+- `scripts/build-knowledge-base.mjs` importe les profils de `data/archive-intelligence.json` dans la mémoire sportive réutilisable ; le simulateur consulte aussi `data/archive-research.json`.
 - `.github/workflows/agents.yml` exécute l'étude historique, son audit et la construction de la banque de connaissances après la collecte/coordination ; les rapports `data/archive-research.json` et `data/archive-study.json` sont conservés.
 - `scripts/brain-director.mjs` suit la fraîcheur et les résultats de l'agent historique.
 
 **Limite de confidentialité :** masquer ces modules dans la navigation et utiliser `noindex` ne rend pas les fichiers privés. Tant que le dépôt GitHub et GitHub Pages sont publics, les données commitées peuvent rester consultables par URL directe. Une confidentialité réelle nécessitera un dépôt privé et/ou un stockage/backend privé authentifié.
+
+
+### Correction de câblage de l'agent historique — 25 décembre 2026
+
+- Le workflow a été raccordé explicitement au couple actif `scripts/study-archive.mjs` puis `scripts/archive-study-agent.mjs`, dans cet ordre et une seule fois.
+- L'étape d'audit écrit `data/archive-study.json` et `data/archive-intelligence.json`. Ce dernier est consommé par `scripts/build-knowledge-base.mjs`, puis la mémoire est disponible pour les agents et les analyses.
+- Le simulateur lit également `data/archive-research.json` et signale l'âge de la recherche historique ; les données anciennes ne doivent pas être utilisées lorsque la mémoire a dépassé la fenêtre de fraîcheur.
+- Le coordinateur central référence maintenant les deux scripts réellement exécutés.
