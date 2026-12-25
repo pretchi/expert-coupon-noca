@@ -79,7 +79,7 @@ const number=value=>Number(value||0).toLocaleString("fr-FR");
 async function load(){
  const button=$("refresh");button.disabled=true;button.textContent="Actualisation…";
  try{
-  const response=await fetch("./data/system-status.json?v="+Date.now(),{cache:"no-store"});if(!response.ok)throw Error("Rapport indisponible ("+response.status+")");
+  const response=await fetch("./data/system-status.json",{cache:"default"});if(!response.ok)throw Error("Rapport indisponible ("+response.status+")");
   const s=await response.json(),m=s.metrics||{},f=s.freshness||{},a=s.automation||{};
   const overall=s.overall_status==="operational"?["Système opérationnel","ok"]:["Attention requise","warn"];
   $("overall").className="pill "+overall[1];$("overall").textContent="● "+overall[0];
