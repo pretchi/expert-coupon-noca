@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-25T16:51:46.941Z",
+  "generated_at": "2026-12-25T17:06:57.267Z",
   "timezone": "Africa/Algiers",
   "overall_status": "attention_required",
   "automation": {
@@ -31,13 +31,13 @@
       "basketball": 528
     },
     "active_sources": 8,
-    "candidate_sources": 15,
-    "discovered_sources_pending_review": 3,
+    "candidate_sources": 21,
+    "discovered_sources_pending_review": 2,
     "top_source": "OpenLigaDB",
     "top_source_share_percent": 52.2,
-    "priority_fixtures": 382,
-    "queued_deep_review_tasks": 1314,
-    "api_sources_total": 6,
+    "priority_fixtures": 380,
+    "queued_deep_review_tasks": 1305,
+    "api_sources_total": 5,
     "api_sources_blocked": 0,
     "api_sources_waiting_for_quota": 3
   },
@@ -67,14 +67,6 @@
       "blocked_until_manual_review": false
     },
     {
-      "id": "livetennis",
-      "name": "Live Tennis API",
-      "state": "not_configured",
-      "requests_made": 0,
-      "last_activity": "2026-12-25T16:50:58.096Z",
-      "blocked_until_manual_review": false
-    },
-    {
       "id": "openai",
       "name": "OpenAI",
       "state": "waiting_for_free_quota_confirmation",
@@ -92,11 +84,11 @@
     }
   ],
   "freshness": {
-    "matches_generated_at": "2026-12-25T16:51:35.058Z",
+    "matches_generated_at": "2026-12-25T17:06:42.006Z",
     "matches_age_hours": 0,
-    "health_generated_at": "2026-12-25T16:51:44.923Z",
+    "health_generated_at": "2026-12-25T17:06:55.863Z",
     "health_age_hours": 0,
-    "calendar_generated_at": "2026-12-25T16:51:45.898Z",
+    "calendar_generated_at": "2026-12-25T17:06:56.617Z",
     "calendar_age_hours": 0
   },
   "missions": {
@@ -221,7 +213,7 @@
       "severity": "normal",
       "code": "pending_sources",
       "title": "Sources découvertes à examiner",
-      "detail": "3 domaine(s) en attente de revue des conditions et de la couverture."
+      "detail": "2 domaine(s) en attente de revue des conditions et de la couverture."
     },
     {
       "severity": "normal",
