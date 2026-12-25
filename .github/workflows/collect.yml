@@ -6,8 +6,6 @@ on:
     paths:
       - "scripts/collect.mjs"
       - "scripts/collect-diversified-sources.mjs"
-      - "data/sportsevents24-status.json"
-      - "data/balldontlie-status.json"
       - "scripts/collect-external-sports-data.mjs"
       - "scripts/collect-secondary-fixture-evidence.mjs"
       - "scripts/collect-balldontlie.mjs"
@@ -116,8 +114,6 @@ jobs:
             data/tavily-discovery-status.json \\
             data/sportsevents24-cache.json \\
             data/sportsevents24-status.json \\
-            data/balldontlie-cache.json \\
-            data/balldontlie-status.json \\
             data/secondary-fixture-evidence.json \\
             data/secondary-sources-status.json \\
             data/balldontlie-data.json \
