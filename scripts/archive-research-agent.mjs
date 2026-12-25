@@ -88,14 +88,15 @@ for (const yearInfo of (index.years || [])) {
       const key = normalize(name);
       if (!key) continue;
       const team = teams[key] || { name, sports: [], competitions: [], archive_matches: 0,
-        wins: 0, draws: 0, losses: 0, goals_for: 0, goals_against: 0, last_results: [] };
+        wins: 0, draws: 0, losses: 0, score_for: 0, score_against: 0, last_results: [] };
       if (!team.sports.includes(sport)) team.sports.push(sport);
       if (match.competition && !team.competitions.includes(match.competition)) team.competitions.push(match.competition);
       const outcome = gf > ga ? "W" : gf < ga ? "L" : "D";
       team.archive_matches++;
-      team.goals_for += gf; team.goals_against += ga;
+      team.score_for += gf; team.score_against += ga;
       team[outcome === "W" ? "wins" : outcome === "D" ? "draws" : "losses"]++;
-      team.last_results.push({ ...base, team: name, opponent, venue, goals_for: gf, goals_against: ga,
+      team.last_results.push({ ...base, team: name, opponent, venue, score_for: gf, score_against: ga,
+        goals_for: sport === "football" ? gf : null, goals_against: sport === "football" ? ga : null,
         halftime_goals_for: htFor, halftime_goals_against: htAgainst, result: outcome, archived: true });
       team.last_results.sort((a,b) => Date.parse(b.date) - Date.parse(a.date));
       team.last_results = team.last_results.slice(0, 30);
@@ -122,8 +123,12 @@ for (const yearInfo of (index.years || [])) {
 }
 for (const team of Object.values(teams)) {
   team.form_last_5 = team.last_results.slice(0, 5).map(row => row.result).join("");
-  team.average_goals_for = team.archive_matches ? Number((team.goals_for / team.archive_matches).toFixed(3)) : null;
-  team.average_goals_against = team.archive_matches ? Number((team.goals_against / team.archive_matches).toFixed(3)) : null;
+  team.average_score_for = team.archive_matches ? Number((team.score_for / team.archive_matches).toFixed(3)) : null;
+  team.average_score_against = team.archive_matches ? Number((team.score_against / team.archive_matches).toFixed(3)) : null;
+  team.average_goals_for = team.sports.includes("football") ? team.average_score_for : null;
+  team.average_goals_against = team.sports.includes("football") ? team.average_score_against : null;
+  team.goals_for = team.sports.includes("football") ? team.score_for : null;
+  team.goals_against = team.sports.includes("football") ? team.score_against : null;
 }
 const output = {
   schema_version: 1, agent_id: "archive-research-agent", generated_at: now,
