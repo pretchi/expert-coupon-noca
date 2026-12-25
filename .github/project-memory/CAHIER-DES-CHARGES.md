@@ -803,3 +803,20 @@ Dernière simulation issue de cette mémoire :
 **Critère de réussite futur :** ne pas se limiter à la présence d'un index historique. Vérifier que les résultats d'archives effectivement retenus sont traçables et ajoutés aux échantillons du simulateur lorsque cela apporte une information antérieure utile, sans doublons ni dépassement de la fenêtre temporelle. Étendre la couverture aux autres sports seulement lorsque les scores, unités et sources propres à chaque sport sont vérifiés.
 
 Le dépôt GitHub étant public, les fichiers JSON ne sont pas confidentiels même lorsqu'ils sont absents de la navigation et utilisés uniquement par les agents.
+
+
+### Mise à jour de validation — réutilisation effective des archives
+
+Le cycle de coordination suivant a terminé avec succès et a corrigé le comptage de provenance lors de la déduplication des historiques.
+
+- Simulation générée le `2026-12-25T18:38:14.348Z`.
+- `archive_research_used: true`, mémoire utilisée : `data/archive-intelligence.json`.
+- 3 173 résultats historiques vérifiés disponibles.
+- 112 rencontres candidates ; 105 simulations publiées ; 7 rencontres écartées faute d'historique suffisant.
+- **39 rencontres** ont effectivement intégré au moins un résultat d'archive dans leur historique d'équipe.
+- 15 confrontations directes vérifiées étaient disponibles.
+- La validation de la mémoire interne et le simulateur ont tous deux terminé avec succès dans le workflow `51830280085`.
+
+Le précédent compteur de 0 provenait de la déduplication : lorsqu'un résultat était déjà présent dans le flux récent, la version archivée et sa provenance étaient écartées. La correction conserve maintenant l'étiquette d'archive vérifiée sur le doublon correspondant. Les archives restent complémentaires et ne remplacent pas les résultats récents.
+
+La couverture vérifiée demeure football uniquement ; ne pas extrapoler ces statistiques à d'autres sports.
