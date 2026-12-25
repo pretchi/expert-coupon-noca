@@ -77,6 +77,7 @@ const bySport = {
   football: [...candidates.values()].filter(item => item.sport === "football").sort((a, b) => Date.parse(b.date) - Date.parse(a.date)),
   basketball: [...candidates.values()].filter(item => item.sport === "basketball").sort((a, b) => Date.parse(b.date) - Date.parse(a.date))
 };
+const candidateCountsBySport = { football: bySport.football.length, basketball: bySport.basketball.length };
 const queue = [];
 let sportIndex = 0;
 while (queue.length < maxRequests && (bySport.football.length || bySport.basketball.length)) {
@@ -138,6 +139,9 @@ let requests = 0;
 let succeeded = 0;
 let noStats = 0;
 let notFound = 0;
+const requestedBySport = { football: 0, basketball: 0 };
+const succeededBySport = { football: 0, basketball: 0 };
+const notFoundBySport = { football: 0, basketball: 0 };
 let blocked = Boolean(cache.blocked);
 const errors = [];
 for (const item of queue) {
@@ -146,6 +150,7 @@ for (const item of queue) {
   const url = new URL("https://site.api.espn.com/apis/site/v2/sports/" + sportPath + "/" + item.slug + "/summary");
   url.searchParams.set("event", item.event_id);
   requests++;
+  requestedBySport[item.sport]++;
   try {
     const response = await fetch(url, {
       headers: { accept: "application/json", "user-agent": "ExpertCoupon-internal-event-statistics/1.0" },
@@ -165,6 +170,7 @@ for (const item of queue) {
         retrieved_at: now.toISOString(), source_url: url.toString(),
         note: "ESPN event summary returned 404; no automatic retry." };
       notFound++;
+      notFoundBySport[item.sport]++;
       errors.push({ event_id: item.event_id, sport: item.sport, status: 404,
         message: "Event summary not found; cached to avoid repeated requests." });
       continue;
@@ -195,7 +201,10 @@ for (const item of queue) {
       })) : [],
       leaders: Array.isArray(payload.leaders) ? payload.leaders : []
     };
-    if (status === "available") succeeded++; else noStats++;
+    if (status === "available") {
+      succeeded++;
+      succeededBySport[item.sport]++;
+    } else noStats++;
   } catch (error) {
     errors.push({ event_id: item.event_id, message: String(error?.message ?? error).slice(0, 200) });
   }
@@ -207,6 +216,7 @@ const findTeamStats = (event, teamName, teamId) => {
     teams.find(team => normalize(team.name) === normalize(teamName)) || null;
 };
 let attached = 0;
+const attachedBySport = { football: 0, basketball: 0 };
 for (const match of matches) {
   const kickoff = Date.parse(match.date || "");
   if (!Number.isFinite(kickoff) || kickoff < nowMs || kickoff > horizon) continue;
@@ -227,6 +237,7 @@ for (const match of matches) {
         player_statistics: event.players.filter(player => normalize(player.team) === normalize(team.name))
       };
       attached++;
+      attachedBySport[match.sport]++;
     }
   };
   if (match.sport === "football") {
@@ -242,6 +253,15 @@ for (const match of matches) {
 cache.updated_at = now.toISOString();
 cache.last_run = {
   requests, succeeded, no_statistics: noStats, not_found: notFound, errors,
+  candidate_counts_by_sport: candidateCountsBySport,
+  requested_by_sport: requestedBySport,
+  succeeded_by_sport: succeededBySport,
+  not_found_by_sport: notFoundBySport,
+  attached_by_sport: attachedBySport,
+  queue_counts_by_sport: {
+    football: queue.filter(item => item.sport === "football").length,
+    basketball: queue.filter(item => item.sport === "basketball").length
+  },
   queued_remaining: Math.max(0, queue.length - requests),
   max_requests_per_run: maxRequests,
   attached_result_rows: attached,
