@@ -39,15 +39,15 @@ Le propriétaire a signalé que le problème de navigation semblait corrigé, ma
 
 ## 2. PROCHAINE ACTION EXACTE — À FAIRE EN PREMIER
 
-1. Lire `docs/CAHIER-DES-CHARGES.md`.
-2. Lire les dernières versions de `index.html`, `database.html`, `data/matches.json`, `data/system-status.json` et les scripts d'analyse pertinents.
-3. Repérer précisément dans `index.html` la section qui affiche les analyses et la manière dont une analyse est stockée/associée à une rencontre.
-4. Faire un audit ciblé : distinguer les analyses réellement générées des simples rencontres ou données brutes.
-5. Implémenter ou corriger uniquement la rubrique Analyses : cartes compactes, clic vers détail complet, état vide propre, aucune donnée inventée.
-6. Vérifier que le détail s'ouvre sans navigation accidentelle vers Accueil et que le défilement reste stable.
-7. Mettre à jour ce carnet avec les fichiers touchés, tests réellement exécutés et prochaine action.
+1. Vérifier le dernier résultat GitHub Actions du workflow « Recurring sports agent coordination » et le déploiement Pages.
+2. Confirmer que `archive-research-agent` s'exécute après l'archivage, produit `data/archive-research.json` et ne retient que les scores finaux avec source et horodatage vérifiables.
+3. Confirmer que `scripts/build-knowledge-base.mjs` réinjecte ces résultats dans la mémoire centrale et que `scripts/simulate-matches.mjs` les consulte uniquement avant le coup d'envoi.
+4. Continuer l'audit des données disponibles par sport ; combler les lacunes de couverture sans ajouter d'API payante ni dépasser les quotas.
+5. Vérifier les six pages publiques et le comportement du défilement sur téléphone.
+6. Approfondir les fiches d'analyse pour afficher les preuves, l'échantillon, les limites et les marchés réellement documentés.
+7. Mettre à jour ce carnet après chaque jalon avec les commits et tests réellement exécutés.
 
-Ne pas commencer par une refonte globale du site. Ne pas modifier les collecteurs ou le relais local si ce n'est pas nécessaire à ce jalon.
+Banque de données et Archives sont des ressources internes : ne pas recréer de pages de consultation publique. Ne pas modifier le relais local Termux/Ollama sans demande explicite.
 
 ## 3. TABLEAU DE SUIVI DES GRANDS CHANTIERS
 
@@ -335,3 +335,17 @@ L'audit du dépôt a montré que plusieurs anciennes notes mentionnaient des scr
 - **Validateur :** `scripts/validate-site.mjs` contrôle les six pages publiques et le JSON de statut.
 - **Point non validé :** le fichier `data/archive-research.json` n'était pas visible dans l'arbre GitHub au moment du contrôle (branche main `f884071f3a5b9bb107b512c84da05e0627f643bf`). Le workflow de coordination déclenché ensuite était en attente. Il faut confirmer que l'exécution produit et commit effectivement ce fichier et que `data/simulation-lab.json` confirme `archive_research_used: true`.
 - **Prochaine action exacte :** vérifier la fin du workflow `Recurring sports agent coordination`, l'existence de `data/archive-research.json`, puis l'état de couverture du simulateur. Si le fichier manque, corriger le workflow de commit ou la génération avant toute autre extension.
+
+
+### Session — 25 décembre 2026 — Banque de données et Archives déplacées en interne
+
+- **Demande du propriétaire :** la Banque de données et les Archives ne doivent plus être des rubriques visibles du site ; un agent doit étudier les archives et les conserver comme mémoire réutilisable lorsque les analyses futures en auront besoin.
+- **Pages publiques retirées :** `database.html` et `archive.html` supprimées. Les six pages publiques restantes partagent une navigation sans lien vers ces ressources.
+- **Pilotage :** les liens directs vers les pages de consultation internes ont été retirés ; le Pilotage peut conserver uniquement des indicateurs agrégés de l'agent et de la couverture historique.
+- **Agent historique existant vérifié :** `scripts/archive-research-agent.mjs`, déclaré dans `config/agent-prompts.json`, parcourt les archives annuelles et écrit `data/archive-research.json`. Il exige statut terminé, score final, URL source et horodatage avant de créer des résultats.
+- **Intégration mémoire :** `scripts/build-knowledge-base.mjs` lit les profils de `data/archive-research.json` ; `scripts/simulate-matches.mjs` lit la mémoire historique et limite son usage aux données antérieures au coup d'envoi.
+- **Coordination :** `scripts/coordinate-agents.mjs` diffuse aux spécialistes le chemin et les règles de consultation de la mémoire historique ; `scripts/brain-director.mjs` affecte la mission de recherche historique.
+- **Contrôles effectués :** les six pages publiques ont exactement six liens de navigation ; aucun lien vers `database.html` ou `archive.html` n'a été trouvé ; les deux fichiers HTML ont été confirmés supprimés ; compilation syntaxique réussie des scripts archive, mémoire et simulateur contrôlés.
+- **À confirmer :** l'exécution complète du dernier workflow après ces modifications et la publication GitHub Pages ; le test tactile sur le téléphone n'a pas été effectué.
+- **Limite importante :** le retrait des interfaces n'est pas une protection d'accès aux fichiers JSON. Si le dépôt est public, les fichiers d'archives restent consultables directement dans GitHub. Aucune modification de confidentialité du dépôt n'a été effectuée.
+- **Prochaine action :** vérifier les exécutions GitHub Actions, puis contrôler le contenu des rapports de l'agent historique et l'utilisation effective de ces résultats dans le simulateur.
