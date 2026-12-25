@@ -48,10 +48,7 @@ const norm = value => String(value || "").normalize("NFKD").replace(/\p{M}/gu, "
 // EloCross: international national-team results and Elo ratings. Only ingest the openly licensed CSV results.
 const eloSports = [
   ["football", "soccer", "CC0-1.0"],
-  ["rugby", "rugby", "CC-BY-SA-4.0"],
-  ["basketball", "basketball", "CC-BY-SA-4.0"],
-  ["volleyball", "volleyball", "CC-BY-SA-4.0"],
-
+  ["basketball", "basketball", "CC-BY-SA-4.0"]
 ];
 for (const [sport, slug, license] of eloSports) {
   const url = "https://elocross.com/" + slug + "/matches.csv";
