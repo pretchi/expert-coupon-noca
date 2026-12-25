@@ -17,8 +17,13 @@ const report = {
 };
 
 let previousAudit = {};
+let previousSourceRegistry = { candidate_sources: [] };
 try { previousAudit = JSON.parse(await fs.readFile(outputPath, "utf8")); } catch {}
-const previouslySuspended = (previousAudit.notes || []).some(note => /account is suspended/i.test(String(note)));
+try { previousSourceRegistry = JSON.parse(await fs.readFile("data/source-registry.json", "utf8")); } catch {}
+const apiFootballSource = (previousSourceRegistry.candidate_sources || []).find(item => item.id === "api-sports-football");
+const previouslySuspended = previousAudit.status === "blocked_account_suspended" ||
+  apiFootballSource?.status === "blocked_until_manual_review" ||
+  (previousAudit.notes || []).some(note => /account is suspended/i.test(String(note)));
 
 if (previouslySuspended) {
   report.status = "blocked_account_suspended";
