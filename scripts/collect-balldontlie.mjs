@@ -4,7 +4,7 @@ import { pathToFileURL } from "node:url";
 
 const now = new Date();
 const HOUR = 60 * 60 * 1000;
-const slot = Math.floor(now.getTime() / (4 * HOUR));
+const today = now.toISOString().slice(0, 10);
 const statusPath = "data/balldontlie-status.json";
 const dataPath = "data/balldontlie-data.json";
 const matchesPath = "data/matches.json";
@@ -96,12 +96,12 @@ async function main() {
     console.log("BALLDONTLIE blocked until manual review; zero requests.");
     return;
   }
-  if (status.last_attempt_slot === slot) {
+  if (status.last_attempt_date === today) {
     console.log("BALLDONTLIE skipped: this four-hour slot has already been used.");
     return;
   }
 
-  status = { ...status, last_attempt_slot: slot, last_attempt_at: now.toISOString(),
+  status = { ...status, last_attempt_date: today, last_attempt_at: now.toISOString(),
     state: "request_started", requests_made: 1 };
   await writeJson(statusPath, status);
 
