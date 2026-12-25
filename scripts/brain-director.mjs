@@ -1,4 +1,5 @@
 import fs from "node:fs/promises";
+import { summarizeTaskStatus } from "./agent-order-status.mjs";
 
 const read = async (path, fallback = {}) => {
   try { return JSON.parse(await fs.readFile(path, "utf8")); }
@@ -22,10 +23,11 @@ const freshHours = (value, maxHours) => {
   return Number.isFinite(stamp) && now.getTime() - stamp >= -5 * 60_000 && now.getTime() - stamp <= maxHours * 3_600_000;
 };
 const rawMatches = Array.isArray(matchesData.matches) ? matchesData.matches : [];
-// Les ordres du cerveau central ciblent le calendrier canonique dédoublonné,
-// jamais les lignes brutes de plusieurs fournisseurs.
+// Le calendrier public est léger : réattacher les preuves détaillées par identifiant.
+const rawMatchById = new Map(rawMatches.filter(match => match?.id != null).map(match => [String(match.id), match]));
 const matches = Array.isArray(calendar.days)
   ? calendar.days.flatMap(day => Array.isArray(day.matches) ? day.matches : [])
+    .map(calendarMatch => ({ ...(rawMatchById.get(String(calendarMatch.id)) || {}), ...calendarMatch }))
   : rawMatches;
 const priority = Array.isArray(board.priority_queue) ? board.priority_queue : [];
 const priorityIds = new Set(priority.map(item => String(item.match_id ?? item.id ?? "")));
@@ -66,29 +68,23 @@ add("fixture-auditor", "audit_fixture_integrity", "high",
   "Rapport d'anomalies avec gravité et références.");
 for (const sport of ["football", "basketball"]) {
   const own = upcoming.filter(match => match.sport === sport);
-  const hasEvidence = own.some(match =>
-    (Array.isArray(match.recent_results) && match.recent_results.some(team => Array.isArray(team.results) && team.results.length)) ||
-    Boolean(match.statistics?.verified_at) ||
-    match.basketball_analysis?.status === "available"
-  );
   const absent = missing.includes(sport);
   const task = absent ? "investigate_public_source_coverage" : "prepare_priority_match_dossiers";
-  // The shared priority analyzer now collects and summarizes both football and basketball team schedules.
-  const executor = ["football", "basketball"].includes(sport) ? "scripts/analyze-priority-matches.mjs" : null;
-  const status = absent ? "queued" : (hasEvidence ? "review_required" : "queued");
+  const executor = absent ? "scripts/quality-agents.mjs" : "scripts/analyze-priority-matches.mjs";
+  const status = absent ? "queued" : summarizeTaskStatus(board.task_queue, "collect_team_form", sport + "-specialist");
   if (own.length || absent) add(sport + "-specialist", task, absent ? "critical" : "high",
     absent ? "Aucune rencontre de ce sport dans la base : identifier des sources publiques, gratuites et autorisées."
       : "Préparer un dossier sportif sourcé; les preuves existantes restent à vérifier.",
     own.slice(0, 8).map(match => String(match.id)), executor, status,
     "Dossier par rencontre avec URL, date, période et limites; aucune donnée estimée.");
 }
-const queuedDeep = Number(board.coordinator?.queued_deep_review_tasks || 0);
-for (const [agent, task, reason] of [
-  ["form-analyst", "compare_recent_form", "Comparer des périodes récentes et des échantillons comparables."],
-  ["statistics-analyst", "build_statistical_comparison", "Comparer uniquement des statistiques sourcées."],
-  ["team-news-verifier", "verify_team_news_and_lineups", "Vérifier les annonces officielles et compositions."],
-  ["verification-agent", "verify_all_claims_and_sources", "Contrôler valeurs, URLs, dates et indépendance réelle des sources."]
-]) add(agent, task, "high", reason, targetIds, null, queuedDeep ? "queued" : "review_required",
+for (const [agent, task, reason, executor] of [
+  ["form-analyst", "compare_recent_form", "Comparer des périodes récentes et des échantillons comparables.", "scripts/analyze-priority-matches.mjs"],
+  ["statistics-analyst", "build_statistical_comparison", "Comparer uniquement des statistiques sourcées.", "scripts/analyze-priority-matches.mjs"],
+  ["team-news-verifier", "check_team_news_and_lineups", "Vérifier les annonces officielles et compositions.", null],
+  ["verification-agent", "verify_sources_and_facts", "Contrôler valeurs, URLs, dates et indépendance réelle des sources.", null]
+]) add(agent, task, "high", reason, targetIds, executor,
+  summarizeTaskStatus(board.task_queue, task, agent),
   "Compte rendu avec preuves, incertitudes et date de consultation.");
 if (missing.length) add("coverage-agent", "close_missing_sport_gaps", "critical",
   "La couverture de certains sports est absente; rechercher des sources admissibles.",
