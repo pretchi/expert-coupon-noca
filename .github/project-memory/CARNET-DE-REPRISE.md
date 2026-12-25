@@ -390,3 +390,14 @@ L'audit du dépôt a montré que plusieurs anciennes notes mentionnaient des scr
 - **Tests de code :** compilation syntaxique réussie des scripts actifs d'archives, de mémoire, de simulation, de coordination et du statut ; script inline du Pilotage compilé sans erreur. Le validateur Pages a été renforcé contre l'accès direct aux fichiers internes.
 - **À confirmer au prochain workflow :** la génération précédente indiquait `archive_research_used: false` malgré le rapport existant. Le code est raccordé maintenant ; attendre le nouveau cycle et contrôler `data/simulation-lab.json` pour confirmer `archive_research_used: true` et les résultats réellement consommés.
 - **Confidentialité :** les fichiers internes sont absents du site Pages publié, mais le dépôt GitHub reste public ; aucune confidentialité réelle ne peut être revendiquée avant migration vers un stockage privé.
+
+
+### Dernière vérification — chaîne d'archives réellement active
+
+- Le workflow courant possède deux étapes complémentaires : `archive-research-agent.mjs` construit les historiques vérifiés ; `archive-study-agent.mjs` contrôle la couverture et génère les index internes de récupération.
+- `build-knowledge-base.mjs` consolide ensuite les profils dans `match-knowledge.json`.
+- `validate-archive-memory.mjs` vérifie les archives, les sources, les résultats et les index avant le simulateur.
+- Le simulateur de ce cycle utilise `data/archive-intelligence.json` comme index historique de récupération ; ne pas remplacer son chemin sans adapter le contrat et le validateur.
+- Le workflow Pages copie seulement les six pages utilisateur et les données strictement nécessaires à l'affichage ; il ne copie pas les fichiers détaillés d'archives ni les index internes.
+- Le dépôt GitHub reste public, donc l'interface est interne mais les fichiers commités peuvent être consultés directement sur GitHub.
+- **À confirmer après le run en cours :** `archive_research_used: true`, un nombre positif de scores archivés confirmés et des rencontres dont l'échantillon historique contient effectivement des résultats archivés.
