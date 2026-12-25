@@ -391,6 +391,16 @@ th,td{padding:7px 5px!important;overflow-wrap:anywhere}
   .mainnav a{padding:8px 10px!important;font-size:10px!important}
   .brand h1{font-size:15px!important}
 }
+
+/* Présentation finale de la rubrique Analyse : carrés cliquables */
+#analysisCards.analysis-square-grid{display:block!important;width:100%!important}
+#analysisCards .analysis-day{display:block!important;margin:0 0 18px!important;min-width:0}
+#analysisCards .analysis-day .dayheading{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:0 0 10px;padding:9px 11px;border:1px solid #244363;border-radius:11px;background:#0b1c30;color:#dceaff}
+#analysisCards .analysis-squares{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;align-items:stretch!important;gap:10px!important;width:100%!important}
+#analysisCards .analysis-tile{box-sizing:border-box!important;display:flex!important;aspect-ratio:1/1!important;width:100%!important;height:auto!important;min-width:0!important;min-height:0!important;max-width:none!important;justify-self:stretch!important;cursor:pointer!important;touch-action:manipulation}
+#analysisCards .analysis-tile:focus-visible{outline:2px solid #ffd45d!important;outline-offset:3px!important}
+@media(max-width:900px){#analysisCards .analysis-squares{grid-template-columns:repeat(3,minmax(0,1fr))!important}}
+@media(max-width:650px){#analysisCards .analysis-squares{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:8px!important}#analysisCards .analysis-tile{padding:9px!important;gap:5px!important}#analysisCards .analysis-tile-teams strong{font-size:clamp(11px,3vw,14px)!important}}
 </style>
 </head>
 <body><main class="wrap">
