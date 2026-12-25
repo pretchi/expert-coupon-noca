@@ -9,8 +9,38 @@ let sourceRegistry = { discovered_sources: [] };
 try { sourceRegistry = JSON.parse(await fs.readFile(registryPath, "utf8")); } catch {}
 let externalSports = { team_results: [], cricket_match_summaries: [], nfl_reference: { status: 'not_loaded' }, sources: {} };
 try { externalSports = JSON.parse(await fs.readFile('data/external-sports-knowledge.json', 'utf8')); } catch {}
-let archiveIntelligence = { generated_at: null, quality: {}, sports: {}, teams: {}, head_to_head: {} };
-try { archiveIntelligence = JSON.parse(await fs.readFile("data/archive-intelligence.json", "utf8")); } catch {}
+let archiveResearch = { generated_at: null, agent_id: "archive-research-agent", coverage: {}, sports: {}, teams: {}, head_to_head: {}, policy: [] };
+try { archiveResearch = JSON.parse(await fs.readFile("data/archive-research.json", "utf8")); } catch {}
+const archiveIntelligence = {
+  agent: archiveResearch.agent_id || "archive-research-agent",
+  generated_at: archiveResearch.generated_at || null,
+  execution_mode: archiveResearch.execution_mode || "not_run",
+  policy: archiveResearch.policy || [],
+  quality: {
+    archive_records_read: Number(archiveResearch.coverage?.archive_records_read || 0),
+    confirmed_score_records: Number(archiveResearch.coverage?.verified_finished || archiveResearch.coverage?.confirmed_score_records || 0)
+  },
+  sports: archiveResearch.sports || {},
+  head_to_head: archiveResearch.head_to_head || {},
+  teams: Object.fromEntries(Object.entries(archiveResearch.teams || {}).map(([key, profile]) => [key, {
+    ...profile,
+    archived_matches: Number(profile.archive_matches || profile.archived_matches || 0),
+    confirmed_results: Number(profile.confirmed_results || profile.archive_matches || 0),
+    score_for: Number(profile.score_for ?? profile.goals_for ?? 0),
+    score_against: Number(profile.score_against ?? profile.goals_against ?? 0),
+    average_score_for: profile.average_score_for ?? profile.average_goals_for ?? null,
+    average_score_against: profile.average_score_against ?? profile.average_goals_against ?? null,
+    form_last_10: profile.form_last_10 || profile.form_last_5 || "",
+    last_matches: (profile.last_results || profile.last_matches || []).map(row => ({
+      ...row,
+      event_id: row.event_id || row.match_id || "",
+      side: row.side || row.venue || null,
+      score_for: row.score_for ?? row.goals_for,
+      score_against: row.score_against ?? row.goals_against,
+      outcome: row.outcome || row.result || null
+    }))
+  }]))
+};
 let archiveResearch = { generated_at: null, coverage: {}, teams: {} };
 try { archiveResearch = JSON.parse(await fs.readFile("data/archive-research.json", "utf8")); } catch {}
 let database = { version: 1, created_at: new Date().toISOString(), updated_at: null, fixtures: {}, teams: {}, results: {}, sources: {}, external_sports: {} };
