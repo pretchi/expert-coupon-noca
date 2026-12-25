@@ -19,6 +19,13 @@ const leagueSlugs = new Map([
 const basketballSlugs = new Map([
   ["NBA", "nba"], ["NCAA Men's Basketball", "mens-college-basketball"]
 ]);
+let previousAudit = {};
+let eventCache = { events: {} };
+try { previousAudit = JSON.parse(await fs.readFile(outputPath, "utf8")); } catch {}
+try { eventCache = JSON.parse(await fs.readFile("data/espn-event-statistics.json", "utf8")); } catch {}
+const previousSampleKey = previousAudit.sample?.sport && previousAudit.sample?.slug && previousAudit.sample?.event_id
+  ? [previousAudit.sample.sport, previousAudit.sample.slug, String(previousAudit.sample.event_id)].join("|") : null;
+
 const report = {
   schema_version: 1,
   audited_at: new Date(now).toISOString(),
@@ -77,7 +84,11 @@ for (const match of matches) {
 const unique = [...new Map(candidates
   .sort((a, b) => Date.parse(b.historical_date) - Date.parse(a.historical_date))
   .map(item => [item.sport + "|" + item.slug + "|" + item.event_id, item])).values()];
-const sample = unique[0];
+const freshSamples = unique.filter(item => {
+  const key = [item.sport, item.slug, item.event_id].join("|");
+  return key !== previousSampleKey && !eventCache.events?.[key];
+});
+const sample = freshSamples.find(item => item.sport === "football") || freshSamples[0];
 if (!sample && report.status === "not_tested") {
   report.status = "no_eligible_event_sample";
   report.notes.push("Aucun résultat ESPN récent avec identifiant numérique et compétition reconnue dans les dossiers des matchs prioritaires.");
@@ -127,6 +138,17 @@ if (!sample && report.status === "not_tested") {
           }
         }
       }
+      report.player_group_shapes = players.map(group => ({
+        team: group.team?.displayName || group.team?.name || null,
+        keys: Object.keys(group).sort(),
+        statistics_count: Array.isArray(group.statistics) ? group.statistics.length : 0,
+        category_shapes: (Array.isArray(group.statistics) ? group.statistics : []).map(category => ({
+          name: category.name || category.displayName || null,
+          keys: Object.keys(category).sort(),
+          athletes_count: Array.isArray(category.athletes) ? category.athletes.length : 0,
+          statistics_count: Array.isArray(category.statistics) ? category.statistics.length : 0
+        }))
+      }));
       report.available_team_statistics = [...new Set(teamStats)].sort();
       report.available_player_statistics = [...new Set(playerStats)].sort();
       report.payload_sections = Object.keys(payload).sort();
