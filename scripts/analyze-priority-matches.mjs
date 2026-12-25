@@ -93,7 +93,10 @@ await Promise.all(selectedLeagues.map(async slug => {
       const team = entry.team || entry;
       if (!team.id) continue;
       for (const name of [team.displayName, team.name, team.shortDisplayName, team.abbreviation]) {
-        if (name) lookup.set(normalize(name), String(team.id));
+        if (name) {
+        lookup.set(normalize(name), String(team.id));
+        lookup.set(normalizeTeam(name), String(team.id));
+      }
       }
     }
     teamIdsByLeague.set(slug, lookup);
@@ -112,8 +115,10 @@ for (const match of selected) {
     match.home_team_id_source === "ESPN";
   const suppliedHomeId = match.home_team_id ? String(match.home_team_id) : null;
   const suppliedAwayId = match.away_team_id ? String(match.away_team_id) : null;
-  const homeId = lookup.get(normalize(match.home)) || (suppliedIdsAreEspn ? suppliedHomeId : null);
-  const awayId = lookup.get(normalize(match.away)) || (suppliedIdsAreEspn ? suppliedAwayId : null);
+  const homeId = lookup.get(normalizeTeam(match.home)) || lookup.get(normalize(match.home)) ||
+    (suppliedIdsAreEspn ? suppliedHomeId : null);
+  const awayId = lookup.get(normalizeTeam(match.away)) || lookup.get(normalize(match.away)) ||
+    (suppliedIdsAreEspn ? suppliedAwayId : null);
   match.source_team_ids = {
     ...(match.source_team_ids || {}),
     home: suppliedHomeId && suppliedHomeId !== homeId ? suppliedHomeId : (match.source_team_ids?.home || null),
@@ -124,12 +129,18 @@ for (const match of selected) {
     match.home_team_id_source = "ESPN";
     teamIds.set(String(homeId), match.home);
     teamSlugById.set(String(homeId), slug);
+  } else {
+    delete match.home_team_id;
+    delete match.home_team_id_source;
   }
   if (awayId) {
     match.away_team_id = String(awayId);
     match.away_team_id_source = "ESPN";
     teamIds.set(String(awayId), match.away);
     teamSlugById.set(String(awayId), slug);
+  } else {
+    delete match.away_team_id;
+    delete match.away_team_id_source;
   }
 }
 const cache = new Map();
