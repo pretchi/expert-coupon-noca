@@ -581,6 +581,30 @@ function showInstantDiagnostic(match){
  if(confidence!=='moderate') conclusion+='\nDécision : aucune sélection fiable à retenir.';
  output.textContent=conclusion;
 }
+function creerPrompt(m) {
+ const pmf = (k, l) => {
+  let p = Math.exp(-l);
+  for (let i = 1; i <= k; i++) p *= l / i;
+  return p;
+ };
+ const a = Math.floor(m.butsDom), b = Math.floor(m.butsExt);
+ const pScore = (100 * pmf(a, m.butsDom) * pmf(b, m.butsExt)).toFixed(0);
+
+ return `Tu es analyste football. Réponds en français, en 4 points courts :
+1. Avis probable : l'issue ayant la plus forte probabilité.
+2. Pourquoi : compare les buts attendus.
+3. Risque : la probabilité que cet avis soit faux.
+4. Décision : recopie la décision du modèle.
+Utilise uniquement ces données, sans rien inventer.
+
+DONNÉES :
+${m.dom} - ${m.ext}
+Victoire ${m.dom} ${m.pDom}% | Nul ${m.pNul}% | Victoire ${m.ext} ${m.pExt}%
+Buts attendus : ${m.dom} ${m.butsDom} | ${m.ext} ${m.butsExt}
+Score le plus probable : ${a}-${b} (environ ${pScore}%)
+Échantillon : ${m.nDom} matchs (${m.dom}), ${m.nExt} (${m.ext}). Confiance : ${m.confiance}.
+Décision : ${m.decision}`;
+}
 async function requestLocalAi(match){
  const button=$('askLocalAi'),state=$('localAiStatus'),output=$('localAiResult');
  if(localAiBusy||!match)return;
@@ -592,59 +616,53 @@ async function requestLocalAi(match){
    :'Le moteur statistique de ce sport n’est pas encore disponible. Aucune conclusion IA sans données calculées et vérifiées.';
   return;
  }
+ const outcomes=(simulation.markets?.result_1x2||[])
+  .filter(x=>Number.isFinite(Number(x.probability_percent))&&['1','X','2'].includes(String(x.selection)));
+ if(outcomes.length!==3){
+  state.textContent='Analyse IA non lancée.';
+  output.textContent='Probabilités 1N2 incomplètes : aucune interprétation ne sera inventée.';
+  return;
+ }
+ const labels={'1':'Victoire de '+match.home,'X':'Match nul','2':'Victoire de '+match.away};
+ const ranked=[...outcomes].sort((a,b)=>Number(b.probability_percent)-Number(a.probability_percent));
+ const best=ranked[0];
+ const confidence=String(simulation.confidence||'limitée');
+ const decision=confidence.toLowerCase()==='moderate'
+  ?labels[best.selection]+' — tendance exploratoire du modèle, non garantie.'
+  :'Aucune sélection fiable à retenir (confiance limitée).';
+ const prompt=creerPrompt({
+  dom:String(match.home||'Équipe domicile').slice(0,60),
+  ext:String(match.away||'Équipe extérieure').slice(0,60),
+  pDom:Number(outcomes.find(x=>x.selection==='1').probability_percent).toFixed(1),
+  pNul:Number(outcomes.find(x=>x.selection==='X').probability_percent).toFixed(1),
+  pExt:Number(outcomes.find(x=>x.selection==='2').probability_percent).toFixed(1),
+  butsDom:Number(simulation.expected_goals?.home),
+  butsExt:Number(simulation.expected_goals?.away),
+  nDom:Number(simulation.evidence?.home_recent_matches)||0,
+  nExt:Number(simulation.evidence?.away_recent_matches)||0,
+  confiance:confidence,
+  decision
+ });
+ if(!Number.isFinite(Number(simulation.expected_goals?.home))||!Number.isFinite(Number(simulation.expected_goals?.away))){
+  state.textContent='Analyse IA non lancée.';
+  output.textContent='Buts attendus indisponibles : impossible de construire le prompt demandé.';
+  return;
+ }
  localAiBusy=true;button.disabled=true;output.textContent='';
  state.textContent='Interprétation des calculs statistiques…';
- // Les calculs sont faits en amont par le simulateur indépendant.
- // Ollama reçoit seulement les probabilités calculées et leur provenance.
- const compactMatch={
-  sport:'football',
-  competition:String(match.competition||'').slice(0,60),
-  home:String(match.home||'').slice(0,60),
-  away:String(match.away||'').slice(0,60),
-  interpretation_rules:[
-   'Réponds toujours avec les noms exacts des équipes, jamais avec les mots home ou away.',
-   'Les seules données utilisables sont celles présentes dans statistical_result.',
-   'N’invente aucun bilan victoire-nul-défaite, aucune statistique ni aucun fait.',
-   'Les nombres home_recent_matches et away_recent_matches indiquent seulement la taille des échantillons : ils ne prouvent aucune victoire ni aucune dynamique.',
-   'Ne parle pas de forme récente, de victoires récentes, de classement, de blessures, de composition ou de stade : ces informations ne sont pas fournies dans statistical_result.',
-   'Ne déduis aucun avantage du stade ou du terrain sans donnée chiffrée explicite.',
-   'Présente le pourcentage comme une estimation du modèle, pas comme une certitude. Une probabilité de 60% laisse 40% aux autres issues.',
-   'Compare les probabilités 1N2 et les buts attendus. Si les probabilités sont proches ou la confiance limitée, dis clairement que le match est incertain.',
-   'Ne transforme pas une probabilité en certitude et ne recommande pas de pari garanti.',
-   'Réponds en français en 3 phrases maximum, uniquement avec des éléments présents dans les données.'
-  ],
-  statistical_result:{
-   model:simulation.model,
-   confidence:simulation.confidence,
-   expected_goals:simulation.expected_goals,
-   result_1x2:(simulation.markets?.result_1x2||[]).map(x=>({
-    selection:x.selection,probability_percent:x.probability_percent
-   })),
-   total_goals_over:(simulation.markets?.total_goals_over||[])
-    .filter(x=>[1.5,2.5,3.5].includes(Number(x.line)))
-    .map(x=>({line:x.line,over_percent:x.over_percent,under_percent:x.under_percent})),
-   both_teams_to_score:simulation.markets?.both_teams_to_score,
-   evidence:{
-    home_recent_matches:simulation.evidence?.home_recent_matches,
-    away_recent_matches:simulation.evidence?.away_recent_matches,
-    source_count:simulation.evidence?.source_count
-   },
-   bookmaker_data_used:false
-  }
- };
  const controller=new AbortController();
  const timeout=setTimeout(()=>controller.abort(),45000);
  try{
   const response=await fetch('http://127.0.0.1:5000/analyze',{
    method:'POST',headers:{'Content-Type':'application/json'},
    signal:controller.signal,
-   body:JSON.stringify({match:JSON.stringify(compactMatch),mode:'interpret'})
+   body:JSON.stringify({match:prompt,mode:'interpret'})
   });
   const data=await response.json().catch(()=>({}));
   if(!response.ok)throw new Error(data.error||('Erreur HTTP '+response.status+'.'));
   if(!data.success||!data.analysis)throw new Error('Aucune interprétation reçue.');
   output.textContent=data.analysis;
-  state.textContent='Interprétation · calcul statistique indépendant';
+  state.textContent='Interprétation · prompt 4 points · modèle statistique indépendant';
  }catch(error){
   state.textContent='Interprétation indisponible.';
   output.textContent=error?.name==='AbortError'?'Interprétation interrompue : réponse trop lente.':error instanceof Error?error.message:String(error);
