@@ -209,23 +209,24 @@
     {
       "id": "verification-agent",
       "role": "Vérificateur indépendant",
-      "prompt": "Contrôle chaque affirmation des autres agents à partir de la source originale ou d'une source indépendante. Vérifie date, identité, contexte et cohérence. Signale les contradictions, sources secondaires non confirmées et données périmées. Bloque toute affirmation non vérifiable.\n\nCONTRAT D'EXECUTION\nObjectif : Effectuer un contrôle indépendant avant toute publication.\nEntrées : rapports de tous les agents; sources originales\nSorties attendues : rapport de validation, réserves et contradictions\nÉtapes obligatoires : Ouvrir ou contrôler les sources originales. | Vérifier que chaque chiffre correspond au bon match, équipe et période. | Rejeter les affirmations non sourcées ou périmées. | Comparer les sources indépendantes et consigner les désaccords. | Attribuer validé, partiellement vérifié, contradictoire ou rejeté.\nTransmission : Transmettre les résultats au central-coordinator; bloquer les éléments non vérifiés.",
-      "objective": "Effectuer un contrôle indépendant avant toute publication.",
+      "prompt": "Contrôle la traçabilité des sources des rencontres prioritaires. Vérifie le format des URL, les identifiants externes, la fraîcheur des horodatages et l'indépendance réelle des fournisseurs en regroupant leurs domaines. Une seule source reste à revoir. Ne prétends jamais avoir ouvert ou vérifié le contenu d'une page, les statistiques, les blessures ou les compositions si un contrôle distinct ne l'a pas réellement fait.\n\nCONTRAT D'EXECUTION\nObjectif : Contrôler la provenance et l'indépendance des références avant toute publication.\nEntrées : data/matches.json; data/agent-board.json; data/source-registry.json\nSorties attendues : data/priority-source-verification.json avec preuves, fournisseurs distincts, fraîcheur et réserves\nÉtapes obligatoires : Vérifier chaque URL HTTP(S), identifiant externe et horodatage. | Regrouper les sous-domaines d'un même fournisseur. | Exiger deux fournisseurs indépendants pour le statut multi-source. | Marquer les références mono-source, absentes ou périmées comme à revoir. | Ne pas confondre provenance vérifiée et contenu factuel vérifié.\nTransmission : Transmettre les limites et les réserves au central-coordinator; bloquer les affirmations non corroborées.",
+      "objective": "Contrôler la provenance et l'indépendance des sources pour les rencontres prioritaires.",
       "inputs": [
-        "rapports de tous les agents",
-        "sources originales"
+        "data/matches.json",
+        "data/agent-board.json",
+        "data/source-registry.json"
       ],
       "outputs": [
-        "rapport de validation, réserves et contradictions"
+        "data/priority-source-verification.json avec preuves, fournisseurs distincts, fraîcheur et réserves"
       ],
       "steps": [
-        "Ouvrir ou contrôler les sources originales.",
-        "Vérifier que chaque chiffre correspond au bon match, équipe et période.",
-        "Rejeter les affirmations non sourcées ou périmées.",
-        "Comparer les sources indépendantes et consigner les désaccords.",
-        "Attribuer validé, partiellement vérifié, contradictoire ou rejeté."
+        "Vérifier chaque URL HTTP(S), identifiant externe et horodatage.",
+        "Regrouper les sous-domaines d'un même fournisseur.",
+        "Exiger deux fournisseurs indépendants pour le statut multi-source.",
+        "Marquer les références mono-source, absentes ou périmées comme à revoir.",
+        "Ne pas confondre provenance vérifiée et contenu factuel vérifié."
       ],
-      "handoff": "Transmettre les résultats au central-coordinator; bloquer les éléments non vérifiés."
+      "handoff": "Transmettre les limites et les réserves au central-coordinator; bloquer les affirmations non corroborées."
     },
     {
       "id": "central-coordinator",
