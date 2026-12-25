@@ -300,11 +300,10 @@ th,td{padding:7px 5px!important;overflow-wrap:anywhere}
 <div class="notice">Les analyses sont informatives et ne garantissent aucun résultat. Les statistiques ne sont affichées que si elles sont fournies par une source vérifiable. Les cotes et promotions des bookmakers sont exclues des calculs.</div>
 <footer>EXPERT COUPON · Horaires Africa/Algiers · Données manquantes = aucune prédiction générée.<br><a href="./archive.html" style="color:var(--green)">Consulter les archives des rencontres</a><br></footer>
 </main>
-<dialog id="modal"><button class="details close" id="close">✕ Fermer</button><div class="analysishead"><span class="eyebrow">DOSSIER MATCH</span><span class="statepill" id="analysisState">Diagnostic en cours</span></div><h3 id="modalTitle">Analyse de la rencontre</h3><p id="modalSub" class="hint"></p><div class="detailgrid" id="detailgrid"></div><section class="predictionbox"><h4>1. Pronostic statistique du match</h4><div id="predictionPanel"></div></section><section class="predictionbox"><h4>2. Diagnostic rapide</h4><div id="diagnostic" class="analysisnote"></div></section><section class="predictionbox"><h4>3. Marchés à examiner en priorité</h4><p class="hint">Ordre de vérification, pas une recommandation automatique. Un marché ne sera retenu qu’avec des statistiques récentes et concordantes.</p><div id="marketChoice"></div><div id="marketlist" class="marketlist"></div></section><section class="predictionbox"><h4>4. Forme récente et statistiques des équipes</h4><p class="hint">Résultats récents et confrontations issus des données vérifiées déjà collectées.</p><div id="liveAnalysis" class="analysisnote">Chargement des données sportives…</div></section><section class="predictionbox" id="localAiBox"><h4>5. Analyse complémentaire par IA locale</h4><p class="hint">Cette demande transmet uniquement les informations de cette rencontre à ton IA locale via Supabase. Elle ne remplace pas les données vérifiées et ne consulte pas les cotes bookmakers.</p><button type="button" class="primary" id="askLocalAi">Demander une analyse à l’IA locale</button><p class="hint" id="localAiStatus" aria-live="polite">IA locale en attente.</p><pre id="localAiResult" style="white-space:pre-wrap;overflow-wrap:anywhere;font:inherit;margin:8px 0 0"></pre></section><section class="predictionbox"><h4>6. Sources et avis externes</h4><p class="hint">Ouvrir les sources pour comparer les analyses. Une prédiction éditoriale reste un avis, pas une donnée officielle.</p><div id="sourcegroups"></div></section><p class="hint">Règle Expert Coupon : si les preuves sont insuffisantes ou contradictoires, la meilleure décision est de ne pas sélectionner ce match. Les cotes et promotions ne servent jamais au diagnostic.</p></dialog>
+<dialog id="modal"><button class="details close" id="close">✕ Fermer</button><div class="analysishead"><span class="eyebrow">DOSSIER MATCH</span><span class="statepill" id="analysisState">Diagnostic en cours</span></div><h3 id="modalTitle">Analyse de la rencontre</h3><p id="modalSub" class="hint"></p><div class="detailgrid" id="detailgrid"></div><section class="predictionbox"><h4>1. Pronostic statistique du match</h4><div id="predictionPanel"></div></section><section class="predictionbox"><h4>2. Diagnostic rapide</h4><div id="diagnostic" class="analysisnote"></div></section><section class="predictionbox"><h4>3. Marchés à examiner en priorité</h4><p class="hint">Ordre de vérification, pas une recommandation automatique. Un marché ne sera retenu qu’avec des statistiques récentes et concordantes.</p><div id="marketChoice"></div><div id="marketlist" class="marketlist"></div></section><section class="predictionbox"><h4>4. Forme récente et statistiques des équipes</h4><p class="hint">Résultats récents et confrontations issus des données vérifiées déjà collectées.</p><div id="liveAnalysis" class="analysisnote">Chargement des données sportives…</div></section><section class="predictionbox" id="localAiBox"><h4>5. Analyse complémentaire par IA locale</h4><p class="hint">Cette demande est envoyée directement à Ollama sur ce téléphone, sans passer par Supabase. Elle ne remplace pas les données vérifiées et ne consulte pas les cotes bookmakers.</p><button type="button" class="primary" id="askLocalAi">Demander une analyse à l’IA locale</button><p class="hint" id="localAiStatus" aria-live="polite">IA locale en attente.</p><pre id="localAiResult" style="white-space:pre-wrap;overflow-wrap:anywhere;font:inherit;margin:8px 0 0"></pre></section><section class="predictionbox"><h4>6. Sources et avis externes</h4><p class="hint">Ouvrir les sources pour comparer les analyses. Une prédiction éditoriale reste un avis, pas une donnée officielle.</p><div id="sourcegroups"></div></section><p class="hint">Règle Expert Coupon : si les preuves sont insuffisantes ou contradictoires, la meilleure décision est de ne pas sélectionner ce match. Les cotes et promotions ne servent jamais au diagnostic.</p></dialog>
 <script>
 (()=>{'use strict';
 const API='./data/matches.json';let all=[],sport='all',status='all',selectedDay='all',searchQuery='';let simulationByMatch=new Map();
-const RELAY_ENDPOINT='https://pnvimgvcozmkmadgawjc.supabase.co/functions/v1/super-function';
 let localAiBusy=false;
 const collapsedDays=new Set();
 const MATCHES_PER_BATCH=80;
@@ -556,7 +555,7 @@ async function requestLocalAi(match){
  const button=$('askLocalAi'),state=$('localAiStatus'),output=$('localAiResult');
  if(localAiBusy||!match)return;
  localAiBusy=true;button.disabled=true;output.textContent='';
- state.textContent='Envoi de la demande à Supabase…';
+ state.textContent='Connexion directe à Ollama sur ce téléphone…';
  const payload={
   source:'expert-coupon-site',
   task:'independent_match_analysis',
@@ -573,34 +572,47 @@ async function requestLocalAi(match){
    source_records:Array.isArray(match.source_records)?match.source_records:[]
   }
  };
+ const ollamaBase='http://127.0.0.1:11434';
+ const controller=new AbortController();
+ const timeout=setTimeout(()=>controller.abort(),10*60*1000);
  try{
-  const submitted=await fetch(RELAY_ENDPOINT,{method:'POST',headers:{'Content-Type':'application/json','apikey':'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InBudmltZ3Zjb3pta21hZGdhd2pjIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTgxNTEyMTMsImV4cCI6MjExMzcyNzIxM30.fx0KFZFsK4oTFnL9_8umNHwbd9RMC8ySRvnvB2KtCuM','Authorization':'Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InBudmltZ3Zjb3pta21hZGdhd2pjIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTgxNTEyMTMsImV4cCI6MjExMzcyNzIxM30.fx0KFZFsK4oTFnL9_8umNHwbd9RMC8ySRvnvB2KtCuM'},body:JSON.stringify({action:'submit',agent:'expert-coupon-local-ai',payload})});
-  const submittedData=await submitted.json();
-  if(!submitted.ok||!submittedData.success||!submittedData.job?.id)throw new Error(submittedData.error||'La tâche n’a pas été enregistrée.');
-  const jobId=submittedData.job.id;
-  state.textContent='Demande enregistrée. Attente de la réponse de ton téléphone…';
-  const deadline=Date.now()+10*60*1000;
-  while(Date.now()<deadline){
-   await new Promise(resolve=>setTimeout(resolve,2500));
-   const response=await fetch(RELAY_ENDPOINT,{method:'POST',headers:{'Content-Type':'application/json','apikey':'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InBudmltZ3Zjb3pta21hZGdhd2pjIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTgxNTEyMTMsImV4cCI6MjExMzcyNzIxM30.fx0KFZFsK4oTFnL9_8umNHwbd9RMC8ySRvnvB2KtCuM','Authorization':'Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InBudmltZ3Zjb3pta21hZGdhd2pjIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTgxNTEyMTMsImV4cCI6MjExMzcyNzIxM30.fx0KFZFsK4oTFnL9_8umNHwbd9RMC8ySRvnvB2KtCuM'},body:JSON.stringify({action:'status',id:jobId})});
-   const data=await response.json();
-   if(!response.ok||!data.success)throw new Error(data.error||'Impossible de lire le statut de la tâche.');
-   const job=data.job;
-   if(!job)throw new Error('Tâche introuvable dans la file Supabase.');
-   if(job.status==='done'){
-    const result=job.result??job.results??job.payload?.result??null;
-    output.textContent=typeof result==='string'?result:JSON.stringify(result,null,2);
-    state.textContent='Réponse reçue de l’IA locale.';
-    return;
-   }
-   if(job.status==='failed')throw new Error(job.error||'La tâche a échoué.');
-   state.textContent=job.status==='processing'?'Ton IA locale est en train d’analyser…':'Demande en attente du relais Termux…';
-  }
-  throw new Error('Délai dépassé. Laisse Termux ouvert et réessaie.');
+  state.textContent='Recherche du modèle IA installé sur le téléphone…';
+  const tagsResponse=await fetch(ollamaBase+'/api/tags',{method:'GET',signal:controller.signal});
+  if(!tagsResponse.ok)throw new Error('Ollama a répondu HTTP '+tagsResponse.status+' sur le téléphone.');
+  const tags=await tagsResponse.json();
+  const models=Array.isArray(tags.models)?tags.models:[];
+  if(!models.length)throw new Error('Aucun modèle Ollama installé. Vérifie que le serveur Ollama fonctionne sur le téléphone.');
+  const model=models[0].name||models[0].model;
+  if(!model)throw new Error('Ollama a répondu, mais aucun nom de modèle exploitable n’a été trouvé.');
+  state.textContent='Analyse en cours sur le téléphone avec '+model+'…';
+  const response=await fetch(ollamaBase+'/api/chat',{
+   method:'POST',
+   headers:{'Content-Type':'application/json'},
+   signal:controller.signal,
+   body:JSON.stringify({
+    model,
+    stream:false,
+    keep_alive:'5m',
+    messages:[
+     {role:'system',content:payload.instructions+' Réponds en français, de façon structurée et prudente.'},
+     {role:'user',content:'Effectue une analyse indépendante de cette rencontre à partir de ces données JSON :\n'+JSON.stringify(payload.match)}
+    ],
+    options:{temperature:0.2}
+   })
+  });
+  const data=await response.json().catch(()=>({}));
+  if(!response.ok)throw new Error(data.error||('Erreur Ollama HTTP '+response.status+'.'));
+  const result=data.message?.content;
+  if(!result)throw new Error('Ollama a répondu sans contenu d’analyse.');
+  output.textContent=result;
+  state.textContent='Analyse terminée directement sur le téléphone ('+model+'). Aucun passage par Supabase.';
  }catch(error){
-  state.textContent='Échec de la demande.';
-  output.textContent=error instanceof Error?error.message:String(error);
+  state.textContent='Connexion directe à l’IA locale impossible.';
+  if(error?.name==='AbortError')output.textContent='Délai dépassé pendant la connexion ou l’analyse. Vérifie que le serveur Ollama est actif.';
+  else if(error instanceof TypeError)output.textContent='Le navigateur ne peut pas joindre Ollama à http://127.0.0.1:11434. Vérifie que le serveur Ollama est actif sur le téléphone et autorise l’origine du site dans OLLAMA_ORIGINS (CORS). Détail : '+error.message;
+  else output.textContent=error instanceof Error?error.message:String(error);
  }finally{
+  clearTimeout(timeout);
   localAiBusy=false;button.disabled=false;
  }
 }
