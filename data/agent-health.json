@@ -1,28 +1,28 @@
 {
-  "generated_at": "2026-12-25T19:28:18.236Z",
+  "generated_at": "2026-12-25T19:32:34.896Z",
   "execution_mode": "deterministic_lightweight_audits_not_autonomous_llm",
   "summary": {
-    "matches_reviewed": 2988,
-    "source_observations_added": 3202,
+    "matches_reviewed": 2987,
+    "source_observations_added": 3201,
     "source_observations_total": 12000,
-    "anomalies_detected": 1,
+    "anomalies_detected": 0,
     "missing_sports": [],
     "top_source": "OpenLigaDB",
     "top_source_share_percent": 52.3,
     "archive_total": 3923,
-    "archive_generated_at": "2026-12-25T19:28:07.253Z",
+    "archive_generated_at": "2026-12-25T19:32:25.684Z",
     "archive_verified_results": 3173
   },
   "agents": [
     {
       "id": "source-provenance-agent",
       "status": "completed",
-      "items_added": 3202
+      "items_added": 3201
     },
     {
       "id": "fixture-sanity-agent",
       "status": "completed",
-      "anomalies": 1
+      "anomalies": 0
     },
     {
       "id": "coverage-agent",
@@ -34,26 +34,26 @@
       "id": "archive-watch-agent",
       "status": "completed",
       "archive_total": 3923,
-      "generated_at": "2026-12-25T19:28:07.253Z"
+      "generated_at": "2026-12-25T19:32:25.684Z"
     },
     {
       "id": "archive-research-agent",
       "status": "completed",
       "verified_finished": 3173,
       "rejected_unconfirmed": 701,
-      "generated_at": "2026-12-25T19:28:07.496Z"
+      "generated_at": "2026-12-25T19:32:25.893Z"
     }
   ],
   "source_counts": {
     "TheSportsDB": 13,
-    "ESPN": 1454,
+    "ESPN": 1453,
     "MediaFootDZ": 5,
     "Algerie-foot.com": 5,
     "OpenLigaDB": 1563
   },
   "sport_counts": {
     "football": 2460,
-    "basketball": 528
+    "basketball": 527
   },
   "competition_counts": {
     "Algerian League 2": 1,
@@ -65,7 +65,7 @@
     "Premier League 2026/2027": 208,
     "Scottish Premiership": 68,
     "Portuguese Primeira Liga": 62,
-    "NCAA Men's Basketball": 411,
+    "NCAA Men's Basketball": 410,
     "Saudi Pro League": 84,
     "Italian Serie A": 60,
     "Spanish La Liga": 148,
@@ -90,21 +90,5 @@
     "Fußball-Regionalliga Nord": 117,
     "DFB-Pokal Frauen 2026/2027": 4
   },
-  "anomalies": [
-    {
-      "match_id": "espn-basketball-401940318",
-      "type": "generic_team_name",
-      "severity": "review",
-      "teams": [
-        "TBD",
-        "TBD"
-      ],
-      "note": "Vérifier la source officielle; aucune correction automatique."
-    },
-    {
-      "match_id": "espn-basketball-401940318",
-      "type": "identical_teams",
-      "severity": "high"
-    }
-  ]
+  "anomalies": []
 }
