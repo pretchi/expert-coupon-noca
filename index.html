@@ -307,13 +307,9 @@ body:before{
 .analysis-squares .analysis-tile{aspect-ratio:1/1!important;min-height:0!important;height:auto!important}
 @media(max-width:520px){.analysis-squares{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:8px!important}.analysis-squares .analysis-tile{padding:9px!important;gap:5px!important}.analysis-squares .analysis-tile-teams strong{font-size:clamp(11px,3vw,14px)!important}.analysis-squares .analysis-tile-signal{font-size:9px!important}}
 
-/* Blasons compacts : ne changent jamais la géométrie des cartes. */
-.compact-match .teamhead{display:flex;align-items:center;gap:5px;min-width:0}
-.compact-match .team-crest{display:block;width:22px;height:22px;min-width:22px;max-width:22px;flex:0 0 22px;object-fit:contain;object-position:center;border-radius:50%;padding:2px;background:#f5f7fb;filter:none}
-.compact-match .teamhead:has(.team-crest) .flag{display:none}
-.compact-match .teamname{min-width:0;overflow-wrap:anywhere}
-.compact-match .team:last-child .teamhead{justify-content:flex-end}
-@media(max-width:420px){.compact-match .team-crest{width:20px;height:20px;min-width:20px;max-width:20px;flex-basis:20px}}
+/* Blasons à taille fixe, sans modifier la mise en page d'origine des cartes. */
+.compact-match .team-crest{display:block;width:18px;height:18px;min-width:18px;max-width:18px;flex:0 0 18px;object-fit:contain;object-position:center;border:0;border-radius:0;padding:0;background:transparent;filter:none}
+@media(max-width:420px){.compact-match .team-crest{width:16px;height:16px;min-width:16px;max-width:16px;flex-basis:16px}}
 </style><style id="mobile-only-optimization">
 /* Expert Coupon — interface pensée d'abord pour téléphone */
 *{box-sizing:border-box}
@@ -709,7 +705,7 @@ function competitionInfo(m){
  return found?{country:found[1],flag:found[2]}:{country:'',flag:''};
 }
 function teamCrestMarkup(url,name){try{const parsed=new URL(String(url||''));const host=parsed.hostname.toLowerCase();const trusted=host==='espncdn.com'||host.endsWith('.espncdn.com')||host==='thesportsdb.com'||host.endsWith('.thesportsdb.com');if(parsed.protocol!=='https:'||!trusted)return '';return '<img class="team-crest" src="'+esc(parsed.href)+'" alt="" aria-label="Blason '+esc(name)+'" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.remove()">';}catch{return '';}}
-function teamMarkup(name,country,flag,align,logo){return '<div class="team '+align+'"><span class="teamhead">'+teamCrestMarkup(logo,name)+(flag?'<span class="flag" role="img" aria-label="'+esc(country||'Pays non confirmé')+'" title="'+esc(country||'Pays non confirmé')+'">'+esc(flag)+'</span>':'<span class="flag flag-missing" aria-hidden="true">🌐</span>')+'<span class="teamname">'+esc(name)+'</span></span>'+(country?'<small class="teamcountry">'+esc(country)+'</small>':'<small class="teamcountry">Pays à confirmer</small>')+'</div>';}
+function teamMarkup(name,country,flag,align,logo){const crest=teamCrestMarkup(logo,name);const symbol=flag?'<span class="flag" role="img" aria-label="'+esc(country||'Pays non confirmé')+'" title="'+esc(country||'Pays non confirmé')+'">'+esc(flag)+'</span>':'<span class="flag flag-missing" aria-hidden="true">🌐</span>';return '<div class="team '+align+'"><span class="teamhead">'+(crest||symbol)+'<span class="teamname">'+esc(name)+'</span></span>'+(country?'<small class="teamcountry">'+esc(country)+'</small>':'<small class="teamcountry">Pays à confirmer</small>')+'</div>';}
 function competitionMarkup(m){
  const info=competitionInfo(m);
  return '<span class="competition">'+(info.flag?'<span class="competition-flag" title="'+esc(info.country)+'">'+info.flag+'</span>':'')+'<span class="competition-name">'+esc(m.competition||m.sport)+'</span></span>';
