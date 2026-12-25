@@ -23,6 +23,15 @@ const simulationFresh = Number.isFinite(Date.parse(simulationLab.generated_at ||
   now.getTime() - Date.parse(simulationLab.generated_at) <= 8 * 60 * 60 * 1000 &&
   now.getTime() >= Date.parse(simulationLab.generated_at) - 5 * 60 * 1000;
 const simulationByMatch = new Map((simulationLab.predictions || []).map(item => [String(item.match_id), item]));
+let basketballSimulationLab = { predictions: [], generated_at: null };
+try { basketballSimulationLab = JSON.parse(await fs.readFile("data/basketball-simulation-lab.json", "utf8")); } catch {}
+const basketballSimulationFresh = Number.isFinite(Date.parse(basketballSimulationLab.generated_at || "")) &&
+  now.getTime() - Date.parse(basketballSimulationLab.generated_at) <= 8 * 60 * 60 * 1000 &&
+  now.getTime() >= Date.parse(basketballSimulationLab.generated_at) - 5 * 60 * 1000;
+const basketballSimulationByMatch = new Map((basketballSimulationLab.predictions || []).map(item => [String(item.match_id), item]));
+const simulationFor = match => match?.sport === "basketball"
+  ? (basketballSimulationFresh ? basketballSimulationByMatch.get(String(match.id)) : null)
+  : (simulationFresh ? simulationByMatch.get(String(match.id)) : null);
 const messages = [];
 const reports = [];
 const DEEP_REVIEW_WINDOW_HOURS = 72;
@@ -77,7 +86,7 @@ for (const item of priorityQueue) {
         : stage.task === "build_statistical_comparison"
           ? basketballEvidence || Boolean(match.statistics && match.statistics.home?.sample_size > 0 && match.statistics.away?.sample_size > 0 && match.statistics.source && match.statistics.verified_at)
           : stage.task === "simulate_independent_match_outcomes"
-            ? simulationFresh && simulationByMatch.has(matchId)
+            ? Boolean(simulationFor(match))
             : false;
     const taskId = `deep-${matchId}-${stage.task}`;
     const dependenciesReady = stage.depends_on.every(name =>
@@ -96,7 +105,9 @@ for (const item of priorityQueue) {
       depends_on: stage.depends_on.map(name => `deep-${matchId}-${name}`),
       status: completed ? "completed" : "queued",
       evidence_source: completed ? (stage.task === "simulate_independent_match_outcomes" ? "independent-simulator / historical sports data" : (match.statistics?.source || "ESPN")) : null,
-      completed_at: completed ? (stage.task === "simulate_independent_match_outcomes" ? simulationLab.generated_at : (match.statistics?.verified_at || generatedAt)) : null,
+      completed_at: completed ? (stage.task === "simulate_independent_match_outcomes"
+        ? (match.sport === "basketball" ? basketballSimulationLab.generated_at : simulationLab.generated_at)
+        : (match.statistics?.verified_at || generatedAt)) : null,
       completion_rule: "Ne passer à completed qu'après collecte d'un résultat et de ses sources datées."
     });
   }
@@ -145,15 +156,22 @@ for (const agent of (promptCatalog.agents || [])) {
 
 for (const item of priorityQueue) {
   const matchId = String(item.match.id);
-  const prediction = simulationFresh ? simulationByMatch.get(matchId) : null;
+  const prediction = simulationFor(item.match);
   if (!prediction) continue;
   const outcomes = (prediction.markets?.result_1x2 || []).map(value => `${value.selection}=${value.probability_percent}%`).join(", ");
+  const basketballSummary = prediction.projection
+    ? `Projection points : ${prediction.projection.home_points}–${prediction.projection.away_points}; total ${prediction.projection.total_points}; tendance ${prediction.projection.lean || "non précisée"}.`
+    : "";
+  const evidenceSummary = `Échantillon ${prediction.evidence?.home_recent_matches ?? prediction.sample?.home ?? 0}/${prediction.evidence?.away_recent_matches ?? prediction.sample?.away ?? 0}.`;
+  const diagnosticSummary = item.match.sport === "basketball"
+    ? basketballSummary
+    : (outcomes || "marchés indisponibles");
   addMessage("independent-simulator", "statistics-analyst", "independent_simulation_handoff", matchId,
-    `Diagnostic autonome publié avant confrontation : ${outcomes || "marchés indisponibles"}. Modèle ${prediction.model}. Entrées bookmakers : non; prédictions d'autres agents : non. Échantillon ${prediction.evidence?.home_recent_matches || 0}/${prediction.evidence?.away_recent_matches || 0}; vérifier les données et contester si une preuve sportive le justifie.`);
+    `Diagnostic autonome publié avant confrontation : ${diagnosticSummary}. Modèle ${prediction.model}. Entrées bookmakers : non; prédictions d'autres agents : non. ${evidenceSummary} Vérifier les données et contester si une preuve sportive le justifie.`);
   addMessage("independent-simulator", "verification-agent", "simulation_for_independent_verification", matchId,
     `Vérifier les dates, sources, échantillons et calculs de la simulation ${prediction.model}. Les conclusions des autres agents ne sont pas des entrées du modèle.`);
   addMessage("independent-simulator", "central-coordinator", "simulation_ready", matchId,
-    `Simulation indépendante disponible; marchés calculés : ${Object.keys(prediction.markets || {}).join(", ")}. Marchés non documentés laissés indisponibles.`);
+    `Simulation indépendante disponible; éléments calculés : ${item.match.sport === "basketball" ? "projection de points et forme récente" : Object.keys(prediction.markets || {}).join(", ")}. Les indicateurs non documentés restent indisponibles.`);
 }
 
 function auditFixture(match) {
