@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#071426"><title>IA locale · Expert Coupon</title>
+<style>
+:root{color-scheme:dark;--bg:#071426;--panel:#10233a;--line:#203b59;--muted:#9bb0c8;--text:#edf5ff;--green:#67e6ae;--amber:#ffd17c;--red:#ff8d8d;--blue:#86c7ff}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 15% 0,#12345a 0,transparent 32%),var(--bg);color:var(--text);font:14px/1.55 system-ui,-apple-system,Segoe UI,sans-serif}
+.wrap{max-width:1180px;margin:auto;padding:18px 14px 48px}.top{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:13px 15px;border:1px solid var(--line);border-radius:16px;background:#0c1d31}
+.brand{font-weight:950;letter-spacing:.06em}.brand span{color:var(--green)}nav{display:flex;gap:7px;flex-wrap:wrap}a{color:#b7d9ff;text-decoration:none}nav a{padding:7px 9px;border-radius:9px}nav a:hover,nav a.active{background:#173b5d;color:#fff}
+.hero{padding:24px 2px 16px}.eyebrow{font-size:10px;letter-spacing:.17em;color:var(--green);font-weight:900}.hero h1{font-size:clamp(28px,5vw,44px);line-height:1.05;margin:8px 0}.hero p,.muted{color:var(--muted);max-width:800px}
+.toolbar{display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap;margin:10px 0 16px}.pill,.tag{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);border-radius:99px;padding:6px 10px;font-size:11px;font-weight:850}.ok{color:var(--green);border-color:#286c53;background:#0b2a23}.warn{color:var(--amber);border-color:#6a5229;background:#302512}.bad{color:var(--red);border-color:#703b43;background:#321a20}
+button,input{font:inherit}button{border:1px solid #315579;background:#163453;color:white;border-radius:10px;padding:9px 12px;font-weight:800;cursor:pointer}button:disabled{opacity:.5;cursor:wait}.primary{background:#d9ad43;color:#101a2b;border-color:#e9c45e}
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}.metric,.panel{background:linear-gradient(155deg,#122941,#0d1c30);border:1px solid var(--line);border-radius:15px;padding:14px;min-width:0}.metric small{color:var(--muted)}.metric strong{display:block;font-size:25px;margin-top:4px;overflow-wrap:anywhere}.section{margin-top:18px}.section h2{font-size:17px;margin:0 0 10px}.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}.three{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.model{padding:12px;border:1px solid var(--line);border-radius:12px;background:#091a2d}.model b{display:block;font-size:15px}.model small{color:var(--muted)}
+ul{margin:7px 0 0;padding-left:19px}li{margin:6px 0}.agentlist,.orderlist{display:grid;gap:7px}.agent,.order{padding:10px;border:1px solid var(--line);border-radius:11px;background:#091a2d}.agent{display:flex;justify-content:space-between;gap:10px;align-items:center}.agent span:first-child{min-width:0}.agent small,.order small{display:block;color:var(--muted);overflow-wrap:anywhere}
+.endpoint{display:flex;gap:7px;margin-top:8px}.endpoint input{flex:1;min-width:0;padding:10px;border:1px solid #315579;border-radius:9px;background:#071426;color:var(--text)}
+#testResult{white-space:pre-wrap;overflow-wrap:anywhere;background:#071426;border:1px solid var(--line);border-radius:10px;padding:10px;min-height:42px;margin-top:10px}
+.note{padding:12px;border-left:3px solid var(--amber);background:#201d16;border-radius:8px;color:#e7d5ac;font-size:12px}.footer{margin-top:20px;color:var(--muted);font-size:11px}
+@media(max-width:760px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.two{grid-template-columns:1fr}.three{grid-template-columns:1fr}.top{align-items:flex-start}nav{width:100%}.endpoint{flex-direction:column}.hero{padding-top:20px}}
+</style>
+</head>
+<body><main class="wrap">
+<header class="top"><div class="brand">EXPERT <span>COUPON</span> · IA LOCALE</div><nav aria-label="Navigation"><a href="./index.html">Accueil</a><a href="./calendar.html">Calendrier</a><a href="./database.html">Banque</a><a href="./status.html">Pilotage</a><a class="active" href="./local-ai.html">IA locale</a><a href="./archive.html">Archives</a></nav></header>
+<section class="hero"><div class="eyebrow">TERMUX · OLLAMA · COORDINATION INTELLIGENTE</div><h1>Le cerveau local d’Expert Coupon</h1><p>Cette page sépare clairement l’état réel des automatismes du dépôt et celui du moteur Ollama sur le téléphone. L’IA locale doit contrôler la qualité, organiser les retours, comparer les modèles et aider le simulateur sans inventer de données ni remplacer ses calculs.</p></section>
+<div class="toolbar"><span id="relayPill" class="pill warn">● Vérification du relais local…</span><span id="checkedAt" class="muted">Aucun contrôle effectué</span><button id="refresh" type="button">Actualiser les états</button></div>
+<section class="panel">
+<h2>Connexion Termux / Ollama</h2><p class="muted">Adresse locale utilisée par le navigateur du téléphone. Aucun mot de passe ni secret de relais n’est demandé.</p>
+<div class="endpoint"><input id="relayUrl" type="url" value="http://127.0.0.1:5000" aria-label="Adresse du relais local"><button id="saveEndpoint" type="button">Appliquer</button><button id="testAi" class="primary" type="button">Tester une réponse IA</button></div>
+<div class="grid" style="margin-top:12px">
+<div class="metric"><small>Relais Termux</small><strong id="relayState">À vérifier</strong></div>
+<div class="metric"><small>Ollama</small><strong id="ollamaState">À vérifier</strong></div>
+<div class="metric"><small>Modèle annoncé</small><strong id="modelName">Non communiqué</strong></div>
+<div class="metric"><small>Dernière réponse</small><strong id="responseTime">—</strong></div>
+</div>
+<div id="testResult" aria-live="polite">Le test IA est manuel : aucune génération n’est lancée automatiquement.</div>
+</section>
+<section class="section panel"><h2>Qwen et Llama : état réel des modèles</h2><div class="two">
+<div class="model"><b>Qwen</b><span id="qwenState" class="tag warn">État non communiqué</span><small id="qwenInfo">Le relais actuel ne confirme pas encore la disponibilité de Qwen.</small></div>
+<div class="model"><b>Llama</b><span id="llamaState" class="tag warn">État non communiqué</span><small id="llamaInfo">Le relais actuel ne confirme pas encore la disponibilité de Llama.</small></div>
+</div><p class="muted">La collaboration Qwen + Llama n’est pas déclarée active tant que le relais ne confirme pas les deux modèles et leur exécution. Si un seul modèle est disponible, le système doit pouvoir fonctionner en mode simple.</p></section>
+<section class="section"><h2>Tableau de bord des agents et de la banque</h2><div class="grid" id="metrics"><div class="metric">Chargement…</div></div></section>
+<section class="section two"><article class="panel"><h2>Mission du coordinateur local</h2><ul>
+<li>Rassembler les résultats des collecteurs et agents spécialisés.</li><li>Contrôler les sources, dates, doublons, données manquantes et contradictions.</li><li>Interroger la banque historique avec les identifiants et les périodes pertinentes.</li><li>Comparer Qwen et Llama, conserver les accords et signaler les désaccords.</li><li>Préparer une synthèse fiable pour le simulateur, sans modifier ses probabilités.</li><li>Suivre les quotas, erreurs, tâches en attente et sorties réellement produites.</li></ul></article>
+<article class="panel"><h2>Règles de décision</h2><ul><li>Les statistiques doivent avoir une source et une date.</li><li>Aucune donnée ou rencontre manquante ne doit être inventée.</li><li>Les cotes des bookmakers restent hors des variables du simulateur.</li><li>Une tâche attribuée n’est pas une tâche terminée.</li><li>Une source en quota épuisé est écartée pour le cycle, sans boucle de relance.</li><li>Les résultats futurs ne doivent jamais entrer dans une simulation passée.</li></ul></article></section>
+<section class="section two"><article class="panel"><h2>Agents suivis</h2><div id="agents" class="agentlist muted">Chargement…</div></article><article class="panel"><h2>Ordres du cerveau central</h2><div id="orders" class="orderlist muted">Chargement…</div></article></section>
+<section class="section panel"><h2>Alertes et limites à traiter</h2><div id="issues" class="muted">Chargement…</div><p class="note" style="margin-top:12px">État de départ vérifié dans le dépôt : les scripts actuels réalisent des contrôles déterministes et génèrent des missions. Ils ne constituent pas encore une équipe de modèles locaux autonomes. La liaison multi-modèles et la délégation directe de tâches au relais restent à intégrer côté Termux.</p></section>
+<p class="footer">Expert Coupon · Fuseau des horaires sportifs : Africa/Algiers · Surveillance locale sans génération automatique. Les données publiques du tableau reflètent le dernier cycle publié.</p>
+</main>
+<script>
+const $=id=>document.getElementById(id),esc=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;',"'":"&#39;"}[c]));
+const fmt=v=>{const d=new Date(v);return Number.isFinite(+d)?new Intl.DateTimeFormat("fr-FR",{dateStyle:"short",timeStyle:"short",timeZone:"Africa/Algiers"}).format(d):"—"};
+let endpoint="http://127.0.0.1:5000",lastMs=null;
+function tag(status){const map={completed:["Terminé","ok"],in_progress:["En cours","ok"],queued:["En attente","warn"],review_required:["À vérifier","warn"],operational:["Opérationnel","ok"],attention_required:["Attention","warn"]};return map[status]||[status||"Inconnu","warn"]}
+function setModel(id,infoId,available,detail){$(id).className="tag "+(available?"ok":"warn");$(id).textContent=available?"Disponible":"Non confirmé";$(infoId).textContent=detail}
+async function loadReports(){
+ const [sys,health,board,brain]=await Promise.all(["system-status.json","agent-health.json","agent-board.json","brain-orders.json"].map(async file=>{const r=await fetch("./data/"+file+"?v="+Date.now(),{cache:"no-store"});if(!r.ok)throw Error(file+" indisponible");return r.json()}));
+ const m=sys.metrics||{},s=sys.missions||{},a=health.summary||{},b=brain.summary||{};
+ const items=[["Rencontres actives",m.matches_active],["Rencontres archivées",m.archived_matches],["Agents suivis",(sys.agents||[]).length],["Missions totales",s.total],["Missions terminées",s.completed],["À vérifier",s.review_required],["Anomalies",m.anomalies_detected],["Sources actives",m.active_sources]];
+ $("metrics").innerHTML=items.map(x=>'<div class="metric"><small>'+esc(x[0])+'</small><strong>'+Number(x[1]||0).toLocaleString("fr-FR")+'</strong></div>').join("");
+ $("agents").innerHTML=(sys.agents||[]).map(x=>{const t=tag(x.status);return '<div class="agent"><span><b>'+esc(x.role||x.id)+'</b><small>'+esc(x.id)+'</small></span><span class="tag '+t[1]+'">'+esc(t[0])+'</span></div>'}).join("")||"Aucun agent publié.";
+ $("orders").innerHTML=(brain.orders||[]).slice(0,10).map(x=>{const t=tag(x.status);return '<div class="order"><b>'+esc(x.assigned_agent)+'</b> · '+esc(x.task)+'<small>'+esc(x.reason)+' · '+esc(t[0])+'</small></div>'}).join("")||"Aucun ordre publié.";
+ const issues=(sys.issues||[]).map(x=>'<li><b>'+esc(x.title)+'</b> — '+esc(x.detail)+'</li>').join("");
+ $("issues").innerHTML=issues?'<ul>'+issues+'</ul>':"Aucune alerte dans le dernier rapport.";
+ $("checkedAt").textContent="Rapports publiés : "+fmt(sys.generated_at)+" · Fuseau Algeria";
+}
+async function checkRelay(){
+ const started=performance.now();
+ try{
+  const r=await fetch(endpoint.replace(/\/$/,"")+"/health",{cache:"no-store"});
+  const data=await r.json().catch(()=>({}));
+  if(!r.ok)throw Error(data.error||"HTTP "+r.status);
+  lastMs=Math.round(performance.now()-started);
+  $("relayPill").className="pill ok";$("relayPill").textContent="● Relais local joignable";
+  $("relayState").textContent=data.relay||"En ligne";$("ollamaState").textContent=data.ollama||"Réponse reçue";
+  $("modelName").textContent=data.model||"Non communiqué";$("responseTime").textContent=lastMs+" ms";
+  const names=Array.isArray(data.models)?data.models.map(x=>typeof x==="string"?x:(x.name||x.model||"")).filter(Boolean):[];
+  const all=names.join(" ").toLowerCase(),single=String(data.model||"").toLowerCase();
+  const q=all?all.includes("qwen"):single.includes("qwen"),l=all?all.includes("llama"):single.includes("llama");
+  setModel("qwenState","qwenInfo",q,q?"Modèle annoncé par le relais : "+names.filter(x=>x.toLowerCase().includes("qwen")).join(", "):"Qwen n’est pas confirmé dans la réponse /health.");
+  setModel("llamaState","llamaInfo",l,l?"Modèle annoncé par le relais : "+names.filter(x=>x.toLowerCase().includes("llama")).join(", "):"Llama n’est pas confirmé dans la réponse /health.");
+ }catch(e){
+  $("relayPill").className="pill bad";$("relayPill").textContent="● Relais local inaccessible";
+  $("relayState").textContent="Hors ligne";$("ollamaState").textContent="Non vérifié";$("modelName").textContent="—";$("responseTime").textContent="—";
+  setModel("qwenState","qwenInfo",false,"État impossible à vérifier sans connexion au relais.");setModel("llamaState","llamaInfo",false,"État impossible à vérifier sans connexion au relais.");
+  $("testResult").textContent="Connexion impossible : "+e.message+". Vérifie que le serveur Flask tourne dans Termux et que le navigateur autorise l’accès à 127.0.0.1.";
+ }
+}
+$("refresh").addEventListener("click",async()=>{await Promise.all([loadReports(),checkRelay()]).catch(e=>{$("issues").textContent="Rapports indisponibles : "+e.message})});
+$("saveEndpoint").addEventListener("click",async()=>{const v=$("relayUrl").value.trim().replace(/\/$/,"");if(!/^https?:\/\//i.test(v)){ $("testResult").textContent="Adresse invalide.";return}endpoint=v;await checkRelay()});
+$("testAi").addEventListener("click",async()=>{const btn=$("testAi");btn.disabled=true;$("testResult").textContent="Test demandé au modèle local…";try{const r=await fetch(endpoint.replace(/\/$/,"")+"/analyze",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({match:"Réponds uniquement par OK. N'ajoute aucune autre phrase.",mode:"interpret"})});const d=await r.json().catch(()=>({}));if(!r.ok||!d.success)throw Error(d.error||"Réponse IA indisponible (HTTP "+r.status+")");$("testResult").textContent="Réponse du modèle : "+d.analysis;}catch(e){$("testResult").textContent="Test impossible : "+e.message;}finally{btn.disabled=false}});
+$("relayUrl").value=endpoint;
+Promise.all([loadReports(),checkRelay()]).catch(e=>{$("issues").textContent="Rapports indisponibles : "+e.message});
+setInterval(checkRelay,30000);
+</script></body></html>
