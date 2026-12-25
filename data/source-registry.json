@@ -445,9 +445,9 @@
         "URL copiée d'une fiche existante; ne constitue pas une validation indépendante."
       ],
       "first_seen": "2026-12-24T14:02:26.084Z",
-      "last_seen": "2026-12-24T21:22:58.409Z",
+      "last_seen": "2026-12-25T06:18:46.071Z",
       "last_verified": "2026-12-24T21:20:20.213Z",
-      "discovery_count": 1324,
+      "discovery_count": 1368,
       "status": "active",
       "registration_note": "Source déjà répertoriée ; points d'accès et usages observés mis à jour automatiquement."
     },
@@ -477,9 +477,9 @@
         "Documentation: https://docs.livetennisapi.com/live-scores.html. Source alternative cataloguée durablement. Seul GET /fixtures du niveau gratuit est autorisé; aucune donnée de cote ou de prédiction n'est utilisée."
       ],
       "first_seen": "2026-12-24T15:50:45.677Z",
-      "last_seen": "2026-12-24T21:22:58.409Z",
+      "last_seen": "2026-12-25T06:18:46.071Z",
       "last_verified": null,
-      "discovery_count": 19,
+      "discovery_count": 20,
       "status": "discovered_pending_review",
       "registration_note": "Source découverte automatiquement ; vérifier la couverture, les limites, les conditions et les droits de réutilisation avant activation."
     },
@@ -508,10 +508,15 @@
         "DFB Pokal 2026/2027",
         "DFB-Pokal Frauen 2026/2027",
         "Dutch Eredivisie",
+        "English Premier League",
         "Eredivisie 2026/2027",
         "Europa League 2026/27",
         "Fußball-Regionalliga Nord",
-        "German Bundesliga"
+        "German Bundesliga",
+        "NOFV Regionalliga NordOst",
+        "NOFV-Oberliga Süd",
+        "Premier League 2026/2027",
+        "Regionalliga West Frauen"
       ],
       "endpoint_patterns": [
         "api.openligadb.de/getmatchdata/bl1/{id}",
@@ -522,7 +527,11 @@
         "api.openligadb.de/getmatchdata/dfbf/{id}",
         "api.openligadb.de/getmatchdata/ere/{id}",
         "api.openligadb.de/getmatchdata/ffb1/{id}",
+        "api.openligadb.de/getmatchdata/nofvos/{id}",
+        "api.openligadb.de/getmatchdata/pl/{id}",
         "api.openligadb.de/getmatchdata/rln/{id}",
+        "api.openligadb.de/getmatchdata/rlno/{id}",
+        "api.openligadb.de/getmatchdata/rlw-frauen/{id}",
         "api.openligadb.de/getmatchdata/ucl/{id}",
         "api.openligadb.de/getmatchdata/uel2026/{id}"
       ],
@@ -535,7 +544,11 @@
         "https://api.openligadb.de/getmatchdata/dfbf/2026",
         "https://api.openligadb.de/getmatchdata/ere/2026",
         "https://api.openligadb.de/getmatchdata/ffb1/2026",
+        "https://api.openligadb.de/getmatchdata/nofvos/2026",
+        "https://api.openligadb.de/getmatchdata/pl/2026",
         "https://api.openligadb.de/getmatchdata/rln/2026",
+        "https://api.openligadb.de/getmatchdata/rlno/2026",
+        "https://api.openligadb.de/getmatchdata/rlw-frauen/2026",
         "https://api.openligadb.de/getmatchdata/ucl/2026",
         "https://api.openligadb.de/getmatchdata/uel2026/2026"
       ],
@@ -556,6 +569,18 @@
         "espn-401875667",
         "espn-401875669",
         "espn-401875670",
+        "espn-401878717",
+        "espn-401878722",
+        "espn-401878726",
+        "espn-401878729",
+        "espn-401878737",
+        "espn-401879159",
+        "espn-401879169",
+        "espn-401879171",
+        "espn-401879172",
+        "espn-401879176",
+        "espn-401879178",
+        "espn-401879190",
         "espn-401884660",
         "espn-401884661",
         "espn-401884668",
@@ -627,19 +652,7 @@
         "openligadb-83350",
         "openligadb-83351",
         "openligadb-83352",
-        "openligadb-83353",
-        "openligadb-83354",
-        "openligadb-83355",
-        "openligadb-83356",
-        "openligadb-83357",
-        "openligadb-83358",
-        "openligadb-83359",
-        "openligadb-83360",
-        "openligadb-83361",
-        "openligadb-83362",
-        "openligadb-83363",
-        "openligadb-83364",
-        "openligadb-83365"
+        "openligadb-83353"
       ],
       "discovered_by": [
         "source-provenance-agent"
@@ -648,9 +661,9 @@
         "URL copiée d'une fiche existante; ne constitue pas une validation indépendante."
       ],
       "first_seen": "2026-12-24T17:26:04.375Z",
-      "last_seen": "2026-12-24T21:22:58.409Z",
-      "last_verified": "2026-12-24T21:22:00.394Z",
-      "discovery_count": 30593,
+      "last_seen": "2026-12-25T06:18:46.071Z",
+      "last_verified": "2026-12-25T06:18:25.679Z",
+      "discovery_count": 39590,
       "status": "active",
       "registration_note": "Source déjà répertoriée ; points d'accès et usages observés mis à jour automatiquement."
     },
@@ -826,9 +839,9 @@
         "espn-401875776"
       ],
       "first_seen": "2026-12-24T04:27:23.851Z",
-      "last_seen": "2026-12-24T21:22:58.409Z",
-      "last_verified": "2026-12-24T21:22:00.394Z",
-      "discovery_count": 340658,
+      "last_seen": "2026-12-25T06:18:46.071Z",
+      "last_verified": "2026-12-25T06:18:25.679Z",
+      "discovery_count": 351688,
       "status": "active",
       "registration_note": "Source déjà répertoriée ; points d'accès et usages observés mis à jour automatiquement.",
       "discovered_by": [
@@ -901,9 +914,9 @@
         "URL copiée d'une fiche existante; ne constitue pas une validation indépendante."
       ],
       "first_seen": "2026-12-24T13:51:27.882Z",
-      "last_seen": "2026-12-24T21:22:58.409Z",
-      "last_verified": "2026-12-24T21:21:59.945Z",
-      "discovery_count": 1863,
+      "last_seen": "2026-12-25T06:18:46.071Z",
+      "last_verified": "2026-12-25T06:18:25.301Z",
+      "discovery_count": 1936,
       "status": "discovered_pending_review",
       "registration_note": "Source découverte automatiquement ; vérifier la couverture, les limites, les conditions et les droits de réutilisation avant activation."
     },
@@ -943,9 +956,9 @@
         "URL copiée d'une fiche existante; ne constitue pas une validation indépendante."
       ],
       "first_seen": "2026-12-24T14:02:26.084Z",
-      "last_seen": "2026-12-24T21:22:58.409Z",
+      "last_seen": "2026-12-25T06:18:46.071Z",
       "last_verified": "2026-12-24T21:20:20.213Z",
-      "discovery_count": 1452,
+      "discovery_count": 1500,
       "status": "active",
       "registration_note": "Source déjà répertoriée ; points d'accès et usages observés mis à jour automatiquement."
     },
@@ -1186,9 +1199,9 @@
         "espn-basketball-401909758"
       ],
       "first_seen": "2026-12-24T04:27:23.851Z",
-      "last_seen": "2026-12-24T21:22:58.409Z",
-      "last_verified": "2026-12-24T21:22:45.849Z",
-      "discovery_count": 104256,
+      "last_seen": "2026-12-25T06:18:46.071Z",
+      "last_verified": "2026-12-25T06:18:25.679Z",
+      "discovery_count": 106439,
       "status": "discovered_pending_review",
       "registration_note": "Source découverte automatiquement ; vérifier la couverture, les limites, les conditions et les droits de réutilisation avant activation.",
       "discovered_by": [],
@@ -1249,9 +1262,9 @@
         "espn-401884691"
       ],
       "first_seen": "2026-12-24T04:27:23.851Z",
-      "last_seen": "2026-12-24T21:22:58.409Z",
-      "last_verified": "2026-12-24T21:21:19.199Z",
-      "discovery_count": 4018,
+      "last_seen": "2026-12-25T06:18:46.071Z",
+      "last_verified": "2026-12-25T06:18:25.679Z",
+      "discovery_count": 4136,
       "status": "active",
       "registration_note": "Source déjà répertoriée ; points d'accès et usages observés mis à jour automatiquement.",
       "discovered_by": [
@@ -1262,12 +1275,12 @@
       ]
     }
   ],
-  "updated_at": "2026-12-24T21:22:58.409Z",
+  "updated_at": "2026-12-25T06:18:46.071Z",
   "discovery_summary": {
     "domains_catalogued": 8,
     "newly_discovered_pending_review": 3,
     "observed_this_run": 8,
     "source_observations_processed": 12000,
-    "match_records_scanned": 2136
+    "match_records_scanned": 2815
   }
 }
