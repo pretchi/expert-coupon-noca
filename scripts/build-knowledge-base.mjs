@@ -10,8 +10,6 @@ try { sourceRegistry = JSON.parse(await fs.readFile(registryPath, "utf8")); } ca
 let externalSports = { team_results: [], cricket_match_summaries: [], nfl_reference: { status: 'not_loaded' }, sources: {} };
 try { externalSports = JSON.parse(await fs.readFile('data/external-sports-knowledge.json', 'utf8')); } catch {}
 let database = { version: 1, created_at: new Date().toISOString(), updated_at: null, fixtures: {}, teams: {}, results: {}, sources: {}, external_sports: {} };
-try { archiveResearch = JSON.parse(await fs.readFile("data/archive-research.json", "utf8")); } catch {}
-let database = { version: 1, created_at: new Date().toISOString(), updated_at: null, fixtures: {}, teams: {}, results: {}, sources: {}, external_sports: {} };
 try { database = { ...database, ...JSON.parse(await fs.readFile(databasePath, "utf8")) }; } catch {}
 const now = new Date().toISOString();
 const normalize = value => String(value || "").normalize("NFKD").toLowerCase()
