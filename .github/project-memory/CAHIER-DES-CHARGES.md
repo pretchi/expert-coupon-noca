@@ -220,8 +220,8 @@ Ne pas présenter une mission « attribuée » comme « exécutée ».
 | **À venir** | Toutes les rencontres futures confirmées, au-delà de la fenêtre de 24 heures également. | Une rencontre qui commence quitte À venir et rejoint En direct seulement si son statut live est confirmé par une source. |
 | **En direct** | Uniquement les rencontres dont le statut en cours est confirmé par une source fiable. | Ne jamais déduire « en direct » du seul dépassement de l'heure prévue. |
 | **Analyses** | Uniquement les rencontres disposant d'une analyse réellement produite. | Présentation en cartes/carrés compacts ; un clic ouvre la fiche avec l'analyse complète. Aucune rencontre non analysée dans cette rubrique. |
-| **Banque de données** | Données sportives collectées, statistiques, historiques et provenance. | Ne pas y mélanger les listes de rencontres de l'Accueil ou d'À venir. |
-| **Archives** | Rencontres terminées et historique conservé. | Une rencontre terminée sort des listes actives et rejoint les archives après confirmation fiable de son statut/résultat. |
+| **Banque de données (interne)** | Mémoire centrale des données sportives, statistiques, historiques et provenances ; ressource réservée aux agents et au simulateur. | Aucune page de consultation publique dans la navigation. Les agents interrogent cette mémoire selon le besoin de la rencontre. |
+| **Archives (interne)** | Historique brut conservé par année, utilisé comme matière première par l'agent de recherche historique. | Aucune page de consultation publique dans la navigation. Les archives restent conservées et sont étudiées automatiquement après archivage. |
 | **Pilotage** | État des sources, quotas, agents, tâches, contrôles, erreurs et automatisations. | Afficher les états mesurés, pas des tâches simplement prévues comme si elles étaient terminées. |
 | **IA locale** | Connexion et contrôles Termux/Ollama. | Le contrôle de santé ne déclenche pas de génération ; l'analyse démarre uniquement sur action de l'utilisateur. |
 
@@ -234,7 +234,8 @@ Ne pas présenter une mission « attribuée » comme « exécutée ».
 
 ### Exigences de navigation et de présentation
 
-- Chaque rubrique doit être une page/route indépendante, pas une simple section d'une page unique.
+- Chaque rubrique publique doit être une page/route indépendante, pas une simple section d'une page unique.
+- La navigation utilisateur contient six rubriques : Accueil, À venir, En direct, Analyses, Pilotage et IA locale. Banque de données et Archives sont des ressources internes, pas des pages de navigation.
 - Les liens de navigation doivent pointer vers la bonne page et rester cohérents depuis toutes les pages.
 - Le défilement dans une rubrique ne doit pas provoquer de retour à Accueil, de changement de rubrique ni de saut inattendu.
 - Les cartes d'analyses doivent être compactes et carrées sur mobile ; le détail complet s'ouvre au clic sans mélanger le contenu des autres rubriques.
@@ -630,3 +631,22 @@ Ses missions :
 - Le simulateur sait fusionner les historiques vérifiés de `archive-research.json` avec les résultats historiques de la base de connaissances et les données de la rencontre.
 - Le validateur couvre les six pages publiques existantes.
 - **Contrôle à finir :** confirmer qu'un cycle récent a bien généré et commité `data/archive-research.json`, puis vérifier dans `data/simulation-lab.json` que la mémoire d'archives est fraîche et réellement utilisée. Ne pas annoncer cette utilisation comme active tant que ces deux preuves ne sont pas visibles.
+
+
+## 5.4 Banque de données et archives — fonctionnement interne obligatoire
+
+Décision complémentaire du propriétaire : la Banque de données et les Archives ne doivent plus être des rubriques de consultation dans le site utilisateur. Elles restent au cœur du système, invisibles dans la navigation publique, et sont utilisées par les agents spécialisés et le simulateur.
+
+- Les interfaces publiques `database.html` et `archive.html` ont été retirées du site.
+- La navigation des six pages publiques ne propose plus de lien vers ces interfaces.
+- Les données brutes restent organisées dans `data/archive/` et la mémoire sportive consolidée dans `data/match-knowledge.json`.
+- L'agent `archive-research-agent` parcourt les archives annuelles après le traitement d'archivage et produit `data/archive-research.json`.
+- L'agent sépare les rencontres explicitement terminées des rencontres passées dont le résultat reste inconnu. Un bilan W/D/L ou un score n'est calculé que lorsqu'un score final et une preuve source horodatée existent.
+- L'index historique conserve les profils par équipe et sport, compétitions, confrontations, résultats récents, événements de buts et buteurs lorsque ces champs sont réellement disponibles, avec URL et horodatage.
+- `scripts/build-knowledge-base.mjs` réinjecte les résultats historiques vérifiés dans la mémoire centrale ; `scripts/simulate-matches.mjs` peut ensuite les consulter comme historique antérieur au coup d'envoi.
+- Le coordinateur diffuse le chemin et l'état de cette mémoire aux spécialistes ; l'agent central décide quand une référence historique est pertinente.
+- L'agent de surveillance des archives continue de vérifier l'index annuel et les volumes conservés.
+
+**Limite de confidentialité à connaître :** retirer les pages de la navigation ne rend pas les fichiers JSON privés. Tant que le dépôt GitHub reste public, les données sous `data/` peuvent être consultées directement dans le dépôt. Une confidentialité réelle nécessiterait un dépôt privé ou un stockage privé séparé ; aucun changement de visibilité du dépôt n'est effectué sans accord explicite.
+
+**État de réalisation :** les deux interfaces publiques ont été supprimées et les liens retirés. Le pipeline existant de recherche historique, de consolidation et de simulation est présent dans le code ; son exécution réelle sur le dernier commit doit être confirmée par GitHub Actions avant de marquer l'agent comme opérationnel.
