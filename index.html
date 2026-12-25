@@ -300,10 +300,12 @@ th,td{padding:7px 5px!important;overflow-wrap:anywhere}
 <div class="notice">Les analyses sont informatives et ne garantissent aucun résultat. Les statistiques ne sont affichées que si elles sont fournies par une source vérifiable. Les cotes et promotions des bookmakers sont exclues des calculs.</div>
 <footer>EXPERT COUPON · Horaires Africa/Algiers · Données manquantes = aucune prédiction générée.<br><a href="./archive.html" style="color:var(--green)">Consulter les archives des rencontres</a><br></footer>
 </main>
-<dialog id="modal"><button class="details close" id="close">✕ Fermer</button><div class="analysishead"><span class="eyebrow">DOSSIER MATCH</span><span class="statepill" id="analysisState">Diagnostic en cours</span></div><h3 id="modalTitle">Analyse de la rencontre</h3><p id="modalSub" class="hint"></p><div class="detailgrid" id="detailgrid"></div><section class="predictionbox"><h4>1. Pronostic statistique du match</h4><div id="predictionPanel"></div></section><section class="predictionbox"><h4>2. Diagnostic rapide</h4><div id="diagnostic" class="analysisnote"></div></section><section class="predictionbox"><h4>3. Marchés à examiner en priorité</h4><p class="hint">Ordre de vérification, pas une recommandation automatique. Un marché ne sera retenu qu’avec des statistiques récentes et concordantes.</p><div id="marketChoice"></div><div id="marketlist" class="marketlist"></div></section><section class="predictionbox"><h4>4. Forme récente et statistiques des équipes</h4><p class="hint">Résultats récents et confrontations issus des données vérifiées déjà collectées.</p><div id="liveAnalysis" class="analysisnote">Chargement des données sportives…</div></section><section class="predictionbox"><h4>5. Sources et avis externes</h4><p class="hint">Ouvrir les sources pour comparer les analyses. Une prédiction éditoriale reste un avis, pas une donnée officielle.</p><div id="sourcegroups"></div></section><p class="hint">Règle Expert Coupon : si les preuves sont insuffisantes ou contradictoires, la meilleure décision est de ne pas sélectionner ce match. Les cotes et promotions ne servent jamais au diagnostic.</p></dialog>
+<dialog id="modal"><button class="details close" id="close">✕ Fermer</button><div class="analysishead"><span class="eyebrow">DOSSIER MATCH</span><span class="statepill" id="analysisState">Diagnostic en cours</span></div><h3 id="modalTitle">Analyse de la rencontre</h3><p id="modalSub" class="hint"></p><div class="detailgrid" id="detailgrid"></div><section class="predictionbox"><h4>1. Pronostic statistique du match</h4><div id="predictionPanel"></div></section><section class="predictionbox"><h4>2. Diagnostic rapide</h4><div id="diagnostic" class="analysisnote"></div></section><section class="predictionbox"><h4>3. Marchés à examiner en priorité</h4><p class="hint">Ordre de vérification, pas une recommandation automatique. Un marché ne sera retenu qu’avec des statistiques récentes et concordantes.</p><div id="marketChoice"></div><div id="marketlist" class="marketlist"></div></section><section class="predictionbox"><h4>4. Forme récente et statistiques des équipes</h4><p class="hint">Résultats récents et confrontations issus des données vérifiées déjà collectées.</p><div id="liveAnalysis" class="analysisnote">Chargement des données sportives…</div></section><section class="predictionbox" id="localAiBox"><h4>5. Analyse complémentaire par IA locale</h4><p class="hint">Cette demande transmet uniquement les informations de cette rencontre à ton IA locale via Supabase. Elle ne remplace pas les données vérifiées et ne consulte pas les cotes bookmakers.</p><button type="button" class="primary" id="askLocalAi">Demander une analyse à l’IA locale</button><p class="hint" id="localAiStatus" aria-live="polite">IA locale en attente.</p><pre id="localAiResult" style="white-space:pre-wrap;overflow-wrap:anywhere;font:inherit;margin:8px 0 0"></pre></section><section class="predictionbox"><h4>6. Sources et avis externes</h4><p class="hint">Ouvrir les sources pour comparer les analyses. Une prédiction éditoriale reste un avis, pas une donnée officielle.</p><div id="sourcegroups"></div></section><p class="hint">Règle Expert Coupon : si les preuves sont insuffisantes ou contradictoires, la meilleure décision est de ne pas sélectionner ce match. Les cotes et promotions ne servent jamais au diagnostic.</p></dialog>
 <script>
 (()=>{'use strict';
 const API='./data/matches.json';let all=[],sport='all',status='all',selectedDay='all',searchQuery='';let simulationByMatch=new Map();
+const RELAY_ENDPOINT='https://pnvimgvcozmkmadgawjc.supabase.co/functions/v1/super-function';
+let localAiBusy=false;
 const collapsedDays=new Set();
 const MATCHES_PER_BATCH=80;
 let visibleMatchLimit=MATCHES_PER_BATCH;
@@ -550,6 +552,59 @@ function render(){
  });
 }
 function toggleMatchDetails(m,card){const modal=$('modal');if(!m)return;detail(m);modal.dataset.matchId=String(m.id??(m.home+'-'+m.away+'-'+m.date));}
+async function requestLocalAi(match){
+ const button=$('askLocalAi'),state=$('localAiStatus'),output=$('localAiResult');
+ if(localAiBusy||!match)return;
+ localAiBusy=true;button.disabled=true;output.textContent='';
+ state.textContent='Envoi de la demande à Supabase…';
+ const payload={
+  source:'expert-coupon-site',
+  task:'independent_match_analysis',
+  instructions:'Analyse cette rencontre de façon indépendante à partir des seules informations fournies. Sépare faits, données manquantes, hypothèses et conclusions. Ne crée aucune statistique ni source. N’utilise aucune cote bookmaker pour former ton diagnostic. Si les preuves sont insuffisantes, dis-le clairement et ne recommande aucun pari.',
+  match:{
+   id:match.id??null,sport:match.sport,competition:match.competition||null,
+   date:match.date,home:match.home,away:match.away,status:match.status||null,
+   venue:match.venue||null,source:match.source||null,verified_at:match.verified_at||null,
+   home_record:match.home_record||null,away_record:match.away_record||null,
+   recent_results:Array.isArray(match.recent_results)?match.recent_results:[],
+   statistics:match.statistics||null,prediction:match.prediction||null,
+   basketball_analysis:match.basketball_analysis||null,
+   head_to_head:match.head_to_head||match.h2h||null,
+   source_records:Array.isArray(match.source_records)?match.source_records:[]
+  }
+ };
+ try{
+  const submitted=await fetch(RELAY_ENDPOINT,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({action:'submit',agent:'expert-coupon-local-ai',payload})});
+  const submittedData=await submitted.json();
+  if(!submitted.ok||!submittedData.success||!submittedData.job?.id)throw new Error(submittedData.error||'La tâche n’a pas été enregistrée.');
+  const jobId=submittedData.job.id;
+  state.textContent='Demande enregistrée. Attente de la réponse de ton téléphone…';
+  const deadline=Date.now()+10*60*1000;
+  while(Date.now()<deadline){
+   await new Promise(resolve=>setTimeout(resolve,2500));
+   const response=await fetch(RELAY_ENDPOINT,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({action:'status',id:jobId})});
+   const data=await response.json();
+   if(!response.ok||!data.success)throw new Error(data.error||'Impossible de lire le statut de la tâche.');
+   const job=data.job;
+   if(!job)throw new Error('Tâche introuvable dans la file Supabase.');
+   if(job.status==='done'){
+    const result=job.result??job.results??job.payload?.result??null;
+    output.textContent=typeof result==='string'?result:JSON.stringify(result,null,2);
+    state.textContent='Réponse reçue de l’IA locale.';
+    return;
+   }
+   if(job.status==='failed')throw new Error(job.error||'La tâche a échoué.');
+   state.textContent=job.status==='processing'?'Ton IA locale est en train d’analyser…':'Demande en attente du relais Termux…';
+  }
+  throw new Error('Délai dépassé. Laisse Termux ouvert et réessaie.');
+ }catch(error){
+  state.textContent='Échec de la demande.';
+  output.textContent=error instanceof Error?error.message:String(error);
+ }finally{
+  localAiBusy=false;button.disabled=false;
+ }
+}
+
 function detail(m,inlineCard=null){
  const info=competitionInfo(m);
  $('predictionPanel').innerHTML=predictionMarkup(m)+simulationMarkup(m);
@@ -718,6 +773,7 @@ $('sports').addEventListener('click',e=>{const b=e.target.closest('[data-sport]'
 $('matches').addEventListener('click',e=>{const more=e.target.closest('[data-load-more]');if(more){visibleMatchLimit+=MATCHES_PER_BATCH;render();return;}const b=e.target.closest('[data-toggle-day]');if(!b)return;const key=b.dataset.toggleDay;if(collapsedDays.has(key))collapsedDays.delete(key);else collapsedDays.add(key);const expanded=!collapsedDays.has(key);b.setAttribute('aria-expanded',String(expanded));const panel=$('day-matches-'+key);if(panel)panel.hidden=!expanded;});
 $('calendarDays').addEventListener('click',e=>{const b=e.target.closest('[data-day]');if(!b)return;selectedDay=b.dataset.day;visibleMatchLimit=MATCHES_PER_BATCH;render();});
 $('filters').addEventListener('click',e=>{const b=e.target.closest('[data-status]');if(b){status=b.dataset.status;visibleMatchLimit=MATCHES_PER_BATCH;document.querySelectorAll('.filter').forEach(x=>x.classList.toggle('active',x===b));render();}});
+$('askLocalAi').addEventListener('click',()=>{const match=all.find(item=>String(item.id??(item.home+'-'+item.away+'-'+item.date))===$('modal').dataset.matchId);requestLocalAi(match);});
 $('refresh').addEventListener('click',load);$('close').addEventListener('click',()=>{const modal=$('modal');modal.close();delete modal.dataset.matchId;modal.classList.remove('inline-details');document.body.appendChild(modal);});load();refreshSimulationData();
 })();
 </script></body></html>
