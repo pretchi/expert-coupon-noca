@@ -377,7 +377,7 @@ const basketballLeagueSlugs = new Map([
   ["NCAA Men's Basketball", "mens-college-basketball"]
 ]);
 const basketballWindowStart = Date.parse(retrievedAt);
-const basketballWindowEnd = basketballWindowStart + 7 * 24 * 60 * 60 * 1000;
+const basketballWindowEnd = basketballWindowStart + 72 * 60 * 60 * 1000;
 const basketballSelected = matches.filter(match =>
   match.sport === "basketball" &&
   Number.isFinite(Date.parse(match.date)) &&
