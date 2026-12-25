@@ -654,3 +654,11 @@ Lecture des archives annuelles :
 - **Publication :** commit de données `ad4662103a7eacfc3c60f6a6cf12ef655c2b4fff` ; déploiement Pages associé terminé avec succès.
 - **Limite du cycle :** un des runs de coordination a échoué à sa dernière étape de push après plusieurs courses concurrentes, alors que les données issues du cycle ont été committées par un cycle concurrent. Le workflow a été renforcé avec dix tentatives et une pause ; surveiller le prochain run pour confirmer la stabilité de la publication des données.
 - **Prochaine action :** vérifier le run le plus récent après les commits du 25 décembre ; conserver les compteurs 3 173 / 39 comme référence seulement jusqu'au prochain cycle. Continuer ensuite à enrichir les sports autres que football et à intégrer les événements détaillés uniquement lorsqu'ils sont sourcés.
+
+
+### Contrôle d'exécution — validation de l'index historique
+
+- Le run GitHub Actions `51830573020` a bien exécuté l'archivage, l'agent de recherche et la construction de la banque centrale, tous réussis.
+- La validation a ensuite arrêté le cycle avec : `retrieval index does not match the current archive index`. La cause est un index de récupération plus ancien que l'index d'archives, car l'étape d'audit de récupération n'était pas présente dans la version du workflow utilisée par ce run.
+- Le workflow courant sur `main` contient maintenant l'étape explicite `archive-study-agent` entre la recherche historique et la validation, et conserve les fichiers d'audit. Une nouvelle exécution est en attente ; la simulation de ce cycle n'a donc pas été exécutée après l'échec.
+- Ne pas considérer la nouvelle correspondance des noms comme validée en production tant que le prochain run n'a pas passé le validateur puis régénéré `data/simulation-lab.json`.
