@@ -397,6 +397,31 @@
         "Publier un rapport de couverture et les profils historiques réutilisables."
       ],
       "handoff": "Transmettre les profils vérifiés à la banque de connaissances, aux spécialistes sportifs, à l'analyste statistique et au simulateur."
+    },
+    {
+      "id": "archive-study-agent",
+      "role": "Chercheur et gardien de la mémoire historique",
+      "objective": "Étudier les archives en lecture seule, construire des historiques vérifiés par équipe et adversaire, indexer les rencontres retrouvables et transmettre les données historiques utiles au simulateur.",
+      "inputs": [
+        "data/archive/index.json",
+        "data/archive/matches-*.json",
+        "sources et résultats horodatés conservés dans chaque archive"
+      ],
+      "outputs": [
+        "data/archive-research.json",
+        "data/match-knowledge.json (intégration des résultats historiques vérifiés)"
+      ],
+      "steps": [
+        "Lire les fichiers d'archives par année sans jamais les modifier.",
+        "Classer les rencontres par sport, équipe, adversaire, compétition, saison et date.",
+        "Ne retenir comme résultat confirmé que les rencontres explicitement terminées et accompagnées d'un score et d'une preuve source horodatée.",
+        "Construire les historiques d'équipes, bilans, forme, confrontations directes et buteurs uniquement lorsque les champs sources existent.",
+        "Créer un index de recherche permettant de retrouver une rencontre et son fichier d'origine.",
+        "Séparer les archives à résultat non confirmé, les dates invalides et les fiches sans source ; ne jamais les transformer en résultats.",
+        "Transmettre à la banque centrale uniquement les résultats historiques validés, avec leurs sources et dates.",
+        "Conserver les données historiques comme référence ; ne jamais les présenter comme une information actuelle sur une future rencontre."
+      ],
+      "handoff": "Fournir les historiques vérifiés à form-analyst, statistics-analyst, verification-agent et independent-simulator ; signaler les lacunes au central-coordinator."
     }
   ],
   "execution_contract": "Chaque agent a un contrat individuel. Le coordinateur ne doit pas présenter un agent comme exécuté tant qu'une tâche réelle et un rapport produit ne sont pas enregistrés."
