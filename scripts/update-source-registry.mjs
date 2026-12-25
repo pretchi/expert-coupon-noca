@@ -15,7 +15,7 @@ sourceInbox.observations = (Array.isArray(sourceInbox.observations) ? sourceInbo
   const url = String(item.url || "").toLowerCase();
   return host !== "api.livetennisapi.com" && !url.includes("api.livetennisapi.com");
 });
-await fs.writeFile(observationsPath, JSON.stringify(sourceInbox, null, 2) + "\\n");
+await fs.writeFile(observationsPath, JSON.stringify(sourceInbox, null, 2) + "\n");
 const known = new Map((registry.sources || []).map(source => [String(source.domain || "").toLowerCase(), source]));
 const discovered = new Map((registry.discovered_sources || []).map(source => [String(source.domain || "").toLowerCase(), source]));
 const observations = new Map();
