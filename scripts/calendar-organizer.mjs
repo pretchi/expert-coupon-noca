@@ -65,8 +65,8 @@ function deduplicateMatches(items) {
     ]).filter(Boolean))];
     merged.push({
       ...primary,
-      home_badge_url: primary.home_badge_url || ranked.find(item => item.home_badge_url)?.home_badge_url || null,
-      away_badge_url: primary.away_badge_url || ranked.find(item => item.away_badge_url)?.away_badge_url || null,
+      home_badge_url: primary.home_badge_url || primary.home_logo || ranked.find(item => item.home_badge_url || item.home_logo)?.home_badge_url || ranked.find(item => item.home_logo)?.home_logo || null,
+      away_badge_url: primary.away_badge_url || primary.away_logo || ranked.find(item => item.away_badge_url || item.away_logo)?.away_badge_url || ranked.find(item => item.away_logo)?.away_logo || null,
       sources,
       source_records: sourceRecords,
       source_urls: sourceUrls,
@@ -149,8 +149,8 @@ for (const match of matches) {
     home_flag: match.home_flag ?? null,
     away_country: match.away_country ?? null,
     away_flag: match.away_flag ?? null,
-    home_badge_url: match.home_badge_url ?? null,
-    away_badge_url: match.away_badge_url ?? null,
+    home_badge_url: match.home_badge_url || match.home_logo || null,
+    away_badge_url: match.away_badge_url || match.away_logo || null,
     competition: match.competition ?? "",
     status: match.status ?? "unknown",
     venue: match.venue ?? null,
