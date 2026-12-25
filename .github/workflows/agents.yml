@@ -10,7 +10,7 @@ on:
       - "scripts/calendar-organizer.mjs"
       - "scripts/coordinate-agents.mjs"
       - "scripts/brain-director.mjs"
-      - "scripts/study-archive.mjs"
+      - "scripts/archive-research-agent.mjs"
       - "scripts/archive-research-agent.mjs"
       - "config/agent-prompts.json"
       - ".github/workflows/agents.yml"
@@ -43,7 +43,7 @@ jobs:
         with:
           node-version: 22
       - name: Validate brain, status and simulator script syntax
-        run: node --check scripts/brain-director.mjs && node --check scripts/system-status.mjs && node --check scripts/audit-api-football.mjs && node --check scripts/simulate-matches.mjs && node --check scripts/track-prediction-outcomes.mjs && node --check scripts/study-archive.mjs && node --check scripts/archive-research-agent.mjs
+        run: node --check scripts/brain-director.mjs && node --check scripts/system-status.mjs && node --check scripts/audit-api-football.mjs && node --check scripts/simulate-matches.mjs && node --check scripts/track-prediction-outcomes.mjs && node --check scripts/archive-research-agent.mjs && node --check scripts/archive-research-agent.mjs
       - name: Check registered API secrets (values never exposed)
         env:
           TAVILY_API_KEY: ${{ secrets.TAVILY_API_KEY }}
@@ -78,8 +78,6 @@ jobs:
         run: node scripts/archive.mjs
       - name: Study and index verified historical archives
         run: node scripts/archive-research-agent.mjs
-      - name: Study read-only sports archives and build historical retrieval index
-        run: node scripts/study-archive.mjs
       - name: Build the reusable sports knowledge base
         run: node scripts/build-knowledge-base.mjs
       - name: Run independent sports-only match simulations
