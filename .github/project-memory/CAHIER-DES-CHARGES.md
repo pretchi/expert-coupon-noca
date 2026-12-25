@@ -776,3 +776,6 @@ Le dernier cycle de données observé confirme désormais le raccordement effect
 - Aucune performance prédictive n'est revendiquée : 105 prédictions sont en attente de rapprochement et 0 n'est encore réglée dans le rapport étudié.
 
 L'agent historique continue de fonctionner à chaque cycle de collecte (planification du collecteur toutes les quatre heures, puis déclenchement du workflow d'agents après succès). Son mode actuel est un traitement déterministe auditable, et non un agent LLM autonome. Le simulateur doit distinguer : mémoire chargée, mémoire consultée, échantillon réellement utilisé pour une équipe et confrontation directe utilisée.
+
+
+**Contrôle complémentaire de rapprochement :** l'archive actuelle contient des profils dont les noms correspondent à des équipes de plusieurs compétitions anglaises et européennes. Un contrôle par nom normalisé a retrouvé 25 équipes communes aux 105 simulations du fichier précédent, et des résultats archivés datés dans la fenêtre de 180 jours pour 39 rencontres candidates. Cette vérification confirme que le potentiel de réutilisation existe ; elle ne remplace pas la preuve issue du prochain fichier de simulation généré après l'index historique.
