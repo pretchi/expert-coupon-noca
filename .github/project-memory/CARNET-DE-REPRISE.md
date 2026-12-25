@@ -228,3 +228,11 @@ Le propriétaire travaille principalement depuis son téléphone Android. Privil
 - Contrôle syntaxique : 8 scripts de page compilés sans erreur ; les deux scripts Node modifiés ont été compilés en contexte asynchrone après retrait des déclarations `import` pour le contrôle.
 - GitHub Actions : étape « Validate inline JavaScript » observée en succès sur le déploiement récent ; le statut final du dernier run et la publication Pages restent à recontrôler.
 - Derniers commits de code de cette série : `c7e19591b457d8623550ba6b62db9a9f079b6f94`, `a767c60252d4ef589883787e1915e79676463065`, `aee1225539d4034937cd0218c94d9caeec50ae7a`, `ac40dfc5f1f098b1ef78fb4e3d426b21a6c2132e`. Les commits suivants concernent la documentation.
+
+
+### Mise à jour — exécution réelle du cycle de données
+- Le workflow « Recurring sports agent coordination » déclenché après les changements de calendrier a terminé avec succès.
+- Commit automatique de données créé : `ce741d24b3161b1c8fcba4174df49ae742e11233`.
+- Le commit a régénéré notamment `data/calendar.json`, `data/matches.json`, `data/simulation-lab.json`, `data/match-knowledge.json`, les rapports d'agents et les archives.
+- Le workflow de déploiement Pages déclenché par cette exécution est en cours ; attendre sa conclusion avant de considérer le dernier cycle publié.
+- La dernière validation « Validate inline JavaScript » du workflow Pages précédent a réussi ; aucun test tactile Android n'a encore été effectué.
