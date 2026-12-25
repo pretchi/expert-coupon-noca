@@ -1,0 +1,48 @@
+name: Collect official team badges
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "scripts/collect-team-badges.mjs"
+      - ".github/workflows/team-badges.yml"
+  schedule:
+    - cron: "37 3 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: expert-coupon-team-badge-catalogue
+  cancel-in-progress: false
+
+jobs:
+  collect:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkout main
+        uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Validate and collect official team badges
+        run: |
+          node --check scripts/collect-team-badges.mjs
+          node scripts/collect-team-badges.mjs
+      - name: Commit badge catalogue
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/team-badges.json
+          if git diff --cached --quiet; then
+            echo "Badge catalogue unchanged."
+          else
+            git commit -m "Refresh official team badge catalogue"
+            git push origin HEAD:main
+          fi
