@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-25T18:37:16.178Z",
+  "generated_at": "2026-12-25T18:38:16.125Z",
   "timezone": "Africa/Algiers",
   "overall_status": "attention_required",
   "automation": {
@@ -46,7 +46,7 @@
   },
   "archive_research": {
     "agent_id": "archive-research-agent",
-    "generated_at": "2026-12-25T18:37:06.798Z",
+    "generated_at": "2026-12-25T18:38:09.043Z",
     "execution_mode": "deterministic_archive_research_not_autonomous_llm",
     "coverage": {
       "archive_records_read": 3923,
@@ -106,13 +106,13 @@
     }
   ],
   "freshness": {
-    "matches_generated_at": "2026-12-25T18:36:54.211Z",
+    "matches_generated_at": "2026-12-25T18:37:54.246Z",
     "matches_age_hours": 0,
-    "health_generated_at": "2026-12-25T18:37:14.016Z",
+    "health_generated_at": "2026-12-25T18:38:14.548Z",
     "health_age_hours": 0,
-    "calendar_generated_at": "2026-12-25T18:37:15.125Z",
+    "calendar_generated_at": "2026-12-25T18:38:15.348Z",
     "calendar_age_hours": 0,
-    "archive_research_generated_at": "2026-12-25T18:37:06.798Z"
+    "archive_research_generated_at": "2026-12-25T18:38:09.043Z"
   },
   "missions": {
     "total": 17,
@@ -255,6 +255,78 @@
       "code": "api_quota_unconfirmed",
       "title": "Quotas API non confirmés",
       "detail": "Tavily, OpenAI, xAI Grok : aucun appel n'est autorisé avant confirmation de la gratuité et de l'absence de facturation."
+    }
+  ],
+  "recent_orders": [
+    {
+      "assigned_agent": "central-coordinator",
+      "task": "prioritize_and_dispatch",
+      "priority": "critical",
+      "reason": "Construire la file selon les coups d'envoi, les lacunes de couverture et les risques.",
+      "status": "completed"
+    },
+    {
+      "assigned_agent": "calendar-organizer",
+      "task": "publish_local_kickoff_calendar",
+      "priority": "high",
+      "reason": "Organiser toutes les rencontres par jour et heure Africa/Algiers.",
+      "status": "completed"
+    },
+    {
+      "assigned_agent": "fixture-auditor",
+      "task": "audit_fixture_integrity",
+      "priority": "high",
+      "reason": "Contrôler les anomalies de fiches sans corriger par supposition.",
+      "status": "review_required"
+    },
+    {
+      "assigned_agent": "football-specialist",
+      "task": "prepare_priority_match_dossiers",
+      "priority": "high",
+      "reason": "Préparer un dossier sportif sourcé; les preuves existantes restent à vérifier.",
+      "status": "review_required"
+    },
+    {
+      "assigned_agent": "basketball-specialist",
+      "task": "prepare_priority_match_dossiers",
+      "priority": "high",
+      "reason": "Préparer un dossier sportif sourcé; les preuves existantes restent à vérifier.",
+      "status": "review_required"
+    },
+    {
+      "assigned_agent": "tennis-specialist",
+      "task": "investigate_public_source_coverage",
+      "priority": "critical",
+      "reason": "Aucune rencontre de ce sport dans la base : identifier des sources publiques, gratuites et autorisées.",
+      "status": "queued"
+    },
+    {
+      "assigned_agent": "cricket-specialist",
+      "task": "prepare_priority_match_dossiers",
+      "priority": "high",
+      "reason": "Préparer un dossier sportif sourcé; les preuves existantes restent à vérifier.",
+      "status": "queued"
+    },
+    {
+      "assigned_agent": "form-analyst",
+      "task": "compare_recent_form",
+      "priority": "high",
+      "reason": "Comparer des périodes récentes et des échantillons comparables.",
+      "status": "queued"
+    },
+    {
+      "assigned_agent": "statistics-analyst",
+      "task": "build_statistical_comparison",
+      "priority": "high",
+      "reason": "Comparer uniquement des statistiques sourcées.",
+      "status": "queued"
+    },
+    {
+      "assigned_agent": "team-news-verifier",
+      "task": "verify_team_news_and_lineups",
+      "priority": "high",
+      "reason": "Vérifier les annonces officielles et compositions.",
+      "status": "queued"
     }
   ],
   "guardrails": [
