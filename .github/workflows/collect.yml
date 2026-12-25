@@ -76,14 +76,28 @@ jobs:
         run: node -e "const c=require('./data/calendar.json'); if(!Array.isArray(c.days)||c.scheduled_matches+c.unscheduled_count!==c.total_matches) process.exit(1); console.log(c.scheduled_matches,'fixtures organized across',c.days.length,'days')"
       - name: Compact active fixture data for faster downloads
         run: node scripts/compact-matches.mjs
-      - name: Commit updated calendar safely
+      - name: Commit collected sports data and calendar safely
         shell: bash
         run: |
           set -euo pipefail
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          if [ -f data/openligadb-data.json ]; then git add -f data/openligadb-data.json; fi
-          git add -f data/source-observations.json data/source-registry.json
+          # Persist every generated output that downstream agent coordination consumes.
+          # Without these files, a fresh workflow_run checkout would silently lose the new fixtures.
+          for file in \
+            data/matches.json \
+            data/calendar.json \
+            data/match-knowledge.json \
+            data/external-sports-knowledge.json \
+            data/openligadb-data.json \
+            data/openligadb-status.json \
+            data/thesportsdb-status.json \
+            data/tavily-discovery-status.json \
+            data/source-observations.json \
+            data/source-registry.json; do
+            if [ -f "$file" ]; then git add -f "$file"; fi
+          done
+          if [ -d data/archive ]; then git add -f data/archive/; fi
           if git diff --cached --quiet; then
             echo "Calendar unchanged."
             exit 0
@@ -101,7 +115,7 @@ jobs:
               fi
               while IFS= read -r file; do
                 case "$file" in
-                  data/openligadb-data.json|data/source-observations.json|data/source-registry.json)
+                  data/matches.json|data/calendar.json|data/match-knowledge.json|data/external-sports-knowledge.json|data/openligadb-data.json|data/openligadb-status.json|data/thesportsdb-status.json|data/tavily-discovery-status.json|data/source-observations.json|data/source-registry.json|data/archive/*)
                     git checkout --theirs -- "$file"
                     git add "$file"
                     ;;
