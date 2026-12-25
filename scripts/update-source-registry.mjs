@@ -9,6 +9,13 @@ const data = JSON.parse(await fs.readFile(matchesPath, "utf8"));
 const matches = Array.isArray(data.matches) ? data.matches : [];
 let sourceInbox = { observations: [] };
 try { sourceInbox = JSON.parse(await fs.readFile(observationsPath, "utf8")); } catch {}
+// Remove a retired provider discovery from the persistent observation inbox.
+sourceInbox.observations = (Array.isArray(sourceInbox.observations) ? sourceInbox.observations : []).filter(item => {
+  const host = String(item.domain || "").toLowerCase();
+  const url = String(item.url || "").toLowerCase();
+  return host !== "api.livetennisapi.com" && !url.includes("api.livetennisapi.com");
+});
+await fs.writeFile(observationsPath, JSON.stringify(sourceInbox, null, 2) + "\\n");
 const known = new Map((registry.sources || []).map(source => [String(source.domain || "").toLowerCase(), source]));
 const discovered = new Map((registry.discovered_sources || []).map(source => [String(source.domain || "").toLowerCase(), source]));
 const observations = new Map();
