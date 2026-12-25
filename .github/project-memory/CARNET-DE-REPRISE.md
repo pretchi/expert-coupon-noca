@@ -558,3 +558,15 @@ L'audit du dépôt a montré que plusieurs anciennes notes mentionnaient des scr
 - 105 simulations générées sur 112 rencontres candidates ; 7 manquent encore d'un échantillon historique suffisant.
 - L'ancien compteur `fixtures_with_archived_history: 0` provenait du cycle précédent et est désormais remplacé par 39 après amélioration du rapprochement des noms d'équipes.
 - Limite restante : l'archive analysée couvre actuellement le football et une seule source principale, OpenLigaDB. Étendre la mémoire aux autres sports et fournisseurs reste le prochain gros chantier.
+
+
+### Vérification après exécution — archives réellement utilisées par le simulateur
+
+- Workflow de coordination précédent : terminé avec succès ; l'agent d'étude, l'audit historique, la construction de la banque centrale, la validation mémoire et la simulation ont tous réussi.
+- Dernier rapport d'archives observé : `2026-12-25T18:38:09Z`, 3 923 fiches lues, 3 173 résultats avec score et source horodatée, 408 profils d'équipes, 2 240 confrontations directes.
+- Dernière simulation : `2026-12-25T18:38:14Z`, `archive_research_used: true`, mémoire `data/archive-intelligence.json`, 3 173 scores disponibles, **39 rencontres sur 105 simulées ont effectivement consommé au moins un historique d'équipe archivé**, 15 confrontations directes vérifiées en contexte.
+- Correction : le simulateur utilise l'index enrichi `data/archive-intelligence.json` lorsqu'il est frais, et `data/archive-research.json` comme repli. La banque centrale importe parallèlement le rapport canonique de recherche.
+- Le constat provisoire précédent de zéro historique d'équipe consommé est dépassé par cette nouvelle exécution.
+- Limite persistante : couverture d'archives observée uniquement en football et provenant d'OpenLigaDB ; les autres sports nécessitent leurs propres résultats archivés vérifiés.
+- Publication Pages : les fichiers internes restent exclus de l'artefact public ; le dépôt GitHub reste public.
+- Prochaine priorité : augmenter la couverture historique d'autres sports et vérifier les performances du simulateur sur des prédictions réglées, sans modifier automatiquement ses paramètres.
