@@ -39,7 +39,7 @@ jobs:
         with:
           node-version: 22
       - name: Validate brain, status and simulator script syntax
-        run: node --check scripts/brain-director.mjs && node --check scripts/system-status.mjs && node --check scripts/simulate-matches.mjs && node --check scripts/track-prediction-outcomes.mjs
+        run: node --check scripts/brain-director.mjs && node --check scripts/system-status.mjs && node --check scripts/audit-api-football.mjs && node --check scripts/simulate-matches.mjs && node --check scripts/track-prediction-outcomes.mjs
       - name: Check registered API secrets (values never exposed)
         env:
           TAVILY_API_KEY: ${{ secrets.TAVILY_API_KEY }}
@@ -101,7 +101,7 @@ jobs:
           set -euo pipefail
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add -f data/matches.json data/agent-board.json data/agent-reports.json data/calendar.json data/source-registry.json data/match-knowledge.json data/source-observations.json data/agent-health.json data/brain-orders.json data/system-status.json data/simulation-lab.json data/prediction-ledger.json data/archive/
+          git add -f data/api-football-audit.json data/matches.json data/agent-board.json data/agent-reports.json data/calendar.json data/source-registry.json data/match-knowledge.json data/source-observations.json data/agent-health.json data/brain-orders.json data/system-status.json data/simulation-lab.json data/prediction-ledger.json data/archive/
           for file in data/openai-review.json data/openai-review-status.json data/grok-review.json data/grok-review-status.json; do
             if [ -f "$file" ]; then git add -f "$file"; fi
           done
