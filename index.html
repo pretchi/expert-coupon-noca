@@ -1018,9 +1018,9 @@ function renderEventStatistics(m){
  ];
  const cards=metrics.map(([label,keys,apiKey])=>{
   const h=pick('home',keys,apiKey),a=pick('away',keys,apiKey),suffix=label==='Possession'?'%':'';
-  const found=h!==null||a!==null;
-  return '<div class="analysis-evidence-item"><strong>'+esc(label)+'</strong><small>'+(found?esc(m.home)+': '+(h===null?'Donnée indisponible':h+suffix)+' · '+esc(m.away)+': '+(a===null?'Donnée indisponible':a+suffix):'Données indisponibles — aucune valeur vérifiée reçue')+'</small></div>';
- }).join('');
+  if(h===null&&a===null)return '';
+  return '<div class="analysis-evidence-item"><strong>'+esc(label)+'</strong><small>'+esc(m.home)+': '+(h===null?'—':h+suffix)+' · '+esc(m.away)+': '+(a===null?'—':a+suffix)+'</small></div>';
+ }).filter(Boolean).join('');
  const playerSource=m.player_statistics||m.players||m.lineups||m.player_events;
  let playerRows=[];
  if(Array.isArray(playerSource))playerRows=playerSource.flatMap(x=>Array.isArray(x?.players)?x.players:[x]);
@@ -1034,9 +1034,10 @@ function renderEventStatistics(m){
  }).join('')+'</div>':'<p class="analysis-source-note"><strong>Joueurs, buteurs possibles, passeurs et statistiques individuelles :</strong> données indisponibles pour cette rencontre. Aucun joueur ni buteur potentiel ne sera inventé.</p>';
  const source=roots.map(root=>root.source||root.provider).find(Boolean)||m.event_statistics?.source||m.statistics?.source||null;
  const playerNote=$('playerStatsNote');if(playerNote)playerNote.textContent=playerRows.length?'Les données individuelles vérifiées sont détaillées ci-dessus.':'Aucune donnée individuelle vérifiée reçue : aucun buteur ou passeur potentiel ne sera inventé.';
- box.innerHTML='<p class="hint"><strong>Statistiques événementielles vérifiées.</strong> Une donnée absente n’est jamais remplacée par zéro. Les prévisions d’événements futurs restent séparées des statistiques historiques.</p><div class="analysis-evidence-grid">'+cards+'</div><p class="analysis-source-note">Source statistique : '+esc(source||'aucune source événementielle confirmée')+'. Les statistiques non couvertes restent indiquées comme indisponibles.</p>';
+ const eventBlock=cards?'<div class="analysis-evidence-grid">'+cards+'</div>':'<div class="analysisnote"><strong>Aucune statistique collective vérifiée reçue pour cette rencontre.</strong><p class="hint">Tirs, tirs cadrés, corners, cartons, fautes, hors-jeu, arrêts, touches, coups francs, penalties et buts par mi-temps restent en attente d’une source gratuite et exploitable. Aucune valeur ne sera estimée ni remplacée par zéro.</p></div>';
+ box.innerHTML='<p class="hint"><strong>Statistiques événementielles vérifiées.</strong> Une donnée absente n’est jamais remplacée par zéro. Les prévisions d’événements futurs restent séparées des statistiques historiques.</p>'+eventBlock+'<p class="analysis-source-note">Source statistique : '+esc(source||'aucune source événementielle confirmée')+'. Les statistiques non couvertes restent en attente de vérification.</p>';
  const playerBox=$('playerStatsPanel');
- if(playerBox)playerBox.innerHTML=players;
+ if(playerBox)playerBox.innerHTML=players.replaceAll('données indisponibles pour cette rencontre. Aucun joueur ni buteur potentiel ne sera inventé.','aucune donnée vérifiée disponible. Aucun joueur ni buteur potentiel ne sera inventé.');
 }
 function loadTeamAnalysis(m){
  const box=$('liveAnalysis');
