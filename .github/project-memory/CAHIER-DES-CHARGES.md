@@ -846,3 +846,16 @@ Le cycle suivant a confirmé la consommation effective de l'archive, et remplace
 - Dernière simulation publiée après raccordement : `archive_research_used: true`, 3 173 scores archivés disponibles, **39 rencontres simulées avec au moins un historique d'équipe issu des archives**, et 15 confrontations directes vérifiées disponibles comme contexte.
 - Ce résultat remplace l'ancien constat provisoire de zéro historique d'équipe consommé. Les 39 cas sont désormais un usage observé, pas une promesse.
 - La couverture historique reste limitée aux archives football actuellement présentes et à OpenLigaDB comme source observée ; l'extension à d'autres sports dépendra de l'arrivée d'archives vérifiées pour ces sports.
+
+
+### État de référence — mémoire historique interne, cycle du 25 décembre 2026
+
+- **Rubriques publiques :** six pages seulement : Accueil, À venir, En direct, Analyses, Pilotage et IA locale. Banque de données et Archives sont des services internes de traitement, pas des rubriques publiques.
+- **Publication Pages :** le workflow construit explicitement `_site` à partir des six pages et des seuls JSON nécessaires. Il exclut `data/archive/`, `data/match-knowledge.json`, `data/archive-research.json` et les rapports internes.
+- **Agent canonique :** `scripts/archive-research-agent.mjs`. Il parcourt les archives, vérifie statut final, score, date et provenance, puis produit `data/archive-research.json` et son audit `data/archive-study.json`. Il est exécuté après l'archivage et avant la base de connaissances et le simulateur.
+- **Résultat réellement observé :** 3 923 archives examinées ; 3 222 explicitement terminées ; 3 173 résultats acceptés avec score et source vérifiable ; 701 statuts incertains écartés ; 49 rencontres terminées sans score exploitable écartées des statistiques ; 408 profils d'équipes ; 2 240 paires de confrontations ; 3 028 rencontres avec événements de but ; 2 088 avec noms de buteurs disponibles ; 3 140 avec score à la mi-temps.
+- **Provenance :** les 3 173 résultats retenus proviennent d'OpenLigaDB dans ce cycle. Cette concentration est signalée ; plusieurs URL du même fournisseur ne constituent pas des sources indépendantes.
+- **Banque de connaissances :** `data/match-knowledge.json` a intégré 3 173 résultats historiques vérifiés et 408 profils d'équipes.
+- **Validation :** `scripts/validate-archive-memory.mjs` vérifie la cohérence index/recherche/base, les scores, dates, URL de source et profils réutilisables. L'étape de validation du cycle observé a réussi.
+- **Simulateur :** le cycle observé a confirmé `archive_research_used: true`, avec 105 simulations produites sur 112 rencontres examinées et 7 sans historique suffisant. Le compteur de résultats archivés dans les 10 derniers matchs sélectionnés était encore nul ; cela signifie que les données archivées étaient disponibles mais n'ont pas encore été retenues dans les échantillons finaux de ce cycle. Le simulateur est aligné sur le rapport canonique `archive-research.json` pour éviter toute divergence de schéma.
+- **Confidentialité :** l'interface et les bases sont exclues de GitHub Pages, mais le dépôt GitHub est public. Les fichiers committés restent consultables dans le dépôt ; une confidentialité réelle nécessitera un dépôt privé ou un stockage privé authentifié.
