@@ -1021,8 +1021,8 @@ function renderEventStatistics(m){
    const rowTeam=norm(row?.team?.name||row?.team_name||row?.name);
    if(!rowTeam||!(rowTeam===team||rowTeam.includes(team)||team.includes(rowTeam)))continue;
    for(const stat of Array.isArray(row.statistics)?row.statistics:[]){
-    const type=norm(stat?.type||stat?.name||stat?.label);
-    if((apiAliases[key]||[]).some(alias=>type===norm(alias)||type.includes(norm(alias)))){
+    const types=[stat?.type,stat?.name,stat?.label].map(norm).filter(Boolean);
+    if((apiAliases[key]||[]).some(alias=>types.some(type=>type===norm(alias)||type.includes(norm(alias))))){
      const raw=stat.value??stat.displayValue??stat.display_value;
      if(raw!==null&&raw!==undefined&&raw!==''&&Number.isFinite(Number(String(raw).replace('%',''))))values.push(Number(String(raw).replace('%','')));
     }
@@ -1040,8 +1040,8 @@ function renderEventStatistics(m){
    const rowTeam=norm(row?.team?.name||row?.team_name||row?.name);
    if(!rowTeam||!(rowTeam===team||rowTeam.includes(team)||team.includes(rowTeam)))continue;
    for(const stat of Array.isArray(row.statistics)?row.statistics:[]){
-    const type=norm(stat?.type||stat?.name||stat?.label);
-    if((apiAliases[key]||[]).some(alias=>type===norm(alias)||type.includes(norm(alias)))){
+    const types=[stat?.type,stat?.name,stat?.label].map(norm).filter(Boolean);
+    if((apiAliases[key]||[]).some(alias=>types.some(type=>type===norm(alias)||type.includes(norm(alias))))){
      const raw=stat.display_value??stat.displayValue??stat.value;
      if(raw!==null&&raw!==undefined&&raw!=="")return String(raw);
     }
