@@ -1,14 +1,186 @@
 {
   "schema_version": 1,
-  "audited_at": "2026-12-25T21:58:34.075Z",
+  "audited_at": "2026-12-25T22:07:10.178Z",
   "purpose": "One-sample internal validation only; no odds, no prediction inputs, no public publication.",
   "provider": "ESPN public event summary",
-  "status": "no_eligible_event_sample",
-  "requests_made": 0,
-  "sample": null,
-  "available_team_statistics": [],
-  "available_player_statistics": [],
-  "notes": [
-    "Aucun résultat ESPN récent avec identifiant numérique et compétition reconnue dans les dossiers des matchs prioritaires."
-  ]
+  "status": "sample_received_with_statistics",
+  "requests_made": 1,
+  "sample": {
+    "sport": "basketball",
+    "slug": "mens-college-basketball",
+    "event_id": "401920314",
+    "match_id": "espn-basketball-401922053",
+    "upcoming_match": "Longwood Lancers - Lynchburg Hornets",
+    "historical_team": "Longwood Lancers",
+    "historical_opponent": "Georgia Tech Yellow Jackets",
+    "historical_competition": "NCAA Men's Basketball",
+    "historical_date": "2026-12-23T00:00:00.000Z",
+    "source_url": "https://site.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/summary?event=401920314"
+  },
+  "available_team_statistics": [
+    "assists",
+    "blocks",
+    "defensiveRebounds",
+    "fastBreakPoints",
+    "fieldGoalPct",
+    "fieldGoalsMade-fieldGoalsAttempted",
+    "flagrantFouls",
+    "fouls",
+    "freeThrowPct",
+    "freeThrowsMade-freeThrowsAttempted",
+    "largestLead",
+    "leadChanges",
+    "leadPercentage",
+    "offensiveRebounds",
+    "pointsInPaint",
+    "steals",
+    "teamTurnovers",
+    "technicalFouls",
+    "threePointFieldGoalPct",
+    "threePointFieldGoalsMade-threePointFieldGoalsAttempted",
+    "totalRebounds",
+    "totalTechnicalFouls",
+    "totalTurnovers",
+    "turnoverPoints",
+    "turnovers"
+  ],
+  "available_player_statistics": [
+    "3PT",
+    "AST",
+    "BLK",
+    "DREB",
+    "FG",
+    "FT",
+    "MIN",
+    "OREB",
+    "PF",
+    "PTS",
+    "REB",
+    "STL",
+    "TO",
+    "assistTurnoverRatio",
+    "assists",
+    "defensiveRebounds",
+    "fieldGoals",
+    "freeThrows",
+    "minutes",
+    "offensiveRebounds",
+    "points",
+    "rebounds",
+    "turnovers"
+  ],
+  "notes": [],
+  "player_group_shapes": [
+    {
+      "team": "Longwood Lancers",
+      "keys": [
+        "displayOrder",
+        "statistics",
+        "team"
+      ],
+      "statistics_count": 1,
+      "category_shapes": [
+        {
+          "name": null,
+          "keys": [
+            "athletes",
+            "descriptions",
+            "keys",
+            "labels",
+            "names",
+            "totals"
+          ],
+          "athletes_count": 15,
+          "statistics_count": 0
+        }
+      ]
+    },
+    {
+      "team": "Georgia Tech Yellow Jackets",
+      "keys": [
+        "displayOrder",
+        "statistics",
+        "team"
+      ],
+      "statistics_count": 1,
+      "category_shapes": [
+        {
+          "name": null,
+          "keys": [
+            "athletes",
+            "descriptions",
+            "keys",
+            "labels",
+            "names",
+            "totals"
+          ],
+          "athletes_count": 15,
+          "statistics_count": 0
+        }
+      ]
+    }
+  ],
+  "leader_group_count": 2,
+  "leader_player_count": 6,
+  "leader_group_shapes": [
+    {
+      "team": "Georgia Tech Yellow Jackets",
+      "categories": [
+        {
+          "name": "Points",
+          "leaders": 1
+        },
+        {
+          "name": "Assists",
+          "leaders": 1
+        },
+        {
+          "name": "Rebounds",
+          "leaders": 1
+        }
+      ]
+    },
+    {
+      "team": "Longwood Lancers",
+      "categories": [
+        {
+          "name": "Points",
+          "leaders": 1
+        },
+        {
+          "name": "Assists",
+          "leaders": 1
+        },
+        {
+          "name": "Rebounds",
+          "leaders": 1
+        }
+      ]
+    }
+  ],
+  "payload_sections": [
+    "againstTheSpread",
+    "article",
+    "boxscore",
+    "broadcasts",
+    "format",
+    "gameInfo",
+    "header",
+    "leaders",
+    "meta",
+    "news",
+    "odds",
+    "pickcenter",
+    "plays",
+    "standings",
+    "videos",
+    "wallclockAvailable",
+    "winprobability"
+  ],
+  "boxscore_sections": [
+    "players",
+    "teams"
+  ],
+  "teams_in_boxscore": 2,
+  "player_groups_in_boxscore": 2
 }
