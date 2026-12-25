@@ -23,6 +23,14 @@ test("tasks without an executor can be marked review_required", () => {
   ], "verify_sources_and_facts", "verification-agent"), "review_required");
 });
 
+
+test("review-required work is not hidden by other completed targets", () => {
+  assert.equal(summarizeTaskStatus([
+    { task: "verify_sources_and_facts", assigned_agent: "verification-agent", status: "completed" },
+    { task: "verify_sources_and_facts", assigned_agent: "verification-agent", status: "review_required" }
+  ], "verify_sources_and_facts", "verification-agent"), "review_required");
+});
+
 test("empty or entirely queued work remains queued", () => {
   assert.equal(summarizeTaskStatus([], "collect_team_form"), "queued");
   assert.equal(summarizeTaskStatus([
