@@ -11,7 +11,8 @@ on:
       - "scripts/coordinate-agents.mjs"
       - "scripts/brain-director.mjs"
       - "scripts/archive.mjs"
-      - "scripts/archive-research-agent.mjs"
+      - "scripts/study-archive.mjs"
+      - "scripts/archive-study-agent.mjs"
       - "scripts/archive-study-agent.mjs"
       - "scripts/build-knowledge-base.mjs"
       - "config/agent-prompts.json"
@@ -79,7 +80,9 @@ jobs:
       - name: Archive finished fixtures and expire stale live labels
         run: node scripts/archive.mjs
       - name: Study verified historical archives for internal reuse
-        run: node scripts/archive-research-agent.mjs
+        run: node scripts/study-archive.mjs
+      - name: Audit archive coverage and build reusable archive intelligence
+        run: node scripts/archive-study-agent.mjs
       - name: Audit historical coverage and build reusable archive intelligence
         run: node scripts/archive-study-agent.mjs
       - name: Audit and prepare the internal archive retrieval index
