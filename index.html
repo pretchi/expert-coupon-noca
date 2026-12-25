@@ -509,7 +509,7 @@ function effectiveStatus(m){
  // Sans confirmation de la source, on le retire des rencontres à venir.
  return 'unconfirmed';
 }
-function filtered(){const now=Date.now(),limit=now+24*60*60*1000;return all.filter(m=>{const currentStatus=effectiveStatus(m),kickoff=Date.parse(m.date);const matchesSport=sport==='all'||m.sport===sport;if(currentStatus!=='upcoming'||!Number.isFinite(kickoff)||kickoff<=now||kickoff>limit||!matchesSport)return false;return !searchQuery||searchableText(m).includes(searchQuery);}).sort((a,b)=>Date.parse(a.date)-Date.parse(b.date));}).sort((a,b)=>Date.parse(a.date)-Date.parse(b.date));}
+function filtered(){const now=Date.now(),limit=now+24*60*60*1000;return all.filter(m=>{const currentStatus=effectiveStatus(m),kickoff=Date.parse(m.date);const matchesSport=sport==='all'||m.sport===sport;if(currentStatus!=='upcoming'||!Number.isFinite(kickoff)||kickoff<=now||kickoff>limit||!matchesSport)return false;return !searchQuery||searchableText(m).includes(searchQuery);}).sort((a,b)=>Date.parse(a.date)-Date.parse(b.date));}
 function sourceConfirmationCount(m){
  const records=Array.isArray(m.source_records)?m.source_records:[];
  const domains=[...new Set(records.map(record=>{
@@ -1145,6 +1145,6 @@ $('calendarDays').addEventListener('click',e=>{const b=e.target.closest('[data-d
 $('filters').addEventListener('click',e=>{const b=e.target.closest('[data-status]');if(b){status=b.dataset.status;visibleMatchLimit=MATCHES_PER_BATCH;document.querySelectorAll('.filter').forEach(x=>x.classList.toggle('active',x===b));render();}});
 $('instantDiagnostic').addEventListener('click',()=>{const match=all.find(item=>String(item.id??(item.home+'-'+item.away+'-'+item.date))===$('modal').dataset.matchId);showInstantDiagnostic(match);});
 $('askLocalAi').addEventListener('click',()=>{const match=all.find(item=>String(item.id??(item.home+'-'+item.away+'-'+item.date))===$('modal').dataset.matchId);requestLocalAi(match);});
-$('refresh').addEventListener('click',load);$('close').addEventListener('click',()=>{const modal=$('modal');modal.close();delete modal.dataset.matchId;modal.classList.remove('inline-details');document.body.appendChild(modal);});/* Chargements effectués au démarrage : aucune reconstruction différée au passage d'une rubrique pendant le défilement. */load();refreshSimulationData();setInterval(()=>{render();},60000);
+$('refresh').addEventListener('click',load);$('close').addEventListener('click',()=>{const modal=$('modal');modal.close();delete modal.dataset.matchId;modal.classList.remove('inline-details');document.body.appendChild(modal);});/* Chargements effectués au démarrage : aucune reconstruction différée au passage d'une rubrique pendant le défilement. */load();refreshSimulationData();setInterval(()=>{render();},60000);setInterval(()=>{render();},60000);
 })();
 </script></body></html>
