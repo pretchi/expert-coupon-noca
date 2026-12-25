@@ -16,7 +16,14 @@ const report = {
   notes: []
 };
 
-if (!key) {
+let previousAudit = {};
+try { previousAudit = JSON.parse(await fs.readFile(outputPath, "utf8")); } catch {}
+const previouslySuspended = (previousAudit.notes || []).some(note => /account is suspended/i.test(String(note)));
+
+if (previouslySuspended) {
+  report.status = "blocked_account_suspended";
+  report.notes.push("Le fournisseur a signalé un compte suspendu; aucune nouvelle requête ne sera envoyée avant vérification manuelle du compte.");
+} else if (!key) {
   report.status = "blocked_missing_key";
   report.notes.push("API_FOOTBALL_KEY absent; aucune requête envoyée.");
 } else {
@@ -40,6 +47,7 @@ if (!key) {
         ? JSON.stringify(payload.errors).slice(0, 500)
         : `HTTP ${response.status} sans détail fournisseur`;
       report.notes.push(`${endpoint}: ${details}`);
+      if (/account is suspended/i.test(details)) report.status = "blocked_account_suspended";
       return null;
     }
     return payload;
@@ -68,7 +76,7 @@ if (!key) {
       const date = new Date(Date.now() - offset * 86400000).toISOString().slice(0, 10);
       report.dates_checked.push(date);
       const payload = await request("fixtures", { date, timezone: "UTC" });
-      if (report.status === "quota_limited") break;
+      if (report.status === "quota_limited" || report.status.startsWith("blocked_")) break;
       const fixtures = Array.isArray(payload?.response) ? payload.response : [];
       report.fixtures_found += fixtures.length;
       for (const item of fixtures) {
@@ -82,9 +90,11 @@ if (!key) {
     candidates.sort((a, b) => b.score - a.score);
     const selected = candidates[0];
     if (!selected) {
-      if (report.status !== "quota_limited") report.status = "no_finished_fixture_sample";
-      report.notes.push("Aucun match terminé exploitable trouvé sur les trois dates contrôlées.");
-    } else if (report.status !== "quota_limited") {
+      if (report.status !== "quota_limited" && !report.status.startsWith("blocked_")) {
+        report.status = "no_finished_fixture_sample";
+        report.notes.push("Aucun match terminé exploitable trouvé sur les dates contrôlées.");
+      }
+    } else if (report.status !== "quota_limited" && !report.status.startsWith("blocked_")) {
       const sample = selected.item;
       const fixtureId = sample.fixture?.id;
       report.sample_fixture = {
