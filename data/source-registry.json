@@ -241,38 +241,6 @@
       "condition": "Public data is subject to a non-commercial research agreement and attribution/logo requirements; do not ingest into the public site's reusable match database without a separate permitted-use review."
     },
     {
-      "id": "livetennisapi-fixtures",
-      "name": "Live Tennis API",
-      "domain": "livetennisapi.com",
-      "role": [
-        "fixtures",
-        "players",
-        "tournament",
-        "round",
-        "scheduled_start",
-        "surface",
-        "draw_status"
-      ],
-      "sports": [
-        "tennis"
-      ],
-      "status": "free_key_adapter_prepared",
-      "mode": "scheduled_collector_optional_secret",
-      "api": "https://api.livetennisapi.com/api/public/v1/fixtures",
-      "documentation": "https://docs.livetennisapi.com/live-scores.html",
-      "api_key_required": true,
-      "free_tier": {
-        "price": 0,
-        "card_required": false,
-        "requests_per_day": 100,
-        "requests_per_minute": 30,
-        "history_calls_per_month": 20
-      },
-      "secret_name": "LIVE_TENNIS_API_KEY",
-      "terms_note": "Use only the free GET /fixtures endpoint for upcoming fixtures. Free allowance: 100 requests/day and 30/minute. Historical results are separately limited to 20 calls/month on the free key. Do not call history, rankings, statistics, odds, markets or model endpoints.",
-      "admission": "Remain inactive until a free key is configured and a real /fixtures response is validated."
-    },
-    {
       "id": "atp-official-calendar",
       "name": "ATP Tour official calendar",
       "domain": "atptour.com",
