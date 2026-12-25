@@ -56,7 +56,10 @@ const recentFor = (fixture, team, kickoff) => {
     const stamp = Date.parse(row.date);
     if (stamp >= kickoff || stamp < kickoff - 180 * 86_400_000) continue;
     const key = [row.event_id || row.id || "", row.date, normalize(row.team)].join("|");
-    if (!unique.has(key)) unique.set(key, row);
+    const previous = unique.get(key);
+    // When an event exists in both recent feeds and the studied archive, keep the
+    // archive-tagged verified record so archive usage is measurable and traceable.
+    if (!previous || row.dataset === "confirmed_archive") unique.set(key, row);
   }
   return [...unique.values()].sort((a, b) => Date.parse(b.date) - Date.parse(a.date)).slice(0, 10);
 };
