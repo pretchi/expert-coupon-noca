@@ -219,3 +219,12 @@ Le propriétaire travaille principalement depuis son téléphone Android. Privil
 - **Décisions confirmées par le propriétaire :** huit rubriques réellement indépendantes ; analyses en carrés ; ne pas inventer les informations ; Accueil limité à 24 heures.
 - **Prochaine action exacte :** vérifier le dernier workflow GitHub Actions et contrôler les pages publiées sur téléphone.
 - **Commit GitHub :** commits multiples sur `main` ; dernier code fonctionnel à contrôler : consulter le dernier SHA de la branche.
+
+
+### Complément de session — preuves et stabilité mobile
+- Les pages Accueil, À venir et En direct exigent une URL source HTTP(S) consultable ; les cartes sans preuve de source sont écartées.
+- La fenêtre de 24 heures est recalculée chaque minute, mais l'Accueil ne reconstruit ses cartes que si la liste a réellement changé.
+- En direct ne reconstruit pas sa liste si la signature des données est identique.
+- Contrôle syntaxique : 8 scripts de page compilés sans erreur ; les deux scripts Node modifiés ont été compilés en contexte asynchrone après retrait des déclarations `import` pour le contrôle.
+- GitHub Actions : étape « Validate inline JavaScript » observée en succès sur le déploiement récent ; le statut final du dernier run et la publication Pages restent à recontrôler.
+- Derniers commits de code de cette série : `c7e19591b457d8623550ba6b62db9a9f079b6f94`, `a767c60252d4ef589883787e1915e79676463065`, `aee1225539d4034937cd0218c94d9caeec50ae7a`, `ac40dfc5f1f098b1ef78fb4e3d426b21a6c2132e`. Les commits suivants concernent la documentation.
