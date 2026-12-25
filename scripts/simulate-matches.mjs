@@ -28,7 +28,7 @@ const recentFor = (fixture, team, kickoff) => {
   const archived = knowledge.teams?.[normalize(team)]?.last_results || [];
   const studied = archiveProfiles.get(normalize(team))?.last_matches || [];
   const combined = [...(section?.results || []), ...archived,
-    ...studied.map(row => ({ ...row, event_id: row.match_id, dataset: "confirmed_archive" }))];
+    ...studied.map(row => ({ ...row, team, event_id: row.match_id, dataset: "confirmed_archive" }))];
   const unique = new Map();
   for (const row of combined) {
     if (!validResult(row)) continue;
