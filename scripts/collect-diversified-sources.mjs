@@ -146,7 +146,9 @@ async function collectSportsEvents24() {
   ];
   const monthUsed=status.month===month?Number(status.records_this_month||0):0;
   // 15 requests/month maximum, 25 records/request: 375-record safety ceiling.
-  const shouldRun=dayNumber%2===1 && status.last_attempt_date!==day && monthUsed<375;
+  const blockedForMonth = status.month === month && status.state === "blocked_until_month_reset";
+  const blockedForManualReview = status.state === "blocked_until_manual_review";
+  const shouldRun=dayNumber%2===1 && status.last_attempt_date!==day && monthUsed<375 && !blockedForMonth && !blockedForManualReview;
   if(shouldRun){
     const combo=combos[Math.floor((dayNumber-1)/2)%combos.length];
     const sport=combo[0],country=combo[1],sportId=combo[2];
@@ -162,7 +164,9 @@ async function collectSportsEvents24() {
       const normalized=payload.data.map(event=>{
         const home=String(event.home_team||event.homeTeam||event.home||"").trim();
         const away=String(event.away_team||event.awayTeam||event.away||"").trim();
-        const date=new Date(event.scheduled_at||event.start_time||event.date_utc||event.date||event.datetime||"");
+        const rawDate=event.scheduled_at||event.start_time||event.datetime||(event.date&&event.time_utc?event.date+"T"+event.time_utc+"Z":event.date_utc||event.date||"");
+        if(!/\\d{2}:\\d{2}/.test(String(rawDate)))return null;
+        const date=new Date(rawDate);
         const id=event.id??event.event_id??event.match_id;
         const sportValue=String(event.sport||event.sport_name||sport).toLowerCase();
         const normalizedSport=/basket/.test(sportValue)?"basketball":/football|soccer/.test(sportValue)?"football":sport;
@@ -190,52 +194,6 @@ async function collectSportsEvents24() {
   }
   return (cache.events||[]).filter(event=>["football","basketball"].includes(event.sport)
     &&validTeam(event.home)&&validTeam(event.away)&&new Date(event.date)>now);
-}
-
-async function collectBallDontLie() {
-  const cachePath="data/balldontlie-cache.json",statusPath="data/balldontlie-status.json";
-  let cache=await readJson(cachePath,{generated_at:null,games:[]});
-  let status=await readJson(statusPath,{provider:"BALLDONTLIE",requests_made:0});
-  const key=process.env.BALLDONTLIE_API_KEY;
-  if(!key){
-    status={...status,state:"waiting_for_free_api_key",last_checked:now.toISOString(),
-      note:"No request made. Configure BALLDONTLIE_API_KEY only while the account is on the $0 Free tier."};
-    await writeJson(statusPath,status);
-  }else if(status.last_attempt_date!==day&&status.blocked_until_manual_review!==true){
-    const params=new URLSearchParams({per_page:"100"});
-    for(let i=0;i<7;i++)params.append("dates[]",new Date(now.getTime()+i*86400000).toISOString().slice(0,10));
-    status={...status,last_attempt_date:day,last_attempt_at:now.toISOString(),state:"request_started"};
-    await writeJson(statusPath,status);
-    try{
-      const response=await fetch("https://api.balldontlie.io/v1/games?"+params.toString(),{
-        headers:{accept:"application/json",Authorization:key,"user-agent":"ExpertCoupon-free-NBA-fixture-collector/1.0"},
-        signal:timeout(15000)});
-      if(!response.ok)throw new Error("HTTP "+response.status);
-      const payload=await response.json();
-      if(!Array.isArray(payload.data))throw new Error("Unexpected BALLDONTLIE schema: data[] missing");
-      const games=payload.data.map(game=>{
-        const home=String(game.home_team?.full_name||"").trim(),away=String(game.visitor_team?.full_name||"").trim();
-        const date=new Date(game.datetime||(game.date?game.date+"T23:59:00Z":""));
-        if(!game.id||!validTeam(home)||!validTeam(away)||!Number.isFinite(date.getTime())||date<=now)return null;
-        return {id:"balldontlie-nba:"+game.id,sport:"basketball",home,away,date:date.toISOString(),
-          competition:"NBA",status:"upcoming",source:"BALLDONTLIE",source_url:"https://docs.balldontlie.io/",
-          source_records:[{source:"BALLDONTLIE",source_url:"https://docs.balldontlie.io/",verified_at:now.toISOString(),
-            external_id:String(game.id),license:"BALLDONTLIE Terms section 6 permits lawful data reuse and redistribution"}]};
-      }).filter(Boolean);
-      cache={generated_at:now.toISOString(),games};
-      await writeJson(cachePath,cache);
-      status={...status,state:"completed",requests_made:Number(status.requests_made||0)+1,
-        games_received:payload.data.length,accepted_future_fixtures:games.length,completed_at:now.toISOString(),errors:[]};
-    }catch(error){
-      const message=String(error),http=Number(message.match(/HTTP (\\d+)/)?.[1]||0);
-      status={...status,state:[401,403,429].includes(http)?"blocked_until_manual_review":"error",
-        blocked_until_manual_review:[401,403,429].includes(http),
-        block_reason:http===429?"rate_limit_no_retry":http?[401,403].includes(http)?"authentication_or_tier_error":"provider_http_error":"request_or_schema_error",
-        error:message,completed_at:now.toISOString()};
-    }
-    await writeJson(statusPath,status);
-  }
-  return (cache.games||[]).filter(game=>new Date(game.date)>now);
 }
 
 async function collectOpenFootball(existingFixtures) {
@@ -362,17 +320,15 @@ async function collectForecastZonePriors() {
 export async function collectDiversifiedSources(fixtures) {
   const sporting = await collectSportingEvents(fixtures);
   const sportsEvents24 = await collectSportsEvents24();
-  const ballDontLie = await collectBallDontLie();
   const openfootball = await collectOpenFootball(fixtures);
   const forecast = await collectForecastZonePriors();
   console.log("Diversified sources:", JSON.stringify({
     sporting_events_fixtures: sporting.length,
     sportsevents24_fixtures: sportsEvents24.length,
-    balldontlie_nba_fixtures: ballDontLie.length,
     openfootball_date_cross_checks: openfootball.recordsAdded,
     openfootball_fixtures_seen: openfootball.fixturesSeen,
     forecast_zone_datasets: forecast.datasets,
     forecast_zone_rows: forecast.rows
   }));
-  return [...sporting, ...sportsEvents24, ...ballDontLie];
+  return [...sporting, ...sportsEvents24];
 }
