@@ -335,7 +335,7 @@
       "sports": [
         "basketball"
       ],
-      "status": "candidate_free_key_endpoint_and_coverage_test",
+      "status": "blocked_until_api_sports_account_manual_review",
       "mode": "scheduled_collector_pending_validation",
       "api_key_required": true,
       "api_key_secret": "API_BASKETBALL_KEY",
@@ -347,7 +347,7 @@
       },
       "request_policy": "GET requests only; read quota headers; cache results; no retry after HTTP 429 or quota exhaustion; never request or store odds.",
       "publication_review": "Provider terms state that data availability varies by competition and is not guaranteed. Review public-site reuse and attribution for data/assets before publication; exclude paid upgrades.",
-      "admission": "Candidate only: configure a free-tier key, test one low-cost league/fixtures response and one statistics response, verify the competition coverage, quota headers, terms and normalized fields before activation.",
+      "admission": "Same API-Sports provider account family as the suspended API-Football source. Do not test or send requests until the provider manually clears the account.",
       "priority_order": 3,
       "integration_order": 2,
       "integration_decision": "blocked_pending_provider_account_review",
@@ -435,7 +435,7 @@
         "football"
       ],
       "mode": "daily_reference_dataset",
-      "status": "candidate_format_and_methodology_review",
+      "status": "candidate_reference_only_methodology_review",
       "schedule": "once per UTC day; season-level CSV references",
       "api_key_required": false,
       "data_license": "CC-BY-4.0",
@@ -443,7 +443,11 @@
       "publication_review": "Do not use until file formats, freshness, sample sizes, calculation methodology and attribution are verified. Season-level aggregates only; never treat as match-specific stats or current form.",
       "integration_order": 6,
       "integration_decision": "offline_methodology_review",
-      "integration_reason": "Season-level aggregates only; assess methodology and license before any public use."
+      "integration_reason": "Season-level aggregates only; assess methodology and license before any public use.",
+      "upstream_dependencies": [
+        "API-Football"
+      ],
+      "admission": "CC-BY-4.0 season aggregates only. Provider states underlying match data is sourced from API-Football; not an independent source. No automated collection or prediction use until methodology/sample freshness is reviewed."
     },
     {
       "id": "wyscout-public-event-dataset",
@@ -481,8 +485,8 @@
       "sports": [
         "football"
       ],
-      "status": "candidate",
-      "condition": "Review site terms, attribution and permitted reuse before ingestion.",
+      "status": "excluded_by_source_terms",
+      "condition": "Provider states data is intended for private personal or academic research only, not commercial or AI data-training projects or automated public tools. Do not ingest into Expert Coupon.",
       "priority_order": 5,
       "integration_order": 4,
       "integration_decision": "do_not_automate_public_site",
@@ -1620,7 +1624,7 @@
       ]
     }
   ],
-  "updated_at": "2026-12-25T21:45:13.770Z",
+  "updated_at": "2026-12-25T21:47:40.206Z",
   "discovery_summary": {
     "domains_catalogued": 7,
     "newly_discovered_pending_review": 1,
