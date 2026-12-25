@@ -109,6 +109,21 @@ if (failedExecutions.length) issues.push({ severity: "high", code: "agent_execut
 if (Number(healthSummary.top_source_share_percent || 0) >= 70) issues.push({ severity: "high", code: "source_concentration", title: "Source trop dominante", detail: healthSummary.top_source + " représente " + healthSummary.top_source_share_percent + "% des observations comptées." });
 if (pendingSources.length) issues.push({ severity: "normal", code: "pending_sources", title: "Sources découvertes à examiner", detail: pendingSources.length + " domaine(s) en attente de revue des conditions et de la couverture." });
 if (Number(orderCounts.queued || 0)) issues.push({ severity: "normal", code: "queued_missions", title: "Missions en attente", detail: orderCounts.queued + " ordre(s) non exécuté(s) par un agent dédié." });
+const reviewRequiredMissions = Number(orderCounts.review_required || 0);
+const queuedDeepReviewTasks = Number(board.coordinator?.queued_deep_review_tasks || 0);
+if (reviewRequiredMissions || queuedDeepReviewTasks) issues.push({
+  severity: reviewRequiredMissions ? "high" : "normal",
+  code: "review_backlog",
+  title: "Vérifications et analyses encore en attente",
+  detail: reviewRequiredMissions + " mission(s) exigent une revue; " + queuedDeepReviewTasks + " tâche(s) d’analyse approfondie restent en attente d’exécution."
+});
+const sourceConfirmation = calendar.source_confirmation_summary || {};
+const singleSourceFixtures = Number(sourceConfirmation.single_source || 0);
+const confirmedFixtures = Number(calendar.total_matches || 0);
+if (confirmedFixtures && singleSourceFixtures / confirmedFixtures >= 0.9) issues.push({
+  severity: "normal", code: "single_source_coverage", title: "Couverture majoritairement mono-source",
+  detail: singleSourceFixtures + " rencontres sur " + confirmedFixtures + " reposent sur une seule source; renforcer les recoupements avant les analyses sensibles."
+});
 if (blockedApiSources.length) issues.push({ severity: "normal", code: "api_sources_blocked", title: "Sources API mises en sécurité", detail: blockedApiSources.map(source => source.name).join(", ") + " : réactivation après vérification manuelle uniquement." });
 if (waitingQuotaSources.length) issues.push({ severity: "normal", code: "api_quota_unconfirmed", title: "Quotas API non confirmés", detail: waitingQuotaSources.map(source => source.name).join(", ") + " : aucun appel n'est autorisé avant confirmation de la gratuité et de l'absence de facturation." });
 const generatedAge = ageHours(matchesData.generated_at);
