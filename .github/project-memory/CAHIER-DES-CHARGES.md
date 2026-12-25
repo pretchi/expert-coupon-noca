@@ -428,3 +428,35 @@ Pour reprendre le travail après une pause, une coupure ou dans une nouvelle con
 - Cycle de vie : À venir → En direct → Archives, avec apparition temporaire dans Accueil lorsque le match entre dans la fenêtre de 24 heures.
 - Navigation : chaque rubrique doit être une page indépendante ; aucun retour automatique à Accueil pendant le défilement.
 - **Statut :** exigences enregistrées et approuvées ; implémentation complète non encore vérifiée. Prochaine priorité : auditer les pages et les liens, puis implémenter la séparation réelle et tester les filtres/statuts sans épuiser les quotas.
+
+
+## 5.2 Objectif global de la plateforme — clarification du propriétaire
+
+Expert Coupon doit devenir une **plateforme intelligente d'analyse et de simulation sportive mondiale et multi-sports**, et non un simple calendrier de rencontres.
+
+La chaîne fonctionnelle attendue est la suivante :
+
+1. **Collecter** des rencontres et des données sportives réelles, pour plusieurs sports et compétitions à travers le monde.
+2. **Vérifier** les identifiants, dates, statuts, résultats et statistiques par provenance, fraîcheur et recoupement ; isoler les contradictions et les données non confirmées.
+3. **Enrichir la mémoire sportive** avec l'historique des équipes et joueurs, leur forme, les résultats et, lorsque les sources les fournissent, les événements détaillés : tirs, tirs cadrés, corners, cartons, fautes, coups francs, touches, buts par période, buteurs et passeurs.
+4. **Coordonner des spécialistes** par sport et domaine, sous la supervision d'un coordinateur central. Une mission n'est considérée comme exécutée que si une sortie vérifiable existe.
+5. **Alimenter un simulateur indépendant** avec des données sportives vérifiées et antérieures au coup d'envoi. Les cotes, marchés et pronostics des bookmakers restent strictement exclus des variables prédictives.
+6. **Produire une analyse complète** qui sépare clairement faits observés, calculs du modèle, hypothèses, limites et informations inconnues.
+7. **Évaluer les résultats et les analyses passées** pour mesurer les erreurs, la calibration et la qualité réelle des modèles, sans réécrire rétroactivement les prévisions.
+8. **Améliorer progressivement** la couverture, les sources, les contrôles, les modèles et la coordination à partir de preuves et de résultats réels.
+
+Règle supérieure : **mieux vaut ne pas produire d'analyse que fabriquer une donnée, une statistique, une composition, un statut ou une certitude.** Une donnée absente doit rester explicitement indisponible. Les sources gratuites et leurs quotas sont prioritaires ; aucune API payante ne peut être activée sans accord explicite.
+
+## 5.3 État de l'implémentation des rubriques — 25 décembre 2026
+
+Premier lot de séparation réellement engagé dans le dépôt :
+
+- `index.html` : Accueil limité aux rencontres de statut source `upcoming` dont le coup d'envoi se situe dans les 24 prochaines heures. La fenêtre est recalculée côté navigateur chaque minute, sans nouvelle collecte réseau.
+- `calendar.html` : rubrique À venir ; le rendu n'affiche que les rencontres explicitement `upcoming` dont l'heure n'est pas dépassée.
+- `scripts/calendar-organizer.mjs` : génération du calendrier limitée aux statuts futurs confirmés ; les rencontres live, terminées ou au statut inconnu ne sont pas versées dans cette rubrique.
+- `live.html` : nouvelle page indépendante ; elle ne retient que `status === live` publié dans les données.
+- `analysis.html` : nouvelle page indépendante ; elle rassemble les simulations publiées et les analyses dont le statut est réellement disponible, avec cartes compactes et ouverture d'une fiche.
+- Les huit pages disposent d'une navigation commune : Accueil, À venir, En direct, Analyses, Banque de données, Archives, Pilotage et IA locale.
+- `scripts/validate-site.mjs` inclut désormais les huit pages dans le contrôle syntaxique des scripts intégrés.
+
+**État :** code publié sur `main`. Le contrôle syntaxique des huit scripts de page a réussi par compilation ; les scripts Node ont également été contrôlés en tant que modules. L'exécution complète de GitHub Actions et le test réel sur le téléphone restent à confirmer. Ce lot ne suffit pas à déclarer toute l'organisation terminée : les données, le cycle de vie, les cartes d'analyse et la navigation mobile doivent encore être validés en conditions réelles.
