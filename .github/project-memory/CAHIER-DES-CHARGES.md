@@ -961,3 +961,13 @@ Le cycle de simulation du 18:42:30Z a aussi confirmé 43 rencontres avec au moin
 - Le basket affiche ses propres points marqués/encaissés, forme récente, seuils de total et résultats récents ; les facteurs non collectés (blessures, rotations, rythme, repos) restent explicitement non estimés.
 - Les statistiques événementielles non intégrées au flux actuel (tirs, tirs cadrés, corners, cartons, fautes, touches, arrêts et données joueurs) sont signalées comme indisponibles au lieu d'être inventées.
 - Contrôle syntaxique des six pages publiques réussi après ces modifications.
+
+### Actualisation automatique de la mémoire historique multi-sports — 25 décembre 2026
+
+Le contrôle a révélé que `data/external-sports-knowledge.json` restait horodaté à 16:50 UTC alors que les cycles de coordination continuaient ensuite. La mémoire était donc disponible aux agents, mais son rafraîchissement n'était pas raccordé au workflow régulier.
+
+Correction proposée sur la branche `fix/refresh-multisport-memory-current-main` : exécuter le collecteur gratuit après l'étude de l'archive canonique et avant la construction de l'index qui le consomme ; contrôler sa syntaxe ; enregistrer le fichier actualisé dans les rapports commités ; permettre au cycle principal de continuer si une source externe échoue, avec l'erreur conservée par source.
+
+Les références EloCross restent limitées aux équipes nationales ; Cricsheet au cricket ; nflverse aux statistiques de joueurs NFL. Elles ne sont pas transformées en résultats de clubs, en statistiques de rencontres à venir ou en entrées automatiques du simulateur football. Le fichier n'est pas publié dans le site Pages, mais le dépôt GitHub étant public, son contenu reste consultable dans le dépôt.
+
+État : correction proposée, validation du workflow et vérification d'un nouvel horodatage encore nécessaires.

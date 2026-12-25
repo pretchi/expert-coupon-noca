@@ -14,6 +14,7 @@ on:
       - "scripts/archive.mjs"
       - "scripts/archive-research-agent.mjs"
       - "scripts/archive-study-agent.mjs"
+      - "scripts/collect-external-sports-data.mjs"
       - "scripts/validate-archive-memory.mjs"
       - "scripts/build-knowledge-base.mjs"
       - "config/agent-prompts.json"
@@ -47,7 +48,7 @@ jobs:
         with:
           node-version: 22
       - name: Validate brain, status and simulator script syntax
-        run: node --check scripts/brain-director.mjs && node --check scripts/system-status.mjs && node --check scripts/audit-api-football.mjs && node --check scripts/simulate-matches.mjs && node --check scripts/track-prediction-outcomes.mjs && node --check scripts/archive-research-agent.mjs && node --check scripts/archive-study-agent.mjs && node --check scripts/build-knowledge-base.mjs && node --check scripts/validate-archive-memory.mjs
+        run: node --check scripts/brain-director.mjs && node --check scripts/system-status.mjs && node --check scripts/audit-api-football.mjs && node --check scripts/simulate-matches.mjs && node --check scripts/track-prediction-outcomes.mjs && node --check scripts/archive-research-agent.mjs && node --check scripts/archive-study-agent.mjs && node --check scripts/collect-external-sports-data.mjs && node --check scripts/build-knowledge-base.mjs && node --check scripts/validate-archive-memory.mjs
       - name: Check registered API secrets (values never exposed)
         env:
           TAVILY_API_KEY: ${{ secrets.TAVILY_API_KEY }}
@@ -82,6 +83,9 @@ jobs:
         run: node scripts/archive.mjs
       - name: Study verified archives and build reusable historical memory
         run: node scripts/archive-research-agent.mjs
+      - name: Refresh free external multi-sport historical references
+        continue-on-error: true
+        run: node scripts/collect-external-sports-data.mjs
       - name: Audit archive quality and build the retrieval index
         run: node scripts/archive-study-agent.mjs
       - name: Build the reusable sports knowledge base
@@ -115,7 +119,7 @@ jobs:
           set -euo pipefail
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add -f data/api-football-audit.json data/matches.json data/agent-board.json data/agent-reports.json data/calendar.json data/source-registry.json data/match-knowledge.json data/archive-research.json data/archive-study.json data/archive-intelligence.json data/source-observations.json data/agent-health.json data/brain-orders.json data/system-status.json data/simulation-lab.json data/prediction-ledger.json data/archive/
+          git add -f data/api-football-audit.json data/matches.json data/agent-board.json data/agent-reports.json data/calendar.json data/source-registry.json data/match-knowledge.json data/archive-research.json data/archive-study.json data/archive-intelligence.json data/external-sports-knowledge.json data/source-observations.json data/agent-health.json data/brain-orders.json data/system-status.json data/simulation-lab.json data/prediction-ledger.json data/archive/
           for file in data/openai-review.json data/openai-review-status.json data/grok-review.json data/grok-review-status.json; do
             if [ -f "$file" ]; then git add -f "$file"; fi
           done
@@ -134,7 +138,7 @@ jobs:
               fi
               while IFS= read -r file; do
                 case "$file" in
-                  data/matches.json|data/agent-board.json|data/agent-reports.json|data/calendar.json|data/source-registry.json|data/match-knowledge.json|data/source-observations.json)
+                  data/matches.json|data/agent-board.json|data/agent-reports.json|data/calendar.json|data/source-registry.json|data/match-knowledge.json|data/source-observations.json|data/external-sports-knowledge.json)
                     git checkout --theirs -- "$file"
                     git add "$file"
                     ;;
