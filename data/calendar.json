@@ -1,16 +1,16 @@
 {
-  "generated_at": "2026-12-25T20:35:39.413Z",
+  "generated_at": "2026-12-25T20:39:36.133Z",
   "timezone": "Africa/Algiers",
   "organizer": "calendar-organizer",
   "agent_role": "Organisateur du calendrier",
   "agent_prompt": "Ta mission unique est d'organiser toutes les rencontres. Classe-les par date locale Africa/Algiers puis par heure de coup d'envoi croissante. Regroupe les matchs par journée et compétition si utile. Conserve les identifiants et sources. Signale les dates/heures absentes, ambiguës ou contradictoires sans les deviner. Ne fais aucune analyse sportive, aucun pronostic et ne modifies pas les autres données.\n\nCONTRAT D'EXECUTION\nObjectif : Produire le calendrier canonique, rien d'autre.\nEntrées : data/matches.json\nSorties attendues : data/calendar.json\nÉtapes obligatoires : Valider chaque date et fuseau source. | Convertir l'heure en Africa/Algiers sans changer l'instant UTC. | Regrouper par date locale, puis trier par heure. | Mettre à part les fiches sans horaire fiable. | Contrôler que chaque identifiant source apparaît une seule fois.\nTransmission : Transmettre les anomalies de dates à fixture-auditor.",
   "purpose": "Organisation des rencontres uniquement par journée et heure locale.",
-  "total_matches": 2912,
-  "scheduled_matches": 2912,
+  "total_matches": 3013,
+  "scheduled_matches": 3013,
   "unscheduled_count": 0,
   "source_confirmation_summary": {
-    "multi_source": 120,
-    "single_source": 2792,
+    "multi_source": 130,
+    "single_source": 2883,
     "no_source_evidence": 0
   },
   "days": [
@@ -57,7 +57,7 @@
     {
       "date": "2026-12-26",
       "title": "samedi 26 décembre 2026",
-      "match_count": 36,
+      "match_count": 37,
       "matches": [
         {
           "id": "espn-basketball-401909100",
@@ -259,6 +259,38 @@
           "analysis_status": "available_or_partial",
           "kickoff_utc": "2026-12-26T12:30:00.000Z",
           "kickoff_local": "13:30",
+          "day_key": "2026-12-26"
+        },
+        {
+          "id": "2654289",
+          "sport": "football",
+          "home": "USM El Harrach",
+          "away": "MC Saïda",
+          "home_country": "Algérie",
+          "home_flag": "🇩🇿",
+          "away_country": "Algérie",
+          "away_flag": "🇩🇿",
+          "competition": "Algerian League 2",
+          "status": "upcoming",
+          "venue": "Stade Mouloud-Zerrouki",
+          "source": "TheSportsDB",
+          "source_url": "https://www.thesportsdb.com/",
+          "source_confirmation_level": "single_source",
+          "independent_source_count": 1,
+          "source_domains": [
+            "thesportsdb.com"
+          ],
+          "information_level": "fixture_only",
+          "available_information": [
+            "rencontre",
+            "date_heure",
+            "competition",
+            "lieu",
+            "source"
+          ],
+          "analysis_status": "waiting_for_verified_data",
+          "kickoff_utc": "2026-12-26T13:00:00.000Z",
+          "kickoff_local": "14:00",
           "day_key": "2026-12-26"
         },
         {
@@ -935,14 +967,15 @@
           "away_flag": "🇩🇿",
           "competition": "Algerian Ligue 1",
           "status": "upcoming",
-          "venue": "Stade Nelson Mandela, Baraki",
-          "source": "MediaFootDZ",
-          "source_url": "https://mediafootdz.dz/ligue-1-mobilis-usma-mca-le-derby-algerois-officiellement-fixe-voici-le-programme-complet-des-matchs-en-retard/",
+          "venue": "Stade 5 Juillet 1962",
+          "source": "TheSportsDB",
+          "source_url": "https://www.thesportsdb.com/",
           "source_confirmation_level": "multi_source",
-          "independent_source_count": 2,
+          "independent_source_count": 3,
           "source_domains": [
             "mediafootdz.dz",
-            "algerie-foot.com"
+            "algerie-foot.com",
+            "thesportsdb.com"
           ],
           "information_level": "enriched",
           "available_information": [
@@ -15484,134 +15517,6 @@
           "day_key": "2027-01-02"
         },
         {
-          "id": "espn-401876363",
-          "sport": "football",
-          "home": "AS Monaco",
-          "away": "Nice",
-          "home_country": "France",
-          "home_flag": "🇫🇷",
-          "away_country": "France",
-          "away_flag": "🇫🇷",
-          "competition": "French Ligue 1",
-          "status": "upcoming",
-          "venue": "Stade Louis II",
-          "source": "ESPN",
-          "source_url": "https://www.espn.com/soccer/scoreboard/_/league/fra.1",
-          "source_confirmation_level": "single_source",
-          "independent_source_count": 1,
-          "source_domains": [
-            "espn.com"
-          ],
-          "information_level": "fixture_only",
-          "available_information": [
-            "rencontre",
-            "date_heure",
-            "competition",
-            "lieu",
-            "source"
-          ],
-          "analysis_status": "waiting_for_verified_data",
-          "kickoff_utc": "2027-01-02T20:00:00.000Z",
-          "kickoff_local": "21:00",
-          "day_key": "2027-01-02"
-        },
-        {
-          "id": "espn-401876364",
-          "sport": "football",
-          "home": "Lorient",
-          "away": "AJ Auxerre",
-          "home_country": "France",
-          "home_flag": "🇫🇷",
-          "away_country": "France",
-          "away_flag": "🇫🇷",
-          "competition": "French Ligue 1",
-          "status": "upcoming",
-          "venue": "Stade du Moustoir - Yves Allainmat",
-          "source": "ESPN",
-          "source_url": "https://www.espn.com/soccer/scoreboard/_/league/fra.1",
-          "source_confirmation_level": "single_source",
-          "independent_source_count": 1,
-          "source_domains": [
-            "espn.com"
-          ],
-          "information_level": "fixture_only",
-          "available_information": [
-            "rencontre",
-            "date_heure",
-            "competition",
-            "lieu",
-            "source"
-          ],
-          "analysis_status": "waiting_for_verified_data",
-          "kickoff_utc": "2027-01-02T20:00:00.000Z",
-          "kickoff_local": "21:00",
-          "day_key": "2027-01-02"
-        },
-        {
-          "id": "espn-401876361",
-          "sport": "football",
-          "home": "Toulouse",
-          "away": "Angers",
-          "home_country": "France",
-          "home_flag": "🇫🇷",
-          "away_country": "France",
-          "away_flag": "🇫🇷",
-          "competition": "French Ligue 1",
-          "status": "upcoming",
-          "venue": "Stadium Municipal de Toulouse",
-          "source": "ESPN",
-          "source_url": "https://www.espn.com/soccer/scoreboard/_/league/fra.1",
-          "source_confirmation_level": "single_source",
-          "independent_source_count": 1,
-          "source_domains": [
-            "espn.com"
-          ],
-          "information_level": "fixture_only",
-          "available_information": [
-            "rencontre",
-            "date_heure",
-            "competition",
-            "lieu",
-            "source"
-          ],
-          "analysis_status": "waiting_for_verified_data",
-          "kickoff_utc": "2027-01-02T20:00:00.000Z",
-          "kickoff_local": "21:00",
-          "day_key": "2027-01-02"
-        },
-        {
-          "id": "espn-401876360",
-          "sport": "football",
-          "home": "Troyes",
-          "away": "Stade Rennais",
-          "home_country": "France",
-          "home_flag": "🇫🇷",
-          "away_country": "France",
-          "away_flag": "🇫🇷",
-          "competition": "French Ligue 1",
-          "status": "upcoming",
-          "venue": "Stade de l'Aube",
-          "source": "ESPN",
-          "source_url": "https://www.espn.com/soccer/scoreboard/_/league/fra.1",
-          "source_confirmation_level": "single_source",
-          "independent_source_count": 1,
-          "source_domains": [
-            "espn.com"
-          ],
-          "information_level": "fixture_only",
-          "available_information": [
-            "rencontre",
-            "date_heure",
-            "competition",
-            "lieu",
-            "source"
-          ],
-          "analysis_status": "waiting_for_verified_data",
-          "kickoff_utc": "2027-01-02T20:00:00.000Z",
-          "kickoff_local": "21:00",
-          "day_key": "2027-01-02"
-        },
-        {
           "id": "espn-basketball-401925668",
           "sport": "basketball",
           "home": "Alabama State Hornets",
@@ -15785,6 +15690,134 @@
           "venue": "McGuirk Arena",
           "source": "ESPN",
           "source_url": "https://www.espn.com/basketball/scoreboard/_/league/mens-college-basketball",
+          "source_confirmation_level": "single_source",
+          "independent_source_count": 1,
+          "source_domains": [
+            "espn.com"
+          ],
+          "information_level": "fixture_only",
+          "available_information": [
+            "rencontre",
+            "date_heure",
+            "competition",
+            "lieu",
+            "source"
+          ],
+          "analysis_status": "waiting_for_verified_data",
+          "kickoff_utc": "2027-01-02T20:00:00.000Z",
+          "kickoff_local": "21:00",
+          "day_key": "2027-01-02"
+        },
+        {
+          "id": "espn-401876363",
+          "sport": "football",
+          "home": "AS Monaco",
+          "away": "Nice",
+          "home_country": "France",
+          "home_flag": "🇫🇷",
+          "away_country": "France",
+          "away_flag": "🇫🇷",
+          "competition": "French Ligue 1",
+          "status": "upcoming",
+          "venue": "Stade Louis II",
+          "source": "ESPN",
+          "source_url": "https://www.espn.com/soccer/scoreboard/_/league/fra.1",
+          "source_confirmation_level": "single_source",
+          "independent_source_count": 1,
+          "source_domains": [
+            "espn.com"
+          ],
+          "information_level": "fixture_only",
+          "available_information": [
+            "rencontre",
+            "date_heure",
+            "competition",
+            "lieu",
+            "source"
+          ],
+          "analysis_status": "waiting_for_verified_data",
+          "kickoff_utc": "2027-01-02T20:00:00.000Z",
+          "kickoff_local": "21:00",
+          "day_key": "2027-01-02"
+        },
+        {
+          "id": "espn-401876364",
+          "sport": "football",
+          "home": "Lorient",
+          "away": "AJ Auxerre",
+          "home_country": "France",
+          "home_flag": "🇫🇷",
+          "away_country": "France",
+          "away_flag": "🇫🇷",
+          "competition": "French Ligue 1",
+          "status": "upcoming",
+          "venue": "Stade du Moustoir - Yves Allainmat",
+          "source": "ESPN",
+          "source_url": "https://www.espn.com/soccer/scoreboard/_/league/fra.1",
+          "source_confirmation_level": "single_source",
+          "independent_source_count": 1,
+          "source_domains": [
+            "espn.com"
+          ],
+          "information_level": "fixture_only",
+          "available_information": [
+            "rencontre",
+            "date_heure",
+            "competition",
+            "lieu",
+            "source"
+          ],
+          "analysis_status": "waiting_for_verified_data",
+          "kickoff_utc": "2027-01-02T20:00:00.000Z",
+          "kickoff_local": "21:00",
+          "day_key": "2027-01-02"
+        },
+        {
+          "id": "espn-401876361",
+          "sport": "football",
+          "home": "Toulouse",
+          "away": "Angers",
+          "home_country": "France",
+          "home_flag": "🇫🇷",
+          "away_country": "France",
+          "away_flag": "🇫🇷",
+          "competition": "French Ligue 1",
+          "status": "upcoming",
+          "venue": "Stadium Municipal de Toulouse",
+          "source": "ESPN",
+          "source_url": "https://www.espn.com/soccer/scoreboard/_/league/fra.1",
+          "source_confirmation_level": "single_source",
+          "independent_source_count": 1,
+          "source_domains": [
+            "espn.com"
+          ],
+          "information_level": "fixture_only",
+          "available_information": [
+            "rencontre",
+            "date_heure",
+            "competition",
+            "lieu",
+            "source"
+          ],
+          "analysis_status": "waiting_for_verified_data",
+          "kickoff_utc": "2027-01-02T20:00:00.000Z",
+          "kickoff_local": "21:00",
+          "day_key": "2027-01-02"
+        },
+        {
+          "id": "espn-401876360",
+          "sport": "football",
+          "home": "Troyes",
+          "away": "Stade Rennais",
+          "home_country": "France",
+          "home_flag": "🇫🇷",
+          "away_country": "France",
+          "away_flag": "🇫🇷",
+          "competition": "French Ligue 1",
+          "status": "upcoming",
+          "venue": "Stade de l'Aube",
+          "source": "ESPN",
+          "source_url": "https://www.espn.com/soccer/scoreboard/_/league/fra.1",
           "source_confirmation_level": "single_source",
           "independent_source_count": 1,
           "source_domains": [
@@ -19689,7 +19722,7 @@
     {
       "date": "2027-01-04",
       "title": "lundi 4 janvier 2027",
-      "match_count": 3,
+      "match_count": 5,
       "matches": [
         {
           "id": "espn-basketball-401921899",
@@ -19721,6 +19754,70 @@
           "analysis_status": "waiting_for_verified_data",
           "kickoff_utc": "2027-01-04T00:30:00.000Z",
           "kickoff_local": "01:30",
+          "day_key": "2027-01-04"
+        },
+        {
+          "id": "espn-basketball-401928394",
+          "sport": "basketball",
+          "home": "Texas Southern Tigers",
+          "away": "Grambling Tigers",
+          "home_country": "États-Unis",
+          "home_flag": "🇺🇸",
+          "away_country": "États-Unis",
+          "away_flag": "🇺🇸",
+          "competition": "NCAA Men's Basketball",
+          "status": "upcoming",
+          "venue": "H&PE Arena",
+          "source": "ESPN",
+          "source_url": "https://www.espn.com/basketball/scoreboard/_/league/mens-college-basketball",
+          "source_confirmation_level": "single_source",
+          "independent_source_count": 1,
+          "source_domains": [
+            "espn.com"
+          ],
+          "information_level": "fixture_only",
+          "available_information": [
+            "rencontre",
+            "date_heure",
+            "competition",
+            "lieu",
+            "source"
+          ],
+          "analysis_status": "waiting_for_verified_data",
+          "kickoff_utc": "2027-01-04T05:00:00.000Z",
+          "kickoff_local": "06:00",
+          "day_key": "2027-01-04"
+        },
+        {
+          "id": "espn-basketball-401919815",
+          "sport": "basketball",
+          "home": "New Haven Chargers",
+          "away": "Long Island University Sharks",
+          "home_country": "États-Unis",
+          "home_flag": "🇺🇸",
+          "away_country": "États-Unis",
+          "away_flag": "🇺🇸",
+          "competition": "NCAA Men's Basketball",
+          "status": "upcoming",
+          "venue": "Jeffery P. Hazell Athletics Center",
+          "source": "ESPN",
+          "source_url": "https://www.espn.com/basketball/scoreboard/_/league/mens-college-basketball",
+          "source_confirmation_level": "single_source",
+          "independent_source_count": 1,
+          "source_domains": [
+            "espn.com"
+          ],
+          "information_level": "fixture_only",
+          "available_information": [
+            "rencontre",
+            "date_heure",
+            "competition",
+            "lieu",
+            "source"
+          ],
+          "analysis_status": "waiting_for_verified_data",
+          "kickoff_utc": "2027-01-04T18:00:00.000Z",
+          "kickoff_local": "19:00",
           "day_key": "2027-01-04"
         },
         {
@@ -19792,8 +19889,520 @@
     {
       "date": "2027-01-05",
       "title": "mardi 5 janvier 2027",
-      "match_count": 9,
+      "match_count": 25,
       "matches": [
+        {
+          "id": "espn-basketball-401911410",
+          "sport": "basketball",
+          "home": "Princeton Tigers",
+          "away": "Pennsylvania Quakers",
+          "home_country": "États-Unis",
+          "home_flag": "🇺🇸",
+          "away_country": "États-Unis",
+          "away_flag": "🇺🇸",
+          "competition": "NCAA Men's Basketball",
+          "status": "upcoming",
+          "venue": "Jadwin Gymnasium",
+          "source": "ESPN",
+          "source_url": "https://www.espn.com/basketball/scoreboard/_/league/mens-college-basketball",
+          "source_confirmation_level": "single_source",
+          "independent_source_count": 1,
+          "source_domains": [
+            "espn.com"
+          ],
+          "information_level": "fixture_only",
+          "available_information": [
+            "rencontre",
+            "date_heure",
+            "competition",
+            "lieu",
+            "source"
+          ],
+          "analysis_status": "waiting_for_verified_data",
+          "kickoff_utc": "2027-01-04T23:00:00.000Z",
+          "kickoff_local": "00:00",
+          "day_key": "2027-01-05"
+        },
+        {
+          "id": "espn-basketball-401920244",
+          "sport": "basketball",
+          "home": "Dartmouth Big Green",
+          "away": "Harvard Crimson",
+          "home_country": "États-Unis",
+          "home_flag": "🇺🇸",
+          "away_country": "États-Unis",
+          "away_flag": "🇺🇸",
+          "competition": "NCAA Men's Basketball",
+          "status": "upcoming",
+          "venue": "Leede Arena",
+          "source": "ESPN",
+          "source_url": "https://www.espn.com/basketball/scoreboard/_/league/mens-college-basketball",
+          "source_confirmation_level": "single_source",
+          "independent_source_count": 1,
+          "source_domains": [
+            "espn.com"
+          ],
+          "information_level": "fixture_only",
+          "available_information": [
+            "rencontre",
+            "date_heure",
+            "competition",
+            "lieu",
+            "source"
+          ],
+          "analysis_status": "waiting_for_verified_data",
+          "kickoff_utc": "2027-01-04T23:30:00.000Z",
+          "kickoff_local": "00:30",
+          "day_key": "2027-01-05"
+        },
+        {
+          "id": "espn-basketball-401925669",
+          "sport": "basketball",
+          "home": "Alabama State Hornets",
+          "away": "Arkansas-Pine Bluff Golden Lions",
+          "home_country": "États-Unis",
+          "home_flag": "🇺🇸",
+          "away_country": "États-Unis",
+          "away_flag": "🇺🇸",
+          "competition": "NCAA Men's Basketball",
+          "status": "upcoming",
+          "venue": "Dunn-Oliver Acadome",
+          "source": "ESPN",
+          "source_url": "https://www.espn.com/basketball/scoreboard/_/league/mens-college-basketball",
+          "source_confirmation_level": "single_source",
+          "independent_source_count": 1,
+          "source_domains": [
+            "espn.com"
+          ],
+          "information_level": "fixture_only",
+          "available_information": [
+            "rencontre",
+            "date_heure",
+            "competition",
+            "lieu",
+            "source"
+          ],
+          "analysis_status": "waiting_for_verified_data",
+          "kickoff_utc": "2027-01-05T00:00:00.000Z",
+          "kickoff_local": "01:00",
+          "day_key": "2027-01-05"
+        },
+        {
+          "id": "espn-basketball-401924997",
+          "sport": "basketball",
+          "home": "Incarnate Word Cardinals",
+          "away": "UT Rio Grande Valley Vaqueros",
+          "home_country": "États-Unis",
+          "home_flag": "🇺🇸",
+          "away_country": "États-Unis",
+          "away_flag": "🇺🇸",
+          "competition": "NCAA Men's Basketball",
+          "status": "upcoming",
+          "venue": "McDermott Center",
+          "source": "ESPN",
+          "source_url": "https://www.espn.com/basketball/scoreboard/_/league/mens-college-basketball",
+          "source_confirmation_level": "single_source",
+          "independent_source_count": 1,
+          "source_domains": [
+            "espn.com"
+          ],
+          "information_level": "fixture_only",
+          "available_information": [
+            "rencontre",
+            "date_heure",
+            "competition",
+            "lieu",
+            "source"
+          ],
+          "analysis_status": "waiting_for_verified_data",
+          "kickoff_utc": "2027-01-05T00:00:00.000Z",
+          "kickoff_local": "01:00",
+          "day_key": "2027-01-05"
+        },
+        {
+          "id": "espn-basketball-401920825",
+          "sport": "basketball",
+          "home": "Lamar Cardinals",
+          "away": "SE Louisiana Lions",
+          "home_country": "États-Unis",
+          "home_flag": "🇺🇸",
+          "away_country": "États-Unis",
+          "away_flag": "🇺🇸",
+          "competition": "NCAA Men's Basketball",
+          "status": "upcoming",
+          "venue": "Montagne Center",
+          "source": "ESPN",
+          "source_url": "https://www.espn.com/basketball/scoreboard/_/league/mens-college-basketball",
+          "source_confirmation_level": "single_source",
+          "independent_source_count": 1,
+          "source_domains": [
+            "espn.com"
+          ],
+          "information_level": "fixture_only",
+          "available_information": [
+            "rencontre",
+            "date_heure",
+            "competition",
+            "lieu",
+            "source"
+          ],
+          "analysis_status": "waiting_for_verified_data",
+          "kickoff_utc": "2027-01-05T00:00:00.000Z",
+          "kickoff_local": "01:00",
+          "day_key": "2027-01-05"
+        },
+        {
+          "id": "espn-basketball-401919794",
+          "sport": "basketball",
+          "home": "Le Moyne Dolphins",
+          "away": "Mercyhurst Lakers",
+          "home_country": "États-Unis",
+          "home_flag": "🇺🇸",
+          "away_country": "États-Unis",
+          "away_flag": "🇺🇸",
+          "competition": "NCAA Men's Basketball",
+          "status": "upcoming",
+          "venue": "Ted Grant Court",
+          "source": "ESPN",
+          "source_url": "https://www.espn.com/basketball/scoreboard/_/league/mens-college-basketball",
+          "source_confirmation_level": "single_source",
+          "independent_source_count": 1,
+          "source_domains": [
+            "espn.com"
+          ],
+          "information_level": "fixture_only",
+          "available_information": [
+            "rencontre",
+            "date_heure",
+            "competition",
+            "lieu",
+            "source"
+          ],
+          "analysis_status": "waiting_for_verified_data",
+          "kickoff_utc": "2027-01-05T00:00:00.000Z",
+          "kickoff_local": "01:00",
+          "day_key": "2027-01-05"
+        },
+        {
+          "id": "espn-basketball-401919768",
+          "sport": "basketball",
+          "home": "Stonehill Skyhawks",
+          "away": "Fairleigh Dickinson Knights",
+          "home_country": "États-Unis",
+          "home_flag": "🇺🇸",
+          "away_country": "États-Unis",
+          "away_flag": "🇺🇸",
+          "competition": "NCAA Men's Basketball",
+          "status": "upcoming",
+          "venue": "Merkert Gymnasium",
+          "source": "ESPN",
+          "source_url": "https://www.espn.com/basketball/scoreboard/_/league/mens-college-basketball",
+          "source_confirmation_level": "single_source",
+          "independent_source_count": 1,
+          "source_domains": [
+            "espn.com"
+          ],
+          "information_level": "fixture_only",
+          "available_information": [
+            "rencontre",
+            "date_heure",
+            "competition",
+            "lieu",
+            "source"
+          ],
+          "analysis_status": "waiting_for_verified_data",
+          "kickoff_utc": "2027-01-05T00:00:00.000Z",
+          "kickoff_local": "01:00",
+          "day_key": "2027-01-05"
+        },
+        {
+          "id": "espn-basketball-401919597",
+          "sport": "basketball",
+          "home": "Central Connecticut Blue Devils",
+          "away": "Wagner Seahawks",
+          "home_country": "États-Unis",
+          "home_flag": "🇺🇸",
+          "away_country": "États-Unis",
+          "away_flag": "🇺🇸",
+          "competition": "NCAA Men's Basketball",
+          "status": "upcoming",
+          "venue": "Detrick Gymnasium",
+          "source": "ESPN",
+          "source_url": "https://www.espn.com/basketball/scoreboard/_/league/mens-college-basketball",
+          "source_confirmation_level": "single_source",
+          "independent_source_count": 1,
+          "source_domains": [
+            "espn.com"
+          ],
+          "information_level": "fixture_only",
+          "available_information": [
+            "rencontre",
+            "date_heure",
+            "competition",
+            "lieu",
+            "source"
+          ],
+          "analysis_status": "waiting_for_verified_data",
+          "kickoff_utc": "2027-01-05T00:00:00.000Z",
+          "kickoff_local": "01:00",
+          "day_key": "2027-01-05"
+        },
+        {
+          "id": "espn-basketball-401911319",
+          "sport": "basketball",
+          "home": "Yale Bulldogs",
+          "away": "Brown Bears",
+          "home_country": "États-Unis",
+          "home_flag": "🇺🇸",
+          "away_country": "États-Unis",
+          "away_flag": "🇺🇸",
+          "competition": "NCAA Men's Basketball",
+          "status": "upcoming",
+          "venue": "John J. Lee Amphitheater",
+          "source": "ESPN",
+          "source_url": "https://www.espn.com/basketball/scoreboard/_/league/mens-college-basketball",
+          "source_confirmation_level": "single_source",
+          "independent_source_count": 1,
+          "source_domains": [
+            "espn.com"
+          ],
+          "information_level": "fixture_only",
+          "available_information": [
+            "rencontre",
+            "date_heure",
+            "competition",
+            "lieu",
+            "source"
+          ],
+          "analysis_status": "waiting_for_verified_data",
+          "kickoff_utc": "2027-01-05T00:00:00.000Z",
+          "kickoff_local": "01:00",
+          "day_key": "2027-01-05"
+        },
+        {
+          "id": "espn-basketball-401925646",
+          "sport": "basketball",
+          "home": "Alabama A&M Bulldogs",
+          "away": "Mississippi Valley State Delta Devils",
+          "home_country": "États-Unis",
+          "home_flag": "🇺🇸",
+          "away_country": "États-Unis",
+          "away_flag": "🇺🇸",
+          "competition": "NCAA Men's Basketball",
+          "status": "upcoming",
+          "venue": "Event Center",
+          "source": "ESPN",
+          "source_url": "https://www.espn.com/basketball/scoreboard/_/league/mens-college-basketball",
+          "source_confirmation_level": "single_source",
+          "independent_source_count": 1,
+          "source_domains": [
+            "espn.com"
+          ],
+          "information_level": "fixture_only",
+          "available_information": [
+            "rencontre",
+            "date_heure",
+            "competition",
+            "lieu",
+            "source"
+          ],
+          "analysis_status": "waiting_for_verified_data",
+          "kickoff_utc": "2027-01-05T00:30:00.000Z",
+          "kickoff_local": "01:30",
+          "day_key": "2027-01-05"
+        },
+        {
+          "id": "espn-basketball-401925071",
+          "sport": "basketball",
+          "home": "Nicholls Colonels",
+          "away": "Northwestern State Demons",
+          "home_country": "États-Unis",
+          "home_flag": "🇺🇸",
+          "away_country": "États-Unis",
+          "away_flag": "🇺🇸",
+          "competition": "NCAA Men's Basketball",
+          "status": "upcoming",
+          "venue": "David R. Stopher Gymnasium",
+          "source": "ESPN",
+          "source_url": "https://www.espn.com/basketball/scoreboard/_/league/mens-college-basketball",
+          "source_confirmation_level": "single_source",
+          "independent_source_count": 1,
+          "source_domains": [
+            "espn.com"
+          ],
+          "information_level": "fixture_only",
+          "available_information": [
+            "rencontre",
+            "date_heure",
+            "competition",
+            "lieu",
+            "source"
+          ],
+          "analysis_status": "waiting_for_verified_data",
+          "kickoff_utc": "2027-01-05T00:30:00.000Z",
+          "kickoff_local": "01:30",
+          "day_key": "2027-01-05"
+        },
+        {
+          "id": "espn-basketball-401925036",
+          "sport": "basketball",
+          "home": "McNeese Cowboys",
+          "away": "Stephen F. Austin Lumberjacks",
+          "home_country": "États-Unis",
+          "home_flag": "🇺🇸",
+          "away_country": "États-Unis",
+          "away_flag": "🇺🇸",
+          "competition": "NCAA Men's Basketball",
+          "status": "upcoming",
+          "venue": "Townsley Law Arena",
+          "source": "ESPN",
+          "source_url": "https://www.espn.com/basketball/scoreboard/_/league/mens-college-basketball",
+          "source_confirmation_level": "single_source",
+          "independent_source_count": 1,
+          "source_domains": [
+            "espn.com"
+          ],
+          "information_level": "fixture_only",
+          "available_information": [
+            "rencontre",
+            "date_heure",
+            "competition",
+            "lieu",
+            "source"
+          ],
+          "analysis_status": "waiting_for_verified_data",
+          "kickoff_utc": "2027-01-05T00:30:00.000Z",
+          "kickoff_local": "01:30",
+          "day_key": "2027-01-05"
+        },
+        {
+          "id": "espn-basketball-401922531",
+          "sport": "basketball",
+          "home": "Bradley Braves",
+          "away": "Murray State Racers",
+          "home_country": "États-Unis",
+          "home_flag": "🇺🇸",
+          "away_country": "États-Unis",
+          "away_flag": "🇺🇸",
+          "competition": "NCAA Men's Basketball",
+          "status": "upcoming",
+          "venue": "Carver Arena",
+          "source": "ESPN",
+          "source_url": "https://www.espn.com/basketball/scoreboard/_/league/mens-college-basketball",
+          "source_confirmation_level": "single_source",
+          "independent_source_count": 1,
+          "source_domains": [
+            "espn.com"
+          ],
+          "information_level": "fixture_only",
+          "available_information": [
+            "rencontre",
+            "date_heure",
+            "competition",
+            "lieu",
+            "source"
+          ],
+          "analysis_status": "waiting_for_verified_data",
+          "kickoff_utc": "2027-01-05T00:30:00.000Z",
+          "kickoff_local": "01:30",
+          "day_key": "2027-01-05"
+        },
+        {
+          "id": "espn-basketball-401920989",
+          "sport": "basketball",
+          "home": "East Texas A&M Lions",
+          "away": "LSU New Orleans Privateers",
+          "home_country": "États-Unis",
+          "home_flag": "🇺🇸",
+          "away_country": "États-Unis",
+          "away_flag": "🇺🇸",
+          "competition": "NCAA Men's Basketball",
+          "status": "upcoming",
+          "venue": "The Field House",
+          "source": "ESPN",
+          "source_url": "https://www.espn.com/basketball/scoreboard/_/league/mens-college-basketball",
+          "source_confirmation_level": "single_source",
+          "independent_source_count": 1,
+          "source_domains": [
+            "espn.com"
+          ],
+          "information_level": "fixture_only",
+          "available_information": [
+            "rencontre",
+            "date_heure",
+            "competition",
+            "lieu",
+            "source"
+          ],
+          "analysis_status": "waiting_for_verified_data",
+          "kickoff_utc": "2027-01-05T00:30:00.000Z",
+          "kickoff_local": "01:30",
+          "day_key": "2027-01-05"
+        },
+        {
+          "id": "espn-basketball-401926123",
+          "sport": "basketball",
+          "home": "Prairie View A&M Panthers",
+          "away": "Southern Jaguars",
+          "home_country": "États-Unis",
+          "home_flag": "🇺🇸",
+          "away_country": "États-Unis",
+          "away_flag": "🇺🇸",
+          "competition": "NCAA Men's Basketball",
+          "status": "upcoming",
+          "venue": "William J. Nicks Building",
+          "source": "ESPN",
+          "source_url": "https://www.espn.com/basketball/scoreboard/_/league/mens-college-basketball",
+          "source_confirmation_level": "single_source",
+          "independent_source_count": 1,
+          "source_domains": [
+            "espn.com"
+          ],
+          "information_level": "fixture_only",
+          "available_information": [
+            "rencontre",
+            "date_heure",
+            "competition",
+            "lieu",
+            "source"
+          ],
+          "analysis_status": "waiting_for_verified_data",
+          "kickoff_utc": "2027-01-05T01:00:00.000Z",
+          "kickoff_local": "02:00",
+          "day_key": "2027-01-05"
+        },
+        {
+          "id": "espn-basketball-401924960",
+          "sport": "basketball",
+          "home": "Texas A&M-Corpus Christi Islanders",
+          "away": "Houston Christian Huskies",
+          "home_country": "États-Unis",
+          "home_flag": "🇺🇸",
+          "away_country": "États-Unis",
+          "away_flag": "🇺🇸",
+          "competition": "NCAA Men's Basketball",
+          "status": "upcoming",
+          "venue": "Hilliard Center",
+          "source": "ESPN",
+          "source_url": "https://www.espn.com/basketball/scoreboard/_/league/mens-college-basketball",
+          "source_confirmation_level": "single_source",
+          "independent_source_count": 1,
+          "source_domains": [
+            "espn.com"
+          ],
+          "information_level": "fixture_only",
+          "available_information": [
+            "rencontre",
+            "date_heure",
+            "competition",
+            "lieu",
+            "source"
+          ],
+          "analysis_status": "waiting_for_verified_data",
+          "kickoff_utc": "2027-01-05T01:00:00.000Z",
+          "kickoff_local": "02:00",
+          "day_key": "2027-01-05"
+        },
         {
           "id": "espn-401875126",
           "sport": "football",
@@ -27487,38 +28096,6 @@
           "day_key": "2027-01-17"
         },
         {
-          "id": "espn-401874818",
-          "sport": "football",
-          "home": "Sassuolo",
-          "away": "Monza",
-          "home_country": "Italie",
-          "home_flag": "🇮🇹",
-          "away_country": "Italie",
-          "away_flag": "🇮🇹",
-          "competition": "Italian Serie A",
-          "status": "upcoming",
-          "venue": "Mapei Stadium",
-          "source": "ESPN",
-          "source_url": "https://www.espn.com/soccer/scoreboard/_/league/ita.1",
-          "source_confirmation_level": "single_source",
-          "independent_source_count": 1,
-          "source_domains": [
-            "espn.com"
-          ],
-          "information_level": "fixture_only",
-          "available_information": [
-            "rencontre",
-            "date_heure",
-            "competition",
-            "lieu",
-            "source"
-          ],
-          "analysis_status": "waiting_for_verified_data",
-          "kickoff_utc": "2027-01-17T14:00:00.000Z",
-          "kickoff_local": "15:00",
-          "day_key": "2027-01-17"
-        },
-        {
           "id": "espn-401876352",
           "sport": "football",
           "home": "Paris FC",
@@ -27569,6 +28146,38 @@
           "source_domains": [
             "espn.com",
             "api.openligadb.de"
+          ],
+          "information_level": "fixture_only",
+          "available_information": [
+            "rencontre",
+            "date_heure",
+            "competition",
+            "lieu",
+            "source"
+          ],
+          "analysis_status": "waiting_for_verified_data",
+          "kickoff_utc": "2027-01-17T14:00:00.000Z",
+          "kickoff_local": "15:00",
+          "day_key": "2027-01-17"
+        },
+        {
+          "id": "espn-401874818",
+          "sport": "football",
+          "home": "Sassuolo",
+          "away": "Monza",
+          "home_country": "Italie",
+          "home_flag": "🇮🇹",
+          "away_country": "Italie",
+          "away_flag": "🇮🇹",
+          "competition": "Italian Serie A",
+          "status": "upcoming",
+          "venue": "Mapei Stadium",
+          "source": "ESPN",
+          "source_url": "https://www.espn.com/soccer/scoreboard/_/league/ita.1",
+          "source_confirmation_level": "single_source",
+          "independent_source_count": 1,
+          "source_domains": [
+            "espn.com"
           ],
           "information_level": "fixture_only",
           "available_information": [
@@ -28188,19 +28797,19 @@
           "day_key": "2027-01-17"
         },
         {
-          "id": "espn-401875059",
+          "id": "espn-401876356",
           "sport": "football",
-          "home": "Juventus",
-          "away": "Genoa",
-          "home_country": "Italie",
-          "home_flag": "🇮🇹",
-          "away_country": "Italie",
-          "away_flag": "🇮🇹",
-          "competition": "Italian Serie A",
+          "home": "Lyon",
+          "away": "Lorient",
+          "home_country": "France",
+          "home_flag": "🇫🇷",
+          "away_country": "France",
+          "away_flag": "🇫🇷",
+          "competition": "French Ligue 1",
           "status": "upcoming",
-          "venue": "Allianz Stadium",
+          "venue": "Groupama Stadium",
           "source": "ESPN",
-          "source_url": "https://www.espn.com/soccer/scoreboard/_/league/ita.1",
+          "source_url": "https://www.espn.com/soccer/scoreboard/_/league/fra.1",
           "source_confirmation_level": "single_source",
           "independent_source_count": 1,
           "source_domains": [
@@ -28220,19 +28829,19 @@
           "day_key": "2027-01-17"
         },
         {
-          "id": "espn-401876356",
+          "id": "espn-401875059",
           "sport": "football",
-          "home": "Lyon",
-          "away": "Lorient",
-          "home_country": "France",
-          "home_flag": "🇫🇷",
-          "away_country": "France",
-          "away_flag": "🇫🇷",
-          "competition": "French Ligue 1",
+          "home": "Juventus",
+          "away": "Genoa",
+          "home_country": "Italie",
+          "home_flag": "🇮🇹",
+          "away_country": "Italie",
+          "away_flag": "🇮🇹",
+          "competition": "Italian Serie A",
           "status": "upcoming",
-          "venue": "Groupama Stadium",
+          "venue": "Allianz Stadium",
           "source": "ESPN",
-          "source_url": "https://www.espn.com/soccer/scoreboard/_/league/fra.1",
+          "source_url": "https://www.espn.com/soccer/scoreboard/_/league/ita.1",
           "source_confirmation_level": "single_source",
           "independent_source_count": 1,
           "source_domains": [
@@ -29508,38 +30117,6 @@
           "day_key": "2027-01-21"
         },
         {
-          "id": "2594852",
-          "sport": "football",
-          "home": "Lillestrøm",
-          "away": "Bournemouth",
-          "home_country": "Norvège",
-          "home_flag": "🇳🇴",
-          "away_country": "Angleterre",
-          "away_flag": "🏴󠁧󠁢󠁥󠁮󠁧󠁿",
-          "competition": "UEFA Europa League",
-          "status": "upcoming",
-          "venue": "Åråsen Stadion",
-          "source": "TheSportsDB",
-          "source_url": "https://www.thesportsdb.com/",
-          "source_confirmation_level": "single_source",
-          "independent_source_count": 1,
-          "source_domains": [
-            "thesportsdb.com"
-          ],
-          "information_level": "fixture_only",
-          "available_information": [
-            "rencontre",
-            "date_heure",
-            "competition",
-            "lieu",
-            "source"
-          ],
-          "analysis_status": "waiting_for_verified_data",
-          "kickoff_utc": "2027-01-21T17:45:00.000Z",
-          "kickoff_local": "18:45",
-          "day_key": "2027-01-21"
-        },
-        {
           "id": "openligadb-87757",
           "sport": "football",
           "home": "Olympiakos Piräus",
@@ -29811,6 +30388,38 @@
             "rencontre",
             "date_heure",
             "competition",
+            "source"
+          ],
+          "analysis_status": "waiting_for_verified_data",
+          "kickoff_utc": "2027-01-21T17:45:00.000Z",
+          "kickoff_local": "18:45",
+          "day_key": "2027-01-21"
+        },
+        {
+          "id": "2594852",
+          "sport": "football",
+          "home": "Lillestrøm",
+          "away": "Bournemouth",
+          "home_country": "Norvège",
+          "home_flag": "🇳🇴",
+          "away_country": "Angleterre",
+          "away_flag": "🏴󠁧󠁢󠁥󠁮󠁧󠁿",
+          "competition": "UEFA Europa League",
+          "status": "upcoming",
+          "venue": "Åråsen Stadion",
+          "source": "TheSportsDB",
+          "source_url": "https://www.thesportsdb.com/",
+          "source_confirmation_level": "single_source",
+          "independent_source_count": 1,
+          "source_domains": [
+            "thesportsdb.com"
+          ],
+          "information_level": "fixture_only",
+          "available_information": [
+            "rencontre",
+            "date_heure",
+            "competition",
+            "lieu",
             "source"
           ],
           "analysis_status": "waiting_for_verified_data",
@@ -30169,19 +30778,19 @@
           "day_key": "2027-01-22"
         },
         {
-          "id": "espn-401888095",
+          "id": "espn-401900433",
           "sport": "football",
-          "home": "Trabzonspor",
-          "away": "Kasimpasa",
-          "home_country": "Turquie",
-          "home_flag": "🇹🇷",
-          "away_country": "Turquie",
-          "away_flag": "🇹🇷",
-          "competition": "Turkish Süper Lig",
+          "home": "Al Ahli",
+          "away": "Al Hilal",
+          "home_country": "Arabie saoudite",
+          "home_flag": "🇸🇦",
+          "away_country": "Arabie saoudite",
+          "away_flag": "🇸🇦",
+          "competition": "Saudi Pro League",
           "status": "upcoming",
-          "venue": "Papara Park",
+          "venue": "King Abdullah Sports City",
           "source": "ESPN",
-          "source_url": "https://www.espn.com/soccer/scoreboard/_/league/tur.1",
+          "source_url": "https://www.espn.com/soccer/scoreboard/_/league/ksa.1",
           "source_confirmation_level": "single_source",
           "independent_source_count": 1,
           "source_domains": [
@@ -30201,19 +30810,19 @@
           "day_key": "2027-01-22"
         },
         {
-          "id": "espn-401900433",
+          "id": "espn-401888095",
           "sport": "football",
-          "home": "Al Ahli",
-          "away": "Al Hilal",
-          "home_country": "Arabie saoudite",
-          "home_flag": "🇸🇦",
-          "away_country": "Arabie saoudite",
-          "away_flag": "🇸🇦",
-          "competition": "Saudi Pro League",
+          "home": "Trabzonspor",
+          "away": "Kasimpasa",
+          "home_country": "Turquie",
+          "home_flag": "🇹🇷",
+          "away_country": "Turquie",
+          "away_flag": "🇹🇷",
+          "competition": "Turkish Süper Lig",
           "status": "upcoming",
-          "venue": "King Abdullah Sports City",
+          "venue": "Papara Park",
           "source": "ESPN",
-          "source_url": "https://www.espn.com/soccer/scoreboard/_/league/ksa.1",
+          "source_url": "https://www.espn.com/soccer/scoreboard/_/league/tur.1",
           "source_confirmation_level": "single_source",
           "independent_source_count": 1,
           "source_domains": [
@@ -30811,38 +31420,6 @@
           "day_key": "2027-01-23"
         },
         {
-          "id": "espn-401888358",
-          "sport": "football",
-          "home": "Çorum FK",
-          "away": "Galatasaray",
-          "home_country": "Turquie",
-          "home_flag": "🇹🇷",
-          "away_country": "Turquie",
-          "away_flag": "🇹🇷",
-          "competition": "Turkish Süper Lig",
-          "status": "upcoming",
-          "venue": "Çorum Sehir Stadyumu",
-          "source": "ESPN",
-          "source_url": "https://www.espn.com/soccer/scoreboard/_/league/tur.1",
-          "source_confirmation_level": "single_source",
-          "independent_source_count": 1,
-          "source_domains": [
-            "espn.com"
-          ],
-          "information_level": "fixture_only",
-          "available_information": [
-            "rencontre",
-            "date_heure",
-            "competition",
-            "lieu",
-            "source"
-          ],
-          "analysis_status": "waiting_for_verified_data",
-          "kickoff_utc": "2027-01-23T13:00:00.000Z",
-          "kickoff_local": "14:00",
-          "day_key": "2027-01-23"
-        },
-        {
           "id": "openligadb-85816",
           "sport": "football",
           "home": "TSG 1899 Hoffenheim Frauen",
@@ -31021,6 +31598,38 @@
             "rencontre",
             "date_heure",
             "competition",
+            "source"
+          ],
+          "analysis_status": "waiting_for_verified_data",
+          "kickoff_utc": "2027-01-23T13:00:00.000Z",
+          "kickoff_local": "14:00",
+          "day_key": "2027-01-23"
+        },
+        {
+          "id": "espn-401888358",
+          "sport": "football",
+          "home": "Çorum FK",
+          "away": "Galatasaray",
+          "home_country": "Turquie",
+          "home_flag": "🇹🇷",
+          "away_country": "Turquie",
+          "away_flag": "🇹🇷",
+          "competition": "Turkish Süper Lig",
+          "status": "upcoming",
+          "venue": "Çorum Sehir Stadyumu",
+          "source": "ESPN",
+          "source_url": "https://www.espn.com/soccer/scoreboard/_/league/tur.1",
+          "source_confirmation_level": "single_source",
+          "independent_source_count": 1,
+          "source_domains": [
+            "espn.com"
+          ],
+          "information_level": "fixture_only",
+          "available_information": [
+            "rencontre",
+            "date_heure",
+            "competition",
+            "lieu",
             "source"
           ],
           "analysis_status": "waiting_for_verified_data",
@@ -34716,38 +35325,6 @@
           "day_key": "2027-01-27"
         },
         {
-          "id": "espn-401880559",
-          "sport": "football",
-          "home": "Swansea City",
-          "away": "Portsmouth",
-          "home_country": "Angleterre",
-          "home_flag": "🏴󠁧󠁢󠁥󠁮󠁧󠁿",
-          "away_country": "Angleterre",
-          "away_flag": "🏴󠁧󠁢󠁥󠁮󠁧󠁿",
-          "competition": "English Championship",
-          "status": "upcoming",
-          "venue": "Swansea.com Stadium",
-          "source": "ESPN",
-          "source_url": "https://www.espn.com/soccer/scoreboard/_/league/eng.2",
-          "source_confirmation_level": "single_source",
-          "independent_source_count": 1,
-          "source_domains": [
-            "espn.com"
-          ],
-          "information_level": "fixture_only",
-          "available_information": [
-            "rencontre",
-            "date_heure",
-            "competition",
-            "lieu",
-            "source"
-          ],
-          "analysis_status": "waiting_for_verified_data",
-          "kickoff_utc": "2027-01-27T20:00:00.000Z",
-          "kickoff_local": "21:00",
-          "day_key": "2027-01-27"
-        },
-        {
           "id": "openligadb-87514",
           "sport": "football",
           "home": "Shakhtar Donetsk",
@@ -35298,6 +35875,38 @@
             "rencontre",
             "date_heure",
             "competition",
+            "source"
+          ],
+          "analysis_status": "waiting_for_verified_data",
+          "kickoff_utc": "2027-01-27T20:00:00.000Z",
+          "kickoff_local": "21:00",
+          "day_key": "2027-01-27"
+        },
+        {
+          "id": "espn-401880559",
+          "sport": "football",
+          "home": "Swansea City",
+          "away": "Portsmouth",
+          "home_country": "Angleterre",
+          "home_flag": "🏴󠁧󠁢󠁥󠁮󠁧󠁿",
+          "away_country": "Angleterre",
+          "away_flag": "🏴󠁧󠁢󠁥󠁮󠁧󠁿",
+          "competition": "English Championship",
+          "status": "upcoming",
+          "venue": "Swansea.com Stadium",
+          "source": "ESPN",
+          "source_url": "https://www.espn.com/soccer/scoreboard/_/league/eng.2",
+          "source_confirmation_level": "single_source",
+          "independent_source_count": 1,
+          "source_domains": [
+            "espn.com"
+          ],
+          "information_level": "fixture_only",
+          "available_information": [
+            "rencontre",
+            "date_heure",
+            "competition",
+            "lieu",
             "source"
           ],
           "analysis_status": "waiting_for_verified_data",
@@ -36099,19 +36708,19 @@
           "day_key": "2027-01-29"
         },
         {
-          "id": "espn-401880554",
+          "id": "espn-401878272",
           "sport": "football",
-          "home": "Lincoln City",
-          "away": "Queens Park Rangers",
-          "home_country": "Angleterre",
-          "home_flag": "🏴󠁧󠁢󠁥󠁮󠁧󠁿",
-          "away_country": "Angleterre",
-          "away_flag": "🏴󠁧󠁢󠁥󠁮󠁧󠁿",
-          "competition": "English Championship",
+          "home": "Aberdeen",
+          "away": "Rangers",
+          "home_country": "Écosse",
+          "home_flag": "🏴󠁧󠁢󠁳󠁣󠁴󠁿",
+          "away_country": "Écosse",
+          "away_flag": "🏴󠁧󠁢󠁳󠁣󠁴󠁿",
+          "competition": "Scottish Premiership",
           "status": "upcoming",
-          "venue": "LNER Stadium",
+          "venue": "Pittodrie Stadium",
           "source": "ESPN",
-          "source_url": "https://www.espn.com/soccer/scoreboard/_/league/eng.2",
+          "source_url": "https://www.espn.com/soccer/scoreboard/_/league/sco.1",
           "source_confirmation_level": "single_source",
           "independent_source_count": 1,
           "source_domains": [
@@ -36131,19 +36740,19 @@
           "day_key": "2027-01-29"
         },
         {
-          "id": "espn-401878272",
+          "id": "espn-401880554",
           "sport": "football",
-          "home": "Aberdeen",
-          "away": "Rangers",
-          "home_country": "Écosse",
-          "home_flag": "🏴󠁧󠁢󠁳󠁣󠁴󠁿",
-          "away_country": "Écosse",
-          "away_flag": "🏴󠁧󠁢󠁳󠁣󠁴󠁿",
-          "competition": "Scottish Premiership",
+          "home": "Lincoln City",
+          "away": "Queens Park Rangers",
+          "home_country": "Angleterre",
+          "home_flag": "🏴󠁧󠁢󠁥󠁮󠁧󠁿",
+          "away_country": "Angleterre",
+          "away_flag": "🏴󠁧󠁢󠁥󠁮󠁧󠁿",
+          "competition": "English Championship",
           "status": "upcoming",
-          "venue": "Pittodrie Stadium",
+          "venue": "LNER Stadium",
           "source": "ESPN",
-          "source_url": "https://www.espn.com/soccer/scoreboard/_/league/sco.1",
+          "source_url": "https://www.espn.com/soccer/scoreboard/_/league/eng.2",
           "source_confirmation_level": "single_source",
           "independent_source_count": 1,
           "source_domains": [
@@ -38135,6 +38744,37 @@
           "day_key": "2027-01-31"
         },
         {
+          "id": "openligadb-89002",
+          "sport": "football",
+          "home": "SC Heerenveen",
+          "away": "AFC Ajax",
+          "home_country": "Pays-Bas",
+          "home_flag": "🇳🇱",
+          "away_country": "Pays-Bas",
+          "away_flag": "🇳🇱",
+          "competition": "Eredivisie 2026/2027",
+          "status": "upcoming",
+          "venue": null,
+          "source": "OpenLigaDB",
+          "source_url": "https://api.openligadb.de/getmatchdata/ere/2026",
+          "source_confirmation_level": "single_source",
+          "independent_source_count": 1,
+          "source_domains": [
+            "api.openligadb.de"
+          ],
+          "information_level": "fixture_only",
+          "available_information": [
+            "rencontre",
+            "date_heure",
+            "competition",
+            "source"
+          ],
+          "analysis_status": "waiting_for_verified_data",
+          "kickoff_utc": "2027-01-31T11:15:00.000Z",
+          "kickoff_local": "12:15",
+          "day_key": "2027-01-31"
+        },
+        {
           "id": "espn-401875660",
           "sport": "football",
           "home": "Heerenveen",
@@ -38159,37 +38799,6 @@
             "date_heure",
             "competition",
             "lieu",
-            "source"
-          ],
-          "analysis_status": "waiting_for_verified_data",
-          "kickoff_utc": "2027-01-31T11:15:00.000Z",
-          "kickoff_local": "12:15",
-          "day_key": "2027-01-31"
-        },
-        {
-          "id": "openligadb-89002",
-          "sport": "football",
-          "home": "SC Heerenveen",
-          "away": "AFC Ajax",
-          "home_country": "Pays-Bas",
-          "home_flag": "🇳🇱",
-          "away_country": "Pays-Bas",
-          "away_flag": "🇳🇱",
-          "competition": "Eredivisie 2026/2027",
-          "status": "upcoming",
-          "venue": null,
-          "source": "OpenLigaDB",
-          "source_url": "https://api.openligadb.de/getmatchdata/ere/2026",
-          "source_confirmation_level": "single_source",
-          "independent_source_count": 1,
-          "source_domains": [
-            "api.openligadb.de"
-          ],
-          "information_level": "fixture_only",
-          "available_information": [
-            "rencontre",
-            "date_heure",
-            "competition",
             "source"
           ],
           "analysis_status": "waiting_for_verified_data",
@@ -38325,6 +38934,37 @@
           "day_key": "2027-01-31"
         },
         {
+          "id": "openligadb-89004",
+          "sport": "football",
+          "home": "FC Twente Enschede",
+          "away": "SC Cambuur",
+          "home_country": "Pays-Bas",
+          "home_flag": "🇳🇱",
+          "away_country": "Pays-Bas",
+          "away_flag": "🇳🇱",
+          "competition": "Eredivisie 2026/2027",
+          "status": "upcoming",
+          "venue": null,
+          "source": "OpenLigaDB",
+          "source_url": "https://api.openligadb.de/getmatchdata/ere/2026",
+          "source_confirmation_level": "single_source",
+          "independent_source_count": 1,
+          "source_domains": [
+            "api.openligadb.de"
+          ],
+          "information_level": "fixture_only",
+          "available_information": [
+            "rencontre",
+            "date_heure",
+            "competition",
+            "source"
+          ],
+          "analysis_status": "waiting_for_verified_data",
+          "kickoff_utc": "2027-01-31T13:30:00.000Z",
+          "kickoff_local": "14:30",
+          "day_key": "2027-01-31"
+        },
+        {
           "id": "espn-401875665",
           "sport": "football",
           "home": "AZ Alkmaar",
@@ -38382,37 +39022,6 @@
             "date_heure",
             "competition",
             "lieu",
-            "source"
-          ],
-          "analysis_status": "waiting_for_verified_data",
-          "kickoff_utc": "2027-01-31T13:30:00.000Z",
-          "kickoff_local": "14:30",
-          "day_key": "2027-01-31"
-        },
-        {
-          "id": "openligadb-89004",
-          "sport": "football",
-          "home": "FC Twente Enschede",
-          "away": "SC Cambuur",
-          "home_country": "Pays-Bas",
-          "home_flag": "🇳🇱",
-          "away_country": "Pays-Bas",
-          "away_flag": "🇳🇱",
-          "competition": "Eredivisie 2026/2027",
-          "status": "upcoming",
-          "venue": null,
-          "source": "OpenLigaDB",
-          "source_url": "https://api.openligadb.de/getmatchdata/ere/2026",
-          "source_confirmation_level": "single_source",
-          "independent_source_count": 1,
-          "source_domains": [
-            "api.openligadb.de"
-          ],
-          "information_level": "fixture_only",
-          "available_information": [
-            "rencontre",
-            "date_heure",
-            "competition",
             "source"
           ],
           "analysis_status": "waiting_for_verified_data",
@@ -39780,38 +40389,6 @@
           "day_key": "2027-02-05"
         },
         {
-          "id": "espn-401875529",
-          "sport": "football",
-          "home": "ADO Den Haag",
-          "away": "Excelsior",
-          "home_country": "Pays-Bas",
-          "home_flag": "🇳🇱",
-          "away_country": "Pays-Bas",
-          "away_flag": "🇳🇱",
-          "competition": "Dutch Eredivisie",
-          "status": "upcoming",
-          "venue": "ADO Den Haag Stadium",
-          "source": "ESPN",
-          "source_url": "https://www.espn.com/soccer/scoreboard/_/league/ned.1",
-          "source_confirmation_level": "single_source",
-          "independent_source_count": 1,
-          "source_domains": [
-            "espn.com"
-          ],
-          "information_level": "fixture_only",
-          "available_information": [
-            "rencontre",
-            "date_heure",
-            "competition",
-            "lieu",
-            "source"
-          ],
-          "analysis_status": "waiting_for_verified_data",
-          "kickoff_utc": "2027-02-05T20:00:00.000Z",
-          "kickoff_local": "21:00",
-          "day_key": "2027-02-05"
-        },
-        {
           "id": "openligadb-89317",
           "sport": "football",
           "home": "ADO Den Haag",
@@ -39860,6 +40437,38 @@
           "independent_source_count": 2,
           "source_domains": [
             "api.openligadb.de",
+            "espn.com"
+          ],
+          "information_level": "fixture_only",
+          "available_information": [
+            "rencontre",
+            "date_heure",
+            "competition",
+            "lieu",
+            "source"
+          ],
+          "analysis_status": "waiting_for_verified_data",
+          "kickoff_utc": "2027-02-05T20:00:00.000Z",
+          "kickoff_local": "21:00",
+          "day_key": "2027-02-05"
+        },
+        {
+          "id": "espn-401875529",
+          "sport": "football",
+          "home": "ADO Den Haag",
+          "away": "Excelsior",
+          "home_country": "Pays-Bas",
+          "home_flag": "🇳🇱",
+          "away_country": "Pays-Bas",
+          "away_flag": "🇳🇱",
+          "competition": "Dutch Eredivisie",
+          "status": "upcoming",
+          "venue": "ADO Den Haag Stadium",
+          "source": "ESPN",
+          "source_url": "https://www.espn.com/soccer/scoreboard/_/league/ned.1",
+          "source_confirmation_level": "single_source",
+          "independent_source_count": 1,
+          "source_domains": [
             "espn.com"
           ],
           "information_level": "fixture_only",
@@ -41922,10 +42531,10 @@
     {
       "date": "2027-02-09",
       "title": "mardi 9 février 2027",
-      "match_count": 5,
+      "match_count": 6,
       "matches": [
         {
-          "id": "openligadb-86770",
+          "id": "espn-401879146",
           "sport": "football",
           "home": "Aston Villa",
           "away": "AFC Bournemouth",
@@ -41933,21 +42542,23 @@
           "home_flag": "🏴󠁧󠁢󠁥󠁮󠁧󠁿",
           "away_country": "Angleterre",
           "away_flag": "🏴󠁧󠁢󠁥󠁮󠁧󠁿",
-          "competition": "Premier League 2026/2027",
+          "competition": "English Premier League",
           "status": "upcoming",
-          "venue": null,
-          "source": "OpenLigaDB",
-          "source_url": "https://api.openligadb.de/getmatchdata/pl/2026",
-          "source_confirmation_level": "single_source",
-          "independent_source_count": 1,
+          "venue": "Villa Park",
+          "source": "ESPN",
+          "source_url": "https://www.espn.com/soccer/scoreboard/_/league/eng.1",
+          "source_confirmation_level": "multi_source",
+          "independent_source_count": 2,
           "source_domains": [
-            "api.openligadb.de"
+            "api.openligadb.de",
+            "espn.com"
           ],
           "information_level": "fixture_only",
           "available_information": [
             "rencontre",
             "date_heure",
             "competition",
+            "lieu",
             "source"
           ],
           "analysis_status": "waiting_for_verified_data",
@@ -41987,7 +42598,7 @@
           "day_key": "2027-02-09"
         },
         {
-          "id": "openligadb-86775",
+          "id": "espn-401879143",
           "sport": "football",
           "home": "Hull City",
           "away": "Sunderland",
@@ -41995,21 +42606,55 @@
           "home_flag": "🏴󠁧󠁢󠁥󠁮󠁧󠁿",
           "away_country": "Angleterre",
           "away_flag": "🏴󠁧󠁢󠁥󠁮󠁧󠁿",
-          "competition": "Premier League 2026/2027",
+          "competition": "English Premier League",
           "status": "upcoming",
-          "venue": null,
-          "source": "OpenLigaDB",
-          "source_url": "https://api.openligadb.de/getmatchdata/pl/2026",
-          "source_confirmation_level": "single_source",
-          "independent_source_count": 1,
+          "venue": "The MKM Stadium",
+          "source": "ESPN",
+          "source_url": "https://www.espn.com/soccer/scoreboard/_/league/eng.1",
+          "source_confirmation_level": "multi_source",
+          "independent_source_count": 2,
           "source_domains": [
-            "api.openligadb.de"
+            "api.openligadb.de",
+            "espn.com"
           ],
           "information_level": "fixture_only",
           "available_information": [
             "rencontre",
             "date_heure",
             "competition",
+            "lieu",
+            "source"
+          ],
+          "analysis_status": "waiting_for_verified_data",
+          "kickoff_utc": "2027-02-09T19:30:00.000Z",
+          "kickoff_local": "20:30",
+          "day_key": "2027-02-09"
+        },
+        {
+          "id": "espn-401878708",
+          "sport": "football",
+          "home": "Crystal Palace",
+          "away": "Brentford",
+          "home_country": "Angleterre",
+          "home_flag": "🏴󠁧󠁢󠁥󠁮󠁧󠁿",
+          "away_country": "Angleterre",
+          "away_flag": "🏴󠁧󠁢󠁥󠁮󠁧󠁿",
+          "competition": "English Premier League",
+          "status": "upcoming",
+          "venue": "Selhurst Park",
+          "source": "ESPN",
+          "source_url": "https://www.espn.com/soccer/scoreboard/_/league/eng.1",
+          "source_confirmation_level": "single_source",
+          "independent_source_count": 1,
+          "source_domains": [
+            "espn.com"
+          ],
+          "information_level": "fixture_only",
+          "available_information": [
+            "rencontre",
+            "date_heure",
+            "competition",
+            "lieu",
             "source"
           ],
           "analysis_status": "waiting_for_verified_data",
@@ -42049,29 +42694,31 @@
           "day_key": "2027-02-09"
         },
         {
-          "id": "openligadb-86777",
+          "id": "espn-401879142",
           "sport": "football",
-          "home": "Manchester United FC",
+          "home": "Manchester United",
           "away": "Brighton & Hove Albion",
           "home_country": "Angleterre",
           "home_flag": "🏴󠁧󠁢󠁥󠁮󠁧󠁿",
           "away_country": "Angleterre",
           "away_flag": "🏴󠁧󠁢󠁥󠁮󠁧󠁿",
-          "competition": "Premier League 2026/2027",
+          "competition": "English Premier League",
           "status": "upcoming",
-          "venue": null,
-          "source": "OpenLigaDB",
-          "source_url": "https://api.openligadb.de/getmatchdata/pl/2026",
-          "source_confirmation_level": "single_source",
-          "independent_source_count": 1,
+          "venue": "Old Trafford",
+          "source": "ESPN",
+          "source_url": "https://www.espn.com/soccer/scoreboard/_/league/eng.1",
+          "source_confirmation_level": "multi_source",
+          "independent_source_count": 2,
           "source_domains": [
-            "api.openligadb.de"
+            "api.openligadb.de",
+            "espn.com"
           ],
           "information_level": "fixture_only",
           "available_information": [
             "rencontre",
             "date_heure",
             "competition",
+            "lieu",
             "source"
           ],
           "analysis_status": "waiting_for_verified_data",
@@ -42087,29 +42734,31 @@
       "match_count": 6,
       "matches": [
         {
-          "id": "openligadb-86771",
+          "id": "espn-401879145",
           "sport": "football",
           "home": "Coventry City",
-          "away": "FC Liverpool",
+          "away": "Liverpool",
           "home_country": "Angleterre",
           "home_flag": "🏴󠁧󠁢󠁥󠁮󠁧󠁿",
           "away_country": "Angleterre",
           "away_flag": "🏴󠁧󠁢󠁥󠁮󠁧󠁿",
-          "competition": "Premier League 2026/2027",
+          "competition": "English Premier League",
           "status": "upcoming",
-          "venue": null,
-          "source": "OpenLigaDB",
-          "source_url": "https://api.openligadb.de/getmatchdata/pl/2026",
-          "source_confirmation_level": "single_source",
-          "independent_source_count": 1,
+          "venue": "Coventry Building Society Arena",
+          "source": "ESPN",
+          "source_url": "https://www.espn.com/soccer/scoreboard/_/league/eng.1",
+          "source_confirmation_level": "multi_source",
+          "independent_source_count": 2,
           "source_domains": [
-            "api.openligadb.de"
+            "api.openligadb.de",
+            "espn.com"
           ],
           "information_level": "fixture_only",
           "available_information": [
             "rencontre",
             "date_heure",
             "competition",
+            "lieu",
             "source"
           ],
           "analysis_status": "waiting_for_verified_data",
@@ -42118,29 +42767,31 @@
           "day_key": "2027-02-10"
         },
         {
-          "id": "openligadb-86773",
+          "id": "espn-401878707",
           "sport": "football",
-          "home": "Everton FC",
+          "home": "Everton",
           "away": "Leeds United",
           "home_country": "Angleterre",
           "home_flag": "🏴󠁧󠁢󠁥󠁮󠁧󠁿",
           "away_country": "Angleterre",
           "away_flag": "🏴󠁧󠁢󠁥󠁮󠁧󠁿",
-          "competition": "Premier League 2026/2027",
+          "competition": "English Premier League",
           "status": "upcoming",
-          "venue": null,
-          "source": "OpenLigaDB",
-          "source_url": "https://api.openligadb.de/getmatchdata/pl/2026",
-          "source_confirmation_level": "single_source",
-          "independent_source_count": 1,
+          "venue": "Hill Dickinson Stadium",
+          "source": "ESPN",
+          "source_url": "https://www.espn.com/soccer/scoreboard/_/league/eng.1",
+          "source_confirmation_level": "multi_source",
+          "independent_source_count": 2,
           "source_domains": [
-            "api.openligadb.de"
+            "api.openligadb.de",
+            "espn.com"
           ],
           "information_level": "fixture_only",
           "available_information": [
             "rencontre",
             "date_heure",
             "competition",
+            "lieu",
             "source"
           ],
           "analysis_status": "waiting_for_verified_data",
@@ -42149,29 +42800,31 @@
           "day_key": "2027-02-10"
         },
         {
-          "id": "openligadb-86774",
+          "id": "espn-401879144",
           "sport": "football",
-          "home": "Fulham FC",
+          "home": "Fulham",
           "away": "Nottingham Forest",
           "home_country": "Angleterre",
           "home_flag": "🏴󠁧󠁢󠁥󠁮󠁧󠁿",
           "away_country": "Angleterre",
           "away_flag": "🏴󠁧󠁢󠁥󠁮󠁧󠁿",
-          "competition": "Premier League 2026/2027",
+          "competition": "English Premier League",
           "status": "upcoming",
-          "venue": null,
-          "source": "OpenLigaDB",
-          "source_url": "https://api.openligadb.de/getmatchdata/pl/2026",
-          "source_confirmation_level": "single_source",
-          "independent_source_count": 1,
+          "venue": "Craven Cottage",
+          "source": "ESPN",
+          "source_url": "https://www.espn.com/soccer/scoreboard/_/league/eng.1",
+          "source_confirmation_level": "multi_source",
+          "independent_source_count": 2,
           "source_domains": [
-            "api.openligadb.de"
+            "api.openligadb.de",
+            "espn.com"
           ],
           "information_level": "fixture_only",
           "available_information": [
             "rencontre",
             "date_heure",
             "competition",
+            "lieu",
             "source"
           ],
           "analysis_status": "waiting_for_verified_data",
@@ -42180,29 +42833,31 @@
           "day_key": "2027-02-10"
         },
         {
-          "id": "openligadb-86778",
+          "id": "espn-401879141",
           "sport": "football",
-          "home": "Newcastle United FC",
-          "away": "Chelsea FC",
+          "home": "Newcastle United",
+          "away": "Chelsea",
           "home_country": "Angleterre",
           "home_flag": "🏴󠁧󠁢󠁥󠁮󠁧󠁿",
           "away_country": "Angleterre",
           "away_flag": "🏴󠁧󠁢󠁥󠁮󠁧󠁿",
-          "competition": "Premier League 2026/2027",
+          "competition": "English Premier League",
           "status": "upcoming",
-          "venue": null,
-          "source": "OpenLigaDB",
-          "source_url": "https://api.openligadb.de/getmatchdata/pl/2026",
-          "source_confirmation_level": "single_source",
-          "independent_source_count": 1,
+          "venue": "St. James' Park",
+          "source": "ESPN",
+          "source_url": "https://www.espn.com/soccer/scoreboard/_/league/eng.1",
+          "source_confirmation_level": "multi_source",
+          "independent_source_count": 2,
           "source_domains": [
-            "api.openligadb.de"
+            "api.openligadb.de",
+            "espn.com"
           ],
           "information_level": "fixture_only",
           "available_information": [
             "rencontre",
             "date_heure",
             "competition",
+            "lieu",
             "source"
           ],
           "analysis_status": "waiting_for_verified_data",
@@ -42242,29 +42897,31 @@
           "day_key": "2027-02-10"
         },
         {
-          "id": "openligadb-86779",
+          "id": "espn-401879140",
           "sport": "football",
-          "home": "Tottenham Hotspur FC",
+          "home": "Tottenham Hotspur",
           "away": "Manchester City",
           "home_country": "Angleterre",
           "home_flag": "🏴󠁧󠁢󠁥󠁮󠁧󠁿",
           "away_country": "Angleterre",
           "away_flag": "🏴󠁧󠁢󠁥󠁮󠁧󠁿",
-          "competition": "Premier League 2026/2027",
+          "competition": "English Premier League",
           "status": "upcoming",
-          "venue": null,
-          "source": "OpenLigaDB",
-          "source_url": "https://api.openligadb.de/getmatchdata/pl/2026",
-          "source_confirmation_level": "single_source",
-          "independent_source_count": 1,
+          "venue": "Tottenham Hotspur Stadium",
+          "source": "ESPN",
+          "source_url": "https://www.espn.com/soccer/scoreboard/_/league/eng.1",
+          "source_confirmation_level": "multi_source",
+          "independent_source_count": 2,
           "source_domains": [
-            "api.openligadb.de"
+            "api.openligadb.de",
+            "espn.com"
           ],
           "information_level": "fixture_only",
           "available_information": [
             "rencontre",
             "date_heure",
             "competition",
+            "lieu",
             "source"
           ],
           "analysis_status": "waiting_for_verified_data",
@@ -45702,7 +46359,7 @@
     {
       "date": "2027-02-20",
       "title": "samedi 20 février 2027",
-      "match_count": 71,
+      "match_count": 74,
       "matches": [
         {
           "id": "openligadb-85845",
@@ -46728,7 +47385,7 @@
           "day_key": "2027-02-20"
         },
         {
-          "id": "openligadb-83346",
+          "id": "espn-401884627",
           "sport": "football",
           "home": "VfB Stuttgart",
           "away": "SC Paderborn 07",
@@ -46736,21 +47393,23 @@
           "home_flag": "🇩🇪",
           "away_country": "Allemagne",
           "away_flag": "🇩🇪",
-          "competition": "1. Fußball-Bundesliga 2026/2027",
+          "competition": "German Bundesliga",
           "status": "upcoming",
-          "venue": null,
-          "source": "OpenLigaDB",
-          "source_url": "https://api.openligadb.de/getmatchdata/bl1/2026",
-          "source_confirmation_level": "single_source",
-          "independent_source_count": 1,
+          "venue": "MHPArena",
+          "source": "ESPN",
+          "source_url": "https://www.espn.com/soccer/scoreboard/_/league/ger.1",
+          "source_confirmation_level": "multi_source",
+          "independent_source_count": 2,
           "source_domains": [
-            "api.openligadb.de"
+            "api.openligadb.de",
+            "espn.com"
           ],
           "information_level": "fixture_only",
           "available_information": [
             "rencontre",
             "date_heure",
             "competition",
+            "lieu",
             "source"
           ],
           "analysis_status": "waiting_for_verified_data",
@@ -47092,6 +47751,102 @@
             "rencontre",
             "date_heure",
             "competition",
+            "source"
+          ],
+          "analysis_status": "waiting_for_verified_data",
+          "kickoff_utc": "2027-02-20T14:30:00.000Z",
+          "kickoff_local": "15:30",
+          "day_key": "2027-02-20"
+        },
+        {
+          "id": "espn-401884628",
+          "sport": "football",
+          "home": "Bayern Munich",
+          "away": "FC Augsburg",
+          "home_country": "Allemagne",
+          "home_flag": "🇩🇪",
+          "away_country": "Allemagne",
+          "away_flag": "🇩🇪",
+          "competition": "German Bundesliga",
+          "status": "upcoming",
+          "venue": "Allianz Arena",
+          "source": "ESPN",
+          "source_url": "https://www.espn.com/soccer/scoreboard/_/league/ger.1",
+          "source_confirmation_level": "single_source",
+          "independent_source_count": 1,
+          "source_domains": [
+            "espn.com"
+          ],
+          "information_level": "fixture_only",
+          "available_information": [
+            "rencontre",
+            "date_heure",
+            "competition",
+            "lieu",
+            "source"
+          ],
+          "analysis_status": "waiting_for_verified_data",
+          "kickoff_utc": "2027-02-20T14:30:00.000Z",
+          "kickoff_local": "15:30",
+          "day_key": "2027-02-20"
+        },
+        {
+          "id": "espn-401884620",
+          "sport": "football",
+          "home": "SV Elversberg",
+          "away": "1. FC Union Berlin",
+          "home_country": "Allemagne",
+          "home_flag": "🇩🇪",
+          "away_country": "Allemagne",
+          "away_flag": "🇩🇪",
+          "competition": "German Bundesliga",
+          "status": "upcoming",
+          "venue": "URSAPHARM-Arena an der Kaiserlinde",
+          "source": "ESPN",
+          "source_url": "https://www.espn.com/soccer/scoreboard/_/league/ger.1",
+          "source_confirmation_level": "single_source",
+          "independent_source_count": 1,
+          "source_domains": [
+            "espn.com"
+          ],
+          "information_level": "fixture_only",
+          "available_information": [
+            "rencontre",
+            "date_heure",
+            "competition",
+            "lieu",
+            "source"
+          ],
+          "analysis_status": "waiting_for_verified_data",
+          "kickoff_utc": "2027-02-20T14:30:00.000Z",
+          "kickoff_local": "15:30",
+          "day_key": "2027-02-20"
+        },
+        {
+          "id": "espn-401884622",
+          "sport": "football",
+          "home": "Werder Bremen",
+          "away": "Borussia Dortmund",
+          "home_country": "Allemagne",
+          "home_flag": "🇩🇪",
+          "away_country": "Allemagne",
+          "away_flag": "🇩🇪",
+          "competition": "German Bundesliga",
+          "status": "upcoming",
+          "venue": "Weserstadion",
+          "source": "ESPN",
+          "source_url": "https://www.espn.com/soccer/scoreboard/_/league/ger.1",
+          "source_confirmation_level": "single_source",
+          "independent_source_count": 1,
+          "source_domains": [
+            "espn.com"
+          ],
+          "information_level": "fixture_only",
+          "available_information": [
+            "rencontre",
+            "date_heure",
+            "competition",
+            "lieu",
             "source"
           ],
           "analysis_status": "waiting_for_verified_data",
@@ -47511,7 +48266,7 @@
           "day_key": "2027-02-20"
         },
         {
-          "id": "openligadb-83348",
+          "id": "espn-401884625",
           "sport": "football",
           "home": "Eintracht Frankfurt",
           "away": "RB Leipzig",
@@ -47519,21 +48274,23 @@
           "home_flag": "🇩🇪",
           "away_country": "Allemagne",
           "away_flag": "🇩🇪",
-          "competition": "1. Fußball-Bundesliga 2026/2027",
+          "competition": "German Bundesliga",
           "status": "upcoming",
-          "venue": null,
-          "source": "OpenLigaDB",
-          "source_url": "https://api.openligadb.de/getmatchdata/bl1/2026",
-          "source_confirmation_level": "single_source",
-          "independent_source_count": 1,
+          "venue": "Deutsche Bank Park",
+          "source": "ESPN",
+          "source_url": "https://www.espn.com/soccer/scoreboard/_/league/ger.1",
+          "source_confirmation_level": "multi_source",
+          "independent_source_count": 2,
           "source_domains": [
-            "api.openligadb.de"
+            "api.openligadb.de",
+            "espn.com"
           ],
           "information_level": "fixture_only",
           "available_information": [
             "rencontre",
             "date_heure",
             "competition",
+            "lieu",
             "source"
           ],
           "analysis_status": "waiting_for_verified_data",
@@ -47929,7 +48686,7 @@
     {
       "date": "2027-02-21",
       "title": "dimanche 21 février 2027",
-      "match_count": 46,
+      "match_count": 49,
       "matches": [
         {
           "id": "openligadb-86141",
@@ -48801,6 +49558,38 @@
           "day_key": "2027-02-21"
         },
         {
+          "id": "espn-401884624",
+          "sport": "football",
+          "home": "Borussia Mönchengladbach",
+          "away": "FC Cologne",
+          "home_country": "Allemagne",
+          "home_flag": "🇩🇪",
+          "away_country": "Allemagne",
+          "away_flag": "🇩🇪",
+          "competition": "German Bundesliga",
+          "status": "upcoming",
+          "venue": "BORUSSIA-PARK",
+          "source": "ESPN",
+          "source_url": "https://www.espn.com/soccer/scoreboard/_/league/ger.1",
+          "source_confirmation_level": "single_source",
+          "independent_source_count": 1,
+          "source_domains": [
+            "espn.com"
+          ],
+          "information_level": "fixture_only",
+          "available_information": [
+            "rencontre",
+            "date_heure",
+            "competition",
+            "lieu",
+            "source"
+          ],
+          "analysis_status": "waiting_for_verified_data",
+          "kickoff_utc": "2027-02-21T14:30:00.000Z",
+          "kickoff_local": "15:30",
+          "day_key": "2027-02-21"
+        },
+        {
           "id": "openligadb-85842",
           "sport": "football",
           "home": "SV Werder Bremen Frauen",
@@ -48918,6 +49707,38 @@
             "rencontre",
             "date_heure",
             "competition",
+            "source"
+          ],
+          "analysis_status": "waiting_for_verified_data",
+          "kickoff_utc": "2027-02-21T16:30:00.000Z",
+          "kickoff_local": "17:30",
+          "day_key": "2027-02-21"
+        },
+        {
+          "id": "espn-401884623",
+          "sport": "football",
+          "home": "Hamburg SV",
+          "away": "TSG Hoffenheim",
+          "home_country": "Allemagne",
+          "home_flag": "🇩🇪",
+          "away_country": "Allemagne",
+          "away_flag": "🇩🇪",
+          "competition": "German Bundesliga",
+          "status": "upcoming",
+          "venue": "Volksparkstadion",
+          "source": "ESPN",
+          "source_url": "https://www.espn.com/soccer/scoreboard/_/league/ger.1",
+          "source_confirmation_level": "single_source",
+          "independent_source_count": 1,
+          "source_domains": [
+            "espn.com"
+          ],
+          "information_level": "fixture_only",
+          "available_information": [
+            "rencontre",
+            "date_heure",
+            "competition",
+            "lieu",
             "source"
           ],
           "analysis_status": "waiting_for_verified_data",
@@ -49044,6 +49865,38 @@
             "rencontre",
             "date_heure",
             "competition",
+            "source"
+          ],
+          "analysis_status": "waiting_for_verified_data",
+          "kickoff_utc": "2027-02-21T18:30:00.000Z",
+          "kickoff_local": "19:30",
+          "day_key": "2027-02-21"
+        },
+        {
+          "id": "espn-401884626",
+          "sport": "football",
+          "home": "Bayer Leverkusen",
+          "away": "Mainz",
+          "home_country": "Allemagne",
+          "home_flag": "🇩🇪",
+          "away_country": "Allemagne",
+          "away_flag": "🇩🇪",
+          "competition": "German Bundesliga",
+          "status": "upcoming",
+          "venue": "BayArena",
+          "source": "ESPN",
+          "source_url": "https://www.espn.com/soccer/scoreboard/_/league/ger.1",
+          "source_confirmation_level": "single_source",
+          "independent_source_count": 1,
+          "source_domains": [
+            "espn.com"
+          ],
+          "information_level": "fixture_only",
+          "available_information": [
+            "rencontre",
+            "date_heure",
+            "competition",
+            "lieu",
             "source"
           ],
           "analysis_status": "waiting_for_verified_data",
@@ -51549,7 +52402,7 @@
     {
       "date": "2027-02-28",
       "title": "dimanche 28 février 2027",
-      "match_count": 38,
+      "match_count": 42,
       "matches": [
         {
           "id": "openligadb-86149",
@@ -51885,6 +52738,38 @@
             "rencontre",
             "date_heure",
             "competition",
+            "source"
+          ],
+          "analysis_status": "waiting_for_verified_data",
+          "kickoff_utc": "2027-02-28T12:30:00.000Z",
+          "kickoff_local": "13:30",
+          "day_key": "2027-02-28"
+        },
+        {
+          "id": "espn-401878837",
+          "sport": "football",
+          "home": "Racing Genk",
+          "away": "Union St.-Gilloise",
+          "home_country": "Belgique",
+          "home_flag": "🇧🇪",
+          "away_country": "Belgique",
+          "away_flag": "🇧🇪",
+          "competition": "Belgian Pro League",
+          "status": "upcoming",
+          "venue": "Cegeka Arena",
+          "source": "ESPN",
+          "source_url": "https://www.espn.com/soccer/scoreboard/_/league/bel.1",
+          "source_confirmation_level": "single_source",
+          "independent_source_count": 1,
+          "source_domains": [
+            "espn.com"
+          ],
+          "information_level": "fixture_only",
+          "available_information": [
+            "rencontre",
+            "date_heure",
+            "competition",
+            "lieu",
             "source"
           ],
           "analysis_status": "waiting_for_verified_data",
@@ -52327,6 +53212,38 @@
           "day_key": "2027-02-28"
         },
         {
+          "id": "espn-401878835",
+          "sport": "football",
+          "home": "Standard Liege",
+          "away": "KAA Gent",
+          "home_country": "Belgique",
+          "home_flag": "🇧🇪",
+          "away_country": "Belgique",
+          "away_flag": "🇧🇪",
+          "competition": "Belgian Pro League",
+          "status": "upcoming",
+          "venue": "Stade Maurice Dufrasne",
+          "source": "ESPN",
+          "source_url": "https://www.espn.com/soccer/scoreboard/_/league/bel.1",
+          "source_confirmation_level": "single_source",
+          "independent_source_count": 1,
+          "source_domains": [
+            "espn.com"
+          ],
+          "information_level": "fixture_only",
+          "available_information": [
+            "rencontre",
+            "date_heure",
+            "competition",
+            "lieu",
+            "source"
+          ],
+          "analysis_status": "waiting_for_verified_data",
+          "kickoff_utc": "2027-02-28T15:00:00.000Z",
+          "kickoff_local": "16:00",
+          "day_key": "2027-02-28"
+        },
+        {
           "id": "openligadb-86156",
           "sport": "football",
           "home": "FC Schalke 04",
@@ -52386,6 +53303,70 @@
           "analysis_status": "waiting_for_verified_data",
           "kickoff_utc": "2027-02-28T16:30:00.000Z",
           "kickoff_local": "17:30",
+          "day_key": "2027-02-28"
+        },
+        {
+          "id": "espn-401878838",
+          "sport": "football",
+          "home": "Anderlecht",
+          "away": "Club Brugge",
+          "home_country": "Belgique",
+          "home_flag": "🇧🇪",
+          "away_country": "Belgique",
+          "away_flag": "🇧🇪",
+          "competition": "Belgian Pro League",
+          "status": "upcoming",
+          "venue": "Lotto Park",
+          "source": "ESPN",
+          "source_url": "https://www.espn.com/soccer/scoreboard/_/league/bel.1",
+          "source_confirmation_level": "single_source",
+          "independent_source_count": 1,
+          "source_domains": [
+            "espn.com"
+          ],
+          "information_level": "fixture_only",
+          "available_information": [
+            "rencontre",
+            "date_heure",
+            "competition",
+            "lieu",
+            "source"
+          ],
+          "analysis_status": "waiting_for_verified_data",
+          "kickoff_utc": "2027-02-28T17:30:00.000Z",
+          "kickoff_local": "18:30",
+          "day_key": "2027-02-28"
+        },
+        {
+          "id": "espn-401878836",
+          "sport": "football",
+          "home": "RAAL La Louvière",
+          "away": "Sint-Truidense",
+          "home_country": "Belgique",
+          "home_flag": "🇧🇪",
+          "away_country": "Belgique",
+          "away_flag": "🇧🇪",
+          "competition": "Belgian Pro League",
+          "status": "upcoming",
+          "venue": "Easi Arena",
+          "source": "ESPN",
+          "source_url": "https://www.espn.com/soccer/scoreboard/_/league/bel.1",
+          "source_confirmation_level": "single_source",
+          "independent_source_count": 1,
+          "source_domains": [
+            "espn.com"
+          ],
+          "information_level": "fixture_only",
+          "available_information": [
+            "rencontre",
+            "date_heure",
+            "competition",
+            "lieu",
+            "source"
+          ],
+          "analysis_status": "waiting_for_verified_data",
+          "kickoff_utc": "2027-02-28T18:15:00.000Z",
+          "kickoff_local": "19:15",
           "day_key": "2027-02-28"
         },
         {
@@ -53931,6 +54912,45 @@
           "kickoff_utc": "2027-03-03T20:00:00.000Z",
           "kickoff_local": "21:00",
           "day_key": "2027-03-03"
+        }
+      ]
+    },
+    {
+      "date": "2027-03-05",
+      "title": "vendredi 5 mars 2027",
+      "match_count": 1,
+      "matches": [
+        {
+          "id": "espn-401878828",
+          "sport": "football",
+          "home": "Sint-Truidense",
+          "away": "Antwerp",
+          "home_country": "Belgique",
+          "home_flag": "🇧🇪",
+          "away_country": "Belgique",
+          "away_flag": "🇧🇪",
+          "competition": "Belgian Pro League",
+          "status": "upcoming",
+          "venue": "Daio Wasabi Stayen Stadium",
+          "source": "ESPN",
+          "source_url": "https://www.espn.com/soccer/scoreboard/_/league/bel.1",
+          "source_confirmation_level": "single_source",
+          "independent_source_count": 1,
+          "source_domains": [
+            "espn.com"
+          ],
+          "information_level": "fixture_only",
+          "available_information": [
+            "rencontre",
+            "date_heure",
+            "competition",
+            "lieu",
+            "source"
+          ],
+          "analysis_status": "waiting_for_verified_data",
+          "kickoff_utc": "2027-03-05T19:45:00.000Z",
+          "kickoff_local": "20:45",
+          "day_key": "2027-03-05"
         }
       ]
     },
@@ -57152,7 +58172,7 @@
     {
       "date": "2027-03-13",
       "title": "samedi 13 mars 2027",
-      "match_count": 62,
+      "match_count": 71,
       "matches": [
         {
           "id": "espn-basketball-401910713",
@@ -59081,6 +60101,294 @@
           "kickoff_utc": "2027-03-13T15:00:00.000Z",
           "kickoff_local": "16:00",
           "day_key": "2027-03-13"
+        },
+        {
+          "id": "espn-401876286",
+          "sport": "football",
+          "home": "AJ Auxerre",
+          "away": "Paris Saint-Germain",
+          "home_country": "France",
+          "home_flag": "🇫🇷",
+          "away_country": "France",
+          "away_flag": "🇫🇷",
+          "competition": "French Ligue 1",
+          "status": "upcoming",
+          "venue": "Stade de l'Abbé-Deschamps",
+          "source": "ESPN",
+          "source_url": "https://www.espn.com/soccer/scoreboard/_/league/fra.1",
+          "source_confirmation_level": "single_source",
+          "independent_source_count": 1,
+          "source_domains": [
+            "espn.com"
+          ],
+          "information_level": "fixture_only",
+          "available_information": [
+            "rencontre",
+            "date_heure",
+            "competition",
+            "lieu",
+            "source"
+          ],
+          "analysis_status": "waiting_for_verified_data",
+          "kickoff_utc": "2027-03-13T20:00:00.000Z",
+          "kickoff_local": "21:00",
+          "day_key": "2027-03-13"
+        },
+        {
+          "id": "espn-401876285",
+          "sport": "football",
+          "home": "Brest",
+          "away": "Lille",
+          "home_country": "France",
+          "home_flag": "🇫🇷",
+          "away_country": "France",
+          "away_flag": "🇫🇷",
+          "competition": "French Ligue 1",
+          "status": "upcoming",
+          "venue": "Stade Francis-Le Blé",
+          "source": "ESPN",
+          "source_url": "https://www.espn.com/soccer/scoreboard/_/league/fra.1",
+          "source_confirmation_level": "single_source",
+          "independent_source_count": 1,
+          "source_domains": [
+            "espn.com"
+          ],
+          "information_level": "fixture_only",
+          "available_information": [
+            "rencontre",
+            "date_heure",
+            "competition",
+            "lieu",
+            "source"
+          ],
+          "analysis_status": "waiting_for_verified_data",
+          "kickoff_utc": "2027-03-13T20:00:00.000Z",
+          "kickoff_local": "21:00",
+          "day_key": "2027-03-13"
+        },
+        {
+          "id": "espn-401876284",
+          "sport": "football",
+          "home": "Le Havre AC",
+          "away": "Lens",
+          "home_country": "France",
+          "home_flag": "🇫🇷",
+          "away_country": "France",
+          "away_flag": "🇫🇷",
+          "competition": "French Ligue 1",
+          "status": "upcoming",
+          "venue": "Stade Océane",
+          "source": "ESPN",
+          "source_url": "https://www.espn.com/soccer/scoreboard/_/league/fra.1",
+          "source_confirmation_level": "single_source",
+          "independent_source_count": 1,
+          "source_domains": [
+            "espn.com"
+          ],
+          "information_level": "fixture_only",
+          "available_information": [
+            "rencontre",
+            "date_heure",
+            "competition",
+            "lieu",
+            "source"
+          ],
+          "analysis_status": "waiting_for_verified_data",
+          "kickoff_utc": "2027-03-13T20:00:00.000Z",
+          "kickoff_local": "21:00",
+          "day_key": "2027-03-13"
+        },
+        {
+          "id": "espn-401876283",
+          "sport": "football",
+          "home": "Le Mans",
+          "away": "Stade Rennais",
+          "home_country": "France",
+          "home_flag": "🇫🇷",
+          "away_country": "France",
+          "away_flag": "🇫🇷",
+          "competition": "French Ligue 1",
+          "status": "upcoming",
+          "venue": "Stade Marie-Marvingt",
+          "source": "ESPN",
+          "source_url": "https://www.espn.com/soccer/scoreboard/_/league/fra.1",
+          "source_confirmation_level": "single_source",
+          "independent_source_count": 1,
+          "source_domains": [
+            "espn.com"
+          ],
+          "information_level": "fixture_only",
+          "available_information": [
+            "rencontre",
+            "date_heure",
+            "competition",
+            "lieu",
+            "source"
+          ],
+          "analysis_status": "waiting_for_verified_data",
+          "kickoff_utc": "2027-03-13T20:00:00.000Z",
+          "kickoff_local": "21:00",
+          "day_key": "2027-03-13"
+        },
+        {
+          "id": "espn-401876282",
+          "sport": "football",
+          "home": "Lyon",
+          "away": "Troyes",
+          "home_country": "France",
+          "home_flag": "🇫🇷",
+          "away_country": "France",
+          "away_flag": "🇫🇷",
+          "competition": "French Ligue 1",
+          "status": "upcoming",
+          "venue": "Groupama Stadium",
+          "source": "ESPN",
+          "source_url": "https://www.espn.com/soccer/scoreboard/_/league/fra.1",
+          "source_confirmation_level": "single_source",
+          "independent_source_count": 1,
+          "source_domains": [
+            "espn.com"
+          ],
+          "information_level": "fixture_only",
+          "available_information": [
+            "rencontre",
+            "date_heure",
+            "competition",
+            "lieu",
+            "source"
+          ],
+          "analysis_status": "waiting_for_verified_data",
+          "kickoff_utc": "2027-03-13T20:00:00.000Z",
+          "kickoff_local": "21:00",
+          "day_key": "2027-03-13"
+        },
+        {
+          "id": "espn-401876281",
+          "sport": "football",
+          "home": "Marseille",
+          "away": "AS Monaco",
+          "home_country": "France",
+          "home_flag": "🇫🇷",
+          "away_country": "France",
+          "away_flag": "🇫🇷",
+          "competition": "French Ligue 1",
+          "status": "upcoming",
+          "venue": "Stade Vélodrome",
+          "source": "ESPN",
+          "source_url": "https://www.espn.com/soccer/scoreboard/_/league/fra.1",
+          "source_confirmation_level": "single_source",
+          "independent_source_count": 1,
+          "source_domains": [
+            "espn.com"
+          ],
+          "information_level": "fixture_only",
+          "available_information": [
+            "rencontre",
+            "date_heure",
+            "competition",
+            "lieu",
+            "source"
+          ],
+          "analysis_status": "waiting_for_verified_data",
+          "kickoff_utc": "2027-03-13T20:00:00.000Z",
+          "kickoff_local": "21:00",
+          "day_key": "2027-03-13"
+        },
+        {
+          "id": "espn-401876280",
+          "sport": "football",
+          "home": "Nice",
+          "away": "Toulouse",
+          "home_country": "France",
+          "home_flag": "🇫🇷",
+          "away_country": "France",
+          "away_flag": "🇫🇷",
+          "competition": "French Ligue 1",
+          "status": "upcoming",
+          "venue": "Allianz Riviera",
+          "source": "ESPN",
+          "source_url": "https://www.espn.com/soccer/scoreboard/_/league/fra.1",
+          "source_confirmation_level": "single_source",
+          "independent_source_count": 1,
+          "source_domains": [
+            "espn.com"
+          ],
+          "information_level": "fixture_only",
+          "available_information": [
+            "rencontre",
+            "date_heure",
+            "competition",
+            "lieu",
+            "source"
+          ],
+          "analysis_status": "waiting_for_verified_data",
+          "kickoff_utc": "2027-03-13T20:00:00.000Z",
+          "kickoff_local": "21:00",
+          "day_key": "2027-03-13"
+        },
+        {
+          "id": "espn-401876279",
+          "sport": "football",
+          "home": "Paris FC",
+          "away": "Lorient",
+          "home_country": "France",
+          "home_flag": "🇫🇷",
+          "away_country": "France",
+          "away_flag": "🇫🇷",
+          "competition": "French Ligue 1",
+          "status": "upcoming",
+          "venue": "Stade Jean Bouin",
+          "source": "ESPN",
+          "source_url": "https://www.espn.com/soccer/scoreboard/_/league/fra.1",
+          "source_confirmation_level": "single_source",
+          "independent_source_count": 1,
+          "source_domains": [
+            "espn.com"
+          ],
+          "information_level": "fixture_only",
+          "available_information": [
+            "rencontre",
+            "date_heure",
+            "competition",
+            "lieu",
+            "source"
+          ],
+          "analysis_status": "waiting_for_verified_data",
+          "kickoff_utc": "2027-03-13T20:00:00.000Z",
+          "kickoff_local": "21:00",
+          "day_key": "2027-03-13"
+        },
+        {
+          "id": "espn-401876278",
+          "sport": "football",
+          "home": "Strasbourg",
+          "away": "Angers",
+          "home_country": "France",
+          "home_flag": "🇫🇷",
+          "away_country": "France",
+          "away_flag": "🇫🇷",
+          "competition": "French Ligue 1",
+          "status": "upcoming",
+          "venue": "Stade de la Meinau",
+          "source": "ESPN",
+          "source_url": "https://www.espn.com/soccer/scoreboard/_/league/fra.1",
+          "source_confirmation_level": "single_source",
+          "independent_source_count": 1,
+          "source_domains": [
+            "espn.com"
+          ],
+          "information_level": "fixture_only",
+          "available_information": [
+            "rencontre",
+            "date_heure",
+            "competition",
+            "lieu",
+            "source"
+          ],
+          "analysis_status": "waiting_for_verified_data",
+          "kickoff_utc": "2027-03-13T20:00:00.000Z",
+          "kickoff_local": "21:00",
+          "day_key": "2027-03-13"
         }
       ]
     },
@@ -60086,7 +61394,7 @@
     {
       "date": "2027-03-16",
       "title": "mardi 16 mars 2027",
-      "match_count": 5,
+      "match_count": 4,
       "matches": [
         {
           "id": "espn-basketball-401910734",
@@ -60150,38 +61458,6 @@
           "analysis_status": "waiting_for_verified_data",
           "kickoff_utc": "2027-03-15T23:30:00.000Z",
           "kickoff_local": "00:30",
-          "day_key": "2027-03-16"
-        },
-        {
-          "id": "espn-basketball-401910736",
-          "sport": "basketball",
-          "home": "Chicago Bulls",
-          "away": "Orlando Magic",
-          "home_country": "États-Unis",
-          "home_flag": "🇺🇸",
-          "away_country": "États-Unis",
-          "away_flag": "🇺🇸",
-          "competition": "NBA",
-          "status": "upcoming",
-          "venue": "United Center",
-          "source": "ESPN",
-          "source_url": "https://www.espn.com/basketball/scoreboard/_/league/nba",
-          "source_confirmation_level": "single_source",
-          "independent_source_count": 1,
-          "source_domains": [
-            "espn.com"
-          ],
-          "information_level": "fixture_only",
-          "available_information": [
-            "rencontre",
-            "date_heure",
-            "competition",
-            "lieu",
-            "source"
-          ],
-          "analysis_status": "waiting_for_verified_data",
-          "kickoff_utc": "2027-03-16T00:00:00.000Z",
-          "kickoff_local": "01:00",
           "day_key": "2027-03-16"
         },
         {
@@ -60890,7 +62166,7 @@
     {
       "date": "2027-03-20",
       "title": "samedi 20 mars 2027",
-      "match_count": 69,
+      "match_count": 77,
       "matches": [
         {
           "id": "espn-basketball-401910766",
@@ -63043,6 +64319,262 @@
           "kickoff_utc": "2027-03-20T17:00:00.000Z",
           "kickoff_local": "18:00",
           "day_key": "2027-03-20"
+        },
+        {
+          "id": "espn-401876277",
+          "sport": "football",
+          "home": "Angers",
+          "away": "Le Mans",
+          "home_country": "France",
+          "home_flag": "🇫🇷",
+          "away_country": "France",
+          "away_flag": "🇫🇷",
+          "competition": "French Ligue 1",
+          "status": "upcoming",
+          "venue": "Stade Raymond Kopa",
+          "source": "ESPN",
+          "source_url": "https://www.espn.com/soccer/scoreboard/_/league/fra.1",
+          "source_confirmation_level": "single_source",
+          "independent_source_count": 1,
+          "source_domains": [
+            "espn.com"
+          ],
+          "information_level": "fixture_only",
+          "available_information": [
+            "rencontre",
+            "date_heure",
+            "competition",
+            "lieu",
+            "source"
+          ],
+          "analysis_status": "waiting_for_verified_data",
+          "kickoff_utc": "2027-03-20T18:00:00.000Z",
+          "kickoff_local": "19:00",
+          "day_key": "2027-03-20"
+        },
+        {
+          "id": "espn-401876274",
+          "sport": "football",
+          "home": "AS Monaco",
+          "away": "Le Havre AC",
+          "home_country": "France",
+          "home_flag": "🇫🇷",
+          "away_country": "France",
+          "away_flag": "🇫🇷",
+          "competition": "French Ligue 1",
+          "status": "upcoming",
+          "venue": "Stade Louis II",
+          "source": "ESPN",
+          "source_url": "https://www.espn.com/soccer/scoreboard/_/league/fra.1",
+          "source_confirmation_level": "single_source",
+          "independent_source_count": 1,
+          "source_domains": [
+            "espn.com"
+          ],
+          "information_level": "fixture_only",
+          "available_information": [
+            "rencontre",
+            "date_heure",
+            "competition",
+            "lieu",
+            "source"
+          ],
+          "analysis_status": "waiting_for_verified_data",
+          "kickoff_utc": "2027-03-20T18:00:00.000Z",
+          "kickoff_local": "19:00",
+          "day_key": "2027-03-20"
+        },
+        {
+          "id": "espn-401876276",
+          "sport": "football",
+          "home": "Lens",
+          "away": "Lille",
+          "home_country": "France",
+          "home_flag": "🇫🇷",
+          "away_country": "France",
+          "away_flag": "🇫🇷",
+          "competition": "French Ligue 1",
+          "status": "upcoming",
+          "venue": "Stade Bollaert-Delelis",
+          "source": "ESPN",
+          "source_url": "https://www.espn.com/soccer/scoreboard/_/league/fra.1",
+          "source_confirmation_level": "single_source",
+          "independent_source_count": 1,
+          "source_domains": [
+            "espn.com"
+          ],
+          "information_level": "fixture_only",
+          "available_information": [
+            "rencontre",
+            "date_heure",
+            "competition",
+            "lieu",
+            "source"
+          ],
+          "analysis_status": "waiting_for_verified_data",
+          "kickoff_utc": "2027-03-20T18:00:00.000Z",
+          "kickoff_local": "19:00",
+          "day_key": "2027-03-20"
+        },
+        {
+          "id": "espn-401876275",
+          "sport": "football",
+          "home": "Lorient",
+          "away": "Nice",
+          "home_country": "France",
+          "home_flag": "🇫🇷",
+          "away_country": "France",
+          "away_flag": "🇫🇷",
+          "competition": "French Ligue 1",
+          "status": "upcoming",
+          "venue": "Stade du Moustoir - Yves Allainmat",
+          "source": "ESPN",
+          "source_url": "https://www.espn.com/soccer/scoreboard/_/league/fra.1",
+          "source_confirmation_level": "single_source",
+          "independent_source_count": 1,
+          "source_domains": [
+            "espn.com"
+          ],
+          "information_level": "fixture_only",
+          "available_information": [
+            "rencontre",
+            "date_heure",
+            "competition",
+            "lieu",
+            "source"
+          ],
+          "analysis_status": "waiting_for_verified_data",
+          "kickoff_utc": "2027-03-20T18:00:00.000Z",
+          "kickoff_local": "19:00",
+          "day_key": "2027-03-20"
+        },
+        {
+          "id": "espn-401876273",
+          "sport": "football",
+          "home": "Paris Saint-Germain",
+          "away": "Strasbourg",
+          "home_country": "France",
+          "home_flag": "🇫🇷",
+          "away_country": "France",
+          "away_flag": "🇫🇷",
+          "competition": "French Ligue 1",
+          "status": "upcoming",
+          "venue": "Parc des Princes",
+          "source": "ESPN",
+          "source_url": "https://www.espn.com/soccer/scoreboard/_/league/fra.1",
+          "source_confirmation_level": "single_source",
+          "independent_source_count": 1,
+          "source_domains": [
+            "espn.com"
+          ],
+          "information_level": "fixture_only",
+          "available_information": [
+            "rencontre",
+            "date_heure",
+            "competition",
+            "lieu",
+            "source"
+          ],
+          "analysis_status": "waiting_for_verified_data",
+          "kickoff_utc": "2027-03-20T18:00:00.000Z",
+          "kickoff_local": "19:00",
+          "day_key": "2027-03-20"
+        },
+        {
+          "id": "espn-401876272",
+          "sport": "football",
+          "home": "Stade Rennais",
+          "away": "Paris FC",
+          "home_country": "France",
+          "home_flag": "🇫🇷",
+          "away_country": "France",
+          "away_flag": "🇫🇷",
+          "competition": "French Ligue 1",
+          "status": "upcoming",
+          "venue": "Roazhon Park",
+          "source": "ESPN",
+          "source_url": "https://www.espn.com/soccer/scoreboard/_/league/fra.1",
+          "source_confirmation_level": "single_source",
+          "independent_source_count": 1,
+          "source_domains": [
+            "espn.com"
+          ],
+          "information_level": "fixture_only",
+          "available_information": [
+            "rencontre",
+            "date_heure",
+            "competition",
+            "lieu",
+            "source"
+          ],
+          "analysis_status": "waiting_for_verified_data",
+          "kickoff_utc": "2027-03-20T18:00:00.000Z",
+          "kickoff_local": "19:00",
+          "day_key": "2027-03-20"
+        },
+        {
+          "id": "espn-401876271",
+          "sport": "football",
+          "home": "Toulouse",
+          "away": "Brest",
+          "home_country": "France",
+          "home_flag": "🇫🇷",
+          "away_country": "France",
+          "away_flag": "🇫🇷",
+          "competition": "French Ligue 1",
+          "status": "upcoming",
+          "venue": "Stadium Municipal de Toulouse",
+          "source": "ESPN",
+          "source_url": "https://www.espn.com/soccer/scoreboard/_/league/fra.1",
+          "source_confirmation_level": "single_source",
+          "independent_source_count": 1,
+          "source_domains": [
+            "espn.com"
+          ],
+          "information_level": "fixture_only",
+          "available_information": [
+            "rencontre",
+            "date_heure",
+            "competition",
+            "lieu",
+            "source"
+          ],
+          "analysis_status": "waiting_for_verified_data",
+          "kickoff_utc": "2027-03-20T18:00:00.000Z",
+          "kickoff_local": "19:00",
+          "day_key": "2027-03-20"
+        },
+        {
+          "id": "espn-401876270",
+          "sport": "football",
+          "home": "Troyes",
+          "away": "AJ Auxerre",
+          "home_country": "France",
+          "home_flag": "🇫🇷",
+          "away_country": "France",
+          "away_flag": "🇫🇷",
+          "competition": "French Ligue 1",
+          "status": "upcoming",
+          "venue": "Stade de l'Aube",
+          "source": "ESPN",
+          "source_url": "https://www.espn.com/soccer/scoreboard/_/league/fra.1",
+          "source_confirmation_level": "single_source",
+          "independent_source_count": 1,
+          "source_domains": [
+            "espn.com"
+          ],
+          "information_level": "fixture_only",
+          "available_information": [
+            "rencontre",
+            "date_heure",
+            "competition",
+            "lieu",
+            "source"
+          ],
+          "analysis_status": "waiting_for_verified_data",
+          "kickoff_utc": "2027-03-20T18:00:00.000Z",
+          "kickoff_local": "19:00",
+          "day_key": "2027-03-20"
         }
       ]
     },
@@ -65048,6 +66580,532 @@
           "kickoff_utc": "2027-03-23T02:30:00.000Z",
           "kickoff_local": "03:30",
           "day_key": "2027-03-23"
+        }
+      ]
+    },
+    {
+      "date": "2027-03-24",
+      "title": "mercredi 24 mars 2027",
+      "match_count": 5,
+      "matches": [
+        {
+          "id": "espn-basketball-401910794",
+          "sport": "basketball",
+          "home": "Brooklyn Nets",
+          "away": "Boston Celtics",
+          "home_country": "États-Unis",
+          "home_flag": "🇺🇸",
+          "away_country": "États-Unis",
+          "away_flag": "🇺🇸",
+          "competition": "NBA",
+          "status": "upcoming",
+          "venue": "Barclays Center",
+          "source": "ESPN",
+          "source_url": "https://www.espn.com/basketball/scoreboard/_/league/nba",
+          "source_confirmation_level": "single_source",
+          "independent_source_count": 1,
+          "source_domains": [
+            "espn.com"
+          ],
+          "information_level": "fixture_only",
+          "available_information": [
+            "rencontre",
+            "date_heure",
+            "competition",
+            "lieu",
+            "source"
+          ],
+          "analysis_status": "waiting_for_verified_data",
+          "kickoff_utc": "2027-03-23T23:30:00.000Z",
+          "kickoff_local": "00:30",
+          "day_key": "2027-03-24"
+        },
+        {
+          "id": "espn-basketball-401910795",
+          "sport": "basketball",
+          "home": "New York Knicks",
+          "away": "New Orleans Pelicans",
+          "home_country": "États-Unis",
+          "home_flag": "🇺🇸",
+          "away_country": "États-Unis",
+          "away_flag": "🇺🇸",
+          "competition": "NBA",
+          "status": "upcoming",
+          "venue": "Madison Square Garden",
+          "source": "ESPN",
+          "source_url": "https://www.espn.com/basketball/scoreboard/_/league/nba",
+          "source_confirmation_level": "single_source",
+          "independent_source_count": 1,
+          "source_domains": [
+            "espn.com"
+          ],
+          "information_level": "fixture_only",
+          "available_information": [
+            "rencontre",
+            "date_heure",
+            "competition",
+            "lieu",
+            "source"
+          ],
+          "analysis_status": "waiting_for_verified_data",
+          "kickoff_utc": "2027-03-23T23:30:00.000Z",
+          "kickoff_local": "00:30",
+          "day_key": "2027-03-24"
+        },
+        {
+          "id": "espn-basketball-401910796",
+          "sport": "basketball",
+          "home": "Miami Heat",
+          "away": "Los Angeles Lakers",
+          "home_country": "États-Unis",
+          "home_flag": "🇺🇸",
+          "away_country": "États-Unis",
+          "away_flag": "🇺🇸",
+          "competition": "NBA",
+          "status": "upcoming",
+          "venue": "Kaseya Center",
+          "source": "ESPN",
+          "source_url": "https://www.espn.com/basketball/scoreboard/_/league/nba",
+          "source_confirmation_level": "single_source",
+          "independent_source_count": 1,
+          "source_domains": [
+            "espn.com"
+          ],
+          "information_level": "fixture_only",
+          "available_information": [
+            "rencontre",
+            "date_heure",
+            "competition",
+            "lieu",
+            "source"
+          ],
+          "analysis_status": "waiting_for_verified_data",
+          "kickoff_utc": "2027-03-24T00:00:00.000Z",
+          "kickoff_local": "01:00",
+          "day_key": "2027-03-24"
+        },
+        {
+          "id": "espn-basketball-401910797",
+          "sport": "basketball",
+          "home": "Utah Jazz",
+          "away": "Philadelphia 76ers",
+          "home_country": "États-Unis",
+          "home_flag": "🇺🇸",
+          "away_country": "États-Unis",
+          "away_flag": "🇺🇸",
+          "competition": "NBA",
+          "status": "upcoming",
+          "venue": "Delta Center",
+          "source": "ESPN",
+          "source_url": "https://www.espn.com/basketball/scoreboard/_/league/nba",
+          "source_confirmation_level": "single_source",
+          "independent_source_count": 1,
+          "source_domains": [
+            "espn.com"
+          ],
+          "information_level": "fixture_only",
+          "available_information": [
+            "rencontre",
+            "date_heure",
+            "competition",
+            "lieu",
+            "source"
+          ],
+          "analysis_status": "waiting_for_verified_data",
+          "kickoff_utc": "2027-03-24T01:00:00.000Z",
+          "kickoff_local": "02:00",
+          "day_key": "2027-03-24"
+        },
+        {
+          "id": "espn-basketball-401910798",
+          "sport": "basketball",
+          "home": "Portland Trail Blazers",
+          "away": "Toronto Raptors",
+          "home_country": "États-Unis",
+          "home_flag": "🇺🇸",
+          "away_country": "Canada",
+          "away_flag": "🇨🇦",
+          "competition": "NBA",
+          "status": "upcoming",
+          "venue": "Moda Center",
+          "source": "ESPN",
+          "source_url": "https://www.espn.com/basketball/scoreboard/_/league/nba",
+          "source_confirmation_level": "single_source",
+          "independent_source_count": 1,
+          "source_domains": [
+            "espn.com"
+          ],
+          "information_level": "fixture_only",
+          "available_information": [
+            "rencontre",
+            "date_heure",
+            "competition",
+            "lieu",
+            "source"
+          ],
+          "analysis_status": "waiting_for_verified_data",
+          "kickoff_utc": "2027-03-24T02:00:00.000Z",
+          "kickoff_local": "03:00",
+          "day_key": "2027-03-24"
+        }
+      ]
+    },
+    {
+      "date": "2027-03-25",
+      "title": "jeudi 25 mars 2027",
+      "match_count": 11,
+      "matches": [
+        {
+          "id": "espn-basketball-401910800",
+          "sport": "basketball",
+          "home": "Charlotte Hornets",
+          "away": "Detroit Pistons",
+          "home_country": "États-Unis",
+          "home_flag": "🇺🇸",
+          "away_country": "États-Unis",
+          "away_flag": "🇺🇸",
+          "competition": "NBA",
+          "status": "upcoming",
+          "venue": "Spectrum Center",
+          "source": "ESPN",
+          "source_url": "https://www.espn.com/basketball/scoreboard/_/league/nba",
+          "source_confirmation_level": "single_source",
+          "independent_source_count": 1,
+          "source_domains": [
+            "espn.com"
+          ],
+          "information_level": "fixture_only",
+          "available_information": [
+            "rencontre",
+            "date_heure",
+            "competition",
+            "lieu",
+            "source"
+          ],
+          "analysis_status": "waiting_for_verified_data",
+          "kickoff_utc": "2027-03-24T23:00:00.000Z",
+          "kickoff_local": "00:00",
+          "day_key": "2027-03-25"
+        },
+        {
+          "id": "espn-basketball-401910801",
+          "sport": "basketball",
+          "home": "Indiana Pacers",
+          "away": "Memphis Grizzlies",
+          "home_country": "États-Unis",
+          "home_flag": "🇺🇸",
+          "away_country": "États-Unis",
+          "away_flag": "🇺🇸",
+          "competition": "NBA",
+          "status": "upcoming",
+          "venue": "Gainbridge Fieldhouse",
+          "source": "ESPN",
+          "source_url": "https://www.espn.com/basketball/scoreboard/_/league/nba",
+          "source_confirmation_level": "single_source",
+          "independent_source_count": 1,
+          "source_domains": [
+            "espn.com"
+          ],
+          "information_level": "fixture_only",
+          "available_information": [
+            "rencontre",
+            "date_heure",
+            "competition",
+            "lieu",
+            "source"
+          ],
+          "analysis_status": "waiting_for_verified_data",
+          "kickoff_utc": "2027-03-24T23:00:00.000Z",
+          "kickoff_local": "00:00",
+          "day_key": "2027-03-25"
+        },
+        {
+          "id": "espn-basketball-401910802",
+          "sport": "basketball",
+          "home": "Washington Wizards",
+          "away": "Denver Nuggets",
+          "home_country": "États-Unis",
+          "home_flag": "🇺🇸",
+          "away_country": "États-Unis",
+          "away_flag": "🇺🇸",
+          "competition": "NBA",
+          "status": "upcoming",
+          "venue": "Capital One Arena",
+          "source": "ESPN",
+          "source_url": "https://www.espn.com/basketball/scoreboard/_/league/nba",
+          "source_confirmation_level": "single_source",
+          "independent_source_count": 1,
+          "source_domains": [
+            "espn.com"
+          ],
+          "information_level": "fixture_only",
+          "available_information": [
+            "rencontre",
+            "date_heure",
+            "competition",
+            "lieu",
+            "source"
+          ],
+          "analysis_status": "waiting_for_verified_data",
+          "kickoff_utc": "2027-03-24T23:00:00.000Z",
+          "kickoff_local": "00:00",
+          "day_key": "2027-03-25"
+        },
+        {
+          "id": "espn-basketball-401910803",
+          "sport": "basketball",
+          "home": "Boston Celtics",
+          "away": "San Antonio Spurs",
+          "home_country": "États-Unis",
+          "home_flag": "🇺🇸",
+          "away_country": "États-Unis",
+          "away_flag": "🇺🇸",
+          "competition": "NBA",
+          "status": "upcoming",
+          "venue": "TD Garden",
+          "source": "ESPN",
+          "source_url": "https://www.espn.com/basketball/scoreboard/_/league/nba",
+          "source_confirmation_level": "single_source",
+          "independent_source_count": 1,
+          "source_domains": [
+            "espn.com"
+          ],
+          "information_level": "fixture_only",
+          "available_information": [
+            "rencontre",
+            "date_heure",
+            "competition",
+            "lieu",
+            "source"
+          ],
+          "analysis_status": "waiting_for_verified_data",
+          "kickoff_utc": "2027-03-24T23:30:00.000Z",
+          "kickoff_local": "00:30",
+          "day_key": "2027-03-25"
+        },
+        {
+          "id": "espn-basketball-401910804",
+          "sport": "basketball",
+          "home": "New York Knicks",
+          "away": "Houston Rockets",
+          "home_country": "États-Unis",
+          "home_flag": "🇺🇸",
+          "away_country": "États-Unis",
+          "away_flag": "🇺🇸",
+          "competition": "NBA",
+          "status": "upcoming",
+          "venue": "Madison Square Garden",
+          "source": "ESPN",
+          "source_url": "https://www.espn.com/basketball/scoreboard/_/league/nba",
+          "source_confirmation_level": "single_source",
+          "independent_source_count": 1,
+          "source_domains": [
+            "espn.com"
+          ],
+          "information_level": "fixture_only",
+          "available_information": [
+            "rencontre",
+            "date_heure",
+            "competition",
+            "lieu",
+            "source"
+          ],
+          "analysis_status": "waiting_for_verified_data",
+          "kickoff_utc": "2027-03-24T23:30:00.000Z",
+          "kickoff_local": "00:30",
+          "day_key": "2027-03-25"
+        },
+        {
+          "id": "espn-basketball-401910805",
+          "sport": "basketball",
+          "home": "Chicago Bulls",
+          "away": "Orlando Magic",
+          "home_country": "États-Unis",
+          "home_flag": "🇺🇸",
+          "away_country": "États-Unis",
+          "away_flag": "🇺🇸",
+          "competition": "NBA",
+          "status": "upcoming",
+          "venue": "United Center",
+          "source": "ESPN",
+          "source_url": "https://www.espn.com/basketball/scoreboard/_/league/nba",
+          "source_confirmation_level": "single_source",
+          "independent_source_count": 1,
+          "source_domains": [
+            "espn.com"
+          ],
+          "information_level": "fixture_only",
+          "available_information": [
+            "rencontre",
+            "date_heure",
+            "competition",
+            "lieu",
+            "source"
+          ],
+          "analysis_status": "waiting_for_verified_data",
+          "kickoff_utc": "2027-03-25T00:00:00.000Z",
+          "kickoff_local": "01:00",
+          "day_key": "2027-03-25"
+        },
+        {
+          "id": "espn-basketball-401910806",
+          "sport": "basketball",
+          "home": "Minnesota Timberwolves",
+          "away": "Dallas Mavericks",
+          "home_country": "États-Unis",
+          "home_flag": "🇺🇸",
+          "away_country": "États-Unis",
+          "away_flag": "🇺🇸",
+          "competition": "NBA",
+          "status": "upcoming",
+          "venue": "Target Center",
+          "source": "ESPN",
+          "source_url": "https://www.espn.com/basketball/scoreboard/_/league/nba",
+          "source_confirmation_level": "single_source",
+          "independent_source_count": 1,
+          "source_domains": [
+            "espn.com"
+          ],
+          "information_level": "fixture_only",
+          "available_information": [
+            "rencontre",
+            "date_heure",
+            "competition",
+            "lieu",
+            "source"
+          ],
+          "analysis_status": "waiting_for_verified_data",
+          "kickoff_utc": "2027-03-25T00:00:00.000Z",
+          "kickoff_local": "01:00",
+          "day_key": "2027-03-25"
+        },
+        {
+          "id": "espn-basketball-401910807",
+          "sport": "basketball",
+          "home": "Golden State Warriors",
+          "away": "Philadelphia 76ers",
+          "home_country": "États-Unis",
+          "home_flag": "🇺🇸",
+          "away_country": "États-Unis",
+          "away_flag": "🇺🇸",
+          "competition": "NBA",
+          "status": "upcoming",
+          "venue": "Chase Center",
+          "source": "ESPN",
+          "source_url": "https://www.espn.com/basketball/scoreboard/_/league/nba",
+          "source_confirmation_level": "single_source",
+          "independent_source_count": 1,
+          "source_domains": [
+            "espn.com"
+          ],
+          "information_level": "fixture_only",
+          "available_information": [
+            "rencontre",
+            "date_heure",
+            "competition",
+            "lieu",
+            "source"
+          ],
+          "analysis_status": "waiting_for_verified_data",
+          "kickoff_utc": "2027-03-25T02:00:00.000Z",
+          "kickoff_local": "03:00",
+          "day_key": "2027-03-25"
+        },
+        {
+          "id": "espn-basketball-401910799",
+          "sport": "basketball",
+          "home": "Phoenix Suns",
+          "away": "Oklahoma City Thunder",
+          "home_country": "États-Unis",
+          "home_flag": "🇺🇸",
+          "away_country": "États-Unis",
+          "away_flag": "🇺🇸",
+          "competition": "NBA",
+          "status": "upcoming",
+          "venue": "Mortgage Matchup Center",
+          "source": "ESPN",
+          "source_url": "https://www.espn.com/basketball/scoreboard/_/league/nba",
+          "source_confirmation_level": "single_source",
+          "independent_source_count": 1,
+          "source_domains": [
+            "espn.com"
+          ],
+          "information_level": "fixture_only",
+          "available_information": [
+            "rencontre",
+            "date_heure",
+            "competition",
+            "lieu",
+            "source"
+          ],
+          "analysis_status": "waiting_for_verified_data",
+          "kickoff_utc": "2027-03-25T02:00:00.000Z",
+          "kickoff_local": "03:00",
+          "day_key": "2027-03-25"
+        },
+        {
+          "id": "espn-basketball-401910809",
+          "sport": "basketball",
+          "home": "Sacramento Kings",
+          "away": "Atlanta Hawks",
+          "home_country": "États-Unis",
+          "home_flag": "🇺🇸",
+          "away_country": "États-Unis",
+          "away_flag": "🇺🇸",
+          "competition": "NBA",
+          "status": "upcoming",
+          "venue": "Golden 1 Center",
+          "source": "ESPN",
+          "source_url": "https://www.espn.com/basketball/scoreboard/_/league/nba",
+          "source_confirmation_level": "single_source",
+          "independent_source_count": 1,
+          "source_domains": [
+            "espn.com"
+          ],
+          "information_level": "fixture_only",
+          "available_information": [
+            "rencontre",
+            "date_heure",
+            "competition",
+            "lieu",
+            "source"
+          ],
+          "analysis_status": "waiting_for_verified_data",
+          "kickoff_utc": "2027-03-25T02:00:00.000Z",
+          "kickoff_local": "03:00",
+          "day_key": "2027-03-25"
+        },
+        {
+          "id": "espn-basketball-401910810",
+          "sport": "basketball",
+          "home": "LA Clippers",
+          "away": "Milwaukee Bucks",
+          "home_country": "États-Unis",
+          "home_flag": "🇺🇸",
+          "away_country": "États-Unis",
+          "away_flag": "🇺🇸",
+          "competition": "NBA",
+          "status": "upcoming",
+          "venue": "Intuit Dome",
+          "source": "ESPN",
+          "source_url": "https://www.espn.com/basketball/scoreboard/_/league/nba",
+          "source_confirmation_level": "single_source",
+          "independent_source_count": 1,
+          "source_domains": [
+            "espn.com"
+          ],
+          "information_level": "fixture_only",
+          "available_information": [
+            "rencontre",
+            "date_heure",
+            "competition",
+            "lieu",
+            "source"
+          ],
+          "analysis_status": "waiting_for_verified_data",
+          "kickoff_utc": "2027-03-25T02:30:00.000Z",
+          "kickoff_local": "03:30",
+          "day_key": "2027-03-25"
         }
       ]
     },
@@ -79566,6 +81624,292 @@
       ]
     },
     {
+      "date": "2027-04-29",
+      "title": "jeudi 29 avril 2027",
+      "match_count": 9,
+      "matches": [
+        {
+          "id": "espn-401900757",
+          "sport": "football",
+          "home": "Al Ahli",
+          "away": "Al Shabab",
+          "home_country": "Arabie saoudite",
+          "home_flag": "🇸🇦",
+          "away_country": "Arabie saoudite",
+          "away_flag": "🇸🇦",
+          "competition": "Saudi Pro League",
+          "status": "upcoming",
+          "venue": null,
+          "source": "ESPN",
+          "source_url": "https://www.espn.com/soccer/scoreboard/_/league/ksa.1",
+          "source_confirmation_level": "single_source",
+          "independent_source_count": 1,
+          "source_domains": [
+            "espn.com"
+          ],
+          "information_level": "fixture_only",
+          "available_information": [
+            "rencontre",
+            "date_heure",
+            "competition",
+            "source"
+          ],
+          "analysis_status": "waiting_for_verified_data",
+          "kickoff_utc": "2027-04-29T18:00:00.000Z",
+          "kickoff_local": "19:00",
+          "day_key": "2027-04-29"
+        },
+        {
+          "id": "espn-401900756",
+          "sport": "football",
+          "home": "Al Ettifaq",
+          "away": "Al Taawoun",
+          "home_country": "Arabie saoudite",
+          "home_flag": "🇸🇦",
+          "away_country": "Arabie saoudite",
+          "away_flag": "🇸🇦",
+          "competition": "Saudi Pro League",
+          "status": "upcoming",
+          "venue": null,
+          "source": "ESPN",
+          "source_url": "https://www.espn.com/soccer/scoreboard/_/league/ksa.1",
+          "source_confirmation_level": "single_source",
+          "independent_source_count": 1,
+          "source_domains": [
+            "espn.com"
+          ],
+          "information_level": "fixture_only",
+          "available_information": [
+            "rencontre",
+            "date_heure",
+            "competition",
+            "source"
+          ],
+          "analysis_status": "waiting_for_verified_data",
+          "kickoff_utc": "2027-04-29T18:00:00.000Z",
+          "kickoff_local": "19:00",
+          "day_key": "2027-04-29"
+        },
+        {
+          "id": "espn-401900751",
+          "sport": "football",
+          "home": "Al Faisaly",
+          "away": "Al Fayha",
+          "home_country": "Arabie saoudite",
+          "home_flag": "🇸🇦",
+          "away_country": "Arabie saoudite",
+          "away_flag": "🇸🇦",
+          "competition": "Saudi Pro League",
+          "status": "upcoming",
+          "venue": null,
+          "source": "ESPN",
+          "source_url": "https://www.espn.com/soccer/scoreboard/_/league/ksa.1",
+          "source_confirmation_level": "single_source",
+          "independent_source_count": 1,
+          "source_domains": [
+            "espn.com"
+          ],
+          "information_level": "fixture_only",
+          "available_information": [
+            "rencontre",
+            "date_heure",
+            "competition",
+            "source"
+          ],
+          "analysis_status": "waiting_for_verified_data",
+          "kickoff_utc": "2027-04-29T18:00:00.000Z",
+          "kickoff_local": "19:00",
+          "day_key": "2027-04-29"
+        },
+        {
+          "id": "espn-401900755",
+          "sport": "football",
+          "home": "Al Fateh",
+          "away": "Al Hilal",
+          "home_country": "Arabie saoudite",
+          "home_flag": "🇸🇦",
+          "away_country": "Arabie saoudite",
+          "away_flag": "🇸🇦",
+          "competition": "Saudi Pro League",
+          "status": "upcoming",
+          "venue": null,
+          "source": "ESPN",
+          "source_url": "https://www.espn.com/soccer/scoreboard/_/league/ksa.1",
+          "source_confirmation_level": "single_source",
+          "independent_source_count": 1,
+          "source_domains": [
+            "espn.com"
+          ],
+          "information_level": "fixture_only",
+          "available_information": [
+            "rencontre",
+            "date_heure",
+            "competition",
+            "source"
+          ],
+          "analysis_status": "waiting_for_verified_data",
+          "kickoff_utc": "2027-04-29T18:00:00.000Z",
+          "kickoff_local": "19:00",
+          "day_key": "2027-04-29"
+        },
+        {
+          "id": "espn-401900754",
+          "sport": "football",
+          "home": "Al Hazem",
+          "away": "Al Khaleej",
+          "home_country": "Arabie saoudite",
+          "home_flag": "🇸🇦",
+          "away_country": "Arabie saoudite",
+          "away_flag": "🇸🇦",
+          "competition": "Saudi Pro League",
+          "status": "upcoming",
+          "venue": null,
+          "source": "ESPN",
+          "source_url": "https://www.espn.com/soccer/scoreboard/_/league/ksa.1",
+          "source_confirmation_level": "single_source",
+          "independent_source_count": 1,
+          "source_domains": [
+            "espn.com"
+          ],
+          "information_level": "fixture_only",
+          "available_information": [
+            "rencontre",
+            "date_heure",
+            "competition",
+            "source"
+          ],
+          "analysis_status": "waiting_for_verified_data",
+          "kickoff_utc": "2027-04-29T18:00:00.000Z",
+          "kickoff_local": "19:00",
+          "day_key": "2027-04-29"
+        },
+        {
+          "id": "espn-401900753",
+          "sport": "football",
+          "home": "Al Ittihad",
+          "away": "Abha",
+          "home_country": "Arabie saoudite",
+          "home_flag": "🇸🇦",
+          "away_country": "Arabie saoudite",
+          "away_flag": "🇸🇦",
+          "competition": "Saudi Pro League",
+          "status": "upcoming",
+          "venue": null,
+          "source": "ESPN",
+          "source_url": "https://www.espn.com/soccer/scoreboard/_/league/ksa.1",
+          "source_confirmation_level": "single_source",
+          "independent_source_count": 1,
+          "source_domains": [
+            "espn.com"
+          ],
+          "information_level": "fixture_only",
+          "available_information": [
+            "rencontre",
+            "date_heure",
+            "competition",
+            "source"
+          ],
+          "analysis_status": "waiting_for_verified_data",
+          "kickoff_utc": "2027-04-29T18:00:00.000Z",
+          "kickoff_local": "19:00",
+          "day_key": "2027-04-29"
+        },
+        {
+          "id": "espn-401900752",
+          "sport": "football",
+          "home": "Al Kholood",
+          "away": "Al Nassr",
+          "home_country": "Arabie saoudite",
+          "home_flag": "🇸🇦",
+          "away_country": "Arabie saoudite",
+          "away_flag": "🇸🇦",
+          "competition": "Saudi Pro League",
+          "status": "upcoming",
+          "venue": null,
+          "source": "ESPN",
+          "source_url": "https://www.espn.com/soccer/scoreboard/_/league/ksa.1",
+          "source_confirmation_level": "single_source",
+          "independent_source_count": 1,
+          "source_domains": [
+            "espn.com"
+          ],
+          "information_level": "fixture_only",
+          "available_information": [
+            "rencontre",
+            "date_heure",
+            "competition",
+            "source"
+          ],
+          "analysis_status": "waiting_for_verified_data",
+          "kickoff_utc": "2027-04-29T18:00:00.000Z",
+          "kickoff_local": "19:00",
+          "day_key": "2027-04-29"
+        },
+        {
+          "id": "espn-401900750",
+          "sport": "football",
+          "home": "Al Qadsiah",
+          "away": "Al Riyadh",
+          "home_country": "Arabie saoudite",
+          "home_flag": "🇸🇦",
+          "away_country": "Arabie saoudite",
+          "away_flag": "🇸🇦",
+          "competition": "Saudi Pro League",
+          "status": "upcoming",
+          "venue": null,
+          "source": "ESPN",
+          "source_url": "https://www.espn.com/soccer/scoreboard/_/league/ksa.1",
+          "source_confirmation_level": "single_source",
+          "independent_source_count": 1,
+          "source_domains": [
+            "espn.com"
+          ],
+          "information_level": "fixture_only",
+          "available_information": [
+            "rencontre",
+            "date_heure",
+            "competition",
+            "source"
+          ],
+          "analysis_status": "waiting_for_verified_data",
+          "kickoff_utc": "2027-04-29T18:00:00.000Z",
+          "kickoff_local": "19:00",
+          "day_key": "2027-04-29"
+        },
+        {
+          "id": "espn-401900418",
+          "sport": "football",
+          "home": "Neom SC",
+          "away": "Al Diriyah",
+          "home_country": "Arabie saoudite",
+          "home_flag": "🇸🇦",
+          "away_country": "Arabie saoudite",
+          "away_flag": "🇸🇦",
+          "competition": "Saudi Pro League",
+          "status": "upcoming",
+          "venue": null,
+          "source": "ESPN",
+          "source_url": "https://www.espn.com/soccer/scoreboard/_/league/ksa.1",
+          "source_confirmation_level": "single_source",
+          "independent_source_count": 1,
+          "source_domains": [
+            "espn.com"
+          ],
+          "information_level": "fixture_only",
+          "available_information": [
+            "rencontre",
+            "date_heure",
+            "competition",
+            "source"
+          ],
+          "analysis_status": "waiting_for_verified_data",
+          "kickoff_utc": "2027-04-29T18:00:00.000Z",
+          "kickoff_local": "19:00",
+          "day_key": "2027-04-29"
+        }
+      ]
+    },
+    {
       "date": "2027-05-01",
       "title": "samedi 1 mai 2027",
       "match_count": 31,
@@ -82380,6 +84724,292 @@
           "kickoff_utc": "2027-05-03T01:00:00.000Z",
           "kickoff_local": "02:00",
           "day_key": "2027-05-03"
+        }
+      ]
+    },
+    {
+      "date": "2027-05-06",
+      "title": "jeudi 6 mai 2027",
+      "match_count": 9,
+      "matches": [
+        {
+          "id": "espn-401900743",
+          "sport": "football",
+          "home": "Al Diriyah",
+          "away": "Al Faisaly",
+          "home_country": "Arabie saoudite",
+          "home_flag": "🇸🇦",
+          "away_country": "Arabie saoudite",
+          "away_flag": "🇸🇦",
+          "competition": "Saudi Pro League",
+          "status": "upcoming",
+          "venue": null,
+          "source": "ESPN",
+          "source_url": "https://www.espn.com/soccer/scoreboard/_/league/ksa.1",
+          "source_confirmation_level": "single_source",
+          "independent_source_count": 1,
+          "source_domains": [
+            "espn.com"
+          ],
+          "information_level": "fixture_only",
+          "available_information": [
+            "rencontre",
+            "date_heure",
+            "competition",
+            "source"
+          ],
+          "analysis_status": "waiting_for_verified_data",
+          "kickoff_utc": "2027-05-06T18:00:00.000Z",
+          "kickoff_local": "19:00",
+          "day_key": "2027-05-06"
+        },
+        {
+          "id": "espn-401900749",
+          "sport": "football",
+          "home": "Al Fayha",
+          "away": "Al Qadsiah",
+          "home_country": "Arabie saoudite",
+          "home_flag": "🇸🇦",
+          "away_country": "Arabie saoudite",
+          "away_flag": "🇸🇦",
+          "competition": "Saudi Pro League",
+          "status": "upcoming",
+          "venue": null,
+          "source": "ESPN",
+          "source_url": "https://www.espn.com/soccer/scoreboard/_/league/ksa.1",
+          "source_confirmation_level": "single_source",
+          "independent_source_count": 1,
+          "source_domains": [
+            "espn.com"
+          ],
+          "information_level": "fixture_only",
+          "available_information": [
+            "rencontre",
+            "date_heure",
+            "competition",
+            "source"
+          ],
+          "analysis_status": "waiting_for_verified_data",
+          "kickoff_utc": "2027-05-06T18:00:00.000Z",
+          "kickoff_local": "19:00",
+          "day_key": "2027-05-06"
+        },
+        {
+          "id": "espn-401900748",
+          "sport": "football",
+          "home": "Al Hilal",
+          "away": "Al Ettifaq",
+          "home_country": "Arabie saoudite",
+          "home_flag": "🇸🇦",
+          "away_country": "Arabie saoudite",
+          "away_flag": "🇸🇦",
+          "competition": "Saudi Pro League",
+          "status": "upcoming",
+          "venue": null,
+          "source": "ESPN",
+          "source_url": "https://www.espn.com/soccer/scoreboard/_/league/ksa.1",
+          "source_confirmation_level": "single_source",
+          "independent_source_count": 1,
+          "source_domains": [
+            "espn.com"
+          ],
+          "information_level": "fixture_only",
+          "available_information": [
+            "rencontre",
+            "date_heure",
+            "competition",
+            "source"
+          ],
+          "analysis_status": "waiting_for_verified_data",
+          "kickoff_utc": "2027-05-06T18:00:00.000Z",
+          "kickoff_local": "19:00",
+          "day_key": "2027-05-06"
+        },
+        {
+          "id": "espn-401900747",
+          "sport": "football",
+          "home": "Al Khaleej",
+          "away": "Al Kholood",
+          "home_country": "Arabie saoudite",
+          "home_flag": "🇸🇦",
+          "away_country": "Arabie saoudite",
+          "away_flag": "🇸🇦",
+          "competition": "Saudi Pro League",
+          "status": "upcoming",
+          "venue": null,
+          "source": "ESPN",
+          "source_url": "https://www.espn.com/soccer/scoreboard/_/league/ksa.1",
+          "source_confirmation_level": "single_source",
+          "independent_source_count": 1,
+          "source_domains": [
+            "espn.com"
+          ],
+          "information_level": "fixture_only",
+          "available_information": [
+            "rencontre",
+            "date_heure",
+            "competition",
+            "source"
+          ],
+          "analysis_status": "waiting_for_verified_data",
+          "kickoff_utc": "2027-05-06T18:00:00.000Z",
+          "kickoff_local": "19:00",
+          "day_key": "2027-05-06"
+        },
+        {
+          "id": "espn-401900417",
+          "sport": "football",
+          "home": "Al Nassr",
+          "away": "Al Hazem",
+          "home_country": "Arabie saoudite",
+          "home_flag": "🇸🇦",
+          "away_country": "Arabie saoudite",
+          "away_flag": "🇸🇦",
+          "competition": "Saudi Pro League",
+          "status": "upcoming",
+          "venue": null,
+          "source": "ESPN",
+          "source_url": "https://www.espn.com/soccer/scoreboard/_/league/ksa.1",
+          "source_confirmation_level": "single_source",
+          "independent_source_count": 1,
+          "source_domains": [
+            "espn.com"
+          ],
+          "information_level": "fixture_only",
+          "available_information": [
+            "rencontre",
+            "date_heure",
+            "competition",
+            "source"
+          ],
+          "analysis_status": "waiting_for_verified_data",
+          "kickoff_utc": "2027-05-06T18:00:00.000Z",
+          "kickoff_local": "19:00",
+          "day_key": "2027-05-06"
+        },
+        {
+          "id": "espn-401900746",
+          "sport": "football",
+          "home": "Al Riyadh",
+          "away": "Al Fateh",
+          "home_country": "Arabie saoudite",
+          "home_flag": "🇸🇦",
+          "away_country": "Arabie saoudite",
+          "away_flag": "🇸🇦",
+          "competition": "Saudi Pro League",
+          "status": "upcoming",
+          "venue": null,
+          "source": "ESPN",
+          "source_url": "https://www.espn.com/soccer/scoreboard/_/league/ksa.1",
+          "source_confirmation_level": "single_source",
+          "independent_source_count": 1,
+          "source_domains": [
+            "espn.com"
+          ],
+          "information_level": "fixture_only",
+          "available_information": [
+            "rencontre",
+            "date_heure",
+            "competition",
+            "source"
+          ],
+          "analysis_status": "waiting_for_verified_data",
+          "kickoff_utc": "2027-05-06T18:00:00.000Z",
+          "kickoff_local": "19:00",
+          "day_key": "2027-05-06"
+        },
+        {
+          "id": "espn-401900745",
+          "sport": "football",
+          "home": "Al Shabab",
+          "away": "Abha",
+          "home_country": "Arabie saoudite",
+          "home_flag": "🇸🇦",
+          "away_country": "Arabie saoudite",
+          "away_flag": "🇸🇦",
+          "competition": "Saudi Pro League",
+          "status": "upcoming",
+          "venue": null,
+          "source": "ESPN",
+          "source_url": "https://www.espn.com/soccer/scoreboard/_/league/ksa.1",
+          "source_confirmation_level": "single_source",
+          "independent_source_count": 1,
+          "source_domains": [
+            "espn.com"
+          ],
+          "information_level": "fixture_only",
+          "available_information": [
+            "rencontre",
+            "date_heure",
+            "competition",
+            "source"
+          ],
+          "analysis_status": "waiting_for_verified_data",
+          "kickoff_utc": "2027-05-06T18:00:00.000Z",
+          "kickoff_local": "19:00",
+          "day_key": "2027-05-06"
+        },
+        {
+          "id": "espn-401900744",
+          "sport": "football",
+          "home": "Al Taawoun",
+          "away": "Al Ahli",
+          "home_country": "Arabie saoudite",
+          "home_flag": "🇸🇦",
+          "away_country": "Arabie saoudite",
+          "away_flag": "🇸🇦",
+          "competition": "Saudi Pro League",
+          "status": "upcoming",
+          "venue": null,
+          "source": "ESPN",
+          "source_url": "https://www.espn.com/soccer/scoreboard/_/league/ksa.1",
+          "source_confirmation_level": "single_source",
+          "independent_source_count": 1,
+          "source_domains": [
+            "espn.com"
+          ],
+          "information_level": "fixture_only",
+          "available_information": [
+            "rencontre",
+            "date_heure",
+            "competition",
+            "source"
+          ],
+          "analysis_status": "waiting_for_verified_data",
+          "kickoff_utc": "2027-05-06T18:00:00.000Z",
+          "kickoff_local": "19:00",
+          "day_key": "2027-05-06"
+        },
+        {
+          "id": "espn-401900742",
+          "sport": "football",
+          "home": "Neom SC",
+          "away": "Al Ittihad",
+          "home_country": "Arabie saoudite",
+          "home_flag": "🇸🇦",
+          "away_country": "Arabie saoudite",
+          "away_flag": "🇸🇦",
+          "competition": "Saudi Pro League",
+          "status": "upcoming",
+          "venue": null,
+          "source": "ESPN",
+          "source_url": "https://www.espn.com/soccer/scoreboard/_/league/ksa.1",
+          "source_confirmation_level": "single_source",
+          "independent_source_count": 1,
+          "source_domains": [
+            "espn.com"
+          ],
+          "information_level": "fixture_only",
+          "available_information": [
+            "rencontre",
+            "date_heure",
+            "competition",
+            "source"
+          ],
+          "analysis_status": "waiting_for_verified_data",
+          "kickoff_utc": "2027-05-06T18:00:00.000Z",
+          "kickoff_local": "19:00",
+          "day_key": "2027-05-06"
         }
       ]
     },
@@ -90212,7 +92842,7 @@
     {
       "date": "2027-05-23",
       "title": "dimanche 23 mai 2027",
-      "match_count": 65,
+      "match_count": 75,
       "matches": [
         {
           "id": "openligadb-86245",
@@ -92253,13 +94883,333 @@
           "kickoff_utc": "2027-05-23T18:00:00.000Z",
           "kickoff_local": "19:00",
           "day_key": "2027-05-23"
+        },
+        {
+          "id": "espn-401882566",
+          "sport": "football",
+          "home": "Alavés",
+          "away": "Real Madrid",
+          "home_country": "Espagne",
+          "home_flag": "🇪🇸",
+          "away_country": "Espagne",
+          "away_flag": "🇪🇸",
+          "competition": "Spanish La Liga",
+          "status": "upcoming",
+          "venue": "Mendizorrotza",
+          "source": "ESPN",
+          "source_url": "https://www.espn.com/soccer/scoreboard/_/league/esp.1",
+          "source_confirmation_level": "single_source",
+          "independent_source_count": 1,
+          "source_domains": [
+            "espn.com"
+          ],
+          "information_level": "fixture_only",
+          "available_information": [
+            "rencontre",
+            "date_heure",
+            "competition",
+            "lieu",
+            "source"
+          ],
+          "analysis_status": "waiting_for_verified_data",
+          "kickoff_utc": "2027-05-23T18:00:00.000Z",
+          "kickoff_local": "19:00",
+          "day_key": "2027-05-23"
+        },
+        {
+          "id": "espn-401882565",
+          "sport": "football",
+          "home": "Atlético Madrid",
+          "away": "Athletic Club",
+          "home_country": "Espagne",
+          "home_flag": "🇪🇸",
+          "away_country": "Espagne",
+          "away_flag": "🇪🇸",
+          "competition": "Spanish La Liga",
+          "status": "upcoming",
+          "venue": "Riyadh Air Metropolitano",
+          "source": "ESPN",
+          "source_url": "https://www.espn.com/soccer/scoreboard/_/league/esp.1",
+          "source_confirmation_level": "single_source",
+          "independent_source_count": 1,
+          "source_domains": [
+            "espn.com"
+          ],
+          "information_level": "fixture_only",
+          "available_information": [
+            "rencontre",
+            "date_heure",
+            "competition",
+            "lieu",
+            "source"
+          ],
+          "analysis_status": "waiting_for_verified_data",
+          "kickoff_utc": "2027-05-23T18:00:00.000Z",
+          "kickoff_local": "19:00",
+          "day_key": "2027-05-23"
+        },
+        {
+          "id": "espn-401882562",
+          "sport": "football",
+          "home": "Barcelona",
+          "away": "Málaga",
+          "home_country": "Espagne",
+          "home_flag": "🇪🇸",
+          "away_country": "Espagne",
+          "away_flag": "🇪🇸",
+          "competition": "Spanish La Liga",
+          "status": "upcoming",
+          "venue": "Spotify Camp Nou",
+          "source": "ESPN",
+          "source_url": "https://www.espn.com/soccer/scoreboard/_/league/esp.1",
+          "source_confirmation_level": "single_source",
+          "independent_source_count": 1,
+          "source_domains": [
+            "espn.com"
+          ],
+          "information_level": "fixture_only",
+          "available_information": [
+            "rencontre",
+            "date_heure",
+            "competition",
+            "lieu",
+            "source"
+          ],
+          "analysis_status": "waiting_for_verified_data",
+          "kickoff_utc": "2027-05-23T18:00:00.000Z",
+          "kickoff_local": "19:00",
+          "day_key": "2027-05-23"
+        },
+        {
+          "id": "espn-401882564",
+          "sport": "football",
+          "home": "Celta Vigo",
+          "away": "Real Sociedad",
+          "home_country": "Espagne",
+          "home_flag": "🇪🇸",
+          "away_country": "Espagne",
+          "away_flag": "🇪🇸",
+          "competition": "Spanish La Liga",
+          "status": "upcoming",
+          "venue": "Balaidos",
+          "source": "ESPN",
+          "source_url": "https://www.espn.com/soccer/scoreboard/_/league/esp.1",
+          "source_confirmation_level": "single_source",
+          "independent_source_count": 1,
+          "source_domains": [
+            "espn.com"
+          ],
+          "information_level": "fixture_only",
+          "available_information": [
+            "rencontre",
+            "date_heure",
+            "competition",
+            "lieu",
+            "source"
+          ],
+          "analysis_status": "waiting_for_verified_data",
+          "kickoff_utc": "2027-05-23T18:00:00.000Z",
+          "kickoff_local": "19:00",
+          "day_key": "2027-05-23"
+        },
+        {
+          "id": "espn-401882563",
+          "sport": "football",
+          "home": "Deportivo",
+          "away": "Espanyol",
+          "home_country": "Espagne",
+          "home_flag": "🇪🇸",
+          "away_country": "Espagne",
+          "away_flag": "🇪🇸",
+          "competition": "Spanish La Liga",
+          "status": "upcoming",
+          "venue": "Riazor",
+          "source": "ESPN",
+          "source_url": "https://www.espn.com/soccer/scoreboard/_/league/esp.1",
+          "source_confirmation_level": "single_source",
+          "independent_source_count": 1,
+          "source_domains": [
+            "espn.com"
+          ],
+          "information_level": "fixture_only",
+          "available_information": [
+            "rencontre",
+            "date_heure",
+            "competition",
+            "lieu",
+            "source"
+          ],
+          "analysis_status": "waiting_for_verified_data",
+          "kickoff_utc": "2027-05-23T18:00:00.000Z",
+          "kickoff_local": "19:00",
+          "day_key": "2027-05-23"
+        },
+        {
+          "id": "espn-401882561",
+          "sport": "football",
+          "home": "Racing Santander",
+          "away": "Levante",
+          "home_country": "Espagne",
+          "home_flag": "🇪🇸",
+          "away_country": "Espagne",
+          "away_flag": "🇪🇸",
+          "competition": "Spanish La Liga",
+          "status": "upcoming",
+          "venue": "El Sardineros",
+          "source": "ESPN",
+          "source_url": "https://www.espn.com/soccer/scoreboard/_/league/esp.1",
+          "source_confirmation_level": "single_source",
+          "independent_source_count": 1,
+          "source_domains": [
+            "espn.com"
+          ],
+          "information_level": "fixture_only",
+          "available_information": [
+            "rencontre",
+            "date_heure",
+            "competition",
+            "lieu",
+            "source"
+          ],
+          "analysis_status": "waiting_for_verified_data",
+          "kickoff_utc": "2027-05-23T18:00:00.000Z",
+          "kickoff_local": "19:00",
+          "day_key": "2027-05-23"
+        },
+        {
+          "id": "espn-401882560",
+          "sport": "football",
+          "home": "Rayo Vallecano",
+          "away": "Real Betis",
+          "home_country": "Espagne",
+          "home_flag": "🇪🇸",
+          "away_country": "Espagne",
+          "away_flag": "🇪🇸",
+          "competition": "Spanish La Liga",
+          "status": "upcoming",
+          "venue": "Estadio de Vallecas",
+          "source": "ESPN",
+          "source_url": "https://www.espn.com/soccer/scoreboard/_/league/esp.1",
+          "source_confirmation_level": "single_source",
+          "independent_source_count": 1,
+          "source_domains": [
+            "espn.com"
+          ],
+          "information_level": "fixture_only",
+          "available_information": [
+            "rencontre",
+            "date_heure",
+            "competition",
+            "lieu",
+            "source"
+          ],
+          "analysis_status": "waiting_for_verified_data",
+          "kickoff_utc": "2027-05-23T18:00:00.000Z",
+          "kickoff_local": "19:00",
+          "day_key": "2027-05-23"
+        },
+        {
+          "id": "espn-401882559",
+          "sport": "football",
+          "home": "Sevilla",
+          "away": "Getafe",
+          "home_country": "Espagne",
+          "home_flag": "🇪🇸",
+          "away_country": "Espagne",
+          "away_flag": "🇪🇸",
+          "competition": "Spanish La Liga",
+          "status": "upcoming",
+          "venue": "Ramón Sánchez Pizjuán Stadium",
+          "source": "ESPN",
+          "source_url": "https://www.espn.com/soccer/scoreboard/_/league/esp.1",
+          "source_confirmation_level": "single_source",
+          "independent_source_count": 1,
+          "source_domains": [
+            "espn.com"
+          ],
+          "information_level": "fixture_only",
+          "available_information": [
+            "rencontre",
+            "date_heure",
+            "competition",
+            "lieu",
+            "source"
+          ],
+          "analysis_status": "waiting_for_verified_data",
+          "kickoff_utc": "2027-05-23T18:00:00.000Z",
+          "kickoff_local": "19:00",
+          "day_key": "2027-05-23"
+        },
+        {
+          "id": "espn-401882558",
+          "sport": "football",
+          "home": "Valencia",
+          "away": "Elche",
+          "home_country": "Espagne",
+          "home_flag": "🇪🇸",
+          "away_country": "Espagne",
+          "away_flag": "🇪🇸",
+          "competition": "Spanish La Liga",
+          "status": "upcoming",
+          "venue": "Mestalla Stadium",
+          "source": "ESPN",
+          "source_url": "https://www.espn.com/soccer/scoreboard/_/league/esp.1",
+          "source_confirmation_level": "single_source",
+          "independent_source_count": 1,
+          "source_domains": [
+            "espn.com"
+          ],
+          "information_level": "fixture_only",
+          "available_information": [
+            "rencontre",
+            "date_heure",
+            "competition",
+            "lieu",
+            "source"
+          ],
+          "analysis_status": "waiting_for_verified_data",
+          "kickoff_utc": "2027-05-23T18:00:00.000Z",
+          "kickoff_local": "19:00",
+          "day_key": "2027-05-23"
+        },
+        {
+          "id": "espn-401882557",
+          "sport": "football",
+          "home": "Villarreal",
+          "away": "Osasuna",
+          "home_country": "Espagne",
+          "home_flag": "🇪🇸",
+          "away_country": "Espagne",
+          "away_flag": "🇪🇸",
+          "competition": "Spanish La Liga",
+          "status": "upcoming",
+          "venue": "Estadio de la Cerámica",
+          "source": "ESPN",
+          "source_url": "https://www.espn.com/soccer/scoreboard/_/league/esp.1",
+          "source_confirmation_level": "single_source",
+          "independent_source_count": 1,
+          "source_domains": [
+            "espn.com"
+          ],
+          "information_level": "fixture_only",
+          "available_information": [
+            "rencontre",
+            "date_heure",
+            "competition",
+            "lieu",
+            "source"
+          ],
+          "analysis_status": "waiting_for_verified_data",
+          "kickoff_utc": "2027-05-23T18:00:00.000Z",
+          "kickoff_local": "19:00",
+          "day_key": "2027-05-23"
         }
       ]
     },
     {
       "date": "2027-05-30",
       "title": "dimanche 30 mai 2027",
-      "match_count": 20,
+      "match_count": 30,
       "matches": [
         {
           "id": "openligadb-86904",
@@ -92873,6 +95823,326 @@
           "venue": "Mapei Stadium",
           "source": "ESPN",
           "source_url": "https://www.espn.com/soccer/scoreboard/_/league/ita.1",
+          "source_confirmation_level": "single_source",
+          "independent_source_count": 1,
+          "source_domains": [
+            "espn.com"
+          ],
+          "information_level": "fixture_only",
+          "available_information": [
+            "rencontre",
+            "date_heure",
+            "competition",
+            "lieu",
+            "source"
+          ],
+          "analysis_status": "waiting_for_verified_data",
+          "kickoff_utc": "2027-05-30T18:00:00.000Z",
+          "kickoff_local": "19:00",
+          "day_key": "2027-05-30"
+        },
+        {
+          "id": "espn-401882556",
+          "sport": "football",
+          "home": "Athletic Club",
+          "away": "Rayo Vallecano",
+          "home_country": "Espagne",
+          "home_flag": "🇪🇸",
+          "away_country": "Espagne",
+          "away_flag": "🇪🇸",
+          "competition": "Spanish La Liga",
+          "status": "upcoming",
+          "venue": "San Mamés",
+          "source": "ESPN",
+          "source_url": "https://www.espn.com/soccer/scoreboard/_/league/esp.1",
+          "source_confirmation_level": "single_source",
+          "independent_source_count": 1,
+          "source_domains": [
+            "espn.com"
+          ],
+          "information_level": "fixture_only",
+          "available_information": [
+            "rencontre",
+            "date_heure",
+            "competition",
+            "lieu",
+            "source"
+          ],
+          "analysis_status": "waiting_for_verified_data",
+          "kickoff_utc": "2027-05-30T18:00:00.000Z",
+          "kickoff_local": "19:00",
+          "day_key": "2027-05-30"
+        },
+        {
+          "id": "espn-401882554",
+          "sport": "football",
+          "home": "Elche",
+          "away": "Racing Santander",
+          "home_country": "Espagne",
+          "home_flag": "🇪🇸",
+          "away_country": "Espagne",
+          "away_flag": "🇪🇸",
+          "competition": "Spanish La Liga",
+          "status": "upcoming",
+          "venue": "Estadio Martínez Valero",
+          "source": "ESPN",
+          "source_url": "https://www.espn.com/soccer/scoreboard/_/league/esp.1",
+          "source_confirmation_level": "single_source",
+          "independent_source_count": 1,
+          "source_domains": [
+            "espn.com"
+          ],
+          "information_level": "fixture_only",
+          "available_information": [
+            "rencontre",
+            "date_heure",
+            "competition",
+            "lieu",
+            "source"
+          ],
+          "analysis_status": "waiting_for_verified_data",
+          "kickoff_utc": "2027-05-30T18:00:00.000Z",
+          "kickoff_local": "19:00",
+          "day_key": "2027-05-30"
+        },
+        {
+          "id": "espn-401882553",
+          "sport": "football",
+          "home": "Espanyol",
+          "away": "Alavés",
+          "home_country": "Espagne",
+          "home_flag": "🇪🇸",
+          "away_country": "Espagne",
+          "away_flag": "🇪🇸",
+          "competition": "Spanish La Liga",
+          "status": "upcoming",
+          "venue": "RCDE Stadium",
+          "source": "ESPN",
+          "source_url": "https://www.espn.com/soccer/scoreboard/_/league/esp.1",
+          "source_confirmation_level": "single_source",
+          "independent_source_count": 1,
+          "source_domains": [
+            "espn.com"
+          ],
+          "information_level": "fixture_only",
+          "available_information": [
+            "rencontre",
+            "date_heure",
+            "competition",
+            "lieu",
+            "source"
+          ],
+          "analysis_status": "waiting_for_verified_data",
+          "kickoff_utc": "2027-05-30T18:00:00.000Z",
+          "kickoff_local": "19:00",
+          "day_key": "2027-05-30"
+        },
+        {
+          "id": "espn-401882552",
+          "sport": "football",
+          "home": "Getafe",
+          "away": "Barcelona",
+          "home_country": "Espagne",
+          "home_flag": "🇪🇸",
+          "away_country": "Espagne",
+          "away_flag": "🇪🇸",
+          "competition": "Spanish La Liga",
+          "status": "upcoming",
+          "venue": "Estadio Coliseum",
+          "source": "ESPN",
+          "source_url": "https://www.espn.com/soccer/scoreboard/_/league/esp.1",
+          "source_confirmation_level": "single_source",
+          "independent_source_count": 1,
+          "source_domains": [
+            "espn.com"
+          ],
+          "information_level": "fixture_only",
+          "available_information": [
+            "rencontre",
+            "date_heure",
+            "competition",
+            "lieu",
+            "source"
+          ],
+          "analysis_status": "waiting_for_verified_data",
+          "kickoff_utc": "2027-05-30T18:00:00.000Z",
+          "kickoff_local": "19:00",
+          "day_key": "2027-05-30"
+        },
+        {
+          "id": "espn-401882551",
+          "sport": "football",
+          "home": "Levante",
+          "away": "Celta Vigo",
+          "home_country": "Espagne",
+          "home_flag": "🇪🇸",
+          "away_country": "Espagne",
+          "away_flag": "🇪🇸",
+          "competition": "Spanish La Liga",
+          "status": "upcoming",
+          "venue": "Estadi Ciutat de València",
+          "source": "ESPN",
+          "source_url": "https://www.espn.com/soccer/scoreboard/_/league/esp.1",
+          "source_confirmation_level": "single_source",
+          "independent_source_count": 1,
+          "source_domains": [
+            "espn.com"
+          ],
+          "information_level": "fixture_only",
+          "available_information": [
+            "rencontre",
+            "date_heure",
+            "competition",
+            "lieu",
+            "source"
+          ],
+          "analysis_status": "waiting_for_verified_data",
+          "kickoff_utc": "2027-05-30T18:00:00.000Z",
+          "kickoff_local": "19:00",
+          "day_key": "2027-05-30"
+        },
+        {
+          "id": "espn-401882550",
+          "sport": "football",
+          "home": "Málaga",
+          "away": "Sevilla",
+          "home_country": "Espagne",
+          "home_flag": "🇪🇸",
+          "away_country": "Espagne",
+          "away_flag": "🇪🇸",
+          "competition": "Spanish La Liga",
+          "status": "upcoming",
+          "venue": "La Rosaleda",
+          "source": "ESPN",
+          "source_url": "https://www.espn.com/soccer/scoreboard/_/league/esp.1",
+          "source_confirmation_level": "single_source",
+          "independent_source_count": 1,
+          "source_domains": [
+            "espn.com"
+          ],
+          "information_level": "fixture_only",
+          "available_information": [
+            "rencontre",
+            "date_heure",
+            "competition",
+            "lieu",
+            "source"
+          ],
+          "analysis_status": "waiting_for_verified_data",
+          "kickoff_utc": "2027-05-30T18:00:00.000Z",
+          "kickoff_local": "19:00",
+          "day_key": "2027-05-30"
+        },
+        {
+          "id": "espn-401882549",
+          "sport": "football",
+          "home": "Osasuna",
+          "away": "Valencia",
+          "home_country": "Espagne",
+          "home_flag": "🇪🇸",
+          "away_country": "Espagne",
+          "away_flag": "🇪🇸",
+          "competition": "Spanish La Liga",
+          "status": "upcoming",
+          "venue": "El Sadar",
+          "source": "ESPN",
+          "source_url": "https://www.espn.com/soccer/scoreboard/_/league/esp.1",
+          "source_confirmation_level": "single_source",
+          "independent_source_count": 1,
+          "source_domains": [
+            "espn.com"
+          ],
+          "information_level": "fixture_only",
+          "available_information": [
+            "rencontre",
+            "date_heure",
+            "competition",
+            "lieu",
+            "source"
+          ],
+          "analysis_status": "waiting_for_verified_data",
+          "kickoff_utc": "2027-05-30T18:00:00.000Z",
+          "kickoff_local": "19:00",
+          "day_key": "2027-05-30"
+        },
+        {
+          "id": "espn-401882555",
+          "sport": "football",
+          "home": "Real Betis",
+          "away": "Atlético Madrid",
+          "home_country": "Espagne",
+          "home_flag": "🇪🇸",
+          "away_country": "Espagne",
+          "away_flag": "🇪🇸",
+          "competition": "Spanish La Liga",
+          "status": "upcoming",
+          "venue": "Estadio La Cartuja",
+          "source": "ESPN",
+          "source_url": "https://www.espn.com/soccer/scoreboard/_/league/esp.1",
+          "source_confirmation_level": "single_source",
+          "independent_source_count": 1,
+          "source_domains": [
+            "espn.com"
+          ],
+          "information_level": "fixture_only",
+          "available_information": [
+            "rencontre",
+            "date_heure",
+            "competition",
+            "lieu",
+            "source"
+          ],
+          "analysis_status": "waiting_for_verified_data",
+          "kickoff_utc": "2027-05-30T18:00:00.000Z",
+          "kickoff_local": "19:00",
+          "day_key": "2027-05-30"
+        },
+        {
+          "id": "espn-401882548",
+          "sport": "football",
+          "home": "Real Madrid",
+          "away": "Deportivo",
+          "home_country": "Espagne",
+          "home_flag": "🇪🇸",
+          "away_country": "Espagne",
+          "away_flag": "🇪🇸",
+          "competition": "Spanish La Liga",
+          "status": "upcoming",
+          "venue": "Santiago Bernabéu",
+          "source": "ESPN",
+          "source_url": "https://www.espn.com/soccer/scoreboard/_/league/esp.1",
+          "source_confirmation_level": "single_source",
+          "independent_source_count": 1,
+          "source_domains": [
+            "espn.com"
+          ],
+          "information_level": "fixture_only",
+          "available_information": [
+            "rencontre",
+            "date_heure",
+            "competition",
+            "lieu",
+            "source"
+          ],
+          "analysis_status": "waiting_for_verified_data",
+          "kickoff_utc": "2027-05-30T18:00:00.000Z",
+          "kickoff_local": "19:00",
+          "day_key": "2027-05-30"
+        },
+        {
+          "id": "espn-401882547",
+          "sport": "football",
+          "home": "Real Sociedad",
+          "away": "Villarreal",
+          "home_country": "Espagne",
+          "home_flag": "🇪🇸",
+          "away_country": "Espagne",
+          "away_flag": "🇪🇸",
+          "competition": "Spanish La Liga",
+          "status": "upcoming",
+          "venue": "Reale Arena",
+          "source": "ESPN",
+          "source_url": "https://www.espn.com/soccer/scoreboard/_/league/esp.1",
           "source_confirmation_level": "single_source",
           "independent_source_count": 1,
           "source_domains": [
