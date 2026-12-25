@@ -10,6 +10,8 @@ on:
       - "scripts/collect-football-data-org.mjs"
       - "scripts/collect-external-sports-data.mjs"
       - "scripts/collect-balldontlie.mjs"
+      - "scripts/collect-football-data-org.mjs"
+      - "config/api-keys.json"
       - "scripts/update-source-registry.mjs"
       - "scripts/calendar-organizer.mjs"
       - ".github/workflows/collect.yml"
@@ -73,6 +75,13 @@ jobs:
       - name: Collect OpenLigaDB fixtures, results and supported competitions
         continue-on-error: true
         run: node scripts/collect-openligadb.mjs
+      - name: Check and collect optional football-data.org free-tier fixtures
+        continue-on-error: true
+        env:
+          FOOTBALL_DATA_API_KEY: ${{ secrets.FOOTBALL_DATA_API_KEY }}
+        run: |
+          node --check scripts/collect-football-data-org.mjs
+          node scripts/collect-football-data-org.mjs
       - name: Discover distant fixture calendars with Tavily (optional, quota-limited)
         continue-on-error: true
         env:
@@ -154,7 +163,7 @@ jobs:
               fi
               while IFS= read -r file; do
                 case "$file" in
-                  data/matches.json|data/calendar.json|data/match-knowledge.json|data/external-sports-knowledge.json|data/openligadb-data.json|data/openligadb-status.json|data/thesportsdb-status.json|data/tavily-discovery-status.json|data/balldontlie-data.json|data/balldontlie-status.json|data/source-observations.json|data/source-registry.json|data/archive/*)
+                  data/matches.json|data/calendar.json|data/match-knowledge.json|data/external-sports-knowledge.json|data/openligadb-data.json|data/openligadb-status.json|data/thesportsdb-status.json|data/tavily-discovery-status.json|data/balldontlie-data.json|data/balldontlie-status.json|data/football-data-org-status.json|data/source-observations.json|data/source-registry.json|data/archive/*)
                     git checkout --theirs -- "$file"
                     git add "$file"
                     ;;
