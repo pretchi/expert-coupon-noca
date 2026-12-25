@@ -483,3 +483,28 @@ La Banque de données et les Archives sont des ressources internes de mémoire s
 - Aucune modification automatique des probabilités ou paramètres du simulateur à partir des archives : les constats doivent d'abord être évalués et validés.
 
 **Limite de confidentialité à résoudre :** le dépôt et GitHub Pages sont actuellement publics. Retirer Banque de données et Archives de la navigation ne rendrait pas les fichiers JSON privés ; une vraie confidentialité nécessitera un dépôt privé ou un stockage/API authentifié séparé. Ne pas annoncer ces données comme privées tant que cette architecture n'est pas en place.
+
+
+## 5.4 Banque de données et Archives — espaces internes de mémoire
+
+Clarification confirmée par le propriétaire le 25 décembre 2026 :
+
+- **Banque de données** et **Archives** ne sont pas des rubriques principales destinées à la navigation courante.
+- Elles deviennent des outils internes de mémoire sportive et de recherche, accessibles depuis le Pilotage. Elles ne doivent pas encombrer les rubriques publiques Accueil, À venir, En direct et Analyses.
+- La Banque de données conserve les rencontres, résultats, équipes, joueurs lorsque disponibles, statistiques, sources, preuves et dates de vérification.
+- Les Archives conservent l'historique, y compris les rencontres passées dont le résultat reste non confirmé ; ces dernières ne doivent jamais être assimilées à des résultats terminés.
+- Un agent spécialisé d'étude des archives travaille à chaque cycle de coordination. Il construit des profils historiques d'équipes, des confrontations directes, des statistiques de compétition et les informations de buteurs réellement présentes dans les sources.
+- Le simulateur peut réutiliser les résultats historiques uniquement si la rencontre est explicitement terminée, que le score est structuré, que l'URL source et la date de vérification existent, et que les données sont antérieures au coup d'envoi étudié.
+- Les confrontations directes peuvent être montrées comme contexte, mais ne doivent pas être injectées dans les probabilités tant que leur rôle n'a pas été validé par une évaluation indépendante.
+- Les résultats historiques conservent leur provenance ; aucune donnée absente n'est remplacée par zéro ou estimée.
+
+**Limite technique à ne pas masquer :** le dépôt GitHub et GitHub Pages sont actuellement publics. Retirer ces outils de la navigation principale et ajouter `noindex,nofollow` les rend moins visibles dans l'interface et les moteurs de recherche, mais ne les rend pas privés ni protégés contre un accès direct aux URL ou aux fichiers JSON. Une véritable confidentialité nécessitera ultérieurement un dépôt privé et/ou un backend avec authentification et contrôle d'accès. Ne jamais présenter la configuration actuelle comme une protection de sécurité.
+
+## 5.5 Avancement — mémoire historique interne et agent d'étude
+
+- Les pages `database.html` et `archive.html` ont été retirées de la navigation principale et renvoient au Pilotage ; elles sont marquées `noindex,nofollow`.
+- Le Pilotage contient une zone « Outils internes · mémoire sportive » avec accès aux deux outils et indicateurs issus du rapport de recherche d'archives.
+- Le workflow exécute `scripts/archive-research-agent.mjs` après l'archivage et avant le simulateur.
+- Le rapport de l'agent est publié dans `data/archive-research.json`, consommé par le coordinateur, le tableau de qualité, l'état système et le simulateur.
+- Les profils historiques contiennent des résultats avec score, date, source et preuve ; le simulateur les filtre avant le coup d'envoi et sur une fenêtre historique limitée. Les confrontations directes sont conservées comme contexte distinct.
+- Ce traitement est automatisé et déterministe ; il ne faut pas le présenter comme un LLM autonome. La qualité dépend des preuves réellement conservées dans les archives.
