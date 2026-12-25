@@ -827,3 +827,13 @@ La couverture vérifiée demeure football uniquement ; ne pas extrapoler ces sta
 Le cycle du 25 décembre 2026 a terminé avec succès : recherche des archives, audit, consolidation, validation et simulation. Le simulateur a signalé `archive_research_used: true` et a effectivement intégré des résultats archivés à **39 simulations sur 105** ; 15 confrontations directes ont été disponibles comme contexte non prédictif. L'index comptait 3 173 scores finaux vérifiés, 408 profils d'équipes et 2 240 confrontations.
 
 Cette première intégration prouve le lien technique entre archives, mémoire et simulateur. Elle ne prouve pas encore la performance prédictive : aucune prévision n'était réglée dans le ledger à cette date. Les résultats historiques vérifiés de cet index proviennent d'OpenLigaDB ; la diversification des sources et l'extension aux autres sports restent des priorités.
+
+### Confirmation réelle — historique utilisé par le simulateur (25 décembre 2026)
+
+Le cycle suivant a confirmé la consommation effective de l'archive, et remplace l'ancien résultat de simulation qui affichait zéro rencontre avec historique d'équipe :
+
+- `data/archive-intelligence.json` généré à 18:38:09Z ; 3 923 archives lues, 3 222 rencontres explicitement terminées, 3 173 scores confirmés et 49 rencontres terminées sans score exploitable.
+- 408 profils d'équipes, 2 240 paires de confrontations et 3 028 rencontres avec événements de but disponibles.
+- `data/simulation-lab.json` généré à 18:38:14Z : `archive_research_used: true`, mémoire utilisée : `data/archive-intelligence.json`, 39 rencontres candidates ont consommé au moins un historique d'équipe archivé, et 15 confrontations vérifiées ont été trouvées.
+- 105 simulations sur 112 candidates ; 7 restent sans historique suffisant. Les marchés d'événements (corners, tirs, cartons, fautes, etc.) restent en attente de données événementielles vérifiées.
+- La couverture de l'archive étudiée demeure limitée au football et à OpenLigaDB. Cette réussite confirme le raccordement, pas encore la couverture mondiale ou multi-sports.
