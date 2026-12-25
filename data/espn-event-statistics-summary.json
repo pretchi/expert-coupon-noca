@@ -1,66 +1,72 @@
 {
   "schema_version": 1,
   "provider": "ESPN public event summaries",
-  "generated_at": "2026-12-25T20:03:32.031Z",
-  "updated_at": "2026-12-25T20:03:32.031Z",
+  "generated_at": "2026-12-25T20:06:04.680Z",
+  "updated_at": "2026-12-25T20:06:04.680Z",
   "blocked": false,
-  "total_events": 319,
+  "total_events": 355,
   "by_sport": {
     "basketball": {
-      "events": 174,
-      "players": 2999,
-      "team_stat_rows": 7338,
-      "events_with_player_stats": 139,
-      "events_with_team_stats": 139
+      "events": 192,
+      "players": 3274,
+      "team_stat_rows": 8058,
+      "events_with_player_stats": 152,
+      "events_with_team_stats": 152
     },
     "football": {
-      "events": 145,
-      "players": 1144,
-      "team_stat_rows": 8070,
-      "events_with_player_stats": 145,
-      "events_with_team_stats": 145
+      "events": 163,
+      "players": 1288,
+      "team_stat_rows": 9080,
+      "events_with_player_stats": 163,
+      "events_with_team_stats": 163
     }
   },
   "totals": {
-    "players": 4143,
-    "team_stat_rows": 15408,
-    "events_with_player_stats": 284,
-    "events_with_team_stats": 284
+    "players": 4562,
+    "team_stat_rows": 17138,
+    "events_with_player_stats": 315,
+    "events_with_team_stats": 315
   },
   "last_run": {
     "requests": 36,
-    "succeeded": 32,
+    "succeeded": 31,
     "no_statistics": 0,
-    "not_found": 4,
+    "not_found": 5,
     "errors": [
       {
-        "event_id": "401929360",
+        "event_id": "401919025",
         "sport": "basketball",
         "status": 404,
         "message": "Event summary not found; cached to avoid repeated requests."
       },
       {
-        "event_id": "401921136",
+        "event_id": "401920126",
         "sport": "basketball",
         "status": 404,
         "message": "Event summary not found; cached to avoid repeated requests."
       },
       {
-        "event_id": "401920374",
+        "event_id": "401918061",
         "sport": "basketball",
         "status": 404,
         "message": "Event summary not found; cached to avoid repeated requests."
       },
       {
-        "event_id": "401911476",
+        "event_id": "401909746",
+        "sport": "basketball",
+        "status": 404,
+        "message": "Event summary not found; cached to avoid repeated requests."
+      },
+      {
+        "event_id": "401925883",
         "sport": "basketball",
         "status": 404,
         "message": "Event summary not found; cached to avoid repeated requests."
       }
     ],
     "candidate_counts_by_sport": {
-      "football": 245,
-      "basketball": 196
+      "football": 226,
+      "basketball": 178
     },
     "requested_by_sport": {
       "football": 18,
@@ -68,27 +74,27 @@
     },
     "succeeded_by_sport": {
       "football": 18,
-      "basketball": 14
+      "basketball": 13
     },
     "not_found_by_sport": {
       "football": 0,
-      "basketball": 4
+      "basketball": 5
     },
     "attached_by_sport": {
-      "football": 316,
-      "basketball": 328
+      "football": 395,
+      "basketball": 351
     },
     "queue_counts_by_sport": {
       "football": 18,
       "basketball": 18
     },
     "candidate_remaining_by_sport": {
-      "football": 227,
-      "basketball": 178
+      "football": 208,
+      "basketball": 160
     },
-    "queued_remaining": 405,
+    "queued_remaining": 368,
     "max_requests_per_run": 36,
-    "attached_result_rows": 644,
+    "attached_result_rows": 746,
     "horizon_hours": 72
   },
   "notes": {

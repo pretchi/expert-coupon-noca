@@ -1,32 +1,29 @@
 {
   "schema_version": 1,
-  "audited_at": "2026-12-25T20:03:31.730Z",
+  "audited_at": "2026-12-25T20:06:04.260Z",
   "purpose": "One-sample internal validation only; no odds, no prediction inputs, no public publication.",
   "provider": "ESPN public event summary",
   "status": "sample_received_with_statistics",
   "requests_made": 1,
   "sample": {
     "sport": "football",
-    "slug": "eng.1",
-    "event_id": "401878751",
-    "match_id": "espn-401879197",
-    "upcoming_match": "Everton - Sunderland",
-    "historical_team": "Everton",
-    "historical_opponent": "Aston Villa",
-    "historical_competition": "English Premier League",
-    "historical_date": "2026-12-02T20:15:00.000Z",
-    "source_url": "https://site.api.espn.com/apis/site/v2/sports/soccer/eng.1/summary?event=401878751"
+    "slug": "bel.1",
+    "event_id": "401878927",
+    "match_id": "espn-401878898",
+    "upcoming_match": "Standard Liege - Union St.-Gilloise",
+    "historical_team": "Standard Liege",
+    "historical_opponent": "Club Brugge",
+    "historical_competition": "Belgian Pro League",
+    "historical_date": "2026-11-29T17:30:00.000Z",
+    "source_url": "https://site.api.espn.com/apis/site/v2/sports/soccer/bel.1/summary?event=401878927"
   },
   "available_team_statistics": [
-    "accurateCrosses",
-    "accurateLongBalls",
     "accuratePasses",
     "blockedShots",
     "crossPct",
     "effectiveClearance",
     "effectiveTackles",
     "foulsCommitted",
-    "interceptions",
     "longballPct",
     "offsides",
     "passPct",
@@ -39,8 +36,6 @@
     "shotsOnTarget",
     "tacklePct",
     "totalClearance",
-    "totalCrosses",
-    "totalLongBalls",
     "totalPasses",
     "totalShots",
     "totalTackles",
@@ -49,15 +44,13 @@
   ],
   "available_player_statistics": [
     "accuratePasses",
-    "bigChanceCreated",
     "defensiveInterventions",
-    "duelsWon",
     "effectiveTackles",
-    "expectedGoals",
-    "expectedGoalsConceded",
+    "goalsConceded",
     "saves",
     "shotsOnGoalAgainst",
     "shotsOnTarget",
+    "totalGoals",
     "totalPasses",
     "totalShots"
   ],
@@ -67,7 +60,7 @@
   "leader_player_count": 8,
   "leader_group_shapes": [
     {
-      "team": "Aston Villa",
+      "team": "Standard Liege",
       "categories": [
         {
           "name": "Total Shots",
@@ -88,7 +81,7 @@
       ]
     },
     {
-      "team": "Everton",
+      "team": "Club Brugge",
       "categories": [
         {
           "name": "Total Shots",
