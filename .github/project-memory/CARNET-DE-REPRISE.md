@@ -267,3 +267,15 @@ Vérification du code réel et corrections apportées :
 **Fichiers modifiés dans ce correctif :** `scripts/simulate-matches.mjs`, `scripts/brain-director.mjs`, `.github/workflows/agents.yml`.
 **Commit workflow :** `c3c739be142074e33b8829f673e62989d8f72194`.
 **Tests en attente :** exécution complète du workflow après ce commit, contrôle de la mission dans `data/brain-orders.json`, confirmation que `data/archive-research.json` est généré et que le simulateur signale `archive_research_used: true` lorsqu'il est assez récent.
+
+
+### Session — 2026-12-25 — Banque de données et archives réservées au travail interne
+
+- **Demande du propriétaire :** ne pas présenter Banque de données et Archives comme des rubriques publiques de navigation ; conserver ces modules en interne et faire étudier les archives par un agent afin de réutiliser les connaissances plus tard.
+- **Audit :** `database.html` et `archive.html` étaient déjà marqués `noindex,nofollow`. Banque de données ne proposait qu'un retour vers Pilotage ; Pilotage donnait accès aux deux outils internes.
+- **Navigation modifiée :** les pages publiques ont été harmonisées sur six entrées : Accueil, À venir, En direct, Analyses, Pilotage et IA locale. Les liens d'accès à la banque de données et aux archives restent uniquement dans Pilotage et les outils internes.
+- **Agent historique déjà présent dans le workflow :** `scripts/archive.mjs` conserve les rencontres ; `scripts/study-archive.mjs` étudie les archives et construit profils d'équipes, résultats vérifiés, confrontations et buteurs sourcés ; `scripts/archive-study-agent.mjs` contrôle la couverture et l'évaluation des prédictions ; `scripts/build-knowledge-base.mjs` importe les résultats vérifiés dans la mémoire sportive.
+- **Automatisation :** `.github/workflows/agents.yml` lance ces tâches après les cycles de collecte/coordination et publie `data/archive-research.json` et `data/archive-study.json`.
+- **État honnête :** pipeline déterministe automatisé, pas agent LLM autonome. Il ne doit utiliser que les résultats terminés, scores structurés et preuves sources exigées par les scripts.
+- **Confidentialité :** `noindex` et retrait de la navigation ne rendent pas les données privées. Le dépôt public reste consultable par URL directe ; une confidentialité réelle exige un dépôt ou stockage privé authentifié.
+- **Prochaine action :** auditer le lien entre mémoire historique et simulateur : statistiques réellement consommées, fraîcheur, tailles d'échantillons et absence de fuite de données postérieures au match.
