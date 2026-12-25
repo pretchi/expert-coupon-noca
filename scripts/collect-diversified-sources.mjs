@@ -165,7 +165,7 @@ async function collectSportsEvents24() {
         const home=String(event.home_team||event.homeTeam||event.home||"").trim();
         const away=String(event.away_team||event.awayTeam||event.away||"").trim();
         const rawDate=event.scheduled_at||event.start_time||event.datetime||(event.date&&event.time_utc?event.date+"T"+event.time_utc+"Z":event.date_utc||event.date||"");
-        if(!/\\d{2}:\\d{2}/.test(String(rawDate)))return null;
+        if(!/\d{2}:\d{2}/.test(String(rawDate)))return null;
         const date=new Date(rawDate);
         const id=event.id??event.event_id??event.match_id;
         const sportValue=String(event.sport||event.sport_name||sport).toLowerCase();
@@ -185,7 +185,7 @@ async function collectSportsEvents24() {
         records_this_month:monthUsed+25,records_received:payload.data.length,accepted_future_fixtures:normalized.length,
         provider_usage:payload.usage||null,completed_at:now.toISOString(),errors:[]};
     }catch(error){
-      const message=String(error),http=Number(message.match(/HTTP (\\d+)/)?.[1]||0);
+      const message=String(error),http=Number(message.match(/HTTP (\d+)/)?.[1]||0);
       status={...status,state:[401,403].includes(http)?"blocked_until_manual_review":http===429?"blocked_until_month_reset":"error",
         block_reason:http===429?"provider_quota_or_rate_limit":http?[401,403].includes(http)?"authentication_or_access_error":"provider_http_error":"request_or_schema_error",
         error:message,completed_at:now.toISOString()};
