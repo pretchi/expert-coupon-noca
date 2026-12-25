@@ -25,7 +25,7 @@ const DEEP_REVIEW_WINDOW_HOURS = 72;
 // Le calendrier général reste indépendant et conserve toutes les rencontres à venir.
 const priorityQueue = matches
   .map(match => ({ match, kickoff: Date.parse(match.date) }))
-  .filter(item => Number.isFinite(item.kickoff) && item.kickoff >= now.getTime() && item.kickoff <= now.getTime() + DEEP_REVIEW_WINDOW_HOURS * 60 * 60 * 1000)
+  .filter(item => sports.includes(item.match.sport) && Number.isFinite(item.kickoff) && item.kickoff >= now.getTime() && item.kickoff <= now.getTime() + DEEP_REVIEW_WINDOW_HOURS * 60 * 60 * 1000)
   .sort((a, b) => a.kickoff - b.kickoff);
 const priorityById = new Map(priorityQueue.map((item, index) => [String(item.match.id), {
   rank: index + 1,
