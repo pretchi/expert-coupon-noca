@@ -460,3 +460,11 @@ Premier lot de séparation réellement engagé dans le dépôt :
 - `scripts/validate-site.mjs` inclut désormais les huit pages dans le contrôle syntaxique des scripts intégrés.
 
 **État :** code publié sur `main`. Le contrôle syntaxique des huit scripts de page a réussi par compilation ; les scripts Node ont également été contrôlés en tant que modules. L'exécution complète de GitHub Actions et le test réel sur le téléphone restent à confirmer. Ce lot ne suffit pas à déclarer toute l'organisation terminée : les données, le cycle de vie, les cartes d'analyse et la navigation mobile doivent encore être validés en conditions réelles.
+
+
+### Complément — preuve de source et stabilité du défilement
+
+- Les cartes de l'Accueil, d'À venir et d'En direct exigent maintenant une URL de source HTTP(S) publiée ; une rencontre sans URL consultable est écartée de ces listes.
+- La vérification périodique de la fenêtre de 24 heures ne reconstruit l'Accueil que si la liste des rencontres change. Cela évite de réinjecter inutilement tout le contenu DOM à chaque minute et de réintroduire un saut de défilement.
+- La page En direct compare la signature des rencontres publiées et ne reconstruit les cartes que lorsque les données changent.
+- Le contrôle GitHub Actions a validé l'étape « Validate inline JavaScript » sur un déploiement récent après la correction des expressions de validation des URL. Le dernier déploiement doit encore être vérifié comme terminé.
