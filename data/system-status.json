@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-24T21:22:59.577Z",
+  "generated_at": "2026-12-25T06:20:09.573Z",
   "timezone": "Africa/Algiers",
   "overall_status": "attention_required",
   "automation": {
@@ -16,27 +16,27 @@
     "api_policy": "APIs facultatives uniquement avec quota gratuit confirmé; aucune facturation autorisée."
   },
   "metrics": {
-    "matches_active": 2136,
-    "matches_reviewed": 2136,
-    "archived_matches": 2960,
+    "matches_active": 2815,
+    "matches_reviewed": 2815,
+    "archived_matches": 3927,
     "source_observations": 12000,
-    "source_observations_added_last_cycle": 2339,
+    "source_observations_added_last_cycle": 3030,
     "anomalies_detected": 3,
     "missing_sports": [
       "tennis"
     ],
     "sport_counts": {
       "cricket": 10,
-      "football": 1641,
-      "basketball": 485
+      "football": 2305,
+      "basketball": 500
     },
     "active_sources": 5,
     "candidate_sources": 14,
     "discovered_sources_pending_review": 3,
-    "top_source": "ESPN",
-    "top_source_share_percent": 54.7,
-    "priority_fixtures": 331,
-    "queued_deep_review_tasks": 1137,
+    "top_source": "OpenLigaDB",
+    "top_source_share_percent": 55.5,
+    "priority_fixtures": 371,
+    "queued_deep_review_tasks": 1304,
     "api_sources_total": 6,
     "api_sources_blocked": 0,
     "api_sources_waiting_for_quota": 3
@@ -47,7 +47,7 @@
       "name": "TheSportsDB",
       "state": "completed",
       "requests_made": 4,
-      "last_activity": "2026-12-24T21:20:19.808Z",
+      "last_activity": "2026-12-25T06:16:38.723Z",
       "blocked_until_manual_review": false
     },
     {
@@ -55,7 +55,7 @@
       "name": "OpenLigaDB",
       "state": "completed",
       "requests_made": 13,
-      "last_activity": "2026-12-24T21:22:00.394Z",
+      "last_activity": "2026-12-25T06:18:25.679Z",
       "blocked_until_manual_review": false
     },
     {
@@ -63,7 +63,7 @@
       "name": "Tavily",
       "state": "waiting_for_free_quota_confirmation",
       "requests_made": 0,
-      "last_activity": "2026-12-24T21:22:17.324Z",
+      "last_activity": "2026-12-25T06:18:45.075Z",
       "blocked_until_manual_review": false
     },
     {
@@ -71,7 +71,7 @@
       "name": "Live Tennis API",
       "state": "not_configured",
       "requests_made": 0,
-      "last_activity": "2026-12-24T21:22:17.432Z",
+      "last_activity": "2026-12-25T06:18:45.178Z",
       "blocked_until_manual_review": false
     },
     {
@@ -92,11 +92,11 @@
     }
   ],
   "freshness": {
-    "matches_generated_at": "2026-12-24T21:22:45.849Z",
+    "matches_generated_at": "2026-12-25T06:19:23.807Z",
     "matches_age_hours": 0,
-    "health_generated_at": "2026-12-24T21:22:58.200Z",
+    "health_generated_at": "2026-12-25T06:20:07.957Z",
     "health_age_hours": 0,
-    "calendar_generated_at": "2026-12-24T21:22:58.874Z",
+    "calendar_generated_at": "2026-12-25T06:20:08.684Z",
     "calendar_age_hours": 0
   },
   "missions": {
