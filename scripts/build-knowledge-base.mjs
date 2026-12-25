@@ -86,6 +86,11 @@ for (const match of matches) {
     head_to_head: match.head_to_head || old.head_to_head || null,
     statistics: match.statistics || old.statistics || null,
     analysis_evidence: match.analysis_evidence || old.analysis_evidence || null,
+    // Preserve the full sport-specific dossier so the internal knowledge base
+    // does not discard data already collected for an individual fixture.
+    basketball_analysis: match.basketball_analysis || old.basketball_analysis || null,
+    prediction: match.prediction || old.prediction || null,
+    analysis: match.analysis || old.analysis || null,
     first_seen: old.first_seen || now, last_seen: now,
     last_verified: match.verified_at || old.last_verified || null
   };
@@ -330,7 +335,13 @@ database.stats = {
   external_cricket_matches: (externalSports.cricket_match_summaries || []).length,
   archived_teams_profiled: Object.keys(archiveResearch.teams || {}).length,
   basketball_historical_results: Object.keys(basketballResults).length,
-  basketball_teams_profiled: Object.keys(basketballTeams).length
+  basketball_teams_profiled: Object.keys(basketballTeams).length,
+  basketball_fixture_dossiers_available: Object.values(database.fixtures).filter(fixture =>
+    fixture.sport === "basketball" && fixture.basketball_analysis?.status === "available"
+  ).length,
+  football_predictions_available: Object.values(database.fixtures).filter(fixture =>
+    fixture.sport === "football" && fixture.prediction?.status === "available"
+  ).length
 };
 await fs.writeFile(databasePath, JSON.stringify(database, null, 2) + "\n");
 console.log("Sports knowledge base updated:", JSON.stringify(database.stats));
