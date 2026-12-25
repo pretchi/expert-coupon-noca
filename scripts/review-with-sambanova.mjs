@@ -144,7 +144,7 @@ try {
     match_id: evidence.id,
     review: review.trim(),
     disclaimer: "Avis secondaire uniquement; aucune modification des données, probabilités ou recommandations principales."
-  }, null, 2) + "\\n");
+  }, null, 2) + "\n");
 
   status.state = "completed";
   status.last_success_date = day;
