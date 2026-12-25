@@ -903,94 +903,128 @@ function renderHeadToHead(m){
 }
 function renderEventStatistics(m){
  const box=$('eventStatsPanel');if(!box)return;
- const roots=[m.event_statistics,m.match_statistics,m.statistics_event,m.statistics,m.team_statistics].filter(x=>x&&typeof x==='object');
- const sideNames={home:[m.home,'home','home_team','local'],away:[m.away,'away','away_team','visitor']};
- const normalize=v=>String(v||'').toLowerCase().normalize('NFKD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]+/g,' ').trim();
- const apiRows=roots.flatMap(root=>Array.isArray(root)?root:[]);
- const apiFor=(side,aliases)=>{
-  const team=normalize(sideNames[side][0]);
-  for(const row of apiRows){
-   const rowTeam=normalize(row?.team?.name||row?.team_name||row?.name);
-   if(!rowTeam||!(rowTeam===team||rowTeam.includes(team)||team.includes(rowTeam)))continue;
-   const stats=Array.isArray(row.statistics)?row.statistics:[];
-   for(const stat of stats){
-    const type=normalize(stat?.type||stat?.name);
-    if(aliases.some(a=>type===normalize(a)||type.includes(normalize(a)))) {
-     const v=stat.value;
-     if(v!==null&&v!==undefined&&v!==''&&Number.isFinite(Number(String(v).replace('%',''))))return Number(String(v).replace('%',''));
+ const roots=[m.event_statistics,m.match_statistics,m.statistics_event,m.statistics].filter(x=>x&&typeof x==='object');
+ const sides={home:['home','home_team','local'],away:['away','away_team','visitor']};
+ const numberValue=value=>value!==null&&value!==undefined&&value!==''&&Number.isFinite(Number(value))?Number(value):null;
+ const read=(side,keys)=>{
+  for(const root of roots){
+   for(const sideKey of sides[side]){
+    const sideObject=root[sideKey];
+    if(sideObject&&typeof sideObject==='object'){
+     for(const key of keys){const value=numberValue(sideObject[key]??sideObject[key+'_per_match']);if(value!==null)return value;}
+    }
+   }
+   for(const key of keys){
+    const row=root[key];
+    if(row&&typeof row==='object'){
+     const value=numberValue(row[side]??row[side+'_value']??row[side==='home'?'home_team':'away_team']);
+     if(value!==null)return value;
     }
    }
   }
   return null;
  };
- const aliases={
-  shots:['Total Shots','Shots'],shots_on_target:['Shots on Goal','Shots on Target'],
-  shots_off_target:['Shots off Goal','Shots off Target'],corners:['Corner Kicks','Corners'],
-  yellow_cards:['Yellow Cards'],red_cards:['Red Cards'],fouls:['Fouls'],
-  offsides:['Offsides'],saves:['Goalkeeper Saves','Saves'],throw_ins:['Throw-ins','Throw Ins'],
-  free_kicks:['Free Kicks'],penalties:['Penalties'],substitutions:['Substitutions'],
-  possession:['Ball Possession','Possession']
- };
- const metricDefs=[
-  ['Tirs totaux',['shots','total_shots','shots_total'],'shots'],
-  ['Tirs cadrés',['shots_on_target','on_target','shots_on_goal'],'shots_on_target'],
-  ['Tirs non cadrés',['shots_off_target','off_target'],'shots_off_target'],
-  ['Corners totaux',['corners','corner_kicks'],'corners'],
-  ['Corners – 1re mi-temps',['first_half_corners','corners_first_half','corners_1h'],''],
-  ['Corners – 2e mi-temps',['second_half_corners','corners_second_half','corners_2h'],''],
-  ['Cartons jaunes',['yellow_cards','yellow'],'yellow_cards'],
-  ['Cartons rouges',['red_cards','red'],'red_cards'],
-  ['Fautes commises',['fouls','fouls_committed'],'fouls'],
-  ['Fautes subies',['fouls_suffered','fouls_drawn'],''],
-  ['Hors-jeu',['offsides','offside'],'offsides'],
-  ['Arrêts des gardiens',['saves','goalkeeper_saves'],'saves'],
-  ['Touches',['throw_ins','throwins'],'throw_ins'],
-  ['Coups francs',['free_kicks','free_kick'],'free_kicks'],
-  ['Penalties',['penalties','penalty_kicks'],'penalties'],
-  ['Remplacements',['substitutions','subs'],'substitutions'],
-  ['Possession',['possession','possession_pct'],'possession'],
-  ['Buts – 1re mi-temps',['first_half_goals','goals_first_half','ht_goals'],''],
-  ['Buts – 2e mi-temps',['second_half_goals','goals_second_half'],'']
+ const metrics=[
+  ['Tirs totaux',['shots','total_shots','shots_total']],
+  ['Tirs cadrés',['shots_on_target','on_target','shots_on_goal']],
+  ['Tirs non cadrés',['shots_off_target','off_target']],
+  ['Tirs bloqués',['blocked_shots','shots_blocked']],
+  ['Corners',['corners','corner_kicks']],
+  ['Cartons jaunes',['yellow_cards','yellow']],
+  ['Cartons rouges',['red_cards','red']],
+  ['Fautes commises',['fouls','fouls_committed']],
+  ['Fautes subies',['fouls_suffered','fouls_drawn']],
+  ['Hors-jeu',['offsides','offside']],
+  ['Arrêts des gardiens',['saves','goalkeeper_saves']],
+  ['Touches',['throw_ins','throwins']],
+  ['Coups francs',['free_kicks','free_kick']],
+  ['Penalties obtenus',['penalties','penalties_won']],
+  ['Penalties marqués',['penalties_scored','penalty_goals']],
+  ['Penalties manqués',['penalties_missed','missed_penalties']],
+  ['Possession (%)',['possession','possession_pct']],
+  ['Buts en première mi-temps',['first_half_goals','goals_first_half','ht_goals']],
+  ['Buts en deuxième mi-temps',['second_half_goals','goals_second_half','goals_second_period']]
  ];
- const read=(obj,keys)=>{
-  if(!obj||typeof obj!=='object')return null;
-  for(const key of keys){const v=obj[key]??obj[key+'_per_match'];if(v!==undefined&&v!==null&&v!==''&&Number.isFinite(Number(String(v).replace('%',''))))return Number(String(v).replace('%',''));}
-  return null;
- };
- const pick=(side,keys,apiKey)=>{
-  for(const root of roots){
-   if(Array.isArray(root))continue;
-   const sideKey=sideNames[side].slice(1).find(k=>root[k]&&typeof root[k]==='object');
-   if(sideKey){const v=read(root[sideKey],keys);if(v!==null)return v;}
-   const v=read(root,keys.map(k=>k+'_'+side).concat(keys.map(k=>side+'_'+k)));
-   if(v!==null)return v;
-   for(const key of keys){const row=root[key];if(row&&typeof row==='object'){const value=read(row,sideNames[side].slice(1));if(value!==null)return value;}}
-  }
-  return apiKey?apiFor(side,aliases[apiKey]||[apiKey]):null;
- };
- const cards=metricDefs.map(([label,keys,apiKey])=>{
-  const h=pick('home',keys,apiKey),a=pick('away',keys,apiKey),suffix=label==='Possession'?'%':'';
-  const has=h!==null||a!==null;
-  return '<div class="analysis-evidence-item"><strong>'+esc(label)+'</strong><small>'+(has?esc(m.home)+': '+(h===null?'Donnée indisponible':h+suffix)+' · '+esc(m.away)+': '+(a===null?'Donnée indisponible':a+suffix):'Données indisponibles — aucune valeur vérifiée reçue')+'</small></div>';
+ const cards=metrics.map(([label,keys])=>{
+  const home=read('home',keys),away=read('away',keys);
+  const value=home!==null||away!==null
+   ?esc(m.home)+': '+(home===null?'donnée indisponible':home)+(label.includes('(%)')?'%':'')+' · '+esc(m.away)+': '+(away===null?'donnée indisponible':away)+(label.includes('(%)')?'%':'')
+   :'Données indisponibles';
+  return '<div class="analysis-evidence-item"><strong>'+esc(label)+'</strong><small>'+value+'</small></div>';
  }).join('');
- const playerSource=m.player_statistics||m.players||m.lineups||m.player_events;
- let playerRows=[];
- if(Array.isArray(playerSource))playerRows=playerSource.flatMap(x=>Array.isArray(x?.players)?x.players:[x]);
- else if(Array.isArray(playerSource?.players))playerRows=playerSource.players;
- else if(playerSource&&typeof playerSource==='object')playerRows=Object.values(playerSource).flatMap(x=>Array.isArray(x)?x:Array.isArray(x?.players)?x.players:[]);
- const playerField=(p,keys)=>{
-  for(const k of keys){const v=p?.[k]??p?.statistics?.[0]?.[k];if(v!==undefined&&v!==null&&v!=='')return v;}
+ const eventRoots=[m.events,m.match_events,m.goal_events,m.substitutions,m.event_statistics?.events,m.match_statistics?.events,m.player_events];
+ let events=[];
+ for(const value of eventRoots){
+  if(Array.isArray(value))events.push(...value);
+  else if(value&&typeof value==='object'){
+   for(const key of ['goals','substitutions','penalties','cards','events'])if(Array.isArray(value[key]))events.push(...value[key]);
+  }
+ }
+ const eventKey=e=>String(e.type||e.event_type||e.detail||e.kind||'').toLowerCase();
+ const eventLabel=e=>{
+  const type=eventKey(e);
+  if(type.includes('goal')||type.includes('but'))return 'But';
+  if(type.includes('sub'))return 'Remplacement';
+  if(type.includes('penalt'))return 'Penalty';
+  if(type.includes('yellow'))return 'Carton jaune';
+  if(type.includes('red'))return 'Carton rouge';
+  if(type.includes('own'))return 'But contre son camp';
+  return e.type||e.event_type||e.detail||'Événement';
+ };
+ const eventMarkup=[...new Map(events.map((e,i)=>[JSON.stringify([e.id,e.minute,e.player,e.type,e.detail,e.team,e.player_in,e.player_out])||String(i),e])).values()]
+  .filter(e=>e&&typeof e==='object')
+  .slice(0,40)
+  .map(e=>{
+   const minute=e.minute!==undefined&&e.minute!==null?String(e.minute)+(String(e.minute).includes("'")?'':"'"):'Minute indisponible';
+   const actor=e.player||e.player_name||e.scorer||e.name||'Joueur non précisé';
+   const assist=e.assist||e.assist_player||e.assister;
+   const sub=(e.player_out||e.player_in)?' · Sortie : '+(e.player_out||'—')+' · Entrée : '+(e.player_in||'—'):'';
+   return '<div class="analysis-evidence-item"><strong>'+esc(eventLabel(e))+' · '+esc(minute)+'</strong><small>'+esc(actor)+(assist?' · Passe décisive : '+esc(assist):'')+sub+(e.team?' · '+esc(e.team):'')+'</small></div>';
+  }).join('');
+ box.innerHTML='<div class="analysis-evidence-grid">'+cards+'</div>'+(eventMarkup?'<h5 style="margin:14px 0 7px">Événements enregistrés</h5><div class="analysis-evidence-grid">'+eventMarkup+'</div>':'<p class="analysis-source-note">Buts détaillés, penalties, cartons et remplacements : événements non communiqués par une source vérifiée pour cette rencontre.</p>')+'<p class="hint" style="margin-top:8px">Les valeurs absentes sont affichées comme indisponibles, jamais remplacées par zéro. Les moyennes historiques ne sont pas présentées comme des statistiques de cette rencontre.</p>';
+ const playerBox=$('playerStatsPanel');
+ if(!playerBox)return;
+ const playerSources=[m.player_statistics,m.players,m.lineups,m.player_events].filter(Boolean);
+ const players=[];
+ const addPlayers=(value,team)=>{
+  if(Array.isArray(value)){for(const p of value)if(p&&typeof p==='object')players.push({...p,team:p.team||p.team_name||team||null});return;}
+  if(!value||typeof value!=='object')return;
+  for(const key of ['players','items','data','statistics'])if(Array.isArray(value[key]))addPlayers(value[key],value.team||team);
+  for(const key of ['home','home_team','local','away','away_team','visitor']){
+   const part=value[key];
+   const label=['home','home_team','local'].includes(key)?m.home:['away','away_team','visitor'].includes(key)?m.away:team;
+   if(Array.isArray(part))addPlayers(part,label);
+   else if(part&&typeof part==='object'&&Array.isArray(part.players))addPlayers(part.players,label);
+  }
+ };
+ for(const source of playerSources)addPlayers(source,null);
+ const playerMetric=(p,keys)=>{
+  for(const key of keys){
+   const value=p[key]??p.statistics?.[key];
+   if(value!==undefined&&value!==null&&value!=='')return value;
+   if(Array.isArray(p.statistics)){
+    const item=p.statistics.find(x=>String(x.type||x.name||x.metric||'').toLowerCase()===key.toLowerCase());
+    if(item&&(item.value??item.total)!==undefined)return item.value??item.total;
+   }
+  }
   return null;
  };
- const playerMarkup=playerRows.length?'<div class="analysis-evidence-grid">'+playerRows.slice(0,30).map(p=>{
-  const person=p.player||p;
-  const name=person.name||person.player_name||person.full_name||'Joueur non identifié';
-  const team=p.team?.name||p.team_name||'Équipe non précisée';
-  const vals=[['Buts',['goals','scored']],['Passes décisives',['assists','goal_assists']],['Tirs',['shots','total_shots']],['Tirs cadrés',['shots_on_target','on_target']],['Fautes commises',['fouls','fouls_committed']],['Fautes subies',['fouls_suffered','fouls_drawn']],['Cartons jaunes',['yellow_cards']],['Cartons rouges',['red_cards']],['Minutes',['minutes','minutes_played']]].map(([label,keys])=>{const v=playerField(p,keys);return label+': '+(v===null?'indisponible':v);}).join(' · ');
-  return '<div class="analysis-evidence-item"><strong>'+esc(name)+'</strong><small>'+esc(team)+' · '+esc(vals)+'</small></div>';
- }).join('')+'</div>':'<p class="analysis-source-note"><strong>Joueurs, buteurs, passeurs et statistiques individuelles :</strong> données indisponibles pour cette rencontre. Aucun joueur ni buteur potentiel ne sera inventé.</p>';
- const source=roots.map(root=>root.source||root.provider).find(Boolean)||m.event_statistics?.source||m.statistics?.source||null;
- box.innerHTML='<p class="hint"><strong>Statistiques événementielles.</strong> Les chiffres affichés sont ceux fournis par les sources. Une donnée absente n’est jamais remplacée par zéro. Les prévisions d’événements futurs restent distinctes des statistiques historiques.</p><div class="analysis-evidence-grid">'+cards+'</div><h4 style="margin:16px 0 6px">Données individuelles des joueurs</h4>'+playerMarkup+'<p class="analysis-source-note">Source statistique : '+esc(source||'aucune source événementielle confirmée')+'. Les statistiques non couvertes restent indiquées comme indisponibles.</p>';
+ const playerCards=[...new Map(players.map((p,i)=>[String(p.id||p.player_id||p.name||p.player_name||i),p])).values()].slice(0,40).map(p=>{
+  const name=p.name||p.player_name||p.full_name||p.player||'Joueur non identifié';
+  const values=[
+   ['Buts',['goals','goal_count']],['Passes décisives',['assists','assists_count']],
+   ['Tirs',['shots','total_shots']],['Tirs cadrés',['shots_on_target','on_target']],
+   ['Fautes commises',['fouls','fouls_committed']],['Fautes subies',['fouls_suffered','fouls_drawn']],
+   ['Cartons jaunes',['yellow_cards','yellow']],['Cartons rouges',['red_cards','red']],
+   ['Minutes',['minutes','minutes_played']],['Penalties marqués',['penalties_scored','penalty_goals']]
+  ].map(([label,keys])=>{const value=playerMetric(p,keys);return value===null?null:label+': '+value;}).filter(Boolean);
+  const status=p.substitution||p.status||p.position||null;
+  return '<div class="analysis-evidence-item"><strong>'+esc(name)+'</strong><small>'+(p.team?'Équipe : '+esc(p.team)+' · ':'')+(p.position?'Poste : '+esc(p.position)+' · ':'')+(status?'Statut : '+esc(status)+' · ':'')+(values.length?esc(values.join(' · ')):'Statistiques individuelles non détaillées par la source')+'</small></div>';
+ }).join('');
+ const hasPlayerData=playerCards||playerSources.length;
+ const lineups=playerSources.some(x=>x&&typeof x==='object'&&(x.starting_xi||x.starting_lineup||x.substitutes));
+ const sourceUrl=playerSources.map(x=>x?.source_url||x?.url).find(x=>typeof x==='string'&&/^https?:\/\//i.test(x));
+ playerBox.innerHTML=(playerCards?'<div class="analysis-evidence-grid">'+playerCards+'</div>':hasPlayerData?'<p>Données joueurs reçues, mais sans statistiques individuelles exploitables dans le format transmis.</p>':'<strong>Données joueurs indisponibles.</strong><p class="hint" style="margin-top:6px">Buteurs, passeurs, tirs par joueur, cartons, fautes, compositions et minutes ne sont pas encore confirmés pour cette rencontre.</p>')+(lineups?'<p class="analysis-source-note">Une composition ou une liste de remplaçants est disponible dans les données de la rencontre.</p>':'')+(sourceUrl?'<p class="hint">Source joueurs : <a href="'+esc(sourceUrl)+'" target="_blank" rel="noopener noreferrer">ouvrir la source ↗</a></p>':'');
 }
 function loadTeamAnalysis(m){
  const box=$('liveAnalysis');
