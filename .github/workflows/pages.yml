@@ -7,6 +7,8 @@ on:
       - "*.html"
       - "scripts/validate-site.mjs"
       - "data/system-status.json"
+      - "data/espn-event-statistics-summary.json"
+      - "data/agent-execution-errors.json"
       - "data/simulation-lab.json"
       - "data/basketball-simulation-lab.json"
       - ".github/workflows/pages.yml"
@@ -44,6 +46,10 @@ jobs:
           mkdir -p _site/data
           cp index.html calendar.html live.html analysis.html status.html local-ai.html _site/
           cp data/matches.json data/calendar.json data/simulation-lab.json data/system-status.json _site/data/
+          # Publish only aggregate, secret-free diagnostics consumed by the public status dashboard.
+          for file in data/espn-event-statistics-summary.json data/agent-execution-errors.json; do
+            if [ -f "$file" ]; then cp "$file" _site/data/; fi
+          done
           if [ -f data/basketball-simulation-lab.json ]; then cp data/basketball-simulation-lab.json _site/data/; fi
           node --input-type=module -e 'import fs from "node:fs"; const p="_site/data/matches.json"; const d=JSON.parse(fs.readFileSync(p,"utf8")); const active=new Set(["football","basketball"]); const norm=v=>String(v||"").normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().replace(/\b(fc|cf|sc|afc|club)\b/g," ").replace(/[^a-z0-9]+/g," ").trim(); const blocked=new Set(["","tbd","tbc","tba","unknown","home team","away team"]); d.matches=(Array.isArray(d.matches)?d.matches:[]).filter(m=>{const sport=String(m.sport||"").trim().toLowerCase(),home=norm(m.home),away=norm(m.away);return active.has(sport)&&!blocked.has(home)&&!blocked.has(away)&&home!==away;}); d.count=d.matches.length; d.sports_covered=[...new Set(d.matches.map(m=>String(m.sport).toLowerCase()))].sort(); d.additional_competitions_checked=(d.additional_competitions_checked||[]).filter(x=>active.has(String(x.sport||"").toLowerCase())); const slugs=new Set(d.additional_competitions_checked.map(x=>x.slug)); d.additional_sport_diagnostics=Object.fromEntries(Object.entries(d.additional_sport_diagnostics||{}).filter(([k])=>slugs.has(k))); delete d.cricket_series_checked; delete d.cricket_fixtures_collected; fs.writeFileSync(p,JSON.stringify(d,null,2)+"\n");'
           touch _site/.nojekyll
