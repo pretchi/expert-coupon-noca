@@ -228,6 +228,8 @@ body:before{
 .analysis-shelf-grid.analysis-square-grid{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:10px!important;width:100%!important}
 .analysis-tile{aspect-ratio:1/1!important;min-width:0!important;width:100%!important;display:flex!important;flex-direction:column!important;justify-content:space-between!important;gap:8px!important;padding:12px!important;text-align:left!important;border:1px solid #285078!important;border-radius:15px!important;background:linear-gradient(150deg,#102944,#071629)!important;color:var(--text)!important;white-space:normal!important;overflow:hidden!important}
 .analysis-tile:active{transform:scale(.98)}
+.analysis-tile:focus-visible{outline:2px solid #ffd45d;outline-offset:3px}
+.analysis-tile{cursor:pointer;min-height:0}
 .analysis-tile-top{display:flex;flex-direction:column;gap:5px;min-width:0;color:#a9c1dc;font-size:10px;line-height:1.35}
 .analysis-tile-top span{font-weight:850;color:#f4c64f;overflow-wrap:anywhere}
 .analysis-tile-top b{font-size:10px;color:#9eb4cf}
@@ -614,7 +616,9 @@ function renderAnalysisShelf(base){
  if(!shelf)return;
  const now=Date.now();
  const analyzed=(base||[]).filter(m=>{
-  if(!m||!['upcoming','live'].includes(m.status)||!Number.isFinite(Date.parse(m.date))||Date.parse(m.date)<now)return false;
+  if(!m||!['upcoming','live'].includes(String(m.status||'').toLowerCase())||!Number.isFinite(Date.parse(m.date)))return false;
+  const isLive=String(m.status||'').toLowerCase()==='live';
+  if(!isLive&&Date.parse(m.date)<now)return false;
   const independent=simulationByMatch.get(String(m.id));
   const independentReady=!!(independent&&Array.isArray(independent.markets?.result_1x2)&&independent.markets.result_1x2.length&&independent.expected_goals&&independent.evidence);
   const footballReady=m.sport==='football'&&(independentReady||m.prediction?.status==='available');
@@ -661,7 +665,10 @@ function renderAnalysisShelf(base){
  const count=$('analysisCount');if(count)count.textContent=String(analyzed.length);
  shelf.querySelectorAll('[data-analysis-id]').forEach(button=>button.addEventListener('click',()=>{
   const match=analyzed.find(m=>String(m.id)===button.dataset.analysisId);
-  if(match)detail(match);
+  if(match){
+   $('modal').dataset.matchId=String(match.id??(match.home+'-'+match.away+'-'+match.date));
+   detail(match);
+  }
  }));
 }
 
