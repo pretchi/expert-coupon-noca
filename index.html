@@ -528,6 +528,13 @@ function renderAnalysisShelf(base){
   const record=sample?num(summary.wins)+' V · '+num(summary.draws)+' N · '+num(summary.losses)+' D':'Bilan non communiqué';
   return '<section class="dossier-team"><div class="dossier-team-head"><strong>'+esc(name)+'</strong><span>'+results.length+' résultats vérifiés</span></div><div class="dossier-form"><b>'+esc(summary.form||'—')+'</b><span>'+record+'</span><span>10 derniers matchs maximum</span></div>'+metrics+'<details class="dossier-results"><summary>Consulter les '+results.length+' résultats récents</summary><ul>'+rows+'</ul></details></section>';
  };
+ const headToHeadPanel=m=>{
+  const h=m.head_to_head||{},rows=Array.isArray(h.matches)?h.matches:[];
+  if(!rows.length)return '<section class="dossier-team"><div class="dossier-team-head"><strong>Confrontations directes</strong><span>Non disponibles</span></div><p class="dossier-missing">Aucun événement commun vérifié dans les calendriers des deux équipes. Aucune confrontation ne sera supposée.</p></section>';
+  const record=h.home_team_record||{};
+  const list=rows.slice(0,5).map(r=>'<li><span>'+esc(r.date?new Intl.DateTimeFormat('fr-FR',{day:'2-digit',month:'short',year:'numeric',timeZone:'Africa/Algiers'}).format(new Date(r.date)):'Date inconnue')+'</span><b>'+esc(r.home||'—')+' – '+esc(r.away||'—')+'</b><strong>'+num(r.home_score)+' – '+num(r.away_score)+'</strong></li>').join('');
+  return '<section class="dossier-team"><div class="dossier-team-head"><strong>Confrontations directes</strong><span>'+rows.length+' vérifiée(s)</span></div><div class="dossier-form"><b>'+num(record.wins)+' V · '+num(record.draws)+' N · '+num(record.losses)+' D</b><span>Bilan du point de vue de '+esc(m.home)+'</span><span>Historique, non prédictif</span></div><details class="dossier-results" open><summary>Dernières confrontations vérifiées</summary><ul>'+list+'</ul></details><p class="prediction-note">Ces confrontations apportent du contexte ; elles ne sont pas utilisées comme entrée du calcul des probabilités.</p></section>';
+ };
  const grouped=new Map();
  for(const m of upcoming){const key=dayKey(m.date);if(!grouped.has(key))grouped.set(key,[]);grouped.get(key).push(m);}
  let html='',both=0,partial=0;
@@ -554,7 +561,7 @@ function renderAnalysisShelf(base){
    if(hc&&ac)both++;else if(hc||ac)partial++;
    const covered=(hc?1:0)+(ac?1:0);
    const statusText=covered===2?'Deux équipes documentées':covered===1?'Dossier partiel':'Collecte en attente';
-   html+='<article class="analysis-card dossier-card"><div class="analysis-card-top"><span>'+esc(m.competition||m.sport)+'</span><b>📅 '+esc(new Intl.DateTimeFormat('fr-FR',{day:'numeric',month:'long',year:'numeric',timeZone:'Africa/Algiers'}).format(new Date(m.date)))+' · '+esc(timeLabel(m.date))+'</b></div><h4>'+esc(m.home)+' <span>VS</span> '+esc(m.away)+'</h4><div class="dossier-status '+(covered===2?'complete':covered===1?'partial':'pending')+'">'+statusText+' · '+covered+'/2 équipes</div><div class="dossier-teams">'+teamPanel(home,m.statistics?.home,m.home)+teamPanel(away,m.statistics?.away,m.away)+'</div>'+predictionMarkup(m)+simulationMarkup(m)+'<div class="dossier-footer"><span>Source des résultats : '+esc(m.statistics?.source||home?.results?.[0]?.source||'non communiquée')+'</span><button class="details" data-analysis-detail="'+base.indexOf(m)+'">Diagnostic complet ↗</button></div></article>';
+   html+='<article class="analysis-card dossier-card"><div class="analysis-card-top"><span>'+esc(m.competition||m.sport)+'</span><b>📅 '+esc(new Intl.DateTimeFormat('fr-FR',{day:'numeric',month:'long',year:'numeric',timeZone:'Africa/Algiers'}).format(new Date(m.date)))+' · '+esc(timeLabel(m.date))+'</b></div><h4>'+esc(m.home)+' <span>VS</span> '+esc(m.away)+'</h4><div class="dossier-status '+(covered===2?'complete':covered===1?'partial':'pending')+'">'+statusText+' · '+covered+'/2 équipes</div><div class="dossier-teams">'+teamPanel(home,m.statistics?.home,m.home)+teamPanel(away,m.statistics?.away,m.away)+'</div>'+headToHeadPanel(m)+predictionMarkup(m)+simulationMarkup(m)+'<div class="dossier-footer"><span>Source des résultats : '+esc(m.statistics?.source||home?.results?.[0]?.source||'non communiquée')+'</span><button class="details" data-analysis-detail="'+base.indexOf(m)+'">Diagnostic complet ↗</button></div></article>';
   }
   html+='</div>';
  }
