@@ -37,6 +37,12 @@
       "provider": "Groq",
       "purpose": "Analyse indépendante et confrontation critique (agent d'analyse)",
       "required": false
+    },
+    {
+      "name": "SAMBANOVA_API_KEY",
+      "provider": "SambaNova Cloud",
+      "purpose": "Relecture secondaire facultative et non décisionnelle des analyses",
+      "required": false
     }
   ]
 }
