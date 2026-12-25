@@ -6,6 +6,7 @@ on:
     paths:
       - "scripts/audit-api-football.mjs"
       - "scripts/simulate-matches.mjs"
+      - "scripts/analyze-priority-matches.mjs"
       - "scripts/track-prediction-outcomes.mjs"
       - "scripts/calendar-organizer.mjs"
       - "scripts/coordinate-agents.mjs"
@@ -48,7 +49,7 @@ jobs:
         with:
           node-version: 22
       - name: Validate brain, status and simulator script syntax
-        run: node --check scripts/brain-director.mjs && node --check scripts/system-status.mjs && node --check scripts/audit-api-football.mjs && node --check scripts/simulate-matches.mjs && node --check scripts/track-prediction-outcomes.mjs && node --check scripts/archive-research-agent.mjs && node --check scripts/archive-study-agent.mjs && node --check scripts/collect-external-sports-data.mjs && node --check scripts/build-knowledge-base.mjs && node --check scripts/validate-archive-memory.mjs
+        run: node --check scripts/brain-director.mjs && node --check scripts/system-status.mjs && node --check scripts/audit-api-football.mjs && node --check scripts/simulate-matches.mjs && node --check scripts/analyze-priority-matches.mjs && node --check scripts/track-prediction-outcomes.mjs && node --check scripts/archive-research-agent.mjs && node --check scripts/archive-study-agent.mjs && node --check scripts/collect-external-sports-data.mjs && node --check scripts/build-knowledge-base.mjs && node --check scripts/validate-archive-memory.mjs
       - name: Check registered API secrets (values never exposed)
         env:
           TAVILY_API_KEY: ${{ secrets.TAVILY_API_KEY }}
