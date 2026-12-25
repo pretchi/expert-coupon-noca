@@ -19,7 +19,7 @@ const leagues = [
 const api = "https://www.thesportsdb.com/api/v1/json/123";
 const ROTATION_SLOT_MS = 4 * 60 * 60 * 1000;
 const rotationSlot = Math.floor(Date.now() / ROTATION_SLOT_MS);
-const THESPORTSDB_LEAGUES_PER_CYCLE = 4;
+const THESPORTSDB_LEAGUES_PER_CYCLE = 8;
 const thesportsdbOffset = (rotationSlot * THESPORTSDB_LEAGUES_PER_CYCLE) % leagues.length;
 const thesportsdbLeaguesThisCycle = leagues.slice(thesportsdbOffset)
   .concat(leagues.slice(0, thesportsdbOffset))
