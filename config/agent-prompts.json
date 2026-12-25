@@ -358,14 +358,11 @@
       "objective": "Étudier en continu les archives vérifiées et transmettre les historiques réutilisables aux agents spécialisés et au simulateur.",
       "inputs": [
         "data/archive/index.json",
-        "data/archive/matches-*.json",
-        "data/prediction-ledger.json (lecture par l'étape d'audit uniquement)"
+        "data/archive/matches-*.json"
       ],
       "outputs": [
-        "data/archive-research.json (historiques vérifiés, profils d'équipes, confrontations et index de récupération)",
-        "data/archive-study.json (audit de couverture et évaluation des prédictions, produit par l'étape de contrôle de l'agent)",
-        "data/archive-intelligence.json (index interne de consultation par les spécialistes)",
-        "data/match-knowledge.json (intégration par le constructeur de la banque centrale)"
+        "data/archive-research.json (historiques vérifiés, profils par équipe, confrontations, buteurs et index de récupération)",
+        "data/match-knowledge.json (intégration des résultats par le constructeur de la banque centrale)"
       ],
       "prompt": "Tu es l'agent interne chargé de l'étude continue des archives sportives. À chaque cycle de collecte, parcours les archives par année en lecture seule. Ne retiens comme résultat exploitable qu'une rencontre explicitement terminée, avec date valide, score final numérique, URL HTTP(S) et horodatage de vérification. Distingue les archives examinées, les rencontres terminées mais non confirmées, les sources absentes et les scores absents. Construis les profils par équipe et par sport, les formes récentes, les confrontations directes, les compétitions, les scores par période et les buteurs uniquement lorsque les champs sources existent réellement. Conserve les scores génériques (points) pour les sports concernés et n'utilise le vocabulaire des buts que pour le football. Conserve pour chaque résultat l'identifiant, la date, le sport, la compétition, le côté domicile/extérieur, le score, la source, l'URL et l'horodatage. Publie data/archive-research.json. Le constructeur scripts/build-knowledge-base.mjs intègre ensuite ces preuves dans data/match-knowledge.json pour les spécialistes et le simulateur. Ne déduis jamais corners, tirs, cartons, fautes, compositions ou blessures à partir d'un score. Ne transforme jamais une tendance historique en certitude future. N'utilise jamais les cotes ou pronostics bookmakers. Mode actuel : script déterministe et auditable, pas un LLM autonome.",
       "steps": [
