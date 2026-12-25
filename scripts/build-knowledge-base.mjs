@@ -19,6 +19,23 @@ const now = new Date().toISOString();
 const normalize = value => String(value || "").normalize("NFKD").toLowerCase()
   .replace(/[\u0300-\u036f]/g, "").replace(/[^a-z0-9]+/g, " ").trim();
 const isHttpUrl = value => { try { const parsed = new URL(String(value || "")); return parsed.protocol === "http:" || parsed.protocol === "https:"; } catch { return false; } };
+const resultCount = value => Array.isArray(value)
+  ? value.reduce((sum, team) => sum + (team.results || []).length, 0) : 0;
+const chooseRicher = (fresh, old, score) => {
+  if (!fresh || (typeof fresh === "object" && !Object.keys(fresh).length)) return old ?? null;
+  if (!old || (typeof old === "object" && !Object.keys(old).length)) return fresh;
+  return score(fresh) >= score(old) ? fresh : old;
+};
+const chooseBasketballDossier = (fresh, old) => {
+  if (fresh?.status === "available") return fresh;
+  if (old?.status === "available") return old;
+  return fresh || old || null;
+};
+const choosePrediction = (fresh, old) => {
+  if (fresh?.status === "available") return fresh;
+  if (old?.status === "available") return old;
+  return fresh || old || null;
+};
 const addSource = (url, meta = {}) => {
   if (typeof url !== "string" || !/^https?:\/\//i.test(url)) return;
   let parsed; try { parsed = new URL(url); } catch { return; }
@@ -82,15 +99,19 @@ for (const match of matches) {
     countries: { home: match.home_country || null, away: match.away_country || null },
     team_ids: { home: match.home_team_id || null, away: match.away_team_id || null },
     sources: [...new Set([...(old.sources || []), ...(match.sources || []), ...(match.source ? [match.source] : [])])],
-    evidence, recent_results: match.recent_results || old.recent_results || [],
-    head_to_head: match.head_to_head || old.head_to_head || null,
-    statistics: match.statistics || old.statistics || null,
-    analysis_evidence: match.analysis_evidence || old.analysis_evidence || null,
-    // Preserve the full sport-specific dossier so the internal knowledge base
-    // does not discard data already collected for an individual fixture.
-    basketball_analysis: match.basketball_analysis || old.basketball_analysis || null,
-    prediction: match.prediction || old.prediction || null,
-    analysis: match.analysis || old.analysis || null,
+    evidence,
+    // An empty refresh must never erase richer verified evidence already stored.
+    recent_results: chooseRicher(match.recent_results, old.recent_results, resultCount),
+    head_to_head: chooseRicher(match.head_to_head, old.head_to_head, value => Number(value.sample_size || value.matches?.length || 0)),
+    statistics: chooseRicher(match.statistics, old.statistics, value =>
+      Number(value.home?.sample_size || 0) + Number(value.away?.sample_size || 0)),
+    analysis_evidence: chooseRicher(match.analysis_evidence, old.analysis_evidence, value =>
+      Object.values(value).filter(item => item !== null && item !== undefined && item !== "").length),
+    // Keep an existing valid dossier when a later refresh has less coverage.
+    basketball_analysis: chooseBasketballDossier(match.basketball_analysis, old.basketball_analysis),
+    prediction: choosePrediction(match.prediction, old.prediction),
+    analysis: chooseRicher(match.analysis, old.analysis, value =>
+      Object.values(value.comparison || {}).filter(item => item !== null && item !== undefined).length),
     first_seen: old.first_seen || now, last_seen: now,
     last_verified: match.verified_at || old.last_verified || null
   };
