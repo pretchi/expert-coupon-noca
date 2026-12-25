@@ -242,14 +242,21 @@ const basketballCompetitionSlugs = new Map([
 ]);
 // Discard legacy rows without a verifiable league path, or whose source league
 // contradicts the competition of the fixture for which the row was retrieved.
-const basketballResults = Object.fromEntries(
-  Object.entries(database.sport_history?.basketball?.results || {})
-    .filter(([, row]) => {
-      const sourceSlug = basketballSlugFromUrl(row.source_url);
-      const fixtureSlug = basketballCompetitionSlugs.get(normalize(row.retrieved_for_competition || ""));
-      return Boolean(sourceSlug) && (!fixtureSlug || fixtureSlug === sourceSlug);
-    })
-);
+const basketballResults = {};
+// Re-key legacy rows into league-scoped identities instead of copying old keys.
+// This preserves archived history without counting the same ESPN event twice.
+for (const row of Object.values(database.sport_history?.basketball?.results || {})) {
+  const sourceSlug = basketballSlugFromUrl(row.source_url);
+  const fixtureSlug = basketballCompetitionSlugs.get(normalize(row.retrieved_for_competition || ""));
+  if (!sourceSlug || (fixtureSlug && fixtureSlug !== sourceSlug)) continue;
+  const teamNameKey = normalize(row.team);
+  const date = String(row.date || "");
+  if (!teamNameKey || !Number.isFinite(Date.parse(date))) continue;
+  const eventId = String(row.event_id || ["basketball", date, teamNameKey, normalize(row.opponent)].join("|"));
+  const teamKey = `${sourceSlug}|${teamNameKey}`;
+  const resultKey = [teamKey, eventId, date].join("|");
+  basketballResults[resultKey] = { ...row, id: resultKey, event_id: eventId, league_slug: sourceSlug };
+}
 let basketballFixturesWithAnalysis = 0;
 for (const match of matches) {
   if (match.sport !== "basketball" || match.basketball_analysis?.status !== "available") continue;
