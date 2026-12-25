@@ -51,7 +51,7 @@
       "status": "active",
       "schedule": "every 4 hours",
       "api_key_required": false,
-      "publication_review": "Respect free-tier limits, attribution and current provider terms; requests are deliberately spaced to avoid rate limiting."
+      "publication_review": "Free API terms permit lookup for development/testing; confirm that the current public GitHub Pages website deployment is covered before treating this source as unrestricted public production data. App-store publication requires Premium/Business. Verify image-by-image third-party rights; do not use artwork with unknown licence."
     },
     {
       "id": "sportscore-match-details",
@@ -471,6 +471,70 @@
       },
       "documentation": "https://sportsevents24.com/api",
       "admission": "Ne pas activer avant vérification de la réponse réelle, des conditions de réutilisation/publication et de l'apport net par sport. Quotas modestes; pas de collecte massive."
+    },
+    {
+      "id": "sportscore-free-api",
+      "name": "SportScore public API",
+      "domain": "sportscore.com",
+      "url": "https://sportscore.com/developers/",
+      "documentation": "https://sportscore.com/developers/terms/",
+      "api": "https://sportscore.com/api/widget/",
+      "role": [
+        "live_scores",
+        "fixtures_by_team",
+        "results",
+        "standings",
+        "top_scorers",
+        "player_statistics",
+        "match_details"
+      ],
+      "sports": [
+        "football",
+        "basketball",
+        "cricket",
+        "tennis"
+      ],
+      "status": "candidate_derived_enrichment_only",
+      "mode": "public_api_no_key",
+      "api_key_required": false,
+      "free_tier": {
+        "price": 0,
+        "requests_per_24h_per_ip": 10000,
+        "cache_seconds": 60
+      },
+      "attribution": "A visible clickable SportScore link is required on every page/surface rendering its data.",
+      "condition": "Terms permit caching and derived dashboards/analytics, but prohibit mirroring/rehosting raw API responses as a competing data feed and bulk redistribution. Use only for secondary verification or derived indicators; never ingest raw response bodies into data/matches.json. Exclude odds fields entirely.",
+      "admission": "Candidate only: validate one response per supported sport and implement the visible attribution before any use. Not an active calendar collector."
+    },
+    {
+      "id": "jolpica-f1-api",
+      "name": "Jolpica F1 API",
+      "domain": "api.jolpi.ca",
+      "url": "https://api.jolpi.ca/ergast/f1/",
+      "documentation": "https://github.com/jolpica/jolpica-f1",
+      "role": [
+        "formula_one_calendar",
+        "race_results",
+        "qualifying",
+        "driver_standings",
+        "constructor_standings",
+        "laps",
+        "pit_stops"
+      ],
+      "sports": [
+        "formula_one"
+      ],
+      "status": "candidate_noncommercial_only",
+      "mode": "public_api_no_key",
+      "api_key_required": false,
+      "free_tier": {
+        "price": 0,
+        "requests_per_second": 4,
+        "requests_per_hour": 500
+      },
+      "data_license": "CC-BY-NC-SA-4.0",
+      "condition": "Free API use is non-commercial only. Public data must be attributed and derived datasets shared under the same licence. Commercial use requires prior contact/licence. Do not use database dumps as current live schedule.",
+      "admission": "Candidate for historical F1 results and race calendar only if Expert Coupon remains non-commercial; test endpoints and preserve attribution/share-alike before activation."
     }
   ],
   "policies": {
@@ -1362,7 +1426,7 @@
       ]
     }
   ],
-  "updated_at": "2026-12-25T16:51:45.177Z",
+  "updated_at": "2026-12-25T16:57:43.637Z",
   "discovery_summary": {
     "domains_catalogued": 8,
     "newly_discovered_pending_review": 3,
