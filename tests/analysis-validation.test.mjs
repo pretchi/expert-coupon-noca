@@ -45,3 +45,10 @@ test("basketball history: never mixes ESPN league schedules with colliding team 
   assert.equal(isBasketballResultFromCompetition(ncaaRow, "NCAA Men's Basketball"), true);
   assert.equal(isBasketballResultFromCompetition(nbaRow, "Unknown League"), false);
 });
+
+
+test("basketball history: rejects a colliding team ID when the team name differs", () => {
+  const nbaRow = { team: "New York Knicks", team_id: "13", source_url: "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/teams/13/schedule" };
+  assert.equal(isBasketballResultFromCompetition(nbaRow, "NBA", "New York Knicks"), true);
+  assert.equal(isBasketballResultFromCompetition(nbaRow, "NBA", "Los Angeles Lakers"), false);
+});
