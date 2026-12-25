@@ -837,3 +837,12 @@ Le cycle suivant a confirmé la consommation effective de l'archive, et remplace
 - `data/simulation-lab.json` généré à 18:38:14Z : `archive_research_used: true`, mémoire utilisée : `data/archive-intelligence.json`, 39 rencontres candidates ont consommé au moins un historique d'équipe archivé, et 15 confrontations vérifiées ont été trouvées.
 - 105 simulations sur 112 candidates ; 7 restent sans historique suffisant. Les marchés d'événements (corners, tirs, cartons, fautes, etc.) restent en attente de données événementielles vérifiées.
 - La couverture de l'archive étudiée demeure limitée au football et à OpenLigaDB. Cette réussite confirme le raccordement, pas encore la couverture mondiale ou multi-sports.
+
+
+### Résultat de l'utilisation effective de la mémoire historique — 25 décembre 2026
+
+- Le simulateur privilégie désormais l'index interne frais `data/archive-intelligence.json` produit par l'étape d'audit/recherche, avec repli sur `data/archive-research.json` si l'index enrichi n'est pas disponible.
+- La banque centrale `data/match-knowledge.json` continue d'importer les résultats vérifiés depuis `data/archive-research.json`.
+- Dernière simulation publiée après raccordement : `archive_research_used: true`, 3 173 scores archivés disponibles, **39 rencontres simulées avec au moins un historique d'équipe issu des archives**, et 15 confrontations directes vérifiées disponibles comme contexte.
+- Ce résultat remplace l'ancien constat provisoire de zéro historique d'équipe consommé. Les 39 cas sont désormais un usage observé, pas une promesse.
+- La couverture historique reste limitée aux archives football actuellement présentes et à OpenLigaDB comme source observée ; l'extension à d'autres sports dépendra de l'arrivée d'archives vérifiées pour ces sports.
