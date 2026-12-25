@@ -250,6 +250,37 @@ const basketballResults = Object.fromEntries(
       return Boolean(sourceSlug) && (!fixtureSlug || fixtureSlug === sourceSlug);
     })
 );
+// Seed the club basketball history from explicitly verified archived results.
+// The archive researcher already checks finished status, score, source URL and verification time.
+for (const profile of Object.values(archiveResearch.teams || {})) {
+  const profileSport = profile.sport || profile.sports?.[0] || "unknown";
+  if (profileSport !== "basketball" && !(profile.sports || []).includes("basketball")) continue;
+  const teamName = profile.name || profile.team || "";
+  for (const row of (profile.last_results || [])) {
+    const competition = row.competition || (profile.competitions || []).find(name => basketballCompetitionSlugs.has(normalize(name)));
+    const leagueSlug = basketballCompetitionSlugs.get(normalize(competition || ""));
+    const pointsFor = row.points_for ?? row.score_for;
+    const pointsAgainst = row.points_against ?? row.score_against;
+    const eventId = String(row.event_id || row.match_id || "");
+    if (!leagueSlug || row.sport !== "basketball" || !teamName || !eventId ||
+        !Number.isFinite(Date.parse(row.date || "")) || !isHttpUrl(row.source_url) ||
+        !Number.isFinite(Date.parse(row.verified_at || "")) ||
+        !Number.isFinite(Number(pointsFor)) || !Number.isFinite(Number(pointsAgainst)) ||
+        Number(pointsFor) < 0 || Number(pointsAgainst) < 0 || !["W", "L"].includes(row.result)) continue;
+    const team = row.team || teamName;
+    const teamKey = `${leagueSlug}|${normalize(team)}`;
+    const resultKey = [teamKey, eventId, row.date].join("|");
+    if (basketballResults[resultKey]) continue;
+    basketballResults[resultKey] = {
+      id: resultKey, event_id: eventId, date: row.date, sport: "basketball", league_slug: leagueSlug,
+      competition, team, team_id: null, opponent: row.opponent || null, side: row.venue || null,
+      score_for: Number(pointsFor), score_against: Number(pointsAgainst), score_unit: "points",
+      points_for: Number(pointsFor), points_against: Number(pointsAgainst), result: row.result,
+      source: row.source || "Verified archive", source_url: row.source_url, verified_at: row.verified_at,
+      archived: true, historical_sample_type: "verified_archive", license: row.license || null
+    };
+  }
+}
 let basketballFixturesWithAnalysis = 0;
 for (const match of matches) {
   if (match.sport !== "basketball" || match.basketball_analysis?.status !== "available") continue;
