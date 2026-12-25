@@ -9,6 +9,8 @@ let sourceRegistry = { discovered_sources: [] };
 try { sourceRegistry = JSON.parse(await fs.readFile(registryPath, "utf8")); } catch {}
 let externalSports = { team_results: [], cricket_match_summaries: [], nfl_reference: { status: 'not_loaded' }, sources: {} };
 try { externalSports = JSON.parse(await fs.readFile('data/external-sports-knowledge.json', 'utf8')); } catch {}
+let archiveResearch = { generated_at: null, coverage: {}, teams: {} };
+try { archiveResearch = JSON.parse(await fs.readFile('data/archive-research.json', 'utf8')); } catch {}
 let archiveResearch = { teams: {}, coverage: {}, generated_at: null };
 try { archiveResearch = JSON.parse(await fs.readFile('data/archive-research.json', 'utf8')); } catch {}
 let database = { version: 1, created_at: new Date().toISOString(), updated_at: null, fixtures: {}, teams: {}, results: {}, sources: {}, external_sports: {} };
@@ -134,6 +136,62 @@ database.archive_research = {
   source_counts: archiveResearch.source_counts || {},
   policy: archiveResearch.policy || "Only source-verified finished results; unconfirmed archive records excluded."
 };
+// Importer les résultats historiques étudiés par l'agent des archives.
+// Seuls les résultats avec score final et preuve source sont présents dans ce rapport.
+for (const profile of Object.values(archiveResearch.teams || {})) {
+  const teamName = profile.name || profile.team || "";
+  const teamKey = normalize(teamName);
+  if (!teamKey) continue;
+  const team = database.teams[teamKey] || {
+    id: teamKey, name: teamName, aliases: [], sports: [], competitions: [],
+    first_seen: now, fixture_ids: []
+  };
+  for (const sport of (profile.sports || [])) if (!team.sports.includes(sport)) team.sports.push(sport);
+  for (const competition of (profile.competitions || [])) if (!team.competitions.includes(competition)) team.competitions.push(competition);
+  team.archive_profile = {
+    archive_matches: Number(profile.archive_matches || 0),
+    wins: Number(profile.wins || 0), draws: Number(profile.draws || 0), losses: Number(profile.losses || 0),
+    goals_for: Number(profile.goals_for || 0), goals_against: Number(profile.goals_against || 0),
+    average_goals_for: profile.average_goals_for ?? null,
+    average_goals_against: profile.average_goals_against ?? null,
+    form_last_5: profile.form_last_5 || "",
+    last_results: profile.last_results || []
+  };
+  team.last_archive_reviewed_at = archiveResearch.generated_at || now;
+  database.teams[teamKey] = team;
+  for (const result of (profile.last_results || [])) {
+    if (!result?.event_id || !Number.isFinite(Date.parse(result.date || "")) ||
+        !/^https?:\/\//i.test(result.source_url || "") ||
+        !["W", "D", "L"].includes(result.result)) continue;
+    const resultKey = [teamKey, String(result.event_id), result.date].join("|");
+    database.results[resultKey] = {
+      ...database.results[resultKey],
+      id: resultKey, event_id: String(result.event_id), date: result.date,
+      sport: result.sport || profile.sports?.[0] || "unknown",
+      competition: result.competition || null, team: result.team || teamName,
+      opponent: result.opponent || null, side: result.venue || null,
+      goals_for: Number(result.goals_for), goals_against: Number(result.goals_against),
+      result: result.result, source: result.source || "unknown",
+      source_url: result.source_url, verified_at: result.verified_at || null,
+      archived: true, license: result.license || null,
+      halftime_goals_for: result.halftime_goals_for ?? null,
+      halftime_goals_against: result.halftime_goals_against ?? null
+    };
+    addSource(result.source_url, {
+      role: "verified_archived_results", sport: result.sport || profile.sports?.[0],
+      competition: result.competition, verified_at: result.verified_at
+    });
+  }
+}
+database.archive_research = {
+  generated_at: archiveResearch.generated_at || null,
+  agent_id: archiveResearch.agent_id || "archive-research-agent",
+  execution_mode: archiveResearch.execution_mode || "not_run",
+  coverage: archiveResearch.coverage || {},
+  sport_counts: archiveResearch.sport_counts || {},
+  policy: archiveResearch.policy || "Only verified final results may inform historical analysis."
+};
+
 for (const source of (sourceRegistry.discovered_sources || [])) {
   const urls = [...(source.example_urls || [])];
   if (!urls.length) continue;
@@ -185,7 +243,9 @@ database.stats = {
   matches_processed_this_run: matches.length,
   verified_archived_results: Number(archiveResearch.coverage?.verified_finished || 0),
   external_national_team_results: (externalSports.team_results || []).length,
-  external_cricket_matches: (externalSports.cricket_match_summaries || []).length
+  external_cricket_matches: (externalSports.cricket_match_summaries || []).length,
+  verified_archived_results: Number(archiveResearch.coverage?.verified_finished || 0),
+  archived_teams_profiled: Object.keys(archiveResearch.teams || {}).length
 };
 await fs.writeFile(databasePath, JSON.stringify(database, null, 2) + "\n");
 console.log("Sports knowledge base updated:", JSON.stringify(database.stats));
