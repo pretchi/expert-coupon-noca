@@ -102,10 +102,11 @@ for (const match of matches) {
 // Réinjecter dans la mémoire centrale les résultats archivés confirmés.
 for (const profile of Object.values(archiveResearch.teams || {})) {
   const teamName = profile.name || profile.team || "";
-  const teamKey = normalize(teamName);
+  const profileSport = profile.sport || profile.sports?.[0] || "unknown";
+  const teamKey = `${profileSport}:${normalize(teamName)}`;
   if (!teamKey) continue;
   const team = database.teams[teamKey] || {
-    id: teamKey, name: teamName, aliases: [], sports: [], competitions: [],
+    id: teamKey, name: teamName, sport: profileSport, aliases: [], sports: [profileSport], competitions: [],
     first_seen: now, fixture_ids: []
   };
   for (const sport of (profile.sports || [])) if (!team.sports.includes(sport)) team.sports.push(sport);
@@ -181,7 +182,9 @@ for (const source of (sourceRegistry.discovered_sources || [])) {
   }
 }
 for (const team of Object.values(database.teams)) {
-  const results = Object.values(database.results).filter(item => normalize(item.team) === team.id)
+  const teamNameKey = String(team.id).includes(":") ? String(team.id).slice(String(team.id).indexOf(":") + 1) : String(team.id);
+  const teamSport = team.sport || null;
+  const results = Object.values(database.results).filter(item => normalize(item.team) === teamNameKey && (!teamSport || item.sport === teamSport))
     .sort((a, b) => Date.parse(b.date) - Date.parse(a.date));
   team.results_count = results.length;
   team.last_results = results.slice(0, 20);
