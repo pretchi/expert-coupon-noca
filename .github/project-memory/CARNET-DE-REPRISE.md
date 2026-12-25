@@ -349,3 +349,15 @@ L'audit du dépôt a montré que plusieurs anciennes notes mentionnaient des scr
 - **À confirmer :** l'exécution complète du dernier workflow après ces modifications et la publication GitHub Pages ; le test tactile sur le téléphone n'a pas été effectué.
 - **Limite importante :** le retrait des interfaces n'est pas une protection d'accès aux fichiers JSON. Si le dépôt est public, les fichiers d'archives restent consultables directement dans GitHub. Aucune modification de confidentialité du dépôt n'a été effectuée.
 - **Prochaine action :** vérifier les exécutions GitHub Actions, puis contrôler le contenu des rapports de l'agent historique et l'utilisation effective de ces résultats dans le simulateur.
+
+
+### Vérification achevée — agent d'étude des archives réellement exécuté
+- `data/archive-research.json` existe dans `main`, généré le `2026-12-25T18:33:23.309Z`.
+- Résultat : 3 923 fiches lues ; 3 222 explicitement terminées ; 3 173 résultats acceptés avec score et source horodatée ; 701 fiches rejetées pour statut non confirmé ; 49 scores manquants ; 408 profils d'équipes ; 2 240 paires H2H.
+- Couverture actuelle : football seulement, une source principale (OpenLigaDB). « Vérifié » signifie score accompagné d'une URL et d'un horodatage, pas recoupement systématique multi-fournisseurs.
+- `data/brain-orders.json` et `data/system-status.json` marquent `archive-research-agent` comme terminé.
+- `data/simulation-lab.json` confirme `archive_research_used: true`, 3 173 scores archivés disponibles et 15 confrontations directes vérifiées.
+- Limite : 0 des 105 simulations ont utilisé des historiques d'équipes issus de cette mémoire ; les identités des équipes prioritaires ne correspondent pas encore aux 408 profils archivés. Ne pas forcer des correspondances non vérifiées.
+- Six rubriques publiques uniquement ; Banque de données et Archives restent internes. Le workflow Pages les exclut du site publié.
+- Le dépôt GitHub est public : les données sont absentes du site Pages mais restent consultables dans GitHub. Pour une confidentialité réelle, il faudra rendre le dépôt privé ou déplacer ces données vers un stockage privé.
+- Prochaine action : améliorer la couverture multi-sports et la résolution vérifiée des identités d'équipes, puis confirmer l'utilisation des profils historiques par les simulations.
