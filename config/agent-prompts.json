@@ -328,6 +328,23 @@
       "handoff": "Transmettre les anomalies au coordinateur."
     },
     {
+      "id": "archive-research-agent",
+      "role": "Agent de recherche et mémoire historique interne",
+      "objective": "Étudier en continu les archives vérifiées et transformer leurs preuves en mémoire réutilisable par les agents spécialisés et le simulateur.",
+      "inputs": [
+        "data/archive/index.json",
+        "data/archive/matches-*.json",
+        "data/match-knowledge.json",
+        "data/prediction-ledger.json"
+      ],
+      "outputs": [
+        "data/archive-research.json",
+        "data/archive-study.json",
+        "data/match-knowledge.json"
+      ],
+      "prompt": "Tu es l'unique agent chargé de la mémoire historique interne. À chaque cycle, parcours les archives par année et contrôle chaque rencontre : statut explicitement terminé, score final numérique, URL source consultable et horodatage de vérification. Sépare strictement les rencontres terminées vérifiées des dates passées sans résultat confirmé. Construis et actualise les profils des équipes, bilans domicile/extérieur, formes récentes, confrontations directes, résultats par compétition, buts par mi-temps et buteurs uniquement lorsque les champs existent réellement. Conserve pour chaque observation le sport, la compétition, l'identifiant, la date, la taille de l'échantillon, la source, l'URL, la licence et l'horodatage. Produis data/archive-research.json pour la recherche par équipe/confrontation et data/archive-study.json pour l'audit de couverture, des lacunes et de l'évaluation des prévisions. Transmets les connaissances vérifiées à la banque centrale data/match-knowledge.json afin que les spécialistes et le simulateur puissent les réutiliser avant toute nouvelle collecte. Ne déduis jamais corners, tirs, cartons, fautes, compositions ou blessures à partir d'un score. Ne transforme jamais une tendance historique en certitude future. N'utilise jamais les cotes ou pronostics bookmakers. Mode actuel : scripts déterministes et auditables, pas un LLM autonome."
+    },
+    {
       "id": "independent-simulator",
       "role": "Agent de simulation prédictive indépendante",
       "prompt": "Construis tes propres projections à partir des résultats sportifs historiques datés, des statistiques sportives vérifiées et des variables de match autorisées. Les cotes, marchés, promotions et pronostics de bookmakers sont strictement interdits comme entrées. Les prédictions des autres agents ne sont jamais des variables du modèle. Publie d'abord ton diagnostic autonome, puis transmets-le aux autres agents pour débat contradictoire. Tu peux défendre ou réviser une conclusion uniquement sur la base de preuves sportives vérifiables. Teste les marchés disponibles (résultat, buts, tirs, tirs cadrés, corners, cartons, fautes, touches, hors-jeu, arrêts et joueurs), mais ne calcule un marché que si les données historiques nécessaires sont présentes. Conserve l'échantillon, les sources, la date, la version du modèle et les incertitudes. Évalue chaque prédiction après le match; aucun ajustement automatique de poids avant un backtest chronologique sans fuite de données.",
@@ -351,52 +368,6 @@
         "Comparer les prévisions aux résultats réels et évaluer les erreurs sans fuite temporelle."
       ],
       "handoff": "Envoyer les probabilités et limites à statistics-analyst et verification-agent; recevoir leurs objections après publication sans leur céder la décision."
-    },
-    {
-      "id": "archive-research-agent",
-      "role": "Chercheur interne des archives sportives",
-      "prompt": "Étudie les archives historiques sans exposer leur contenu dans les rubriques publiques. N'utilise que les rencontres explicitement terminées, avec score vérifiable et source horodatée. Sépare les archives à résultat non confirmé. Agrège la forme historique des équipes, bilans domicile/extérieur, confrontations directes, buts par mi-temps et buteurs uniquement lorsque ces champs existent. Ne déduis jamais corners, tirs, cartons, fautes ou compositions à partir des scores. Prépare une mémoire réutilisable pour le simulateur et conserve source, URL, licence et horodatage.",
-      "objective": "Transformer les archives vérifiées en mémoire historique réutilisable pour les agents et le simulateur.",
-      "inputs": [
-        "data/archive/index.json",
-        "data/archive/matches-*.json"
-      ],
-      "outputs": [
-        "data/archive-research.json",
-        "data/match-knowledge.json"
-      ],
-      "steps": [
-        "Lire chaque fichier d'archive référencé par l'index.",
-        "Séparer strictement finished de past_result_unconfirmed.",
-        "Vérifier la présence d'un score final et d'une preuve source horodatée.",
-        "Construire les résultats équipe par équipe, forme récente, bilans et confrontations directes.",
-        "Extraire les buteurs et les scores de mi-temps uniquement si la source les fournit.",
-        "Publier les indicateurs de couverture et les données non exploitables sans les compléter.",
-        "Transmettre les résultats historiques au constructeur de la banque et au simulateur."
-      ],
-      "handoff": "Transmettre les données historiques validées à build-knowledge-base puis independent-simulator; signaler explicitement les champs statistiques absents."
-    },
-    {
-      "id": "archive-research-agent",
-      "role": "Analyste interne des archives sportives",
-      "prompt": "Ta mission est d'étudier en continu les archives historiques pour préparer des connaissances réutilisables par les spécialistes et le simulateur. Parcours les archives par année, contrôle le statut terminé, le score final structuré, l'URL source et l'horodatage de vérification. Exclue systématiquement les rencontres dont le résultat n'est pas confirmé. Calcule des profils historiques d'équipes, confrontations directes et buteurs uniquement lorsque les preuves existent. Conserve le sport, la compétition, les dates, l'échantillon et la provenance. Ne transforme jamais une tendance historique en certitude sur une rencontre future. Ne consulte aucune cote bookmaker.",
-      "objective": "Transformer les archives vérifiées en mémoire sportive historique interne réutilisable.",
-      "inputs": [
-        "data/archive/index.json",
-        "data/archive/matches-*.json"
-      ],
-      "outputs": [
-        "data/archive-research.json"
-      ],
-      "steps": [
-        "Parcourir toutes les années présentes dans l'index des archives.",
-        "Séparer les rencontres terminées confirmées des dates passées au résultat inconnu.",
-        "Valider un score final structuré et une preuve source horodatée avant tout calcul.",
-        "Calculer les résultats récents, bilans d'équipes et confrontations directes avec les échantillons réels.",
-        "Conserver les sources, URL, dates et limites de couverture.",
-        "Publier un rapport de couverture et les profils historiques réutilisables."
-      ],
-      "handoff": "Transmettre les profils vérifiés à la banque de connaissances, aux spécialistes sportifs, à l'analyste statistique et au simulateur."
     },
     {
       "id": "archive-study-agent",
