@@ -65,7 +65,7 @@ let data=null,selected='all';
 const collapsedDays=new Set();
 $('calendar').addEventListener('click',e=>{const b=e.target.closest('button[data-toggle-day]');if(!b)return;const key=b.dataset.toggleDay;if(collapsedDays.has(key))collapsedDays.delete(key);else collapsedDays.add(key);const expanded=!collapsedDays.has(key);b.setAttribute('aria-expanded',String(expanded));const panel=document.getElementById('calendar-day-'+key);if(panel)panel.hidden=!expanded;});
 function render(){
- const futureDays=data.days.map(day=>({...day,matches:day.matches.filter(m=>String(m.status||'').toLowerCase()==='upcoming'&&Number.isFinite(Date.parse(m.kickoff_utc))&&Date.parse(m.kickoff_utc)>Date.now())})).filter(day=>day.matches.length);
+ const futureDays=data.days.map(day=>({...day,matches:day.matches.filter(m=>String(m.status||'').toLowerCase()==='upcoming'&&/^https?:\\/\\//i.test(m.source_url||'')&&Number.isFinite(Date.parse(m.kickoff_utc))&&Date.parse(m.kickoff_utc)>Date.now())})).filter(day=>day.matches.length);
  const total=futureDays.reduce((sum,day)=>sum+day.matches.length,0);
  const days=selected==='all'?futureDays:futureDays.filter(d=>d.date===selected);
  $('total').textContent=total;$('scheduled').textContent=total;$('daysCount').textContent=futureDays.length;
