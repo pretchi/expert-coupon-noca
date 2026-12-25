@@ -710,3 +710,15 @@ Lecture des archives annuelles :
 - **Résultat :** la mémoire d'archives n'est plus seulement stockée : elle est étudiée, contrôlée, importée et effectivement utilisée par le simulateur quand l'échantillon le nécessite.
 - **Limites :** les 3 173 résultats confirmés proviennent d'OpenLigaDB dans ce cycle ; la couverture historique vérifiée est encore principalement football. Tennis reste absent des collectes acceptées.
 - **Prochaine action :** poursuivre l'enrichissement des rubriques publiques et des données multi-sports ; élargir les sources historiques indépendantes et les événements de match (tirs, corners, cartons, fautes) uniquement lorsqu'ils sont réellement disponibles.
+
+
+### Complément — couverture des archives par sport (25 décembre 2026)
+
+- **Audit brut des fichiers d'archives :** 3 917 rencontres football et 6 cricket, soit 3 923 dossiers au total. Aucun tennis ou basketball dans l'archive historique actuelle.
+- **Cricket :** les six dossiers ont `archive_status=past_result_unconfirmed` et `status=unknown`. Même lorsque des chaînes de score sont présentes, elles ne sont pas admises dans les bilans tant que la fin et le résultat ne sont pas confirmés.
+- **Agent de recherche :** `archive-research-agent.mjs` produit maintenant `sport_coverage` avec, pour chaque sport, le nombre d'archives, de rencontres explicitement terminées, de résultats vérifiés et de dossiers rejetés (statut non confirmé, source absente, score absent).
+- **Agent d'audit :** `archive-study-agent.mjs` distingue désormais le volume brut et le nombre de résultats vérifiés par sport ; il ne calcule plus un taux de 100 % à partir d'un échantillon qui ne contenait que des résultats déjà vérifiés.
+- **Pilotage :** `system-status.mjs` transmet la couverture par sport et `status.html` l'affiche dans le panneau interne de mémoire sportive.
+- **Validation :** `validate-archive-memory.mjs` vérifie que les totaux par sport correspondent au total de l'index et au nombre global de résultats vérifiés.
+- **Tests de syntaxe :** compilation réussie de l'agent d'archives, de l'agent d'audit, du validateur, du constructeur de base, du simulateur, du rapport système et de la page Pilotage.
+- **État restant :** le workflow de coordination qui doit régénérer les rapports avec cette nouvelle ventilation est en attente ; confirmer sa réussite avant de considérer le nouveau rapport par sport comme publié.
