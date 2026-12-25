@@ -77,7 +77,7 @@ function deduplicateMatches(items) {
 }
 
 const ACTIVE_SPORTS = new Set(["football", "basketball"]);
-const matches = deduplicateMatches(rawMatches).filter(match => ACTIVE_SPORTS.has(String(match.sport ?? "").trim().toLowerCase()));
+const matches = deduplicateMatches(rawMatches).filter(match => {\n  const sport = String(match.sport ?? "").trim().toLowerCase();\n  const home = normalizeTeam(match.home), away = normalizeTeam(match.away);\n  const placeholders = new Set(["", "tbd", "tbc", "tba", "unknown", "home team", "away team"]);\n  return ACTIVE_SPORTS.has(sport) && !placeholders.has(home) && !placeholders.has(away) && home !== away;\n});
 function sourceEvidence(match) {
   const records = Array.isArray(match.source_records) ? match.source_records : [];
   const domains = [...new Set(records.map(record => {
