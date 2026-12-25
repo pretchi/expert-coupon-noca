@@ -99,17 +99,19 @@ for (const [profileKey, profile] of Object.entries(externalProfiles)) {
     continue;
   }
   for (const result of profile.last_results) {
+    const scoreValid = result.sport === "cricket"
+      ? result.score_unit === "outcome_only" && result.score_for === null && result.score_against === null
+      : finiteScore(result.score_for) && finiteScore(result.score_against);
     if (result.sport !== profile.sport || result.level !== profile.level ||
         !dateOk(result.date) || !dateOk(result.verified_at) || !urlOk(result.source_url) ||
-        !result.license || !finiteScore(result.score_for) || !finiteScore(result.score_against) ||
-        !["W", "D", "L"].includes(result.result)) {
+        !result.license || !scoreValid || !["W", "D", "L"].includes(result.result)) {
       fail("unproven or malformed external team result for profile " + profileKey);
       continue;
     }
     externalUsableResults++;
   }
 }
-const externalExpected = Number(study.external_reference_catalogue?.scored_team_result_records || 0);
+const externalExpected = Number(study.external_reference_catalogue?.verified_team_result_records || study.external_reference_catalogue?.scored_team_result_records || 0);
 if (externalExpected > 0 && Object.keys(externalProfiles).length !== Number(study.external_reference_catalogue?.external_team_profiles || 0)) {
   fail("external team profile count differs from the archive study report");
 }
