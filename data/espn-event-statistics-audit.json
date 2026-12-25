@@ -1,32 +1,29 @@
 {
   "schema_version": 1,
-  "audited_at": "2026-12-25T20:11:02.278Z",
+  "audited_at": "2026-12-25T20:12:23.795Z",
   "purpose": "One-sample internal validation only; no odds, no prediction inputs, no public publication.",
   "provider": "ESPN public event summary",
   "status": "sample_received_with_statistics",
   "requests_made": 1,
   "sample": {
     "sport": "football",
-    "slug": "por.1",
-    "event_id": "401885389",
-    "match_id": "espn-401885354",
-    "upcoming_match": "Maritimo - Braga",
-    "historical_team": "Maritimo",
-    "historical_opponent": "C.D. Nacional",
-    "historical_competition": "Portuguese Primeira Liga",
-    "historical_date": "2026-11-27T20:15:00.000Z",
-    "source_url": "https://site.api.espn.com/apis/site/v2/sports/soccer/por.1/summary?event=401885389"
+    "slug": "bel.1",
+    "event_id": "401878934",
+    "match_id": "espn-401878905",
+    "upcoming_match": "Racing Genk - Lommel SK",
+    "historical_team": "Lommel SK",
+    "historical_opponent": "Standard Liege",
+    "historical_competition": "Belgian Pro League",
+    "historical_date": "2026-11-22T18:15:00.000Z",
+    "source_url": "https://site.api.espn.com/apis/site/v2/sports/soccer/bel.1/summary?event=401878934"
   },
   "available_team_statistics": [
-    "accurateCrosses",
-    "accurateLongBalls",
     "accuratePasses",
     "blockedShots",
     "crossPct",
     "effectiveClearance",
     "effectiveTackles",
     "foulsCommitted",
-    "interceptions",
     "longballPct",
     "offsides",
     "passPct",
@@ -39,8 +36,6 @@
     "shotsOnTarget",
     "tacklePct",
     "totalClearance",
-    "totalCrosses",
-    "totalLongBalls",
     "totalPasses",
     "totalShots",
     "totalTackles",
@@ -49,9 +44,7 @@
   ],
   "available_player_statistics": [
     "accuratePasses",
-    "bigChanceCreated",
     "defensiveInterventions",
-    "duelsWon",
     "effectiveTackles",
     "goalsConceded",
     "saves",
@@ -67,7 +60,7 @@
   "leader_player_count": 8,
   "leader_group_shapes": [
     {
-      "team": "Maritimo",
+      "team": "Lommel SK",
       "categories": [
         {
           "name": "Total Shots",
@@ -88,7 +81,7 @@
       ]
     },
     {
-      "team": "C.D. Nacional",
+      "team": "Standard Liege",
       "categories": [
         {
           "name": "Total Shots",
@@ -125,7 +118,6 @@
     "odds",
     "pickcenter",
     "rosters",
-    "seasonseries",
     "standings",
     "videos",
     "wallclockAvailable"
