@@ -575,10 +575,13 @@ async function requestLocalAi(match){
    'Réponds toujours avec les noms exacts des équipes, jamais avec les mots home ou away.',
    'Les seules données utilisables sont celles présentes dans statistical_result.',
    'N’invente aucun bilan victoire-nul-défaite, aucune statistique ni aucun fait.',
+   'Les nombres home_recent_matches et away_recent_matches indiquent seulement la taille des échantillons : ils ne prouvent aucune victoire ni aucune dynamique.',
+   'Ne parle pas de forme récente, de victoires récentes, de classement, de blessures, de composition ou de stade : ces informations ne sont pas fournies dans statistical_result.',
    'Ne déduis aucun avantage du stade ou du terrain sans donnée chiffrée explicite.',
+   'Présente le pourcentage comme une estimation du modèle, pas comme une certitude. Une probabilité de 60% laisse 40% aux autres issues.',
    'Compare les probabilités 1N2 et les buts attendus. Si les probabilités sont proches ou la confiance limitée, dis clairement que le match est incertain.',
    'Ne transforme pas une probabilité en certitude et ne recommande pas de pari garanti.',
-   'Réponds en français en 3 phrases maximum.'
+   'Réponds en français en 3 phrases maximum, uniquement avec des éléments présents dans les données.'
   ],
   statistical_result:{
    model:simulation.model,
