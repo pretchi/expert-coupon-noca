@@ -580,3 +580,16 @@ Lecture des archives annuelles :
 - 2024 : 42 fiches football ; 21 terminées et 21 non confirmées.
 - L'agent d'étude a validé 3 173 scores historiques sourcés, actuellement tous football. Les 6 fiches cricket n'ont pas encore de résultat final réutilisable selon le contrat actuel.
 - **Décision qualité :** ne pas interpréter les scores football comme des scores d'autres sports. Ajouter ensuite des parseurs historiques propres à chaque sport (cricket, basket, tennis, etc.), avec champs, règles et sources adaptés ; tant qu'ils n'existent pas, les données restent en attente et n'alimentent pas les calculs.
+
+
+### Session complémentaire — étude historique et raccordement au simulateur
+
+- **Agent historique :** `scripts/archive-research-agent.mjs` est le seul agent de recherche historique exécuté dans le workflow. Le traitement est placé après `scripts/archive.mjs`, puis avant `scripts/build-knowledge-base.mjs`, la validation et `scripts/simulate-matches.mjs`.
+- **Rapport canonique :** `data/archive-research.json`. Le rapport d'audit `data/archive-study.json` est également généré ; le simulateur et la banque utilisent le rapport canonique.
+- **Cycle réel validé :** archives examinées 3 923 ; statuts terminés explicites 3 222 ; résultats vérifiés 3 173 ; non confirmés écartés 701 ; sans score final 49 ; profils équipes 408 ; confrontations 2 240.
+- **Banque interne :** `data/match-knowledge.json` affiche `verified_archived_results: 3173` et `archived_teams_profiled: 408`.
+- **Validateur :** `scripts/validate-archive-memory.mjs` a terminé avec succès sur le cycle observé.
+- **Simulateur :** le cycle précédent a produit 105 simulations sur 112 rencontres et déclaré la mémoire d'archives fraîche. Il n'a toutefois retenu aucun résultat d'archive dans les dix derniers matchs des échantillons finaux ; la mémoire est disponible, mais son apport direct reste à améliorer/mesurer. Le script a été corrigé pour lire exclusivement le rapport canonique et éviter de privilégier un ancien schéma d'intelligence secondaire.
+- **Pages publiques :** les six rubriques publiques ne présentent pas Banque de données ni Archives ; l'artefact Pages n'embarque pas les archives ni la base sportive.
+- **Limite de confidentialité :** dépôt GitHub public ; exclusion de Pages ≠ confidentialité du dépôt.
+- **Prochaine action :** attendre le workflow déclenché par l'alignement du simulateur sur le rapport canonique ; vérifier la validation d'archive, la fraîcheur, le nombre de matchs avec historique réellement utilisé et le succès de la coordination centrale. Ensuite, améliorer le raccordement des échantillons d'archives sans compter deux fois les mêmes rencontres.
