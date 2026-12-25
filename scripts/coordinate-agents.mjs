@@ -10,8 +10,6 @@ const now = new Date();
 const generatedAt = now.toISOString();
 const sports = ["football", "basketball", "tennis", "cricket"];
 const promptCatalog = JSON.parse(await fs.readFile("config/agent-prompts.json", "utf8"));
-let archiveIntelligence = { generated_at: null, quality: {}, sports: {}, teams: {}, head_to_head: {} };
-try { archiveIntelligence = JSON.parse(await fs.readFile("data/archive-intelligence.json", "utf8")); } catch {}
 let simulationLab = { predictions: [], generated_at: null };
 try { simulationLab = JSON.parse(await fs.readFile("data/simulation-lab.json", "utf8")); } catch {}
 const simulationFresh = Number.isFinite(Date.parse(simulationLab.generated_at || "")) &&
@@ -96,25 +94,6 @@ const addMessage = (from, to, type, matchId, content) => messages.push({
   created_at: generatedAt,
   content
 });
-
-// Share the archive index location and measured coverage as a retrieval resource.
-const archiveSummary = {
-  generated_at: archiveIntelligence.generated_at || null,
-  execution_mode: archiveIntelligence.execution_mode || "not_built",
-  quality: archiveIntelligence.quality || {},
-  sports: archiveIntelligence.sports || {},
-  teams_indexed: Object.keys(archiveIntelligence.teams || {}).length,
-  head_to_head_pairs: Object.keys(archiveIntelligence.head_to_head || {}).length,
-  data_file: "data/archive-intelligence.json",
-  policy: "Consulter uniquement les références compatibles; chaque résultat confirmé conserve son URL et son horodatage. Les archives sans score confirmé ne servent pas au calcul W/D/L."
-};
-for (const agent of (promptCatalog.agents || [])) {
-  addMessage("archive-research-agent", agent.id, "historical_archive_index_available", null,
-    "Index historique interne disponible dans data/archive-intelligence.json. " +
-    JSON.stringify(archiveSummary) +
-    " Rechercher uniquement les équipes, sports, compétitions et périodes correspondant au dossier. Vérifier la référence et la date avant toute utilisation. Les absences de données restent des absences."
-  );
-}
 
 // Broadcast the shared source bank to every agent on every coordination cycle.
 // This is a data handoff, not a claim that an agent has independently analyzed it.
