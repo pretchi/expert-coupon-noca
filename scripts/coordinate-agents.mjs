@@ -20,9 +20,9 @@ const simulationFresh = Number.isFinite(Date.parse(simulationLab.generated_at ||
 const simulationByMatch = new Map((simulationLab.predictions || []).map(item => [String(item.match_id), item]));
 const messages = [];
 const reports = [];
-const DEEP_REVIEW_WINDOW_HOURS = 24 * 7;
-// Toutes les rencontres des 7 prochains jours sont retenues, sans couper à 30.
-// L'ordre reste strictement chronologique pour traiter le prochain coup d'envoi d'abord.
+const DEEP_REVIEW_WINDOW_HOURS = 72;
+// Seules les rencontres des 72 prochaines heures entrent dans l'analyse approfondie.
+// Le calendrier général reste indépendant et conserve toutes les rencontres à venir.
 const priorityQueue = matches
   .map(match => ({ match, kickoff: Date.parse(match.date) }))
   .filter(item => Number.isFinite(item.kickoff) && item.kickoff >= now.getTime() && item.kickoff <= now.getTime() + DEEP_REVIEW_WINDOW_HOURS * 60 * 60 * 1000)
@@ -196,10 +196,10 @@ for (const sport of sports) {
     };
     reports.push(finding);
     addMessage(agent, "verification-agent", "light_screening", match.id,
-      `Pré-contrôle structurel uniquement (pas une analyse sportive approfondie). État : ${state}. Éléments à documenter : ${missingEvidence.length ? missingEvidence.join("; ") : "aucun champ critique détecté"}. ${priorityById.has(String(match.id)) ? "Une mission approfondie est affectée dans la file du coordinateur." : "Hors fenêtre des 7 prochains jours."}`);
+      `Pré-contrôle structurel uniquement (pas une analyse sportive approfondie). État : ${state}. Éléments à documenter : ${missingEvidence.length ? missingEvidence.join("; ") : "aucun champ critique détecté"}. ${priorityById.has(String(match.id)) ? "Une mission approfondie est affectée dans la file du coordinateur." : "Hors fenêtre d'analyse approfondie de 72 heures."}`);
   }
   addMessage(agent, "central-coordinator", "sport_summary", null,
-    `Contrôle léger : ${reviewed} rencontres. Fiches nécessitant des données sportives supplémentaires : ${needsData}. Toutes les ${priorityQueue.length} rencontres des 7 prochains jours sont traitées par ordre de coup d'envoi.`);
+    `Contrôle léger : ${reviewed} rencontres. Fiches nécessitant des données sportives supplémentaires : ${needsData}. Les ${priorityQueue.length} rencontres de la fenêtre d'analyse de 72 heures sont traitées par ordre de coup d'envoi.`);
 }
 
 const duplicateGroups = new Map();
@@ -243,7 +243,7 @@ const decisions = {
   rule: "Aucune recommandation de pari n'est publiée par le coordinateur sans statistiques sportives vérifiées, comparables et suffisamment récentes."
 };
 addMessage("central-coordinator", "expert-coupon-site", "daily_digest", null,
-  `Bilan quotidien : ${matches.length} pré-contrôles structurels (pas des analyses approfondies). ${invalidFixtures} fiches avec anomalies de métadonnées. ${reports.filter(report => report.status === "insufficient_sports_data" || report.status === "partial_evidence").length} fiches nécessitent des preuves sportives supplémentaires. ${priorityQueue.length} rencontres prioritaires, ${taskQueue.filter(task => task.status === "completed").length} missions de collecte/comparaison terminées avec preuves et ${taskQueue.filter(task => task.status === "queued").length} missions encore en attente. Aucune sélection automatique publiée.`);
+  `Bilan quotidien : ${matches.length} pré-contrôles structurels (pas des analyses approfondies). ${invalidFixtures} fiches avec anomalies de métadonnées. ${reports.filter(report => report.status === "insufficient_sports_data" || report.status === "partial_evidence").length} fiches nécessitent des preuves sportives supplémentaires. ${priorityQueue.length} rencontres prioritaires sur 72 heures, ${taskQueue.filter(task => task.status === "completed").length} missions de collecte/comparaison terminées avec preuves et ${taskQueue.filter(task => task.status === "queued").length} missions encore en attente. Aucune sélection automatique publiée.`);
 
 const board = {
   schema_version: 1,
@@ -257,7 +257,7 @@ const board = {
   task_queue: taskQueue,
   orchestration: {
     brain: "central-coordinator",
-    policy: "Toutes les rencontres des 7 prochains jours, classées par prochain coup d'envoi.",
+    policy: "Rencontres des 72 prochaines heures uniquement, classées par prochain coup d'envoi.",
     pipeline: ["spécialiste du sport : collecte", "form-analyst : forme récente", "statistics-analyst : comparaison statistique", "independent-simulator : simulation autonome publiée avant débat", "team-news-verifier : actualités et compositions", "verification-agent : contrôle des preuves et confrontation", "central-coordinator : décision finale"],
     queued_tasks: taskQueue.filter(task => task.status === "queued").length,
     completed_tasks: taskQueue.filter(task => task.status === "completed").length,
