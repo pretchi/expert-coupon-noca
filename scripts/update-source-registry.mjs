@@ -97,7 +97,8 @@ for (const match of matches) {
 
 const sorted = values => [...values].filter(Boolean).sort((a, b) => String(a).localeCompare(String(b)));
 for (const [domain, item] of observations) {
-  const knownSource = known.get(domain);
+  const knownDomain = domain === "site.api.espn.com" ? "espn.com" : domain;
+  const knownSource = known.get(knownDomain);
   const prior = discovered.get(domain) || {};
   const firstSeen = prior.first_seen || knownSource?.first_seen || now;
   const verified = item.verifiedAt.sort().at(-1) || prior.last_verified || knownSource?.last_verified || null;
@@ -118,7 +119,10 @@ for (const [domain, item] of observations) {
     last_seen: now,
     last_verified: verified,
     discovery_count: (prior.discovery_count || 0) + item.observations,
-    status: knownSource ? (knownSource.status || "registered") : (prior.status || "discovered_pending_review"),
+    status: knownSource ? (knownSource.status || "registered")
+      : (item.sports.size && [...item.sports].every(sport => !["football", "basketball"].includes(String(sport).toLowerCase()))
+        ? "out_of_scope_paused"
+        : prior.status === "out_of_scope_paused" ? "discovered_pending_review" : (prior.status || "discovered_pending_review")),
     registration_note: knownSource
       ? "Source déjà répertoriée ; points d'accès et usages observés mis à jour automatiquement."
       : "Source découverte automatiquement ; vérifier la couverture, les limites, les conditions et les droits de réutilisation avant activation."
