@@ -18,10 +18,11 @@ const sampleLabel=p=>{const e=p.evidence||{};if(p.sample)return (p.sample.home??
 const marketSection=(title,body)=>body?'<section class="detail"><h3>'+esc(title)+'</h3>'+body+'</section>':'';
 async function load(){
  try{
-  const [mr,sr]=await Promise.all([fetch('./data/matches.json',{cache:'no-store'}),fetch('./data/simulation-lab.json',{cache:'no-store'})]);
-  if(!mr.ok||!sr.ok)throw Error('Fichiers de données indisponibles');
-  const md=await mr.json(),sd=await sr.json(),matches=Array.isArray(md)?md:(md.matches||[]);
-  const byId=new Map(matches.map(m=>[String(m.id),m])),predictions=Array.isArray(sd.predictions)?sd.predictions:[];
+  const [mr,sr,br]=await Promise.all([fetch('./data/matches.json',{cache:'no-store'}),fetch('./data/simulation-lab.json',{cache:'no-store'}),fetch('./data/basketball-simulation-lab.json',{cache:'no-store'})]);
+  if(!mr.ok||!sr.ok)throw Error('Fichiers de données principales indisponibles');
+  const md=await mr.json(),sd=await sr.json(),bd=br.ok?await br.json():{},matches=Array.isArray(md)?md:(md.matches||[]);
+  const byId=new Map(matches.map(m=>[String(m.id),m])),predictions=Array.isArray(sd.predictions)?sd.predictions:[],basketballPredictions=Array.isArray(bd.predictions)?bd.predictions:[];
+  for(const p of basketballPredictions){const m=byId.get(String(p.match_id));if(m&&m.sport==='basketball'&&p.status==='available'&&p.projection)m.basketball_analysis=p;}
   const rows=new Map();
   for(const p of predictions){const m=byId.get(String(p.match_id));if(m)rows.set(String(m.id),{m,p,kind:'football'});}
   for(const m of matches){
