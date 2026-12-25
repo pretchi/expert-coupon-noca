@@ -111,6 +111,8 @@ for (const source of sources) {
     stats.fetched++;
     if (source.id.startsWith("sporting-events-")) {
       if (!Array.isArray(payload.events) || !payload.generated) throw new Error("Unexpected Sporting Events JSON schema");
+      const generatedMs = Date.parse(payload.generated);
+      if (!Number.isFinite(generatedMs) || now.getTime() - generatedMs > 36 * 60 * 60 * 1000 || generatedMs > now.getTime() + 60 * 60 * 1000) throw new Error("Sporting Events dataset is stale or has an invalid generated timestamp");
       for (const item of payload.events) {
         const home = item.home_team, away = item.away_team;
         if (!validTeam(home) || !validTeam(away)) { stats.rejected++; continue; }
@@ -137,7 +139,7 @@ for (const source of sources) {
           dataset_generated_at: null, license: source.license
         });
         const key = source.id + ":" + item.date + ":" + normalize(item.team1) + ":" + normalize(item.team2);
-        if (evidence.has(key) && Number.isFinite(Number(homeScore)) && Number.isFinite(Number(awayScore))) {
+        if (evidence.has(key) && homeScore !== null && homeScore !== undefined && awayScore !== null && awayScore !== undefined && Number.isFinite(Number(homeScore)) && Number.isFinite(Number(awayScore))) {
           evidence.get(key).published_full_time_score = [Number(homeScore), Number(awayScore)];
         }
       }
