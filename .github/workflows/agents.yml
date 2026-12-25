@@ -72,6 +72,7 @@ jobs:
           node --check scripts/collect-espn-event-statistics.mjs
           node --check scripts/analysis-validation.mjs
           node --check scripts/run-agent-step.mjs
+          node --check scripts/review-with-sambanova.mjs
           node --check scripts/track-prediction-outcomes.mjs
           node --check scripts/archive-research-agent.mjs
           node --check scripts/archive-study-agent.mjs
