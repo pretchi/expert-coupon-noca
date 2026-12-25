@@ -75,7 +75,7 @@ const apiSources = [
 const blockedApiSources = apiSources.filter(source => source.blocked_until_manual_review);
 const waitingQuotaSources = apiSources.filter(source => source.state === "waiting_for_free_quota_confirmation");
 const orderCounts = orders.summary || {};
-const anomalyCount = Number(healthSummary.anomalies_detected || 0);
+const activeAnomalies = Array.isArray(health.anomalies)\n  ? health.anomalies.filter(item => {\n      const match = rawMatches.find(row => String(row.id) === String(item.match_id));\n      return match && ["football", "basketball"].includes(String(match.sport || "").toLowerCase());\n    })\n  : null;\nconst anomalyCount = activeAnomalies\n  ? new Set(activeAnomalies.map(item => String(item.match_id))).size\n  : Number(healthSummary.anomalies_detected || 0);
 const executionRows = Array.isArray(agentExecutions.executions) ? agentExecutions.executions : [];
 const failedExecutions = executionRows.filter(item => item.status === "failed");
 const issues = [];
