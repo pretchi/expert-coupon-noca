@@ -9,8 +9,40 @@ let sourceRegistry = { discovered_sources: [] };
 try { sourceRegistry = JSON.parse(await fs.readFile(registryPath, "utf8")); } catch {}
 let externalSports = { team_results: [], cricket_match_summaries: [], nfl_reference: { status: 'not_loaded' }, sources: {} };
 try { externalSports = JSON.parse(await fs.readFile('data/external-sports-knowledge.json', 'utf8')); } catch {}
-let archiveResearch = { generated_at: null, coverage: {}, teams: {} };
-try { archiveResearch = JSON.parse(await fs.readFile('data/archive-research.json', 'utf8')); } catch {}
+let archiveRaw = { generated_at: null, quality: {}, sports: {}, teams: {}, head_to_head: {} };
+try { archiveRaw = JSON.parse(await fs.readFile("data/archive-intelligence.json", "utf8")); } catch {}
+const archiveResearch = {
+  generated_at: archiveRaw.generated_at || null,
+  agent_id: archiveRaw.agent || "archive-research-agent",
+  execution_mode: archiveRaw.execution_mode || "not_run",
+  coverage: {
+    archive_records_read: Number(archiveRaw.quality?.archive_records_read || 0),
+    verified_finished: Number(archiveRaw.quality?.confirmed_score_records || 0),
+    skipped_unverified: Number(archiveRaw.quality?.skipped_unverified_records || 0)
+  },
+  sport_counts: archiveRaw.sports || {},
+  head_to_head: archiveRaw.head_to_head || {},
+  teams: Object.fromEntries(Object.entries(archiveRaw.teams || {}).map(([key, profile]) => {
+    const lastResults = (profile.last_matches || []).filter(item =>
+      item?.outcome && item?.score && /^https?:\/\//i.test(item.source_url || "")
+    ).map(item => {
+      const score = String(item.score).split("-").map(value => Number(value.trim()));
+      if (score.length !== 2 || score.some(value => !Number.isFinite(value))) return null;
+      return {
+        event_id: item.match_id, date: item.date, sport: profile.sports?.[0] || "unknown",
+        competition: item.competition || null, team: profile.name, opponent: item.opponent,
+        venue: item.side, goals_for: score[0], goals_against: score[1], result: item.outcome,
+        source: item.source, source_url: item.source_url, verified_at: item.verified_at
+      };
+    }).filter(Boolean);
+    return [key, {
+      ...profile, archive_matches: profile.archived_matches || 0,
+      goals_for: profile.points_for || 0, goals_against: profile.points_against || 0,
+      form_last_5: lastResults.slice(0, 5).map(item => item.result).join(""),
+      last_results: lastResults
+    }];
+  }))
+};
 let database = { version: 1, created_at: new Date().toISOString(), updated_at: null, fixtures: {}, teams: {}, results: {}, sources: {}, external_sports: {} };
 try { database = { ...database, ...JSON.parse(await fs.readFile(databasePath, "utf8")) }; } catch {}
 const now = new Date().toISOString();
@@ -158,7 +190,9 @@ database.archive_research = {
   execution_mode: archiveResearch.execution_mode || "not_run",
   coverage: archiveResearch.coverage || {},
   sport_counts: archiveResearch.sport_counts || {},
-  policy: archiveResearch.policy || "Only verified final results may inform historical analysis."
+  policy: archiveRaw.policy || ["Only explicitly finished and source-backed archive records are studied.", "Scores require an explicit final result and a verifiable source URL."],
+  head_to_head: archiveResearch.head_to_head,
+  sport_counts: archiveResearch.sport_counts
 };
 
 
