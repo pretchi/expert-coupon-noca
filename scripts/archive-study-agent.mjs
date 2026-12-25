@@ -56,13 +56,15 @@ const externalScoredRows = externalTeamRows.filter(row => {
 const externalTeamProfiles = {};
 const scoreUnitForSport = sport => sport === "football" || sport === "handball" ? "goals"
   : sport === "basketball" || sport === "rugby" ? "points"
-  : sport === "cricket" ? "runs" : "sport_score";
+  : sport === "volleyball" ? "sets"
+  : sport === "cricket" ? "outcome_only" : "sport_score";
 const addExternalTeamResult = (row, side) => {
   const sport = row.sport || "unknown", level = row.level || "unknown";
   const name = side === "home" ? row.home : row.away;
   const opponent = side === "home" ? row.away : row.home;
-  const scoreFor = Number(side === "home" ? row.home_score : row.away_score);
-  const scoreAgainst = Number(side === "home" ? row.away_score : row.home_score);
+  const outcomeOnly = sport === "cricket";
+  const scoreFor = outcomeOnly ? null : Number(side === "home" ? row.home_score : row.away_score);
+  const scoreAgainst = outcomeOnly ? null : Number(side === "home" ? row.away_score : row.home_score);
   const result = row.result === "draw" ? "D"
     : row.result === (side === "home" ? "home_win" : "away_win") ? "W" : "L";
   const key = [sport, level, normalizeExternalTeam(name)].join("|");
@@ -76,8 +78,10 @@ const addExternalTeamResult = (row, side) => {
   if (result === "W") profile.wins++;
   else if (result === "D") profile.draws++;
   else profile.losses++;
-  profile.score_for += scoreFor;
-  profile.score_against += scoreAgainst;
+  if (scoreFor !== null && scoreAgainst !== null) {
+    profile.score_for += scoreFor;
+    profile.score_against += scoreAgainst;
+  }
   if (row.competition && !profile.competitions.includes(row.competition)) profile.competitions.push(row.competition);
   if (row.source && !profile.sources.includes(row.source)) profile.sources.push(row.source);
   profile.last_results.push({
@@ -98,8 +102,10 @@ for (const row of externalScoredRows) {
 for (const profile of Object.values(externalTeamProfiles)) {
   profile.last_results.sort((a, b) => Date.parse(b.date) - Date.parse(a.date));
   profile.last_results = profile.last_results.slice(0, 25);
-  profile.average_score_for = profile.matches ? Number((profile.score_for / profile.matches).toFixed(3)) : null;
-  profile.average_score_against = profile.matches ? Number((profile.score_against / profile.matches).toFixed(3)) : null;
+  const outcomeOnly = profile.score_unit === "outcome_only";
+  profile.average_score_for = !outcomeOnly && profile.matches ? Number((profile.score_for / profile.matches).toFixed(3)) : null;
+  profile.average_score_against = !outcomeOnly && profile.matches ? Number((profile.score_against / profile.matches).toFixed(3)) : null;
+  if (outcomeOnly) { profile.score_for = null; profile.score_against = null; }
   profile.form_last_5 = profile.last_results.slice(0, 5).map(row => row.result).join("");
 }
 const externalSportsCoverage = Object.fromEntries([...new Set(externalTeamRows.map(row => row.sport || "unknown"))].map(sport => {
@@ -120,7 +126,7 @@ const externalReferenceCatalogue = {
   generated_at: external.generated_at || null,
   policy: "Références historiques externes séparées de l'archive canonique. Elles ne deviennent pas des résultats de club ni des scores finaux vérifiés sans contrôle d'identité, de date et de source.",
   team_result_records: externalTeamRows.length,
-  scored_team_result_records: externalScoredRows.length,
+  verified_team_result_records: externalScoredRows.length,
   external_team_profiles: Object.keys(externalTeamProfiles).length,
   team_results_source_file: "data/external-sports-knowledge.json",
   sports: externalSportsCoverage,
