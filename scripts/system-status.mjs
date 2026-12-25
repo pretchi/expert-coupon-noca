@@ -122,6 +122,10 @@ const report = {
     queued: Number(orderCounts.queued || 0), review_required: Number(orderCounts.review_required || 0)
   },
   agents, issues,
+  recent_orders: (orders.orders || []).slice(0, 10).map(item => ({
+    assigned_agent: item.assigned_agent || null, task: item.task || null,
+    priority: item.priority || null, reason: item.reason || null, status: item.status || "queued"
+  })),
   guardrails: [
     "Aucune cote ou promotion de bookmaker utilisée comme variable prédictive.",
     "Aucune donnée manquante inventée; incertitudes signalées.",
