@@ -19,11 +19,20 @@ const coverage = {
     (Number(rawCoverage.rejected_without_source || 0) + Number(rawCoverage.rejected_without_score || 0) + Number(rawCoverage.rejected_invalid_date || 0))),
   records_with_goal_events: Number(rawCoverage.records_with_goal_events ?? rawCoverage.matches_with_goal_events ?? 0)
 };
-const rawSports = research.sport_counts || research.sports || {};
-const sports = Object.entries(rawSports).map(([sport, stats]) => ({
-  sport,
-  verified_finished_matches: Number(typeof stats === "number" ? stats : (stats.verified_finished_matches ?? stats.confirmed_results ?? 0))
-}));
+const rawSports = research.sport_coverage || research.sport_counts || research.sports || {};
+const sports = Object.entries(rawSports).map(([sport, stats]) => {
+  const archived = Number(typeof stats === "number" ? stats : (stats.archived_records ?? stats.archived_matches ?? 0));
+  const verified = Number(typeof stats === "number" ? stats : (stats.verified_finished ?? stats.verified_finished_matches ?? stats.confirmed_results ?? 0));
+  return {
+    sport, archived_records: archived,
+    explicitly_finished: Number(stats?.explicitly_finished || 0),
+    verified_finished: verified,
+    rejected_unconfirmed: Number(stats?.rejected_unconfirmed || 0),
+    rejected_without_source: Number(stats?.rejected_without_source || 0),
+    rejected_without_score: Number(stats?.rejected_without_score || 0),
+    verified_coverage_percent: archived ? Math.round(verified / archived * 1000) / 10 : null
+  };
+});
 const sourceRows = Object.entries(research.source_counts || {}).sort((a, b) => b[1] - a[1]);
 const sourceTotal = sourceRows.reduce((sum, [, count]) => sum + Number(count || 0), 0);
 const pendingCount = Object.keys(ledger.pending || {}).length;
@@ -203,7 +212,7 @@ const report = {
     Number(coverage.rejected_without_score ?? coverage.finished_without_confirmed_score ?? 0) > 0
       ? "Certaines rencontres terminées ne possèdent pas de score final prouvé; elles sont exclues des bilans."
       : "Aucune lacune de score final n'est signalée dans les rencontres terminées étudiées.",
-    sports.some(item => item.verified_finished_matches === 0)
+    sports.some(item => item.verified_finished === 0)
       ? "Au moins un sport ne possède pas encore de résultat final exploitable."
       : "Chaque sport présent dans cet index possède des résultats confirmés.",
     settledCount === 0
