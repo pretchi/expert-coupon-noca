@@ -18,7 +18,7 @@ let status = {
 try { status = { ...status, ...JSON.parse(await fs.readFile(statusPath, "utf8")) }; } catch {}
 
 function saveStatus() {
-  return fs.writeFile(statusPath, JSON.stringify(status, null, 2) + "\\n");
+  return fs.writeFile(statusPath, JSON.stringify(status, null, 2) + "\n");
 }
 
 if (!enabled || !noBillingConfirmed) {
