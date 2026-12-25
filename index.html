@@ -409,7 +409,7 @@ body,.wrap,#matches,#analysisShelf,#analysisCards{overflow-anchor:none}
 <body><main class="wrap">
 <header class="top">
 <div class="brand"><div class="logo">♛</div><div><h1>EXPERT <span>COUPON</span></h1><p>ANALYSE · PRONOSTICS · PERFORMANCE</p></div></div>
-<nav class="mainnav" aria-label="Navigation principale"><a class="navactive" href="./index.html">⌂ Accueil</a><a href="./calendar.html">▦ Calendrier</a><a href="#analysisShelf">▥ Analyses</a><a href="./database.html">▤ Banque de données</a><a href="./status.html">◉ Pilotage</a><a href="./local-ai.html">✦ IA locale</a><a href="./archive.html">Rapports & archives</a></nav>
+<nav class="site-nav" aria-label="Navigation principale"><a href="./index.html">⌂ Accueil</a><a href="./calendar.html">▦ À venir</a><a href="./live.html">● En direct</a><a href="./analysis.html">▥ Analyses</a><a href="./database.html">▤ Banque de données</a><a href="./archive.html">▣ Archives</a><a href="./status.html">◉ Pilotage</a><a href="./local-ai.html">✦ IA locale</a></nav>
 <div class="status" id="connection">● Serveur non configuré</div>
 </header>
 <section class="hero hero-premium" aria-label="Accueil Expert Coupon">
@@ -417,13 +417,7 @@ body,.wrap,#matches,#analysisShelf,#analysisCards{overflow-anchor:none}
 <div class="hero-artwork" aria-hidden="true"><div class="stadium-ring"></div><div class="stadium-ring ring-two"></div><div class="hero-number">10</div><div class="hero-ball">⚽</div><div class="hero-sidecard"><span>EXPERT INSIGHT</span><strong>SPORT<br>INTELLIGENCE</strong><small>FOOTBALL · BASKET · TENNIS</small></div></div>
 <div class="hero-foot"><span>EXPERT COUPON / 2026</span><span>DES DONNÉES. DES PREUVES. PAS DE PROMESSES.</span></div>
 </section>
-<nav class="workspace-nav" aria-label="Accès rapide au travail">
-<a href="#dashboard"><b>01</b><span>Vue d’ensemble</span></a>
-<a href="#analysisShelf"><b>02</b><span>Analyses enrichies</span></a>
-<a href="#matches"><b>03</b><span>Rencontres & pronostics</span></a>
-<a href="#matchSearch"><b>04</b><span>Recherche de matchs</span></a>
-<a href="./database.html"><b>05</b><span>Base de connaissances</span></a>
-</nav>
+<nav class="workspace-nav" aria-label="Accès rapide au travail"><a href="./analysis.html"><b>01</b><span>Analyses vérifiées</span></a><a href="./calendar.html"><b>02</b><span>Toutes les rencontres à venir</span></a><a href="./live.html"><b>03</b><span>Rencontres en direct</span></a><a href="./database.html"><b>04</b><span>Banque de données</span></a><a href="./status.html"><b>05</b><span>Pilotage du système</span></a></nav>
 <div class="workspace-kicker">01 · CHOISIR LE SPORT</div>
 <nav class="toolbar" id="sports"><button class="tab active" data-sport="all">🌐 Tous</button><button class="tab" data-sport="football">⚽ Football</button><button class="tab" data-sport="basketball">🏀 Basket</button><button class="tab" data-sport="cricket">🏏 Cricket</button><button class="tab" data-sport="tennis">🎾 Tennis</button></nav>
 <section class="match-search" id="matchSearch" aria-label="Recherche de rencontres">
@@ -432,11 +426,11 @@ body,.wrap,#matches,#analysisShelf,#analysisCards{overflow-anchor:none}
 <div class="match-search-row"><input id="matchSearchInput" type="search" placeholder="Ex. Real Madrid, Algérie, Ligue des champions…" autocomplete="off"><button type="button" id="clearMatchSearch" aria-label="Effacer la recherche">Effacer</button></div>
 <p id="matchSearchStatus" aria-live="polite">Recherche dans toutes les rencontres disponibles.</p>
 </section>
-<div class="workspace-kicker">03 · FILTRER LES RENCONTRES</div><div class="toolbar" id="filters"><button class="filter active" data-status="all">Toutes</button><button class="filter" data-status="upcoming">À venir</button><button class="filter" data-status="live">En direct</button><button class="filter" data-status="finished">Terminées</button><button class="primary" id="refresh">↻ Actualiser</button></div>
-<div class="workspace-kicker" id="dashboard">04 · TABLEAU DE BORD</div><section class="stats"><div class="stat"><strong id="received">—</strong><span>Rencontres reçues</span></div><div class="stat"><strong id="shown">—</strong><span>Après filtres</span></div><div class="stat"><strong id="updated">—</strong><span>Dernière actualisation</span></div><div class="stat"><strong id="priorityCount">—</strong><span>À analyser d’abord</span></div></section>
+<div class="workspace-kicker">FENÊTRE TEMPORELLE GLISSANTE · 24 HEURES</div><div class="toolbar" id="filters"><span class="hint">Les rencontres quittent Accueil dès leur heure de début prévue. Le statut live reste réservé à une confirmation de source.</span><button class="primary" id="refresh">↻ Actualiser</button></div>
+<div class="workspace-kicker" id="dashboard">RENCONTRES DANS LES 24 PROCHAINES HEURES</div><section class="stats"><div class="stat"><strong id="received">—</strong><span>Rencontres reçues</span></div><div class="stat"><strong id="shown">—</strong><span>Dans les prochaines 24 h</span></div><div class="stat"><strong id="updated">—</strong><span>Dernière actualisation</span></div><div class="stat"><strong id="priorityCount">—</strong><span>À analyser d’abord</span></div></section>
 
 <div class="sectionhead" id="matches-heading"><h3>Rencontres & pronostics</h3><a href="./calendar.html" style="color:var(--green);font-weight:800;text-decoration:none">Calendrier ↗</a> · <a href="./database.html" style="color:var(--green);font-weight:800;text-decoration:none">Banque de données ↗</a><span class="hint">Triées par jour puis par heure · heure d’Algérie</span></div><nav class="calendarbar" id="calendarDays" aria-label="Choisir un jour"><button class="daychip active" data-day="all"><strong>Tous</strong><small>Les dates</small></button></nav><div class="sectionhead"><h3 id="heading">Rencontres disponibles</h3><span class="hint" id="period">Priorité = informations vérifiables + échéance proche</span></div><section class="matches" id="matches"><div class="empty"><strong>En attente des données sportives</strong><p>Le calendrier gratuit est actualisé automatiquement par GitHub Actions.</p></div></section>
-<section class="analysis-shelf" id="analysisShelf" aria-label="Analyses enrichies et dossiers prioritaires"><div class="sectionhead"><h3>Rencontres analysées</h3><span class="hint"><b id="analysisCount">0</b> dossier(s) · toucher un carré pour ouvrir l’analyse complète</span></div><div class="analysis-shelf-grid" id="analysisCards"><div class="empty"><strong>Chargement des dossiers…</strong></div></div></section>
+
 <div class="notice">Les analyses sont informatives et ne garantissent aucun résultat. Les statistiques ne sont affichées que si elles sont fournies par une source vérifiable. Les cotes et promotions des bookmakers sont exclues des calculs.</div>
 <footer>EXPERT COUPON · Horaires Africa/Algiers · Données manquantes = aucune prédiction générée.<br><a href="./archive.html" style="color:var(--green)">Consulter les archives des rencontres</a><br></footer>
 </main>
@@ -515,13 +509,7 @@ function effectiveStatus(m){
  // Sans confirmation de la source, on le retire des rencontres à venir.
  return 'unconfirmed';
 }
-function filtered(){return all.filter(m=>{
- const currentStatus=effectiveStatus(m);
- const matchesSport=sport==='all'||m.sport===sport;
- const matchesStatus=status==='all'?(currentStatus==='upcoming'||currentStatus==='live'):currentStatus===status;
- if(!matchesSport||!matchesStatus)return false;
- return !searchQuery||searchableText(m).includes(searchQuery);
-}).sort((a,b)=>Date.parse(a.date)-Date.parse(b.date));}
+function filtered(){const now=Date.now(),limit=now+24*60*60*1000;return all.filter(m=>{const currentStatus=effectiveStatus(m),kickoff=Date.parse(m.date);const matchesSport=sport==='all'||m.sport===sport;if(currentStatus!=='upcoming'||!Number.isFinite(kickoff)||kickoff<=now||kickoff>limit||!matchesSport)return false;return !searchQuery||searchableText(m).includes(searchQuery);}).sort((a,b)=>Date.parse(a.date)-Date.parse(b.date));}).sort((a,b)=>Date.parse(a.date)-Date.parse(b.date));}
 function sourceConfirmationCount(m){
  const records=Array.isArray(m.source_records)?m.source_records:[];
  const domains=[...new Set(records.map(record=>{
@@ -713,7 +701,7 @@ function render(){
  $('shown').textContent=list.length;
  $('matchSearchStatus').textContent=searchQuery?(list.length+' résultat(s) pour « '+$('matchSearchInput').value+' »'):'Recherche dans toutes les rencontres disponibles.';
  $('priorityCount').textContent=list.filter(m=>priorityScore(m)>=4).length;
- $('heading').textContent=({all:'Toutes les rencontres',football:'Football',basketball:'Basket',cricket:'Cricket',tennis:'Tennis'})[sport];
+ $('heading').textContent=({all:'Accueil · prochaines 24 heures',football:'Football · prochaines 24 heures',basketball:'Basket · prochaines 24 heures',cricket:'Cricket · prochaines 24 heures',tennis:'Tennis · prochaines 24 heures'})[sport];
  $('calendarDays').innerHTML='<button class="daychip '+(selectedDay==='all'?'active':'')+'" data-day="all"><strong>Tous</strong><small>'+base.length+' matchs</small></button>'+days.map(key=>{
   const short=dayShort(key),count=dayCounts.get(key)||0;
   return '<button class="daychip '+(selectedDay===key?'active':'')+'" data-day="'+key+'"><strong>'+esc(short.weekday)+'</strong><small>'+esc(short.date)+' · '+count+'</small></button>';
@@ -1157,6 +1145,6 @@ $('calendarDays').addEventListener('click',e=>{const b=e.target.closest('[data-d
 $('filters').addEventListener('click',e=>{const b=e.target.closest('[data-status]');if(b){status=b.dataset.status;visibleMatchLimit=MATCHES_PER_BATCH;document.querySelectorAll('.filter').forEach(x=>x.classList.toggle('active',x===b));render();}});
 $('instantDiagnostic').addEventListener('click',()=>{const match=all.find(item=>String(item.id??(item.home+'-'+item.away+'-'+item.date))===$('modal').dataset.matchId);showInstantDiagnostic(match);});
 $('askLocalAi').addEventListener('click',()=>{const match=all.find(item=>String(item.id??(item.home+'-'+item.away+'-'+item.date))===$('modal').dataset.matchId);requestLocalAi(match);});
-$('refresh').addEventListener('click',load);$('close').addEventListener('click',()=>{const modal=$('modal');modal.close();delete modal.dataset.matchId;modal.classList.remove('inline-details');document.body.appendChild(modal);});/* Chargements effectués au démarrage : aucune reconstruction différée au passage d'une rubrique pendant le défilement. */load();refreshSimulationData();
+$('refresh').addEventListener('click',load);$('close').addEventListener('click',()=>{const modal=$('modal');modal.close();delete modal.dataset.matchId;modal.classList.remove('inline-details');document.body.appendChild(modal);});/* Chargements effectués au démarrage : aucune reconstruction différée au passage d'une rubrique pendant le défilement. */load();refreshSimulationData();setInterval(()=>{render();},60000);
 })();
 </script></body></html>
