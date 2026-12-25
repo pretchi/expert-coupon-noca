@@ -712,21 +712,8 @@
         "ice_hockey",
         "american_football",
         "baseball",
-        "tennis",
-        "golf",
-        "mma",
         "rugby",
-        "motorsport",
-        "winter_sports",
-        "cricket",
-        "formula_one",
-        "athletics",
-        "cycling",
-        "darts",
-        "snooker",
-        "boxing",
-        "table_tennis",
-        "swimming"
+        "cricket"
       ],
       "status": "candidate_free_commercial_attribution_required",
       "mode": "static_json_csv_datasets",
@@ -756,7 +743,7 @@
         "status",
         "event_url"
       ],
-      "limitations": "Fixture/calendar data only; not live scores, team form, match statistics or player performance. Some records are event-level rather than team-vs-team fixtures; reject records without both participants. Verify dataset generated timestamp and freshness on every run. Do not infer a kickoff when time_utc is empty.",
+      "limitations": "Fixture/calendar data only; not live scores, team form, match statistics or player performance. Tennis JSON currently lists tournament-level events rather than player-vs-player matches, so tennis is excluded. Some records in other datasets are event-level rather than team-vs-team fixtures; reject records without both participants. Verify dataset generated timestamp and freshness on every run. Do not infer a kickoff when time_utc is empty.",
       "admission": "Rights and free access are documented. Before activation, validate JSON schema, freshness, sport coverage, duplicate handling and the site attribution display. Import only verified match-level fixtures; keep event links and source timestamps."
     }
   ],
