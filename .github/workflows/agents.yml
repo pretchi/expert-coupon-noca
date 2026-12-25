@@ -16,6 +16,7 @@ on:
       - "scripts/calendar-organizer.mjs"
       - "scripts/coordinate-agents.mjs"
       - "scripts/verify-priority-sources.mjs"
+      - "scripts/verify-team-news.mjs"
       - "scripts/agent-order-status.mjs"
       - "scripts/brain-director.mjs"
       - "scripts/system-status.mjs"
@@ -76,6 +77,7 @@ jobs:
           node --check scripts/run-agent-step.mjs
           node --check scripts/review-with-sambanova.mjs
           node --check scripts/verify-priority-sources.mjs
+          node --check scripts/verify-team-news.mjs
           node --check scripts/agent-order-status.mjs
           node --check scripts/coordinate-agents.mjs
           node --check scripts/track-prediction-outcomes.mjs
@@ -161,6 +163,8 @@ jobs:
         run: node scripts/run-agent-step.mjs "source-registry" "Update the central source catalogue" "scripts/update-source-registry.mjs"
       - name: Verify source provenance for priority fixtures
         run: node scripts/run-agent-step.mjs "priority-source-verification" "Verify source URLs, external IDs, timestamps and independent providers" "scripts/verify-priority-sources.mjs"
+      - name: Check official team news for priority fixtures
+        run: node scripts/run-agent-step.mjs "team-news-verification" "Check official ESPN event summaries for injuries, news and lineup fields" "scripts/verify-team-news.mjs"
       - name: Reconcile agent tasks against collected evidence
         run: node scripts/run-agent-step.mjs "agent-reconciliation" "Reconcile agent tasks against collected evidence" "scripts/coordinate-agents.mjs"
       - name: Issue adaptive orders from the central brain
@@ -178,7 +182,7 @@ jobs:
           set -euo pipefail
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add -f data/api-football-audit.json data/espn-event-statistics-audit.json data/espn-event-statistics.json data/espn-event-statistics-summary.json data/matches.json data/agent-board.json data/agent-reports.json data/calendar.json data/source-registry.json data/match-knowledge.json data/archive-research.json data/archive-study.json data/archive-intelligence.json data/external-sports-knowledge.json data/source-observations.json data/agent-health.json data/agent-execution-errors.json data/brain-orders.json data/system-status.json data/priority-source-verification.json data/simulation-lab.json data/basketball-simulation-lab.json data/prediction-ledger.json data/archive/
+          git add -f data/api-football-audit.json data/espn-event-statistics-audit.json data/espn-event-statistics.json data/espn-event-statistics-summary.json data/matches.json data/agent-board.json data/agent-reports.json data/calendar.json data/source-registry.json data/match-knowledge.json data/archive-research.json data/archive-study.json data/archive-intelligence.json data/external-sports-knowledge.json data/source-observations.json data/agent-health.json data/agent-execution-errors.json data/brain-orders.json data/system-status.json data/priority-source-verification.jsondata/priority-source-verification.json data/team-news-verification.json data/simulation-lab.json data/basketball-simulation-lab.json data/prediction-ledger.json data/archive/
           for file in data/openai-review.json data/openai-review-status.json data/grok-review.json data/grok-review-status.json data/sambanova-review.json data/sambanova-review-status.json; do
             if [ -f "$file" ]; then git add -f "$file"; fi
           done
