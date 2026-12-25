@@ -164,12 +164,14 @@ export async function buildTeamNewsReport(dataDir = "data", fetchImpl = fetch, n
     const entryIndex = entries.findIndex(item => item === null);
     if (entryIndex < 0) break;
     const checkedAt = new Date(nowMs).toISOString();
+    let requestCounted = false;
     try {
       const response = await fetchImpl(reference.summary_url, {
         headers: { accept: "application/json", "user-agent": "Expert-Coupon-public-source-check/1.0" },
         signal: AbortSignal.timeout(REQUEST_TIMEOUT_MS)
       });
       requestsMade++;
+      requestCounted = true;
       if (response.status === 429) {
         quotaBlocked = true;
         entries[entryIndex] = {
@@ -215,7 +217,7 @@ export async function buildTeamNewsReport(dataDir = "data", fetchImpl = fetch, n
         ...inspectTeamNewsPayload(payload)
       };
     } catch (error) {
-      requestsMade++;
+      if (!requestCounted) requestsMade++;
       entries[entryIndex] = {
         match_id: String(match.id),
         sport: match.sport,
@@ -258,6 +260,7 @@ export async function buildTeamNewsReport(dataDir = "data", fetchImpl = fetch, n
     limitations: "Contrôle des résumés d'événements ESPN publics. Une absence de champ dans la réponse ne prouve pas l'absence de blessure, d'actualité ou de composition. Aucun appel après HTTP 429.",
     summary: {
       priority_matches: entries.length,
+      requests_made: requestsMade,
       checked: count("checked"),
       pending: count("pending"),
       no_espn_reference: entries.filter(item => item?.reason === "no_espn_event_reference").length,
