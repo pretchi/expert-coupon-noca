@@ -1,144 +1,224 @@
 import fs from "node:fs/promises";
 
-const index = JSON.parse(await fs.readFile("data/archive/index.json", "utf8"));
 const now = new Date().toISOString();
+const indexPath = "data/archive/index.json";
+const outputPath = "data/archive-intelligence.json";
+const read = async (path, fallback) => {
+  try { return JSON.parse(await fs.readFile(path, "utf8")); }
+  catch { return fallback; }
+};
+const index = await read(indexPath, { generated_at: null, total_archived: 0, years: [] });
 const normalize = value => String(value || "").normalize("NFKD").toLowerCase()
   .replace(/[\u0300-\u036f]/g, "").replace(/[^a-z0-9]+/g, " ").trim();
-const finiteScore = value => {
-  if (typeof value === "number") return Number.isFinite(value) && value >= 0 ? value : null;
-  if (typeof value !== "string" || !/^\d+(?:\.\d+)?$/.test(value.trim())) return null;
-  const number = Number(value.trim());
-  return Number.isFinite(number) && number >= 0 ? number : null;
-};
-const validUrl = value => {
-  try { const url = new URL(value); return url.protocol === "http:" || url.protocol === "https:"; }
+const isHttpUrl = value => {
+  try { const url = new URL(String(value || "")); return url.protocol === "http:" || url.protocol === "https:"; }
   catch { return false; }
 };
-const sourceProof = match => {
-  const records = Array.isArray(match.source_records) ? match.source_records : [];
-  const record = records.find(item => validUrl(item.source_url || item.url) && Date.parse(item.verified_at || ""));
-  if (record) return { source: record.source || match.source || "unknown", url: record.source_url || record.url,
-    verified_at: record.verified_at, license: record.license || null };
-  if (validUrl(match.source_url) && Date.parse(match.verified_at || ""))
-    return { source: match.source || "unknown", url: match.source_url, verified_at: match.verified_at, license: null };
+const asScore = value => {
+  if (typeof value === "number" && Number.isFinite(value) && value >= 0) return value;
+  if (typeof value === "string" && /^\d+(?:\.\d+)?$/.test(value.trim())) return Number(value);
   return null;
 };
-const scoreFrom = match => {
-  const rows = Array.isArray(match.openligadb_results) ? match.openligadb_results : [];
-  const finals = rows.filter(row =>
-    /after90minutes|afterextratime|penaltyshootout/i.test(String(row.resultTypeKind || "")) ||
-    /endresult|final result|full time|endergebnis/i.test(String(row.resultName || "")))
-    .sort((a,b) => Number(a.resultOrderID || 0) - Number(b.resultOrderID || 0));
-  const final = finals.at(-1);
+const finalScore = match => {
+  const finals = Array.isArray(match.openligadb_results) ? match.openligadb_results : [];
+  const final = finals.find(item =>
+    String(item.resultTypeKind || "").toLowerCase() === "after90minutes" ||
+    /endresult|final result|full time/i.test(String(item.resultName || "")));
   if (final) {
-    const home = finiteScore(final.pointsTeam1), away = finiteScore(final.pointsTeam2);
-    if (home !== null && away !== null) return { home, away, method: "source_final_score" };
+    const home = asScore(final.pointsTeam1);
+    const away = asScore(final.pointsTeam2);
+    if (home !== null && away !== null) return { home, away, method: "OpenLigaDB final result" };
   }
-  const home = finiteScore(match.home_score), away = finiteScore(match.away_score);
-  return home !== null && away !== null ? { home, away, method: "source_numeric_score" } : null;
+  const home = asScore(match.home_score);
+  const away = asScore(match.away_score);
+  if (home !== null && away !== null) return { home, away, method: "explicit numeric score fields" };
+  return null;
 };
-const halfTimeFrom = match => {
-  const row = (match.openligadb_results || []).find(item =>
-    /halftime/i.test(String(item.resultTypeKind || "")) || /halbzeit|half.?time/i.test(String(item.resultName || "")));
-  if (!row) return null;
-  const home = finiteScore(row.pointsTeam1), away = finiteScore(row.pointsTeam2);
-  return home !== null && away !== null ? { home, away } : null;
-};
+
 const teams = {};
 const headToHead = {};
 const competitions = {};
 const sports = {};
 const sourceCounts = {};
-const scorerCounts = {};
-const coverage = { archive_records_read: 0, explicitly_finished: 0, verified_finished: 0,
-  rejected_unconfirmed: 0, rejected_without_source: 0, rejected_without_score: 0,
-  matches_with_half_time: 0, matches_with_goal_events: 0, matches_with_named_scorers: 0 };
-const seen = new Set();
-for (const yearInfo of (index.years || [])) {
-  if (!/^data\/archive\/matches-\d{4}\.json$/.test(String(yearInfo.file || ""))) continue;
-  let data;
-  try { data = JSON.parse(await fs.readFile(yearInfo.file, "utf8")); } catch { continue; }
-  for (const match of (Array.isArray(data.matches) ? data.matches : [])) {
-    coverage.archive_records_read++;
-    const id = String(match.id || [match.sport, match.home, match.away, match.date].join("|"));
-    if (seen.has(id)) continue;
-    seen.add(id);
-    if (match.archive_status !== "finished" || !(match.status === "finished" || match.match_is_finished === true)) {
-      coverage.rejected_unconfirmed++;
+const recentFinished = [];
+const quality = {
+  archive_records_read: 0,
+  explicitly_finished: 0,
+  confirmed_score_records: 0,
+  records_without_confirmed_score: 0,
+  skipped_unverified_records: 0,
+  skipped_invalid_date_records: 0,
+  skipped_epoch_sentinel_records: 0
+};
+
+function addTeam(name, opponent, match, side, score) {
+  const id = normalize(name);
+  if (!id) return;
+  const team = teams[id] || {
+    id, name, sports: [], competitions: [], archived_matches: 0,
+    confirmed_results: 0, wins: 0, draws: 0, losses: 0,
+    score_for: 0, score_against: 0, last_matches: []
+  };
+  if (match.sport && !team.sports.includes(match.sport)) team.sports.push(match.sport);
+  if (match.competition && !team.competitions.includes(match.competition)) team.competitions.push(match.competition);
+  team.archived_matches++;
+  let own = null, against = null, outcome = null;
+  if (score) {
+    own = side === "home" ? score.home : score.away;
+    against = side === "home" ? score.away : score.home;
+    outcome = own > against ? "W" : own < against ? "L" : "D";
+    team.confirmed_results++;
+    team.score_for += own;
+    team.score_against += against;
+    if (outcome === "W") team.wins++;
+    else if (outcome === "L") team.losses++;
+    else team.draws++;
+  }
+  team.last_matches.push({
+    event_id: String(match.id || ""),
+    date: match.date,
+    sport: match.sport || "unknown",
+    opponent,
+    side,
+    competition: match.competition || null,
+    score_for: own,
+    score_against: against,
+    outcome,
+    source: match.source || (match.sources || [])[0] || null,
+    source_url: match.source_url || null,
+    verified_at: match.verified_at || null
+  });
+  team.last_matches.sort((a, b) => Date.parse(b.date) - Date.parse(a.date));
+  team.last_matches = team.last_matches.slice(0, 20);
+  teams[id] = team;
+}
+
+for (const yearInfo of index.years || []) {
+  if (!yearInfo.file) continue;
+  const data = await read(yearInfo.file, { matches: [] });
+  for (const match of Array.isArray(data.matches) ? data.matches : []) {
+    quality.archive_records_read++;
+    if (match.archive_status !== "finished" || match.status !== "finished") continue;
+    quality.explicitly_finished++;
+
+    const timestamp = Date.parse(match.date || "");
+    if (!Number.isFinite(timestamp)) {
+      quality.skipped_invalid_date_records++;
       continue;
     }
-    coverage.explicitly_finished++;
-    const proof = sourceProof(match);
-    if (!proof) { coverage.rejected_without_source++; continue; }
-    const score = scoreFrom(match);
-    if (!score) { coverage.rejected_without_score++; continue; }
-    if (!match.home || !match.away || !Number.isFinite(Date.parse(match.date || ""))) continue;
-    coverage.verified_finished++;
-    const sport = match.sport || "unknown";
-    sports[sport] = (sports[sport] || 0) + 1;
-    const competition = match.competition || "unknown";
-    competitions[competition] = (competitions[competition] || 0) + 1;
-    sourceCounts[proof.source] = (sourceCounts[proof.source] || 0) + 1;
-    const halftime = halfTimeFrom(match);
-    const goals = Array.isArray(match.openligadb_goals) ? match.openligadb_goals : [];
-    if (halftime) coverage.matches_with_half_time++;
-    if (goals.length) coverage.matches_with_goal_events++;
-    if (goals.some(goal => String(goal.goalGetterName || "").trim())) coverage.matches_with_named_scorers++;
-    const base = { event_id: id, date: match.date, sport, competition: match.competition || null,
-      source: proof.source, source_url: proof.url, verified_at: proof.verified_at, license: proof.license };
-    for (const [name, opponent, venue, gf, ga, htFor, htAgainst] of [
-      [match.home, match.away, "home", score.home, score.away, halftime?.home ?? null, halftime?.away ?? null],
-      [match.away, match.home, "away", score.away, score.home, halftime?.away ?? null, halftime?.home ?? null]
-    ]) {
-      const key = normalize(name);
-      if (!key) continue;
-      const team = teams[key] || { name, sports: [], competitions: [], archive_matches: 0,
-        wins: 0, draws: 0, losses: 0, goals_for: 0, goals_against: 0, last_results: [] };
-      if (!team.sports.includes(sport)) team.sports.push(sport);
-      if (match.competition && !team.competitions.includes(match.competition)) team.competitions.push(match.competition);
-      const outcome = gf > ga ? "W" : gf < ga ? "L" : "D";
-      team.archive_matches++;
-      team.goals_for += gf; team.goals_against += ga;
-      team[outcome === "W" ? "wins" : outcome === "D" ? "draws" : "losses"]++;
-      team.last_results.push({ ...base, team: name, opponent, venue, goals_for: gf, goals_against: ga,
-        halftime_goals_for: htFor, halftime_goals_against: htAgainst, result: outcome, archived: true });
-      team.last_results.sort((a,b) => Date.parse(b.date) - Date.parse(a.date));
-      team.last_results = team.last_results.slice(0, 30);
-      teams[key] = team;
+    // 1970-01-01 is a known OpenLigaDB missing-date sentinel in this archive, not a real fixture date.
+    if (timestamp === 0 || String(match.date).startsWith("1970-01-01")) {
+      quality.skipped_epoch_sentinel_records++;
+      continue;
     }
-    const pair = [normalize(match.home), normalize(match.away)].sort().join("|");
-    const h2h = headToHead[pair] || { teams: [match.home, match.away], played: 0, matches: [] };
-    h2h.played++;
-    h2h.matches.push({ ...base, home: match.home, away: match.away, home_score: score.home, away_score: score.away });
-    h2h.matches.sort((a,b) => Date.parse(b.date) - Date.parse(a.date));
+    const sourceRecord = (match.source_records || []).find(item => isHttpUrl(item?.source_url || item?.url));
+    const sourceUrl = isHttpUrl(match.source_url) ? match.source_url : sourceRecord?.source_url || sourceRecord?.url || null;
+    if (!sourceUrl || !match.home || !match.away) {
+      quality.skipped_unverified_records++;
+      continue;
+    }
+
+    const score = finalScore(match);
+    if (score) quality.confirmed_score_records++;
+    else quality.records_without_confirmed_score++;
+    const record = {
+      id: String(match.id || ""),
+      sport: match.sport || "unknown",
+      date: match.date,
+      home: match.home,
+      away: match.away,
+      competition: match.competition || null,
+      round: match.round || null,
+      status: "finished",
+      score,
+      source: match.source || (match.sources || [])[0] || null,
+      source_url: sourceUrl,
+      verified_at: match.verified_at || sourceRecord?.verified_at || null,
+      archived_at: match.archived_at || null,
+      year: yearInfo.year
+    };
+    recentFinished.push(record);
+
+    const sport = record.sport;
+    sports[sport] ||= { archived_matches: 0, confirmed_results: 0 };
+    sports[sport].archived_matches++;
+    if (score) sports[sport].confirmed_results++;
+
+    const competitionKey = normalize(record.competition || "unknown");
+    const competition = competitions[competitionKey] || {
+      name: record.competition || "Compétition inconnue",
+      sport, archived_matches: 0, confirmed_results: 0, teams: []
+    };
+    competition.archived_matches++;
+    if (score) competition.confirmed_results++;
+    for (const name of [record.home, record.away]) if (!competition.teams.includes(name)) competition.teams.push(name);
+    competitions[competitionKey] = competition;
+
+    const source = record.source || "unknown";
+    sourceCounts[source] = (sourceCounts[source] || 0) + 1;
+    addTeam(record.home, record.away, match, "home", score);
+    addTeam(record.away, record.home, match, "away", score);
+
+    const pair = [normalize(record.home), normalize(record.away)].sort().join("|");
+    const h2h = headToHead[pair] || {
+      teams: [record.home, record.away].sort((a, b) => a.localeCompare(b)),
+      archived_matches: 0, confirmed_results: 0, matches: []
+    };
+    h2h.archived_matches++;
+    if (score) h2h.confirmed_results++;
+    h2h.matches.push({
+      match_id: record.id, date: record.date, home: record.home, away: record.away,
+      score, competition: record.competition, source: record.source,
+      source_url: record.source_url, verified_at: record.verified_at
+    });
+    h2h.matches.sort((a, b) => Date.parse(b.date) - Date.parse(a.date));
     h2h.matches = h2h.matches.slice(0, 30);
     headToHead[pair] = h2h;
-    for (const goal of goals) {
-      const player = String(goal.goalGetterName || "").trim();
-      if (!player) continue;
-      const scorerKey = normalize(player);
-      const scorer = scorerCounts[scorerKey] || { name: player, goals: 0, matches: [], sources: [] };
-      scorer.goals++;
-      if (!scorer.matches.includes(id)) scorer.matches.push(id);
-      if (!scorer.sources.includes(proof.source)) scorer.sources.push(proof.source);
-      scorerCounts[scorerKey] = scorer;
-    }
   }
 }
 for (const team of Object.values(teams)) {
-  const results = team.last_results.filter(row => row.result);
-  team.form_last_5 = results.slice(0, 5).map(row => row.result).join("");
-  team.average_goals_for = team.archive_matches ? Number((team.goals_for / team.archive_matches).toFixed(3)) : null;
-  team.average_goals_against = team.archive_matches ? Number((team.goals_against / team.archive_matches).toFixed(3)) : null;
+  team.last_matches.sort((a, b) => Date.parse(b.date) - Date.parse(a.date));
+  team.form_last_10 = team.last_matches.filter(item => item.outcome).slice(0, 10).map(item => item.outcome).join("");
+  const count = team.confirmed_results;
+  team.average_score_for = count ? team.score_for / count : null;
+  team.average_score_against = count ? team.score_against / count : null;
 }
+for (const competition of Object.values(competitions)) competition.teams.sort((a, b) => a.localeCompare(b));
+recentFinished.sort((a, b) => Date.parse(b.date) - Date.parse(a.date));
+
 const output = {
-  schema_version: 1, agent_id: "archive-research-agent", generated_at: now,
+  schema_version: 1,
+  agent: "archive-research-agent",
+  generated_at: now,
   execution_mode: "deterministic_archive_research_not_autonomous_llm",
-  policy: "Seules les rencontres explicitement terminées, avec score final et source horodatée, alimentent les historiques. Les statuts incertains sont exclus. Aucune statistique absente n'est estimée.",
-  archive: { generated_at: index.generated_at || null, total_archived: Number(index.total_archived || 0), years: index.years || [] },
-  coverage, sports, competitions, source_counts, teams, head_to_head,
-  scorers: Object.values(scorerCounts).sort((a,b) => b.goals - a.goals).slice(0, 500)
+  policy: [
+    "Only archive_status=finished and status=finished records are studied as completed matches.",
+    "A result is used only when an explicit final score and a verifiable source URL exist.",
+    "Past fixtures without a confirmed score remain historical fixtures, not wins, draws or losses.",
+    "The known 1970-01-01 missing-date sentinel is excluded from historical statistics.",
+    "Every indexed match retains its source URL and verification timestamp when supplied.",
+    "Historical records may inform future analysis only when sport, team identity, competition and date are compatible.",
+    "Bookmaker odds, markets and predictions are never historical sports evidence."
+  ],
+  archive: {
+    generated_at: index.generated_at || null,
+    total_archived_in_index: Number(index.total_archived || 0),
+    years: index.years || []
+  },
+  quality,
+  sports,
+  source_counts: sourceCounts,
+  teams,
+  competitions,
+  head_to_head: headToHead,
+  recent_finished_matches: recentFinished.slice(0, 5000)
 };
-await fs.writeFile("data/archive-research.json", JSON.stringify(output, null, 2) + "\n");
-console.log("Archive research agent:", JSON.stringify({ coverage, teams: Object.keys(teams).length,
-  head_to_head_pairs: Object.keys(headToHead).length, scorers: Object.keys(scorerCounts).length }));
+await fs.writeFile(outputPath, JSON.stringify(output, null, 2) + "\n");
+console.log("Archive research complete:", JSON.stringify({
+  archive_records_read: quality.archive_records_read,
+  explicitly_finished: quality.explicitly_finished,
+  confirmed_score_records: quality.confirmed_score_records,
+  teams: Object.keys(teams).length,
+  head_to_head_pairs: Object.keys(headToHead).length,
+  skipped_epoch_sentinel_records: quality.skipped_epoch_sentinel_records
+}));
