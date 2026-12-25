@@ -692,38 +692,6 @@
       "registration_note": "Source déjà répertoriée ; points d'accès et usages observés mis à jour automatiquement."
     },
     {
-      "id": "discovered-api-livetennisapi-com",
-      "name": "api.livetennisapi.com",
-      "domain": "api.livetennisapi.com",
-      "roles": [
-        "fixtures",
-        "fixtures_and_match_status"
-      ],
-      "sports": [
-        "tennis"
-      ],
-      "competitions": [],
-      "endpoint_patterns": [
-        "api.livetennisapi.com/api/public/v1/fixtures"
-      ],
-      "example_urls": [
-        "https://api.livetennisapi.com/api/public/v1/fixtures"
-      ],
-      "match_ids_sample": [],
-      "discovered_by": [
-        "tennis-fallback-collector"
-      ],
-      "notes": [
-        "Documentation: https://docs.livetennisapi.com/live-scores.html. Source alternative cataloguée durablement. Seul GET /fixtures du niveau gratuit est autorisé; aucune donnée de cote ou de prédiction n'est utilisée."
-      ],
-      "first_seen": "2026-12-24T15:50:45.677Z",
-      "last_seen": "2026-12-25T16:51:45.177Z",
-      "last_verified": null,
-      "discovery_count": 30,
-      "status": "discovered_pending_review",
-      "registration_note": "Source découverte automatiquement ; vérifier la couverture, les limites, les conditions et les droits de réutilisation avant activation."
-    },
-    {
       "id": "openligadb",
       "name": "OpenLigaDB",
       "domain": "api.openligadb.de",
@@ -1526,8 +1494,8 @@
   ],
   "updated_at": "2026-12-25T16:57:43.637Z",
   "discovery_summary": {
-    "domains_catalogued": 8,
-    "newly_discovered_pending_review": 3,
+    "domains_catalogued": 7,
+    "newly_discovered_pending_review": 2,
     "observed_this_run": 8,
     "source_observations_processed": 12000,
     "match_records_scanned": 2994
