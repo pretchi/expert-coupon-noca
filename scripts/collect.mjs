@@ -1,4 +1,5 @@
 import fs from "node:fs/promises";
+import { collectDiversifiedSources } from "./collect-diversified-sources.mjs";
 
 const leagues = [
   { id: "4328", label: "English Premier League", expectedSport: "football" },
@@ -429,6 +430,11 @@ let cricketFixturesCollected = 0;
   }));
  all.push(...curatedAlgerianFixtures);
  console.log(`Curated Algeria schedule: ${curatedAlgerianFixtures.length} cross-checked future fixtures added.`);
+
+// Independent fixture diversification: timed fixtures, date-only corroboration,
+// and separately stored season-level reference statistics.
+const diversifiedFixtures = await collectDiversifiedSources(all);
+all.push(...diversifiedFixtures);
 
 // Conservative aliases for known source naming differences. Avoid broad
 // suffix stripping that could accidentally merge distinct clubs.
