@@ -67,7 +67,8 @@ for (const sport of ["football", "basketball"]) {
   );
   const absent = missing.includes(sport);
   const task = absent ? "investigate_public_source_coverage" : "prepare_priority_match_dossiers";
-  const executor = sport === "football" ? "scripts/analyze-priority-matches.mjs" : null;
+  // The shared priority analyzer now collects and summarizes both football and basketball team schedules.
+  const executor = ["football", "basketball"].includes(sport) ? "scripts/analyze-priority-matches.mjs" : null;
   const status = absent ? "queued" : (hasEvidence ? "review_required" : "queued");
   if (own.length || absent) add(sport + "-specialist", task, absent ? "critical" : "high",
     absent ? "Aucune rencontre de ce sport dans la base : identifier des sources publiques, gratuites et autorisées."
