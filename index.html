@@ -225,6 +225,24 @@ body:before{
 #modal.inline-details .detailgrid{grid-template-columns:repeat(2,minmax(0,1fr))}
 @media(max-width:650px){#modal.inline-details[open]{padding:12px}#modal.inline-details .detailgrid{grid-template-columns:1fr}}
 \n/* Réorganisation accueil : priorité aux rencontres, interface compacte et lisible */\n.hero-premium{min-height:clamp(220px,25vw,300px);padding:clamp(22px,3.5vw,42px);margin-bottom:14px}.hero-copy{width:min(590px,72%)}.hero-copy h2{font-size:clamp(32px,4.5vw,58px);margin:10px 0;line-height:.98}.hero-copy p{max-width:520px}.hero-foot{bottom:10px}.workspace-nav{grid-template-columns:repeat(3,minmax(0,1fr));margin-bottom:14px}.workspace-nav a{padding:9px 11px}.workspace-kicker{margin-top:13px}.stats{margin:12px 0 18px}.sectionhead{margin:20px 0 10px}.analysis-shelf{margin-top:28px;padding-top:18px;border-top:1px solid #1d3554}@media(max-width:650px){.hero-premium{min-height:245px;padding:20px 16px 42px}.hero-copy{width:100%}.hero-copy h2{font-size:clamp(32px,8vw,45px);margin:9px 0}.hero-artwork{left:30%;opacity:.35}.hero-sidecard{display:none}.hero-foot{left:16px;right:16px}.workspace-nav{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}.workspace-nav a{justify-content:center;gap:5px;padding:8px 5px;font-size:10px}.workspace-nav b{width:22px;height:22px}.analysis-shelf{margin-top:22px}}
+
+/* Rubrique analyses : carrés tactiles, une carte = un dossier complet */
+.analysis-shelf-grid{display:block}
+.analysis-day{margin:16px 0 20px}
+.analysis-squares{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:11px}
+.analysis-tile{width:100%;aspect-ratio:1/1;min-width:0;display:flex;flex-direction:column;justify-content:space-between;gap:8px;padding:13px;text-align:left;border:1px solid #2b5278;border-radius:16px;background:linear-gradient(145deg,#12345a,#08172b);color:var(--text);cursor:pointer;overflow:hidden;white-space:normal}
+.analysis-tile:hover,.analysis-tile:focus-visible{border-color:#55aaff;box-shadow:0 0 0 2px #168bff33,0 12px 28px #0005;transform:translateY(-2px);outline:none}
+.analysis-tile-top{display:flex;justify-content:space-between;align-items:flex-start;gap:6px;color:#9eb8d6;font-size:9px;line-height:1.35}
+.analysis-tile-top span{overflow-wrap:anywhere}
+.analysis-tile-top b{color:var(--amber);text-align:right;white-space:nowrap}
+.analysis-tile-sport{font-size:9px;letter-spacing:.16em;font-weight:900;color:#69baff}
+.analysis-tile-teams{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;text-align:center;font-size:clamp(13px,2vw,16px);line-height:1.25;overflow-wrap:anywhere}
+.analysis-tile-teams i{font-size:9px;font-style:normal;color:#8aa8c9;letter-spacing:.18em}
+.analysis-tile-signal{display:block;text-align:center;font-size:11px;line-height:1.35;color:#8ff0c4;font-weight:850;overflow-wrap:anywhere}
+.analysis-tile-bottom{display:flex;flex-direction:column;gap:5px;border-top:1px solid #31516e;padding-top:8px;font-size:9px;color:#9eb4cf}
+.analysis-tile-bottom b{color:#ffd66d;letter-spacing:.08em}
+@media(max-width:430px){.analysis-squares{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.analysis-tile{padding:10px;border-radius:13px}.analysis-tile-top{font-size:8px}.analysis-tile-teams{font-size:13px}.analysis-tile-signal{font-size:10px}.analysis-tile-bottom{font-size:8px}}
+@media(min-width:431px) and (max-width:650px){.analysis-squares{grid-template-columns:repeat(2,minmax(0,1fr))}}
 </style><style id="mobile-only-optimization">
 /* Expert Coupon — interface pensée d'abord pour téléphone */
 *{box-sizing:border-box}
@@ -342,7 +360,7 @@ th,td{padding:7px 5px!important;overflow-wrap:anywhere}
 <div class="workspace-kicker" id="dashboard">04 · TABLEAU DE BORD</div><section class="stats"><div class="stat"><strong id="received">—</strong><span>Rencontres reçues</span></div><div class="stat"><strong id="shown">—</strong><span>Après filtres</span></div><div class="stat"><strong id="updated">—</strong><span>Dernière actualisation</span></div><div class="stat"><strong id="priorityCount">—</strong><span>À analyser d’abord</span></div></section>
 
 <div class="sectionhead" id="matches-heading"><h3>Rencontres & pronostics</h3><a href="./calendar.html" style="color:var(--green);font-weight:800;text-decoration:none">Calendrier ↗</a> · <a href="./database.html" style="color:var(--green);font-weight:800;text-decoration:none">Banque de données ↗</a><span class="hint">Triées par jour puis par heure · heure d’Algérie</span></div><nav class="calendarbar" id="calendarDays" aria-label="Choisir un jour"><button class="daychip active" data-day="all"><strong>Tous</strong><small>Les dates</small></button></nav><div class="sectionhead"><h3 id="heading">Rencontres disponibles</h3><span class="hint" id="period">Priorité = informations vérifiables + échéance proche</span></div><section class="matches" id="matches"><div class="empty"><strong>En attente des données sportives</strong><p>Le calendrier gratuit est actualisé automatiquement par GitHub Actions.</p></div></section>
-<section class="analysis-shelf" id="analysisShelf" aria-label="Analyses enrichies et dossiers prioritaires"><div class="sectionhead"><h3>Analyses enrichies</h3><span class="hint">Dossiers avec résultats vérifiés</span></div><div class="analysis-shelf-grid" id="analysisCards"><div class="empty"><strong>Chargement des dossiers…</strong></div></div></section>
+<section class="analysis-shelf" id="analysisShelf" aria-label="Analyses enrichies et dossiers prioritaires"><div class="sectionhead"><h3>Rencontres analysées</h3><span class="hint">Uniquement les matchs réellement analysés · toucher un carré pour ouvrir le dossier complet</span></div><div class="analysis-shelf-grid" id="analysisCards"><div class="empty"><strong>Chargement des dossiers…</strong></div></div></section>
 <div class="notice">Les analyses sont informatives et ne garantissent aucun résultat. Les statistiques ne sont affichées que si elles sont fournies par une source vérifiable. Les cotes et promotions des bookmakers sont exclues des calculs.</div>
 <footer>EXPERT COUPON · Horaires Africa/Algiers · Données manquantes = aucune prédiction générée.<br><a href="./archive.html" style="color:var(--green)">Consulter les archives des rencontres</a><br></footer>
 </main>
@@ -506,67 +524,62 @@ function matchPredictionPreview(m){
 function renderAnalysisShelf(base){
  const shelf=$('analysisCards');
  if(!shelf)return;
- const now=Date.now(),limit=now+7*86400000;
- const upcoming=base.filter(m=>m.status==='upcoming'&&Number.isFinite(Date.parse(m.date))&&Date.parse(m.date)>=now&&Date.parse(m.date)<=limit)
-  .sort((a,b)=>Date.parse(a.date)-Date.parse(b.date));
- if(!upcoming.length){
-  shelf.innerHTML='<div class="empty"><strong>Aucune rencontre à venir dans les 7 prochains jours</strong><p>Les prochaines affiches vérifiées apparaîtront ici après la collecte.</p></div>';
+ const analyzed=base.filter(m=>{
+  if(m.status!=='upcoming'||!Number.isFinite(Date.parse(m.date))||Date.parse(m.date)<Date.now())return false;
+  if(m.sport==='football')return simulationByMatch.has(String(m.id));
+  if(m.sport==='basketball'){
+   const ba=m.basketball_analysis||{},sample=ba.sample||{};
+   return ba.status==='available'&&!!ba.projection&&Number(sample.home)>0&&Number(sample.away)>0;
+  }
+  return m.analysis?.status==='available'&&m.analysis?.verified===true;
+ }).sort((a,b)=>Date.parse(a.date)-Date.parse(b.date));
+ if(!analyzed.length){
+  shelf.innerHTML='<div class="empty"><strong>Aucune rencontre analysée actuellement</strong><p>Les matchs qui disposent d’une analyse statistique réellement calculée apparaîtront ici. Les simples affiches restent dans le calendrier.</p></div>';
   return;
  }
- const pct=v=>v===null||v===undefined||v===''?'—':Number.isFinite(Number(v))?Number(v)+'%':'—';
- const num=v=>v===null||v===undefined||v===''?'—':Number.isFinite(Number(v))?Number(v):'—';
- const label=v=>v==='W'?'Victoire':v==='D'?'Nul':v==='L'?'Défaite':'—';
- const color=v=>v==='W'?'win':v==='D'?'draw':v==='L'?'loss':'';
- const teamPanel=(team,fallback,name)=>{
-  const results=Array.isArray(team?.results)?team.results:[];
-  const summary=team?.summary||fallback||{};
-  const recent=results.slice(0,10);
-  const sample=Number(summary.sample_size)||results.length;
-  const split=summary.venue_split||{};
-  const rows=recent.length?recent.map(r=>'<li><span>'+esc(r.date?new Intl.DateTimeFormat('fr-FR',{day:'2-digit',month:'short',year:'numeric',timeZone:'Africa/Algiers'}).format(new Date(r.date)):'Date non communiquée')+'</span><b>'+esc(r.opponent||'Adversaire non communiqué')+'</b><strong>'+num(r.goals_for)+' – '+num(r.goals_against)+'</strong><em class="'+color(r.result)+'">'+label(r.result)+'</em></li>').join(''):'<li class="no-evidence">Aucun résultat récent vérifié</li>';
-  const metrics=sample?'<div class="dossier-metrics"><div><small>Victoires</small><b>'+pct(summary.win_rate)+'</b></div><div><small>Buts marqués / match</small><b>'+num(summary.average_goals_for)+'</b></div><div><small>Buts encaissés / match</small><b>'+num(summary.average_goals_against)+'</b></div><div><small>Matchs sans encaisser</small><b>'+pct(summary.clean_sheet_rate)+'</b></div><div><small>Les 2 équipes marquent</small><b>'+pct(summary.both_teams_scored_rate)+'</b></div><div><small>Plus de 2,5 buts</small><b>'+pct(summary.over_2_5_rate)+'</b></div></div><div class="dossier-split"><span>Domicile : '+num(split.home?.sample_size)+' matchs · '+pct(split.home?.win_rate)+' victoires</span><span>Extérieur : '+num(split.away?.sample_size)+' matchs · '+pct(split.away?.win_rate)+' victoires</span></div>':'<p class="dossier-missing">Statistiques détaillées indisponibles pour cette équipe.</p>';
-  const record=sample?num(summary.wins)+' V · '+num(summary.draws)+' N · '+num(summary.losses)+' D':'Bilan non communiqué';
-  return '<section class="dossier-team"><div class="dossier-team-head"><strong>'+esc(name)+'</strong><span>'+results.length+' résultats vérifiés</span></div><div class="dossier-form"><b>'+esc(summary.form||'—')+'</b><span>'+record+'</span><span>10 derniers matchs maximum</span></div>'+metrics+'<details class="dossier-results"><summary>Consulter les '+results.length+' résultats récents</summary><ul>'+rows+'</ul></details></section>';
- };
- const headToHeadPanel=m=>{
-  const h=m.head_to_head||{},rows=Array.isArray(h.matches)?h.matches:[];
-  if(!rows.length)return '<section class="dossier-team"><div class="dossier-team-head"><strong>Confrontations directes</strong><span>Non disponibles</span></div><p class="dossier-missing">Aucun événement commun vérifié dans les calendriers des deux équipes. Aucune confrontation ne sera supposée.</p></section>';
-  const record=h.home_team_record||{};
-  const list=rows.slice(0,5).map(r=>'<li><span>'+esc(r.date?new Intl.DateTimeFormat('fr-FR',{day:'2-digit',month:'short',year:'numeric',timeZone:'Africa/Algiers'}).format(new Date(r.date)):'Date inconnue')+'</span><b>'+esc(r.home||'—')+' – '+esc(r.away||'—')+'</b><strong>'+num(r.home_score)+' – '+num(r.away_score)+'</strong></li>').join('');
-  return '<section class="dossier-team"><div class="dossier-team-head"><strong>Confrontations directes</strong><span>'+rows.length+' vérifiée(s)</span></div><div class="dossier-form"><b>'+num(record.wins)+' V · '+num(record.draws)+' N · '+num(record.losses)+' D</b><span>Bilan du point de vue de '+esc(m.home)+'</span><span>Historique, non prédictif</span></div><details class="dossier-results" open><summary>Dernières confrontations vérifiées</summary><ul>'+list+'</ul></details><p class="prediction-note">Ces confrontations apportent du contexte ; elles ne sont pas utilisées comme entrée du calcul des probabilités.</p></section>';
- };
- const grouped=new Map();
- for(const m of upcoming){const key=dayKey(m.date);if(!grouped.has(key))grouped.set(key,[]);grouped.get(key).push(m);}
- let html='',both=0,partial=0;
- for(const [key,items] of grouped){
-  html+='<div class="dossier-day"><div class="dossier-day-title"><strong>📅 '+esc(dayTitle(key))+'</strong><span>'+items.length+' rencontre'+(items.length>1?'s':'')+'</span></div>';
-  for(const m of items){
-   if(m.sport==='cricket'||m.sport==='tennis'){
-    const sportLabel=m.sport==='cricket'?'Cricket':'Tennis';
-    const live=m.status==='live';
-    html+='<article class="analysis-card dossier-card"><div class="analysis-card-top"><span>'+sportLabel+' · '+esc(m.competition||'')+'</span><b>📅 '+esc(new Intl.DateTimeFormat('fr-FR',{day:'numeric',month:'long',year:'numeric',timeZone:'Africa/Algiers'}).format(new Date(m.date)))+' · '+esc(timeLabel(m.date))+'</b></div><h4>'+esc(m.home)+' <span>VS</span> '+esc(m.away)+'</h4><div class="dossier-status '+(live?'partial':'pending')+'">'+(live?'Rencontre en direct':'Dossier en préparation')+'</div>'+predictionMarkup(m)+'<div class="dossier-footer"><span>Source : '+esc(m.source||'Source vérifiée')+'</span><button class="details" data-analysis-detail="'+base.indexOf(m)+'">Diagnostic complet ↗</button></div></article>';
-    continue;
-   }
-   if(m.sport==='basketball'){
-    const ba=m.basketball_analysis||{},sample=ba.sample||{},hc=Number(sample.home)||0,ac=Number(sample.away)||0,covered=(hc>0?1:0)+(ac>0?1:0);
-    if(covered===2)both++;else if(covered===1)partial++;
-    const statusText=covered===2?'Deux équipes documentées':covered===1?'Dossier partiel':'Collecte en attente';
-    html+='<article class="analysis-card dossier-card"><div class="analysis-card-top"><span>'+esc(m.competition||m.sport)+'</span><b>📅 '+esc(new Intl.DateTimeFormat('fr-FR',{day:'numeric',month:'long',year:'numeric',timeZone:'Africa/Algiers'}).format(new Date(m.date)))+' · '+esc(timeLabel(m.date))+'</b></div><h4>'+esc(m.home)+' <span>VS</span> '+esc(m.away)+'</h4><div class="dossier-status '+(covered===2?'complete':covered===1?'partial':'pending')+'">'+statusText+' · '+covered+'/2 équipes</div>'+predictionMarkup(m)+'<div class="dossier-footer"><span>Source : ESPN · résultats terminés</span><button class="details" data-analysis-detail="'+base.indexOf(m)+'">Diagnostic complet ↗</button></div></article>';
-    continue;
-   }
-   const teams=Array.isArray(m.recent_results)?m.recent_results:[];
-   const home=teams.find(t=>t.team===m.home)||teams[0]||null;
-   const away=teams.find(t=>t.team===m.away)||teams[1]||null;
-   const hc=home?.results?.length||0,ac=away?.results?.length||0;
-   if(hc&&ac)both++;else if(hc||ac)partial++;
-   const covered=(hc?1:0)+(ac?1:0);
-   const statusText=covered===2?'Deux équipes documentées':covered===1?'Dossier partiel':'Collecte en attente';
-   html+='<article class="analysis-card dossier-card"><div class="analysis-card-top"><span>'+esc(m.competition||m.sport)+'</span><b>📅 '+esc(new Intl.DateTimeFormat('fr-FR',{day:'numeric',month:'long',year:'numeric',timeZone:'Africa/Algiers'}).format(new Date(m.date)))+' · '+esc(timeLabel(m.date))+'</b></div><h4>'+esc(m.home)+' <span>VS</span> '+esc(m.away)+'</h4><div class="dossier-status '+(covered===2?'complete':covered===1?'partial':'pending')+'">'+statusText+' · '+covered+'/2 équipes</div><div class="dossier-teams">'+teamPanel(home,m.statistics?.home,m.home)+teamPanel(away,m.statistics?.away,m.away)+'</div>'+headToHeadPanel(m)+predictionMarkup(m)+simulationMarkup(m)+'<div class="dossier-footer"><span>Source des résultats : '+esc(m.statistics?.source||home?.results?.[0]?.source||'non communiquée')+'</span><button class="details" data-analysis-detail="'+base.indexOf(m)+'">Diagnostic complet ↗</button></div></article>';
-  }
-  html+='</div>';
+ const dayGroups=new Map();
+ for(const match of analyzed){
+  const key=dayKey(match.date);
+  if(!dayGroups.has(key))dayGroups.set(key,[]);
+  dayGroups.get(key).push(match);
  }
- shelf.innerHTML='<div class="dossier-overview"><strong>ANALYSES ENRICHIES · '+upcoming.length+' RENCONTRES</strong><span>'+both+' dossiers avec les deux équipes documentées · '+partial+' partiels</span><small>Matchs classés par date et heure · période des 7 prochains jours · statistiques historiques sourcées, non prédictives</small></div>'+html;
- shelf.querySelectorAll('[data-analysis-detail]').forEach(b=>b.addEventListener('click',()=>detail(base[+b.dataset.analysisDetail])));
+ const tiles=analyzed.map(match=>{
+  const sim=simulationByMatch.get(String(match.id));
+  const date=new Intl.DateTimeFormat('fr-FR',{day:'2-digit',month:'short',timeZone:'Africa/Algiers'}).format(new Date(match.date));
+  const time=timeLabel(match.date);
+  let signal='Analyse statistique disponible',confidence='Analyse vérifiée';
+  if(sim){
+   const outcomes=(sim.markets?.result_1x2||[]).filter(x=>Number.isFinite(Number(x.probability_percent)));
+   const best=[...outcomes].sort((x,y)=>Number(y.probability_percent)-Number(x.probability_percent))[0];
+   const labels={'1':match.home,'X':'Match nul','2':match.away};
+   if(best)signal=labels[best.selection]+' · '+Number(best.probability_percent).toFixed(1)+'%';
+   confidence='Confiance '+String(sim.confidence||'limitée');
+  }else if(match.sport==='basketball'){
+   signal='Projection basket disponible';
+   confidence='Échantillon vérifié';
+  }
+  const index=base.indexOf(match);
+  return '<button type="button" class="analysis-tile" data-analysis-detail="'+index+'" aria-label="Ouvrir l’analyse de '+esc(match.home)+' contre '+esc(match.away)+'"><span class="analysis-tile-top"><span>'+esc(match.competition||match.sport)+'</span><b>'+esc(date)+' · '+esc(time)+'</b></span><span class="analysis-tile-sport">'+esc(String(match.sport||'sport').toUpperCase())+'</span><strong class="analysis-tile-teams">'+esc(match.home)+'<i>VS</i>'+esc(match.away)+'</strong><span class="analysis-tile-signal">'+esc(signal)+'</span><span class="analysis-tile-bottom"><span>'+esc(confidence)+'</span><b>OUVRIR L’ANALYSE ↗</b></span></button>';
+ }).join('');
+ shelf.innerHTML='<div class="dossier-overview"><strong>'+analyzed.length+' RENCONTRE'+(analyzed.length>1?'S':'')+' ANALYSÉE'+(analyzed.length>1?'S':'')+'</strong><span>Les matchs sans analyse calculée sont exclus de cette rubrique.</span><small>Classés par date et heure d’Algérie · un clic ouvre le dossier détaillé.</small></div>'+[...dayGroups.entries()].map(([key,items])=>'<section class="analysis-day"><div class="dossier-day-title"><strong>📅 '+esc(dayTitle(key))+'</strong><span>'+items.length+' analyse'+(items.length>1?'s':'')+'</span></div><div class="analysis-squares">'+items.map(m=>tilesFor(m)).join('')+'</div></section>').join('');
+ function tilesFor(match){
+  const sim=simulationByMatch.get(String(match.id));
+  const date=new Intl.DateTimeFormat('fr-FR',{day:'2-digit',month:'short',timeZone:'Africa/Algiers'}).format(new Date(match.date));
+  const time=timeLabel(match.date);
+  let signal='Analyse statistique disponible',confidence='Analyse vérifiée';
+  if(sim){
+   const outcomes=(sim.markets?.result_1x2||[]).filter(x=>Number.isFinite(Number(x.probability_percent)));
+   const best=[...outcomes].sort((x,y)=>Number(y.probability_percent)-Number(x.probability_percent))[0];
+   const labels={'1':match.home,'X':'Match nul','2':match.away};
+   if(best)signal=labels[best.selection]+' · '+Number(best.probability_percent).toFixed(1)+'%';
+   confidence='Confiance '+String(sim.confidence||'limitée');
+  }else if(match.sport==='basketball'){signal='Projection basket disponible';confidence='Échantillon vérifié';}
+  return '<button type="button" class="analysis-tile" data-analysis-detail="'+base.indexOf(match)+'" aria-label="Ouvrir l’analyse de '+esc(match.home)+' contre '+esc(match.away)+'"><span class="analysis-tile-top"><span>'+esc(match.competition||match.sport)+'</span><b>'+esc(date)+' · '+esc(time)+'</b></span><span class="analysis-tile-sport">'+esc(String(match.sport||'sport').toUpperCase())+'</span><strong class="analysis-tile-teams">'+esc(match.home)+'<i>VS</i>'+esc(match.away)+'</strong><span class="analysis-tile-signal">'+esc(signal)+'</span><span class="analysis-tile-bottom"><span>'+esc(confidence)+'</span><b>OUVRIR ↗</b></span></button>';
+ }
+ shelf.querySelectorAll('[data-analysis-detail]').forEach(button=>button.addEventListener('click',()=>{
+  const match=base[Number(button.dataset.analysisDetail)];
+  if(match)toggleMatchDetails(match,null);
+ }));
 }
 function render(){
  const base=filtered();
@@ -767,8 +780,17 @@ function detail(m,inlineCard=null){
   ['Double chance (1X / X2)','À vérifier en premier','Nécessite forme domicile/extérieur et régularité.'],
   ['Plus/Moins de buts','À vérifier ensuite','Nécessite moyennes de buts et occasions récentes.'],
   ['Les deux équipes marquent','À vérifier ensuite','Nécessite fréquence BTTS et solidité défensive.'],
-  ['Tirs cadrés — équipe et total','Nouveau marché à analyser','Nécessite les tirs cadrés pour et contre de chaque équipe sur plusieurs matchs, avec séparation domicile/extérieur. Aucun chiffre ne sera estimé si la source ne le fournit pas.'],
-  ['Corners — équipe et total','Nouveau marché à analyser','Nécessite les corners obtenus et concédés par chaque équipe, leurs moyennes récentes et les tendances domicile/extérieur. Données à confirmer auprès d’une source statistique.'],
+  ['Tirs totaux — équipe et total','Données événementielles à vérifier','Tirs tentés, tirs concédés et moyennes récentes par équipe.'],
+  ['Tirs cadrés — équipe et total','Données événementielles à vérifier','Tirs cadrés pour et contre, moyennes récentes et séparation domicile/extérieur.'],
+  ['Corners — équipe et total','Données événementielles à vérifier','Corners obtenus et concédés, moyennes récentes et tendances domicile/extérieur.'],
+  ['Cartons jaunes et rouges','Données événementielles à vérifier','Cartons reçus et provoqués par équipe, arbitre uniquement si sa donnée est vérifiée.'],
+  ['Fautes commises et subies','Données événementielles à vérifier','Volumes récents de fautes par équipe ; aucune estimation sans historique.'],
+  ['Touches','Données événementielles à vérifier','Touches effectuées et concédées si la source les publie.'],
+  ['Coups francs','Données événementielles à vérifier','Coups francs obtenus et concédés si disponibles.'],
+  ['Hors-jeu','Données événementielles à vérifier','Fréquence des hors-jeu par équipe, sur matchs comparables.'],
+  ['Arrêts des gardiens','Données événementielles à vérifier','Arrêts réalisés et tirs cadrés subis ; gardien titulaire à confirmer.'],
+  ['Buts par mi-temps','Données événementielles à vérifier','Buts marqués et encaissés en première et deuxième mi-temps.'],
+  ['Buteur et passeur décisif','Données joueurs à vérifier','Joueurs, titularisation, minutes, buts et passes décisives sur données fiables.'],
   ['Résultat 1N2','Plus exigeant','Nécessite avantage mesurable et effectifs confirmés.'],
   ['Score exact / buteur','Très spéculatif','À écarter sans données très solides.']
  ]:m.sport==='basketball'?[
