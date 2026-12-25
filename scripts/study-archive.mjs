@@ -11,6 +11,10 @@ const headToHead = new Map();
 const coverage = { archive_entries: 0, explicitly_finished: 0, verified_finished: 0,
   rejected_unconfirmed: 0, rejected_without_source: 0, rejected_without_score: 0 };
 const sportCounts = {};
+const archiveSearchIndex = [];
+const archiveStatusCounts = {};
+const missingDateCount = { count: 0 };
+
 const sourceCounts = {};
 const scorerCounts = {};
 const validUrl = value => { try { const url = new URL(value); return url.protocol === "http:" || url.protocol === "https:"; } catch { return false; } };
@@ -71,6 +75,29 @@ for (const yearEntry of years) {
   catch { continue; }
   for (const match of Array.isArray(payload.matches) ? payload.matches : []) {
     coverage.archive_entries++;
+    const sourceUrls = [
+      ...(Array.isArray(match.source_records) ? match.source_records.map(item => item?.source_url || item?.url) : []),
+      match.source_url,
+      ...(Array.isArray(match.source_urls) ? match.source_urls : [])
+    ].filter(validUrl);
+    archiveStatusCounts[match.archive_status || "unknown"] = (archiveStatusCounts[match.archive_status || "unknown"] || 0) + 1;
+    if (!Date.parse(match.date || "")) missingDateCount.count++;
+    archiveSearchIndex.push({
+      id: String(match.id || ""),
+      year: Number(yearEntry.year),
+      file: yearEntry.file,
+      sport: match.sport || "unknown",
+      competition: match.competition || null,
+      date: match.date || null,
+      home: match.home || null,
+      away: match.away || null,
+      status: match.status || "unknown",
+      archive_status: match.archive_status || "unknown",
+      home_score: match.home_score ?? null,
+      away_score: match.away_score ?? null,
+      source_urls: [...new Set(sourceUrls)],
+      searchable: [match.id, match.home, match.away, match.competition, match.sport, match.date].filter(Boolean).join(" ")
+    });
     if (match.archive_status !== "finished" || !(match.status === "finished" || match.match_is_finished === true)) {
       coverage.rejected_unconfirmed++;
       continue;
@@ -125,11 +152,14 @@ const teamRows = [...teams.values()].map(team => {
     last_results: rows.slice(0,30), opponents: Object.values(team.opponents).sort((a,b)=>b.played-a.played).slice(0,30) };
 });
 const report = {
-  schema_version: 1, agent_id: "archive-research-agent", generated_at: nowIso,
+  schema_version: 1, agent_id: "archive-study-agent", generated_at: nowIso,
   archive_generated_at: index.generated_at || null,
   execution_mode: "deterministic_archive_research_not_autonomous_llm",
   policy: "Seules les rencontres explicitement terminées, avec score et preuve source horodatée, alimentent les résultats historiques. Les archives au résultat non confirmé sont exclues. Aucune statistique absente n'est estimée.",
   coverage, sport_counts: sportCounts, source_counts: sourceCounts,
+  archive_status_counts: archiveStatusCounts,
+  invalid_date_count: missingDateCount.count,
+  retrieval_index: archiveSearchIndex,
   teams: Object.fromEntries(teamRows.map(team => [team.key, team])),
   head_to_head: Object.fromEntries([...headToHead.entries()].map(([key,value]) => [key, { ...value, matches: value.matches.sort((a,b)=>Date.parse(b.date)-Date.parse(a.date)).slice(0,50) }])),
   scorers: Object.values(scorerCounts).sort((a,b)=>b.goals-a.goals).slice(0,500)
