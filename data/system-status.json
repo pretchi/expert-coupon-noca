@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-25T18:42:31.896Z",
+  "generated_at": "2026-12-25T18:44:32.292Z",
   "timezone": "Africa/Algiers",
   "overall_status": "attention_required",
   "automation": {
@@ -33,6 +33,74 @@
       "football": 2460,
       "basketball": 528
     },
+    "sport_collection_diagnostics": {
+      "additional_competitions_checked": [
+        {
+          "sport": "basketball",
+          "slug": "nba",
+          "label": "NBA",
+          "fixtures_collected": 20
+        },
+        {
+          "sport": "basketball",
+          "slug": "mens-college-basketball",
+          "label": "NCAA Men's Basketball",
+          "fixtures_collected": 161
+        },
+        {
+          "sport": "tennis",
+          "slug": "atp",
+          "label": "ATP Tour",
+          "fixtures_collected": 0
+        },
+        {
+          "sport": "tennis",
+          "slug": "wta",
+          "label": "WTA Tour",
+          "fixtures_collected": 0
+        }
+      ],
+      "additional_sport_diagnostics": {
+        "nba": {
+          "events_seen": 20,
+          "groupings_seen": 0,
+          "competitions_seen": 20,
+          "rejected_missing_id_or_players": 0,
+          "rejected_invalid_date": 0,
+          "rejected_outside_collection_window": 0,
+          "fixtures_accepted": 20
+        },
+        "mens-college-basketball": {
+          "events_seen": 161,
+          "groupings_seen": 0,
+          "competitions_seen": 161,
+          "rejected_missing_id_or_players": 0,
+          "rejected_invalid_date": 0,
+          "rejected_outside_collection_window": 0,
+          "fixtures_accepted": 161
+        },
+        "atp": {
+          "events_seen": 1,
+          "groupings_seen": 1,
+          "competitions_seen": 15,
+          "rejected_missing_id_or_players": 0,
+          "rejected_invalid_date": 0,
+          "rejected_outside_collection_window": 15,
+          "fixtures_accepted": 0
+        },
+        "wta": {
+          "events_seen": 1,
+          "groupings_seen": 2,
+          "competitions_seen": 42,
+          "rejected_missing_id_or_players": 7,
+          "rejected_invalid_date": 0,
+          "rejected_outside_collection_window": 35,
+          "fixtures_accepted": 0
+        }
+      },
+      "cricket_series_checked": 5,
+      "cricket_fixtures_collected": 3
+    },
     "active_sources": 8,
     "candidate_sources": 21,
     "discovered_sources_pending_review": 2,
@@ -46,7 +114,7 @@
   },
   "archive_research": {
     "agent_id": "archive-research-agent",
-    "generated_at": "2026-12-25T18:42:25.827Z",
+    "generated_at": "2026-12-25T18:44:25.601Z",
     "execution_mode": "deterministic_archive_research_not_autonomous_llm",
     "coverage": {
       "archive_records_read": 3923,
@@ -111,13 +179,13 @@
     }
   ],
   "freshness": {
-    "matches_generated_at": "2026-12-25T18:42:11.602Z",
+    "matches_generated_at": "2026-12-25T18:44:09.755Z",
     "matches_age_hours": 0,
-    "health_generated_at": "2026-12-25T18:42:30.494Z",
+    "health_generated_at": "2026-12-25T18:44:30.862Z",
     "health_age_hours": 0,
-    "calendar_generated_at": "2026-12-25T18:42:31.264Z",
+    "calendar_generated_at": "2026-12-25T18:44:31.648Z",
     "calendar_age_hours": 0,
-    "archive_research_generated_at": "2026-12-25T18:42:25.827Z"
+    "archive_research_generated_at": "2026-12-25T18:44:25.601Z"
   },
   "missions": {
     "total": 17,
@@ -232,10 +300,10 @@
   ],
   "issues": [
     {
-      "severity": "critical",
+      "severity": "high",
       "code": "missing_sports",
-      "title": "Sports absents",
-      "detail": "tennis"
+      "title": "Couverture sportive à compléter",
+      "detail": "Tennis — contrôle ESPN effectué, aucune rencontre future exploitable : ATP : 0 retenue(s), 15 hors fenêtre, 0 sans identifiants/joueurs. WTA : 0 retenue(s), 35 hors fenêtre, 7 sans identifiants/joueurs."
     },
     {
       "severity": "high",
