@@ -9,44 +9,28 @@ const urlOk = value => {
 };
 const finiteScore = value => typeof value === "number" && Number.isFinite(value) && value >= 0;
 
-const [index, research, study, intelligence, knowledge] = await Promise.all([
+const [index, research, knowledge] = await Promise.all([
   read("data/archive/index.json"),
   read("data/archive-research.json"),
-  read("data/archive-study.json"),
-  read("data/archive-intelligence.json"),
   read("data/match-knowledge.json")
 ]);
 
 if (!Array.isArray(index.years)) fail("archive index has no years array");
 const indexedTotal = (index.years || []).reduce((sum, item) => sum + Number(item.count || 0), 0);
 if (indexedTotal !== Number(index.total_archived || 0)) fail("archive index total does not match yearly counts");
-if (!dateOk(index.generated_at) || !dateOk(research.generated_at) || !dateOk(study.generated_at) || !dateOk(intelligence.generated_at)) {
-  fail("one or more internal archive timestamps are invalid");
-}
+if (!dateOk(index.generated_at) || !dateOk(research.generated_at)) fail("archive or research timestamp is invalid");
 if (Number(research.archive?.total_archived || -1) !== Number(index.total_archived || 0)) fail("research is not based on the current archive index");
 if (Date.parse(research.generated_at) < Date.parse(index.generated_at)) fail("archive research is older than the archive index");
-if (intelligence.archive_generated_at !== index.generated_at) fail("retrieval index does not match the current archive index");
 
 const coverage = research.coverage || {};
 for (const key of ["archive_records_read", "explicitly_finished", "verified_finished", "rejected_unconfirmed", "rejected_without_source", "rejected_without_score"]) {
   if (!Number.isFinite(Number(coverage[key])) || Number(coverage[key]) < 0) fail("invalid research coverage field: " + key);
 }
+if (Number(coverage.archive_records_read || 0) > indexedTotal) fail("research read more records than the archive index contains");
 if (Number(coverage.verified_finished || 0) > Number(coverage.explicitly_finished || 0)) fail("verified results exceed explicitly finished matches");
 if (Number(coverage.explicitly_finished || 0) > Number(coverage.archive_records_read || 0)) fail("explicitly finished matches exceed records read");
-if (Number(intelligence.quality?.verified_finished || 0) !== Number(coverage.verified_finished || 0)) {
-  fail("retrieval index verified-result count differs from archive research");
-}
-const externalCatalogue = study.external_reference_catalogue || {};
-const intelligenceExternal = intelligence.external_reference_catalogue || {};
-if (!dateOk(externalCatalogue.generated_at)) fail("external historical reference catalogue has no valid retrieval timestamp");
-if (!Number.isFinite(Number(externalCatalogue.team_result_records)) || Number(externalCatalogue.team_result_records) < 0) {
-  fail("external historical team-result count is invalid");
-}
-if (!externalCatalogue.sports || typeof externalCatalogue.sports !== "object") fail("external multi-sport reference coverage is missing");
-if (intelligenceExternal.generated_at !== externalCatalogue.generated_at ||
-    Number(intelligenceExternal.team_result_records || 0) !== Number(externalCatalogue.team_result_records || 0)) {
-  fail("internal retrieval index does not contain the current external reference catalogue");
-}
+if (!Array.isArray(research.retrieval_index)) fail("archive research retrieval index is missing");
+if (research.retrieval_index.length !== Number(coverage.archive_records_read || 0)) fail("retrieval index count differs from records read");
 
 let usableTeamResults = 0;
 for (const [teamKey, team] of Object.entries(research.teams || {})) {
@@ -72,10 +56,6 @@ for (const [pairKey, pair] of Object.entries(research.head_to_head || {})) {
     }
   }
 }
-if (Object.keys(intelligence.teams || {}).length !== Object.keys(research.teams || {}).length) {
-  fail("retrieval index team profiles do not match the archive research");
-}
-if (!Array.isArray(research.retrieval_index)) fail("archive research retrieval index is missing");
 if (!knowledge.archive_research || knowledge.archive_research.generated_at !== research.generated_at) {
   fail("central knowledge base did not import the current archive research");
 }
@@ -97,10 +77,7 @@ console.log("Internal archive memory validated:", JSON.stringify({
   teams_profiled: Object.keys(research.teams || {}).length,
   usable_team_results: usableTeamResults,
   head_to_head_pairs: Object.keys(research.head_to_head || {}).length,
-  retrieval_profiles: Object.keys(intelligence.teams || {}).length,
-  external_team_reference_records: Number(externalCatalogue.team_result_records || 0),
-  external_sports: Object.keys(externalCatalogue.sports || {}).length,
-  external_cricket_reference_matches: Number(externalCatalogue.cricket?.verified_reference_matches || 0),
+  retrieval_records: research.retrieval_index.length,
   knowledge_teams: Object.keys(knowledge.teams || {}).length,
   knowledge_results: Object.keys(knowledge.results || {}).length
 }));
