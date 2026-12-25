@@ -1,0 +1,233 @@
+import fs from "node:fs/promises";
+
+const matchesPath = "data/matches.json";
+const cachePath = "data/espn-event-statistics.json";
+const maxRequests = 24;
+const now = new Date();
+const nowMs = now.getTime();
+const horizon = nowMs + 72 * 60 * 60 * 1000;
+const normalize = value => String(value || "").normalize("NFKD").toLowerCase()
+  .replace(/[\u0300-\u036f]/g, "").replace(/[^a-z0-9]+/g, " ").trim();
+const isHttpUrl = value => {
+  try { const url = new URL(String(value || "")); return ["http:", "https:"].includes(url.protocol); }
+  catch { return false; }
+};
+const footballSlugs = new Map([
+  ["English Premier League","eng.1"],["Premier League 2026/2027","eng.1"],
+  ["English Championship","eng.2"],["Scottish Premiership","sco.1"],
+  ["German Bundesliga","ger.1"],["1. Fußball-Bundesliga 2026/2027","ger.1"],
+  ["Italian Serie A","ita.1"],["French Ligue 1","fra.1"],["Spanish La Liga","esp.1"],
+  ["Dutch Eredivisie","ned.1"],["Eredivisie 2026/2027","ned.1"],
+  ["Belgian Pro League","bel.1"],["UEFA Champions League","uefa.champions"],
+  ["Champions League 2026/2027","uefa.champions"],["UEFA Europa League","uefa.europa"],
+  ["Europa League 2026/27","uefa.europa"],["MLS","usa.1"],["Liga MX","mex.1"],
+  ["Brazilian Serie A","bra.1"],["Argentine Primera División","arg.1"],
+  ["Portuguese Primeira Liga","por.1"],["Turkish Süper Lig","tur.1"],["Saudi Pro League","ksa.1"]
+]);
+const basketballSlugs = new Map([["NBA","nba"],["NCAA Men's Basketball","mens-college-basketball"]]);
+
+const input = JSON.parse(await fs.readFile(matchesPath, "utf8"));
+const matches = Array.isArray(input.matches) ? input.matches : [];
+let cache = { schema_version: 1, provider: "ESPN public event summaries", updated_at: null, blocked: false, events: {} };
+try { cache = { ...cache, ...JSON.parse(await fs.readFile(cachePath, "utf8")) }; } catch {}
+let audit = null;
+try { audit = JSON.parse(await fs.readFile("data/espn-event-statistics-audit.json", "utf8")); } catch {}
+const auditEventKey = audit?.sample?.sport && audit?.sample?.slug && audit?.sample?.event_id
+  ? [audit.sample.sport, audit.sample.slug, String(audit.sample.event_id)].join("|") : null;
+
+const candidates = new Map();
+for (const match of matches) {
+  const kickoff = Date.parse(match.date || "");
+  if (!Number.isFinite(kickoff) || kickoff < nowMs || kickoff > horizon ||
+      !["football", "basketball"].includes(match.sport)) continue;
+  const slug = match.sport === "football"
+    ? footballSlugs.get(match.competition)
+    : basketballSlugs.get(match.competition);
+  if (!slug) continue;
+  const sections = match.sport === "football"
+    ? (match.recent_results || [])
+    : [
+        { team: match.home, team_id: match.home_team_id, results: match.basketball_analysis?.home?.recent_results || [] },
+        { team: match.away, team_id: match.away_team_id, results: match.basketball_analysis?.away?.recent_results || [] }
+      ];
+  for (const section of sections) for (const result of section.results || []) {
+    const eventId = String(result.event_id || "");
+    const playedAt = Date.parse(result.date || "");
+    if (!/^\d+$/.test(eventId) || !Number.isFinite(playedAt) || playedAt >= kickoff ||
+        String(result.source || "").toLowerCase() !== "espn") continue;
+    const key = [match.sport, slug, eventId].join("|");
+    if (cache.events[key]?.status === "available" || cache.events[key]?.status === "no_statistics" ||
+        cache.events[key]?.status === "blocked_http_429") continue;
+    if (key === auditEventKey) continue;
+    const previous = candidates.get(key);
+    const item = {
+      key, sport: match.sport, slug, event_id: eventId,
+      date: new Date(playedAt).toISOString(),
+      competition: result.competition || match.competition,
+      match_id: String(match.id),
+      upcoming_match: match.home + " - " + match.away,
+      historical_team: section.team || result.team || null,
+      historical_team_id: section.team_id || null,
+      historical_opponent: result.opponent || null
+    };
+    if (!previous || playedAt > Date.parse(previous.date)) candidates.set(key, item);
+  }
+}
+const queue = [...candidates.values()].sort((a, b) => Date.parse(b.date) - Date.parse(a.date));
+const teamStatRows = payload => {
+  const rows = [];
+  for (const team of payload.boxscore?.teams || []) {
+    const stats = [];
+    for (const stat of team.statistics || []) {
+      const name = stat.name || stat.abbreviation || stat.label;
+      if (!name) continue;
+      const raw = stat.value ?? stat.displayValue ?? null;
+      const numeric = raw !== null && raw !== "" && Number.isFinite(Number(raw)) ? Number(raw) : null;
+      stats.push({ name: String(name), label: String(stat.label || stat.name || name),
+        value: numeric, display_value: stat.displayValue !== undefined ? String(stat.displayValue) : (raw === null ? null : String(raw)) });
+    }
+    rows.push({
+      team_id: String(team.team?.id || team.id || ""),
+      name: team.team?.displayName || team.team?.name || team.displayName || team.name || null,
+      statistics: stats
+    });
+  }
+  return rows;
+};
+const playerStatRows = payload => {
+  const rows = [];
+  for (const group of payload.boxscore?.players || []) {
+    const team = group.team || {};
+    const categories = Array.isArray(group.statistics) ? group.statistics : [];
+    for (const category of categories) {
+      const athletes = category.athletes || category.statistics || [];
+      for (const athlete of athletes) {
+        const stats = athlete.stats || athlete.statistics || [];
+        const labels = category.labels || category.keys || [];
+        const values = stats.map((raw, index) => {
+          const value = raw === null || raw === "" ? null : (Number.isFinite(Number(raw)) ? Number(raw) : null);
+          return { name: String(labels[index] || ("stat_" + (index + 1))), value,
+            display_value: raw === null || raw === undefined ? null : String(raw) };
+        });
+        const name = athlete.athlete?.displayName || athlete.athlete?.fullName ||
+          athlete.athlete?.name || athlete.name || null;
+        if (name && values.length) rows.push({
+          name, athlete_id: String(athlete.athlete?.id || athlete.id || ""),
+          team_id: String(team.id || ""), team: team.displayName || team.name || null,
+          category: category.name || category.displayName || null, statistics: values
+        });
+      }
+    }
+  }
+  return rows;
+};
+
+let requests = 0;
+let succeeded = 0;
+let noStats = 0;
+let blocked = Boolean(cache.blocked);
+const errors = [];
+for (const item of queue) {
+  if (requests >= maxRequests || blocked) break;
+  const sportPath = item.sport === "football" ? "soccer" : "basketball";
+  const url = new URL("https://site.api.espn.com/apis/site/v2/sports/" + sportPath + "/" + item.slug + "/summary");
+  url.searchParams.set("event", item.event_id);
+  requests++;
+  try {
+    const response = await fetch(url, {
+      headers: { accept: "application/json", "user-agent": "ExpertCoupon-internal-event-statistics/1.0" },
+      signal: AbortSignal.timeout(15000)
+    });
+    if (response.status === 429) {
+      blocked = true;
+      cache.blocked = true;
+      cache.blocked_at = now.toISOString();
+      cache.blocked_reason = "HTTP 429; automatic requests to ESPN event summaries are paused.";
+      cache.events[item.key] = { ...item, status: "blocked_http_429", retrieved_at: now.toISOString(), source_url: url.toString() };
+      errors.push({ event_id: item.event_id, status: 429, message: "Quota/rate limit reached; stopped without retry." });
+      break;
+    }
+    if (!response.ok) {
+      errors.push({ event_id: item.event_id, status: response.status, message: "HTTP " + response.status });
+      continue;
+    }
+    const payload = await response.json();
+    const teams = teamStatRows(payload);
+    const players = playerStatRows(payload);
+    const status = teams.some(team => team.statistics.length) || players.length ? "available" : "no_statistics";
+    cache.events[item.key] = {
+      ...item, status, retrieved_at: now.toISOString(), source_url: url.toString(),
+      teams, players,
+      game_info: payload.gameInfo ? {
+        venue: payload.gameInfo.venue?.fullName || payload.gameInfo.venue?.name || null,
+        attendance: payload.gameInfo.attendance ?? null,
+        weather: payload.gameInfo.weather || null
+      } : null,
+      injuries: Array.isArray(payload.injuries) ? payload.injuries.map(group => ({
+        team: group.team?.displayName || group.team?.name || null,
+        items: (group.injuries || []).map(injury => ({
+          athlete: injury.athlete?.displayName || injury.athlete?.fullName || null,
+          status: injury.status || injury.type?.description || null,
+          detail: injury.details?.detail || injury.details?.type || null
+        }))
+      })) : [],
+      leaders: Array.isArray(payload.leaders) ? payload.leaders : []
+    };
+    if (status === "available") succeeded++; else noStats++;
+  } catch (error) {
+    errors.push({ event_id: item.event_id, message: String(error?.message ?? error).slice(0, 200) });
+  }
+}
+
+const findTeamStats = (event, teamName, teamId) => {
+  const teams = event?.teams || [];
+  return teams.find(team => teamId && team.team_id && String(team.team_id) === String(teamId)) ||
+    teams.find(team => normalize(team.name) === normalize(teamName)) || null;
+};
+let attached = 0;
+for (const match of matches) {
+  const kickoff = Date.parse(match.date || "");
+  if (!Number.isFinite(kickoff) || kickoff < nowMs || kickoff > horizon) continue;
+  const slug = match.sport === "football" ? footballSlugs.get(match.competition) : basketballSlugs.get(match.competition);
+  if (!slug) continue;
+  const attach = (section, teamName, teamId) => {
+    for (const result of section?.results || []) {
+      const key = [match.sport, slug, String(result.event_id || "")].join("|");
+      const event = cache.events[key];
+      if (!event || event.status !== "available") continue;
+      const team = findTeamStats(event, teamName, teamId);
+      if (!team?.statistics?.length) continue;
+      result.event_statistics = {
+        event_id: event.event_id, date: event.date, source: "ESPN",
+        source_url: event.source_url, retrieved_at: event.retrieved_at,
+        team: team.name, statistics: team.statistics,
+        opponent: findTeamStats(event, result.opponent, null),
+        player_statistics: event.players.filter(player => normalize(player.team) === normalize(team.name))
+      };
+      attached++;
+    }
+  };
+  if (match.sport === "football") {
+    for (const section of match.recent_results || []) {
+      const isHome = normalize(section.team) === normalize(match.home);
+      attach(section, section.team, isHome ? match.home_team_id : match.away_team_id);
+    }
+  } else {
+    attach({ results: match.basketball_analysis?.home?.recent_results || [] }, match.home, match.home_team_id);
+    attach({ results: match.basketball_analysis?.away?.recent_results || [] }, match.away, match.away_team_id);
+  }
+}
+cache.updated_at = now.toISOString();
+cache.last_run = {
+  requests, succeeded, no_statistics: noStats, errors,
+  queued_remaining: Math.max(0, queue.length - requests),
+  max_requests_per_run: maxRequests,
+  attached_result_rows: attached,
+  horizon_hours: 72
+};
+await fs.writeFile(cachePath, JSON.stringify(cache, null, 2) + "\n");
+await fs.writeFile(matchesPath, JSON.stringify({ ...input, matches,
+  event_statistics_collection: cache.last_run,
+  event_statistics_provider_status: blocked ? "paused_after_http_429" : "active"
+}, null, 2) + "\n");
+console.log(JSON.stringify(cache.last_run, null, 2));
