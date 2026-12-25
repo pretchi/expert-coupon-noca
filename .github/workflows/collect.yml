@@ -35,8 +35,6 @@ jobs:
         env:
           TAVILY_API_KEY: ${{ secrets.TAVILY_API_KEY }}
           TAVILY_FREE_QUOTA_CONFIRMED: ${{ vars.TAVILY_FREE_QUOTA_CONFIRMED }}
-          LIVE_TENNIS_API_KEY: ${{ secrets.LIVE_TENNIS_API_KEY }}
-          LIVE_TENNIS_FREE_QUOTA_CONFIRMED: ${{ vars.LIVE_TENNIS_FREE_QUOTA_CONFIRMED }}
           API_FOOTBALL_KEY: ${{ secrets.API_FOOTBALL_KEY }}
           OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
           XAI_API_KEY: ${{ secrets.XAI_API_KEY }}
@@ -81,7 +79,6 @@ jobs:
           set -euo pipefail
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add -f data/matches.json data/calendar.json data/source-registry.json data/match-knowledge.json data/source-observations.json data/tennis-source-status.json data/tavily-discovery-status.json data/openligadb-status.json data/thesportsdb-status.json data/external-sports-knowledge.json data/archive/
           if [ -f data/openligadb-data.json ]; then git add -f data/openligadb-data.json; fi
           if git diff --cached --quiet; then
             echo "Calendar unchanged."
@@ -98,7 +95,6 @@ jobs:
               fi
               while IFS= read -r file; do
                 case "$file" in
-                  data/matches.json|data/calendar.json|data/source-registry.json|data/match-knowledge.json|data/source-observations.json|data/tennis-source-status.json|data/tavily-discovery-status.json|data/openligadb-status.json|data/thesportsdb-status.json|data/openligadb-data.json)
                     git checkout --theirs -- "$file"
                     git add "$file"
                     ;;
