@@ -177,6 +177,25 @@
       "data_license": "CC0-1.0 for men's football; Unlicense for women's football; CC-BY-SA-4.0 for other listed sports",
       "attribution": "EloCross and Wikipedia contributors where CC BY-SA 4.0 applies",
       "publication_review": "National teams only; eight-year history window in collector. Apply the exact per-sport licence, attribution and share-alike terms. Results may lag and source errors/duplicates are possible."
+    },
+    {
+      "id": "nflverse-weekly-player-stats",
+      "name": "nflverse",
+      "domain": "github.com/nflverse/nflverse-data",
+      "role": [
+        "american_football_weekly_player_statistics",
+        "passing_rushing_receiving_defense"
+      ],
+      "sports": [
+        "american_football"
+      ],
+      "mode": "scheduled_collector",
+      "status": "active",
+      "schedule": "every 4 hours; current season weekly CSV release",
+      "api_key_required": false,
+      "data_license": "CC-BY-4.0 (exclude FTN-labelled datasets)",
+      "attribution": "nflverse and upstream providers identified in the release",
+      "publication_review": "Only the weekly player-statistics CSV release is ingested. Keep source attribution and exclude FTN-labelled data; no unverified team/game inference."
     }
   ],
   "candidate_sources": [
@@ -428,21 +447,6 @@
       "api_key_required": false,
       "free": true,
       "condition": "La page data annonce CC BY 4.0, mais les conditions interdisent le scraping, la collecte ou le téléchargement en masse sauf autorisation légale et les données sous-jacentes relèvent de fournisseurs tiers. Ne pas automatiser ni télécharger en masse sans autorisation écrite."
-    },
-    {
-      "id": "nflverse-pbp",
-      "name": "nflverse",
-      "domain": "github.com/nflverse",
-      "role": [
-        "american_football_play_by_play",
-        "player_statistics",
-        "team_statistics"
-      ],
-      "sports": [
-        "american_football"
-      ],
-      "status": "candidate",
-      "condition": "Release asset is currently identified by metadata only; bounded PBP download, field mapping and CC BY 4.0 attribution checks remain before activation. Exclude FTN-labelled data."
     },
     {
       "id": "statyx-free-api",
