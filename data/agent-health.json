@@ -1,74 +1,64 @@
 {
-  "generated_at": "2026-12-25T19:14:48.573Z",
+  "generated_at": "2026-12-25T19:16:33.251Z",
   "execution_mode": "deterministic_lightweight_audits_not_autonomous_llm",
   "summary": {
-    "matches_reviewed": 2994,
-    "source_observations_added": 3209,
+    "matches_reviewed": 2988,
+    "source_observations_added": 3202,
     "source_observations_total": 12000,
-    "anomalies_detected": 5,
-    "missing_sports": [
-      "tennis"
-    ],
+    "anomalies_detected": 2,
+    "missing_sports": [],
     "top_source": "OpenLigaDB",
-    "top_source_share_percent": 52.2,
+    "top_source_share_percent": 52.3,
     "archive_total": 3923,
-    "archive_generated_at": "2026-12-25T19:14:35.242Z",
+    "archive_generated_at": "2026-12-25T19:16:21.311Z",
     "archive_verified_results": 3173
   },
   "agents": [
     {
       "id": "source-provenance-agent",
       "status": "completed",
-      "items_added": 3209
+      "items_added": 3202
     },
     {
       "id": "fixture-sanity-agent",
       "status": "completed",
-      "anomalies": 5
+      "anomalies": 2
     },
     {
       "id": "coverage-agent",
       "status": "completed",
-      "missing_sports": [
-        "tennis"
-      ],
+      "missing_sports": [],
       "top_source": "OpenLigaDB"
     },
     {
       "id": "archive-watch-agent",
       "status": "completed",
       "archive_total": 3923,
-      "generated_at": "2026-12-25T19:14:35.242Z"
+      "generated_at": "2026-12-25T19:16:21.311Z"
     },
     {
       "id": "archive-research-agent",
       "status": "completed",
       "verified_finished": 3173,
       "rejected_unconfirmed": 701,
-      "generated_at": "2026-12-25T19:14:35.452Z"
+      "generated_at": "2026-12-25T19:16:21.518Z"
     }
   ],
   "source_counts": {
-    "ESPN": 1460,
     "TheSportsDB": 13,
+    "ESPN": 1454,
     "MediaFootDZ": 5,
     "Algerie-foot.com": 5,
     "OpenLigaDB": 1563
   },
   "sport_counts": {
-    "cricket": 6,
     "football": 2460,
     "basketball": 528
   },
   "competition_counts": {
-    "Uzbekistan in Thailand T20I Series 2026/27": 1,
-    "National T20 Cup Silver League 2026/27": 2,
-    "BCB D3 Trophy T20 2026/27": 1,
     "Algerian League 2": 1,
     "NBA": 117,
     "Algerian Ligue 1": 5,
-    "New Zealand tour of Australia 2026/27": 1,
-    "Big Bash League": 1,
     "English Premier League": 66,
     "English Championship": 97,
     "Belgian Pro League": 58,
@@ -101,24 +91,6 @@
     "DFB-Pokal Frauen 2026/2027": 4
   },
   "anomalies": [
-    {
-      "match_id": "espn-cricket-1568026",
-      "type": "past_upcoming_status",
-      "severity": "high",
-      "age_hours": 12.7
-    },
-    {
-      "match_id": "espn-cricket-1567256",
-      "type": "past_upcoming_status",
-      "severity": "high",
-      "age_hours": 12.7
-    },
-    {
-      "match_id": "espn-cricket-1567255",
-      "type": "past_upcoming_status",
-      "severity": "high",
-      "age_hours": 12.7
-    },
     {
       "match_id": "espn-basketball-401940318",
       "type": "generic_team_name",
