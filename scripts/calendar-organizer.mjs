@@ -69,7 +69,7 @@ function deduplicateMatches(items) {
       source_records: sourceRecords,
       source_urls: sourceUrls,
       source_confirmation_level: (() => {
-        const count = new Set(sourceRecords.filter(record => String(record.source || "").toLowerCase() !== "sporting events").map(record => {
+        const count = new Set(sourceRecords.filter(record => String(record.source || "").toLowerCase() !== "sporting events" && !String(record.independence || "").includes("unverified")).map(record => {
           try { return new URL(record.source_url || record.url).hostname.toLowerCase().replace(/^www\\./, ""); }
           catch { return null; }
         }).filter(Boolean)).size;
@@ -93,7 +93,7 @@ const matches = deduplicateMatches(rawMatches).filter(match => {
 });
 function sourceEvidence(match) {
   const records = Array.isArray(match.source_records) ? match.source_records : [];
-  const domains = [...new Set(records.filter(record => String(record.source || "").toLowerCase() !== "sporting events").map(record => {
+  const domains = [...new Set(records.filter(record => String(record.source || "").toLowerCase() !== "sporting events" && !String(record.independence || "").includes("unverified")).map(record => {
     try {
       const host = new URL(record.source_url || record.url || "").hostname.toLowerCase().replace(/^www\./, "");
       return /(^|\.)espn\./.test(host) ? "espn.com" : host;
