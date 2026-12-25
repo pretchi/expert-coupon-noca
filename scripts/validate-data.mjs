@@ -20,6 +20,10 @@ const normalizeCompetition = value => {
 const seen = new Set();
 let provenanceMissing = 0;
 for (const match of matchesPayload.matches || []) {
+  if (!new Set(["football", "basketball"]).has(String(match.sport || "").trim().toLowerCase())) {
+    fail("unsupported active sport (only football and basketball are enabled): " + String(match.sport || "unknown"));
+    continue;
+  }
   if (!match.id || !match.home || !match.away || !Number.isFinite(Date.parse(match.date))) {
     fail("fixture missing ID, team or valid date");
     continue;
