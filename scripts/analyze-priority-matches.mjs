@@ -1,4 +1,5 @@
 import fs from "node:fs/promises";
+import { isHttpUrl, isValidFootballResult, isValidBasketballResult } from "./analysis-validation.mjs";
 
 const matchesFile = "data/matches.json";
 const boardFile = "data/agent-board.json";
@@ -97,7 +98,7 @@ function parseTeamResults(payload, teamId) {
       verified_at: retrievedAt
     });
   }
-  return results.sort((a, b) => Date.parse(b.date) - Date.parse(a.date)).slice(0, 10);
+  return results.filter(isValidFootballResult).sort((a, b) => Date.parse(b.date) - Date.parse(a.date)).slice(0, 10);
 }
 
 const teamEntries = [...teamIds.entries()];
@@ -434,7 +435,7 @@ function parseBasketballSchedule(payload, teamId, teamName, slug) {
       verified_at: retrievedAt
     });
   }
-  return results.sort((a, b) => Date.parse(b.date) - Date.parse(a.date)).slice(0, 10);
+  return results.filter(isValidBasketballResult).sort((a, b) => Date.parse(b.date) - Date.parse(a.date)).slice(0, 10);
 }
 const basketballTeamEntries = [...basketballTeams.entries()];
 for (let offset = 0; offset < basketballTeamEntries.length; offset += 8) {
@@ -537,7 +538,7 @@ for (const match of basketballSelected) {
       home.venue_split.home.sample_size >= 3 && away.venue_split.away.sample_size >= 3
       ? "modérée" : "limitée";
   }
-  const basketballSourceUrls = [...new Set([...homeResults, ...awayResults].map(item => item.source_url).filter(url => typeof url === "string" && (url.startsWith("http://") || url.startsWith("https://"))))];
+  const basketballSourceUrls = [...new Set([...homeResults, ...awayResults].map(item => item.source_url).filter(url => isHttpUrl(url)))];
   const basketballLatestResult = [...homeResults, ...awayResults]
     .map(item => Date.parse(item.date || ""))
     .filter(Number.isFinite)
