@@ -10,7 +10,7 @@ try { archiveIntelligence = JSON.parse(await fs.readFile("data/archive-intellige
 const matches = Array.isArray(input.matches) ? input.matches : [];
 const now = new Date();
 const generatedAt = now.toISOString();
-const sports = ["football", "basketball", "tennis", "cricket"];
+const sports = ["football", "basketball"];
 const promptCatalog = JSON.parse(await fs.readFile("config/agent-prompts.json", "utf8"));
 let simulationLab = { predictions: [], generated_at: null };
 try { simulationLab = JSON.parse(await fs.readFile("data/simulation-lab.json", "utf8")); } catch {}
@@ -46,8 +46,6 @@ const taskQueue = [];
 const specialistBySport = {
   football: "football-specialist",
   basketball: "basketball-specialist",
-  tennis: "tennis-specialist",
-  cricket: "cricket-specialist"
 };
 for (const item of priorityQueue) {
   const match = item.match;
