@@ -291,6 +291,49 @@ for (const match of matches) {
     { team: match.home, team_id: homeId, results: homeResults, summary: summarize(homeResults) },
     { team: match.away, team_id: awayId, results: awayResults, summary: summarize(awayResults) }
   ];
+  // Head-to-head is descriptive evidence only: it is never used as a model input.
+  const awayByEvent = new Map(awayResults.filter(row => row.event_id).map(row => [String(row.event_id), row]));
+  const headToHead = homeResults.flatMap(homeRow => {
+    const awayRow = awayByEvent.get(String(homeRow.event_id || ""));
+    if (!awayRow || !homeRow.event_id ||
+        normalize(homeRow.opponent) !== normalize(match.away) ||
+        normalize(awayRow.opponent) !== normalize(match.home) ||
+        Date.parse(homeRow.date) >= Date.parse(match.date) ||
+        Date.parse(awayRow.date) !== Date.parse(homeRow.date) ||
+        Number(homeRow.goals_for) !== Number(awayRow.goals_against) ||
+        Number(homeRow.goals_against) !== Number(awayRow.goals_for)) return [];
+    const homeScore = String(homeRow.venue || "").toLowerCase() === "home"
+      ? Number(homeRow.goals_for) : Number(homeRow.goals_against);
+    const awayScore = String(homeRow.venue || "").toLowerCase() === "home"
+      ? Number(homeRow.goals_against) : Number(homeRow.goals_for);
+    return [{
+      event_id: String(homeRow.event_id), date: homeRow.date,
+      competition: homeRow.competition || awayRow.competition || null,
+      home: String(homeRow.venue || "").toLowerCase() === "home" ? match.home : match.away,
+      away: String(homeRow.venue || "").toLowerCase() === "home" ? match.away : match.home,
+      home_score: homeScore, away_score: awayScore,
+      source: homeRow.source || "ESPN",
+      source_url: homeRow.source_url || awayRow.source_url || null
+    }];
+  }).sort((a, b) => Date.parse(b.date) - Date.parse(a.date)).slice(0, 10);
+  const h2hHomePerspective = headToHead.map(row => {
+    const homeIsListedHome = normalize(row.home) === normalize(match.home);
+    const gf = homeIsListedHome ? row.home_score : row.away_score;
+    const ga = homeIsListedHome ? row.away_score : row.home_score;
+    return { ...row, result_for_home_team: gf > ga ? "W" : gf < ga ? "L" : "D" };
+  });
+  match.head_to_head = {
+    status: headToHead.length ? "available" : "not_found",
+    sample_size: headToHead.length,
+    home_team_record: {
+      wins: h2hHomePerspective.filter(row => row.result_for_home_team === "W").length,
+      draws: h2hHomePerspective.filter(row => row.result_for_home_team === "D").length,
+      losses: h2hHomePerspective.filter(row => row.result_for_home_team === "L").length
+    },
+    matches: h2hHomePerspective,
+    source: "ESPN team schedules",
+    note: "Confrontations vérifiées par identifiant d'événement commun aux deux calendriers. Contexte descriptif uniquement : non utilisé pour calculer les probabilités."
+  };
   match.statistics = {
     scope: "10 derniers matchs terminés disponibles par équipe, toutes compétitions ESPN",
     home: summarize(homeResults),
