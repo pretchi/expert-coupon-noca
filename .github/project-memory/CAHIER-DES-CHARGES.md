@@ -540,3 +540,18 @@ Décision du propriétaire :
 - L'étape d'audit écrit `data/archive-study.json` et `data/archive-intelligence.json`. Ce dernier est consommé par `scripts/build-knowledge-base.mjs`, puis la mémoire est disponible pour les agents et les analyses.
 - Le simulateur lit également `data/archive-research.json` et signale l'âge de la recherche historique ; les données anciennes ne doivent pas être utilisées lorsque la mémoire a dépassé la fenêtre de fraîcheur.
 - Le coordinateur central référence maintenant les deux scripts réellement exécutés.
+
+
+## 5.4 Clarification propriétaire — Banque de données et Archives internes
+
+Cette clarification remplace, pour ces deux rubriques, toute exigence antérieure de pages publiques visibles dans la navigation.
+
+- **Banque de données : module interne.** La mémoire structurée (rencontres, équipes, résultats, sources, preuves, statistiques disponibles, historiques et liens) sert aux agents, au coordinateur et au simulateur. Elle n'est pas une rubrique publique de consultation.
+- **Archives : module interne.** Les rencontres terminées et les historiques sont conservés dans le stockage de travail. Les archives ne doivent pas être téléchargées ni affichées dans l'interface publique.
+- **Agent d'étude historique :** `scripts/study-archive.mjs` prépare les résultats historiques à partir des archives ; `scripts/archive-study-agent.mjs` audite la couverture, les scores, les sources et les performances passées, puis produit l'index historique réutilisable `data/archive-intelligence.json`. Le rapport `data/archive-research.json` alimente aussi la mémoire structurée et le simulateur.
+- **Réutilisation :** le simulateur ne peut utiliser que les résultats finaux explicitement confirmés, avec URL et horodatage de vérification, compatibles avec le sport et l'identité des équipes, et antérieurs au coup d'envoi analysé. Les archives incertaines restent exclues des calculs.
+- **Chaîne interne :** archivage confirmé → étude historique → audit/indice de recherche → banque de connaissances → simulateur → évaluation des prédictions.
+- **Interface publique :** la navigation principale ne présente que six espaces : Accueil, À venir, En direct, Analyses, Pilotage et IA locale. Les anciennes pages `database.html` et `archive.html` ne sont pas incluses dans l'artefact GitHub Pages.
+- **Publication sélective :** `.github/workflows/pages.yml` construit `_site` avec les six pages publiques et uniquement les fichiers JSON nécessaires à leur affichage. Les dossiers/fichiers internes `data/archive/`, `data/archive-research.json`, `data/archive-study.json`, `data/archive-intelligence.json` et `data/match-knowledge.json` ne sont pas copiés dans l'artefact Pages.
+
+**Limite de confidentialité à ne pas masquer :** le dépôt GitHub est actuellement public. L'exclusion de l'artefact Pages retire ces données du site publié, mais ne les rend pas privées dans GitHub : les fichiers committés restent consultables dans le dépôt public. Une confidentialité réelle exige un dépôt privé ou un stockage/backend privé authentifié. Ne jamais prétendre le contraire.
