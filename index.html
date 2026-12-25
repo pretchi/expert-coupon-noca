@@ -543,24 +543,6 @@ function renderAnalysisShelf(base){
   if(!dayGroups.has(key))dayGroups.set(key,[]);
   dayGroups.get(key).push(match);
  }
- const tiles=analyzed.map(match=>{
-  const sim=simulationByMatch.get(String(match.id));
-  const date=new Intl.DateTimeFormat('fr-FR',{day:'2-digit',month:'short',timeZone:'Africa/Algiers'}).format(new Date(match.date));
-  const time=timeLabel(match.date);
-  let signal='Analyse statistique disponible',confidence='Analyse vérifiée';
-  if(sim){
-   const outcomes=(sim.markets?.result_1x2||[]).filter(x=>Number.isFinite(Number(x.probability_percent)));
-   const best=[...outcomes].sort((x,y)=>Number(y.probability_percent)-Number(x.probability_percent))[0];
-   const labels={'1':match.home,'X':'Match nul','2':match.away};
-   if(best)signal=labels[best.selection]+' · '+Number(best.probability_percent).toFixed(1)+'%';
-   confidence='Confiance '+String(sim.confidence||'limitée');
-  }else if(match.sport==='basketball'){
-   signal='Projection basket disponible';
-   confidence='Échantillon vérifié';
-  }
-  const index=base.indexOf(match);
-  return '<button type="button" class="analysis-tile" data-analysis-detail="'+index+'" aria-label="Ouvrir l’analyse de '+esc(match.home)+' contre '+esc(match.away)+'"><span class="analysis-tile-top"><span>'+esc(match.competition||match.sport)+'</span><b>'+esc(date)+' · '+esc(time)+'</b></span><span class="analysis-tile-sport">'+esc(String(match.sport||'sport').toUpperCase())+'</span><strong class="analysis-tile-teams">'+esc(match.home)+'<i>VS</i>'+esc(match.away)+'</strong><span class="analysis-tile-signal">'+esc(signal)+'</span><span class="analysis-tile-bottom"><span>'+esc(confidence)+'</span><b>OUVRIR L’ANALYSE ↗</b></span></button>';
- }).join('');
  shelf.innerHTML='<div class="dossier-overview"><strong>'+analyzed.length+' RENCONTRE'+(analyzed.length>1?'S':'')+' ANALYSÉE'+(analyzed.length>1?'S':'')+'</strong><span>Les matchs sans analyse calculée sont exclus de cette rubrique.</span><small>Classés par date et heure d’Algérie · un clic ouvre le dossier détaillé.</small></div>'+[...dayGroups.entries()].map(([key,items])=>'<section class="analysis-day"><div class="dossier-day-title"><strong>📅 '+esc(dayTitle(key))+'</strong><span>'+items.length+' analyse'+(items.length>1?'s':'')+'</span></div><div class="analysis-squares">'+items.map(m=>tilesFor(m)).join('')+'</div></section>').join('');
  function tilesFor(match){
   const sim=simulationByMatch.get(String(match.id));
@@ -615,7 +597,7 @@ function render(){
  const empty='<div class="empty"><strong>Aucune rencontre vérifiée</strong><p>Pas de résultat pour ces filtres. Actualisez ou choisissez un autre sport/statut.</p></div>';
  const more=visibleList.length<list.length?'<div class="load-more-wrap"><button type="button" class="primary" data-load-more>Afficher plus de rencontres · '+visibleList.length+' / '+list.length+'</button></div>':'';
  $('matches').innerHTML=(html||empty)+more;
- renderAnalysisShelf(base);
+ renderAnalysisShelf(all);
  $('matches').querySelectorAll('[data-detail]').forEach(b=>b.addEventListener('click',e=>{
   e.stopPropagation();
   const card=b.closest('[data-compact-match]');
