@@ -11,8 +11,6 @@ let externalSports = { team_results: [], cricket_match_summaries: [], nfl_refere
 try { externalSports = JSON.parse(await fs.readFile('data/external-sports-knowledge.json', 'utf8')); } catch {}
 let archiveResearch = { generated_at: null, coverage: {}, teams: {} };
 try { archiveResearch = JSON.parse(await fs.readFile('data/archive-research.json', 'utf8')); } catch {}
-let archiveResearch = { teams: {}, coverage: {}, generated_at: null };
-try { archiveResearch = JSON.parse(await fs.readFile('data/archive-research.json', 'utf8')); } catch {}
 let database = { version: 1, created_at: new Date().toISOString(), updated_at: null, fixtures: {}, teams: {}, results: {}, sources: {}, external_sports: {} };
 try { database = { ...database, ...JSON.parse(await fs.readFile(databasePath, "utf8")) }; } catch {}
 const now = new Date().toISOString();
@@ -100,42 +98,6 @@ for (const match of matches) {
   }
   addSource(match.source_url, { role: "fixtures", sport: match.sport, competition: match.competition, verified_at: match.verified_at });
 }
-// Intégrer uniquement les résultats historiques explicitement terminés et vérifiés par l'agent d'archives.
-for (const [teamKey, archiveTeam] of Object.entries(archiveResearch.teams || {})) {
-  const team = database.teams[teamKey] || { id: teamKey, name: archiveTeam.name, aliases: [], sports: [], competitions: [], first_seen: now, fixture_ids: [] };
-  team.name = team.name || archiveTeam.name;
-  team.archive_matches = Number(archiveTeam.archive_matches || 0);
-  team.archive_record = {
-    wins: archiveTeam.wins || 0, draws: archiveTeam.draws || 0, losses: archiveTeam.losses || 0,
-    goals_for: archiveTeam.goals_for || 0, goals_against: archiveTeam.goals_against || 0,
-    average_goals_for: archiveTeam.average_goals_for ?? null,
-    average_goals_against: archiveTeam.average_goals_against ?? null,
-    form_last_5: archiveTeam.form_last_5 || ""
-  };
-  for (const sport of archiveTeam.sports || []) if (!team.sports.includes(sport)) team.sports.push(sport);
-  for (const competition of archiveTeam.competitions || []) if (!team.competitions.includes(competition)) team.competitions.push(competition);
-  database.teams[teamKey] = team;
-  for (const result of archiveTeam.last_results || []) {
-    let sourceIsHttp = false;
-    try { const url = new URL(result.source_url || ""); sourceIsHttp = url.protocol === "http:" || url.protocol === "https:"; } catch {}
-    if (!sourceIsHttp || !Number.isFinite(Date.parse(result.verified_at || ""))) continue;
-    const eventId = String(result.event_id || "");
-    const key = [teamKey, eventId, result.date].join("|");
-    const old = database.results[key] || {};
-    database.results[key] = { ...old, ...result, id: key, team: archiveTeam.name,
-      side: result.venue || result.side || null, archived: true };
-    addSource(result.source_url, { role: "verified_archived_results", sport: result.sport,
-      competition: result.competition, verified_at: result.verified_at });
-  }
-}
-database.archive_research = {
-  generated_at: archiveResearch.generated_at || null,
-  archive_generated_at: archiveResearch.archive_generated_at || null,
-  coverage: archiveResearch.coverage || {},
-  sport_counts: archiveResearch.sport_counts || {},
-  source_counts: archiveResearch.source_counts || {},
-  policy: archiveResearch.policy || "Only source-verified finished results; unconfirmed archive records excluded."
-};
 // Importer les résultats historiques étudiés par l'agent des archives.
 // Seuls les résultats avec score final et preuve source sont présents dans ce rapport.
 for (const profile of Object.values(archiveResearch.teams || {})) {
@@ -192,50 +154,8 @@ database.archive_research = {
   policy: archiveResearch.policy || "Only verified final results may inform historical analysis."
 };
 
-// Importer les résultats historiques explicitement terminés depuis les archives.
-const archiveIndex = await (async () => {
-  try { return JSON.parse(await fs.readFile("data/archive/index.json", "utf8")); }
-  catch { return { years: [] }; }
-})();
-for (const yearInfo of (archiveIndex.years || [])) {
-  let archived = [];
-  try {
-    const data = JSON.parse(await fs.readFile(yearInfo.file, "utf8"));
-    archived = Array.isArray(data.matches) ? data.matches : [];
-  } catch {}
-  for (const match of archived) {
-    if (match.archive_status !== "finished" || match.status !== "finished") continue;
-    const sourceUrl = match.source_url || (match.source_records || []).find(item => /^https?:\\/\\//i.test(item?.source_url || ""))?.source_url;
-    if (!sourceUrl || !/^https?:\\/\\//i.test(sourceUrl)) continue;
-    const final = (match.openligadb_results || []).find(item =>
-      String(item.resultTypeKind || "").toLowerCase() === "after90minutes" ||
-      /endresult|final result|full time/i.test(String(item.resultName || "")));
-    const homeGoals = final && Number.isFinite(Number(final.pointsTeam1)) ? Number(final.pointsTeam1) : null;
-    const awayGoals = final && Number.isFinite(Number(final.pointsTeam2)) ? Number(final.pointsTeam2) : null;
-    if (homeGoals === null || awayGoals === null || !match.home || !match.away || !Number.isFinite(Date.parse(match.date || ""))) continue;
-    const verified = {
-      event_id: String(match.id || match.external_id || ""),
-      date: match.date,
-      competition: match.competition || null,
-      goals_for: homeGoals,
-      goals_against: awayGoals,
-      result: homeGoals > awayGoals ? "W" : homeGoals < awayGoals ? "L" : "D",
-      venue: "home",
-      source: match.source || "unknown",
-      source_url: sourceUrl,
-      verified_at: match.verified_at || null
-    };
-    addResult(match.home, match.away, verified, match, "home");
-    addResult(match.away, match.home, {
-      ...verified,
-      goals_for: awayGoals,
-      goals_against: homeGoals,
-      result: awayGoals > homeGoals ? "W" : awayGoals < homeGoals ? "L" : "D",
-      venue: "away"
-    }, match, "away");
-  }
-}
 
+// Les résultats historiques sont intégrés exclusivement depuis le rapport contrôlé de study-archive.mjs.
 for (const source of (sourceRegistry.discovered_sources || [])) {
   const urls = [...(source.example_urls || [])];
   if (!urls.length) continue;
