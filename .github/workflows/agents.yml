@@ -1,34 +1,6 @@
 name: Recurring sports agent coordination
 
 on:
-  push:
-    branches: [main]
-    paths:
-      - "scripts/audit-api-football.mjs"
-      - "scripts/simulate-matches.mjs"
-      - "scripts/simulate-basketball.mjs"
-      - "scripts/basketball-validation.mjs"
-      - "tests/**/*.test.mjs"
-      - "scripts/analyze-priority-matches.mjs"
-      - "scripts/audit-espn-event-statistics.mjs"
-      - "scripts/collect-espn-event-statistics.mjs"
-      - "scripts/track-prediction-outcomes.mjs"
-      - "scripts/calendar-organizer.mjs"
-      - "scripts/coordinate-agents.mjs"
-      - "scripts/review-with-groq.mjs"
-      - "scripts/verify-priority-sources.mjs"
-      - "scripts/agent-order-status.mjs"
-      - "scripts/brain-director.mjs"
-      - "scripts/system-status.mjs"
-      - "scripts/quality-agents.mjs"
-      - "scripts/archive.mjs"
-      - "scripts/archive-research-agent.mjs"
-      - "scripts/archive-study-agent.mjs"
-      - "scripts/collect-external-sports-data.mjs"
-      - "scripts/validate-archive-memory.mjs"
-      - "scripts/build-knowledge-base.mjs"
-      - "config/agent-prompts.json"
-      - ".github/workflows/agents.yml"
   workflow_run:
     workflows: ["Collect sports fixtures"]
     types: [completed]
