@@ -191,7 +191,7 @@
       "api_key_required": false,
       "data_license": "Free for personal and commercial use with visible attribution",
       "attribution": "Required visible credit with link: https://sporting-events.org/data/",
-      "publication_review": "Daily JSON snapshots with visible attribution. Used only to enrich existing fixtures and retain unmatched rows as secondary evidence; never create an active fixture by itself. Upstream lineage is not fully disclosed, so do not count as independent confirmation until audited. Date-only rows never create kickoff times."
+      "publication_review": "Timed fixtures only; exclude events with missing kickoff time or generic teams; ignore non-football/basketball feeds. Filter past events even if provider marks them scheduled. Keep event URL and retrieval timestamp. Upstream provenance is not fully disclosed: do not count this aggregator as an independent confirmation until its upstream data lineage is verified."
     },
     {
       "id": "openfootball-date-crosscheck",
@@ -1610,7 +1610,7 @@
       ]
     }
   ],
-  "updated_at": "2026-12-25T21:41:58.474Z",
+  "updated_at": "2026-12-25T21:42:21.785Z",
   "discovery_summary": {
     "domains_catalogued": 7,
     "newly_discovered_pending_review": 1,
