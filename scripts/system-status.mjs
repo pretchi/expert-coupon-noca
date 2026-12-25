@@ -33,9 +33,19 @@ const ageHours = value => {
   const stamp = Date.parse(value || "");
   return Number.isFinite(stamp) ? Math.round((now.getTime() - stamp) / 3_600_000 * 10) / 10 : null;
 };
-const matches = Array.isArray(matchesData.matches) ? matchesData.matches : [];
+const rawMatches = Array.isArray(matchesData.matches) ? matchesData.matches : [];
+// The calendar is the canonical public fixture set after validation and deduplication.
+// System-wide active counts must describe what users can actually see, not raw source rows.
+const calendarMatches = Array.isArray(calendar.days)
+  ? calendar.days.flatMap(day => Array.isArray(day.matches) ? day.matches : [])
+  : [];
+const matches = calendarMatches.length ? calendarMatches : rawMatches;
 const healthSummary = health.summary || {};
-const sportCounts = health.sport_counts || {};
+const sportCounts = matches.reduce((counts, match) => {
+  const sport = String(match.sport || "unknown");
+  counts[sport] = (counts[sport] || 0) + 1;
+  return counts;
+}, {});
 const missingSports = ["football", "basketball", "tennis", "cricket"].filter(sport => !Number(sportCounts[sport] || 0));
 const sportCollectionDiagnostics = {
   additional_competitions_checked: Array.isArray(matchesData.additional_competitions_checked) ? matchesData.additional_competitions_checked : [],
