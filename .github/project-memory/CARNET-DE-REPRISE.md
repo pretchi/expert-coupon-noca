@@ -602,3 +602,14 @@ Lecture des archives annuelles :
 - **Accueil :** le rendu périodique inconditionnel a été supprimé ; seul le contrôle de la fenêtre glissante reconstruit les cartes si la liste change.
 - **Workflow des agents :** le run `51830505102` a réussi les étapes de collecte, d'étude d'archives, de validation de mémoire, de simulation, de statut et de validation des rapports ; il a échoué uniquement à la dernière publication Git après trois courses de push concurrentes sur `main`. Les sorties vérifiées sont présentes dans le dépôt, mais le prochain cycle doit confirmer une publication propre sans course.
 - **Test téléphone :** pas encore réalisé ; le scroll mobile ne doit pas être déclaré définitivement validé sans contrôle sur Android.
+
+
+### Suite — récupération historique et relance de validation
+
+- L'archive et la mémoire sont maintenant réellement séparées de l'interface publique : les pages autonomes `database.html` et `archive.html` ne sont plus dans le dépôt ; le workflow Pages assemble uniquement les six pages utilisateur et quatre fichiers de données opérationnelles. Les fichiers `data/archive/`, `data/archive-research.json`, `data/archive-study.json`, `data/archive-intelligence.json` et `data/match-knowledge.json` restent dans le pipeline interne.
+- Le workflow exécute l'étude des archives, l'audit de couverture, l'import dans la banque centrale, la validation des liens de récupération, puis le simulateur.
+- Le dernier audit historique disponible contient 3 923 fiches lues, 3 222 rencontres explicitement terminées, 3 173 scores confirmés et sourcés, 408 profils d'équipes et 2 240 paires H2H. La couverture étudiée reste actuellement football uniquement.
+- Le diagnostic de récupération a identifié une cause au précédent résultat nul : les noms d'équipes diffèrent entre fournisseurs (suffixes FC/AFC, préfixes, variantes). Le simulateur utilise maintenant une normalisation canonique prudente et conserve la provenance des lignes historiques.
+- Test de récupération hors exécution du simulateur : sur les 105 rencontres prioritaires de l'échantillon, 43 ont au moins un profil historique récupérable et 36 disposent d'au moins trois résultats archivés pour chacune des deux équipes. Ce chiffre est un contrôle de correspondance, pas encore le résultat d'une simulation publiée.
+- Exécution GitHub Actions `51830573020` en cours : la collecte des résultats récents a réussi ; l'étape d'étude des archives, la validation et la nouvelle simulation sont encore à venir.
+- **Prochaine action :** attendre la fin de cette exécution, puis lire `data/simulation-lab.json` et vérifier le nombre réel de simulations ayant consommé les archives avant de déclarer la liaison validée.
