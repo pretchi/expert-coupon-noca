@@ -1,5 +1,6 @@
 import fs from "node:fs/promises";
 import { isHttpUrl, isValidFootballResult, isValidBasketballResult } from "./analysis-validation.mjs";
+import { isBasketballResultFromCompetition } from "./basketball-validation.mjs";
 
 const matchesFile = "data/matches.json";
 const boardFile = "data/agent-board.json";
@@ -565,12 +566,11 @@ for (let offset = 0; offset < basketballTeamEntries.length; offset += 8) {
 function basketballHistoryFor(teamName, teamId, kickoff, leagueSlug) {
   const teamKey = normalize(teamName);
   return basketballHistoricalRows.filter(row => {
-    // ESPN team IDs are league-scoped; the same numeric ID can identify unrelated NBA and NCAA teams.
-    const sameLeague = String(row.source_url || "").includes(`/sports/basketball/${leagueSlug}/`);
+    // Team IDs are not sufficient provenance: require exact team and league path.
     const date = Date.parse(row.date || "");
     const verified = Date.parse(row.verified_at || "");
-    const sameTeam = sameLeague && ((teamId && String(row.team_id || "") === String(teamId)) ||
-      normalize(row.team) === teamKey);
+    const sameTeam = normalize(row.team) === teamKey &&
+      isBasketballResultFromCompetition(row, leagueSlug, teamName);
     const pointsFor = Number(row.points_for ?? row.score_for);
     const pointsAgainst = Number(row.points_against ?? row.score_against);
     return sameTeam && Number.isFinite(date) && date < kickoff &&
