@@ -113,7 +113,7 @@ for (const profile of Object.values(archiveResearch.teams || {})) {
   for (const competition of (profile.competitions || [])) if (!team.competitions.includes(competition)) team.competitions.push(competition);
   team.archive_profile = {
     archive_matches: Number(profile.archive_matches || 0),
-    confirmed_results: Number(profile.confirmed_results || 0),
+    confirmed_results: Number(profile.confirmed_results ?? profile.archive_matches ?? 0),
     wins: Number(profile.wins || 0), draws: Number(profile.draws || 0), losses: Number(profile.losses || 0),
     score_for: Number(profile.score_for ?? profile.goals_for ?? 0), score_against: Number(profile.score_against ?? profile.goals_against ?? 0),
     goals_for: profile.goals_for ?? null, goals_against: profile.goals_against ?? null,
