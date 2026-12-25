@@ -35,8 +35,8 @@ const normalize = value => String(value || "").normalize("NFKD").toLowerCase()
 const archiveResearchAge = Date.now() - Date.parse(archiveResearch.generated_at || "");
 const archiveResearchFresh = Number.isFinite(archiveResearchAge) && archiveResearchAge >= 0 && archiveResearchAge <= 36 * 60 * 60 * 1000;
 const normalizeTeam = value => normalize(value)
-  .replace(/^(?:fc|afc|cf|sc|sv|fk|ac|as|cd|rc)\\s+/, "")
-  .replace(/\\s+(?:fc|f c|afc|cf|sc|sv|fk|ac|as|cd|rc|ksv)$/, "").trim();
+  .replace(/^(?:fc|afc|cf|sc|sv|fk|ac|as|cd|rc)\s+/, "")
+  .replace(/\s+(?:fc|f c|afc|cf|sc|sv|fk|ac|as|cd|rc|ksv)$/, "").trim();
 const archiveProfiles = new Map();
 if (archiveResearchFresh) for (const profile of Object.values(archiveResearch.teams || {})) {
   if (profile.sport !== "football") continue;
