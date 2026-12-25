@@ -1,6 +1,8 @@
 import fs from "node:fs/promises";
 
 const index = JSON.parse(await fs.readFile("data/archive/index.json", "utf8"));
+let ledger = { pending: {}, settled: {}, summary: {} };
+try { ledger = JSON.parse(await fs.readFile("data/prediction-ledger.json", "utf8")); } catch {}
 const now = new Date().toISOString();
 const normalize = value => String(value || "").normalize("NFKD").toLowerCase()
   .replace(/[\u0300-\u036f]/g, "").replace(/[^a-z0-9]+/g, " ").trim();
@@ -180,4 +182,56 @@ const output = {
   scorers: Object.values(scorerCounts).sort((a,b) => b.goals - a.goals).slice(0, 500)
 };
 await fs.writeFile("data/archive-research.json", JSON.stringify(output, null, 2) + "\n");
+
+const sourceRows = Object.entries(sourceCounts).sort((a, b) => b[1] - a[1]);
+const sourceTotal = sourceRows.reduce((sum, [, count]) => sum + Number(count || 0), 0);
+const pendingPredictions = Object.keys(ledger.pending || {}).length;
+const settledPredictions = Object.keys(ledger.settled || {}).length;
+const audit = {
+  schema_version: 1,
+  agent_id: "archive-research-agent",
+  generated_at: now,
+  execution_mode: "deterministic_archive_coverage_and_backtest_audit_not_autonomous_llm",
+  archive_consistency: {
+    index_generated_at: index.generated_at || null,
+    total_in_index: Number(index.total_archived || 0),
+    years: (index.years || []).map(item => ({ year: item.year, count: item.count }))
+  },
+  coverage: {
+    records_read: coverage.archive_records_read,
+    verified_finished: coverage.verified_finished,
+    confirmed_score_records: coverage.verified_finished,
+    finished_without_confirmed_score: coverage.rejected_without_score,
+    teams_profiled: Object.keys(teams).length,
+    competitions_indexed: Object.keys(competitions).length,
+    head_to_head_pairs: Object.keys(headToHead).length,
+    records_with_goal_events: coverage.matches_with_goal_events
+  },
+  source_coverage: {
+    source_counts: Object.fromEntries(sourceRows),
+    source_domains: sourceRows.length,
+    dominant_source: sourceRows[0]?.[0] || null,
+    dominant_source_share_percent: sourceTotal ? Math.round(sourceRows[0][1] / sourceTotal * 1000) / 10 : null
+  },
+  prediction_evaluation: {
+    pending_predictions: pendingPredictions,
+    settled_predictions: settledPredictions,
+    accuracy_percent: ledger.summary?.accuracy_percent ?? null,
+    mean_brier_score_1x2: ledger.summary?.mean_brier_score_1x2 ?? null,
+    mean_log_loss: ledger.summary?.mean_log_loss ?? null,
+    last_reconciliation_at: ledger.summary?.last_reconciliation_at || null,
+    note: settledPredictions ? "Évaluation limitée aux prédictions rapprochées de scores finaux vérifiés." : "Aucune prédiction réglée à ce cycle; aucune performance ne peut être revendiquée."
+  },
+  findings: [
+    coverage.rejected_without_score > 0 ? "Des rencontres terminées n'ont pas de score final exploitable et restent exclues des bilans." : "Aucune rencontre terminée sans score final exploitable détectée dans les données étudiées.",
+    coverage.rejected_without_source > 0 ? "Certaines archives n'ont pas de source vérifiable et sont exclues." : "Toutes les entrées terminées retenues possèdent une source vérifiable.",
+    settledPredictions ? "Des prédictions ont été évaluées à partir de résultats finaux vérifiés." : "L'évaluation prédictive reste en attente de résultats finaux vérifiés."
+  ],
+  policy: [
+    "Les archives sans score final confirmé ne contribuent jamais aux bilans W/D/L.",
+    "La couverture par source est mesurée; plusieurs URL d'un même fournisseur ne sont pas des sources indépendantes.",
+    "Aucun ajustement automatique du simulateur sans backtest chronologique suffisant."
+  ]
+};
+await fs.writeFile("data/archive-study.json", JSON.stringify(audit, null, 2) + "\n");
 console.log("Archive research agent:", JSON.stringify({ coverage, teams: Object.keys(teams).length, head_to_head_pairs: Object.keys(headToHead).length, scorers: Object.keys(scorerCounts).length }));
