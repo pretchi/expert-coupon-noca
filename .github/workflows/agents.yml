@@ -82,6 +82,8 @@ jobs:
         run: node scripts/archive-research-agent.mjs
       - name: Audit historical coverage and build reusable archive intelligence
         run: node scripts/archive-study-agent.mjs
+      - name: Audit and prepare the internal archive retrieval index
+        run: node scripts/archive-study-agent.mjs
       - name: Build the reusable sports knowledge base
         run: node scripts/build-knowledge-base.mjs
       - name: Run independent sports-only match simulations using refreshed archive memory
