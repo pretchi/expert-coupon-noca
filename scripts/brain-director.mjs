@@ -4,7 +4,7 @@ const read = async (path, fallback = {}) => {
   try { return JSON.parse(await fs.readFile(path, "utf8")); }
   catch { return fallback; }
 };
-const [matchesData, board, health, registry, calendar, archive, simulation, archiveResearch, archiveStudy] = await Promise.all([
+const [matchesData, board, health, registry, calendar, archive, simulation, archiveResearch] = await Promise.all([
   read("data/matches.json", { matches: [] }),
   read("data/agent-board.json", { agents: [], messages: [], task_queue: [], priority_queue: [] }),
   read("data/agent-health.json", { summary: {}, agents: [] }),
@@ -13,7 +13,6 @@ const [matchesData, board, health, registry, calendar, archive, simulation, arch
   read("data/archive/index.json", {}),
   read("data/simulation-lab.json", { predictions: [], generated_at: null }),
   read("data/archive-research.json", { coverage: {}, teams: {}, head_to_head: {}, generated_at: null }),
-  read("data/archive-study.json", { archive: {}, generated_at: null }),
 ]);
 const now = new Date();
 const nowIso = now.toISOString();
@@ -113,12 +112,11 @@ add("archive-watch-agent", "check_archive_freshness", "normal",
   [], "scripts/archive.mjs", freshHours(archiveAt, 36) ? "completed" : "review_required",
   "Index d'archive horodaté et cohérent.");
 const researchFresh = freshHours(archiveResearch.generated_at, 36);
-const studyFresh = freshHours(archiveStudy.generated_at, 36);
 const verifiedArchiveResults = Number(archiveResearch.coverage?.verified_finished || 0);
 add("archive-research-agent", "study_and_index_verified_history", "high",
   "Étudier les archives terminées avec score et provenance vérifiés, puis alimenter la mémoire sportive interne réutilisable.",
-  [], "scripts/study-archive.mjs + scripts/archive-study-agent.mjs",
-  researchFresh && studyFresh ? "completed" : "review_required",
+  [], "scripts/archive-research-agent.mjs",
+  researchFresh ? "completed" : "review_required",
   "Profils d'équipes, confrontations, résultats historiques et rapport de couverture, tous traçables. Résultats vérifiés disponibles : " + verifiedArchiveResults + ".");
 const counts = Object.fromEntries(["completed", "in_progress", "queued", "review_required"].map(status =>
   [status, orders.filter(order => order.status === status).length]));
