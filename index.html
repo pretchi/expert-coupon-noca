@@ -883,7 +883,7 @@ async function refreshSimulationData(){
   const data=await response.json();
   simulationByMatch=new Map((Array.isArray(data.predictions)?data.predictions:[]).map(item=>[String(item.match_id),item]));
   simulationCoverage=data.coverage||null;
-  if(all.length)renderAnalysisShelf(filtered());
+  if(all.length)renderAnalysisShelf(all);
  }catch(error){simulationByMatch=new Map();simulationCoverage=null;}
 }
 const CACHE_KEY='expert-coupon-matches-cache-v1';
