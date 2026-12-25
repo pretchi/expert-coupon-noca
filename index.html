@@ -411,28 +411,54 @@ body,.wrap,#matches,#analysisShelf,#analysisCards{overflow-anchor:none}
 </style>
 
 <style id="professional-modal-system">
-/* Fenêtres professionnelles — Expert Coupon */
-dialog#modal{width:min(920px,calc(100vw - 36px));max-width:920px;max-height:min(88dvh,900px);margin:auto;padding:0;overflow:auto;overscroll-behavior:contain;border:1px solid #31577e;border-radius:22px;background:linear-gradient(155deg,#102844 0%,#09172a 58%,#071222 100%);color:#f3f7ff;box-shadow:0 32px 100px #000b,0 0 0 1px #ffffff08;scrollbar-width:thin;scrollbar-color:#31577e #081426}
-dialog#modal::backdrop{background:rgba(1,7,17,.82);backdrop-filter:blur(7px)}
-dialog#modal .close{position:sticky;top:12px;float:right;z-index:20;margin:12px 12px -42px 0;padding:9px 13px;border:1px solid #42678b;border-radius:11px;background:#0b1d33;color:#e8f2ff;font-size:12px;font-weight:800;box-shadow:0 6px 18px #0006}
-dialog#modal .analysishead{position:sticky;top:0;z-index:10;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:0;padding:20px 24px 13px;border-bottom:1px solid #294765;background:#0b1c31ed;backdrop-filter:blur(14px)}
-dialog#modal>h3,dialog#modal>#modalSub,dialog#modal>.detailgrid,dialog#modal>.predictionbox{margin-left:24px;margin-right:24px}
-dialog#modal>h3{margin-top:20px;margin-bottom:5px;font-size:clamp(21px,4vw,29px);letter-spacing:-.025em}
-dialog#modal>#modalSub{margin-top:0;line-height:1.5}
-dialog#modal .detailgrid{gap:10px}
-dialog#modal .detailgrid>div{border:1px solid #294766;border-radius:13px;background:linear-gradient(145deg,#102640,#0a192c);padding:13px}
-dialog#modal .detailgrid small{font-size:10px;letter-spacing:.07em;text-transform:uppercase;color:#9eb6d1}
-dialog#modal .predictionbox{margin-top:18px;margin-bottom:18px;padding:17px;border:1px solid #294766;border-radius:15px;background:linear-gradient(145deg,#0e2138,#09172a);box-shadow:0 8px 24px #0002}
-dialog#modal .predictionbox h4{display:flex;align-items:center;gap:9px;margin:0 0 12px;font-size:14px;font-weight:900;letter-spacing:.015em;color:#f4d27b}
-dialog#modal .predictionbox h4:before{content:"";width:3px;height:17px;border-radius:4px;background:#f4c64f}
-dialog#modal .analysisnote{border:1px solid #2b4a69;border-radius:12px;background:#08172a;line-height:1.6}
-dialog#modal .market,dialog#modal .sourcegroup,dialog#modal .prediction-panel{border-radius:12px}
-dialog#modal .sourcegroup{padding:12px;border:1px solid #294766;background:#0a1a2d}
-dialog#modal .predictionlinks a{border-radius:11px}
-dialog#modal.inline-details{width:100%;max-width:none;max-height:none;margin:14px 0;padding:14px;border-radius:15px;box-shadow:none;background:#0a1a2d}
-dialog#modal.inline-details .analysishead{position:static;margin:-14px -14px 14px;padding:14px;background:#0b1c31}
-@media(max-width:650px){dialog#modal{width:calc(100vw - 14px);max-height:91dvh;border-radius:18px}dialog#modal .close{top:8px;margin:8px 8px -40px 0;padding:8px 10px}dialog#modal .analysishead{padding:16px 14px 12px}dialog#modal>h3,dialog#modal>#modalSub,dialog#modal>.detailgrid,dialog#modal>.predictionbox{margin-left:13px;margin-right:13px}dialog#modal>h3{margin-top:16px}dialog#modal .predictionbox{padding:13px;margin-top:12px;margin-bottom:12px}dialog#modal .detailgrid{grid-template-columns:1fr 1fr;gap:7px}dialog#modal .detailgrid>div{padding:10px}}
-@media(prefers-reduced-motion:no-preference){dialog#modal[open]:not(.inline-details){animation:ecModalIn .2s ease-out}@keyframes ecModalIn{from{opacity:0;transform:translateY(14px) scale(.985)}to{opacity:1;transform:translateY(0) scale(1)}}}
+/* Fenêtre de détail — identité visuelle native de l'accueil Expert Coupon */
+dialog#modal{
+ width:min(520px,calc(100vw - 22px));max-width:520px;max-height:88dvh;margin:auto;padding:0;
+ overflow:auto;overscroll-behavior:contain;scrollbar-width:thin;
+ color:var(--text);background:var(--panel2);border:1px solid var(--line);
+ border-radius:20px;box-shadow:0 22px 70px #0009
+}
+dialog#modal::backdrop{background:#020711d9;backdrop-filter:blur(4px)}
+dialog#modal .close{
+ position:sticky;top:9px;float:right;z-index:20;margin:9px 9px -39px 0;
+ padding:8px 11px;border:1px solid var(--line);border-radius:10px;
+ background:var(--panel);color:var(--text);font-size:12px;font-weight:800
+}
+dialog#modal .analysishead{
+ position:sticky;top:0;z-index:10;display:flex;align-items:center;justify-content:space-between;
+ gap:9px;flex-wrap:wrap;margin:0;padding:15px 14px 11px;
+ border-bottom:1px solid var(--line);background:var(--panel2)
+}
+dialog#modal>h3,dialog#modal>#modalSub,dialog#modal>.detailgrid,dialog#modal>.predictionbox{margin-left:14px;margin-right:14px}
+dialog#modal>h3{margin-top:16px;margin-bottom:5px;font-size:clamp(19px,5vw,24px);letter-spacing:-.02em}
+dialog#modal>#modalSub{margin-top:0;line-height:1.5;color:var(--muted)}
+dialog#modal .detailgrid{gap:8px}
+dialog#modal .detailgrid>div{padding:11px;border:1px solid var(--line);border-radius:12px;background:var(--panel)}
+dialog#modal .detailgrid small{font-size:10px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+dialog#modal .predictionbox{
+ margin:13px 14px;padding:13px;border:1px solid var(--line);border-radius:15px;
+ background:var(--panel);box-shadow:none
+}
+dialog#modal .predictionbox h4{display:flex;align-items:center;gap:8px;margin:0 0 10px;font-size:13px;font-weight:850;color:var(--green)}
+dialog#modal .predictionbox h4:before{content:"";width:3px;height:16px;border-radius:4px;background:var(--green)}
+dialog#modal .analysisnote{border:1px solid var(--line);border-radius:11px;background:#09182a;line-height:1.55}
+dialog#modal .market,dialog#modal .sourcegroup,dialog#modal .prediction-panel{border-radius:11px}
+dialog#modal .sourcegroup{padding:11px;border:1px solid var(--line);background:#09182a}
+dialog#modal .predictionlinks a{border-radius:10px}
+dialog#modal.inline-details{width:100%;max-width:none;max-height:none;margin:12px 0;padding:12px;border-radius:14px;box-shadow:none;background:var(--panel)}
+dialog#modal.inline-details .analysishead{position:static;margin:-12px -12px 12px;padding:12px;background:var(--panel2)}
+@media(max-width:430px){
+ dialog#modal{width:calc(100vw - 14px);max-height:91dvh;border-radius:17px}
+ dialog#modal .analysishead{padding:13px 12px 10px}
+ dialog#modal>h3,dialog#modal>#modalSub,dialog#modal>.detailgrid{margin-left:12px;margin-right:12px}
+ dialog#modal .predictionbox{margin:11px 12px;padding:11px}
+ dialog#modal .detailgrid{grid-template-columns:1fr 1fr;gap:7px}
+ dialog#modal .detailgrid>div{padding:9px}
+}
+@media(prefers-reduced-motion:no-preference){
+ dialog#modal[open]:not(.inline-details){animation:ecHomeModalIn .16s ease-out}
+ @keyframes ecHomeModalIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+}
 </style>
 </head>
 <body><main class="wrap">
