@@ -90,6 +90,8 @@ jobs:
         env:
           API_FOOTBALL_KEY: ${{ secrets.API_FOOTBALL_KEY }}
         run: node scripts/run-agent-step.mjs "api-football-audit" "Audit API-Football detailed statistics (free quota, one sample)" "scripts/audit-api-football.mjs"
+      - name: Organize the current fixture calendar before prioritization
+        run: node scripts/run-agent-step.mjs "calendar-organizer" "Organize upcoming fixtures before priority assignment" "scripts/calendar-organizer.mjs"
       - name: Build priority queue from earliest kickoffs
         run: node scripts/run-agent-step.mjs "calendar-priority" "Build priority queue from earliest kickoffs" "scripts/coordinate-agents.mjs"
       - name: Collect recent team results for priority fixtures
@@ -136,8 +138,6 @@ jobs:
         run: node scripts/run-agent-step.mjs "source-registry" "Update the central source catalogue" "scripts/update-source-registry.mjs"
       - name: Reconcile agent tasks against collected evidence
         run: node scripts/run-agent-step.mjs "agent-reconciliation" "Reconcile agent tasks against collected evidence" "scripts/coordinate-agents.mjs"
-      - name: Run dedicated calendar organizer agent
-        run: node scripts/run-agent-step.mjs "calendar-organizer" "Run dedicated calendar organizer agent" "scripts/calendar-organizer.mjs"
       - name: Issue adaptive orders from the central brain
         run: node scripts/run-agent-step.mjs "brain-director" "Issue adaptive orders from the central brain" "scripts/brain-director.mjs"
       - name: Build the general system status report
