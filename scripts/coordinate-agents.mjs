@@ -178,6 +178,7 @@ const archiveSummary = {
   external_nfl_player_rows: Number(archiveIntelligence.external_player_statistics?.rows || 0)
 };
 for (const agent of (promptCatalog.agents || [])) {
+  if (agent.status === "paused") continue;
   addMessage("source-data-hub", agent.id, "shared_external_sports_knowledge",
     null,
     "Banque commune disponible dans data/external-sports-knowledge.json et data/match-knowledge.json.external_sports. " +
