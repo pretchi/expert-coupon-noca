@@ -34,14 +34,18 @@ const normalize = value => String(value || "").normalize("NFKD").toLowerCase()
   .replace(/[\u0300-\u036f]/g, "").replace(/[^a-z0-9]+/g, " ").trim();
 const archiveResearchAge = Date.now() - Date.parse(archiveResearch.generated_at || "");
 const archiveResearchFresh = Number.isFinite(archiveResearchAge) && archiveResearchAge >= 0 && archiveResearchAge <= 36 * 60 * 60 * 1000;
+const normalizeTeam = value => normalize(value)
+  .replace(/^(?:fc|afc|cf|sc|sv|fk|ac|as|cd|rc)\\s+/, "")
+  .replace(/\\s+(?:fc|f c|afc|cf|sc|sv|fk|ac|as|cd|rc|ksv)$/, "").trim();
 const archiveProfiles = new Map();
 if (archiveResearchFresh) for (const profile of Object.values(archiveResearch.teams || {})) {
   if (profile.sport !== "football") continue;
-  const key = normalize(profile.name);
-  if (key) archiveProfiles.set(key, profile);
+  for (const key of [normalize(profile.name), normalizeTeam(profile.name)]) {
+    if (key && !archiveProfiles.has(key)) archiveProfiles.set(key, profile);
+  }
 }
 const archiveResultsFor = (teamName, kickoff) => {
-  const profile = archiveProfiles.get(normalize(teamName));
+  const profile = archiveProfiles.get(normalizeTeam(teamName)) || archiveProfiles.get(normalize(teamName));
   return (profile?.last_results || []).filter(row => {
     const date = Date.parse(row.date || ""), verified = Date.parse(row.verified_at || "");
     return Number.isFinite(date) && date < kickoff && date >= kickoff - 180 * 86400000 &&
