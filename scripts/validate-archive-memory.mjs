@@ -9,18 +9,30 @@ const urlOk = value => {
 };
 const finiteScore = value => typeof value === "number" && Number.isFinite(value) && value >= 0;
 
-const [index, research, knowledge] = await Promise.all([
+const [index, research, study, intelligence, knowledge] = await Promise.all([
   read("data/archive/index.json"),
   read("data/archive-research.json"),
+  read("data/archive-study.json"),
+  read("data/archive-intelligence.json"),
   read("data/match-knowledge.json")
 ]);
 
 if (!Array.isArray(index.years)) fail("archive index has no years array");
 const indexedTotal = (index.years || []).reduce((sum, item) => sum + Number(item.count || 0), 0);
 if (indexedTotal !== Number(index.total_archived || 0)) fail("archive index total does not match yearly counts");
-if (!dateOk(index.generated_at) || !dateOk(research.generated_at)) fail("archive or research timestamp is invalid");
+if (!dateOk(index.generated_at) || !dateOk(research.generated_at) || !dateOk(study.generated_at) || !dateOk(intelligence.generated_at)) fail("archive or internal research timestamp is invalid");
 if (Number(research.archive?.total_archived || -1) !== Number(index.total_archived || 0)) fail("research is not based on the current archive index");
 if (Date.parse(research.generated_at) < Date.parse(index.generated_at)) fail("archive research is older than the archive index");
+if (intelligence.archive_generated_at !== index.generated_at) fail("retrieval index does not match the current archive index");
+if (Number(intelligence.quality?.verified_finished || 0) !== Number(research.coverage?.verified_finished || 0)) {
+  fail("retrieval index verified-result count differs from archive research");
+}
+if (Number(study.coverage?.verified_finished || 0) !== Number(research.coverage?.verified_finished || 0)) {
+  fail("archive study audit does not match archive research");
+}
+if (Object.keys(intelligence.teams || {}).length !== Object.keys(research.teams || {}).length) {
+  fail("retrieval index team profiles do not match archive research");
+}
 
 const coverage = research.coverage || {};
 for (const key of ["archive_records_read", "explicitly_finished", "verified_finished", "rejected_unconfirmed", "rejected_without_source", "rejected_without_score"]) {
@@ -85,6 +97,15 @@ for (const [profileKey, profile] of Object.entries(externalProfiles)) {
   }
 }
 const externalExpected = Number(study.external_reference_catalogue?.scored_team_result_records || 0);
+if (externalExpected > 0 && Object.keys(externalProfiles).length !== Number(study.external_reference_catalogue?.external_team_profiles || 0)) {
+  fail("external team profile count differs from the archive study report");
+}
+if ((intelligence.external_cricket_matches || []).length !== Number(study.external_reference_catalogue?.cricket?.verified_reference_matches || 0)) {
+  fail("cricket retrieval index count differs from the archive study report");
+}
+if (Number(intelligence.external_player_statistics?.rows || 0) !== Number(study.external_reference_catalogue?.american_football_player_statistics?.rows || 0)) {
+  fail("external player-statistics index differs from the archive study report");
+}
 if (externalExpected > 0 && externalUsableResults === 0) fail("external multi-sport results were not exposed in retrieval profiles");
 if (!Array.isArray(intelligence.external_cricket_matches)) fail("cricket retrieval index is missing");
 if (!intelligence.external_player_statistics || !Number.isFinite(Number(intelligence.external_player_statistics.rows))) {
