@@ -244,6 +244,46 @@
       "data_license": "CC-BY-4.0",
       "attribution": "Data: Forecast.Zone (forecast.zone), CC BY 4.0",
       "publication_review": "Reference context only, never match-level statistics or live form. Store matches_* sample counts and data_to freshness; do not use as prediction input until a separately validated model integration. Required visible attribution and licence link."
+    },
+    {
+      "id": "sporting-events-calendar-crosscheck",
+      "name": "Sporting Events",
+      "domain": "sporting-events.org",
+      "role": [
+        "fixture_crosscheck",
+        "utc_kickoff_crosscheck"
+      ],
+      "sports": [
+        "football",
+        "basketball"
+      ],
+      "status": "active",
+      "mode": "scheduled_secondary_crosscheck_daily",
+      "api_key_required": false,
+      "data_license": "Free for personal and commercial use with visible attribution link",
+      "attribution": {
+        "required": true,
+        "url": "https://sporting-events.org/data/",
+        "text": "Source: Sporting Events"
+      },
+      "publication_review": "Used only to cross-check existing fixtures; never creates fixtures or overwrites kickoff, score, status or competition. Attribution URL retained."
+    },
+    {
+      "id": "openfootball-calendar-crosscheck",
+      "name": "OpenFootball football.json",
+      "domain": "github.com/openfootball/football.json",
+      "role": [
+        "fixture_crosscheck",
+        "calendar_date_crosscheck"
+      ],
+      "sports": [
+        "football"
+      ],
+      "status": "active",
+      "mode": "scheduled_secondary_crosscheck_daily",
+      "api_key_required": false,
+      "data_license": "CC0-1.0 / Public Domain",
+      "publication_review": "Used only to cross-check teams and calendar dates in five top-flight leagues; timezone ignored. Never creates fixtures or overwrites match data."
     }
   ],
   "candidate_sources": [
@@ -1577,7 +1617,7 @@
       ]
     }
   ],
-  "updated_at": "2026-12-25T21:40:33.056Z",
+  "updated_at": "2026-12-25T21:41:19.127Z",
   "discovery_summary": {
     "domains_catalogued": 7,
     "newly_discovered_pending_review": 1,
