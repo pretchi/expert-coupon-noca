@@ -462,7 +462,7 @@ body,.wrap,#matches,#analysisShelf,#analysisCards{overflow-anchor:none}
 <section class="predictionbox"><h4>9. Sources et preuves</h4><p class="hint">Sources de calendrier, historiques et statistiques réellement utilisées ; les avis éditoriaux externes sont séparés des données officielles.</p><div id="sourcegroups"></div></section>
 <p class="hint">Données manquantes = non disponibles, jamais remplacées par des chiffres inventés. Les cotes et promotions des bookmakers ne servent jamais au diagnostic.</p></dialog><script>
 (()=>{'use strict';
-const API='./data/matches.json';let all=[],sport='all',status='all',selectedDay='all',searchQuery='',homeWindowSignature='';let simulationByMatch=new Map(),simulationCoverage=null,basketballSimulationByMatch=new Map();
+const API='./data/calendar.json';let all=[],sport='all',status='all',selectedDay='all',searchQuery='',homeWindowSignature='';let simulationByMatch=new Map(),simulationCoverage=null,basketballSimulationByMatch=new Map();
 let localAiBusy=false;
 const collapsedDays=new Set();
 const MATCHES_PER_BATCH=80;
@@ -528,6 +528,9 @@ function effectiveStatus(m){
 }
 function filtered(){const now=Date.now(),limit=now+24*60*60*1000;return all.filter(m=>{const currentStatus=effectiveStatus(m),kickoff=Date.parse(m.date);const matchesSport=sport==='all'||m.sport===sport;if(currentStatus!=='upcoming'||!Number.isFinite(kickoff)||kickoff<=now||kickoff>limit||!matchesSport)return false;return !searchQuery||searchableText(m).includes(searchQuery);}).sort((a,b)=>Date.parse(a.date)-Date.parse(b.date));}
 function sourceConfirmationCount(m){
+ const calendarCount=Number(m.independent_source_count)||0;
+ const calendarDomains=Array.isArray(m.source_domains)?m.source_domains.length:0;
+ if(calendarCount||calendarDomains)return Math.max(calendarCount,calendarDomains);
  const records=Array.isArray(m.source_records)?m.source_records:[];
  const domains=[...new Set(records.map(record=>{
   try{const host=new URL(record.source_url||record.url||'').hostname.toLowerCase();const normalizedHost=host.startsWith('www.')?host.slice(4):host;return normalizedHost.includes('espn.')?'espn.com':normalizedHost;}catch{return null;}
@@ -718,7 +721,7 @@ function renderAnalysisShelf(base){
  shelf.innerHTML=[...groups.entries()].map(([key,items])=>'<section class="analysis-day"><div class="dayheading"><strong>📅 '+esc(dayTitle(key))+'</strong><span>'+items.length+' analyse'+(items.length>1?'s':'')+'</span></div><div class="analysis-squares">'+items.map(card).join('')+'</div></section>').join('');
  shelf.querySelectorAll('[data-analysis-id]').forEach(button=>button.addEventListener('click',()=>{
   const match=analyzed.find(m=>String(m.id)===button.dataset.analysisId);
-  if(match)detail(match);
+  if(match)toggleMatchDetails(match);
  }));
 }
 function render(){
@@ -769,7 +772,39 @@ function render(){
  });
 
 }
-function toggleMatchDetails(m,card){const modal=$('modal');if(!m)return;detail(m);modal.dataset.matchId=String(m.id??(m.home+'-'+m.away+'-'+m.date));}
+const detailCache=new Map();
+const detailPending=new Map();
+async function loadMatchDetails(match){
+ const day=dayKey(match.date),id=String(match.id);
+ let rows=detailCache.get(day);
+ if(!rows){
+  let pending=detailPending.get(day);
+  if(!pending){
+   pending=fetch('./data/match-details/'+day+'.json',{headers:{accept:'application/json'},cache:'default'})
+    .then(response=>{if(!response.ok)throw Error('Détails indisponibles · HTTP '+response.status);return response.json();})
+    .then(payload=>{
+     const byId=new Map((Array.isArray(payload.matches)?payload.matches:[]).map(item=>[String(item.id),item]));
+     detailCache.set(day,byId);
+     return byId;
+    });
+   detailPending.set(day,pending);
+  }
+  try{rows=await pending;}finally{if(detailPending.get(day)===pending)detailPending.delete(day);}
+ }
+ return rows.get(id)||null;
+}
+async function toggleMatchDetails(m,card){
+ if(!m)return;
+ let detailsUnavailable=false;
+ try{
+  const full=await loadMatchDetails(m);
+  if(full)Object.assign(m,full);else detailsUnavailable=true;
+ }catch(error){detailsUnavailable=true;}
+ detail(m,card);
+ if(detailsUnavailable)$('analysisState').textContent='Détails statistiques complets temporairement indisponibles. Les informations du calendrier restent affichées.';
+ const modal=$('modal');
+ modal.dataset.matchId=String(m.id??(m.home+'-'+m.away+'-'+m.date));
+}
 function showInstantDiagnostic(match){
  const output=$('instantResult');
  if(!match)return;
@@ -1241,7 +1276,7 @@ async function refreshBasketballSimulationData(){
   if(all.length)renderAnalysisShelf(all);
  }catch(error){basketballSimulationByMatch=new Map();}
 }
-const CACHE_KEY='expert-coupon-matches-cache-v1';
+const CACHE_KEY='expert-coupon-calendar-cache-v2';
 async function load(){
  const btn=$('refresh');
  btn.disabled=true;
@@ -1254,7 +1289,7 @@ async function load(){
     all=cached.matches.filter(valid);
     if(all.length){
      visibleMatchLimit=MATCHES_PER_BATCH;
-     $('connection').textContent='● Cache local · actualisation';
+     $('connection').textContent='● Cache calendrier · actualisation';
      $('connection').style.color='var(--amber)';
      if(cached.generated_at)$('updated').textContent=fmt(cached.generated_at);
      render();
@@ -1262,7 +1297,41 @@ async function load(){
    }
   }catch(cacheError){}
  }
- try{const r=await fetch(API,{headers:{accept:'application/json'},cache:'default'});if(!r.ok)throw Error('HTTP '+r.status);const data=await r.json();const rows=Array.isArray(data)?data:data.matches;if(!Array.isArray(rows))throw Error('Format API invalide');all=rows.filter(valid);visibleMatchLimit=MATCHES_PER_BATCH;if(rows.length){try{localStorage.setItem(CACHE_KEY,JSON.stringify({matches:rows,generated_at:data.generated_at||null}));}catch(cacheError){}}$('connection').textContent='● Serveur connecté';$('connection').style.color='var(--green)';$('updated').textContent=data.generated_at?fmt(data.generated_at):'Non communiquée';render();}catch(e){let cachedAt=null;try{const cached=JSON.parse(localStorage.getItem(CACHE_KEY)||'null');if(cached&&Array.isArray(cached.matches)&&cached.matches.length){all=cached.matches.filter(valid);cachedAt=cached.generated_at||null;}}catch(cacheError){}$('connection').textContent=all.length?'● Données sauvegardées':'● API indisponible';$('connection').style.color='var(--amber)';if(cachedAt)$('updated').textContent=fmt(cachedAt);else if(!all.length)$('updated').textContent='—';render();$('matches').insertAdjacentHTML('beforeend','<p class="hint">Connexion calendrier impossible ('+esc(e.message)+'). '+(all.length?'Les dernières rencontres valides sont conservées ; leur date de collecte est indiquée ci-dessus.':'Aucune donnée sauvegardée disponible pour le moment.')+' Réessayez après le rétablissement de la collecte.</p>');}finally{btn.disabled=false;btn.textContent='↻ Actualiser';}}
+ try{
+  const response=await fetch(API,{headers:{accept:'application/json'},cache:'default'});
+  if(!response.ok)throw Error('HTTP '+response.status);
+  const data=await response.json();
+  const rows=Array.isArray(data.matches)?data.matches
+   :Array.isArray(data.days)?data.days.flatMap(day=>Array.isArray(day.matches)?day.matches:[]):null;
+  if(!Array.isArray(rows))throw Error('Format calendrier invalide');
+  all=rows.filter(valid);
+  visibleMatchLimit=MATCHES_PER_BATCH;
+  if(all.length){
+   try{localStorage.setItem(CACHE_KEY,JSON.stringify({matches:all,generated_at:data.generated_at||null}));}catch(cacheError){}
+  }
+  $('connection').textContent='● Calendrier connecté';
+  $('connection').style.color='var(--green)';
+  $('updated').textContent=data.generated_at?fmt(data.generated_at):'Non communiquée';
+  render();
+ }catch(error){
+  let cachedAt=null;
+  try{
+   const cached=JSON.parse(localStorage.getItem(CACHE_KEY)||'null');
+   if(cached&&Array.isArray(cached.matches)&&cached.matches.length){
+    all=cached.matches.filter(valid);
+    cachedAt=cached.generated_at||null;
+   }
+  }catch(cacheError){}
+  $('connection').textContent=all.length?'● Calendrier sauvegardé':'● API indisponible';
+  $('connection').style.color='var(--amber)';
+  if(cachedAt)$('updated').textContent=fmt(cachedAt);else if(!all.length)$('updated').textContent='—';
+  render();
+  $('matches').insertAdjacentHTML('beforeend','<p class="hint">Connexion calendrier impossible ('+esc(error.message)+'). '+(all.length?'Les dernières rencontres valides sont conservées ; leur date de collecte est indiquée ci-dessus.':'Aucune donnée sauvegardée disponible pour le moment.')+' Réessayez après le rétablissement de la collecte.</p>');
+ }finally{
+  btn.disabled=false;
+  btn.textContent='↻ Actualiser';
+ }
+}
 $('matchSearchInput').addEventListener('input',e=>{searchQuery=String(e.target.value||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLocaleLowerCase('fr').trim();selectedDay='all';visibleMatchLimit=MATCHES_PER_BATCH;clearTimeout(searchRenderTimer);searchRenderTimer=setTimeout(render,180);});
 $('clearMatchSearch').addEventListener('click',()=>{clearTimeout(searchRenderTimer);$('matchSearchInput').value='';searchQuery='';selectedDay='all';visibleMatchLimit=MATCHES_PER_BATCH;render();$('matchSearchInput').focus();});
 $('sports').addEventListener('click',e=>{const b=e.target.closest('[data-sport]');if(!b)return;sport=b.dataset.sport;selectedDay='all';visibleMatchLimit=MATCHES_PER_BATCH;document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('active',x===b));render();});
