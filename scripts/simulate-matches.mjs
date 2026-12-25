@@ -20,9 +20,17 @@ const validResult = item => Number.isFinite(Date.parse(item?.date || "")) &&
   typeof (item.source_url || item.url) === "string" && /^https?:\/\//i.test(item.source_url || item.url);
 const recentFor = (fixture, team, kickoff) => {
   const section = (fixture.recent_results || []).find(row => normalize(row.team) === normalize(team));
-  return (section?.results || []).filter(validResult)
-    .filter(row => Date.parse(row.date) < kickoff && Date.parse(row.date) >= kickoff - 180 * 86_400_000)
-    .sort((a, b) => Date.parse(b.date) - Date.parse(a.date)).slice(0, 10);
+  const archived = knowledge.teams?.[normalize(team)]?.last_results || [];
+  const combined = [...(section?.results || []), ...archived];
+  const unique = new Map();
+  for (const row of combined) {
+    if (!validResult(row)) continue;
+    const stamp = Date.parse(row.date);
+    if (stamp >= kickoff || stamp < kickoff - 180 * 86_400_000) continue;
+    const key = [row.event_id || row.id || "", row.date, normalize(row.team)].join("|");
+    if (!unique.has(key)) unique.set(key, row);
+  }
+  return [...unique.values()].sort((a, b) => Date.parse(b.date) - Date.parse(a.date)).slice(0, 10);
 };
 const mean = values => values.length ? values.reduce((a, b) => a + b, 0) / values.length : null;
 const weightedMean = values => {
