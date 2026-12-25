@@ -9,12 +9,12 @@ const readJson = async (path, fallback) => {
 const [matchesData, knowledge, archiveStudy] = await Promise.all([
   readJson("data/matches.json", { matches: [] }),
   readJson("data/match-knowledge.json", { fixtures: {}, results: {}, teams: {} }),
-  readJson("data/archive-study.json", { generated_at: null, reusable_knowledge: { team_profiles: [] } })
+  readJson("data/archive-research.json", { generated_at: null, teams: {} })
 ]);
-const archiveStudyAge = Date.now() - Date.parse(archiveStudy.generated_at || "");
-const archiveStudyFresh = Number.isFinite(archiveStudyAge) && archiveStudyAge >= 0 && archiveStudyAge <= 36 * 60 * 60 * 1000;
-const archiveProfiles = new Map((archiveStudyFresh ? archiveStudy.reusable_knowledge?.team_profiles || [] : [])
-  .map(profile => [String(profile.name || "").normalize("NFKD").toLowerCase().replace(/[\\u0300-\\u036f]/g, "").replace(/[^a-z0-9]+/g, " ").trim(), profile]));
+const archiveResearchAge = Date.now() - Date.parse(archiveStudy.generated_at || "");
+const archiveResearchFresh = Number.isFinite(archiveResearchAge) && archiveResearchAge >= 0 && archiveResearchAge <= 36 * 60 * 60 * 1000;
+const archiveProfiles = new Map(Object.values(archiveResearchFresh ? archiveStudy.teams || {} : {})
+  .map(profile => [normalize(profile.name), profile]));
 const now = new Date();
 const nowIso = now.toISOString();
 const normalize = value => String(value || "").normalize("NFKD").toLowerCase()
@@ -72,7 +72,7 @@ for (const fixture of candidates) {
 candidates.splice(0, candidates.length, ...uniqueFixtures.values());
 const predictions = [];
 const coverage = { football_fixtures_considered: candidates.length, simulated: 0, insufficient_history: 0,
-  archive_study_used: archiveStudyFresh, archive_study_generated_at: archiveStudyFresh ? archiveStudy.generated_at : null,
+  archive_research_used: archiveResearchFresh, archive_research_generated_at: archiveResearchFresh ? archiveStudy.generated_at : null,
   fixtures_with_archived_history: 0,
   fixtures_with_verified_head_to_head: candidates.filter(item => (item.head_to_head?.matches || []).length > 0).length,
   markets_predicted: ["1X2", "double_chance", "total_goals", "both_teams_to_score", "top_exact_scores"],
@@ -147,7 +147,7 @@ for (const fixture of candidates) {
     evidence: { home_recent_matches: homeRows.length, away_recent_matches: awayRows.length,
       minimum_sample: sample, source_urls: sourceUrls, source_count: sourceUrls.length, source_domain_count: sourceDomains.length,
       home_confirmed_archive_sample: homeArchived, away_confirmed_archive_sample: awayArchived,
-      archive_study_generated_at: archiveStudyFresh ? archiveStudy.generated_at : null,
+      archive_research_generated_at: archiveResearchFresh ? archiveStudy.generated_at : null,
       latest_result_date: [...homeRows, ...awayRows].map(row => row.date).sort().at(-1) || null },
     confidence: sample >= 8 && sourceDomains.length >= 2 ? "moderate" : "limited",
     limitations: ["Probabilités exploratoires, non garanties et non encore validées par backtest walk-forward.",
