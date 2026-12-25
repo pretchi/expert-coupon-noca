@@ -157,6 +157,7 @@ for (const match of matches) {
       ...(match.statistics || match.recent_results || match.prediction || match.basketball_analysis || match.player_statistics || match.match_statistics ? ["donnees_sportives"] : [])
     ],
     analysis_status: (match.statistics || match.recent_results || match.prediction || match.basketball_analysis || match.player_statistics || match.match_statistics) ? "available_or_partial" : "waiting_for_verified_data",
+    date: date.toISOString(),
     ...(match.prediction?.status === "available" ? {
       prediction: {
         status: "available",
