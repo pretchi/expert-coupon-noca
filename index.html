@@ -571,6 +571,15 @@ async function requestLocalAi(match){
   competition:String(match.competition||'').slice(0,60),
   home:String(match.home||'').slice(0,60),
   away:String(match.away||'').slice(0,60),
+  interpretation_rules:[
+   'Réponds toujours avec les noms exacts des équipes, jamais avec les mots home ou away.',
+   'Les seules données utilisables sont celles présentes dans statistical_result.',
+   'N’invente aucun bilan victoire-nul-défaite, aucune statistique ni aucun fait.',
+   'Ne déduis aucun avantage du stade ou du terrain sans donnée chiffrée explicite.',
+   'Compare les probabilités 1N2 et les buts attendus. Si les probabilités sont proches ou la confiance limitée, dis clairement que le match est incertain.',
+   'Ne transforme pas une probabilité en certitude et ne recommande pas de pari garanti.',
+   'Réponds en français en 3 phrases maximum.'
+  ],
   statistical_result:{
    model:simulation.model,
    confidence:simulation.confidence,
