@@ -907,3 +907,20 @@ Ces points sont des instructions directes pour ChatGPT, pas seulement une descri
 - Dernier simulateur lu : 105 simulations sur 112 candidates ; 39 simulations ont réellement intégré au moins un résultat d'archive ; 15 confrontations vérifiées disponibles. Cela prouve un raccordement effectif de la mémoire, pas une performance prédictive. Aucune prédiction n'était réglée dans le ledger à l'instantané consulté.
 - Historique des exécutions consulté : le workflow d'agents `51830280085` a réussi. Une exécution ultérieure `51830573020` a échoué à l'étape « Validate internal archive memory and simulator retrieval data » après les étapes de collecte, d'archivage et de construction de la base ; le simulateur et les étapes suivantes ont donc été ignorés. Une nouvelle exécution `51830797016` était en attente lors du contrôle. **Ne pas considérer le dernier cycle comme réparé avant lecture de son résultat et de la validation.**
 - Priorité de reprise : diagnostiquer précisément l'échec de validation, vérifier le nouveau cycle, puis contrôler que l'agent d'archives et le simulateur consomment la même version fraîche de la mémoire. Ensuite seulement poursuivre l'enrichissement multi-sports et la confidentialité du stockage.
+
+
+## 5.6 Contenu attendu d'une fiche d'analyse complète
+
+La page `analysis.html` doit permettre d'ouvrir une fiche complète, pas seulement d'afficher une recommandation courte.
+
+Pour le football, la fiche affiche, uniquement lorsque calculés à partir de données disponibles :
+- probabilités 1X2, double chance, lignes de buts, les deux équipes marquent et scores exacts les plus probables ;
+- buts attendus et modèle utilisé ;
+- taille des échantillons récents domicile/extérieur, part de résultats historiques confirmés et date du dernier résultat utilisé ;
+- nombre d'URL de preuve et de domaines distincts, avec liens consultables ;
+- confrontations directes en contexte séparé, sans influence sur les probabilités tant que ce rôle n'est pas validé ;
+- indépendance vis-à-vis des bookmakers, entrées du modèle, niveau de confiance et limites.
+
+Les statistiques événementielles (tirs, tirs cadrés, corners, cartons, fautes, touches, joueurs) restent « indisponibles » tant que les observations correspondantes ne sont pas sourcées. Une projection de buts ne permet pas de déduire ces marchés.
+
+Le Pilotage doit présenter les indicateurs réels de l'étude d'archives : rencontres conservées, résultats vérifiés, équipes profilées et confrontations directes. Les compteurs doivent provenir des rapports générés et non de valeurs fixes.
