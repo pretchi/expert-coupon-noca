@@ -946,3 +946,10 @@ Le cycle de simulation du 18:42:30Z a aussi confirmé 43 rencontres avec au moin
 - **Simulateur :** 105 simulations sur 112 rencontres considérées ; 7 sans historique suffisant ; mémoire d'archives fraîche et utilisée ; **43 rencontres simulées ont effectivement retenu au moins un résultat d'archive** dans leur échantillon.
 - **Règle de séparation :** la mémoire historique est disponible en interne et ne devient pas une donnée publique du site. Les probabilités restent indépendantes des cotes de bookmakers.
 - **Prochaine amélioration :** enrichir progressivement les archives multi-sports et les événements détaillés lorsque les sources les publient ; tennis reste absent du flux actuel. Ne jamais combler les lacunes par estimation non documentée.
+
+
+### Amélioration de la rubrique En direct — 25 décembre 2026
+- Les cartes live affichent désormais le score domicile–extérieur uniquement si les deux valeurs numériques sont présentes dans les données publiées par la source.
+- Si le score n'est pas communiqué, la carte conserve simplement l'affichage des équipes sans inventer de score.
+- Le statut live reste conditionné à une valeur `live` explicite et à une URL de source consultable.
+- Contrôle syntaxique relancé : les scripts intégrés des six pages publiques compilent sans erreur et chacune possède les six liens de navigation attendus.
