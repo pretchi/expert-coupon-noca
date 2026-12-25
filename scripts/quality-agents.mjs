@@ -55,20 +55,20 @@ for(const m of matches){
  if(teams[0]&&teams[1]&&teams[0].toLowerCase()===teams[1].toLowerCase())
   anomalies.push({match_id:m.id,type:"identical_teams",severity:"high"});
 }
-const total=matches.length, ranked=Object.entries(sourceCounts).sort((a,b)=>b[1]-a[1]), top=ranked[0]||["none",0];
+const total=matches.length, ranked=Object.entries(sourceCounts).sort((a,b)=>b[1]-a[1]), top=ranked[0]||["none",0];\nconst anomalyMatches = new Set(anomalies.map(item=>String(item.match_id))).size;
 const missing=["football","basketball"].filter(s=>!sportCounts[s]);
 const archiveTime=Date.parse(archive.generated_at||"");
 const report={generated_at:nowIso,execution_mode:"deterministic_lightweight_audits_not_autonomous_llm",
  summary:{matches_reviewed:total,source_observations_added:added,source_observations_total:inbox.observations.length,
- anomalies_detected:anomalies.length,missing_sports:missing,top_source:top[0],
+ anomalies_detected:anomalyMatches,missing_sports:missing,top_source:top[0],
  top_source_share_percent:total?Math.round(top[1]/total*1000)/10:0,archive_total:Number(archive.total_archived||0),
  archive_generated_at:archive.generated_at||null,archive_verified_results:Number(archiveResearch.coverage?.verified_finished||0)},
  agents:[
  {id:"source-provenance-agent",status:"completed",items_added:added},
- {id:"fixture-sanity-agent",status:"completed",anomalies:anomalies.length},
+ {id:"fixture-sanity-agent",status:"completed",anomalies:anomalyMatches},
  {id:"coverage-agent",status:"completed",missing_sports:missing,top_source:top[0]},
  {id:"archive-watch-agent",status:archiveTime&&now.getTime()-archiveTime<36*3600000?"completed":"review_required",archive_total:Number(archive.total_archived||0),generated_at:archive.generated_at||null},
  {id:"archive-research-agent",status:archiveResearch.generated_at&&archiveResearch.coverage?.verified_finished!==undefined?"completed":"review_required",verified_finished:Number(archiveResearch.coverage?.verified_finished||0),rejected_unconfirmed:Number(archiveResearch.coverage?.rejected_unconfirmed||0),generated_at:archiveResearch.generated_at||null}],
  source_counts:sourceCounts,sport_counts:sportCounts,competition_counts:competitionCounts,anomalies};
 await fs.writeFile("data/agent-health.json",JSON.stringify(report,null,2)+"\n");
-console.log(`Lightweight agents: ${total} matches, ${anomalies.length} anomalies, ${added} provenance observations added.`);
+console.log(`Lightweight agents: ${total} matches, ${anomalyMatches} anomalous fixtures, ${added} provenance observations added.`);
