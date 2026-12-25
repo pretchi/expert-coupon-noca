@@ -9,7 +9,7 @@ const readJson = async (path, fallback) => {
 const [matchesData, knowledge, archiveStudy] = await Promise.all([
   readJson("data/matches.json", { matches: [] }),
   readJson("data/match-knowledge.json", { fixtures: {}, results: {}, teams: {} }),
-  readJson("data/archive-research.json", { generated_at: null, teams: {} })
+  readJson("data/archive-intelligence.json", { generated_at: null, teams: {} })
 ]);
 const archiveResearchAge = Date.now() - Date.parse(archiveStudy.generated_at || "");
 const archiveResearchFresh = Number.isFinite(archiveResearchAge) && archiveResearchAge >= 0 && archiveResearchAge <= 36 * 60 * 60 * 1000;
@@ -26,9 +26,9 @@ const validResult = item => Number.isFinite(Date.parse(item?.date || "")) &&
 const recentFor = (fixture, team, kickoff) => {
   const section = (fixture.recent_results || []).find(row => normalize(row.team) === normalize(team));
   const archived = knowledge.teams?.[normalize(team)]?.last_results || [];
-  const studied = archiveProfiles.get(normalize(team))?.last_results || [];
+  const studied = archiveProfiles.get(normalize(team))?.last_matches || [];
   const combined = [...(section?.results || []), ...archived,
-    ...studied.map(row => ({ ...row, dataset: "confirmed_archive" }))];
+    ...studied.map(row => ({ ...row, event_id: row.match_id, dataset: "confirmed_archive" }))];
   const unique = new Map();
   for (const row of combined) {
     if (!validResult(row)) continue;
