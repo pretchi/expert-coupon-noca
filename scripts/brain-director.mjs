@@ -116,7 +116,7 @@ const confirmedArchiveScores = Number(archiveResearch.coverage?.verified_finishe
 const archiveStudyReady = archiveResearchFresh && Number(archiveResearch.coverage?.archive_records_read || archiveResearch.coverage?.archive_entries || 0) > 0;
 add("archive-research-agent", "study_and_index_verified_historical_archives", "high",
   "Étudier les archives terminées, extraire les résultats prouvés et préparer une mémoire historique réutilisable par le simulateur.",
-  [], "scripts/archive-research-agent.mjs",
+  [], "scripts/archive-study-agent.mjs",
   archiveStudyReady ? "completed" : "review_required",
   "Index interne horodaté par sport, équipe, compétition et confrontation. Scores confirmés avec provenance : " + confirmedArchiveScores + ".");
 const counts = Object.fromEntries(["completed", "in_progress", "queued", "review_required"].map(status =>
