@@ -528,6 +528,15 @@ dialog#modal.inline-details .dossier-nav{position:static}
 }
 @media(prefers-reduced-motion:no-preference){dialog#modal[open]:not(.inline-details){animation:ecDossierEnter .22s cubic-bezier(.2,.8,.2,1)}@keyframes ecDossierEnter{from{opacity:0;transform:translateY(14px) scale(.985)}to{opacity:1;transform:translateY(0) scale(1)}}}
 </style>
+<style id="match-dialog-position-fix">
+/* Toutes les fiches s'ouvrent en fenêtre modale centrée, jamais dans une carte */
+dialog#modal:not(.inline-details){position:fixed;inset:0;margin:auto;max-height:min(92dvh,900px);overscroll-behavior:contain}
+dialog#modal:not(.inline-details)[open]{display:block}
+@media(max-width:680px){
+ dialog#modal:not(.inline-details){width:calc(100vw - 16px);max-width:none;max-height:calc(100dvh - 20px);margin:auto;border-radius:18px}
+ dialog#modal .dossier-shell{min-height:0}
+}
+</style>
 </head>
 <body><main class="wrap">
 <header class="top">
@@ -910,10 +919,10 @@ function render(){
  $('matches').querySelectorAll('[data-detail]').forEach(b=>b.addEventListener('click',e=>{
   e.stopPropagation();
   const card=b.closest('[data-compact-match]');
-  toggleMatchDetails(base[+b.dataset.detail],card);
+  toggleMatchDetails(base[+b.dataset.detail]);
  }));
  $('matches').querySelectorAll('[data-compact-match]').forEach(card=>{
-  const open=()=>toggleMatchDetails(base[+card.dataset.compactMatch],card);
+  const open=()=>toggleMatchDetails(base[+card.dataset.compactMatch]);
   card.addEventListener('click',e=>{if(!e.target.closest('button'))open();});
   card.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();open();}});
  });
@@ -940,17 +949,25 @@ async function loadMatchDetails(match){
  }
  return rows.get(id)||null;
 }
-async function toggleMatchDetails(m,card){
+let matchOpenRequest=0;
+async function toggleMatchDetails(m){
  if(!m)return;
- let detailsUnavailable=false;
+ const request=++matchOpenRequest;
+ const modal=$('modal');
+ if(modal.open)modal.close();
+ modal.dataset.matchId=String(m.id??(m.home+'-'+m.away+'-'+m.date));
+ $('analysisState').textContent='Ouverture du dossier…';
  try{
   const full=await loadMatchDetails(m);
-  if(full)Object.assign(m,full);else detailsUnavailable=true;
- }catch(error){detailsUnavailable=true;}
- detail(m,card);
- if(detailsUnavailable)$('analysisState').textContent='Détails statistiques complets temporairement indisponibles. Les informations du calendrier restent affichées.';
- const modal=$('modal');
- modal.dataset.matchId=String(m.id??(m.home+'-'+m.away+'-'+m.date));
+  if(request!==matchOpenRequest)return;
+  if(full)Object.assign(m,full);
+  detail(m);
+  if(!full)$('analysisState').textContent='Détails complémentaires indisponibles · calendrier conservé.';
+ }catch(error){
+  if(request!==matchOpenRequest)return;
+  detail(m);
+  $('analysisState').textContent='Détails complémentaires indisponibles · calendrier conservé.';
+ }
 }
 function showInstantDiagnostic(match){
  const output=$('instantResult');
@@ -1102,7 +1119,7 @@ async function requestLocalAi(match){
  }
 }
 
-function detail(m,inlineCard=null){
+function detail(m){
  if(!m)return;
  $('modal').dataset.matchId=String(m.id??(m.home+'-'+m.away+'-'+m.date));
  const info=competitionInfo(m);
@@ -1195,14 +1212,9 @@ function detail(m,inlineCard=null){
  renderHeadToHead(m);
  renderEventStatistics(m);
  const modal=$('modal');
- if(inlineCard){
-  if(modal.open&&modal.classList.contains('inline-details'))modal.close();
-  modal.classList.add('inline-details');
-  inlineCard.appendChild(modal);
-  modal.setAttribute('open','');
-  inlineCard.dataset.expanded='true';
-  modal.scrollIntoView({behavior:'smooth',block:'nearest'});
- }else{if(modal.open)modal.close();modal.classList.remove('inline-details');if(!document.body.contains(modal))document.body.appendChild(modal);modal.showModal();}
+ if(modal.open)modal.close();
+ modal.classList.remove('inline-details');
+ modal.showModal();
  loadTeamAnalysis(m);
  showInstantDiagnostic(m);
 }
@@ -1497,6 +1509,6 @@ $('calendarDays').addEventListener('click',e=>{const b=e.target.closest('[data-d
 $('filters').addEventListener('click',e=>{const b=e.target.closest('[data-status]');if(b){status=b.dataset.status;visibleMatchLimit=MATCHES_PER_BATCH;document.querySelectorAll('.filter').forEach(x=>x.classList.toggle('active',x===b));render();}});
 $('instantDiagnostic').addEventListener('click',()=>{const match=all.find(item=>String(item.id??(item.home+'-'+item.away+'-'+item.date))===$('modal').dataset.matchId);showInstantDiagnostic(match);});
 $('askLocalAi').addEventListener('click',()=>{const match=all.find(item=>String(item.id??(item.home+'-'+item.away+'-'+item.date))===$('modal').dataset.matchId);requestLocalAi(match);});
-$('refresh').addEventListener('click',load);$('close').addEventListener('click',()=>{const modal=$('modal');modal.close();delete modal.dataset.matchId;modal.classList.remove('inline-details');document.body.appendChild(modal);});/* Chargements effectués au démarrage : aucune reconstruction différée au passage d'une rubrique pendant le défilement. */load();refreshSimulationData();refreshBasketballSimulationData();refreshDataBank();setInterval(()=>{const signature=filtered().map(m=>String(m.id)).join('|');if(signature!==homeWindowSignature)render();},60000);
+$('refresh').addEventListener('click',load);$('close').addEventListener('click',()=>{const modal=$('modal');matchOpenRequest++;modal.close();delete modal.dataset.matchId;modal.classList.remove('inline-details');});/* Chargements effectués au démarrage : aucune reconstruction différée au passage d'une rubrique pendant le défilement. */load();refreshSimulationData();refreshBasketballSimulationData();refreshDataBank();setInterval(()=>{const signature=filtered().map(m=>String(m.id)).join('|');if(signature!==homeWindowSignature)render();},60000);
 })();
 </script></body></html>
