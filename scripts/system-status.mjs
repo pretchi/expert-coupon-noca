@@ -25,6 +25,8 @@ const [archiveStudy, archiveIntelligence] = await Promise.all([
   read("data/archive-study.json", { generated_at: null, external_reference_catalogue: {} }),
   read("data/archive-intelligence.json", { generated_at: null, external_team_profiles: {}, external_cricket_matches: [], external_player_statistics: {} })
 ]);
+const knowledge = await read("data/match-knowledge.json", { stats: {}, sport_history: {} });
+const basketballHistory = knowledge.sport_history?.basketball || { teams: {}, results: {} };
 const now = new Date();
 const nowIso = now.toISOString();
 const ageHours = value => {
@@ -144,6 +146,9 @@ const report = {
       external_cricket_matches: Array.isArray(archiveIntelligence.external_cricket_matches) ? archiveIntelligence.external_cricket_matches.length : 0,
       external_player_statistics_rows: Number(archiveIntelligence.external_player_statistics?.rows || 0),
       external_reference_records: Number(archiveStudy.external_reference_catalogue?.team_result_records || 0),
+      basketball_historical_results: Object.keys(basketballHistory.results || {}).length,
+      basketball_teams_profiled: Object.keys(basketballHistory.teams || {}).length,
+      basketball_analyses_available: matches.filter(match => match.sport === "basketball" && match.basketball_analysis?.status === "available").length,
       archive_intelligence_generated_at: archiveIntelligence.generated_at || null
     },
     teams_profiled: Object.keys(archiveResearch.teams || {}).length,
