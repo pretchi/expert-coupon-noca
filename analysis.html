@@ -6,28 +6,51 @@
 @media(max-width:700px){.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}.tile{padding:9px;border-radius:12px}.site-nav{grid-template-columns:repeat(2,minmax(0,1fr))}.tile-bottom{display:block}.tile-teams{font-size:13px}}
 </style>
 <style id="professional-modal-system">
-/* Fenêtres professionnelles — Expert Coupon */
-dialog#modal{width:min(920px,calc(100vw - 36px));max-width:920px;max-height:min(88dvh,900px);margin:auto;padding:0;overflow:auto;overscroll-behavior:contain;border:1px solid #31577e;border-radius:22px;background:linear-gradient(155deg,#102844 0%,#09172a 58%,#071222 100%);color:#f3f7ff;box-shadow:0 32px 100px #000b,0 0 0 1px #ffffff08;scrollbar-width:thin;scrollbar-color:#31577e #081426}
-dialog#modal::backdrop{background:rgba(1,7,17,.82);backdrop-filter:blur(7px)}
-dialog#modal .close{position:sticky;top:12px;float:right;z-index:20;margin:12px 12px -42px 0;padding:9px 13px;border:1px solid #42678b;border-radius:11px;background:#0b1d33;color:#e8f2ff;font-size:12px;font-weight:800;box-shadow:0 6px 18px #0006}
-dialog#modal .analysishead{position:sticky;top:0;z-index:10;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:0;padding:20px 24px 13px;border-bottom:1px solid #294765;background:#0b1c31ed;backdrop-filter:blur(14px)}
-dialog#modal>h3,dialog#modal>#modalSub,dialog#modal>.detailgrid,dialog#modal>.predictionbox{margin-left:24px;margin-right:24px}
-dialog#modal>h3{margin-top:20px;margin-bottom:5px;font-size:clamp(21px,4vw,29px);letter-spacing:-.025em}
-dialog#modal>#modalSub{margin-top:0;line-height:1.5}
-dialog#modal .detailgrid{gap:10px}
-dialog#modal .detailgrid>div{border:1px solid #294766;border-radius:13px;background:linear-gradient(145deg,#102640,#0a192c);padding:13px}
-dialog#modal .detailgrid small{font-size:10px;letter-spacing:.07em;text-transform:uppercase;color:#9eb6d1}
-dialog#modal .predictionbox{margin-top:18px;margin-bottom:18px;padding:17px;border:1px solid #294766;border-radius:15px;background:linear-gradient(145deg,#0e2138,#09172a);box-shadow:0 8px 24px #0002}
-dialog#modal .predictionbox h4{display:flex;align-items:center;gap:9px;margin:0 0 12px;font-size:14px;font-weight:900;letter-spacing:.015em;color:#f4d27b}
-dialog#modal .predictionbox h4:before{content:"";width:3px;height:17px;border-radius:4px;background:#f4c64f}
-dialog#modal .analysisnote{border:1px solid #2b4a69;border-radius:12px;background:#08172a;line-height:1.6}
-dialog#modal .market,dialog#modal .sourcegroup,dialog#modal .prediction-panel{border-radius:12px}
-dialog#modal .sourcegroup{padding:12px;border:1px solid #294766;background:#0a1a2d}
-dialog#modal .predictionlinks a{border-radius:11px}
-dialog#modal.inline-details{width:100%;max-width:none;max-height:none;margin:14px 0;padding:14px;border-radius:15px;box-shadow:none;background:#0a1a2d}
-dialog#modal.inline-details .analysishead{position:static;margin:-14px -14px 14px;padding:14px;background:#0b1c31}
-@media(max-width:650px){dialog#modal{width:calc(100vw - 14px);max-height:91dvh;border-radius:18px}dialog#modal .close{top:8px;margin:8px 8px -40px 0;padding:8px 10px}dialog#modal .analysishead{padding:16px 14px 12px}dialog#modal>h3,dialog#modal>#modalSub,dialog#modal>.detailgrid,dialog#modal>.predictionbox{margin-left:13px;margin-right:13px}dialog#modal>h3{margin-top:16px}dialog#modal .predictionbox{padding:13px;margin-top:12px;margin-bottom:12px}dialog#modal .detailgrid{grid-template-columns:1fr 1fr;gap:7px}dialog#modal .detailgrid>div{padding:10px}}
-@media(prefers-reduced-motion:no-preference){dialog#modal[open]:not(.inline-details){animation:ecModalIn .2s ease-out}@keyframes ecModalIn{from{opacity:0;transform:translateY(14px) scale(.985)}to{opacity:1;transform:translateY(0) scale(1)}}}
+/* Fenêtre de détail — cohérence avec les panneaux de la page Analyses */
+dialog.dialog#detail{
+ width:min(720px,calc(100vw - 24px));max-width:720px;max-height:88dvh;margin:auto;
+ overflow:auto;overscroll-behavior:contain;padding:18px;
+ color:var(--text);background:linear-gradient(145deg,#122941,#0b1a2d);
+ border:1px solid var(--line);border-radius:18px;box-shadow:0 24px 76px #0009;
+ scrollbar-width:thin
+}
+dialog.dialog#detail::backdrop{background:#020711d9;backdrop-filter:blur(4px)}
+dialog.dialog#detail>#close{
+ position:sticky;top:0;float:right;z-index:5;margin:-7px -7px 8px 10px;
+ padding:8px 11px;border:1px solid #315579;border-radius:9px;
+ background:#173b5d;color:#fff;font-size:12px;font-weight:800
+}
+dialog.dialog#detail #detailContent{clear:both;min-width:0}
+dialog.dialog#detail #detailContent h1,
+dialog.dialog#detail #detailContent h2,
+dialog.dialog#detail #detailContent h3{color:var(--text);letter-spacing:-.02em}
+dialog.dialog#detail #detailContent h2{font-size:19px;margin:4px 0 12px}
+dialog.dialog#detail #detailContent h3{font-size:14px;margin:16px 0 8px}
+dialog.dialog#detail #detailContent section,
+dialog.dialog#detail #detailContent .tile,
+dialog.dialog#detail #detailContent .card{
+ min-width:0;margin:10px 0;padding:12px;border:1px solid var(--line);
+ border-radius:13px;background:linear-gradient(145deg,#122941,#0c1d31)
+}
+dialog.dialog#detail #detailContent small,
+dialog.dialog#detail #detailContent .muted{color:var(--muted)}
+dialog.dialog#detail #detailContent a{color:#8fc5ff;overflow-wrap:anywhere}
+dialog.dialog#detail #detailContent strong{color:#edf5ff}
+dialog.dialog#detail #detailContent table{width:100%;border-collapse:collapse}
+dialog.dialog#detail #detailContent th,
+dialog.dialog#detail #detailContent td{padding:8px 6px;border-bottom:1px solid var(--line);text-align:left}
+@media(max-width:600px){
+ dialog.dialog#detail{width:calc(100vw - 14px);max-height:91dvh;padding:13px;border-radius:16px}
+ dialog.dialog#detail>#close{margin:-4px -4px 7px 8px}
+ dialog.dialog#detail #detailContent section,
+ dialog.dialog#detail #detailContent .tile,
+ dialog.dialog#detail #detailContent .card{padding:10px;margin:8px 0}
+ dialog.dialog#detail #detailContent table{font-size:12px}
+}
+@media(prefers-reduced-motion:no-preference){
+ dialog.dialog#detail[open]{animation:ecAnalysisModalIn .16s ease-out}
+ @keyframes ecAnalysisModalIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+}
 </style>
 </head><body><main class="wrap"><header class="top"><b>EXPERT COUPON · DOSSIERS ANALYTIQUES</b></header><nav class="site-nav" aria-label="Navigation principale"><a href="./index.html">⌂ Accueil</a><a href="./calendar.html">▦ À venir</a><a href="./live.html">● En direct</a><a href="./analysis.html">▥ Analyses</a><a href="./status.html">◉ Pilotage</a><a href="./local-ai.html">✦ IA locale</a></nav>
 <section class="hero"><small>RUBRIQUE INDÉPENDANTE</small><h1>Analyses vérifiées</h1><p class="muted">Cette page ne montre que les rencontres pour lesquelles un calcul ou une analyse réellement disponible a été publié. Une fiche s’ouvre au toucher. Les informations absentes restent absentes : aucune statistique n’est complétée artificiellement.</p><p class="muted" id="state">Chargement des analyses et simulations…</p></section>
