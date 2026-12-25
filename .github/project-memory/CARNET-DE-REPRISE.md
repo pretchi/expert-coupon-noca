@@ -401,3 +401,18 @@ L'audit du dépôt a montré que plusieurs anciennes notes mentionnaient des scr
 - Le workflow Pages copie seulement les six pages utilisateur et les données strictement nécessaires à l'affichage ; il ne copie pas les fichiers détaillés d'archives ni les index internes.
 - Le dépôt GitHub reste public, donc l'interface est interne mais les fichiers commités peuvent être consultés directement sur GitHub.
 - **À confirmer après le run en cours :** `archive_research_used: true`, un nombre positif de scores archivés confirmés et des rencontres dont l'échantillon historique contient effectivement des résultats archivés.
+
+
+### Session complémentaire — mémoire interne et validation automatique (25 décembre 2026)
+
+- **Demande confirmée :** Banque de données et Archives restent des ressources internes ; l'agent doit étudier l'historique pour que les agents et le simulateur puissent le réutiliser ultérieurement.
+- **État constaté :** la navigation publique contient six rubriques et n'expose pas Banque de données ni Archives. Le Pilotage contient un panneau interne de suivi de la mémoire historique.
+- **Pipeline vérifié dans le workflow :** archivage → `archive-research-agent.mjs` → `archive-study-agent.mjs` → `build-knowledge-base.mjs` → `validate-archive-memory.mjs` → `simulate-matches.mjs`.
+- **Mémoire produite :** `data/archive-research.json` conserve les profils d'équipes, résultats sourcés, confrontations et index de récupération ; `data/archive-study.json` et `data/archive-intelligence.json` conservent l'audit et l'index préparé ; `data/match-knowledge.json` reçoit les résultats réutilisables.
+- **Contrôles renforcés :** seuls les statuts terminés explicites avec score structuré, URL de source et horodatage sont réutilisables. Les résultats des autres sports conservent leurs unités de score et ne sont pas présentés comme des buts de football.
+- **Correctifs de code :** correction de la déclaration dupliquée dans le constructeur de mémoire et des expressions régulières de preuve de source dans le simulateur ; le validateur contrôle maintenant les liens entre archive, rapport de recherche, index, base centrale et simulateur.
+- **Tests réellement exécutés :** compilation syntaxique réussie des cinq scripts concernés (`archive-research-agent.mjs`, `archive-study-agent.mjs`, `validate-archive-memory.mjs`, `build-knowledge-base.mjs`, `simulate-matches.mjs`). La validation de données complète attend le prochain workflow.
+- **Publication des rapports :** le workflow ajoute les trois fichiers d'étude à Git pour conserver la mémoire entre les cycles.
+- **État des Actions au moment de la note :** workflow de coordination en attente ; aucune réussite complète du nouveau cycle ni preuve de consommation par le simulateur encore revendiquée.
+- **Confidentialité :** « interne » signifie non exposé dans la navigation et utilisé par le moteur ; le dépôt GitHub demeure public. Pour rendre les fichiers réellement privés, il faudra une migration vers un dépôt privé ou un stockage authentifié.
+- **Prochaine action exacte :** laisser terminer le workflow, lire les logs de l'étape `validate-archive-memory.mjs`, puis vérifier `archive_research_used` et les résultats effectivement retenus dans `data/simulation-lab.json`.
