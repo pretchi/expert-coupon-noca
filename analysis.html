@@ -61,10 +61,43 @@ async function load(){
    const eventDataNames={shots:'Tirs',shots_on_target:'Tirs cadrés',corners:'Corners',yellow_cards:'Cartons jaunes',red_cards:'Cartons rouges',fouls:'Fautes',throw_ins:'Touches',offsides:'Hors-jeu',goalkeeper_saves:'Arrêts des gardiens',player_props:'Statistiques individuelles'};
    const playerStatNames={totalShots:'Tirs',shotsOnTarget:'Tirs cadrés',totalGoals:'Buts',assists:'Passes décisives',accuratePasses:'Passes réussies',totalPasses:'Passes',saves:'Arrêts',defensiveInterventions:'Interventions défensives',effectiveTackles:'Tacles réussis',goalsConceded:'Buts encaissés',shotsOnGoalAgainst:'Tirs cadrés subis',expectedGoals:'Buts attendus (xG)',expectedGoalsConceded:'xG concédés',bigChanceCreated:'Grosses occasions créées',duelsWon:'Duels gagnés'};
    const pendingEventData=row.kind==='basketball'?[]:(sd.coverage?.markets_waiting_for_event_data||[]).map(k=>eventDataNames[k]||k);
-   const eventRows=row.kind==='basketball'?[...(p.home?.recent_results||[]),...(p.away?.recent_results||[]) ]:(m.recent_results||[]).flatMap(section=>(section.results||[]).map(item=>({...item,team:section.team})));
+   const eventRows=row.kind==='basketball'?[...(p.home?.recent_results||[]).map(item=>({...item,team:m.home})),...(p.away?.recent_results||[]).map(item=>({...item,team:m.away}))]:(m.recent_results||[]).flatMap(section=>(section.results||[]).map(item=>({...item,team:section.team})));
    const eventSamples=eventRows.filter(item=>item.event_statistics&&Array.isArray(item.event_statistics.statistics)).slice(0,20);
    const eventDetails=eventSamples.map(item=>{const es=item.event_statistics;const stats=(es.statistics||[]).map(stat=>'<span><b>'+esc(stat.label||stat.name)+'</b> : '+esc(stat.display_value??stat.value??'—')+'</span>').join(' · ');const players=(es.player_statistics||[]).map(player=>'<p><b>'+esc(player.name)+'</b> · '+esc(player.category||'Statistiques')+' · '+(player.statistics||[]).map(stat=>esc(playerStatNames[stat.name]||stat.name)+' : '+esc(stat.display_value??stat.value??'—')).join(' · ')+'</p>').join('');return '<details class="detail"><summary><b>'+esc(es.team||item.team||'Équipe')+' · '+esc(date(item.date))+'</b><small> · '+esc(item.opponent||'Adversaire non communiqué')+' · '+(es.statistics||[]).length+' statistiques équipe · '+(es.player_statistics||[]).length+' lignes joueur</small></summary><p class="muted">Rencontre historique · ESPN · '+esc(item.opponent||'Adversaire non communiqué')+'</p><p>'+stats+'</p>'+(players?'<h4>Statistiques individuelles</h4>'+players:'<p class="muted">Aucune statistique individuelle publiée pour cette rencontre.</p>')+(es.source_url?'<p class="source"><a href="'+esc(es.source_url)+'" target="_blank" rel="noopener noreferrer">Consulter la feuille statistique ESPN</a></p>':'')+'</details>';}).join('');
-   const eventDataHtml=eventDetails?eventDetails+'<p class="muted">Ces chiffres proviennent des dernières rencontres terminées des équipes. Ils décrivent leur historique et ne sont pas des statistiques annoncées pour le match à venir. Les blessures, rotations et compositions restent séparées tant qu’elles ne sont pas confirmées.</p>':(row.kind==='basketball'?'<p>Pas encore de statistiques détaillées attachées aux derniers matchs de ces équipes. Les blessures, rotations, rythme de jeu et temps de repos ne sont pas estimés.</p>':(pendingEventData.length?'<p>Le flux vérifié ne permet pas encore d’intégrer : '+pendingEventData.map(esc).join(' · ')+'. Aucun chiffre n’est inventé.</p>':'<p>Les données événementielles disponibles sont présentées uniquement lorsqu’elles sont confirmées par une source.</p>'));
+   const normalizeTeam=value=>String(value||'').normalize('NFD').replace(/[\\u0300-\\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,' ').trim();
+   const metricDefs=row.kind==='basketball'?[
+    ['Points marqués / match',null,'points_for'],['Points encaissés / match',null,'points_against'],
+    ['Adresse générale (%)',['fieldGoalPct'],'percent'],['Adresse à 3 points (%)',['threePointFieldGoalPct'],'percent'],['Lancers francs (%)',['freeThrowPct'],'percent'],
+    ['Rebonds totaux',['totalRebounds']],['Rebonds offensifs',['offensiveRebounds']],['Rebonds défensifs',['defensiveRebounds']],
+    ['Passes décisives',['assists']],['Balles volées',['steals']],['Contres',['blocks']],['Pertes de balle',['turnovers','totalTurnovers']],['Fautes',['fouls']],
+    ['Points dans la raquette',['pointsInPaint']],['Points en contre-attaque',['fastBreakPoints']],['1er quart-temps',['quarter1Points']],['2e quart-temps',['quarter2Points']],['3e quart-temps',['quarter3Points']],['4e quart-temps',['quarter4Points']]
+   ]:[
+    ['Buts marqués / match',null,'goals_for'],['Buts encaissés / match',null,'goals_against'],
+    ['Tirs totaux',['totalShots']],['Tirs cadrés',['shotsOnTarget']],['Corners',['wonCorners']],['Fautes',['foulsCommitted']],['Cartons jaunes',['yellowCards']],['Cartons rouges',['redCards']],
+    ['Possession (%)',['possessionPct'],'percent'],['Passes réussies',['accuratePasses']],['Passes tentées',['totalPasses']],['Précision des passes (%)',['passPct'],'ratio'],['Centres',['totalCrosses']],['Tacles',['totalTackles']],
+    ['Interceptions',['interceptions']],['Dégagements',['totalClearance']],['Arrêts',['saves']],['Hors-jeu',['offsides']],['Buts en 1re mi-temps',['firstHalfGoals']],['Buts en 2e mi-temps',['secondHalfGoals']]
+   ];
+   const averageEventMetric=(teamName,definition)=>{
+    const [label,aliases,resultKey,format]=definition;
+    const teamRows=eventRows.filter(item=>normalizeTeam(item.team||item.event_statistics?.team)===normalizeTeam(teamName));
+    const values=[];
+    for(const item of teamRows){
+     if(resultKey){const raw=item[resultKey];if(raw!==null&&raw!==undefined&&raw!==''&&Number.isFinite(Number(raw)))values.push(Number(raw));continue;}
+     const found=(item.event_statistics?.statistics||[]).find(stat=>(aliases||[]).some(alias=>normalizeTeam(stat.name)===normalizeTeam(alias)||normalizeTeam(stat.label)===normalizeTeam(alias)));
+     if(!found)continue;
+     const raw=found.value??found.display_value??found.displayValue;
+     if(raw!==null&&raw!==undefined&&raw!==''&&Number.isFinite(Number(String(raw).replace('%',''))))values.push(Number(String(raw).replace('%','')));
+    }
+    if(!values.length)return null;
+    let average=values.reduce((sum,value)=>sum+value,0)/values.length;
+    if(format==='ratio'&&average>0&&average<=1)average*=100;
+    return {label,value:Number(average.toFixed(1)),sample:values.length};
+   };
+   const eventSummaryHtml=eventRows.some(item=>item.event_statistics)?'<section class="detail"><h3>Moyennes des statistiques récentes</h3><p class="muted">Calculées uniquement à partir des feuilles ESPN disponibles. Chaque moyenne indique son propre échantillon.</p>'+[m.home,m.away].map(teamName=>{
+    const values=metricDefs.map(def=>averageEventMetric(teamName,def)).filter(Boolean);
+    return '<p><b>'+esc(teamName)+'</b></p>'+(values.length?'<p>'+values.map(x=>esc(x.label)+' : <b>'+esc(x.value)+(x.label.includes('(%)')?'%':'')+'</b> <small>('+x.sample+' matchs)</small>').join(' · ')+'</p>':'<p class="muted">Pas encore de moyenne détaillée vérifiée.</p>');
+   }).join('')+'</section>':'';
+   const eventDataHtml=eventSummaryHtml+(eventDetails?eventDetails+'<p class="muted">Ces chiffres proviennent des dernières rencontres terminées des équipes. Ils décrivent leur historique et ne sont pas des statistiques annoncées pour le match à venir. Les blessures, rotations et compositions restent séparées tant qu’elles ne sont pas confirmées.</p>':(row.kind==='basketball'?'<p>Pas encore de statistiques détaillées attachées aux derniers matchs de ces équipes. Les blessures, rotations, rythme de jeu et temps de repos ne sont pas estimés.</p>':(pendingEventData.length?'<p>Le flux vérifié ne permet pas encore d’intégrer : '+pendingEventData.map(esc).join(' · ')+'. Aucun chiffre n’est inventé.</p>':'<p>Les données événementielles disponibles sont présentées uniquement lorsqu’elles sont confirmées par une source.</p>')));
    const archiveText=row.kind==='basketball'?'Archive de clubs utilisée : non. Échantillon ESPN : '+(p.sample?.home??0)+' résultats pour '+esc(m.home)+' et '+(p.sample?.away??0)+' pour '+esc(m.away)+'.': 'Historique vérifié utilisé : '+(e.home_confirmed_archive_sample??0)+' résultat(s) pour '+esc(m.home)+' et '+(e.away_confirmed_archive_sample??0)+' pour '+esc(m.away)+'.';
    const inputText=Array.isArray(p.independence?.inputs)?p.independence.inputs.join(' · '):'Non communiqué';
    const limits=Array.isArray(p.limitations)?'<ul>'+p.limitations.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul>':'<p class="muted">Les statistiques absentes ne sont pas estimées.</p>';
