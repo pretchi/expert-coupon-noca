@@ -58,5 +58,6 @@ jobs:
         run: node scripts/validate-data.mjs
       - name: Validate generated calendar and agent coordination
         run: |
-          node -e "const c=require('./data/calendar.json'); if(!Array.isArray(c.days)||c.scheduled_matches+c.unscheduled_count!==c.total_matches) process.exit(1); console.log('Calendar:',c.total_matches,'fixtures across',c.days.length,'days')"
+          node scripts/calendar-organizer.mjs
+          node -e "const c=require('./data/calendar.json'); const rows=(c.days||[]).flatMap(d=>d.matches||[]); if(!Array.isArray(c.days)||c.scheduled_matches+c.unscheduled_count!==c.total_matches||rows.some(m=>!m.date||!m.id)) process.exit(1); console.log('Calendar:',c.total_matches,'fixtures across',c.days.length,'days with ISO dates')"
           node -e "const b=require('./data/agent-board.json'); const o=require('./data/brain-orders.json'); const s=require('./data/system-status.json'); if(!Array.isArray(b.messages)||!Array.isArray(b.agents)||!b.coordinator||!Array.isArray(o.orders)||!b.brain_director||s.schema_version!==1||!Array.isArray(s.issues)) process.exit(1); console.log('Coordination:',b.agents.length,'agents,',o.orders.length,'orders,',s.issues.length,'issues')"
