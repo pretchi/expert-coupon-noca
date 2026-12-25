@@ -1,29 +1,32 @@
 {
   "schema_version": 1,
-  "audited_at": "2026-12-25T20:06:04.260Z",
+  "audited_at": "2026-12-25T20:08:14.815Z",
   "purpose": "One-sample internal validation only; no odds, no prediction inputs, no public publication.",
   "provider": "ESPN public event summary",
   "status": "sample_received_with_statistics",
   "requests_made": 1,
   "sample": {
     "sport": "football",
-    "slug": "bel.1",
-    "event_id": "401878927",
-    "match_id": "espn-401878898",
-    "upcoming_match": "Standard Liege - Union St.-Gilloise",
-    "historical_team": "Standard Liege",
-    "historical_opponent": "Club Brugge",
-    "historical_competition": "Belgian Pro League",
-    "historical_date": "2026-11-29T17:30:00.000Z",
-    "source_url": "https://site.api.espn.com/apis/site/v2/sports/soccer/bel.1/summary?event=401878927"
+    "slug": "por.1",
+    "event_id": "401885392",
+    "match_id": "espn-401885355",
+    "upcoming_match": "Gil Vicente - Arouca",
+    "historical_team": "Arouca",
+    "historical_opponent": "Rio Ave",
+    "historical_competition": "Portuguese Primeira Liga",
+    "historical_date": "2026-11-28T15:30:00.000Z",
+    "source_url": "https://site.api.espn.com/apis/site/v2/sports/soccer/por.1/summary?event=401885392"
   },
   "available_team_statistics": [
+    "accurateCrosses",
+    "accurateLongBalls",
     "accuratePasses",
     "blockedShots",
     "crossPct",
     "effectiveClearance",
     "effectiveTackles",
     "foulsCommitted",
+    "interceptions",
     "longballPct",
     "offsides",
     "passPct",
@@ -36,6 +39,8 @@
     "shotsOnTarget",
     "tacklePct",
     "totalClearance",
+    "totalCrosses",
+    "totalLongBalls",
     "totalPasses",
     "totalShots",
     "totalTackles",
@@ -44,7 +49,9 @@
   ],
   "available_player_statistics": [
     "accuratePasses",
+    "bigChanceCreated",
     "defensiveInterventions",
+    "duelsWon",
     "effectiveTackles",
     "goalsConceded",
     "saves",
@@ -60,7 +67,7 @@
   "leader_player_count": 8,
   "leader_group_shapes": [
     {
-      "team": "Standard Liege",
+      "team": "Arouca",
       "categories": [
         {
           "name": "Total Shots",
@@ -81,7 +88,7 @@
       ]
     },
     {
-      "team": "Club Brugge",
+      "team": "Rio Ave",
       "categories": [
         {
           "name": "Total Shots",
