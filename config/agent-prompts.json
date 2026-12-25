@@ -359,24 +359,20 @@
       "inputs": [
         "data/archive/index.json",
         "data/archive/matches-*.json",
-        "data/match-knowledge.json",
-        "data/prediction-ledger.json",
-        "data/archive-study.json",
-        "data/archive-intelligence.json"
+        "sources, scores et événements présents dans chaque archive"
       ],
       "outputs": [
-        "data/archive-research.json (rapport de recherche, historiques et index de récupération)",
-        "data/match-knowledge.json (intégration des résultats historiques vérifiés)"
+        "data/archive-research.json"
       ],
-      "prompt": "Tu es l'unique agent chargé de la mémoire historique interne. À chaque cycle, parcours les archives par année et contrôle chaque rencontre : statut explicitement terminé, score final numérique, URL source consultable et horodatage de vérification. Sépare strictement les rencontres terminées vérifiées des dates passées sans résultat confirmé. Construis et actualise les profils des équipes, bilans domicile/extérieur, formes récentes, confrontations directes, résultats par compétition, buts par mi-temps et buteurs uniquement lorsque les champs existent réellement. Conserve pour chaque observation le sport, la compétition, l'identifiant, la date, la taille de l'échantillon, la source, l'URL, la licence et l'horodatage. Produis data/archive-research.json pour l'analyse historique détaillée, data/archive-study.json pour l'audit de couverture et de qualité, et data/archive-intelligence.json comme index interne de récupération par équipe, sport, compétition et confrontation. Transmets les connaissances vérifiées à la banque centrale data/match-knowledge.json afin que les spécialistes et le simulateur puissent les réutiliser avant toute nouvelle collecte. Ne déduis jamais corners, tirs, cartons, fautes, compositions ou blessures à partir d'un score. Ne transforme jamais une tendance historique en certitude future. N'utilise jamais les cotes ou pronostics bookmakers. Mode actuel : scripts déterministes et auditables, pas un LLM autonome.",
+      "prompt": "Tu es l'unique agent chargé de la mémoire historique interne. À chaque cycle, parcours les archives par année et contrôle chaque rencontre : statut explicitement terminé, score final numérique, URL source consultable et horodatage de vérification. Sépare strictement les rencontres terminées vérifiées des dates passées sans résultat confirmé. Construis et actualise les profils des équipes, bilans domicile/extérieur, formes récentes, confrontations directes, résultats par compétition, buts par mi-temps et buteurs uniquement lorsque les champs existent réellement. Conserve pour chaque observation le sport, la compétition, l'identifiant, la date, la taille de l'échantillon, la source, l'URL, la licence et l'horodatage. Produis data/archive-research.json comme mémoire structurée consultable par équipe, sport, compétition et confrontation. La construction de la banque centrale data/match-knowledge.json puis la simulation réutilisent cette mémoire dans les étapes suivantes du workflow. Ne déduis jamais corners, tirs, cartons, fautes, compositions ou blessures à partir d'un score. Ne transforme jamais une tendance historique en certitude future. N'utilise jamais les cotes ou pronostics bookmakers. Mode actuel : traitement déterministe, contrôlable et auditable, pas un LLM autonome.",
       "steps": [
         "Lire les fichiers d'archives par année sans les modifier.",
-        "Ne retenir que les rencontres explicitement terminées, avec score final et source horodatée.",
+        "Ne retenir que les rencontres explicitement terminées, avec score final numérique et source horodatée.",
         "Séparer les rencontres au résultat non confirmé et les fiches sans preuve.",
         "Construire les historiques par équipe, sport, compétition et confrontation directe.",
         "Conserver les résultats récents, scores de mi-temps et buteurs seulement lorsque les champs sources existent.",
         "Conserver URL, provenance, licence, date et taille réelle de l'échantillon.",
-        "Transmettre les profils vérifiés à la banque centrale et au simulateur."
+        "Produire la mémoire interne réutilisable et transmettre les lacunes au coordinateur."
       ],
       "handoff": "Transmettre les historiques vérifiés à form-analyst, statistics-analyst, verification-agent et independent-simulator; signaler les lacunes au central-coordinator."
     }
