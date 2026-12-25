@@ -1046,13 +1046,12 @@ function renderEventStatistics(m){
   return '<div class="analysis-evidence-item"><strong>'+esc(name)+'</strong><small>'+esc(team)+' · '+esc(fields)+'</small></div>';
  }).join('')+'</div>':'<p class="analysis-source-note"><strong>Joueurs, buteurs possibles, passeurs et statistiques individuelles :</strong> données indisponibles pour cette rencontre. Aucun joueur ni buteur potentiel ne sera inventé.</p>';
  const source=roots.map(root=>root.source||root.provider).find(Boolean)||m.event_statistics?.source||m.statistics?.source||null;
- const playerNote=$('playerStatsNote');if(playerNote)playerNote.textContent=playerRows.length?'Les données individuelles vérifiées sont détaillées ci-dessus.':'Aucune donnée individuelle vérifiée reçue : aucun buteur ou passeur potentiel ne sera inventé.';
  const sourceUrl=roots.map(root=>root.source_url||root.url).find(url=>typeof url==='string'&&(url.startsWith('https://')||url.startsWith('http://')))||m.event_statistics?.source_url||m.statistics?.source_url||null;
  const sourceLink=sourceUrl?' · <a href="'+esc(sourceUrl)+'" target="_blank" rel="noopener noreferrer" style="color:var(--green)">Ouvrir la source statistique ↗</a>':'';
  const eventBlock='<div class="analysis-evidence-grid">'+cards+'</div>';
- box.innerHTML='<p class="hint"><strong>Statistiques événementielles vérifiées.</strong> Chaque indicateur reste distinct : une donnée absente est signalée comme indisponible, jamais remplacée par zéro. Les probabilités futures ne sont pas des statistiques historiques.</p>'+eventBlock+'<h4 style="margin:16px 0 8px">Données individuelles — joueurs, buteurs et passeurs</h4>'+players+'<p class="analysis-source-note">Source statistique : '+esc(source||'aucune source événementielle confirmée')+sourceLink+'. Les indicateurs non couverts attendent une source exploitable.</p>';
+ box.innerHTML='<p class="hint"><strong>Statistiques événementielles vérifiées.</strong> Chaque indicateur reste distinct : une donnée absente est signalée comme indisponible, jamais remplacée par zéro. Les probabilités futures ne sont pas des statistiques historiques.</p>'+eventBlock+'<p class="analysis-source-note">Source statistique : '+esc(source||'aucune source événementielle confirmée')+sourceLink+'. Les indicateurs non couverts attendent une source exploitable.</p>';
  const playerBox=$('playerStatsPanel');
- if(playerBox)playerBox.innerHTML=players.replaceAll('données indisponibles pour cette rencontre. Aucun joueur ni buteur potentiel ne sera inventé.','aucune donnée vérifiée disponible. Aucun joueur ni buteur potentiel ne sera inventé.');
+ if(playerBox)playerBox.innerHTML=players;
 }
 function loadTeamAnalysis(m){
  const box=$('liveAnalysis');
