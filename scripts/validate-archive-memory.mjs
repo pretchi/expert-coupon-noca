@@ -36,6 +36,17 @@ if (Number(coverage.explicitly_finished || 0) > Number(coverage.archive_records_
 if (Number(intelligence.quality?.verified_finished || 0) !== Number(coverage.verified_finished || 0)) {
   fail("retrieval index verified-result count differs from archive research");
 }
+const externalCatalogue = study.external_reference_catalogue || {};
+const intelligenceExternal = intelligence.external_reference_catalogue || {};
+if (!dateOk(externalCatalogue.generated_at)) fail("external historical reference catalogue has no valid retrieval timestamp");
+if (!Number.isFinite(Number(externalCatalogue.team_result_records)) || Number(externalCatalogue.team_result_records) < 0) {
+  fail("external historical team-result count is invalid");
+}
+if (!externalCatalogue.sports || typeof externalCatalogue.sports !== "object") fail("external multi-sport reference coverage is missing");
+if (intelligenceExternal.generated_at !== externalCatalogue.generated_at ||
+    Number(intelligenceExternal.team_result_records || 0) !== Number(externalCatalogue.team_result_records || 0)) {
+  fail("internal retrieval index does not contain the current external reference catalogue");
+}
 
 let usableTeamResults = 0;
 for (const [teamKey, team] of Object.entries(research.teams || {})) {
@@ -87,6 +98,9 @@ console.log("Internal archive memory validated:", JSON.stringify({
   usable_team_results: usableTeamResults,
   head_to_head_pairs: Object.keys(research.head_to_head || {}).length,
   retrieval_profiles: Object.keys(intelligence.teams || {}).length,
+  external_team_reference_records: Number(externalCatalogue.team_result_records || 0),
+  external_sports: Object.keys(externalCatalogue.sports || {}).length,
+  external_cricket_reference_matches: Number(externalCatalogue.cricket?.verified_reference_matches || 0),
   knowledge_teams: Object.keys(knowledge.teams || {}).length,
   knowledge_results: Object.keys(knowledge.results || {}).length
 }));
