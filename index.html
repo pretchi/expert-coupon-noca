@@ -1043,6 +1043,8 @@ function renderEventStatistics(m){
  const pick=(side,keys,apiKey)=>{
   for(const root of roots){
    if(Array.isArray(root))continue;
+   const detailed=read(root.detailed_match_statistics?.[side]?.averages,keys);
+   if(detailed!==null)return detailed;
    const sideKey=sides[side].slice(1).find(k=>root[k]&&typeof root[k]==='object');
    if(sideKey){const v=read(root[sideKey],keys);if(v!==null)return v;}
    const v=read(root,keys.map(k=>k+'_'+side).concat(keys.map(k=>side+'_'+k)));
@@ -1067,7 +1069,11 @@ function renderEventStatistics(m){
   ['Interceptions',['steals'],'steals'],['Contres',['blocks'],'blocks'],['Pertes de balle',['turnovers'],'turnovers'],
   ['Adresse tirs (%)',['field_goal_pct'],'field_goal_pct'],['Adresse à 3 points (%)',['three_point_field_goal_pct'],'three_point_field_goal_pct'],
   ['Adresse lancers francs (%)',['free_throw_pct'],'free_throw_pct'],['Points dans la raquette',['points_in_paint'],'points_in_paint'],
-  ['Points en contre-attaque',['fast_break_points'],'fast_break_points']
+  ['Points en contre-attaque',['fast_break_points'],'fast_break_points'],
+  ['Passes réussies',['completed_passes'],'completed_passes'],['Passes totales',['total_passes'],'total_passes'],
+  ['Précision des passes (%)',['pass_accuracy'],'pass_accuracy'],['Tacles',['tackles'],'tackles'],
+  ['Interceptions football',['interceptions'],'interceptions'],['Dégagements',['clearances'],'clearances'],
+  ['Centres',['crosses'],'crosses']
  ];
  const cards=metrics.map(([label,keys,apiKey])=>{
   const h=pick('home',keys,apiKey),a=pick('away',keys,apiKey),suffix=label==='Possession'?'%':'';
