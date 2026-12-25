@@ -39,8 +39,13 @@ if (status.disabled_until_manual_review) {
   console.log("Groq circuit breaker is open; manual review required. No request sent.");
   process.exit(0);
 }
-if (status.last_attempt_date === day) {
-  console.log("Groq skipped: one-request-per-day limit already reached.");
+const lastAttempt = status.last_attempt_date ? Date.parse(status.last_attempt_date + "T00:00:00Z") : 0;
+const daysSinceAttempt = lastAttempt ? Math.floor((Date.parse(day + "T00:00:00Z") - lastAttempt) / 86400000) : Infinity;
+if (daysSinceAttempt < 7) {
+  status.state = "cooldown";
+  status.note = `Quota protection: prochain contrôle autorisé dans ${7 - daysSinceAttempt} jour(s).`;
+  await saveStatus();
+  console.log("Groq skipped: weekly cooldown protects the free quota.");
   process.exit(0);
 }
 
@@ -108,7 +113,8 @@ try {
     body: JSON.stringify({
       model: "openai/gpt-oss-20b",
       temperature: 0.1,
-      max_tokens: 160,
+      max_tokens: 120,
+      reasoning_effort: "low",
       stream: false,
       messages: [
         {
@@ -155,7 +161,7 @@ try {
   status.last_success_date = day;
   status.http_status = 200;
   status.disabled_until_manual_review = false;
-  status.note = "Une seule relecture secondaire effectuée; limite d'une requête par jour.";
+  status.note = "Une seule relecture secondaire effectuée; limite d'une requête tous les 7 jours.";
   await saveStatus();
   console.log("Groq secondary review completed (one fixture, one request maximum today).");
 } catch (error) {
