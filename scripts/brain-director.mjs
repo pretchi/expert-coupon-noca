@@ -20,7 +20,12 @@ const freshHours = (value, maxHours) => {
   const stamp = Date.parse(value || "");
   return Number.isFinite(stamp) && now.getTime() - stamp >= -5 * 60_000 && now.getTime() - stamp <= maxHours * 3_600_000;
 };
-const matches = Array.isArray(matchesData.matches) ? matchesData.matches : [];
+const rawMatches = Array.isArray(matchesData.matches) ? matchesData.matches : [];
+// Les ordres du cerveau central ciblent le calendrier canonique dédoublonné,
+// jamais les lignes brutes de plusieurs fournisseurs.
+const matches = Array.isArray(calendar.days)
+  ? calendar.days.flatMap(day => Array.isArray(day.matches) ? day.matches : [])
+  : rawMatches;
 const priority = Array.isArray(board.priority_queue) ? board.priority_queue : [];
 const priorityIds = new Set(priority.map(item => String(item.match_id ?? item.id ?? "")));
 const upcoming = matches.filter(match => priorityIds.has(String(match.id)));
