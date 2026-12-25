@@ -11,6 +11,8 @@ on:
       - "scripts/coordinate-agents.mjs"
       - "scripts/brain-director.mjs"
       - "scripts/archive.mjs"
+      - "scripts/study-archive.mjs"
+      - "scripts/archive-study-agent.mjs"
       - "scripts/archive-research-agent.mjs"
       - "scripts/build-knowledge-base.mjs"
       - "config/agent-prompts.json"
@@ -78,7 +80,9 @@ jobs:
       - name: Archive finished fixtures and expire stale live labels
         run: node scripts/archive.mjs
       - name: Study verified archives and build reusable historical memory
-        run: node scripts/archive-research-agent.mjs
+        run: node scripts/study-archive.mjs
+      - name: Audit archive quality and prepare internal retrieval intelligence
+        run: node scripts/archive-study-agent.mjs
       - name: Build the reusable sports knowledge base
         run: node scripts/build-knowledge-base.mjs
       - name: Run independent sports-only match simulations using refreshed archive memory
