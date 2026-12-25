@@ -36,7 +36,10 @@ if (!key) {
     }
     const payload = await response.json().catch(() => ({}));
     if (!response.ok || (payload.errors && Object.keys(payload.errors).length)) {
-      report.notes.push(`${endpoint}: réponse fournisseur en erreur (HTTP ${response.status}).`);
+      const details = payload.errors && Object.keys(payload.errors).length
+        ? JSON.stringify(payload.errors).slice(0, 500)
+        : `HTTP ${response.status} sans détail fournisseur`;
+      report.notes.push(`${endpoint}: ${details}`);
       return null;
     }
     return payload;
