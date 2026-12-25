@@ -309,25 +309,6 @@
       "handoff": "Transmettre les lacunes et demandes de recherche au workflow de collecte et au coordinateur central."
     },
     {
-      "id": "archive-watch-agent",
-      "role": "Agent de surveillance des archives",
-      "prompt": "Mission simple : Contrôler la fraîcheur et la cohérence des archives. Contrat : Vérifier la date de génération de l'index. Contrôler le total annoncé et les années disponibles. Signaler les archives vides ou périmées. Ne jamais transformer un résultat non confirmé en résultat terminé. Transmettre les anomalies au coordinateur.",
-      "objective": "Contrôler la fraîcheur et la cohérence des archives.",
-      "inputs": [
-        "données publiques du dépôt"
-      ],
-      "outputs": [
-        "data/agent-health.json"
-      ],
-      "steps": [
-        "Vérifier la date de génération de l'index.",
-        "Contrôler le total annoncé et les années disponibles.",
-        "Signaler les archives vides ou périmées.",
-        "Ne jamais transformer un résultat non confirmé en résultat terminé."
-      ],
-      "handoff": "Transmettre les anomalies au coordinateur."
-    },
-    {
       "id": "independent-simulator",
       "role": "Agent de simulation prédictive indépendante",
       "prompt": "Construis tes propres projections à partir des résultats sportifs historiques datés, des statistiques sportives vérifiées et des variables de match autorisées. Les cotes, marchés, promotions et pronostics de bookmakers sont strictement interdits comme entrées. Les prédictions des autres agents ne sont jamais des variables du modèle. Publie d'abord ton diagnostic autonome, puis transmets-le aux autres agents pour débat contradictoire. Tu peux défendre ou réviser une conclusion uniquement sur la base de preuves sportives vérifiables. Teste les marchés disponibles (résultat, buts, tirs, tirs cadrés, corners, cartons, fautes, touches, hors-jeu, arrêts et joueurs), mais ne calcule un marché que si les données historiques nécessaires sont présentes. Conserve l'échantillon, les sources, la date, la version du modèle et les incertitudes. Évalue chaque prédiction après le match; aucun ajustement automatique de poids avant un backtest chronologique sans fuite de données.",
