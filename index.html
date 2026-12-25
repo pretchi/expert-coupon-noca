@@ -427,6 +427,7 @@ dialog#modal .dossier-brand strong{display:block;color:#111827;font-size:11px;le
 dialog#modal .dossier-brand small{display:block;margin-top:2px;color:#7b8794;font-size:10px}
 dialog#modal #analysisState{display:inline-flex;align-items:center;gap:6px;margin-left:4px;padding:6px 9px;border:1px solid #d8e8b6;border-radius:30px;background:#f4f9e9;color:#48651c;font-size:10px;font-weight:800}
 dialog#modal .close{flex:none;padding:8px 12px;border:1px solid #e1e6ec;border-radius:10px;background:#fff;color:#263241;font-size:12px;font-weight:800}
+.visually-hidden{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
 dialog#modal .match-hero{position:relative;overflow:hidden;padding:24px 25px 21px;background:radial-gradient(ellipse at 50% -20%,#315348 0%,transparent 48%),linear-gradient(120deg,#101d2b,#142d2c 70%,#1e382b);color:#fff}
 dialog#modal .match-hero:after{content:"";position:absolute;right:-65px;bottom:-150px;width:310px;height:310px;border:1px solid #d4f77b24;border-radius:50%;box-shadow:0 0 0 28px #d4f77b0b,0 0 0 58px #d4f77b08;pointer-events:none}
 dialog#modal .match-hero-top{position:relative;z-index:1;display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:22px}
@@ -576,7 +577,8 @@ dialog#modal.inline-details .dossier-nav{position:static}
   <button class="details close" id="close" type="button">✕ Fermer</button>
  </header>
  <section class="match-hero" aria-label="Affiche de la rencontre">
-  <div class="match-hero-top"><span id="matchSport">SPORT</span><span id="matchCompetition">Compétition</span></div>
+  <h2 id="modalTitle" class="visually-hidden">Analyse de la rencontre</h2>
+ <div class="match-hero-top"><span id="matchSport">SPORT</span><span id="matchCompetition">Compétition</span></div>
   <div class="match-versus">
    <div class="team-identity"><span class="team-badge" id="homeBadge">DOM</span><strong id="homeName">Équipe domicile</strong><small>DOMICILE</small></div>
    <div class="versus-center"><span>VS</span><strong id="matchKickoff">Coup d’envoi</strong></div>
@@ -1111,7 +1113,7 @@ function detail(m,inlineCard=null){
  $('matchCompetition').textContent=m.competition||'Compétition non communiquée';
  $('homeName').textContent=m.home||'Équipe domicile';
  $('awayName').textContent=m.away||'Équipe extérieure';
- const initials=name=>String(name||'?').trim().split(/\\s+/).filter(Boolean).slice(0,2).map(part=>part.slice(0,1)).join('').toUpperCase();
+ const initials=name=>String(name||'?').trim().split(/\s+/).filter(Boolean).slice(0,2).map(part=>part.slice(0,1)).join('').toUpperCase();
  $('homeBadge').textContent=initials(m.home);
  $('awayBadge').textContent=initials(m.away);
  $('matchKickoff').textContent=fmt(m.date);
