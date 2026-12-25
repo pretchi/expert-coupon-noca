@@ -541,8 +541,8 @@ dialog#modal:not(.inline-details)[open]{display:block}
 /* Positionnement explicite et stable sur navigateurs Android */
 html:has(dialog#modal[open]),body:has(dialog#modal[open]){overflow:hidden}
 dialog#modal:not(.inline-details){
- position:fixed!important;top:50%!important;left:50%!important;right:auto!important;bottom:auto!important;
- inset:auto!important;transform:translate(-50%,-50%)!important;
+ position:fixed!important;inset:50% auto auto 50%!important;
+ transform:translate(-50%,-50%)!important;
  width:min(960px,calc(100vw - 24px))!important;height:min(90dvh,900px)!important;
  max-width:calc(100vw - 24px)!important;max-height:90dvh!important;
  margin:0!important;padding:0!important;overflow-x:hidden!important;overflow-y:auto!important;
