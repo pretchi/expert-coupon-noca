@@ -11,8 +11,8 @@ const unscheduled = [];
 const trustSummary = { multi_source: 0, single_source: 0, no_source_evidence: 0 };
 
 function normalizeTeam(value) {
-  return String(value || "").normalize("NFD").replace(/[\\u0300-\\u036f]/g, "")
-    .toLowerCase().replace(/\\b(fc|cf|sc|afc|club)\\b/g, " ").replace(/[^a-z0-9]+/g, " ").trim();
+  return String(value || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "")
+    .toLowerCase().replace(/\b(fc|cf|sc|afc|club)\b/g, " ").replace(/[^a-z0-9]+/g, " ").trim();
 }
 
 // Fusionne les mêmes rencontres issues de plusieurs fournisseurs.
