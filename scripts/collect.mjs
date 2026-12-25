@@ -448,7 +448,22 @@ function canonicalTeam(name) {
 let previousMatches = [];
 try {
   const previous = JSON.parse(await fs.readFile("data/matches.json", "utf8"));
-  if (Array.isArray(previous.matches)) previousMatches = previous.matches;
+  if (Array.isArray(previous.matches)) {
+    // Active collection is intentionally limited to football and basketball.
+    // Keep other sports in their historical archives, but do not carry them
+    // forward forever in the active fixtures calendar.
+    previousMatches = previous.matches.filter(match => {
+      const sport = String(match?.sport || "").trim().toLowerCase();
+      if (allowedSports.has(sport)) return true;
+      skipped.push({
+        id: match?.id || null,
+        sport: sport || "unknown",
+        competition: match?.competition || null,
+        reason: "Sport hors périmètre actif (football/basketball) ; fiche écartée du calendrier actif, archives préservées."
+      });
+      return false;
+    });
+  }
 } catch {}
 // Central fixture manager: preserve provenance and merge records from independent
 // providers instead of letting the last collector silently overwrite earlier data.
