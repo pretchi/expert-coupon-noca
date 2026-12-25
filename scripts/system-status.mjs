@@ -125,6 +125,7 @@ const report = {
     execution_mode: archiveResearch.execution_mode || "not_run",
     coverage: {
       ...(archiveResearch.coverage || {}),
+      sport_coverage: archiveResearch.sport_coverage || {},
       teams_profiled: Object.keys(archiveResearch.teams || {}).length,
       head_to_head_pairs: Object.keys(archiveResearch.head_to_head || {}).length,
       competitions_indexed: Object.keys(archiveResearch.competitions || {}).length,
