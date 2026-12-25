@@ -41,6 +41,18 @@ for (const key of ["archive_records_read", "explicitly_finished", "verified_fini
 if (Number(coverage.archive_records_read || 0) > indexedTotal) fail("research read more records than the archive index contains");
 if (Number(coverage.verified_finished || 0) > Number(coverage.explicitly_finished || 0)) fail("verified results exceed explicitly finished matches");
 if (Number(coverage.explicitly_finished || 0) > Number(coverage.archive_records_read || 0)) fail("explicitly finished matches exceed records read");
+const sportRows = Object.entries(research.sport_coverage || {});
+const sportArchiveTotal = sportRows.reduce((sum, [, row]) => sum + Number(row.archived_records || 0), 0);
+const sportVerifiedTotal = sportRows.reduce((sum, [, row]) => sum + Number(row.verified_finished || 0), 0);
+if (!sportRows.length) fail("per-sport archive coverage is missing");
+if (sportArchiveTotal !== Number(index.total_archived || 0)) fail("per-sport archive totals do not match the archive index");
+if (sportVerifiedTotal !== Number(coverage.verified_finished || 0)) fail("per-sport verified totals do not match overall coverage");
+for (const [sport, row] of sportRows) {
+  if (Number(row.verified_finished || 0) > Number(row.explicitly_finished || 0) ||
+      Number(row.explicitly_finished || 0) > Number(row.archived_records || 0)) {
+    fail("invalid archive coverage order for sport " + sport);
+  }
+}
 if (!Array.isArray(research.retrieval_index)) fail("archive research retrieval index is missing");
 if (research.retrieval_index.length !== Number(coverage.archive_records_read || 0)) fail("retrieval index count differs from records read");
 
@@ -68,6 +80,7 @@ for (const [pairKey, pair] of Object.entries(research.head_to_head || {})) {
     }
   }
 }
+if (Object.keys(intelligence.sports || {}).length !== sportRows.length) fail("retrieval index sport coverage does not match archive research");
 if (!knowledge.archive_research || knowledge.archive_research.generated_at !== research.generated_at) {
   fail("central knowledge base did not import the current archive research");
 }
@@ -121,6 +134,7 @@ console.log("Internal archive memory validated:", JSON.stringify({
   rejected_unconfirmed: coverage.rejected_unconfirmed,
   rejected_without_source: coverage.rejected_without_source,
   rejected_without_score: coverage.rejected_without_score,
+  sports: Object.fromEntries(sportRows.map(([sport, row]) => [sport, { archived_records: row.archived_records, verified_finished: row.verified_finished, rejected_unconfirmed: row.rejected_unconfirmed, rejected_without_score: row.rejected_without_score }])),
   teams_profiled: Object.keys(research.teams || {}).length,
   usable_team_results: usableTeamResults,
   head_to_head_pairs: Object.keys(research.head_to_head || {}).length,
