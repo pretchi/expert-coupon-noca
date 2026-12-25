@@ -32,12 +32,23 @@ const nowIso = now.toISOString();
 const validHttpUrl = value => { try { const url = new URL(String(value || "")); return url.protocol === "http:" || url.protocol === "https:"; } catch { return false; } };
 const normalize = value => String(value || "").normalize("NFKD").toLowerCase()
   .replace(/[\u0300-\u036f]/g, "").replace(/[^a-z0-9]+/g, " ").trim();
-const archiveProfiles = new Map(Object.values(archiveMemoryTeams)
-  .filter(profile => profile.sport === "football" || (Array.isArray(profile.sports) && profile.sports.includes("football")))
-  .map(profile => [normalize(profile.name), profile]));
+const normalizeTeam = value => normalize(value)
+  .replace(/^(?:fc|afc|cf|sc|sv|fk|ac|as|cd|rc)\\s+/, "")
+  .replace(/\\s+(?:fc|f c|afc|cf|sc|sv|fk|ac|as|cd|rc)$/, "").trim();
+const archiveProfiles = new Map();
+for (const profile of Object.values(archiveMemoryTeams)
+  .filter(profile => profile.sport === "football" || (Array.isArray(profile.sports) && profile.sports.includes("football")))) {
+  const exact = normalize(profile.name), canonical = normalizeTeam(profile.name);
+  if (exact) archiveProfiles.set(exact, profile);
+  if (canonical && !archiveProfiles.has(canonical)) archiveProfiles.set(canonical, profile);
+}
 const archivedHeadToHead = archiveMemoryH2H;
-const archivePairKey = (home, away) => `football|${[normalize(home), normalize(away)].sort().join("|")}`;
-const hasArchivedHeadToHead = fixture => Boolean((archivedHeadToHead[archivePairKey(fixture.home, fixture.away)]?.matches || []).some(item => item.sport === "football"));
+const archivePairKey = (home, away) => `football|${[normalizeTeam(home), normalizeTeam(away)].sort().join("|")}`;
+const archivedHeadToHeadByCanonical = new Map(Object.values(archivedHeadToHead)
+  .map(pair => [archivePairKey(pair.teams?.[0], pair.teams?.[1]), pair]));
+const getArchiveProfile = team => archiveProfiles.get(normalize(team)) || archiveProfiles.get(normalizeTeam(team));
+const getArchivedHeadToHead = (home, away) => archivedHeadToHeadByCanonical.get(archivePairKey(home, away));
+const hasArchivedHeadToHead = fixture => Boolean((getArchivedHeadToHead(fixture.home, fixture.away)?.matches || []).some(item => item.sport === "football"));
 const validResult = item => item?.sport === "football" && item.goals_for !== null && item.goals_for !== undefined && item.goals_against !== null && item.goals_against !== undefined &&
   Number.isFinite(Date.parse(item?.date || "")) &&
   Number.isFinite(Number(item?.goals_for)) && Number.isFinite(Number(item?.goals_against)) &&
@@ -45,9 +56,9 @@ const validResult = item => item?.sport === "football" && item.goals_for !== nul
   typeof (item.source_url || item.url) === "string" && /^https?:\/\//i.test(item.source_url || item.url) &&
   Number.isFinite(Date.parse(item.verified_at || ""));
 const recentFor = (fixture, team, kickoff) => {
-  const section = (fixture.recent_results || []).find(row => normalize(row.team) === normalize(team));
+  const section = (fixture.recent_results || []).find(row => normalizeTeam(row.team) === normalizeTeam(team));
   const archived = (knowledge.teams?.[normalize(team)]?.last_results || []).filter(row => row.sport === "football");
-  const studied = (archiveProfiles.get(normalize(team))?.last_results || []).filter(row => row.sport === "football")
+  const studied = (getArchiveProfile(team)?.last_results || []).filter(row => row.sport === "football")
     .map(row => ({ ...row, team: row.team || team, event_id: row.event_id || row.match_id, dataset: "confirmed_archive" }));
   const combined = [...(section?.results || []), ...archived, ...studied];
   const unique = new Map();
@@ -141,7 +152,7 @@ for (const fixture of candidates) {
   const sourceUrls = [...new Set([...homeRows, ...awayRows].map(row => row.source_url || row.url))];
   const sample = Math.min(homeRows.length, awayRows.length);
   const sourceDomains = [...new Set(sourceUrls.map(url => { try { return new URL(url).hostname.toLowerCase().replace(/^www\./, ""); } catch { return null; } }).filter(Boolean))];
-  const archivedH2H = archivedHeadToHead[archivePairKey(fixture.home, fixture.away)];
+  const archivedH2H = getArchivedHeadToHead(fixture.home, fixture.away);
   const h2hMatches = (fixture.head_to_head?.matches?.length ? fixture.head_to_head.matches : archivedH2H?.matches || [])
     .filter(item => item.sport === "football" && Date.parse(item.date || "") < kickoff &&
       validHttpUrl(item.source_url) &&
