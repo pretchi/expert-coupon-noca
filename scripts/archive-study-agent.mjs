@@ -8,7 +8,7 @@ const readJson = async (path, fallback) => {
 };
 const finiteScore = value => {
   if (typeof value === "number") return Number.isSafeInteger(value) && value >= 0 ? value : null;
-  if (typeof value !== "string" || !/^\\d+$/.test(value.trim())) return null;
+  if (typeof value !== "string" || !/^\d+$/.test(value.trim())) return null;
   const parsed = Number(value.trim());
   return Number.isSafeInteger(parsed) ? parsed : null;
 };
@@ -22,12 +22,12 @@ const sourceUrl = match => [
   ...(Array.isArray(match.source_records) ? match.source_records.map(item => item?.source_url || item?.url) : [])
 ].find(validUrl) || null;
 const normalize = value => String(value || "").normalize("NFKD").toLowerCase()
-  .replace(/[\\u0300-\\u036f]/g, "").replace(/[^a-z0-9]+/g, " ").trim();
+  .replace(/[\u0300-\u036f]/g, "").replace(/[^a-z0-9]+/g, " ").trim();
 const archiveIndex = await readJson("data/archive/index.json", { years: [], total_archived: 0 });
 const years = Array.isArray(archiveIndex.years) ? archiveIndex.years : [];
 const archived = [];
 for (const year of years) {
-  if (!/^data\\/archive\\/matches-\\d{4}\\.json$/.test(String(year.file || ""))) continue;
+  if (!/^data\/archive\/matches-\d{4}\.json$/.test(String(year.file || ""))) continue;
   const payload = await readJson(year.file, null);
   if (Array.isArray(payload?.matches)) archived.push(...payload.matches);
 }
