@@ -581,3 +581,52 @@ Cette section prévaut sur les anciennes descriptions de l'agent d'archives si e
 - La chaîne active est : archivage → agent de recherche historique → banque centrale → simulateur → évaluation des résultats.
 - `scripts/archive-study-agent.mjs` est un ancien module d'audit secondaire et n'est pas requis dans le cycle actif actuel.
 - Les modules Banque de données et Archives restent internes au fonctionnement des agents ; aucune page dédiée ni fichier d'archive brut n'est copié dans l'artefact GitHub Pages.
+
+
+## 5.4 Décision du propriétaire — Banque de données et Archives en interne
+
+**Décision plus récente :** la Banque de données et les Archives ne sont plus des rubriques destinées à la navigation courante du public. Elles deviennent des espaces de stockage et de travail internes à la plateforme.
+
+### Navigation publique
+La navigation principale comporte six rubriques seulement :
+1. Accueil
+2. À venir
+3. En direct
+4. Analyses
+5. Pilotage
+6. IA locale
+
+Aucun lien de navigation vers `database.html` ou `archive.html` ne doit être ajouté. Ces pages ne sont pas nécessaires dans l'interface publique. Les fichiers de données internes restent gérés par les workflows et scripts du dépôt.
+
+### Stockage interne
+- Archives historiques : `data/archive/index.json` et `data/archive/matches-YYYY.json`.
+- Banque de connaissances sportives : `data/match-knowledge.json`.
+- Étude et index réutilisable des archives : `data/archive-research.json`.
+- Les données historiques, la provenance, les résultats confirmés et les profils ne doivent pas être exposés comme une rubrique publique.
+- Le workflow GitHub Pages doit publier uniquement les pages HTML publiques et les JSON strictement nécessaires au fonctionnement de l'interface. Il ne doit jamais copier `data/archive/`, `data/match-knowledge.json` ni `data/archive-research.json` dans le site public.
+
+### Agent permanent d'étude des archives
+Le script `scripts/archive-research-agent.mjs` est l'agent chargé d'étudier les archives à chaque cycle de coordination, après l'archivage et avant la construction de la base de connaissances et la simulation.
+
+Ses missions :
+1. Parcourir les archives par année et sport.
+2. Séparer les rencontres explicitement terminées des rencontres dont le résultat reste incertain.
+3. N'accepter dans la mémoire statistique que les résultats accompagnés d'un score exploitable et d'une preuve de source horodatée.
+4. Construire des historiques d'équipes, formes récentes, confrontations directes, compétitions, sources et buteurs lorsque les événements sont réellement disponibles.
+5. Produire un index interne consultable par le simulateur et les agents spécialisés.
+6. Signaler les volumes étudiés, les données acceptées et les motifs de rejet.
+7. Ne jamais transformer une donnée absente ou incertaine en fait.
+
+### Réutilisation future par le simulateur
+`scripts/simulate-matches.mjs` doit lire `data/archive-research.json` seulement si l'étude est suffisamment récente et contient des résultats confirmés. Il peut alors utiliser les historiques vérifiés des équipes et les confrontations antérieures au coup d'envoi. Les confrontations directes restent un contexte explicatif et ne doivent pas être injectées dans les probabilités si le modèle ne les utilise pas explicitement.
+
+### Confidentialité et publication
+« Interne » signifie non présenté dans la navigation publique et non inclus dans l'artefact GitHub Pages. Les fichiers restent présents dans le dépôt privé de travail du projet et sont consommés par les workflows. Le fait qu'un fichier soit dans le dépôt GitHub ne doit pas être confondu avec sa publication sur le site Pages.
+
+### État observé le 25 décembre 2026
+- La navigation des six pages HTML existantes ne comporte aucun lien vers `database.html` ou `archive.html`.
+- `.github/workflows/pages.yml` assemble explicitement le site avec six pages et quatre JSON publics (`matches.json`, `calendar.json`, `simulation-lab.json`, `system-status.json)); les dossiers d'archives et les bases internes ne sont pas copiés.
+- `.github/workflows/agents.yml` exécute `scripts/archive-research-agent.mjs` après `scripts/archive.mjs` et avant `scripts/build-knowledge-base.mjs` et `scripts/simulate-matches.mjs`.
+- Le simulateur sait fusionner les historiques vérifiés de `archive-research.json` avec les résultats historiques de la base de connaissances et les données de la rencontre.
+- Le validateur couvre les six pages publiques existantes.
+- **Contrôle à finir :** confirmer qu'un cycle récent a bien généré et commité `data/archive-research.json`, puis vérifier dans `data/simulation-lab.json` que la mémoire d'archives est fraîche et réellement utilisée. Ne pas annoncer cette utilisation comme active tant que ces deux preuves ne sont pas visibles.
