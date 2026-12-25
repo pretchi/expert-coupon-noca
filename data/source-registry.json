@@ -251,7 +251,8 @@
         "text": "Football data provided by the Football-Data.org API",
         "url": "https://www.football-data.org/"
       },
-      "publication_review": "Free-tier fixtures and delayed scores only. One request/day; no paid endpoints, odds or retries after auth/quota errors. Use only while subscription is active and keep API key in GitHub Secrets."
+      "publication_review": "Free-tier fixtures and delayed scores only. One request/day; no paid endpoints, odds or statistics add-ons. Keep the API key private and preserve visible attribution.",
+      "schedule": "one request per UTC day; no retries after auth/quota errors"
     },
     {
       "id": "sportsevents24-public-fixtures",
@@ -317,49 +318,6 @@
     }
   ],
   "candidate_sources": [
-    {
-      "id": "football-data-org-free-api",
-      "name": "football-data.org Free API",
-      "domain": "football-data.org",
-      "url": "https://www.football-data.org/",
-      "api": "https://api.football-data.org/v4",
-      "documentation": "https://www.football-data.org/documentation/api",
-      "role": [
-        "fixtures",
-        "delayed_scores",
-        "results",
-        "league_tables",
-        "competition_metadata"
-      ],
-      "sports": [
-        "football"
-      ],
-      "status": "integrated_waiting_for_free_api_key",
-      "mode": "guarded_daily_free_tier",
-      "api_key_required": true,
-      "secret_name": "FOOTBALL_DATA_API_KEY",
-      "free_tier": {
-        "price": 0,
-        "competitions": 12,
-        "requests_per_minute": 10,
-        "includes": [
-          "fixtures",
-          "delayed_scores",
-          "results",
-          "league_tables"
-        ]
-      },
-      "request_policy": "Use only free-tier competitions and endpoints; maximum 10 requests/minute. No paid statistics, lineups, cards, corners or odds add-ons.",
-      "publication_review": "Official FAQ requires visible attribution: “Data provided by football-data.org”. General terms require the API key to remain confidential, restrict credentials to one application/domain, apply fair-use rules, and state that data must no longer be referenced on the site after subscription cancellation. Keep collector disabled without key; show attribution; never publish key; stop publishing its data if access ends.",
-      "admission": "Integrated as an optional daily free-tier collector. It makes zero requests until the free-tier key is configured. First response is checked; 401/403/429 pauses for manual review. Use only free fixtures/results; no odds or paid endpoints.",
-      "api_key_secret": "FOOTBALL_DATA_API_KEY",
-      "priority_order": 1,
-      "integration_order": 1,
-      "last_validation": "2026-12-25",
-      "validation_note": "Official pricing: €0, 12 competitions, fixtures, delayed scores, tables, 10 requests/minute. Official FAQ requires visible attribution. API terms require private credentials and restrict one application/domain. The collector is guarded at one request/day and no retry on auth/quota failures.",
-      "integration_decision": "integrated_waiting_for_free_api_key",
-      "integration_reason": "Daily free football fixtures/results; key and visible attribution required."
-    },
     {
       "id": "api-sports-basketball-free",
       "name": "API-Basketball (API-Sports)",
