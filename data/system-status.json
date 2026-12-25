@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-25T18:38:16.125Z",
+  "generated_at": "2026-12-25T18:42:31.896Z",
   "timezone": "Africa/Algiers",
   "overall_status": "attention_required",
   "automation": {
@@ -46,7 +46,7 @@
   },
   "archive_research": {
     "agent_id": "archive-research-agent",
-    "generated_at": "2026-12-25T18:38:09.043Z",
+    "generated_at": "2026-12-25T18:42:25.827Z",
     "execution_mode": "deterministic_archive_research_not_autonomous_llm",
     "coverage": {
       "archive_records_read": 3923,
@@ -58,7 +58,12 @@
       "rejected_invalid_date": 0,
       "matches_with_half_time": 3140,
       "matches_with_goal_events": 3028,
-      "matches_with_named_scorers": 2088
+      "matches_with_named_scorers": 2088,
+      "teams_profiled": 408,
+      "head_to_head_pairs": 2240,
+      "competitions_indexed": 36,
+      "retrieval_entries": 3923,
+      "scorers_indexed": 500
     },
     "teams_profiled": 408,
     "policy": "Only source-verified finished results feed historical analysis."
@@ -106,13 +111,13 @@
     }
   ],
   "freshness": {
-    "matches_generated_at": "2026-12-25T18:37:54.246Z",
+    "matches_generated_at": "2026-12-25T18:42:11.602Z",
     "matches_age_hours": 0,
-    "health_generated_at": "2026-12-25T18:38:14.548Z",
+    "health_generated_at": "2026-12-25T18:42:30.494Z",
     "health_age_hours": 0,
-    "calendar_generated_at": "2026-12-25T18:38:15.348Z",
+    "calendar_generated_at": "2026-12-25T18:42:31.264Z",
     "calendar_age_hours": 0,
-    "archive_research_generated_at": "2026-12-25T18:38:09.043Z"
+    "archive_research_generated_at": "2026-12-25T18:42:25.827Z"
   },
   "missions": {
     "total": 17,

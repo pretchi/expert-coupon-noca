@@ -1,11 +1,11 @@
 {
   "schema_version": 1,
   "agent_id": "archive-research-agent",
-  "generated_at": "2026-12-25T18:38:09.403Z",
+  "generated_at": "2026-12-25T18:42:26.245Z",
   "execution_mode": "deterministic_archive_coverage_and_prediction_audit_not_autonomous_llm",
   "archive_consistency": {
-    "index_generated_at": "2026-12-25T18:38:08.884Z",
-    "research_generated_at": "2026-12-25T18:38:09.043Z",
+    "index_generated_at": "2026-12-25T18:42:25.689Z",
+    "research_generated_at": "2026-12-25T18:42:25.827Z",
     "total_in_index": 3923,
     "total_years": 3,
     "years": [
@@ -40,6 +40,168 @@
       }
     ]
   },
+  "external_reference_catalogue": {
+    "generated_at": "2026-12-25T16:50:58.335Z",
+    "policy": "Références historiques externes séparées de l'archive canonique. Elles ne deviennent pas des résultats de club ni des scores finaux vérifiés sans contrôle d'identité, de date et de source.",
+    "team_result_records": 20372,
+    "sports": {
+      "football": {
+        "records": 7889,
+        "national_team_records": 7889,
+        "first_date": "2018-12-25",
+        "last_date": "2026-11-17",
+        "sources": [
+          "EloCross"
+        ],
+        "licenses": [
+          "CC0-1.0"
+        ]
+      },
+      "rugby": {
+        "records": 1373,
+        "national_team_records": 1373,
+        "first_date": "2019-02-01",
+        "last_date": "2026-11-29",
+        "sources": [
+          "EloCross"
+        ],
+        "licenses": [
+          "CC-BY-SA-4.0"
+        ]
+      },
+      "basketball": {
+        "records": 2336,
+        "national_team_records": 2336,
+        "first_date": "2019-02-21",
+        "last_date": "2026-09-20",
+        "sources": [
+          "EloCross"
+        ],
+        "licenses": [
+          "CC-BY-SA-4.0"
+        ]
+      },
+      "volleyball": {
+        "records": 3013,
+        "national_team_records": 3013,
+        "first_date": "2019-01-05",
+        "last_date": "2026-10-03",
+        "sources": [
+          "EloCross"
+        ],
+        "licenses": [
+          "CC-BY-SA-4.0"
+        ]
+      },
+      "handball": {
+        "records": 2298,
+        "national_team_records": 2298,
+        "first_date": "2019-01-10",
+        "last_date": "2026-09-29",
+        "sources": [
+          "EloCross"
+        ],
+        "licenses": [
+          "CC-BY-SA-4.0"
+        ]
+      },
+      "cricket": {
+        "records": 3463,
+        "national_team_records": 3463,
+        "first_date": "2019-01-11",
+        "last_date": "2026-12-20",
+        "sources": [
+          "EloCross"
+        ],
+        "licenses": [
+          "CC-BY-SA-4.0"
+        ]
+      }
+    },
+    "cricket": {
+      "verified_reference_matches": 60,
+      "sources": [
+        "Cricsheet"
+      ],
+      "licenses": [
+        "ODbL-1.0"
+      ]
+    },
+    "american_football_player_statistics": {
+      "rows": 19400,
+      "source": "nflverse",
+      "url": "https://github.com/nflverse/nflverse-data/releases/download/stats_player/stats_player_week_2025.csv.gz",
+      "license": "CC-BY-4.0",
+      "retrieved_at": "2026-12-25T16:50:58.335Z",
+      "scope": "weekly player statistics, game keyed"
+    },
+    "source_catalogue": {
+      "elocross-football": {
+        "status": "collected",
+        "rows": 7889,
+        "url": "https://elocross.com/soccer/matches.csv",
+        "license": "CC0-1.0",
+        "scope": "national teams only",
+        "retrieved_at": "2026-12-25T16:50:58.335Z"
+      },
+      "elocross-rugby": {
+        "status": "collected",
+        "rows": 1373,
+        "url": "https://elocross.com/rugby/matches.csv",
+        "license": "CC-BY-SA-4.0",
+        "scope": "national teams only",
+        "retrieved_at": "2026-12-25T16:50:58.335Z"
+      },
+      "elocross-basketball": {
+        "status": "collected",
+        "rows": 2336,
+        "url": "https://elocross.com/basketball/matches.csv",
+        "license": "CC-BY-SA-4.0",
+        "scope": "national teams only",
+        "retrieved_at": "2026-12-25T16:50:58.335Z"
+      },
+      "elocross-volleyball": {
+        "status": "collected",
+        "rows": 3013,
+        "url": "https://elocross.com/volleyball/matches.csv",
+        "license": "CC-BY-SA-4.0",
+        "scope": "national teams only",
+        "retrieved_at": "2026-12-25T16:50:58.335Z"
+      },
+      "elocross-handball": {
+        "status": "collected",
+        "rows": 2298,
+        "url": "https://elocross.com/handball/matches.csv",
+        "license": "CC-BY-SA-4.0",
+        "scope": "national teams only",
+        "retrieved_at": "2026-12-25T16:50:58.335Z"
+      },
+      "elocross-cricket": {
+        "status": "collected",
+        "rows": 3463,
+        "url": "https://elocross.com/cricket/matches.csv",
+        "license": "CC-BY-SA-4.0",
+        "scope": "national teams only",
+        "retrieved_at": "2026-12-25T16:50:58.335Z"
+      },
+      "cricsheet": {
+        "status": "collected",
+        "matches": 60,
+        "url": "https://cricsheet.org/downloads/recently_played_7_json.zip",
+        "license": "ODbL-1.0",
+        "scope": "recently played matches; ball-by-ball summaries",
+        "retrieved_at": "2026-12-25T16:50:58.335Z"
+      },
+      "nflverse": {
+        "status": "collected",
+        "rows": 19400,
+        "url": "https://github.com/nflverse/nflverse-data/releases/download/stats_player/stats_player_week_2025.csv.gz",
+        "license": "CC-BY-4.0",
+        "scope": "weekly player statistics, game keyed",
+        "retrieved_at": "2026-12-25T16:50:58.335Z"
+      }
+    }
+  },
   "source_coverage": {
     "source_counts": {
       "OpenLigaDB": 3173
@@ -54,7 +216,7 @@
     "accuracy_percent": null,
     "mean_brier_score_1x2": null,
     "mean_log_loss": null,
-    "last_reconciliation_at": "2026-12-25T18:37:13.850Z",
+    "last_reconciliation_at": "2026-12-25T18:38:14.430Z",
     "note": "Aucune prédiction réglée à ce cycle; aucune performance ne peut être revendiquée."
   },
   "findings": [
