@@ -1012,7 +1012,12 @@ function renderEventStatistics(m){
  const roots=[m.event_statistics,m.match_statistics,m.statistics_event,m.statistics,m.team_statistics].filter(x=>x&&typeof x==='object');
  const sides={home:[m.home,'home','home_team','local'],away:[m.away,'away','away_team','visitor']};
  const norm=v=>String(v||'').toLowerCase().normalize('NFKD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]+/g,' ').trim();
- const apiRows=roots.flatMap(root=>Array.isArray(root)?root:[]).concat(recentEventRows);
+ const detailed=m.statistics?.detailed_match_statistics||{};
+ const detailedRows=[['home',m.home],['away',m.away]].map(([side,name])=>{
+  const averages=detailed[side]?.averages||{};
+  return {team:{name},statistics:Object.entries(averages).filter(([,value])=>value!==null&&value!==undefined).map(([key,value])=>({name:key,value,displayValue:String(value)}))};
+ }).filter(row=>row.statistics.length);
+ const apiRows=roots.flatMap(root=>Array.isArray(root)?root:[]).concat(recentEventRows,detailedRows);
  const apiAliases={shots:['Total Shots','Shots','totalShots'],shots_on_target:['Shots on Goal','Shots on Target','shotsOnTarget'],shots_off_target:['Shots off Goal','Shots off Target','shotsOffTarget'],corners:['Corner Kicks','Corners','cornerKicks'],yellow_cards:['Yellow Cards','yellowCards'],red_cards:['Red Cards','redCards'],fouls:['Fouls','foulsCommitted'],offsides:['Offsides','offsides'],saves:['Goalkeeper Saves','Saves','saves'],throw_ins:['Throw-ins','Throw Ins','throwIns'],free_kicks:['Free Kicks','freeKicks'],penalties:['Penalties','penalties'],substitutions:['Substitutions','substitutions'],blocked_shots:['Blocked Shots','blockedShots'],possession:['Ball Possession','Possession','possessionPct'],total_rebounds:['Total Rebounds','totalRebounds'],offensive_rebounds:['Offensive Rebounds','offensiveRebounds'],defensive_rebounds:['Defensive Rebounds','defensiveRebounds'],assists:['Assists','assists'],steals:['Steals','steals'],blocks:['Blocks','blocks'],turnovers:['Turnovers','turnovers','totalTurnovers'],three_point_field_goal_pct:['3 Point Field Goal Percentage','threePointFieldGoalPct'],free_throw_pct:['Free Throw Percentage','freeThrowPct'],field_goal_pct:['Field Goal Percentage','fieldGoalPct'],points_in_paint:['Points in Paint','pointsInPaint'],fast_break_points:['Fast Break Points','fastBreakPoints']};
  const apiValue=(side,key)=>{
   const team=norm(sides[side][0]),values=[];
