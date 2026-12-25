@@ -149,16 +149,37 @@ if (!sample && report.status === "not_tested") {
           statistics_count: Array.isArray(category.statistics) ? category.statistics.length : 0
         }))
       }));
+      const leaderStats = [];
+      const leaderGroups = Array.isArray(payload.leaders) ? payload.leaders : [];
+      let leaderPlayerCount = 0;
+      for (const group of leaderGroups) for (const category of group.leaders || []) {
+        for (const leader of category.leaders || []) {
+          if (leader.athlete?.displayName || leader.athlete?.fullName) leaderPlayerCount++;
+          for (const stat of leader.statistics || []) {
+            const name = stat.name || stat.abbreviation || stat.displayName;
+            if (name) leaderStats.push(String(name));
+          }
+        }
+      }
+      report.leader_group_count = leaderGroups.length;
+      report.leader_player_count = leaderPlayerCount;
+      report.leader_group_shapes = leaderGroups.map(group => ({
+        team: group.team?.displayName || group.team?.name || null,
+        categories: (group.leaders || []).map(category => ({
+          name: category.displayName || category.name || null,
+          leaders: (category.leaders || []).length
+        }))
+      }));
       report.available_team_statistics = [...new Set(teamStats)].sort();
-      report.available_player_statistics = [...new Set(playerStats)].sort();
+      report.available_player_statistics = [...new Set([...playerStats, ...leaderStats])].sort();
       report.payload_sections = Object.keys(payload).sort();
       report.boxscore_sections = Object.keys(boxscore).sort();
       report.teams_in_boxscore = teams.length;
       report.player_groups_in_boxscore = players.length;
-      report.status = teamStats.length || playerStats.length
+      report.status = teamStats.length || playerStats.length || leaderStats.length
         ? "sample_received_with_statistics"
         : "summary_received_without_statistics";
-      if (!teamStats.length && !playerStats.length) {
+      if (!teamStats.length && !playerStats.length && !leaderStats.length) {
         report.notes.push("Résumé reçu mais aucun champ statistique structuré détecté dans boxscore; examiner la structure avant toute collecte.");
       }
     }

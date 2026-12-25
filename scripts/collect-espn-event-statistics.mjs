@@ -173,6 +173,33 @@ const playerStatRows = payload => {
   return rows;
 };
 
+const leaderPlayerRows = payload => {
+  const rows = [];
+  for (const group of payload.leaders || []) {
+    const team = group.team || {};
+    for (const category of group.leaders || []) {
+      for (const leader of category.leaders || []) {
+        const athlete = leader.athlete || {};
+        const statistics = (leader.statistics || []).map(stat => {
+          const raw = stat.value ?? stat.displayValue ?? null;
+          const numeric = raw !== null && raw !== "" && Number.isFinite(Number(raw)) ? Number(raw) : null;
+          return { name: String(stat.name || stat.abbreviation || stat.displayName || "stat"),
+            value: numeric, display_value: raw === null ? null : String(stat.displayValue ?? raw) };
+        });
+        const name = athlete.displayName || athlete.fullName || athlete.name || null;
+        if (name && statistics.length) rows.push({
+          name, athlete_id: String(athlete.id || ""),
+          team_id: String(team.id || ""), team: team.displayName || team.name || null,
+          category: category.displayName || category.name || null,
+          main_stat: leader.mainStat?.label || null,
+          main_value: leader.mainStat?.value ?? null,
+          summary: leader.summary || null, statistics
+        });
+      }
+    }
+  }
+  return rows;
+};
 let requests = 0;
 let succeeded = 0;
 let noStats = 0;
@@ -219,11 +246,13 @@ for (const item of queue) {
     }
     const payload = await response.json();
     const teams = teamStatRows(payload, item.sport);
-    const players = playerStatRows(payload);
+    const boxscorePlayers = playerStatRows(payload);
+    const players = boxscorePlayers.length ? boxscorePlayers : leaderPlayerRows(payload);
     const status = teams.some(team => team.statistics.length) || players.length ? "available" : "no_statistics";
     cache.events[item.key] = {
       ...item, status, retrieved_at: now.toISOString(), source_url: url.toString(),
       teams, players,
+      player_statistics_source: boxscorePlayers.length ? "boxscore" : (players.length ? "event_leaders" : "unavailable"),
       game_info: payload.gameInfo ? {
         venue: payload.gameInfo.venue?.fullName || payload.gameInfo.venue?.name || null,
         attendance: payload.gameInfo.attendance ?? null,
