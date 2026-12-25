@@ -61,6 +61,7 @@ const sportAliases = new Map([
 const all = [];
 const errors = [];
 const skipped = [];
+const isGenericTeamName = value => /^(tbd|tbc|tba|unknown|home team|away team|team [ab])$/i.test(String(value || "").trim());
 let thesportsdbBlockedForCycle = !thesportsdbAttemptedThisRun;
 
 function parseEventDate(event) {
@@ -280,7 +281,7 @@ const additionalSportCounts = Object.fromEntries(additionalEspnLeagues.map(leagu
 // Keep explicit rejection counters so an empty sport is diagnosable rather than silently unexplained.
 const additionalSportDiagnostics = Object.fromEntries(additionalEspnLeagues.map(league => [league.slug, {
   events_seen: 0, groupings_seen: 0, competitions_seen: 0,
-  rejected_missing_id_or_players: 0, rejected_invalid_date: 0,
+  rejected_missing_id_or_players: 0, rejected_generic_team_names: 0, rejected_invalid_date: 0,
   rejected_outside_collection_window: 0, fixtures_accepted: 0
 }]));
 async function appendAdditionalSportEvents(events, league) {
@@ -311,6 +312,12 @@ async function appendAdditionalSportEvents(events, league) {
     const competitorName = item => item?.team?.displayName || item?.athlete?.displayName
       || item?.displayName || item?.name || null;
     const home = competitorName(first), away = competitorName(second);
+    if (isGenericTeamName(home) || isGenericTeamName(away)) {
+      diagnostics.rejected_generic_team_names++;
+      skipped.push({ id: event.id || null, sport: league.sport, competition: event.league?.name || league.label,
+        reason: "Generic placeholder team name; excluded from active fixtures." });
+      continue;
+    }
     const date = new Date(competition?.date || competition?.startDate || event.date || "");
     const externalId = league.sport === "tennis" ? competition?.id : event.id;
     if (!externalId || !home || !away) {
@@ -438,7 +445,10 @@ for (const league of additionalEspnLeagues) {
          round: event.title || event.name || null,
          cricket_series_id: String(competition.id || ""),
          cricket_event_type: event.eventType || event.class?.name || null,
-         status: live ? "live" : "upcoming",
+         status: live ? "live" : date.getTime() <= now.getTime() ? "unknown" : "upcoming",
+         status_detail: date.getTime() <= now.getTime() && !live
+           ? "Horaire passé; ESPN indique encore un état pré-match. Statut conservé comme inconnu jusqu'à confirmation."
+           : event.fullStatus?.type?.description || event.status || null,
          venue: event.location || event.venue?.fullName || null,
          source: "ESPN",
          source_url: event.link || event.links?.find(link => (link.rel || []).includes("event"))?.href || null,
@@ -543,7 +553,23 @@ function findExisting(match) {
   }
   return null;
 }
-for (const incoming of [...previousMatches, ...all]) {
+for (const rawIncoming of [...previousMatches, ...all]) {
+  if (isGenericTeamName(rawIncoming.home) || isGenericTeamName(rawIncoming.away)) {
+    skipped.push({ id: rawIncoming.id || null, sport: rawIncoming.sport || "unknown",
+      competition: rawIncoming.competition || null,
+      reason: "Generic placeholder team name; removed from active fixtures." });
+    continue;
+  }
+  const kickoff = Date.parse(rawIncoming.date || "");
+  const staleUpcoming = rawIncoming.status === "upcoming" && Number.isFinite(kickoff) && kickoff <= Date.now();
+  const staleNote = "Horaire passé; statut de la rencontre non confirmé par la source.";
+  const incoming = staleUpcoming ? {
+    ...rawIncoming,
+    status: "unknown",
+    status_detail: String(rawIncoming.status_detail || "").includes(staleNote)
+      ? rawIncoming.status_detail
+      : [rawIncoming.status_detail, staleNote].filter(Boolean).join(" ")
+  } : rawIncoming;
   const identity = fixtureIdentity(incoming);
   const existingKey = findExisting(incoming);
   const incomingRecords = Array.isArray(incoming.source_records) && incoming.source_records.length
