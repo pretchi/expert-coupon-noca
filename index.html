@@ -554,15 +554,41 @@ function toggleMatchDetails(m,card){const modal=$('modal');if(!m)return;detail(m
 async function requestLocalAi(match){
  const button=$('askLocalAi'),state=$('localAiStatus'),output=$('localAiResult');
  if(localAiBusy||!match)return;
+ const simulation=simulationByMatch.get(String(match.id));
+ if(match.sport!=='football'||!simulation){
+  state.textContent='Analyse IA non lancée.';
+  output.textContent=match.sport==='football'
+   ?'Simulation statistique indisponible : résultats vérifiés insuffisants. Aucun pronostic ne sera inventé.'
+   :'Le moteur statistique de ce sport n’est pas encore disponible. Aucune conclusion IA sans données calculées et vérifiées.';
+  return;
+ }
  localAiBusy=true;button.disabled=true;output.textContent='';
- state.textContent='Analyse express en cours…';
- // Envoi minimal : aucune statistique, aucun historique, aucun objet imbriqué.
- const shortText=value=>String(value??'').trim().slice(0,70);
+ state.textContent='Interprétation des calculs statistiques…';
+ // Les calculs sont faits en amont par le simulateur indépendant.
+ // Ollama reçoit seulement les probabilités calculées et leur provenance.
  const compactMatch={
-  sport:shortText(match.sport),
-  competition:shortText(match.competition),
-  home:shortText(match.home),
-  away:shortText(match.away)
+  sport:'football',
+  competition:String(match.competition||'').slice(0,60),
+  home:String(match.home||'').slice(0,60),
+  away:String(match.away||'').slice(0,60),
+  statistical_result:{
+   model:simulation.model,
+   confidence:simulation.confidence,
+   expected_goals:simulation.expected_goals,
+   result_1x2:(simulation.markets?.result_1x2||[]).map(x=>({
+    selection:x.selection,probability_percent:x.probability_percent
+   })),
+   total_goals_over:(simulation.markets?.total_goals_over||[])
+    .filter(x=>[1.5,2.5,3.5].includes(Number(x.line)))
+    .map(x=>({line:x.line,over_percent:x.over_percent,under_percent:x.under_percent})),
+   both_teams_to_score:simulation.markets?.both_teams_to_score,
+   evidence:{
+    home_recent_matches:simulation.evidence?.home_recent_matches,
+    away_recent_matches:simulation.evidence?.away_recent_matches,
+    source_count:simulation.evidence?.source_count
+   },
+   bookmaker_data_used:false
+  }
  };
  const controller=new AbortController();
  const timeout=setTimeout(()=>controller.abort(),45000);
@@ -570,16 +596,16 @@ async function requestLocalAi(match){
   const response=await fetch('http://127.0.0.1:5000/analyze',{
    method:'POST',headers:{'Content-Type':'application/json'},
    signal:controller.signal,
-   body:JSON.stringify({match:JSON.stringify(compactMatch),mode:'quick'})
+   body:JSON.stringify({match:JSON.stringify(compactMatch),mode:'interpret'})
   });
   const data=await response.json().catch(()=>({}));
   if(!response.ok)throw new Error(data.error||('Erreur HTTP '+response.status+'.'));
-  if(!data.success||!data.analysis)throw new Error('Aucune analyse reçue.');
+  if(!data.success||!data.analysis)throw new Error('Aucune interprétation reçue.');
   output.textContent=data.analysis;
-  state.textContent='Analyse express · '+(data.model||'IA locale');
+  state.textContent='Interprétation · calcul statistique indépendant';
  }catch(error){
-  state.textContent='Analyse indisponible.';
-  output.textContent=error?.name==='AbortError'?'Analyse interrompue : réponse trop lente.':error instanceof Error?error.message:String(error);
+  state.textContent='Interprétation indisponible.';
+  output.textContent=error?.name==='AbortError'?'Interprétation interrompue : réponse trop lente.':error instanceof Error?error.message:String(error);
  }finally{
   clearTimeout(timeout);localAiBusy=false;button.disabled=false;
  }
