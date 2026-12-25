@@ -7,6 +7,7 @@ on:
       - "scripts/collect.mjs"
       - "scripts/collect-external-sports-data.mjs"
       - "scripts/update-source-registry.mjs"
+      - "scripts/calendar-organizer.mjs"
       - ".github/workflows/collect.yml"
   schedule:
     - cron: "17 */4 * * *"
