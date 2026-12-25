@@ -7,6 +7,9 @@ const input = JSON.parse(await fs.readFile(matchesFile, "utf8"));
 const board = JSON.parse(await fs.readFile(boardFile, "utf8"));
 let archiveResearch = { generated_at: null, coverage: {}, teams: {}, head_to_head: {} };
 try { archiveResearch = JSON.parse(await fs.readFile("data/archive-research.json", "utf8")); } catch {}
+let knowledgeDatabase = { sport_history: { basketball: { results: {} } } };
+try { knowledgeDatabase = JSON.parse(await fs.readFile("data/match-knowledge.json", "utf8")); } catch {}
+const basketballHistoricalRows = Object.values(knowledgeDatabase.sport_history?.basketball?.results || {});
 const matches = Array.isArray(input.matches) ? input.matches : [];
 const priority = Array.isArray(board.priority_queue) ? board.priority_queue : [];
 const priorityIds = new Set(priority.map(item => String(item.match_id)));
@@ -521,6 +524,53 @@ for (let offset = 0; offset < basketballTeamEntries.length; offset += 8) {
     }
   }));
 }
+function basketballHistoryFor(teamName, teamId, kickoff) {
+  const teamKey = normalize(teamName);
+  return basketballHistoricalRows.filter(row => {
+    const date = Date.parse(row.date || "");
+    const verified = Date.parse(row.verified_at || "");
+    const sameTeam = (teamId && String(row.team_id || "") === String(teamId)) ||
+      normalize(row.team) === teamKey;
+    const pointsFor = Number(row.points_for ?? row.score_for);
+    const pointsAgainst = Number(row.points_against ?? row.score_against);
+    return sameTeam && Number.isFinite(date) && date < kickoff &&
+      Number.isFinite(verified) && verified <= Date.now() &&
+      Number.isFinite(pointsFor) && pointsFor >= 0 &&
+      Number.isFinite(pointsAgainst) && pointsAgainst >= 0 &&
+      ["W", "L"].includes(row.result) && isHttpUrl(row.source_url);
+  }).map(row => {
+    const pointsFor = Number(row.points_for ?? row.score_for);
+    const pointsAgainst = Number(row.points_against ?? row.score_against);
+    return {
+      event_id: String(row.event_id || row.id || ""),
+      date: new Date(row.date).toISOString(),
+      competition: row.competition || null,
+      opponent: row.opponent || "Adversaire non communiqué",
+      venue: row.side || row.venue || null,
+      points_for: pointsFor,
+      points_against: pointsAgainst,
+      total_points: pointsFor + pointsAgainst,
+      point_difference: pointsFor - pointsAgainst,
+      result: row.result,
+      source: row.source || "Archive interne vérifiée",
+      source_url: row.source_url,
+      verified_at: row.verified_at,
+      archived: true
+    };
+  });
+}
+function mergeBasketballResults(liveRows, historicalRows, kickoff) {
+  const unique = new Map();
+  for (const row of [...liveRows, ...historicalRows]) {
+    const date = Date.parse(row.date || "");
+    if (!Number.isFinite(date) || date >= kickoff || !isValidBasketballResult(row) ||
+        !isHttpUrl(row.source_url) || !Date.parse(row.verified_at || "")) continue;
+    const key = row.event_id ? String(row.event_id) :
+      [date, normalize(row.opponent), row.points_for, row.points_against].join("|");
+    if (!unique.has(key) || row.archived === true) unique.set(key, row);
+  }
+  return [...unique.values()].sort((a, b) => Date.parse(b.date) - Date.parse(a.date)).slice(0, 10);
+}
 function summarizeBasketball(results, slug) {
   const sample = results.length;
   const wins = results.filter(item => item.result === "W").length;
@@ -578,8 +628,13 @@ for (const match of basketballSelected) {
   if (!slug) continue;
   const homeKey = match.home_team_id ? slug + "|" + String(match.home_team_id) : null;
   const awayKey = match.away_team_id ? slug + "|" + String(match.away_team_id) : null;
-  const homeResults = homeKey ? (basketballCache.get(homeKey) || []) : [];
-  const awayResults = awayKey ? (basketballCache.get(awayKey) || []) : [];
+  const kickoff = Date.parse(match.date);
+  const homeLive = homeKey ? (basketballCache.get(homeKey) || []) : [];
+  const awayLive = awayKey ? (basketballCache.get(awayKey) || []) : [];
+  const homeHistory = basketballHistoryFor(match.home, match.home_team_id, kickoff);
+  const awayHistory = basketballHistoryFor(match.away, match.away_team_id, kickoff);
+  const homeResults = mergeBasketballResults(homeLive, homeHistory, kickoff);
+  const awayResults = mergeBasketballResults(awayLive, awayHistory, kickoff);
   const home = summarizeBasketball(homeResults, slug);
   const away = summarizeBasketball(awayResults, slug);
   const enough = homeResults.length >= 5 && awayResults.length >= 5;
@@ -621,9 +676,9 @@ for (const match of basketballSelected) {
     evidence: {
       home_recent_matches: homeResults.length,
       away_recent_matches: awayResults.length,
-      home_confirmed_archive_sample: 0,
-      away_confirmed_archive_sample: 0,
-      archive_used: false,
+      home_confirmed_archive_sample: homeResults.filter(item => item.archived === true).length,
+      away_confirmed_archive_sample: awayResults.filter(item => item.archived === true).length,
+      archive_used: homeResults.some(item => item.archived === true) || awayResults.some(item => item.archived === true),
       source_urls: basketballSourceUrls,
       source_count: basketballSourceUrls.length,
       source_domain_count: new Set(basketballSourceUrls.map(url => new URL(url).hostname)).size,
@@ -634,7 +689,7 @@ for (const match of basketballSelected) {
       inputs: ["Résultats ESPN des dix derniers matchs terminés", "Points marqués et encaissés", "Séparation domicile/extérieur", "Taux de victoire et écarts de points"]
     },
     limitations: [
-      "Historique de clubs basket absent de l'archive canonique; seuls les résultats récents ESPN sont utilisés.",
+      "Les résultats historiques internes ne sont utilisés que s'ils sont datés, sourcés, vérifiés et antérieurs au coup d'envoi.",
       "Blessures, rotations, compositions, rythme de jeu et temps de repos non vérifiés.",
       "Projection indicative non calibrée sur un historique de backtests suffisant.",
       "Aucune cote ni donnée bookmaker n'entre dans le calcul."
