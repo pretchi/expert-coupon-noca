@@ -87,17 +87,24 @@ while (queue.length < maxRequests && (bySport.football.length || bySport.basketb
   if (item) queue.push(item);
   sportIndex++;
 }
-const teamStatRows = payload => {
+const teamStatRows = (payload, sport) => {
   const rows = [];
   const periodScores = new Map();
   const headerCompetitors = payload.header?.competitions?.[0]?.competitors || [];
   for (const competitor of headerCompetitors) {
     const teamId = String(competitor.team?.id || competitor.id || "");
     const linescores = Array.isArray(competitor.linescores) ? competitor.linescores : [];
-    if (!teamId || linescores.length < 2) continue;
-    const firstHalf = linescores[0]?.value ?? linescores[0]?.displayValue;
-    const secondHalf = linescores[1]?.value ?? linescores[1]?.displayValue;
-    periodScores.set(teamId, { firstHalf, secondHalf });
+    if (!teamId || !linescores.length) continue;
+    if (sport === "football" && linescores.length >= 2) {
+      periodScores.set(teamId, { firstHalf: linescores[0]?.value ?? linescores[0]?.displayValue,
+        secondHalf: linescores[1]?.value ?? linescores[1]?.displayValue });
+    } else if (sport === "basketball") {
+      periodScores.set(teamId, { quarters: linescores.map((line, index) => ({
+        name: "quarter" + (index + 1) + "Points",
+        label: "Quarter " + (index + 1) + " Points",
+        value: Number(line?.value ?? line?.displayValue)
+      })).filter(row => Number.isFinite(row.value)) });
+    }
   }
   for (const team of payload.boxscore?.teams || []) {
     const stats = [];
@@ -111,7 +118,8 @@ const teamStatRows = payload => {
     }
     const teamId = String(team.team?.id || team.id || "");
     const periods = periodScores.get(teamId);
-    if (periods) {
+    if (periods?.quarters?.length) stats.push(...periods.quarters.map(row => ({ ...row, display_value: String(row.value) })));
+    if (periods?.firstHalf !== undefined || periods?.secondHalf !== undefined) {
       const first = periods.firstHalf === null || periods.firstHalf === undefined ? null : Number(periods.firstHalf);
       const second = periods.secondHalf === null || periods.secondHalf === undefined ? null : Number(periods.secondHalf);
       if (Number.isFinite(first)) stats.push({ name: "firstHalfGoals", label: "First Half Goals", value: first, display_value: String(first) });
@@ -198,7 +206,7 @@ for (const item of queue) {
       continue;
     }
     const payload = await response.json();
-    const teams = teamStatRows(payload);
+    const teams = teamStatRows(payload, item.sport);
     const players = playerStatRows(payload);
     const status = teams.some(team => team.statistics.length) || players.length ? "available" : "no_statistics";
     cache.events[item.key] = {
