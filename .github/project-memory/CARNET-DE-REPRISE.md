@@ -537,3 +537,16 @@ L'audit du dépôt a montré que plusieurs anciennes notes mentionnaient des scr
 - **Limite de couverture :** les 3 173 résultats historiques confirmés de cet index proviennent d'OpenLigaDB ; le système doit encore diversifier les preuves et étendre la couverture historique vérifiée aux autres sports.
 - **Publication :** le workflow Pages assemble uniquement les six pages utilisateur et les données nécessaires à leur affichage ; l'étape d'assemblage sans archives ni base interne a réussi. Le déploiement Pages est en cours au moment de cette note.
 - **Prochaine priorité :** étendre la couverture historique multi-sports et multi-fournisseurs, puis augmenter le nombre de rencontres futures disposant d'un historique compatible ; ne pas modifier automatiquement les poids du simulateur tant que l'évaluation chronologique n'est pas suffisante.
+
+
+### Résultat vérifié — cycle 51830280085
+
+- Le workflow complet a terminé en succès.
+- Étude des archives, audit de couverture, base centrale, validation de la mémoire et simulateur : tous en succès.
+- Fichiers générés et committés : `data/archive-research.json`, `data/archive-study.json`, `data/archive-intelligence.json`, `data/match-knowledge.json`, `data/simulation-lab.json`.
+- Couverture : 3 923 lignes d'archives lues ; 3 222 statuts terminés explicites ; 3 173 résultats confirmés ; 49 scores manquants ; 408 équipes ; 2 240 confrontations ; 3 028 rencontres avec événements de buts ; 2 088 avec buteurs nommés.
+- Simulation : 112 candidates, 105 simulées, 7 insuffisantes ; archive utilisée ; 39 rencontres ont réellement retenu au moins un résultat d'archive ; 15 confrontations directes disponibles.
+- L'ancien compteur nul a été corrigé en conservant la provenance archive lors de la déduplication avec les résultats déjà présents dans les flux récents.
+- Couverture confirmée de cette archive : football uniquement.
+- Confidentialité : les fichiers ne sont pas dans l'artefact Pages ni dans la navigation publique, mais le dépôt GitHub est public ; les fichiers bruts restent consultables sur GitHub.
+- **Prochaine action :** continuer à améliorer les correspondances d'identités équipe/source et élargir la couverture multi-sports avec des scores structurés et vérifiés. Contrôler ensuite le déploiement Pages du commit de données.
