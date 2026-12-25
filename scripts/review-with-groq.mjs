@@ -163,7 +163,7 @@ try {
   status.disabled_until_manual_review = false;
   status.note = "Une seule relecture secondaire effectuée; limite d'une requête tous les 7 jours.";
   await saveStatus();
-  console.log("Groq secondary review completed (one fixture, one request maximum today).");
+  console.log("Groq secondary review completed (one fixture, one request maximum every 7 days).");
 } catch (error) {
   status.state = "circuit_breaker_open";
   status.disabled_until_manual_review = true;
