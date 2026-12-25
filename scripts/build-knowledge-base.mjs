@@ -113,9 +113,10 @@ for (const profile of Object.values(archiveResearch.teams || {})) {
   team.archive_profile = {
     archive_matches: Number(profile.archive_matches || 0),
     wins: Number(profile.wins || 0), draws: Number(profile.draws || 0), losses: Number(profile.losses || 0),
-    goals_for: Number(profile.goals_for || 0), goals_against: Number(profile.goals_against || 0),
-    average_goals_for: profile.average_goals_for ?? null,
-    average_goals_against: profile.average_goals_against ?? null,
+    score_for: Number(profile.score_for ?? profile.goals_for ?? 0), score_against: Number(profile.score_against ?? profile.goals_against ?? 0),
+    goals_for: profile.goals_for ?? null, goals_against: profile.goals_against ?? null,
+    average_score_for: profile.average_score_for ?? profile.average_goals_for ?? null,
+    average_score_against: profile.average_score_against ?? profile.average_goals_against ?? null,
     form_last_5: profile.form_last_5 || "",
     last_results: profile.last_results || []
   };
@@ -124,7 +125,7 @@ for (const profile of Object.values(archiveResearch.teams || {})) {
   for (const result of (profile.last_results || [])) {
     if (!result?.event_id || !Number.isFinite(Date.parse(result.date || "")) ||
         !/^https?:\/\//i.test(result.source_url || "") ||
-        !["W", "D", "L"].includes(result.result)) continue;
+        !["W", "D", "L"].includes(result.result) || !Number.isFinite(Number(result.score_for ?? result.goals_for)) || !Number.isFinite(Number(result.score_against ?? result.goals_against))) continue;
     const resultKey = [teamKey, String(result.event_id), result.date].join("|");
     database.results[resultKey] = {
       ...database.results[resultKey],
@@ -132,7 +133,9 @@ for (const profile of Object.values(archiveResearch.teams || {})) {
       sport: result.sport || profile.sports?.[0] || "unknown",
       competition: result.competition || null, team: result.team || teamName,
       opponent: result.opponent || null, side: result.venue || null,
-      goals_for: Number(result.goals_for), goals_against: Number(result.goals_against),
+      score_for: Number(result.score_for ?? result.goals_for), score_against: Number(result.score_against ?? result.goals_against),
+      goals_for: result.goals_for ?? null, goals_against: result.goals_against ?? null,
+      score_unit: result.sport === "football" ? "goals" : "sport_score",
       result: result.result, source: result.source || "unknown",
       source_url: result.source_url, verified_at: result.verified_at || null,
       archived: true, license: result.license || null,
