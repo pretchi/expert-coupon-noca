@@ -127,7 +127,7 @@ const output = {
   schema_version: 2, generated_at: nowIso, brain: "expert-coupon-central-director-v2",
   execution_policy: "Orchestrateur déterministe : les statuts reflètent les sorties réellement disponibles. Les rôles sans exécuteur dédié restent en attente; aucune autonomie LLM n'est simulée.",
   decision_policy: [
-    "Prioriser les rencontres par prochain coup d'envoi.",
+    "Limiter les analyses approfondies aux rencontres des 72 prochaines heures; conserver le calendrier complet des rencontres à venir.",
     "Traiter les sports absents, anomalies et concentrations de fournisseurs.",
     "Ne pas compter deux domaines d'un même fournisseur comme deux sources indépendantes.",
     "Écarter une source en échec pour le cycle courant sans multiplier les tentatives.",
@@ -147,7 +147,7 @@ board.brain_director = {
   name: output.brain, generated_at: nowIso,
   status: counts.queued || counts.review_required ? "attention_required" : "operational",
   summary: output.summary,
-  next_cycle_policy: "Réévaluer les missions après chaque collecte réussie."
+  next_cycle_policy: "À chaque cycle, recalculer la fenêtre glissante de 72 heures, actualiser les priorités et conserver les données historiques; le calendrier complet reste indépendant."
 };
 await fs.writeFile("data/brain-orders.json", JSON.stringify(output, null, 2) + "\n");
 await fs.writeFile("data/agent-board.json", JSON.stringify(board, null, 2) + "\n");
