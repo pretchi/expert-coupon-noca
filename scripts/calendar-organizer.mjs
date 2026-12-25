@@ -3,13 +3,80 @@ import fs from "node:fs/promises";
 const source = JSON.parse(await fs.readFile("data/matches.json", "utf8"));
 const promptCatalog = JSON.parse(await fs.readFile("config/agent-prompts.json", "utf8"));
 const calendarAgent = promptCatalog.agents.find(agent => agent.id === "calendar-organizer");
-const matches = Array.isArray(source.matches) ? source.matches : [];
+const rawMatches = Array.isArray(source.matches) ? source.matches : [];
 const timeZone = "Africa/Algiers";
 const generatedAt = new Date().toISOString();
 const dayMap = new Map();
 const unscheduled = [];
 const trustSummary = { multi_source: 0, single_source: 0, no_source_evidence: 0 };
 
+function normalizeTeam(value) {
+  return String(value || "").normalize("NFD").replace(/[\\u0300-\\u036f]/g, "")
+    .toLowerCase().replace(/\\b(fc|cf|sc|afc|club)\\b/g, " ").replace(/[^a-z0-9]+/g, " ").trim();
+}
+
+// Fusionne les mêmes rencontres issues de plusieurs fournisseurs.
+// Les preuves restent toutes attachées à une seule fiche publique.
+function deduplicateMatches(items) {
+  const groups = new Map();
+  for (const match of items) {
+    const timestamp = Date.parse(match.date);
+    if (!Number.isFinite(timestamp) || !match.home || !match.away) continue;
+    const teams = [normalizeTeam(match.home), normalizeTeam(match.away)].sort();
+    const key = [String(match.sport || "unknown").toLowerCase(), ...teams, new Date(timestamp).toISOString()].join("|");
+    if (!groups.has(key)) groups.set(key, []);
+    groups.get(key).push(match);
+  }
+
+  const merged = [];
+  for (const group of groups.values()) {
+    // Priorité à la fiche la plus riche, sans perdre les preuves des autres sources.
+    const ranked = [...group].sort((a, b) => {
+      const score = m =>
+        (m.venue ? 2 : 0) + (m.competition ? 1 : 0) +
+        (Array.isArray(m.source_records) ? m.source_records.length : 0) * 3 +
+        (Array.isArray(m.statistics) || m.recent_results || m.prediction ? 5 : 0);
+      return score(b) - score(a);
+    });
+    const primary = ranked[0];
+    const records = new Map();
+    for (const item of group) {
+      const sourceRecords = Array.isArray(item.source_records) ? item.source_records : [];
+      for (const record of sourceRecords) {
+        const url = record.source_url || record.url || "";
+        const recordKey = [record.source || item.source || "", url, record.external_id || ""].join("|");
+        records.set(recordKey, record);
+      }
+      if (!sourceRecords.length && item.source_url) {
+        const record = { source: item.source || "Source", source_url: item.source_url, external_id: item.external_id || item.id || null, verified_at: item.verified_at || null };
+        records.set([record.source, record.source_url, record.external_id || ""].join("|"), record);
+      }
+    }
+    const sourceRecords = [...records.values()];
+    const sources = [...new Set(group.flatMap(item => [
+      ...(Array.isArray(item.sources) ? item.sources : []),
+      ...(item.source ? [item.source] : [])
+    ]).filter(Boolean))];
+    const sourceUrls = [...new Set(group.flatMap(item => [
+      ...(Array.isArray(item.source_urls) ? item.source_urls : []),
+      ...(item.source_url ? [item.source_url] : [])
+    ]).filter(Boolean))];
+    merged.push({
+      ...primary,
+      sources,
+      source_records: sourceRecords,
+      source_urls: sourceUrls,
+      source_confirmation_level: sourceRecords.length > 1 ? "multi_source" : primary.source_confirmation_level,
+      independent_source_count: new Set(sourceRecords.map(record => {
+        try { return new URL(record.source_url || record.url).hostname.toLowerCase().replace(/^www\\./, ""); }
+        catch { return null; }
+      }).filter(Boolean)).size
+    });
+  }
+  return merged;
+}
+
+const matches = deduplicateMatches(rawMatches);
 function sourceEvidence(match) {
   const records = Array.isArray(match.source_records) ? match.source_records : [];
   const domains = [...new Set(records.map(record => {
