@@ -133,7 +133,6 @@ for (const match of selected) {
   }
 }
 const cache = new Map();
-const footballEventMeta = new Map();
 const retrievedAt = new Date().toISOString();
 
 function parseTeamResults(payload, teamId, scheduleUrl) {
@@ -153,10 +152,6 @@ function parseTeamResults(payload, teamId, scheduleUrl) {
     const date = new Date(competition?.date || event.date || "");
     if (!own || !opponent || !Number.isFinite(ownScore) ||
         !Number.isFinite(opponentScore) || !Number.isFinite(date.getTime())) continue;
-    if (event.id) footballEventMeta.set(String(event.id), {
-      slug: teamSlugById.get(String(teamId)) || null,
-      date: date.toISOString()
-    });
     results.push({
       sport: "football",
       event_id: String(event.id || ""),
@@ -195,120 +190,6 @@ for (let offset = 0; offset < teamEntries.length; offset += 8) {
       cache.set(teamId, []);
     }
   }));
-}
-
-// Fetch detailed ESPN match summaries for a bounded sample of recent results.
-// No retries: stop immediately if ESPN returns 429 and preserve missing values as null.
-const footballSummaryStats = new Map();
-const footballSummaryErrors = [];
-const footballEventIds = new Map();
-for (const match of selected) {
-  for (const teamId of [match.home_team_id, match.away_team_id].filter(Boolean)) {
-    const rows = cache.get(String(teamId)) || [];
-    for (const row of rows.slice(0, 5)) {
-      const eventId = String(row.event_id || "");
-      const meta = footballEventMeta.get(eventId);
-      if (eventId && meta?.slug) footballEventIds.set(eventId, meta);
-    }
-  }
-}
-const footballSummaryQueue = [...footballEventIds.entries()].slice(0, 120);
-let footballSummaryRateLimited = false;
-const canonicalStatAliases = {
-  shots: ["totalshots", "shots"],
-  shots_on_target: ["shotsontarget", "shotsongoal"],
-  shots_off_target: ["shotsofftarget", "shotsoffgoal"],
-  blocked_shots: ["blockedshots"],
-  corners: ["woncorners", "cornerkicks", "corners"],
-  fouls: ["foulscommitted", "fouls"],
-  yellow_cards: ["yellowcards"],
-  red_cards: ["redcards"],
-  possession: ["possessionpct", "possession"],
-  offsides: ["offsides"],
-  saves: ["saves", "goalkeepersaves"],
-  completed_passes: ["completedpasses"],
-  total_passes: ["totalpasses", "passes"],
-  pass_accuracy: ["passcompletion", "passcompletionpct", "passingaccuracy"],
-  tackles: ["totaltackles", "tackles"],
-  interceptions: ["interceptions"],
-  clearances: ["totalclearance", "clearances"],
-  crosses: ["totalcrosses", "crosses"],
-  throw_ins: ["throwins"],
-  free_kicks: ["freekicks"],
-  penalties: ["penalties"]
-};
-const numericStat = value => {
-  if (value === null || value === undefined || value === "") return null;
-  const match = String(value).replace(/,/g, "").match(/-?\d+(?:\.\d+)?/);
-  return match ? Number(match[0]) : null;
-};
-const summaryConcurrency = 6;
-for (let offset = 0; offset < footballSummaryQueue.length && !footballSummaryRateLimited; offset += summaryConcurrency) {
-  const batch = footballSummaryQueue.slice(offset, offset + summaryConcurrency);
-  await Promise.all(batch.map(async ([eventId, meta]) => {
-    try {
-      const url = `${scheduleBase}/${meta.slug}/summary?event=${encodeURIComponent(eventId)}`;
-      const response = await fetch(url, {
-        headers: { accept: "application/json", "user-agent": "ExpertCoupon-free-match-statistics/1.0" },
-        signal: AbortSignal.timeout(12000)
-      });
-      if (response.status === 429) {
-        footballSummaryRateLimited = true;
-        footballSummaryErrors.push({ event_id: eventId, message: "HTTP 429 — collecte détaillée arrêtée sans nouvelle tentative." });
-        return;
-      }
-      if (!response.ok) throw new Error(`HTTP ${response.status}`);
-      const payload = await response.json();
-      const teams = Array.isArray(payload.boxscore?.teams) ? payload.boxscore.teams : [];
-      for (const entry of teams) {
-        const team = entry.team || {};
-        const raw = Array.isArray(entry.statistics) ? entry.statistics : [];
-        const normalized = Object.fromEntries(raw.map(stat => [
-          normalize(stat.name || stat.abbreviation || stat.displayName),
-          numericStat(stat.value ?? stat.displayValue)
-        ]).filter(([key, value]) => key && value !== null));
-        const stats = {};
-        for (const [canonical, aliases] of Object.entries(canonicalStatAliases)) {
-          const found = aliases.find(alias => Object.prototype.hasOwnProperty.call(normalized, alias));
-          stats[canonical] = found ? normalized[found] : null;
-        }
-        const hasUsefulStats = Object.values(stats).some(value => value !== null);
-        if (team.id && hasUsefulStats) {
-          footballSummaryStats.set(`${eventId}|${String(team.id)}`, {
-            event_id: eventId,
-            team_id: String(team.id),
-            team: team.displayName || team.name || null,
-            date: meta.date,
-            statistics: stats,
-            raw_statistics: raw.map(stat => ({
-              name: stat.name || stat.displayName || stat.abbreviation || null,
-              value: stat.displayValue ?? stat.value ?? null
-            })),
-            source: "ESPN match summary",
-            source_url: url,
-            verified_at: retrievedAt
-          });
-        }
-      }
-    } catch (error) {
-      footballSummaryErrors.push({ event_id: eventId, message: String(error) });
-    }
-  }));
-}
-function summarizeDetailedTeamStats(results, teamId) {
-  const rows = results.map(row => footballSummaryStats.get(`${String(row.event_id || "")}|${String(teamId || "")}`)).filter(Boolean);
-  const fields = Object.keys(canonicalStatAliases);
-  const averages = Object.fromEntries(fields.map(field => {
-    const values = rows.map(row => row.statistics[field]).filter(value => Number.isFinite(value));
-    return [field, values.length ? Number((values.reduce((sum, value) => sum + value, 0) / values.length).toFixed(2)) : null];
-  }));
-  return {
-    sample_size: rows.length,
-    averages,
-    recent_matches: rows.slice(0, 5),
-    source: "ESPN match summaries",
-    source_urls: [...new Set(rows.map(row => row.source_url))]
-  };
 }
 
 function summarize(results) {
@@ -549,12 +430,6 @@ for (const match of matches) {
     scope: "10 derniers matchs terminés disponibles par équipe, toutes compétitions ESPN",
     home: summarize(homeResults),
     away: summarize(awayResults),
-    detailed_match_statistics: {
-      home: summarizeDetailedTeamStats(homeResults, homeId),
-      away: summarizeDetailedTeamStats(awayResults, awayId),
-      fields: Object.keys(canonicalStatAliases),
-      note: "Moyennes calculées uniquement sur les matchs dont le résumé ESPN fournit effectivement la statistique."
-    },
     comparison_status: homeResults.length >= 10 && awayResults.length >= 10 ? "recent_form_complete" : (homeResults.length && awayResults.length ? "partial_evidence" : "insufficient_sample"),
     source: "ESPN",
     source_url: (homeId && teamSlugById.get(String(homeId)))
@@ -883,12 +758,8 @@ await fs.writeFile(matchesFile, JSON.stringify({
     enriched_matches: enriched,
     teams_requested: teamIds.size,
     team_schedule_errors: errors,
-    detailed_summary_events_requested: footballSummaryQueue.length,
-    detailed_summary_team_rows: footballSummaryStats.size,
-    detailed_summary_errors: footballSummaryErrors,
-    detailed_summary_rate_limited: footballSummaryRateLimited,
     retrieved_at: retrievedAt
   }
 }, null, 2) + "\n");
 
-console.log(`Priority analysis data: ${enriched}/${selected.length} fixtures enriched from ${teamIds.size} team schedules; ${errors.length} team schedule errors; ${footballSummaryStats.size} detailed team-stat rows from ${footballSummaryQueue.length} summaries.`);
+console.log(`Priority analysis data: ${enriched}/${selected.length} fixtures enriched from ${teamIds.size} team schedules; ${errors.length} team schedule errors.`);
