@@ -19,6 +19,7 @@ const [matchesData, board, health, registry, calendar, orders, archive,
   read("data/openai-review-status.json", {}),
   read("data/grok-review-status.json", {})
 ]);
+const archiveResearch = await read("data/archive-research.json", { generated_at: null, coverage: {}, teams: {} });
 const now = new Date();
 const nowIso = now.toISOString();
 const ageHours = value => {
@@ -85,6 +86,9 @@ const report = {
   metrics: {
     matches_active: matches.length, matches_reviewed: Number(healthSummary.matches_reviewed || 0),
     archived_matches: Number(archive.total_archived || healthSummary.archive_total || 0),
+    verified_archived_results: Number(archiveResearch.coverage?.verified_finished || 0),
+    archive_teams_profiled: Object.keys(archiveResearch.teams || {}).length,
+    archive_research_age_hours: ageHours(archiveResearch.generated_at),
     source_observations: Number(healthSummary.source_observations_total || 0),
     source_observations_added_last_cycle: Number(healthSummary.source_observations_added || 0),
     anomalies_detected: anomalyCount, missing_sports: missingSports,
@@ -99,11 +103,18 @@ const report = {
     api_sources_blocked: blockedApiSources.length,
     api_sources_waiting_for_quota: waitingQuotaSources.length
   },
+  archive_research: {
+    agent_id: "archive-research-agent", generated_at: archiveResearch.generated_at || null,
+    execution_mode: archiveResearch.execution_mode || "not_run", coverage: archiveResearch.coverage || {},
+    teams_profiled: Object.keys(archiveResearch.teams || {}).length,
+    policy: "Only source-verified finished results feed historical analysis."
+  },
   api_sources: apiSources,
   freshness: {
     matches_generated_at: matchesData.generated_at || null, matches_age_hours: generatedAge,
     health_generated_at: health.generated_at || null, health_age_hours: healthAge,
-    calendar_generated_at: calendar.generated_at || null, calendar_age_hours: calendarAge
+    calendar_generated_at: calendar.generated_at || null, calendar_age_hours: calendarAge,
+    archive_research_generated_at: archiveResearch.generated_at || null
   },
   missions: {
     total: Number(orderCounts.orders_issued || 0),
