@@ -340,7 +340,12 @@ cache.last_run = {
     football: queue.filter(item => item.sport === "football").length,
     basketball: queue.filter(item => item.sport === "basketball").length
   },
-  queued_remaining: Math.max(0, queue.length - requests),
+  candidate_remaining_by_sport: {
+    football: Math.max(0, candidateCountsBySport.football - requestedBySport.football),
+    basketball: Math.max(0, candidateCountsBySport.basketball - requestedBySport.basketball)
+  },
+  queued_remaining: Math.max(0,
+    candidateCountsBySport.football + candidateCountsBySport.basketball - requests),
   max_requests_per_run: maxRequests,
   attached_result_rows: attached,
   horizon_hours: 72
