@@ -11,7 +11,7 @@ const matches = Array.isArray(input.matches) ? input.matches : [];
 const priority = Array.isArray(board.priority_queue) ? board.priority_queue : [];
 const priorityIds = new Set(priority.map(item => String(item.match_id)));
 const selected = matches.filter(match => priorityIds.has(String(match.id)) && match.sport === "football");
-const base = "https://site.api.espn.com/apis/site/v2/sports/soccer/all/teams";
+const scheduleBase = "https://site.api.espn.com/apis/site/v2/sports/soccer";
 const leagueSlugs = new Map([
   ["English Premier League","eng.1"],["English Championship","eng.2"],
   ["Scottish Premiership","sco.1"],["German Bundesliga","ger.1"],
@@ -67,6 +67,7 @@ const mergeVerifiedResults = (liveRows, archiveRows, kickoff) => {
 
 const teamIds = new Map();
 const teamIdsByLeague = new Map();
+const teamSlugById = new Map();
 const errors = [];
 const sleep = ms => new Promise(resolve => setTimeout(resolve, ms));
 const selectedLeagues = [...new Set(selected.map(match => leagueSlugs.get(match.competition)).filter(Boolean))];
@@ -99,13 +100,13 @@ for (const match of selected) {
   const lookup = teamIdsByLeague.get(slug) || new Map();
   const homeId = match.home_team_id || lookup.get(normalize(match.home));
   const awayId = match.away_team_id || lookup.get(normalize(match.away));
-  if (homeId) { match.home_team_id = String(homeId); teamIds.set(String(homeId), match.home); }
-  if (awayId) { match.away_team_id = String(awayId); teamIds.set(String(awayId), match.away); }
+  if (homeId) { match.home_team_id = String(homeId); teamIds.set(String(homeId), match.home); teamSlugById.set(String(homeId), slug); }
+  if (awayId) { match.away_team_id = String(awayId); teamIds.set(String(awayId), match.away); teamSlugById.set(String(awayId), slug); }
 }
 const cache = new Map();
 const retrievedAt = new Date().toISOString();
 
-function parseTeamResults(payload, teamId) {
+function parseTeamResults(payload, teamId, scheduleUrl) {
   const events = Array.isArray(payload.events) ? payload.events : [];
   const results = [];
   for (const event of events) {
@@ -132,7 +133,7 @@ function parseTeamResults(payload, teamId) {
       goals_against: opponentScore,
       result: ownScore > opponentScore ? "W" : ownScore < opponentScore ? "L" : "D",
       source: "ESPN",
-      source_url: `${base}/${teamId}/schedule`,
+      source_url: scheduleUrl,
       verified_at: retrievedAt
     });
   }
@@ -144,13 +145,16 @@ for (let offset = 0; offset < teamEntries.length; offset += 8) {
   const batch = teamEntries.slice(offset, offset + 8);
   await Promise.all(batch.map(async ([teamId, teamName]) => {
     try {
-      const response = await fetch(`${base}/${encodeURIComponent(teamId)}/schedule`, {
+      const slug = teamSlugById.get(String(teamId));
+      if (!slug) throw new Error("Competition ESPN inconnue pour cette équipe; calendrier non interrogé.");
+      const scheduleUrl = `${scheduleBase}/${slug}/teams/${encodeURIComponent(teamId)}/schedule`;
+      const response = await fetch(scheduleUrl, {
         headers: { accept: "application/json", "user-agent": "ExpertCoupon-free-team-form/1.0" },
         signal: AbortSignal.timeout(10000)
       });
       if (!response.ok) throw new Error(`HTTP ${response.status}`);
       const payload = await response.json();
-      cache.set(teamId, parseTeamResults(payload, teamId));
+      cache.set(teamId, parseTeamResults(payload, teamId, scheduleUrl));
     } catch (error) {
       errors.push({ team_id: teamId, team: teamName, message: String(error) });
       cache.set(teamId, []);
