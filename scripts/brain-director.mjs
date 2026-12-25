@@ -81,7 +81,6 @@ for (const sport of ["football", "basketball"]) {
 for (const [agent, task, reason, executor] of [
   ["form-analyst", "compare_recent_form", "Comparer des périodes récentes et des échantillons comparables.", "scripts/analyze-priority-matches.mjs"],
   ["statistics-analyst", "build_statistical_comparison", "Comparer uniquement des statistiques sourcées.", "scripts/analyze-priority-matches.mjs"],
-  ["team-news-verifier", "check_team_news_and_lineups", "Vérifier les annonces officielles et compositions.", null],
   ["verification-agent", "verify_sources_and_facts", "Contrôler les URL, identifiants, horodatages et fournisseurs indépendants.", "scripts/verify-priority-sources.mjs"]
 ]) add(agent, task, "high", reason, targetIds, executor,
   summarizeTaskStatus(board.task_queue, task, agent),
