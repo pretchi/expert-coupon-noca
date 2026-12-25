@@ -191,7 +191,10 @@
       "api_key_required": false,
       "data_license": "Free for personal and commercial use with visible attribution",
       "attribution": "Required visible credit with link: https://sporting-events.org/data/",
-      "publication_review": "Timed fixtures only; exclude events with missing kickoff time or generic teams; ignore non-football/basketball feeds. Filter past events even if provider marks them scheduled. Keep event URL and retrieval timestamp. Upstream provenance is not fully disclosed: do not count this aggregator as an independent confirmation until its upstream data lineage is verified."
+      "publication_review": "Timed fixtures only; exclude events with missing kickoff time or generic teams; ignore non-football/basketball feeds. Filter past events even if provider marks them scheduled. Keep event URL and retrieval timestamp. Upstream provenance is not fully disclosed: do not count this aggregator as an independent confirmation until its upstream data lineage is verified.",
+      "aliases": [
+        "Sporting Events"
+      ]
     },
     {
       "id": "openfootball-date-crosscheck",
@@ -210,7 +213,10 @@
       "schedule": "once per UTC day; five current-season league files",
       "api_key_required": false,
       "data_license": "CC0-1.0 / Public Domain",
-      "publication_review": "CC0-1.0 date-level cross-check only. Enrich existing football fixtures by team pair and date; never create new active fixtures or infer kickoff times. Current-season data refreshes daily but upstream source updates may lag."
+      "publication_review": "CC0-1.0 date-level cross-check only. Enrich existing football fixtures by team pair and date; never create new active fixtures or infer kickoff times. Current-season data refreshes daily but upstream source updates may lag.",
+      "aliases": [
+        "OpenFootball"
+      ]
     },
     {
       "id": "football-data-org-free-fixtures",
@@ -246,76 +252,57 @@
         "url": "https://www.football-data.org/"
       },
       "publication_review": "Free-tier fixtures and delayed scores only. One request/day; no paid endpoints, odds or retries after auth/quota errors. Use only while subscription is active and keep API key in GitHub Secrets."
-    }
-  ],
-  "candidate_sources": [
+    },
     {
-      "id": "sportsevents24-public-events",
+      "id": "sportsevents24-public-fixtures",
       "name": "SportsEvents24",
       "domain": "sportsevents24.com",
-      "sports": [
-        "football",
-        "basketball",
-        "cricket",
-        "ice_hockey",
-        "volleyball",
-        "handball",
-        "rugby",
-        "american_football",
-        "baseball"
-      ],
+      "url": "https://sportsevents24.com/api",
       "role": [
         "fixtures",
-        "results",
-        "tournaments"
+        "results"
       ],
-      "status": "integrated_guarded_pending_live_validation",
-      "mode": "scheduled_collector_every_other_day",
+      "sports": [
+        "football",
+        "basketball"
+      ],
+      "mode": "quota_limited_secondary_collector",
+      "status": "guarded_validation",
+      "schedule": "At most one request every other UTC day; 15 requests/month and 375-record ceiling",
       "api_key_required": false,
+      "aliases": [
+        "SportsEvents24"
+      ],
       "free_tier": {
         "price": 0,
         "requests_per_day": 100,
         "records_per_month_without_key": 500,
         "records_per_month_with_free_key": 1000
       },
-      "documentation": "https://sportsevents24.com/api",
-      "admission": "Ne pas activer avant vérification de la réponse réelle, des conditions de réutilisation/publication et de l'apport net par sport. Quotas modestes; pas de collecte massive.",
-      "priority_order": 7,
-      "integration_order": 3,
-      "request_policy": "One request every other UTC day; 25 records maximum; rotate football/basketball country selection; monthly internal ceiling 375 records (provider no-key cap 500); no retries; 401/403 manual review; 429 pause until month reset.",
-      "integration": "scripts/collect-diversified-sources.mjs; data/sportsevents24-cache.json; data/sportsevents24-status.json"
+      "publication_review": "Guarded optional feed. One selected sport/country request per run; stop on HTTP 429 or provider error, no retry. Keep only timed, valid fixtures. Do not count as independent confirmation until upstream lineage and actual public reuse terms are verified."
     },
     {
       "id": "balldontlie-free-basic-api",
-      "name": "BALLDONTLIE Free API",
+      "name": "BALLDONTLIE",
       "domain": "balldontlie.io",
-      "url": "https://www.balldontlie.io/",
-      "api": "https://api.balldontlie.io",
-      "documentation": "https://docs.balldontlie.io/",
-      "account_documentation": "https://www.balldontlie.io/account/",
+      "url": "https://docs.balldontlie.io/",
       "role": [
         "fixtures",
         "games",
         "basic_results",
-        "team_metadata",
-        "player_metadata"
+        "team_metadata"
       ],
       "sports": [
-        "basketball",
-        "american_football",
-        "baseball",
-        "football"
+        "basketball"
       ],
-      "competitions": [
-        "NBA",
-        "NFL",
-        "MLB",
-        "EPL"
-      ],
-      "status": "integrated_waiting_for_free_key",
-      "mode": "scheduled_collector_daily_nba_fixtures",
+      "mode": "conditional_collector",
+      "status": "waiting_for_free_api_key",
+      "schedule": "One daily free-tier games request when a $0-tier API key is configured",
       "api_key_required": true,
-      "secret_name": "BALLDONTLIE_API_KEY",
+      "api_key_secret": "BALLDONTLIE_API_KEY",
+      "aliases": [
+        "BALLDONTLIE"
+      ],
       "free_tier": {
         "price": 0,
         "requests_per_minute": 5,
@@ -326,14 +313,10 @@
         ],
         "advanced_game_statistics": false
       },
-      "request_policy": "One request per UTC day, next seven days only, 100 records maximum; no pagination; no odds endpoints; no retry on 401/403/429; pause on access/rate errors.",
-      "publication_review": "Provider Terms of Service section 6 (updated 2026-12-20) expressly permits personal/commercial copying, caching, storing, publishing, displaying and distributing lawfully obtained data. Provider disclaims official status and guarantees; independently cross-check. Free games endpoint only. Never request odds, props or paid statistics.",
-      "admission": "Collector integrated but remains inactive until BALLDONTLIE_API_KEY is configured. No request is sent without the secret.",
-      "priority_order": 2,
-      "api_key_secret": "BALLDONTLIE_API_KEY",
-      "integration_order": 4,
-      "integration": "scripts/collect-diversified-sources.mjs; secret BALLDONTLIE_API_KEY; data/balldontlie-cache.json; data/balldontlie-status.json"
-    },
+      "publication_review": "No request is made without a configured key. Activate only while the provider account remains on its $0 Free tier. Basic games/teams/players only; no advanced paid statistics or odds. Verify current public reuse terms before publishing."
+    }
+  ],
+  "candidate_sources": [
     {
       "id": "football-data-org-free-api",
       "name": "football-data.org Free API",
