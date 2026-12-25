@@ -32,6 +32,18 @@ let cache = { schema_version: 1, provider: "ESPN public event summaries", update
 try { cache = { ...cache, ...JSON.parse(await fs.readFile(cachePath, "utf8")) }; } catch {}
 let audit = null;
 try { audit = JSON.parse(await fs.readFile("data/espn-event-statistics-audit.json", "utf8")); } catch {}
+
+// Remove legacy mislabelled basketball half scores. Basketball summaries use
+// quarter linescores; old cache entries must not be shown as football halves.
+for (const event of Object.values(cache.events || {})) {
+  if (event?.sport !== "basketball" || !Array.isArray(event.teams)) continue;
+  for (const team of event.teams) {
+    if (!Array.isArray(team.statistics)) continue;
+    team.statistics = team.statistics.filter(stat =>
+      !["firstHalfGoals", "secondHalfGoals"].includes(String(stat.name || ""))
+    );
+  }
+}
 const auditEventKey = audit?.sample?.sport && audit?.sample?.slug && audit?.sample?.event_id
   ? [audit.sample.sport, audit.sample.slug, String(audit.sample.event_id)].join("|") : null;
 
