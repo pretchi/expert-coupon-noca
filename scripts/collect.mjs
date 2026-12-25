@@ -769,6 +769,66 @@ for (const match of matches) {
   match.home_country=homeCountry?.name||null; match.home_country_code=homeCountry?.code||null; match.home_flag=homeCountry?.flag||null;
   match.away_country=awayCountry?.name||null; match.away_country_code=awayCountry?.code||null; match.away_flag=awayCountry?.flag||null;
 }
+
+// Collect club crests from ESPN's public team directories, independently of fixture payloads.
+// This is deliberately separate from the scoreboard event objects: those often omit team logos.
+const badgeLeagues = [
+  ...espnLeagues.map(([slug,label])=>({sport:"football",slug,label})),
+  ...additionalEspnLeagues
+];
+const normalizeBadgeTeam = value => String(value||"").normalize("NFKD")
+  .replace(/[\u0300-\u036f]/g,"").toLowerCase()
+  .replace(/&/g," and ").replace(/[^a-z0-9]+/g," ").trim();
+const badgeById = new Map(), badgeByName = new Map();
+const saveBadge = (sport,team) => {
+  if(!team || typeof team!=="object") return;
+  const candidates = [
+    ...(Array.isArray(team.logos)?team.logos:[]).map(item=>item?.href),
+    team.logo, team.logos?.[0]?.url, team.logoUrl
+  ].filter(value=>typeof value==="string" && /^https:\/\//i.test(value));
+  const url = candidates[0];
+  if(!url) return;
+  const record={url,name:team.displayName||team.name||team.shortDisplayName||null,
+    team_id:team.id?String(team.id):null,sport,source:"ESPN"};
+  if(record.team_id) badgeById.set(sport+":"+record.team_id,record);
+  for(const label of [team.displayName,team.name,team.shortDisplayName,team.abbreviation,team.nickname,team.alternateDisplayName]){
+    const key=normalizeBadgeTeam(label);
+    if(key && !badgeByName.has(sport+":"+key)) badgeByName.set(sport+":"+key,record);
+  }
+};
+for(const [index,league] of badgeLeagues.entries()){
+  if(index>0) await sleep(900);
+  try{
+    const url=`https://site.api.espn.com/apis/site/v2/sports/${league.sport}/${league.slug}/teams?limit=1000`;
+    const response=await fetch(url,{headers:{accept:"application/json","user-agent":"ExpertCoupon-team-badge-collector/1.0"},signal:AbortSignal.timeout(8000)});
+    if(!response.ok) throw new Error("HTTP "+response.status);
+    const payload=await response.json();
+    const entries=payload.sports?.flatMap(item=>item.leagues||[])?.flatMap(item=>item.teams||[])
+      || payload.leagues?.flatMap(item=>item.teams||[]) || payload.teams || [];
+    for(const entry of entries) saveBadge(league.sport,entry.team||entry);
+  }catch(error){
+    console.warn(`ESPN team directory skipped ${league.slug}: ${String(error)}`);
+  }
+}
+for(const match of matches){
+  for(const side of ["home","away"]){
+    if(match[side+"_logo"]) continue;
+    const sport=match.sport==="basketball"?"basketball":"football";
+    const id=match[side+"_team_id"]?badgeById.get(sport+":"+String(match[side+"_team_id"])):null;
+    const named=badgeByName.get(sport+":"+normalizeBadgeTeam(match[side]));
+    const badge=id||named;
+    if(badge) match[side+"_logo"]=badge.url;
+  }
+}
+const teamBadges=[...new Map([...badgeById.values()].map(item=>[item.sport+":"+item.team_id,item])).values()];
+await fs.writeFile("data/team-badges.json",JSON.stringify({
+  generated_at:new Date().toISOString(),source:"ESPN public team directories",
+  teams_collected:teamBadges.length,
+  matches_with_both_badges:matches.filter(match=>match.home_logo&&match.away_logo).length,
+  matches_with_one_or_more_badges:matches.filter(match=>match.home_logo||match.away_logo).length,
+  teams:teamBadges
+},null,2)+"\\n");
+console.log(`Collected ${teamBadges.length} team crests; ${matches.filter(match=>match.home_logo||match.away_logo).length}/${matches.length} matches have at least one crest.`);
 await fs.mkdir("data", { recursive: true });
 await fs.writeFile("data/matches.json", JSON.stringify({
   matches,
