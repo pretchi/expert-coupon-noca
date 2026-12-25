@@ -160,4 +160,5 @@ async function main() {
   console.log("BALLDONTLIE:", JSON.stringify(current.balldontlie_summary));
 }
 
-await main();
+const entry = process.argv[1] ? pathToFileURL(path.resolve(process.argv[1])).href : null;
+if (entry && import.meta.url === entry) await main();
