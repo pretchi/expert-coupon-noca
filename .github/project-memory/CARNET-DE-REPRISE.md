@@ -691,3 +691,10 @@ Lecture des archives annuelles :
 - **Tests :** compilation syntaxique réussie de `analysis.html`, `system-status.mjs`, `archive-research-agent.mjs`, `archive-study-agent.mjs`, `validate-archive-memory.mjs`, `build-knowledge-base.mjs` et `simulate-matches.mjs`.
 - **Publication :** le déploiement Pages incluant la fiche d'analyse complète a terminé avec succès. Le nouveau cycle de coordination après l'ajout des métriques Pilotage est encore en attente ; ne pas déclarer sa validation finale avant les logs.
 - **Prochaine action exacte :** vérifier le prochain workflow complet, confirmer que `validate-archive-memory.mjs` réussit et que `data/system-status.json` expose les 2 240 confrontations ; poursuivre ensuite l'audit de couverture multi-sports et des sources événementielles.
+
+### Extension de la mémoire interne aux références multi-sports
+
+- Le second agent catalogue maintenant les références externes séparément de l'archive canonique : 20 372 résultats d'équipes nationales dans six sports (football, rugby, basket, volley, handball, cricket), 60 rencontres Cricsheet et 19 400 lignes NFLverse.
+- Le rapport conserve les périmètres, sources, licences et horodatages. Ces références ne sont pas converties en résultats de clubs ni utilisées automatiquement pour modifier les prédictions.
+- Validation du cycle d'étude : succès. Simulation du cycle 18:42:30Z : 105/112 candidates simulées, 43 rencontres avec au moins un historique d'équipe archivé, 15 H2H vérifiés.
+- La mémoire canonique de clubs reste limitée au football/OpenLigaDB ; priorité suivante : valider l'identité et le périmètre avant d'exploiter les références multi-sports dans les spécialistes correspondants.
