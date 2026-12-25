@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-25T06:20:07.957Z",
+  "updated_at": "2026-12-25T15:49:17.014Z",
   "observations": [
     {
       "url": "https://www.espn.com/soccer/scoreboard/_/league/bel.1",
@@ -125569,18 +125569,6 @@
       "notes": "URL copiée d'une fiche existante; ne constitue pas une validation indépendante."
     },
     {
-      "url": "https://api.livetennisapi.com/api/public/v1/fixtures",
-      "name": "Live Tennis API",
-      "domain": "api.livetennisapi.com",
-      "role": "fixtures",
-      "sport": "tennis",
-      "discovered_by": "tennis-fallback-collector",
-      "discovered_at": "2026-12-25T06:18:45.178Z",
-      "verified_at": null,
-      "status": "awaiting_free_api_key",
-      "notes": "Documentation: https://docs.livetennisapi.com/live-scores.html. Source alternative cataloguée durablement. Seul GET /fixtures du niveau gratuit est autorisé; aucune donnée de cote ou de prédiction n'est utilisée."
-    },
-    {
       "url": "https://www.espn.in/cricket/series/1567215/game/1567251/ajk-jaguars-vs-larkana-bulls-group-a-",
       "name": "ESPN",
       "domain": "espn.in",
@@ -167999,6 +167987,18 @@
       "verified_at": "2026-12-24T21:21:02.905Z",
       "status": "observed_with_source_timestamp",
       "notes": "URL copiée d'une fiche existante; ne constitue pas une validation indépendante."
+    },
+    {
+      "url": "https://api.livetennisapi.com/api/public/v1/fixtures",
+      "name": "Live Tennis API",
+      "domain": "api.livetennisapi.com",
+      "role": "fixtures",
+      "sport": "tennis",
+      "discovered_by": "tennis-fallback-collector",
+      "discovered_at": "2026-12-25T15:49:17.014Z",
+      "verified_at": null,
+      "status": "awaiting_free_api_key",
+      "notes": "Documentation: https://docs.livetennisapi.com/live-scores.html. Source alternative cataloguée durablement. Seul GET /fixtures du niveau gratuit est autorisé; aucune donnée de cote ou de prédiction n'est utilisée."
     }
   ]
 }
