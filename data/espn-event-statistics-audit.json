@@ -1,21 +1,21 @@
 {
   "schema_version": 1,
-  "audited_at": "2026-12-25T20:17:05.798Z",
+  "audited_at": "2026-12-25T20:18:30.999Z",
   "purpose": "One-sample internal validation only; no odds, no prediction inputs, no public publication.",
   "provider": "ESPN public event summary",
   "status": "sample_received_with_statistics",
   "requests_made": 1,
   "sample": {
     "sport": "football",
-    "slug": "sco.1",
-    "event_id": "401878338",
-    "match_id": "espn-401878301",
-    "upcoming_match": "Dundee - St Mirren",
-    "historical_team": "St Mirren",
-    "historical_opponent": "Celtic",
-    "historical_competition": "Scottish Premiership",
-    "historical_date": "2026-11-21T15:00:00.000Z",
-    "source_url": "https://site.api.espn.com/apis/site/v2/sports/soccer/sco.1/summary?event=401878338"
+    "slug": "bel.1",
+    "event_id": "401878946",
+    "match_id": "espn-401878901",
+    "upcoming_match": "Anderlecht - Sint-Truidense",
+    "historical_team": "Anderlecht",
+    "historical_opponent": "Club Brugge",
+    "historical_competition": "Belgian Pro League",
+    "historical_date": "2026-11-08T12:30:00.000Z",
+    "source_url": "https://site.api.espn.com/apis/site/v2/sports/soccer/bel.1/summary?event=401878946"
   },
   "available_team_statistics": [
     "accuratePasses",
@@ -57,10 +57,10 @@
   "notes": [],
   "player_group_shapes": [],
   "leader_group_count": 2,
-  "leader_player_count": 8,
+  "leader_player_count": 7,
   "leader_group_shapes": [
     {
-      "team": "Celtic",
+      "team": "Club Brugge",
       "categories": [
         {
           "name": "Total Shots",
@@ -76,12 +76,12 @@
         },
         {
           "name": "Saves",
-          "leaders": 1
+          "leaders": 0
         }
       ]
     },
     {
-      "team": "St Mirren",
+      "team": "Anderlecht",
       "categories": [
         {
           "name": "Total Shots",
