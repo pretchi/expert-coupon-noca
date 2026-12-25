@@ -479,38 +479,6 @@
       },
       "documentation": "https://sportsevents24.com/api",
       "admission": "Ne pas activer avant vérification de la réponse réelle, des conditions de réutilisation/publication et de l'apport net par sport. Quotas modestes; pas de collecte massive."
-    },
-    {
-      "id": "api-tennis-free",
-      "name": "api.tennis",
-      "domain": "api.tennis",
-      "role": [
-        "tennis_fixtures",
-        "tennis_results",
-        "set_scores",
-        "official_rankings"
-      ],
-      "sports": [
-        "tennis"
-      ],
-      "status": "candidate_free_key_required",
-      "mode": "optional_monthly_quota",
-      "api": "https://api.tennis/v1/matches/upcoming",
-      "documentation": "https://api.tennis/docs.html",
-      "api_key_required": true,
-      "secret_name": "API_TENNIS_KEY",
-      "free_tier": {
-        "price": 0,
-        "requests_per_month": 250,
-        "requests_per_second": 1,
-        "commercial_use": false
-      },
-      "limitations": [
-        "Le calendrier gratuit ne couvre que 1 à 2 jours à venir.",
-        "Quota mensuel limité; appels regroupés et mis en cache.",
-        "Aucun appel avant configuration d'une clé gratuite et confirmation d'un usage non commercial."
-      ],
-      "admission": "Activer uniquement après ajout d'une clé gratuite, validation réelle du format de réponse et contrôle du quota. Ne jamais utiliser les estimations calculées par le fournisseur."
     }
   ],
   "policies": {
@@ -1402,7 +1370,7 @@
       ]
     }
   ],
-  "updated_at": "2026-12-25T16:50:00.832Z",
+  "updated_at": "2026-12-25T16:51:03.833Z",
   "discovery_summary": {
     "domains_catalogued": 8,
     "newly_discovered_pending_review": 3,
@@ -1433,6 +1401,40 @@
       "publication_review": "Removed from the public site and data pipeline. Do not reactivate without a fresh terms-of-use and legal review for the intended jurisdiction.",
       "retired_at": "2026-12-25",
       "retirement_reason": "Conditions publiques interdisant l'extraction automatisée, l'agrégation et la republication sans consentement exprès; aucune activation sans autorisation écrite."
+    },
+    {
+      "id": "api-tennis-free",
+      "name": "api.tennis",
+      "domain": "api.tennis",
+      "role": [
+        "tennis_fixtures",
+        "tennis_results",
+        "set_scores",
+        "official_rankings"
+      ],
+      "sports": [
+        "tennis"
+      ],
+      "status": "rejected",
+      "mode": "optional_monthly_quota",
+      "api": "https://api.tennis/v1/matches/upcoming",
+      "documentation": "https://api.tennis/docs.html",
+      "api_key_required": true,
+      "secret_name": "API_TENNIS_KEY",
+      "free_tier": {
+        "price": 0,
+        "requests_per_month": 250,
+        "requests_per_second": 1,
+        "commercial_use": false
+      },
+      "limitations": [
+        "Le calendrier gratuit ne couvre que 1 à 2 jours à venir.",
+        "Quota mensuel limité; appels regroupés et mis en cache.",
+        "Aucun appel avant configuration d'une clé gratuite et confirmation d'un usage non commercial."
+      ],
+      "admission": "Activer uniquement après ajout d'une clé gratuite, validation réelle du format de réponse et contrôle du quota. Ne jamais utiliser les estimations calculées par le fournisseur.",
+      "retired_at": "2026-12-25T16:51:03.829Z",
+      "retirement_reason": "Écartée : couverture jugée trop limitée pour apporter une valeur suffisante au site."
     }
   ]
 }
