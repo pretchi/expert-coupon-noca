@@ -4,10 +4,11 @@ const read = async (path, fallback) => {
   try { return JSON.parse(await fs.readFile(path, "utf8")); }
   catch { return fallback; }
 };
-const [index, research, ledger] = await Promise.all([
+const [index, research, ledger, external] = await Promise.all([
   read("data/archive/index.json", { generated_at: null, total_archived: 0, years: [] }),
   read("data/archive-research.json", { generated_at: null, coverage: {}, sports: {}, teams: {}, competitions: {}, head_to_head: {}, source_counts: {}, retrieval_index: [] }),
-  read("data/prediction-ledger.json", { pending: {}, settled: {}, summary: {} })
+  read("data/prediction-ledger.json", { pending: {}, settled: {}, summary: {} }),
+  read("data/external-sports-knowledge.json", { generated_at: null, team_results: [], cricket_match_summaries: [], nfl_player_stats: [], sources: {}, policy: null })
 ]);
 const now = new Date().toISOString();
 const rawCoverage = research.coverage || {};
@@ -27,6 +28,45 @@ const sourceRows = Object.entries(research.source_counts || {}).sort((a, b) => b
 const sourceTotal = sourceRows.reduce((sum, [, count]) => sum + Number(count || 0), 0);
 const pendingCount = Object.keys(ledger.pending || {}).length;
 const settledCount = Object.keys(ledger.settled || {}).length;
+const validExternalRow = row => Number.isFinite(Date.parse(row?.date || "")) &&
+  /^https?:\/\//i.test(row?.source_url || "") &&
+  Number.isFinite(Date.parse(row?.retrieved_at || "")) &&
+  Boolean(row?.license);
+const externalTeamRows = (external.team_results || []).filter(validExternalRow);
+const externalSportsCoverage = Object.fromEntries([...new Set(externalTeamRows.map(row => row.sport || "unknown"))].map(sport => {
+  const rows = externalTeamRows.filter(row => row.sport === sport);
+  return [sport, {
+    records: rows.length,
+    national_team_records: rows.filter(row => row.level === "national_team").length,
+    first_date: rows.map(row => row.date).sort()[0] || null,
+    last_date: rows.map(row => row.date).sort().at(-1) || null,
+    sources: [...new Set(rows.map(row => row.source).filter(Boolean))],
+    licenses: [...new Set(rows.map(row => row.license).filter(Boolean))]
+  }];
+}));
+const cricketRows = (external.cricket_match_summaries || []).filter(row =>
+  validExternalRow(row) && Array.isArray(row.teams) && row.teams.length === 2);
+const nflSource = external.sources?.nflverse || {};
+const externalReferenceCatalogue = {
+  generated_at: external.generated_at || null,
+  policy: "Références historiques externes séparées de l'archive canonique. Elles ne deviennent pas des résultats de club ni des scores finaux vérifiés sans contrôle d'identité, de date et de source.",
+  team_result_records: externalTeamRows.length,
+  sports: externalSportsCoverage,
+  cricket: {
+    verified_reference_matches: cricketRows.length,
+    sources: [...new Set(cricketRows.map(row => row.source).filter(Boolean))],
+    licenses: [...new Set(cricketRows.map(row => row.license).filter(Boolean))]
+  },
+  american_football_player_statistics: {
+    rows: (external.nfl_player_stats || []).length,
+    source: "nflverse",
+    url: nflSource.url || null,
+    license: nflSource.license || null,
+    retrieved_at: nflSource.retrieved_at || null,
+    scope: nflSource.scope || "player statistics; not match scores"
+  },
+  source_catalogue: external.sources || {}
+};
 const validHistoricalResult = row => {
   const scoreFor = row.score_for ?? row.goals_for;
   const scoreAgainst = row.score_against ?? row.goals_against;
@@ -80,6 +120,7 @@ const report = {
     records_with_goal_events: Number(coverage.records_with_goal_events || 0),
     sports
   },
+  external_reference_catalogue: externalReferenceCatalogue,
   source_coverage: {
     source_counts: Object.fromEntries(sourceRows),
     source_domains: sourceRows.length,
@@ -137,7 +178,8 @@ const intelligence = {
   teams,
   competitions: research.competitions || {},
   head_to_head: research.head_to_head || {},
-  retrieval_index: research.retrieval_index || []
+  retrieval_index: research.retrieval_index || [],
+  external_reference_catalogue: externalReferenceCatalogue
 };
 await fs.writeFile("data/archive-study.json", JSON.stringify(report, null, 2) + "\n");
 await fs.writeFile("data/archive-intelligence.json", JSON.stringify(intelligence, null, 2) + "\n");
