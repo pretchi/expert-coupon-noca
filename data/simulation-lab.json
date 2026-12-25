@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-25T17:06:55.793Z",
+  "generated_at": "2026-12-25T17:18:45.377Z",
   "agent": "independent-match-simulator-v1",
   "policy": [
     "Décider à partir des seules données sportives datées et vérifiables.",
@@ -13,6 +13,7 @@
     "football_fixtures_considered": 111,
     "simulated": 85,
     "insufficient_history": 26,
+    "fixtures_with_verified_head_to_head": 14,
     "markets_predicted": [
       "1X2",
       "double_chance",
@@ -41,7 +42,7 @@
       "kickoff": "2026-12-26T12:30:00.000Z",
       "home": "Sheffield United",
       "away": "Middlesbrough",
-      "generated_at": "2026-12-25T17:06:55.793Z",
+      "generated_at": "2026-12-25T17:18:45.377Z",
       "agent": "independent-match-simulator-v1",
       "independence": {
         "bookmaker_data_used": false,
@@ -50,7 +51,23 @@
           "recent_verified_team_results",
           "home_away_split",
           "recency_weighting"
+        ],
+        "contextual_evidence_not_used_for_probabilities": [
+          "verified_head_to_head"
         ]
+      },
+      "contextual_evidence": {
+        "head_to_head": {
+          "sample_size": 0,
+          "home_team_record": {
+            "wins": 0,
+            "draws": 0,
+            "losses": 0
+          },
+          "matches": [],
+          "status": "not_found",
+          "influence_on_probabilities": false
+        }
       },
       "model": "recency_weighted_independent_poisson_goals_v1",
       "expected_goals": {
@@ -163,7 +180,7 @@
       "kickoff": "2026-12-26T12:30:00.000Z",
       "home": "Aston Villa",
       "away": "Leeds United",
-      "generated_at": "2026-12-25T17:06:55.793Z",
+      "generated_at": "2026-12-25T17:18:45.377Z",
       "agent": "independent-match-simulator-v1",
       "independence": {
         "bookmaker_data_used": false,
@@ -172,7 +189,23 @@
           "recent_verified_team_results",
           "home_away_split",
           "recency_weighting"
+        ],
+        "contextual_evidence_not_used_for_probabilities": [
+          "verified_head_to_head"
         ]
+      },
+      "contextual_evidence": {
+        "head_to_head": {
+          "sample_size": 0,
+          "home_team_record": {
+            "wins": 0,
+            "draws": 0,
+            "losses": 0
+          },
+          "matches": [],
+          "status": "not_found",
+          "influence_on_probabilities": false
+        }
       },
       "model": "recency_weighted_independent_poisson_goals_v1",
       "expected_goals": {
@@ -285,7 +318,7 @@
       "kickoff": "2026-12-26T12:30:00.000Z",
       "home": "Bolton Wanderers",
       "away": "Burnley",
-      "generated_at": "2026-12-25T17:06:55.793Z",
+      "generated_at": "2026-12-25T17:18:45.377Z",
       "agent": "independent-match-simulator-v1",
       "independence": {
         "bookmaker_data_used": false,
@@ -294,7 +327,23 @@
           "recent_verified_team_results",
           "home_away_split",
           "recency_weighting"
+        ],
+        "contextual_evidence_not_used_for_probabilities": [
+          "verified_head_to_head"
         ]
+      },
+      "contextual_evidence": {
+        "head_to_head": {
+          "sample_size": 0,
+          "home_team_record": {
+            "wins": 0,
+            "draws": 0,
+            "losses": 0
+          },
+          "matches": [],
+          "status": "not_found",
+          "influence_on_probabilities": false
+        }
       },
       "model": "recency_weighted_independent_poisson_goals_v1",
       "expected_goals": {
@@ -407,7 +456,7 @@
       "kickoff": "2026-12-26T15:00:00.000Z",
       "home": "Celtic",
       "away": "Motherwell",
-      "generated_at": "2026-12-25T17:06:55.793Z",
+      "generated_at": "2026-12-25T17:18:45.377Z",
       "agent": "independent-match-simulator-v1",
       "independence": {
         "bookmaker_data_used": false,
@@ -416,7 +465,23 @@
           "recent_verified_team_results",
           "home_away_split",
           "recency_weighting"
+        ],
+        "contextual_evidence_not_used_for_probabilities": [
+          "verified_head_to_head"
         ]
+      },
+      "contextual_evidence": {
+        "head_to_head": {
+          "sample_size": 0,
+          "home_team_record": {
+            "wins": 0,
+            "draws": 0,
+            "losses": 0
+          },
+          "matches": [],
+          "status": "not_found",
+          "influence_on_probabilities": false
+        }
       },
       "model": "recency_weighted_independent_poisson_goals_v1",
       "expected_goals": {
@@ -529,7 +594,7 @@
       "kickoff": "2026-12-26T15:00:00.000Z",
       "home": "Everton",
       "away": "Sunderland",
-      "generated_at": "2026-12-25T17:06:55.793Z",
+      "generated_at": "2026-12-25T17:18:45.377Z",
       "agent": "independent-match-simulator-v1",
       "independence": {
         "bookmaker_data_used": false,
@@ -538,7 +603,23 @@
           "recent_verified_team_results",
           "home_away_split",
           "recency_weighting"
+        ],
+        "contextual_evidence_not_used_for_probabilities": [
+          "verified_head_to_head"
         ]
+      },
+      "contextual_evidence": {
+        "head_to_head": {
+          "sample_size": 0,
+          "home_team_record": {
+            "wins": 0,
+            "draws": 0,
+            "losses": 0
+          },
+          "matches": [],
+          "status": "not_found",
+          "influence_on_probabilities": false
+        }
       },
       "model": "recency_weighted_independent_poisson_goals_v1",
       "expected_goals": {
@@ -651,7 +732,7 @@
       "kickoff": "2026-12-26T15:00:00.000Z",
       "home": "Fulham",
       "away": "Brighton & Hove Albion",
-      "generated_at": "2026-12-25T17:06:55.793Z",
+      "generated_at": "2026-12-25T17:18:45.377Z",
       "agent": "independent-match-simulator-v1",
       "independence": {
         "bookmaker_data_used": false,
@@ -660,7 +741,23 @@
           "recent_verified_team_results",
           "home_away_split",
           "recency_weighting"
+        ],
+        "contextual_evidence_not_used_for_probabilities": [
+          "verified_head_to_head"
         ]
+      },
+      "contextual_evidence": {
+        "head_to_head": {
+          "sample_size": 0,
+          "home_team_record": {
+            "wins": 0,
+            "draws": 0,
+            "losses": 0
+          },
+          "matches": [],
+          "status": "not_found",
+          "influence_on_probabilities": false
+        }
       },
       "model": "recency_weighted_independent_poisson_goals_v1",
       "expected_goals": {
@@ -773,7 +870,7 @@
       "kickoff": "2026-12-26T15:00:00.000Z",
       "home": "Ipswich Town",
       "away": "Brentford",
-      "generated_at": "2026-12-25T17:06:55.793Z",
+      "generated_at": "2026-12-25T17:18:45.377Z",
       "agent": "independent-match-simulator-v1",
       "independence": {
         "bookmaker_data_used": false,
@@ -782,7 +879,23 @@
           "recent_verified_team_results",
           "home_away_split",
           "recency_weighting"
+        ],
+        "contextual_evidence_not_used_for_probabilities": [
+          "verified_head_to_head"
         ]
+      },
+      "contextual_evidence": {
+        "head_to_head": {
+          "sample_size": 0,
+          "home_team_record": {
+            "wins": 0,
+            "draws": 0,
+            "losses": 0
+          },
+          "matches": [],
+          "status": "not_found",
+          "influence_on_probabilities": false
+        }
       },
       "model": "recency_weighted_independent_poisson_goals_v1",
       "expected_goals": {
@@ -895,7 +1008,7 @@
       "kickoff": "2026-12-26T15:00:00.000Z",
       "home": "Tottenham Hotspur",
       "away": "AFC Bournemouth",
-      "generated_at": "2026-12-25T17:06:55.793Z",
+      "generated_at": "2026-12-25T17:18:45.377Z",
       "agent": "independent-match-simulator-v1",
       "independence": {
         "bookmaker_data_used": false,
@@ -904,7 +1017,23 @@
           "recent_verified_team_results",
           "home_away_split",
           "recency_weighting"
+        ],
+        "contextual_evidence_not_used_for_probabilities": [
+          "verified_head_to_head"
         ]
+      },
+      "contextual_evidence": {
+        "head_to_head": {
+          "sample_size": 0,
+          "home_team_record": {
+            "wins": 0,
+            "draws": 0,
+            "losses": 0
+          },
+          "matches": [],
+          "status": "not_found",
+          "influence_on_probabilities": false
+        }
       },
       "model": "recency_weighted_independent_poisson_goals_v1",
       "expected_goals": {
@@ -1017,7 +1146,7 @@
       "kickoff": "2026-12-26T15:00:00.000Z",
       "home": "Blackburn Rovers",
       "away": "Birmingham City",
-      "generated_at": "2026-12-25T17:06:55.793Z",
+      "generated_at": "2026-12-25T17:18:45.377Z",
       "agent": "independent-match-simulator-v1",
       "independence": {
         "bookmaker_data_used": false,
@@ -1026,7 +1155,23 @@
           "recent_verified_team_results",
           "home_away_split",
           "recency_weighting"
+        ],
+        "contextual_evidence_not_used_for_probabilities": [
+          "verified_head_to_head"
         ]
+      },
+      "contextual_evidence": {
+        "head_to_head": {
+          "sample_size": 0,
+          "home_team_record": {
+            "wins": 0,
+            "draws": 0,
+            "losses": 0
+          },
+          "matches": [],
+          "status": "not_found",
+          "influence_on_probabilities": false
+        }
       },
       "model": "recency_weighted_independent_poisson_goals_v1",
       "expected_goals": {
@@ -1139,7 +1284,7 @@
       "kickoff": "2026-12-26T15:00:00.000Z",
       "home": "Cardiff City",
       "away": "Millwall",
-      "generated_at": "2026-12-25T17:06:55.793Z",
+      "generated_at": "2026-12-25T17:18:45.377Z",
       "agent": "independent-match-simulator-v1",
       "independence": {
         "bookmaker_data_used": false,
@@ -1148,7 +1293,23 @@
           "recent_verified_team_results",
           "home_away_split",
           "recency_weighting"
+        ],
+        "contextual_evidence_not_used_for_probabilities": [
+          "verified_head_to_head"
         ]
+      },
+      "contextual_evidence": {
+        "head_to_head": {
+          "sample_size": 0,
+          "home_team_record": {
+            "wins": 0,
+            "draws": 0,
+            "losses": 0
+          },
+          "matches": [],
+          "status": "not_found",
+          "influence_on_probabilities": false
+        }
       },
       "model": "recency_weighted_independent_poisson_goals_v1",
       "expected_goals": {
@@ -1261,7 +1422,7 @@
       "kickoff": "2026-12-26T15:00:00.000Z",
       "home": "Charlton Athletic",
       "away": "Southampton",
-      "generated_at": "2026-12-25T17:06:55.793Z",
+      "generated_at": "2026-12-25T17:18:45.377Z",
       "agent": "independent-match-simulator-v1",
       "independence": {
         "bookmaker_data_used": false,
@@ -1270,7 +1431,23 @@
           "recent_verified_team_results",
           "home_away_split",
           "recency_weighting"
+        ],
+        "contextual_evidence_not_used_for_probabilities": [
+          "verified_head_to_head"
         ]
+      },
+      "contextual_evidence": {
+        "head_to_head": {
+          "sample_size": 0,
+          "home_team_record": {
+            "wins": 0,
+            "draws": 0,
+            "losses": 0
+          },
+          "matches": [],
+          "status": "not_found",
+          "influence_on_probabilities": false
+        }
       },
       "model": "recency_weighted_independent_poisson_goals_v1",
       "expected_goals": {
@@ -1383,7 +1560,7 @@
       "kickoff": "2026-12-26T15:00:00.000Z",
       "home": "Lincoln City",
       "away": "West Bromwich Albion",
-      "generated_at": "2026-12-25T17:06:55.793Z",
+      "generated_at": "2026-12-25T17:18:45.377Z",
       "agent": "independent-match-simulator-v1",
       "independence": {
         "bookmaker_data_used": false,
@@ -1392,7 +1569,23 @@
           "recent_verified_team_results",
           "home_away_split",
           "recency_weighting"
+        ],
+        "contextual_evidence_not_used_for_probabilities": [
+          "verified_head_to_head"
         ]
+      },
+      "contextual_evidence": {
+        "head_to_head": {
+          "sample_size": 0,
+          "home_team_record": {
+            "wins": 0,
+            "draws": 0,
+            "losses": 0
+          },
+          "matches": [],
+          "status": "not_found",
+          "influence_on_probabilities": false
+        }
       },
       "model": "recency_weighted_independent_poisson_goals_v1",
       "expected_goals": {
@@ -1505,7 +1698,7 @@
       "kickoff": "2026-12-26T15:00:00.000Z",
       "home": "Portsmouth",
       "away": "Watford",
-      "generated_at": "2026-12-25T17:06:55.793Z",
+      "generated_at": "2026-12-25T17:18:45.377Z",
       "agent": "independent-match-simulator-v1",
       "independence": {
         "bookmaker_data_used": false,
@@ -1514,7 +1707,23 @@
           "recent_verified_team_results",
           "home_away_split",
           "recency_weighting"
+        ],
+        "contextual_evidence_not_used_for_probabilities": [
+          "verified_head_to_head"
         ]
+      },
+      "contextual_evidence": {
+        "head_to_head": {
+          "sample_size": 0,
+          "home_team_record": {
+            "wins": 0,
+            "draws": 0,
+            "losses": 0
+          },
+          "matches": [],
+          "status": "not_found",
+          "influence_on_probabilities": false
+        }
       },
       "model": "recency_weighted_independent_poisson_goals_v1",
       "expected_goals": {
@@ -1627,7 +1836,7 @@
       "kickoff": "2026-12-26T15:00:00.000Z",
       "home": "Preston North End",
       "away": "Derby County",
-      "generated_at": "2026-12-25T17:06:55.793Z",
+      "generated_at": "2026-12-25T17:18:45.377Z",
       "agent": "independent-match-simulator-v1",
       "independence": {
         "bookmaker_data_used": false,
@@ -1636,7 +1845,23 @@
           "recent_verified_team_results",
           "home_away_split",
           "recency_weighting"
+        ],
+        "contextual_evidence_not_used_for_probabilities": [
+          "verified_head_to_head"
         ]
+      },
+      "contextual_evidence": {
+        "head_to_head": {
+          "sample_size": 0,
+          "home_team_record": {
+            "wins": 0,
+            "draws": 0,
+            "losses": 0
+          },
+          "matches": [],
+          "status": "not_found",
+          "influence_on_probabilities": false
+        }
       },
       "model": "recency_weighted_independent_poisson_goals_v1",
       "expected_goals": {
@@ -1749,7 +1974,7 @@
       "kickoff": "2026-12-26T15:00:00.000Z",
       "home": "Queens Park Rangers",
       "away": "Bristol City",
-      "generated_at": "2026-12-25T17:06:55.793Z",
+      "generated_at": "2026-12-25T17:18:45.377Z",
       "agent": "independent-match-simulator-v1",
       "independence": {
         "bookmaker_data_used": false,
@@ -1758,7 +1983,23 @@
           "recent_verified_team_results",
           "home_away_split",
           "recency_weighting"
+        ],
+        "contextual_evidence_not_used_for_probabilities": [
+          "verified_head_to_head"
         ]
+      },
+      "contextual_evidence": {
+        "head_to_head": {
+          "sample_size": 0,
+          "home_team_record": {
+            "wins": 0,
+            "draws": 0,
+            "losses": 0
+          },
+          "matches": [],
+          "status": "not_found",
+          "influence_on_probabilities": false
+        }
       },
       "model": "recency_weighted_independent_poisson_goals_v1",
       "expected_goals": {
@@ -1871,7 +2112,7 @@
       "kickoff": "2026-12-26T15:00:00.000Z",
       "home": "Stoke City",
       "away": "Wrexham",
-      "generated_at": "2026-12-25T17:06:55.793Z",
+      "generated_at": "2026-12-25T17:18:45.377Z",
       "agent": "independent-match-simulator-v1",
       "independence": {
         "bookmaker_data_used": false,
@@ -1880,7 +2121,23 @@
           "recent_verified_team_results",
           "home_away_split",
           "recency_weighting"
+        ],
+        "contextual_evidence_not_used_for_probabilities": [
+          "verified_head_to_head"
         ]
+      },
+      "contextual_evidence": {
+        "head_to_head": {
+          "sample_size": 0,
+          "home_team_record": {
+            "wins": 0,
+            "draws": 0,
+            "losses": 0
+          },
+          "matches": [],
+          "status": "not_found",
+          "influence_on_probabilities": false
+        }
       },
       "model": "recency_weighted_independent_poisson_goals_v1",
       "expected_goals": {
@@ -1993,7 +2250,7 @@
       "kickoff": "2026-12-26T15:00:00.000Z",
       "home": "West Ham United",
       "away": "Norwich City",
-      "generated_at": "2026-12-25T17:06:55.793Z",
+      "generated_at": "2026-12-25T17:18:45.377Z",
       "agent": "independent-match-simulator-v1",
       "independence": {
         "bookmaker_data_used": false,
@@ -2002,7 +2259,23 @@
           "recent_verified_team_results",
           "home_away_split",
           "recency_weighting"
+        ],
+        "contextual_evidence_not_used_for_probabilities": [
+          "verified_head_to_head"
         ]
+      },
+      "contextual_evidence": {
+        "head_to_head": {
+          "sample_size": 0,
+          "home_team_record": {
+            "wins": 0,
+            "draws": 0,
+            "losses": 0
+          },
+          "matches": [],
+          "status": "not_found",
+          "influence_on_probabilities": false
+        }
       },
       "model": "recency_weighted_independent_poisson_goals_v1",
       "expected_goals": {
@@ -2115,7 +2388,7 @@
       "kickoff": "2026-12-26T15:00:00.000Z",
       "home": "Wolverhampton Wanderers",
       "away": "Swansea City",
-      "generated_at": "2026-12-25T17:06:55.793Z",
+      "generated_at": "2026-12-25T17:18:45.377Z",
       "agent": "independent-match-simulator-v1",
       "independence": {
         "bookmaker_data_used": false,
@@ -2124,7 +2397,23 @@
           "recent_verified_team_results",
           "home_away_split",
           "recency_weighting"
+        ],
+        "contextual_evidence_not_used_for_probabilities": [
+          "verified_head_to_head"
         ]
+      },
+      "contextual_evidence": {
+        "head_to_head": {
+          "sample_size": 0,
+          "home_team_record": {
+            "wins": 0,
+            "draws": 0,
+            "losses": 0
+          },
+          "matches": [],
+          "status": "not_found",
+          "influence_on_probabilities": false
+        }
       },
       "model": "recency_weighted_independent_poisson_goals_v1",
       "expected_goals": {
@@ -2237,7 +2526,7 @@
       "kickoff": "2026-12-26T15:00:00.000Z",
       "home": "Dundee",
       "away": "St Mirren",
-      "generated_at": "2026-12-25T17:06:55.793Z",
+      "generated_at": "2026-12-25T17:18:45.377Z",
       "agent": "independent-match-simulator-v1",
       "independence": {
         "bookmaker_data_used": false,
@@ -2246,7 +2535,36 @@
           "recent_verified_team_results",
           "home_away_split",
           "recency_weighting"
+        ],
+        "contextual_evidence_not_used_for_probabilities": [
+          "verified_head_to_head"
         ]
+      },
+      "contextual_evidence": {
+        "head_to_head": {
+          "sample_size": 1,
+          "home_team_record": {
+            "wins": 0,
+            "draws": 0,
+            "losses": 1
+          },
+          "matches": [
+            {
+              "event_id": "401878357",
+              "date": "2026-10-24T14:00:00.000Z",
+              "competition": "Scottish Premiership",
+              "home": "St Mirren",
+              "away": "Dundee",
+              "home_score": 2,
+              "away_score": 1,
+              "source": "ESPN",
+              "source_url": "https://site.api.espn.com/apis/site/v2/sports/soccer/all/teams/261/schedule",
+              "result_for_home_team": "L"
+            }
+          ],
+          "status": "available",
+          "influence_on_probabilities": false
+        }
       },
       "model": "recency_weighted_independent_poisson_goals_v1",
       "expected_goals": {
@@ -2359,7 +2677,7 @@
       "kickoff": "2026-12-26T15:00:00.000Z",
       "home": "Falkirk",
       "away": "Dundee United",
-      "generated_at": "2026-12-25T17:06:55.793Z",
+      "generated_at": "2026-12-25T17:18:45.377Z",
       "agent": "independent-match-simulator-v1",
       "independence": {
         "bookmaker_data_used": false,
@@ -2368,7 +2686,23 @@
           "recent_verified_team_results",
           "home_away_split",
           "recency_weighting"
+        ],
+        "contextual_evidence_not_used_for_probabilities": [
+          "verified_head_to_head"
         ]
+      },
+      "contextual_evidence": {
+        "head_to_head": {
+          "sample_size": 0,
+          "home_team_record": {
+            "wins": 0,
+            "draws": 0,
+            "losses": 0
+          },
+          "matches": [],
+          "status": "not_found",
+          "influence_on_probabilities": false
+        }
       },
       "model": "recency_weighted_independent_poisson_goals_v1",
       "expected_goals": {
@@ -2481,7 +2815,7 @@
       "kickoff": "2026-12-26T15:00:00.000Z",
       "home": "St Johnstone",
       "away": "Aberdeen",
-      "generated_at": "2026-12-25T17:06:55.793Z",
+      "generated_at": "2026-12-25T17:18:45.377Z",
       "agent": "independent-match-simulator-v1",
       "independence": {
         "bookmaker_data_used": false,
@@ -2490,7 +2824,23 @@
           "recent_verified_team_results",
           "home_away_split",
           "recency_weighting"
+        ],
+        "contextual_evidence_not_used_for_probabilities": [
+          "verified_head_to_head"
         ]
+      },
+      "contextual_evidence": {
+        "head_to_head": {
+          "sample_size": 0,
+          "home_team_record": {
+            "wins": 0,
+            "draws": 0,
+            "losses": 0
+          },
+          "matches": [],
+          "status": "not_found",
+          "influence_on_probabilities": false
+        }
       },
       "model": "recency_weighted_independent_poisson_goals_v1",
       "expected_goals": {
@@ -2603,7 +2953,7 @@
       "kickoff": "2026-12-26T15:00:00.000Z",
       "home": "KV Kortrijk",
       "away": "Cercle Brugge KSV",
-      "generated_at": "2026-12-25T17:06:55.793Z",
+      "generated_at": "2026-12-25T17:18:45.377Z",
       "agent": "independent-match-simulator-v1",
       "independence": {
         "bookmaker_data_used": false,
@@ -2612,7 +2962,23 @@
           "recent_verified_team_results",
           "home_away_split",
           "recency_weighting"
+        ],
+        "contextual_evidence_not_used_for_probabilities": [
+          "verified_head_to_head"
         ]
+      },
+      "contextual_evidence": {
+        "head_to_head": {
+          "sample_size": 0,
+          "home_team_record": {
+            "wins": 0,
+            "draws": 0,
+            "losses": 0
+          },
+          "matches": [],
+          "status": "not_found",
+          "influence_on_probabilities": false
+        }
       },
       "model": "recency_weighted_independent_poisson_goals_v1",
       "expected_goals": {
@@ -2725,7 +3091,7 @@
       "kickoff": "2026-12-26T17:30:00.000Z",
       "home": "Hull City",
       "away": "Liverpool",
-      "generated_at": "2026-12-25T17:06:55.793Z",
+      "generated_at": "2026-12-25T17:18:45.377Z",
       "agent": "independent-match-simulator-v1",
       "independence": {
         "bookmaker_data_used": false,
@@ -2734,7 +3100,23 @@
           "recent_verified_team_results",
           "home_away_split",
           "recency_weighting"
+        ],
+        "contextual_evidence_not_used_for_probabilities": [
+          "verified_head_to_head"
         ]
+      },
+      "contextual_evidence": {
+        "head_to_head": {
+          "sample_size": 0,
+          "home_team_record": {
+            "wins": 0,
+            "draws": 0,
+            "losses": 0
+          },
+          "matches": [],
+          "status": "not_found",
+          "influence_on_probabilities": false
+        }
       },
       "model": "recency_weighted_independent_poisson_goals_v1",
       "expected_goals": {
@@ -2847,7 +3229,7 @@
       "kickoff": "2026-12-26T17:45:00.000Z",
       "home": "Kilmarnock",
       "away": "Rangers",
-      "generated_at": "2026-12-25T17:06:55.793Z",
+      "generated_at": "2026-12-25T17:18:45.377Z",
       "agent": "independent-match-simulator-v1",
       "independence": {
         "bookmaker_data_used": false,
@@ -2856,7 +3238,23 @@
           "recent_verified_team_results",
           "home_away_split",
           "recency_weighting"
+        ],
+        "contextual_evidence_not_used_for_probabilities": [
+          "verified_head_to_head"
         ]
+      },
+      "contextual_evidence": {
+        "head_to_head": {
+          "sample_size": 0,
+          "home_team_record": {
+            "wins": 0,
+            "draws": 0,
+            "losses": 0
+          },
+          "matches": [],
+          "status": "not_found",
+          "influence_on_probabilities": false
+        }
       },
       "model": "recency_weighted_independent_poisson_goals_v1",
       "expected_goals": {
@@ -2969,7 +3367,7 @@
       "kickoff": "2026-12-26T19:45:00.000Z",
       "home": "RAAL La Louvière",
       "away": "Waasland-Beveren",
-      "generated_at": "2026-12-25T17:06:55.793Z",
+      "generated_at": "2026-12-25T17:18:45.377Z",
       "agent": "independent-match-simulator-v1",
       "independence": {
         "bookmaker_data_used": false,
@@ -2978,7 +3376,23 @@
           "recent_verified_team_results",
           "home_away_split",
           "recency_weighting"
+        ],
+        "contextual_evidence_not_used_for_probabilities": [
+          "verified_head_to_head"
         ]
+      },
+      "contextual_evidence": {
+        "head_to_head": {
+          "sample_size": 0,
+          "home_team_record": {
+            "wins": 0,
+            "draws": 0,
+            "losses": 0
+          },
+          "matches": [],
+          "status": "not_found",
+          "influence_on_probabilities": false
+        }
       },
       "model": "recency_weighted_independent_poisson_goals_v1",
       "expected_goals": {
@@ -3091,7 +3505,7 @@
       "kickoff": "2026-12-26T20:00:00.000Z",
       "home": "Newcastle United",
       "away": "Manchester City",
-      "generated_at": "2026-12-25T17:06:55.793Z",
+      "generated_at": "2026-12-25T17:18:45.377Z",
       "agent": "independent-match-simulator-v1",
       "independence": {
         "bookmaker_data_used": false,
@@ -3100,7 +3514,23 @@
           "recent_verified_team_results",
           "home_away_split",
           "recency_weighting"
+        ],
+        "contextual_evidence_not_used_for_probabilities": [
+          "verified_head_to_head"
         ]
+      },
+      "contextual_evidence": {
+        "head_to_head": {
+          "sample_size": 0,
+          "home_team_record": {
+            "wins": 0,
+            "draws": 0,
+            "losses": 0
+          },
+          "matches": [],
+          "status": "not_found",
+          "influence_on_probabilities": false
+        }
       },
       "model": "recency_weighted_independent_poisson_goals_v1",
       "expected_goals": {
@@ -3213,7 +3643,7 @@
       "kickoff": "2026-12-27T12:00:00.000Z",
       "home": "Heart of Midlothian",
       "away": "Hibernian",
-      "generated_at": "2026-12-25T17:06:55.793Z",
+      "generated_at": "2026-12-25T17:18:45.377Z",
       "agent": "independent-match-simulator-v1",
       "independence": {
         "bookmaker_data_used": false,
@@ -3222,7 +3652,23 @@
           "recent_verified_team_results",
           "home_away_split",
           "recency_weighting"
+        ],
+        "contextual_evidence_not_used_for_probabilities": [
+          "verified_head_to_head"
         ]
+      },
+      "contextual_evidence": {
+        "head_to_head": {
+          "sample_size": 0,
+          "home_team_record": {
+            "wins": 0,
+            "draws": 0,
+            "losses": 0
+          },
+          "matches": [],
+          "status": "not_found",
+          "influence_on_probabilities": false
+        }
       },
       "model": "recency_weighted_independent_poisson_goals_v1",
       "expected_goals": {
@@ -3335,7 +3781,7 @@
       "kickoff": "2026-12-27T12:30:00.000Z",
       "home": "Anderlecht",
       "away": "Sint-Truidense",
-      "generated_at": "2026-12-25T17:06:55.793Z",
+      "generated_at": "2026-12-25T17:18:45.377Z",
       "agent": "independent-match-simulator-v1",
       "independence": {
         "bookmaker_data_used": false,
@@ -3344,7 +3790,23 @@
           "recent_verified_team_results",
           "home_away_split",
           "recency_weighting"
+        ],
+        "contextual_evidence_not_used_for_probabilities": [
+          "verified_head_to_head"
         ]
+      },
+      "contextual_evidence": {
+        "head_to_head": {
+          "sample_size": 0,
+          "home_team_record": {
+            "wins": 0,
+            "draws": 0,
+            "losses": 0
+          },
+          "matches": [],
+          "status": "not_found",
+          "influence_on_probabilities": false
+        }
       },
       "model": "recency_weighted_independent_poisson_goals_v1",
       "expected_goals": {
@@ -3457,7 +3919,7 @@
       "kickoff": "2026-12-27T14:00:00.000Z",
       "home": "Coventry City",
       "away": "Chelsea",
-      "generated_at": "2026-12-25T17:06:55.793Z",
+      "generated_at": "2026-12-25T17:18:45.377Z",
       "agent": "independent-match-simulator-v1",
       "independence": {
         "bookmaker_data_used": false,
@@ -3466,7 +3928,23 @@
           "recent_verified_team_results",
           "home_away_split",
           "recency_weighting"
+        ],
+        "contextual_evidence_not_used_for_probabilities": [
+          "verified_head_to_head"
         ]
+      },
+      "contextual_evidence": {
+        "head_to_head": {
+          "sample_size": 0,
+          "home_team_record": {
+            "wins": 0,
+            "draws": 0,
+            "losses": 0
+          },
+          "matches": [],
+          "status": "not_found",
+          "influence_on_probabilities": false
+        }
       },
       "model": "recency_weighted_independent_poisson_goals_v1",
       "expected_goals": {
@@ -3579,7 +4057,7 @@
       "kickoff": "2026-12-27T15:00:00.000Z",
       "home": "Racing Genk",
       "away": "Lommel SK",
-      "generated_at": "2026-12-25T17:06:55.793Z",
+      "generated_at": "2026-12-25T17:18:45.377Z",
       "agent": "independent-match-simulator-v1",
       "independence": {
         "bookmaker_data_used": false,
@@ -3588,7 +4066,23 @@
           "recent_verified_team_results",
           "home_away_split",
           "recency_weighting"
+        ],
+        "contextual_evidence_not_used_for_probabilities": [
+          "verified_head_to_head"
         ]
+      },
+      "contextual_evidence": {
+        "head_to_head": {
+          "sample_size": 0,
+          "home_team_record": {
+            "wins": 0,
+            "draws": 0,
+            "losses": 0
+          },
+          "matches": [],
+          "status": "not_found",
+          "influence_on_probabilities": false
+        }
       },
       "model": "recency_weighted_independent_poisson_goals_v1",
       "expected_goals": {
@@ -3701,7 +4195,7 @@
       "kickoff": "2026-12-27T15:30:00.000Z",
       "home": "Santa Clara",
       "away": "Estrela",
-      "generated_at": "2026-12-25T17:06:55.793Z",
+      "generated_at": "2026-12-25T17:18:45.377Z",
       "agent": "independent-match-simulator-v1",
       "independence": {
         "bookmaker_data_used": false,
@@ -3710,7 +4204,23 @@
           "recent_verified_team_results",
           "home_away_split",
           "recency_weighting"
+        ],
+        "contextual_evidence_not_used_for_probabilities": [
+          "verified_head_to_head"
         ]
+      },
+      "contextual_evidence": {
+        "head_to_head": {
+          "sample_size": 0,
+          "home_team_record": {
+            "wins": 0,
+            "draws": 0,
+            "losses": 0
+          },
+          "matches": [],
+          "status": "not_found",
+          "influence_on_probabilities": false
+        }
       },
       "model": "recency_weighted_independent_poisson_goals_v1",
       "expected_goals": {
@@ -3823,7 +4333,7 @@
       "kickoff": "2026-12-27T16:30:00.000Z",
       "home": "Manchester United",
       "away": "Nottingham Forest",
-      "generated_at": "2026-12-25T17:06:55.793Z",
+      "generated_at": "2026-12-25T17:18:45.377Z",
       "agent": "independent-match-simulator-v1",
       "independence": {
         "bookmaker_data_used": false,
@@ -3832,7 +4342,23 @@
           "recent_verified_team_results",
           "home_away_split",
           "recency_weighting"
+        ],
+        "contextual_evidence_not_used_for_probabilities": [
+          "verified_head_to_head"
         ]
+      },
+      "contextual_evidence": {
+        "head_to_head": {
+          "sample_size": 0,
+          "home_team_record": {
+            "wins": 0,
+            "draws": 0,
+            "losses": 0
+          },
+          "matches": [],
+          "status": "not_found",
+          "influence_on_probabilities": false
+        }
       },
       "model": "recency_weighted_independent_poisson_goals_v1",
       "expected_goals": {
@@ -3945,7 +4471,7 @@
       "kickoff": "2026-12-27T17:30:00.000Z",
       "home": "KAA Gent",
       "away": "Antwerp",
-      "generated_at": "2026-12-25T17:06:55.793Z",
+      "generated_at": "2026-12-25T17:18:45.377Z",
       "agent": "independent-match-simulator-v1",
       "independence": {
         "bookmaker_data_used": false,
@@ -3954,7 +4480,23 @@
           "recent_verified_team_results",
           "home_away_split",
           "recency_weighting"
+        ],
+        "contextual_evidence_not_used_for_probabilities": [
+          "verified_head_to_head"
         ]
+      },
+      "contextual_evidence": {
+        "head_to_head": {
+          "sample_size": 0,
+          "home_team_record": {
+            "wins": 0,
+            "draws": 0,
+            "losses": 0
+          },
+          "matches": [],
+          "status": "not_found",
+          "influence_on_probabilities": false
+        }
       },
       "model": "recency_weighted_independent_poisson_goals_v1",
       "expected_goals": {
@@ -4067,7 +4609,7 @@
       "kickoff": "2026-12-27T19:00:00.000Z",
       "home": "Crystal Palace",
       "away": "Arsenal",
-      "generated_at": "2026-12-25T17:06:55.793Z",
+      "generated_at": "2026-12-25T17:18:45.377Z",
       "agent": "independent-match-simulator-v1",
       "independence": {
         "bookmaker_data_used": false,
@@ -4076,7 +4618,23 @@
           "recent_verified_team_results",
           "home_away_split",
           "recency_weighting"
+        ],
+        "contextual_evidence_not_used_for_probabilities": [
+          "verified_head_to_head"
         ]
+      },
+      "contextual_evidence": {
+        "head_to_head": {
+          "sample_size": 0,
+          "home_team_record": {
+            "wins": 0,
+            "draws": 0,
+            "losses": 0
+          },
+          "matches": [],
+          "status": "not_found",
+          "influence_on_probabilities": false
+        }
       },
       "model": "recency_weighted_independent_poisson_goals_v1",
       "expected_goals": {
@@ -4189,7 +4747,7 @@
       "kickoff": "2026-12-28T18:00:00.000Z",
       "home": "Maritimo",
       "away": "Braga",
-      "generated_at": "2026-12-25T17:06:55.793Z",
+      "generated_at": "2026-12-25T17:18:45.377Z",
       "agent": "independent-match-simulator-v1",
       "independence": {
         "bookmaker_data_used": false,
@@ -4198,7 +4756,23 @@
           "recent_verified_team_results",
           "home_away_split",
           "recency_weighting"
+        ],
+        "contextual_evidence_not_used_for_probabilities": [
+          "verified_head_to_head"
         ]
+      },
+      "contextual_evidence": {
+        "head_to_head": {
+          "sample_size": 0,
+          "home_team_record": {
+            "wins": 0,
+            "draws": 0,
+            "losses": 0
+          },
+          "matches": [],
+          "status": "not_found",
+          "influence_on_probabilities": false
+        }
       },
       "model": "recency_weighted_independent_poisson_goals_v1",
       "expected_goals": {
@@ -4311,7 +4885,7 @@
       "kickoff": "2026-12-28T18:45:00.000Z",
       "home": "Gil Vicente",
       "away": "Arouca",
-      "generated_at": "2026-12-25T17:06:55.793Z",
+      "generated_at": "2026-12-25T17:18:45.377Z",
       "agent": "independent-match-simulator-v1",
       "independence": {
         "bookmaker_data_used": false,
@@ -4320,7 +4894,23 @@
           "recent_verified_team_results",
           "home_away_split",
           "recency_weighting"
+        ],
+        "contextual_evidence_not_used_for_probabilities": [
+          "verified_head_to_head"
         ]
+      },
+      "contextual_evidence": {
+        "head_to_head": {
+          "sample_size": 0,
+          "home_team_record": {
+            "wins": 0,
+            "draws": 0,
+            "losses": 0
+          },
+          "matches": [],
+          "status": "not_found",
+          "influence_on_probabilities": false
+        }
       },
       "model": "recency_weighted_independent_poisson_goals_v1",
       "expected_goals": {
@@ -4433,7 +5023,7 @@
       "kickoff": "2026-12-28T20:45:00.000Z",
       "home": "FC Porto",
       "away": "C.D. Nacional",
-      "generated_at": "2026-12-25T17:06:55.793Z",
+      "generated_at": "2026-12-25T17:18:45.377Z",
       "agent": "independent-match-simulator-v1",
       "independence": {
         "bookmaker_data_used": false,
@@ -4442,7 +5032,23 @@
           "recent_verified_team_results",
           "home_away_split",
           "recency_weighting"
+        ],
+        "contextual_evidence_not_used_for_probabilities": [
+          "verified_head_to_head"
         ]
+      },
+      "contextual_evidence": {
+        "head_to_head": {
+          "sample_size": 0,
+          "home_team_record": {
+            "wins": 0,
+            "draws": 0,
+            "losses": 0
+          },
+          "matches": [],
+          "status": "not_found",
+          "influence_on_probabilities": false
+        }
       },
       "model": "recency_weighted_independent_poisson_goals_v1",
       "expected_goals": {
@@ -4555,7 +5161,7 @@
       "kickoff": "2026-12-29T18:00:00.000Z",
       "home": "Wrexham",
       "away": "Blackburn Rovers",
-      "generated_at": "2026-12-25T17:06:55.793Z",
+      "generated_at": "2026-12-25T17:18:45.377Z",
       "agent": "independent-match-simulator-v1",
       "independence": {
         "bookmaker_data_used": false,
@@ -4564,7 +5170,23 @@
           "recent_verified_team_results",
           "home_away_split",
           "recency_weighting"
+        ],
+        "contextual_evidence_not_used_for_probabilities": [
+          "verified_head_to_head"
         ]
+      },
+      "contextual_evidence": {
+        "head_to_head": {
+          "sample_size": 0,
+          "home_team_record": {
+            "wins": 0,
+            "draws": 0,
+            "losses": 0
+          },
+          "matches": [],
+          "status": "not_found",
+          "influence_on_probabilities": false
+        }
       },
       "model": "recency_weighted_independent_poisson_goals_v1",
       "expected_goals": {
@@ -4677,7 +5299,7 @@
       "kickoff": "2026-12-29T18:45:00.000Z",
       "home": "Casa Pia",
       "away": "FC Famalicao",
-      "generated_at": "2026-12-25T17:06:55.793Z",
+      "generated_at": "2026-12-25T17:18:45.377Z",
       "agent": "independent-match-simulator-v1",
       "independence": {
         "bookmaker_data_used": false,
@@ -4686,7 +5308,23 @@
           "recent_verified_team_results",
           "home_away_split",
           "recency_weighting"
+        ],
+        "contextual_evidence_not_used_for_probabilities": [
+          "verified_head_to_head"
         ]
+      },
+      "contextual_evidence": {
+        "head_to_head": {
+          "sample_size": 0,
+          "home_team_record": {
+            "wins": 0,
+            "draws": 0,
+            "losses": 0
+          },
+          "matches": [],
+          "status": "not_found",
+          "influence_on_probabilities": false
+        }
       },
       "model": "recency_weighted_independent_poisson_goals_v1",
       "expected_goals": {
@@ -4799,7 +5437,7 @@
       "kickoff": "2026-12-29T19:30:00.000Z",
       "home": "Hull City",
       "away": "Leeds United",
-      "generated_at": "2026-12-25T17:06:55.793Z",
+      "generated_at": "2026-12-25T17:18:45.377Z",
       "agent": "independent-match-simulator-v1",
       "independence": {
         "bookmaker_data_used": false,
@@ -4808,7 +5446,23 @@
           "recent_verified_team_results",
           "home_away_split",
           "recency_weighting"
+        ],
+        "contextual_evidence_not_used_for_probabilities": [
+          "verified_head_to_head"
         ]
+      },
+      "contextual_evidence": {
+        "head_to_head": {
+          "sample_size": 0,
+          "home_team_record": {
+            "wins": 0,
+            "draws": 0,
+            "losses": 0
+          },
+          "matches": [],
+          "status": "not_found",
+          "influence_on_probabilities": false
+        }
       },
       "model": "recency_weighted_independent_poisson_goals_v1",
       "expected_goals": {
@@ -4921,7 +5575,7 @@
       "kickoff": "2026-12-29T19:30:00.000Z",
       "home": "Tottenham Hotspur",
       "away": "Brighton & Hove Albion",
-      "generated_at": "2026-12-25T17:06:55.793Z",
+      "generated_at": "2026-12-25T17:18:45.377Z",
       "agent": "independent-match-simulator-v1",
       "independence": {
         "bookmaker_data_used": false,
@@ -4930,7 +5584,23 @@
           "recent_verified_team_results",
           "home_away_split",
           "recency_weighting"
+        ],
+        "contextual_evidence_not_used_for_probabilities": [
+          "verified_head_to_head"
         ]
+      },
+      "contextual_evidence": {
+        "head_to_head": {
+          "sample_size": 0,
+          "home_team_record": {
+            "wins": 0,
+            "draws": 0,
+            "losses": 0
+          },
+          "matches": [],
+          "status": "not_found",
+          "influence_on_probabilities": false
+        }
       },
       "model": "recency_weighted_independent_poisson_goals_v1",
       "expected_goals": {
@@ -5043,7 +5713,7 @@
       "kickoff": "2026-12-29T19:45:00.000Z",
       "home": "Bristol City",
       "away": "Stoke City",
-      "generated_at": "2026-12-25T17:06:55.793Z",
+      "generated_at": "2026-12-25T17:18:45.377Z",
       "agent": "independent-match-simulator-v1",
       "independence": {
         "bookmaker_data_used": false,
@@ -5052,7 +5722,23 @@
           "recent_verified_team_results",
           "home_away_split",
           "recency_weighting"
+        ],
+        "contextual_evidence_not_used_for_probabilities": [
+          "verified_head_to_head"
         ]
+      },
+      "contextual_evidence": {
+        "head_to_head": {
+          "sample_size": 0,
+          "home_team_record": {
+            "wins": 0,
+            "draws": 0,
+            "losses": 0
+          },
+          "matches": [],
+          "status": "not_found",
+          "influence_on_probabilities": false
+        }
       },
       "model": "recency_weighted_independent_poisson_goals_v1",
       "expected_goals": {
@@ -5165,7 +5851,7 @@
       "kickoff": "2026-12-29T19:45:00.000Z",
       "home": "Burnley",
       "away": "Lincoln City",
-      "generated_at": "2026-12-25T17:06:55.793Z",
+      "generated_at": "2026-12-25T17:18:45.377Z",
       "agent": "independent-match-simulator-v1",
       "independence": {
         "bookmaker_data_used": false,
@@ -5174,7 +5860,23 @@
           "recent_verified_team_results",
           "home_away_split",
           "recency_weighting"
+        ],
+        "contextual_evidence_not_used_for_probabilities": [
+          "verified_head_to_head"
         ]
+      },
+      "contextual_evidence": {
+        "head_to_head": {
+          "sample_size": 0,
+          "home_team_record": {
+            "wins": 0,
+            "draws": 0,
+            "losses": 0
+          },
+          "matches": [],
+          "status": "not_found",
+          "influence_on_probabilities": false
+        }
       },
       "model": "recency_weighted_independent_poisson_goals_v1",
       "expected_goals": {
@@ -5287,7 +5989,7 @@
       "kickoff": "2026-12-29T19:45:00.000Z",
       "home": "Derby County",
       "away": "Sheffield United",
-      "generated_at": "2026-12-25T17:06:55.793Z",
+      "generated_at": "2026-12-25T17:18:45.377Z",
       "agent": "independent-match-simulator-v1",
       "independence": {
         "bookmaker_data_used": false,
@@ -5296,7 +5998,23 @@
           "recent_verified_team_results",
           "home_away_split",
           "recency_weighting"
+        ],
+        "contextual_evidence_not_used_for_probabilities": [
+          "verified_head_to_head"
         ]
+      },
+      "contextual_evidence": {
+        "head_to_head": {
+          "sample_size": 0,
+          "home_team_record": {
+            "wins": 0,
+            "draws": 0,
+            "losses": 0
+          },
+          "matches": [],
+          "status": "not_found",
+          "influence_on_probabilities": false
+        }
       },
       "model": "recency_weighted_independent_poisson_goals_v1",
       "expected_goals": {
@@ -5409,7 +6127,7 @@
       "kickoff": "2026-12-29T19:45:00.000Z",
       "home": "Middlesbrough",
       "away": "Bolton Wanderers",
-      "generated_at": "2026-12-25T17:06:55.793Z",
+      "generated_at": "2026-12-25T17:18:45.377Z",
       "agent": "independent-match-simulator-v1",
       "independence": {
         "bookmaker_data_used": false,
@@ -5418,7 +6136,23 @@
           "recent_verified_team_results",
           "home_away_split",
           "recency_weighting"
+        ],
+        "contextual_evidence_not_used_for_probabilities": [
+          "verified_head_to_head"
         ]
+      },
+      "contextual_evidence": {
+        "head_to_head": {
+          "sample_size": 0,
+          "home_team_record": {
+            "wins": 0,
+            "draws": 0,
+            "losses": 0
+          },
+          "matches": [],
+          "status": "not_found",
+          "influence_on_probabilities": false
+        }
       },
       "model": "recency_weighted_independent_poisson_goals_v1",
       "expected_goals": {
@@ -5531,7 +6265,7 @@
       "kickoff": "2026-12-29T19:45:00.000Z",
       "home": "Millwall",
       "away": "Portsmouth",
-      "generated_at": "2026-12-25T17:06:55.793Z",
+      "generated_at": "2026-12-25T17:18:45.377Z",
       "agent": "independent-match-simulator-v1",
       "independence": {
         "bookmaker_data_used": false,
@@ -5540,7 +6274,23 @@
           "recent_verified_team_results",
           "home_away_split",
           "recency_weighting"
+        ],
+        "contextual_evidence_not_used_for_probabilities": [
+          "verified_head_to_head"
         ]
+      },
+      "contextual_evidence": {
+        "head_to_head": {
+          "sample_size": 0,
+          "home_team_record": {
+            "wins": 0,
+            "draws": 0,
+            "losses": 0
+          },
+          "matches": [],
+          "status": "not_found",
+          "influence_on_probabilities": false
+        }
       },
       "model": "recency_weighted_independent_poisson_goals_v1",
       "expected_goals": {
@@ -5653,7 +6403,7 @@
       "kickoff": "2026-12-29T19:45:00.000Z",
       "home": "Norwich City",
       "away": "Charlton Athletic",
-      "generated_at": "2026-12-25T17:06:55.793Z",
+      "generated_at": "2026-12-25T17:18:45.377Z",
       "agent": "independent-match-simulator-v1",
       "independence": {
         "bookmaker_data_used": false,
@@ -5662,7 +6412,23 @@
           "recent_verified_team_results",
           "home_away_split",
           "recency_weighting"
+        ],
+        "contextual_evidence_not_used_for_probabilities": [
+          "verified_head_to_head"
         ]
+      },
+      "contextual_evidence": {
+        "head_to_head": {
+          "sample_size": 0,
+          "home_team_record": {
+            "wins": 0,
+            "draws": 0,
+            "losses": 0
+          },
+          "matches": [],
+          "status": "not_found",
+          "influence_on_probabilities": false
+        }
       },
       "model": "recency_weighted_independent_poisson_goals_v1",
       "expected_goals": {
@@ -5775,7 +6541,7 @@
       "kickoff": "2026-12-29T19:45:00.000Z",
       "home": "Swansea City",
       "away": "Queens Park Rangers",
-      "generated_at": "2026-12-25T17:06:55.793Z",
+      "generated_at": "2026-12-25T17:18:45.377Z",
       "agent": "independent-match-simulator-v1",
       "independence": {
         "bookmaker_data_used": false,
@@ -5784,7 +6550,23 @@
           "recent_verified_team_results",
           "home_away_split",
           "recency_weighting"
+        ],
+        "contextual_evidence_not_used_for_probabilities": [
+          "verified_head_to_head"
         ]
+      },
+      "contextual_evidence": {
+        "head_to_head": {
+          "sample_size": 0,
+          "home_team_record": {
+            "wins": 0,
+            "draws": 0,
+            "losses": 0
+          },
+          "matches": [],
+          "status": "not_found",
+          "influence_on_probabilities": false
+        }
       },
       "model": "recency_weighted_independent_poisson_goals_v1",
       "expected_goals": {
@@ -5897,7 +6679,7 @@
       "kickoff": "2026-12-29T19:45:00.000Z",
       "home": "Watford",
       "away": "Wolverhampton Wanderers",
-      "generated_at": "2026-12-25T17:06:55.793Z",
+      "generated_at": "2026-12-25T17:18:45.377Z",
       "agent": "independent-match-simulator-v1",
       "independence": {
         "bookmaker_data_used": false,
@@ -5906,7 +6688,23 @@
           "recent_verified_team_results",
           "home_away_split",
           "recency_weighting"
+        ],
+        "contextual_evidence_not_used_for_probabilities": [
+          "verified_head_to_head"
         ]
+      },
+      "contextual_evidence": {
+        "head_to_head": {
+          "sample_size": 0,
+          "home_team_record": {
+            "wins": 0,
+            "draws": 0,
+            "losses": 0
+          },
+          "matches": [],
+          "status": "not_found",
+          "influence_on_probabilities": false
+        }
       },
       "model": "recency_weighted_independent_poisson_goals_v1",
       "expected_goals": {
@@ -6019,7 +6817,7 @@
       "kickoff": "2026-12-29T19:45:00.000Z",
       "home": "West Bromwich Albion",
       "away": "Preston North End",
-      "generated_at": "2026-12-25T17:06:55.793Z",
+      "generated_at": "2026-12-25T17:18:45.377Z",
       "agent": "independent-match-simulator-v1",
       "independence": {
         "bookmaker_data_used": false,
@@ -6028,7 +6826,23 @@
           "recent_verified_team_results",
           "home_away_split",
           "recency_weighting"
+        ],
+        "contextual_evidence_not_used_for_probabilities": [
+          "verified_head_to_head"
         ]
+      },
+      "contextual_evidence": {
+        "head_to_head": {
+          "sample_size": 0,
+          "home_team_record": {
+            "wins": 0,
+            "draws": 0,
+            "losses": 0
+          },
+          "matches": [],
+          "status": "not_found",
+          "influence_on_probabilities": false
+        }
       },
       "model": "recency_weighted_independent_poisson_goals_v1",
       "expected_goals": {
@@ -6141,7 +6955,7 @@
       "kickoff": "2026-12-29T20:00:00.000Z",
       "home": "Birmingham City",
       "away": "Cardiff City",
-      "generated_at": "2026-12-25T17:06:55.793Z",
+      "generated_at": "2026-12-25T17:18:45.377Z",
       "agent": "independent-match-simulator-v1",
       "independence": {
         "bookmaker_data_used": false,
@@ -6150,7 +6964,23 @@
           "recent_verified_team_results",
           "home_away_split",
           "recency_weighting"
+        ],
+        "contextual_evidence_not_used_for_probabilities": [
+          "verified_head_to_head"
         ]
+      },
+      "contextual_evidence": {
+        "head_to_head": {
+          "sample_size": 0,
+          "home_team_record": {
+            "wins": 0,
+            "draws": 0,
+            "losses": 0
+          },
+          "matches": [],
+          "status": "not_found",
+          "influence_on_probabilities": false
+        }
       },
       "model": "recency_weighted_independent_poisson_goals_v1",
       "expected_goals": {
@@ -6263,7 +7093,7 @@
       "kickoff": "2026-12-29T20:15:00.000Z",
       "home": "Everton",
       "away": "Manchester City",
-      "generated_at": "2026-12-25T17:06:55.793Z",
+      "generated_at": "2026-12-25T17:18:45.377Z",
       "agent": "independent-match-simulator-v1",
       "independence": {
         "bookmaker_data_used": false,
@@ -6272,7 +7102,23 @@
           "recent_verified_team_results",
           "home_away_split",
           "recency_weighting"
+        ],
+        "contextual_evidence_not_used_for_probabilities": [
+          "verified_head_to_head"
         ]
+      },
+      "contextual_evidence": {
+        "head_to_head": {
+          "sample_size": 0,
+          "home_team_record": {
+            "wins": 0,
+            "draws": 0,
+            "losses": 0
+          },
+          "matches": [],
+          "status": "not_found",
+          "influence_on_probabilities": false
+        }
       },
       "model": "recency_weighted_independent_poisson_goals_v1",
       "expected_goals": {
@@ -6385,7 +7231,7 @@
       "kickoff": "2026-12-29T20:15:00.000Z",
       "home": "Southampton",
       "away": "West Ham United",
-      "generated_at": "2026-12-25T17:06:55.793Z",
+      "generated_at": "2026-12-25T17:18:45.377Z",
       "agent": "independent-match-simulator-v1",
       "independence": {
         "bookmaker_data_used": false,
@@ -6394,7 +7240,23 @@
           "recent_verified_team_results",
           "home_away_split",
           "recency_weighting"
+        ],
+        "contextual_evidence_not_used_for_probabilities": [
+          "verified_head_to_head"
         ]
+      },
+      "contextual_evidence": {
+        "head_to_head": {
+          "sample_size": 0,
+          "home_team_record": {
+            "wins": 0,
+            "draws": 0,
+            "losses": 0
+          },
+          "matches": [],
+          "status": "not_found",
+          "influence_on_probabilities": false
+        }
       },
       "model": "recency_weighted_independent_poisson_goals_v1",
       "expected_goals": {
@@ -6507,7 +7369,7 @@
       "kickoff": "2026-12-29T20:45:00.000Z",
       "home": "Benfica",
       "away": "Sporting CP",
-      "generated_at": "2026-12-25T17:06:55.793Z",
+      "generated_at": "2026-12-25T17:18:45.377Z",
       "agent": "independent-match-simulator-v1",
       "independence": {
         "bookmaker_data_used": false,
@@ -6516,7 +7378,23 @@
           "recent_verified_team_results",
           "home_away_split",
           "recency_weighting"
+        ],
+        "contextual_evidence_not_used_for_probabilities": [
+          "verified_head_to_head"
         ]
+      },
+      "contextual_evidence": {
+        "head_to_head": {
+          "sample_size": 0,
+          "home_team_record": {
+            "wins": 0,
+            "draws": 0,
+            "losses": 0
+          },
+          "matches": [],
+          "status": "not_found",
+          "influence_on_probabilities": false
+        }
       },
       "model": "recency_weighted_independent_poisson_goals_v1",
       "expected_goals": {
@@ -6629,7 +7507,7 @@
       "kickoff": "2026-12-30T19:30:00.000Z",
       "home": "Coventry City",
       "away": "Brentford",
-      "generated_at": "2026-12-25T17:06:55.793Z",
+      "generated_at": "2026-12-25T17:18:45.377Z",
       "agent": "independent-match-simulator-v1",
       "independence": {
         "bookmaker_data_used": false,
@@ -6638,7 +7516,23 @@
           "recent_verified_team_results",
           "home_away_split",
           "recency_weighting"
+        ],
+        "contextual_evidence_not_used_for_probabilities": [
+          "verified_head_to_head"
         ]
+      },
+      "contextual_evidence": {
+        "head_to_head": {
+          "sample_size": 0,
+          "home_team_record": {
+            "wins": 0,
+            "draws": 0,
+            "losses": 0
+          },
+          "matches": [],
+          "status": "not_found",
+          "influence_on_probabilities": false
+        }
       },
       "model": "recency_weighted_independent_poisson_goals_v1",
       "expected_goals": {
@@ -6751,7 +7645,7 @@
       "kickoff": "2026-12-30T19:30:00.000Z",
       "home": "Crystal Palace",
       "away": "AFC Bournemouth",
-      "generated_at": "2026-12-25T17:06:55.793Z",
+      "generated_at": "2026-12-25T17:18:45.377Z",
       "agent": "independent-match-simulator-v1",
       "independence": {
         "bookmaker_data_used": false,
@@ -6760,7 +7654,23 @@
           "recent_verified_team_results",
           "home_away_split",
           "recency_weighting"
+        ],
+        "contextual_evidence_not_used_for_probabilities": [
+          "verified_head_to_head"
         ]
+      },
+      "contextual_evidence": {
+        "head_to_head": {
+          "sample_size": 0,
+          "home_team_record": {
+            "wins": 0,
+            "draws": 0,
+            "losses": 0
+          },
+          "matches": [],
+          "status": "not_found",
+          "influence_on_probabilities": false
+        }
       },
       "model": "recency_weighted_independent_poisson_goals_v1",
       "expected_goals": {
@@ -6873,7 +7783,7 @@
       "kickoff": "2026-12-30T19:30:00.000Z",
       "home": "Fulham",
       "away": "Arsenal",
-      "generated_at": "2026-12-25T17:06:55.793Z",
+      "generated_at": "2026-12-25T17:18:45.377Z",
       "agent": "independent-match-simulator-v1",
       "independence": {
         "bookmaker_data_used": false,
@@ -6882,7 +7792,23 @@
           "recent_verified_team_results",
           "home_away_split",
           "recency_weighting"
+        ],
+        "contextual_evidence_not_used_for_probabilities": [
+          "verified_head_to_head"
         ]
+      },
+      "contextual_evidence": {
+        "head_to_head": {
+          "sample_size": 0,
+          "home_team_record": {
+            "wins": 0,
+            "draws": 0,
+            "losses": 0
+          },
+          "matches": [],
+          "status": "not_found",
+          "influence_on_probabilities": false
+        }
       },
       "model": "recency_weighted_independent_poisson_goals_v1",
       "expected_goals": {
@@ -6995,7 +7921,7 @@
       "kickoff": "2026-12-30T19:30:00.000Z",
       "home": "Manchester United",
       "away": "Sunderland",
-      "generated_at": "2026-12-25T17:06:55.793Z",
+      "generated_at": "2026-12-25T17:18:45.377Z",
       "agent": "independent-match-simulator-v1",
       "independence": {
         "bookmaker_data_used": false,
@@ -7004,7 +7930,23 @@
           "recent_verified_team_results",
           "home_away_split",
           "recency_weighting"
+        ],
+        "contextual_evidence_not_used_for_probabilities": [
+          "verified_head_to_head"
         ]
+      },
+      "contextual_evidence": {
+        "head_to_head": {
+          "sample_size": 0,
+          "home_team_record": {
+            "wins": 0,
+            "draws": 0,
+            "losses": 0
+          },
+          "matches": [],
+          "status": "not_found",
+          "influence_on_probabilities": false
+        }
       },
       "model": "recency_weighted_independent_poisson_goals_v1",
       "expected_goals": {
@@ -7117,7 +8059,7 @@
       "kickoff": "2026-12-30T19:30:00.000Z",
       "home": "Newcastle United",
       "away": "Nottingham Forest",
-      "generated_at": "2026-12-25T17:06:55.793Z",
+      "generated_at": "2026-12-25T17:18:45.377Z",
       "agent": "independent-match-simulator-v1",
       "independence": {
         "bookmaker_data_used": false,
@@ -7126,7 +8068,23 @@
           "recent_verified_team_results",
           "home_away_split",
           "recency_weighting"
+        ],
+        "contextual_evidence_not_used_for_probabilities": [
+          "verified_head_to_head"
         ]
+      },
+      "contextual_evidence": {
+        "head_to_head": {
+          "sample_size": 0,
+          "home_team_record": {
+            "wins": 0,
+            "draws": 0,
+            "losses": 0
+          },
+          "matches": [],
+          "status": "not_found",
+          "influence_on_probabilities": false
+        }
       },
       "model": "recency_weighted_independent_poisson_goals_v1",
       "expected_goals": {
@@ -7239,7 +8197,7 @@
       "kickoff": "2026-12-30T19:45:00.000Z",
       "home": "Aberdeen",
       "away": "Motherwell",
-      "generated_at": "2026-12-25T17:06:55.793Z",
+      "generated_at": "2026-12-25T17:18:45.377Z",
       "agent": "independent-match-simulator-v1",
       "independence": {
         "bookmaker_data_used": false,
@@ -7248,7 +8206,23 @@
           "recent_verified_team_results",
           "home_away_split",
           "recency_weighting"
+        ],
+        "contextual_evidence_not_used_for_probabilities": [
+          "verified_head_to_head"
         ]
+      },
+      "contextual_evidence": {
+        "head_to_head": {
+          "sample_size": 0,
+          "home_team_record": {
+            "wins": 0,
+            "draws": 0,
+            "losses": 0
+          },
+          "matches": [],
+          "status": "not_found",
+          "influence_on_probabilities": false
+        }
       },
       "model": "recency_weighted_independent_poisson_goals_v1",
       "expected_goals": {
@@ -7361,7 +8335,7 @@
       "kickoff": "2026-12-30T19:45:00.000Z",
       "home": "Dundee United",
       "away": "Celtic",
-      "generated_at": "2026-12-25T17:06:55.793Z",
+      "generated_at": "2026-12-25T17:18:45.377Z",
       "agent": "independent-match-simulator-v1",
       "independence": {
         "bookmaker_data_used": false,
@@ -7370,7 +8344,23 @@
           "recent_verified_team_results",
           "home_away_split",
           "recency_weighting"
+        ],
+        "contextual_evidence_not_used_for_probabilities": [
+          "verified_head_to_head"
         ]
+      },
+      "contextual_evidence": {
+        "head_to_head": {
+          "sample_size": 0,
+          "home_team_record": {
+            "wins": 0,
+            "draws": 0,
+            "losses": 0
+          },
+          "matches": [],
+          "status": "not_found",
+          "influence_on_probabilities": false
+        }
       },
       "model": "recency_weighted_independent_poisson_goals_v1",
       "expected_goals": {
@@ -7483,7 +8473,7 @@
       "kickoff": "2026-12-30T19:45:00.000Z",
       "home": "Hibernian",
       "away": "St Mirren",
-      "generated_at": "2026-12-25T17:06:55.793Z",
+      "generated_at": "2026-12-25T17:18:45.377Z",
       "agent": "independent-match-simulator-v1",
       "independence": {
         "bookmaker_data_used": false,
@@ -7492,7 +8482,36 @@
           "recent_verified_team_results",
           "home_away_split",
           "recency_weighting"
+        ],
+        "contextual_evidence_not_used_for_probabilities": [
+          "verified_head_to_head"
         ]
+      },
+      "contextual_evidence": {
+        "head_to_head": {
+          "sample_size": 1,
+          "home_team_record": {
+            "wins": 0,
+            "draws": 1,
+            "losses": 0
+          },
+          "matches": [
+            {
+              "event_id": "401878351",
+              "date": "2026-10-28T19:45:00.000Z",
+              "competition": "Scottish Premiership",
+              "home": "St Mirren",
+              "away": "Hibernian",
+              "home_score": 1,
+              "away_score": 1,
+              "source": "ESPN",
+              "source_url": "https://site.api.espn.com/apis/site/v2/sports/soccer/all/teams/258/schedule",
+              "result_for_home_team": "D"
+            }
+          ],
+          "status": "available",
+          "influence_on_probabilities": false
+        }
       },
       "model": "recency_weighted_independent_poisson_goals_v1",
       "expected_goals": {
@@ -7605,7 +8624,7 @@
       "kickoff": "2026-12-30T19:45:00.000Z",
       "home": "Kilmarnock",
       "away": "Falkirk",
-      "generated_at": "2026-12-25T17:06:55.793Z",
+      "generated_at": "2026-12-25T17:18:45.377Z",
       "agent": "independent-match-simulator-v1",
       "independence": {
         "bookmaker_data_used": false,
@@ -7614,7 +8633,36 @@
           "recent_verified_team_results",
           "home_away_split",
           "recency_weighting"
+        ],
+        "contextual_evidence_not_used_for_probabilities": [
+          "verified_head_to_head"
         ]
+      },
+      "contextual_evidence": {
+        "head_to_head": {
+          "sample_size": 1,
+          "home_team_record": {
+            "wins": 0,
+            "draws": 0,
+            "losses": 1
+          },
+          "matches": [
+            {
+              "event_id": "401878361",
+              "date": "2026-10-24T14:00:00.000Z",
+              "competition": "Scottish Premiership",
+              "home": "Falkirk",
+              "away": "Kilmarnock",
+              "home_score": 3,
+              "away_score": 0,
+              "source": "ESPN",
+              "source_url": "https://site.api.espn.com/apis/site/v2/sports/soccer/all/teams/260/schedule",
+              "result_for_home_team": "L"
+            }
+          ],
+          "status": "available",
+          "influence_on_probabilities": false
+        }
       },
       "model": "recency_weighted_independent_poisson_goals_v1",
       "expected_goals": {
@@ -7727,7 +8775,7 @@
       "kickoff": "2026-12-30T19:45:00.000Z",
       "home": "Rangers",
       "away": "Dundee",
-      "generated_at": "2026-12-25T17:06:55.793Z",
+      "generated_at": "2026-12-25T17:18:45.377Z",
       "agent": "independent-match-simulator-v1",
       "independence": {
         "bookmaker_data_used": false,
@@ -7736,7 +8784,23 @@
           "recent_verified_team_results",
           "home_away_split",
           "recency_weighting"
+        ],
+        "contextual_evidence_not_used_for_probabilities": [
+          "verified_head_to_head"
         ]
+      },
+      "contextual_evidence": {
+        "head_to_head": {
+          "sample_size": 0,
+          "home_team_record": {
+            "wins": 0,
+            "draws": 0,
+            "losses": 0
+          },
+          "matches": [],
+          "status": "not_found",
+          "influence_on_probabilities": false
+        }
       },
       "model": "recency_weighted_independent_poisson_goals_v1",
       "expected_goals": {
@@ -7849,7 +8913,7 @@
       "kickoff": "2026-12-30T19:45:00.000Z",
       "home": "St Johnstone",
       "away": "Heart of Midlothian",
-      "generated_at": "2026-12-25T17:06:55.793Z",
+      "generated_at": "2026-12-25T17:18:45.377Z",
       "agent": "independent-match-simulator-v1",
       "independence": {
         "bookmaker_data_used": false,
@@ -7858,7 +8922,23 @@
           "recent_verified_team_results",
           "home_away_split",
           "recency_weighting"
+        ],
+        "contextual_evidence_not_used_for_probabilities": [
+          "verified_head_to_head"
         ]
+      },
+      "contextual_evidence": {
+        "head_to_head": {
+          "sample_size": 0,
+          "home_team_record": {
+            "wins": 0,
+            "draws": 0,
+            "losses": 0
+          },
+          "matches": [],
+          "status": "not_found",
+          "influence_on_probabilities": false
+        }
       },
       "model": "recency_weighted_independent_poisson_goals_v1",
       "expected_goals": {
@@ -7971,7 +9051,7 @@
       "kickoff": "2026-12-30T20:15:00.000Z",
       "home": "Aston Villa",
       "away": "Liverpool",
-      "generated_at": "2026-12-25T17:06:55.793Z",
+      "generated_at": "2026-12-25T17:18:45.377Z",
       "agent": "independent-match-simulator-v1",
       "independence": {
         "bookmaker_data_used": false,
@@ -7980,7 +9060,23 @@
           "recent_verified_team_results",
           "home_away_split",
           "recency_weighting"
+        ],
+        "contextual_evidence_not_used_for_probabilities": [
+          "verified_head_to_head"
         ]
+      },
+      "contextual_evidence": {
+        "head_to_head": {
+          "sample_size": 0,
+          "home_team_record": {
+            "wins": 0,
+            "draws": 0,
+            "losses": 0
+          },
+          "matches": [],
+          "status": "not_found",
+          "influence_on_probabilities": false
+        }
       },
       "model": "recency_weighted_independent_poisson_goals_v1",
       "expected_goals": {
@@ -8093,7 +9189,7 @@
       "kickoff": "2026-12-30T20:15:00.000Z",
       "home": "Ipswich Town",
       "away": "Chelsea",
-      "generated_at": "2026-12-25T17:06:55.793Z",
+      "generated_at": "2026-12-25T17:18:45.377Z",
       "agent": "independent-match-simulator-v1",
       "independence": {
         "bookmaker_data_used": false,
@@ -8102,7 +9198,23 @@
           "recent_verified_team_results",
           "home_away_split",
           "recency_weighting"
+        ],
+        "contextual_evidence_not_used_for_probabilities": [
+          "verified_head_to_head"
         ]
+      },
+      "contextual_evidence": {
+        "head_to_head": {
+          "sample_size": 0,
+          "home_team_record": {
+            "wins": 0,
+            "draws": 0,
+            "losses": 0
+          },
+          "matches": [],
+          "status": "not_found",
+          "influence_on_probabilities": false
+        }
       },
       "model": "recency_weighted_independent_poisson_goals_v1",
       "expected_goals": {
@@ -8215,7 +9327,7 @@
       "kickoff": "2026-12-30T20:15:00.000Z",
       "home": "Estoril",
       "away": "Alverca",
-      "generated_at": "2026-12-25T17:06:55.793Z",
+      "generated_at": "2026-12-25T17:18:45.377Z",
       "agent": "independent-match-simulator-v1",
       "independence": {
         "bookmaker_data_used": false,
@@ -8224,7 +9336,23 @@
           "recent_verified_team_results",
           "home_away_split",
           "recency_weighting"
+        ],
+        "contextual_evidence_not_used_for_probabilities": [
+          "verified_head_to_head"
         ]
+      },
+      "contextual_evidence": {
+        "head_to_head": {
+          "sample_size": 0,
+          "home_team_record": {
+            "wins": 0,
+            "draws": 0,
+            "losses": 0
+          },
+          "matches": [],
+          "status": "not_found",
+          "influence_on_probabilities": false
+        }
       },
       "model": "recency_weighted_independent_poisson_goals_v1",
       "expected_goals": {
@@ -8337,7 +9465,7 @@
       "kickoff": "2026-12-31T13:10:00.000Z",
       "home": "Al Ettifaq",
       "away": "Al Fayha",
-      "generated_at": "2026-12-25T17:06:55.793Z",
+      "generated_at": "2026-12-25T17:18:45.377Z",
       "agent": "independent-match-simulator-v1",
       "independence": {
         "bookmaker_data_used": false,
@@ -8346,7 +9474,23 @@
           "recent_verified_team_results",
           "home_away_split",
           "recency_weighting"
+        ],
+        "contextual_evidence_not_used_for_probabilities": [
+          "verified_head_to_head"
         ]
+      },
+      "contextual_evidence": {
+        "head_to_head": {
+          "sample_size": 0,
+          "home_team_record": {
+            "wins": 0,
+            "draws": 0,
+            "losses": 0
+          },
+          "matches": [],
+          "status": "not_found",
+          "influence_on_probabilities": false
+        }
       },
       "model": "recency_weighted_independent_poisson_goals_v1",
       "expected_goals": {
@@ -8459,7 +9603,7 @@
       "kickoff": "2026-12-31T15:10:00.000Z",
       "home": "Al Kholood",
       "away": "Al Hazem",
-      "generated_at": "2026-12-25T17:06:55.793Z",
+      "generated_at": "2026-12-25T17:18:45.377Z",
       "agent": "independent-match-simulator-v1",
       "independence": {
         "bookmaker_data_used": false,
@@ -8468,7 +9612,23 @@
           "recent_verified_team_results",
           "home_away_split",
           "recency_weighting"
+        ],
+        "contextual_evidence_not_used_for_probabilities": [
+          "verified_head_to_head"
         ]
+      },
+      "contextual_evidence": {
+        "head_to_head": {
+          "sample_size": 0,
+          "home_team_record": {
+            "wins": 0,
+            "draws": 0,
+            "losses": 0
+          },
+          "matches": [],
+          "status": "not_found",
+          "influence_on_probabilities": false
+        }
       },
       "model": "recency_weighted_independent_poisson_goals_v1",
       "expected_goals": {
@@ -8581,7 +9741,7 @@
       "kickoff": "2026-12-31T17:00:00.000Z",
       "home": "Al Ittihad",
       "away": "Al Taawoun",
-      "generated_at": "2026-12-25T17:06:55.793Z",
+      "generated_at": "2026-12-25T17:18:45.377Z",
       "agent": "independent-match-simulator-v1",
       "independence": {
         "bookmaker_data_used": false,
@@ -8590,7 +9750,23 @@
           "recent_verified_team_results",
           "home_away_split",
           "recency_weighting"
+        ],
+        "contextual_evidence_not_used_for_probabilities": [
+          "verified_head_to_head"
         ]
+      },
+      "contextual_evidence": {
+        "head_to_head": {
+          "sample_size": 0,
+          "home_team_record": {
+            "wins": 0,
+            "draws": 0,
+            "losses": 0
+          },
+          "matches": [],
+          "status": "not_found",
+          "influence_on_probabilities": false
+        }
       },
       "model": "recency_weighted_independent_poisson_goals_v1",
       "expected_goals": {
@@ -8703,7 +9879,7 @@
       "kickoff": "2027-01-01T12:30:00.000Z",
       "home": "Millwall",
       "away": "Wolverhampton Wanderers",
-      "generated_at": "2026-12-25T17:06:55.793Z",
+      "generated_at": "2026-12-25T17:18:45.377Z",
       "agent": "independent-match-simulator-v1",
       "independence": {
         "bookmaker_data_used": false,
@@ -8712,7 +9888,36 @@
           "recent_verified_team_results",
           "home_away_split",
           "recency_weighting"
+        ],
+        "contextual_evidence_not_used_for_probabilities": [
+          "verified_head_to_head"
         ]
+      },
+      "contextual_evidence": {
+        "head_to_head": {
+          "sample_size": 1,
+          "home_team_record": {
+            "wins": 0,
+            "draws": 1,
+            "losses": 0
+          },
+          "matches": [
+            {
+              "event_id": "401880089",
+              "date": "2026-12-12T15:00:00.000Z",
+              "competition": "English League Championship",
+              "home": "Wolverhampton Wanderers",
+              "away": "Millwall",
+              "home_score": 1,
+              "away_score": 1,
+              "source": "ESPN",
+              "source_url": "https://site.api.espn.com/apis/site/v2/sports/soccer/all/teams/391/schedule",
+              "result_for_home_team": "D"
+            }
+          ],
+          "status": "available",
+          "influence_on_probabilities": false
+        }
       },
       "model": "recency_weighted_independent_poisson_goals_v1",
       "expected_goals": {
@@ -8825,7 +10030,7 @@
       "kickoff": "2027-01-01T12:50:00.000Z",
       "home": "Abha",
       "away": "Al Fateh",
-      "generated_at": "2026-12-25T17:06:55.793Z",
+      "generated_at": "2026-12-25T17:18:45.377Z",
       "agent": "independent-match-simulator-v1",
       "independence": {
         "bookmaker_data_used": false,
@@ -8834,7 +10039,23 @@
           "recent_verified_team_results",
           "home_away_split",
           "recency_weighting"
+        ],
+        "contextual_evidence_not_used_for_probabilities": [
+          "verified_head_to_head"
         ]
+      },
+      "contextual_evidence": {
+        "head_to_head": {
+          "sample_size": 0,
+          "home_team_record": {
+            "wins": 0,
+            "draws": 0,
+            "losses": 0
+          },
+          "matches": [],
+          "status": "not_found",
+          "influence_on_probabilities": false
+        }
       },
       "model": "recency_weighted_independent_poisson_goals_v1",
       "expected_goals": {
@@ -8947,7 +10168,7 @@
       "kickoff": "2027-01-01T14:00:00.000Z",
       "home": "Neom SC",
       "away": "Al Ahli",
-      "generated_at": "2026-12-25T17:06:55.793Z",
+      "generated_at": "2026-12-25T17:18:45.377Z",
       "agent": "independent-match-simulator-v1",
       "independence": {
         "bookmaker_data_used": false,
@@ -8956,7 +10177,23 @@
           "recent_verified_team_results",
           "home_away_split",
           "recency_weighting"
+        ],
+        "contextual_evidence_not_used_for_probabilities": [
+          "verified_head_to_head"
         ]
+      },
+      "contextual_evidence": {
+        "head_to_head": {
+          "sample_size": 0,
+          "home_team_record": {
+            "wins": 0,
+            "draws": 0,
+            "losses": 0
+          },
+          "matches": [],
+          "status": "not_found",
+          "influence_on_probabilities": false
+        }
       },
       "model": "recency_weighted_independent_poisson_goals_v1",
       "expected_goals": {
@@ -9069,7 +10306,7 @@
       "kickoff": "2027-01-01T15:00:00.000Z",
       "home": "Birmingham City",
       "away": "Portsmouth",
-      "generated_at": "2026-12-25T17:06:55.793Z",
+      "generated_at": "2026-12-25T17:18:45.377Z",
       "agent": "independent-match-simulator-v1",
       "independence": {
         "bookmaker_data_used": false,
@@ -9078,7 +10315,36 @@
           "recent_verified_team_results",
           "home_away_split",
           "recency_weighting"
+        ],
+        "contextual_evidence_not_used_for_probabilities": [
+          "verified_head_to_head"
         ]
+      },
+      "contextual_evidence": {
+        "head_to_head": {
+          "sample_size": 1,
+          "home_team_record": {
+            "wins": 1,
+            "draws": 0,
+            "losses": 0
+          },
+          "matches": [
+            {
+              "event_id": "401880095",
+              "date": "2026-12-12T15:00:00.000Z",
+              "competition": "English League Championship",
+              "home": "Portsmouth",
+              "away": "Birmingham City",
+              "home_score": 0,
+              "away_score": 1,
+              "source": "ESPN",
+              "source_url": "https://site.api.espn.com/apis/site/v2/sports/soccer/all/teams/392/schedule",
+              "result_for_home_team": "W"
+            }
+          ],
+          "status": "available",
+          "influence_on_probabilities": false
+        }
       },
       "model": "recency_weighted_independent_poisson_goals_v1",
       "expected_goals": {
@@ -9191,7 +10457,7 @@
       "kickoff": "2027-01-01T15:00:00.000Z",
       "home": "Bristol City",
       "away": "West Ham United",
-      "generated_at": "2026-12-25T17:06:55.793Z",
+      "generated_at": "2026-12-25T17:18:45.377Z",
       "agent": "independent-match-simulator-v1",
       "independence": {
         "bookmaker_data_used": false,
@@ -9200,7 +10466,36 @@
           "recent_verified_team_results",
           "home_away_split",
           "recency_weighting"
+        ],
+        "contextual_evidence_not_used_for_probabilities": [
+          "verified_head_to_head"
         ]
+      },
+      "contextual_evidence": {
+        "head_to_head": {
+          "sample_size": 1,
+          "home_team_record": {
+            "wins": 0,
+            "draws": 0,
+            "losses": 1
+          },
+          "matches": [
+            {
+              "event_id": "401880090",
+              "date": "2026-12-12T15:00:00.000Z",
+              "competition": "English League Championship",
+              "home": "West Ham United",
+              "away": "Bristol City",
+              "home_score": 2,
+              "away_score": 0,
+              "source": "ESPN",
+              "source_url": "https://site.api.espn.com/apis/site/v2/sports/soccer/all/teams/333/schedule",
+              "result_for_home_team": "L"
+            }
+          ],
+          "status": "available",
+          "influence_on_probabilities": false
+        }
       },
       "model": "recency_weighted_independent_poisson_goals_v1",
       "expected_goals": {
@@ -9313,7 +10608,7 @@
       "kickoff": "2027-01-01T15:00:00.000Z",
       "home": "Derby County",
       "away": "Blackburn Rovers",
-      "generated_at": "2026-12-25T17:06:55.793Z",
+      "generated_at": "2026-12-25T17:18:45.377Z",
       "agent": "independent-match-simulator-v1",
       "independence": {
         "bookmaker_data_used": false,
@@ -9322,7 +10617,36 @@
           "recent_verified_team_results",
           "home_away_split",
           "recency_weighting"
+        ],
+        "contextual_evidence_not_used_for_probabilities": [
+          "verified_head_to_head"
         ]
+      },
+      "contextual_evidence": {
+        "head_to_head": {
+          "sample_size": 1,
+          "home_team_record": {
+            "wins": 1,
+            "draws": 0,
+            "losses": 0
+          },
+          "matches": [
+            {
+              "event_id": "401880100",
+              "date": "2026-12-12T15:00:00.000Z",
+              "competition": "English League Championship",
+              "home": "Blackburn Rovers",
+              "away": "Derby County",
+              "home_score": 0,
+              "away_score": 1,
+              "source": "ESPN",
+              "source_url": "https://site.api.espn.com/apis/site/v2/sports/soccer/all/teams/374/schedule",
+              "result_for_home_team": "W"
+            }
+          ],
+          "status": "available",
+          "influence_on_probabilities": false
+        }
       },
       "model": "recency_weighted_independent_poisson_goals_v1",
       "expected_goals": {
@@ -9435,7 +10759,7 @@
       "kickoff": "2027-01-01T15:00:00.000Z",
       "home": "Middlesbrough",
       "away": "Preston North End",
-      "generated_at": "2026-12-25T17:06:55.793Z",
+      "generated_at": "2026-12-25T17:18:45.377Z",
       "agent": "independent-match-simulator-v1",
       "independence": {
         "bookmaker_data_used": false,
@@ -9444,7 +10768,36 @@
           "recent_verified_team_results",
           "home_away_split",
           "recency_weighting"
+        ],
+        "contextual_evidence_not_used_for_probabilities": [
+          "verified_head_to_head"
         ]
+      },
+      "contextual_evidence": {
+        "head_to_head": {
+          "sample_size": 1,
+          "home_team_record": {
+            "wins": 1,
+            "draws": 0,
+            "losses": 0
+          },
+          "matches": [
+            {
+              "event_id": "401880094",
+              "date": "2026-12-12T12:30:00.000Z",
+              "competition": "English League Championship",
+              "home": "Preston North End",
+              "away": "Middlesbrough",
+              "home_score": 1,
+              "away_score": 3,
+              "source": "ESPN",
+              "source_url": "https://site.api.espn.com/apis/site/v2/sports/soccer/all/teams/369/schedule",
+              "result_for_home_team": "W"
+            }
+          ],
+          "status": "available",
+          "influence_on_probabilities": false
+        }
       },
       "model": "recency_weighted_independent_poisson_goals_v1",
       "expected_goals": {
@@ -9557,7 +10910,7 @@
       "kickoff": "2027-01-01T15:00:00.000Z",
       "home": "Norwich City",
       "away": "Lincoln City",
-      "generated_at": "2026-12-25T17:06:55.793Z",
+      "generated_at": "2026-12-25T17:18:45.377Z",
       "agent": "independent-match-simulator-v1",
       "independence": {
         "bookmaker_data_used": false,
@@ -9566,7 +10919,36 @@
           "recent_verified_team_results",
           "home_away_split",
           "recency_weighting"
+        ],
+        "contextual_evidence_not_used_for_probabilities": [
+          "verified_head_to_head"
         ]
+      },
+      "contextual_evidence": {
+        "head_to_head": {
+          "sample_size": 1,
+          "home_team_record": {
+            "wins": 0,
+            "draws": 1,
+            "losses": 0
+          },
+          "matches": [
+            {
+              "event_id": "401880096",
+              "date": "2026-12-13T14:00:00.000Z",
+              "competition": "English League Championship",
+              "home": "Lincoln City",
+              "away": "Norwich City",
+              "home_score": 2,
+              "away_score": 2,
+              "source": "ESPN",
+              "source_url": "https://site.api.espn.com/apis/site/v2/sports/soccer/all/teams/381/schedule",
+              "result_for_home_team": "D"
+            }
+          ],
+          "status": "available",
+          "influence_on_probabilities": false
+        }
       },
       "model": "recency_weighted_independent_poisson_goals_v1",
       "expected_goals": {
@@ -9679,7 +11061,7 @@
       "kickoff": "2027-01-01T15:00:00.000Z",
       "home": "Southampton",
       "away": "Cardiff City",
-      "generated_at": "2026-12-25T17:06:55.793Z",
+      "generated_at": "2026-12-25T17:18:45.377Z",
       "agent": "independent-match-simulator-v1",
       "independence": {
         "bookmaker_data_used": false,
@@ -9688,7 +11070,36 @@
           "recent_verified_team_results",
           "home_away_split",
           "recency_weighting"
+        ],
+        "contextual_evidence_not_used_for_probabilities": [
+          "verified_head_to_head"
         ]
+      },
+      "contextual_evidence": {
+        "head_to_head": {
+          "sample_size": 1,
+          "home_team_record": {
+            "wins": 0,
+            "draws": 0,
+            "losses": 1
+          },
+          "matches": [
+            {
+              "event_id": "401880098",
+              "date": "2026-12-12T15:00:00.000Z",
+              "competition": "English League Championship",
+              "home": "Cardiff City",
+              "away": "Southampton",
+              "home_score": 4,
+              "away_score": 1,
+              "source": "ESPN",
+              "source_url": "https://site.api.espn.com/apis/site/v2/sports/soccer/all/teams/376/schedule",
+              "result_for_home_team": "L"
+            }
+          ],
+          "status": "available",
+          "influence_on_probabilities": false
+        }
       },
       "model": "recency_weighted_independent_poisson_goals_v1",
       "expected_goals": {
@@ -9801,7 +11212,7 @@
       "kickoff": "2027-01-01T15:00:00.000Z",
       "home": "Swansea City",
       "away": "Charlton Athletic",
-      "generated_at": "2026-12-25T17:06:55.793Z",
+      "generated_at": "2026-12-25T17:18:45.377Z",
       "agent": "independent-match-simulator-v1",
       "independence": {
         "bookmaker_data_used": false,
@@ -9810,7 +11221,36 @@
           "recent_verified_team_results",
           "home_away_split",
           "recency_weighting"
+        ],
+        "contextual_evidence_not_used_for_probabilities": [
+          "verified_head_to_head"
         ]
+      },
+      "contextual_evidence": {
+        "head_to_head": {
+          "sample_size": 1,
+          "home_team_record": {
+            "wins": 0,
+            "draws": 1,
+            "losses": 0
+          },
+          "matches": [
+            {
+              "event_id": "401880097",
+              "date": "2026-12-12T15:00:00.000Z",
+              "competition": "English League Championship",
+              "home": "Charlton Athletic",
+              "away": "Swansea City",
+              "home_score": 1,
+              "away_score": 1,
+              "source": "ESPN",
+              "source_url": "https://site.api.espn.com/apis/site/v2/sports/soccer/all/teams/318/schedule",
+              "result_for_home_team": "D"
+            }
+          ],
+          "status": "available",
+          "influence_on_probabilities": false
+        }
       },
       "model": "recency_weighted_independent_poisson_goals_v1",
       "expected_goals": {
@@ -9923,7 +11363,7 @@
       "kickoff": "2027-01-01T15:00:00.000Z",
       "home": "Watford",
       "away": "Queens Park Rangers",
-      "generated_at": "2026-12-25T17:06:55.793Z",
+      "generated_at": "2026-12-25T17:18:45.377Z",
       "agent": "independent-match-simulator-v1",
       "independence": {
         "bookmaker_data_used": false,
@@ -9932,7 +11372,36 @@
           "recent_verified_team_results",
           "home_away_split",
           "recency_weighting"
+        ],
+        "contextual_evidence_not_used_for_probabilities": [
+          "verified_head_to_head"
         ]
+      },
+      "contextual_evidence": {
+        "head_to_head": {
+          "sample_size": 1,
+          "home_team_record": {
+            "wins": 0,
+            "draws": 0,
+            "losses": 1
+          },
+          "matches": [
+            {
+              "event_id": "401880093",
+              "date": "2026-12-12T12:30:00.000Z",
+              "competition": "English League Championship",
+              "home": "Queens Park Rangers",
+              "away": "Watford",
+              "home_score": 3,
+              "away_score": 2,
+              "source": "ESPN",
+              "source_url": "https://site.api.espn.com/apis/site/v2/sports/soccer/all/teams/395/schedule",
+              "result_for_home_team": "L"
+            }
+          ],
+          "status": "available",
+          "influence_on_probabilities": false
+        }
       },
       "model": "recency_weighted_independent_poisson_goals_v1",
       "expected_goals": {
@@ -10045,7 +11514,7 @@
       "kickoff": "2027-01-01T15:00:00.000Z",
       "home": "West Bromwich Albion",
       "away": "Stoke City",
-      "generated_at": "2026-12-25T17:06:55.793Z",
+      "generated_at": "2026-12-25T17:18:45.377Z",
       "agent": "independent-match-simulator-v1",
       "independence": {
         "bookmaker_data_used": false,
@@ -10054,7 +11523,36 @@
           "recent_verified_team_results",
           "home_away_split",
           "recency_weighting"
+        ],
+        "contextual_evidence_not_used_for_probabilities": [
+          "verified_head_to_head"
         ]
+      },
+      "contextual_evidence": {
+        "head_to_head": {
+          "sample_size": 1,
+          "home_team_record": {
+            "wins": 0,
+            "draws": 0,
+            "losses": 1
+          },
+          "matches": [
+            {
+              "event_id": "401880091",
+              "date": "2026-12-12T12:30:00.000Z",
+              "competition": "English League Championship",
+              "home": "Stoke City",
+              "away": "West Bromwich Albion",
+              "home_score": 1,
+              "away_score": 0,
+              "source": "ESPN",
+              "source_url": "https://site.api.espn.com/apis/site/v2/sports/soccer/all/teams/383/schedule",
+              "result_for_home_team": "L"
+            }
+          ],
+          "status": "available",
+          "influence_on_probabilities": false
+        }
       },
       "model": "recency_weighted_independent_poisson_goals_v1",
       "expected_goals": {
@@ -10167,7 +11665,7 @@
       "kickoff": "2027-01-01T15:00:00.000Z",
       "home": "Wrexham",
       "away": "Bolton Wanderers",
-      "generated_at": "2026-12-25T17:06:55.793Z",
+      "generated_at": "2026-12-25T17:18:45.377Z",
       "agent": "independent-match-simulator-v1",
       "independence": {
         "bookmaker_data_used": false,
@@ -10176,7 +11674,36 @@
           "recent_verified_team_results",
           "home_away_split",
           "recency_weighting"
+        ],
+        "contextual_evidence_not_used_for_probabilities": [
+          "verified_head_to_head"
         ]
+      },
+      "contextual_evidence": {
+        "head_to_head": {
+          "sample_size": 1,
+          "home_team_record": {
+            "wins": 0,
+            "draws": 0,
+            "losses": 1
+          },
+          "matches": [
+            {
+              "event_id": "401880099",
+              "date": "2026-12-11T20:00:00.000Z",
+              "competition": "English League Championship",
+              "home": "Bolton Wanderers",
+              "away": "Wrexham",
+              "home_score": 1,
+              "away_score": 0,
+              "source": "ESPN",
+              "source_url": "https://site.api.espn.com/apis/site/v2/sports/soccer/all/teams/352/schedule",
+              "result_for_home_team": "L"
+            }
+          ],
+          "status": "available",
+          "influence_on_probabilities": false
+        }
       },
       "model": "recency_weighted_independent_poisson_goals_v1",
       "expected_goals": {
@@ -10289,7 +11816,7 @@
       "kickoff": "2027-01-01T16:30:00.000Z",
       "home": "Al Nassr",
       "away": "Al Hilal",
-      "generated_at": "2026-12-25T17:06:55.793Z",
+      "generated_at": "2026-12-25T17:18:45.377Z",
       "agent": "independent-match-simulator-v1",
       "independence": {
         "bookmaker_data_used": false,
@@ -10298,7 +11825,23 @@
           "recent_verified_team_results",
           "home_away_split",
           "recency_weighting"
+        ],
+        "contextual_evidence_not_used_for_probabilities": [
+          "verified_head_to_head"
         ]
+      },
+      "contextual_evidence": {
+        "head_to_head": {
+          "sample_size": 0,
+          "home_team_record": {
+            "wins": 0,
+            "draws": 0,
+            "losses": 0
+          },
+          "matches": [],
+          "status": "not_found",
+          "influence_on_probabilities": false
+        }
       },
       "model": "recency_weighted_independent_poisson_goals_v1",
       "expected_goals": {
