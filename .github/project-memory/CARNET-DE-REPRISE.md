@@ -361,3 +361,17 @@ L'audit du dépôt a montré que plusieurs anciennes notes mentionnaient des scr
 - Six rubriques publiques uniquement ; Banque de données et Archives restent internes. Le workflow Pages les exclut du site publié.
 - Le dépôt GitHub est public : les données sont absentes du site Pages mais restent consultables dans GitHub. Pour une confidentialité réelle, il faudra rendre le dépôt privé ou déplacer ces données vers un stockage privé.
 - Prochaine action : améliorer la couverture multi-sports et la résolution vérifiée des identités d'équipes, puis confirmer l'utilisation des profils historiques par les simulations.
+
+
+### Session — 2026-12-25 — Banque de données et Archives déplacées en mémoire interne
+
+- **Décision du propriétaire :** la Banque de données et les Archives doivent être internes à la plateforme, pas des pages de navigation. Un agent doit étudier les archives en continu et préparer leur réutilisation future.
+- **Navigation contrôlée :** les six pages visibles sont Accueil, À venir, En direct, Analyses, Pilotage et IA locale. Aucun lien de navigation ne doit pointer vers database.html ou archive.html.
+- **Architecture confirmée :** `data/archive/` conserve les fichiers historiques ; `scripts/archive-research-agent.mjs` étudie les résultats terminés et vérifiés ; `scripts/archive-study-agent.mjs` produit le rapport de couverture et l'index d'intelligence ; `data/match-knowledge.json` centralise les connaissances utilisables par les agents et le simulateur.
+- **Contrôles ajoutés :** `scripts/validate-archive-memory.mjs` vérifie la cohérence de l'index, les preuves des résultats historiques, l'import dans la banque centrale et la fraîcheur des rapports de l'agent.
+- **Workflow :** l'ordre est désormais archivage → étude historique → audit/index interne → construction de la banque centrale → validation → simulation. Le cerveau central ne marque l'agent mémoire comme terminé que si les sorties de recherche, d'audit et d'intelligence sont fraîches et cohérentes.
+- **Correction de données :** la banque centrale doit compter uniquement les résultats avec score final confirmé dans `verified_archived_results`, et non tous les matchs terminés ayant seulement un statut confirmé.
+- **Fichiers modifiés/créés :** `scripts/archive-study-agent.mjs` (créé), `scripts/validate-archive-memory.mjs`, `scripts/build-knowledge-base.mjs`, `scripts/brain-director.mjs`, `.github/workflows/agents.yml`, `.github/project-memory/CAHIER-DES-CHARGES.md`.
+- **Validation à faire :** le prochain workflow doit exécuter les deux agents d'archives, produire `data/archive-study.json` et `data/archive-intelligence.json`, réussir `validate-archive-memory.mjs`, puis transmettre la mémoire au simulateur. Le test de bout en bout n'est pas encore confirmé.
+- **Précision :** données internes au fonctionnement et hors navigation ; les fichiers JSON d'un dépôt GitHub Pages public restent consultables par URL et ne sont pas confidentiels.
+- **Prochaine action exacte :** vérifier le workflow GitHub Actions déclenché par les derniers commits, puis inspecter les compteurs réels de résultats confirmés, les profils d'équipes et les confrontations historiques. Ne jamais présenter le nombre total d'archives comme le nombre de résultats vérifiés.
