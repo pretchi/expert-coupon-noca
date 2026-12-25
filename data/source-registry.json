@@ -350,13 +350,13 @@
         ]
       },
       "request_policy": "Use only free-tier competitions and endpoints; maximum 10 requests/minute. No paid statistics, lineups, cards, corners or odds add-ons.",
-      "publication_review": "Visible attribution and confirmation of public-site reuse required before activation. Coverage is limited to the 12 competitions listed by the provider.",
-      "admission": "Candidate only: configure a free key, test one permitted competition endpoint, verify attribution/reuse terms and deduplication before activation.",
-      "api_key_secret": "FOOTBALL_DATA_KEY",
+      "publication_review": "Official FAQ requires visible attribution: “Data provided by football-data.org”. General terms require the API key to remain confidential, restrict credentials to one application/domain, apply fair-use rules, and state that data must no longer be referenced on the site after subscription cancellation. Keep collector disabled without key; show attribution; never publish key; stop publishing its data if access ends.",
+      "admission": "Integrated as an optional daily free-tier collector. It makes zero requests until the free-tier key is configured. First response is checked; 401/403/429 pauses for manual review. Use only free fixtures/results; no odds or paid endpoints.",
+      "api_key_secret": "FOOTBALL_DATA_API_KEY",
       "priority_order": 1,
-      "integration_order": 5,
+      "integration_order": 1,
       "last_validation": "2026-12-25",
-      "validation_note": "Free plan is €0, 12 competitions, fixtures and delayed scores, 10 calls/min. API terms require visible attribution and keep key private. Connector is coded but makes zero calls until FOOTBALL_DATA_API_KEY is configured; one request/day, no retries on 401/403/429."
+      "validation_note": "Official pricing: €0, 12 competitions, fixtures, delayed scores, tables, 10 requests/minute. Official FAQ requires visible attribution. API terms require private credentials and restrict one application/domain. The collector is guarded at one request/day and no retry on auth/quota failures."
     },
     {
       "id": "api-sports-basketball-free",
