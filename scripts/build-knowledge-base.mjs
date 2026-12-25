@@ -285,7 +285,6 @@ database.stats = {
   historical_results: Object.keys(database.results).length,
   source_domains: Object.keys(database.sources).length,
   matches_processed_this_run: matches.length,
-  verified_archived_results: Number(archiveResearch.coverage?.verified_finished || 0),
   external_national_team_results: (externalSports.team_results || []).length,
   external_cricket_matches: (externalSports.cricket_match_summaries || []).length,
   verified_archived_results: Number(archiveResearch.coverage?.verified_finished || 0),
