@@ -98,35 +98,15 @@ async function collectSportingEvents(existingFixtures) {
       role: "secondary_fixture_cross_check",
       independence: "unverified_upstream_lineage_do_not_count_as_independent_confirmation"
     };
-    if (sport === "football" && existing) {
-      existing.sources = [...new Set([...(existing.sources || (existing.source ? [existing.source] : [])), "Sporting Events"])];
-      existing.source_urls = [...new Set([...(existing.source_urls || []), sourceUrl, eventUrl])];
-      const records = [...(existing.source_records || []), sourceRecord];
-      existing.source_records = [...new Map(records.map(row => [`${row.source}|${row.external_id}`, row])).values()];
-      existing.sporting_events_event_url = eventUrl;
-      footballCrossChecks++;
-      continue;
-    }
-    if (existing) {
-      existing.sources = [...new Set([...(existing.sources || (existing.source ? [existing.source] : [])), "Sporting Events"])];
-      existing.source_urls = [...new Set([...(existing.source_urls || []), sourceUrl, eventUrl])];
-      const records = [...(existing.source_records || []), sourceRecord];
-      existing.source_records = [...new Map(records.map(row => [`${row.source}|${row.external_id}`, row])).values()];
-      existing.sporting_events_event_url = eventUrl;
-      nbaEnriched++;
-      continue;
-    }
-    matches.push({
-      id: ext, sport, home, away, date: kickoff.toISOString(), competition,
-      status: "upcoming", venue: event.venue || event.city || null, country: country || (sport === "basketball" ? "United States" : null),
-      source: "Sporting Events", source_url: sourceUrl, source_urls: [sourceUrl, eventUrl],
-      source_records: [sourceRecord], sporting_events_event_url: eventUrl,
-      verified_at: cache.generated_at || now.toISOString(),
-      source_data_quality: { kickoff_precision: "minute", timezone: "UTC", status_from_provider: event.status,
-        competition_from_provider: Boolean(event.competition || event.competition_name || event.league || event.league_name || event.tournament || event.tournament_name),
-        source_confidence: "single_provider", attribution_required: true }
-    });
-    if (sport === "basketball") nbaAdded++;
+    if (!existing) { rejected++; continue; }
+    existing.sources = [...new Set([...(existing.sources || (existing.source ? [existing.source] : [])), "Sporting Events"])];
+    existing.source_urls = [...new Set([...(existing.source_urls || []), sourceUrl, eventUrl])];
+    const records = [...(existing.source_records || []), sourceRecord];
+    existing.source_records = [...new Map(records.map(row => [`${row.source}|${row.external_id}`, row])).values()];
+    existing.sporting_events_event_url = eventUrl;
+    if (sport === "football") footballCrossChecks++;
+    else nbaEnriched++;
+
   }
   status = {
     ...status, cache_age_hours: Number.isFinite(cacheAge) ? Math.round(cacheAge / HOUR * 10) / 10 : null,
@@ -334,17 +314,16 @@ async function collectForecastZonePriors() {
 }
 
 export async function collectDiversifiedSources(fixtures) {
+  // Sporting Events and OpenFootball are corroboration-only; Forecast.Zone
+  // and SportsEvents24 remain paused pending data-lineage/reuse validation.
   const sporting = await collectSportingEvents(fixtures);
-  const sportsEvents24 = await collectSportsEvents24();
   const openfootball = await collectOpenFootball(fixtures);
-  const forecast = await collectForecastZonePriors();
-  console.log("Diversified sources:", JSON.stringify({
-    sporting_events_fixtures: sporting.length,
-    sportsevents24_fixtures: sportsEvents24.length,
+  console.log("Secondary references:", JSON.stringify({
+    sporting_events_new_fixtures: sporting.length,
+    sporting_events_football_cross_checks: JSON.parse(await fs.readFile("data/sporting-events-status.json", "utf8")).football_cross_checks || 0,
+    sporting_events_nba_cross_checks: JSON.parse(await fs.readFile("data/sporting-events-status.json", "utf8")).nba_existing_fixtures_enriched || 0,
     openfootball_date_cross_checks: openfootball.recordsAdded,
-    openfootball_fixtures_seen: openfootball.fixturesSeen,
-    forecast_zone_datasets: forecast.datasets,
-    forecast_zone_rows: forecast.rows
+    openfootball_fixtures_seen: openfootball.fixturesSeen
   }));
-  return [...sporting, ...sportsEvents24];
+  return [];
 }
