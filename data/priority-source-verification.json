@@ -1,0 +1,2136 @@
+{
+  "schema_version": 1,
+  "generated_at": "2026-12-25T21:28:09.476Z",
+  "window_hours": 72,
+  "execution_mode": "deterministic_source_provenance_audit_no_page_content_claims",
+  "limitations": "Contrôle des URL, identifiants externes, horodatages et domaines fournisseurs. Ce rapport ne prétend pas vérifier le contenu des pages, les compositions ou les blessures.",
+  "summary": {
+    "priority_matches_checked": 82,
+    "provenance_multi_source": 5,
+    "single_source_review": 77,
+    "insufficient_provenance": 0,
+    "invalid_source_records": 0
+  },
+  "matches": [
+    {
+      "match_id": "espn-basketball-401909099",
+      "sport": "basketball",
+      "home": "Los Angeles Lakers",
+      "away": "Philadelphia 76ers",
+      "kickoff_utc": "2026-12-25T22:00:00.000Z",
+      "status": "single_source_review",
+      "independent_source_count": 1,
+      "providers": [
+        "espn.com"
+      ],
+      "valid_source_records": 1,
+      "invalid_source_records": 0,
+      "latest_verified_at": "2026-12-25T21:13:24.281Z",
+      "evidence": [
+        {
+          "source": "ESPN",
+          "provider": "espn.com",
+          "source_url": "https://www.espn.com/basketball/scoreboard/_/league/nba",
+          "external_id": "espn-basketball-401909099",
+          "verified_at": "2026-12-25T21:13:24.281Z"
+        }
+      ],
+      "invalid_records": []
+    },
+    {
+      "match_id": "espn-basketball-401909100",
+      "sport": "basketball",
+      "home": "Minnesota Timberwolves",
+      "away": "Oklahoma City Thunder",
+      "kickoff_utc": "2026-12-26T01:00:00.000Z",
+      "status": "single_source_review",
+      "independent_source_count": 1,
+      "providers": [
+        "espn.com"
+      ],
+      "valid_source_records": 1,
+      "invalid_source_records": 0,
+      "latest_verified_at": "2026-12-25T21:13:24.281Z",
+      "evidence": [
+        {
+          "source": "ESPN",
+          "provider": "espn.com",
+          "source_url": "https://www.espn.com/basketball/scoreboard/_/league/nba",
+          "external_id": "espn-basketball-401909100",
+          "verified_at": "2026-12-25T21:13:24.281Z"
+        }
+      ],
+      "invalid_records": []
+    },
+    {
+      "match_id": "espn-basketball-401909101",
+      "sport": "basketball",
+      "home": "Golden State Warriors",
+      "away": "Denver Nuggets",
+      "kickoff_utc": "2026-12-26T03:30:00.000Z",
+      "status": "single_source_review",
+      "independent_source_count": 1,
+      "providers": [
+        "espn.com"
+      ],
+      "valid_source_records": 1,
+      "invalid_source_records": 0,
+      "latest_verified_at": "2026-12-25T21:13:24.281Z",
+      "evidence": [
+        {
+          "source": "ESPN",
+          "provider": "espn.com",
+          "source_url": "https://www.espn.com/basketball/scoreboard/_/league/nba",
+          "external_id": "espn-basketball-401909101",
+          "verified_at": "2026-12-25T21:13:24.281Z"
+        }
+      ],
+      "invalid_records": []
+    },
+    {
+      "match_id": "espn-401878737",
+      "sport": "football",
+      "home": "Aston Villa",
+      "away": "Leeds United",
+      "kickoff_utc": "2026-12-26T12:30:00.000Z",
+      "status": "provenance_multi_source",
+      "independent_source_count": 3,
+      "providers": [
+        "espn.com",
+        "openligadb.de",
+        "thesportsdb.com"
+      ],
+      "valid_source_records": 3,
+      "invalid_source_records": 0,
+      "latest_verified_at": "2026-12-25T21:12:08.055Z",
+      "evidence": [
+        {
+          "source": "ESPN",
+          "provider": "espn.com",
+          "source_url": "https://www.espn.com/soccer/scoreboard/_/league/eng.1",
+          "external_id": "espn-401878737",
+          "verified_at": "2026-12-25T21:12:08.055Z"
+        },
+        {
+          "source": "TheSportsDB",
+          "provider": "thesportsdb.com",
+          "source_url": "https://www.thesportsdb.com/",
+          "external_id": "2494168",
+          "verified_at": "2026-12-24T21:20:33.554Z"
+        },
+        {
+          "source": "OpenLigaDB",
+          "provider": "openligadb.de",
+          "source_url": "https://api.openligadb.de/getmatchdata/pl/2026",
+          "external_id": "86689",
+          "verified_at": "2026-12-25T06:18:25.679Z"
+        }
+      ],
+      "invalid_records": []
+    },
+    {
+      "match_id": "espn-401880075",
+      "sport": "football",
+      "home": "Bolton Wanderers",
+      "away": "Burnley",
+      "kickoff_utc": "2026-12-26T12:30:00.000Z",
+      "status": "single_source_review",
+      "independent_source_count": 1,
+      "providers": [
+        "espn.com"
+      ],
+      "valid_source_records": 1,
+      "invalid_source_records": 0,
+      "latest_verified_at": "2026-12-25T21:12:12.689Z",
+      "evidence": [
+        {
+          "source": "ESPN",
+          "provider": "espn.com",
+          "source_url": "https://www.espn.com/soccer/scoreboard/_/league/eng.2",
+          "external_id": "espn-401880075",
+          "verified_at": "2026-12-25T21:12:12.689Z"
+        }
+      ],
+      "invalid_records": []
+    },
+    {
+      "match_id": "2501517",
+      "sport": "football",
+      "home": "Sheffield United",
+      "away": "Middlesbrough",
+      "kickoff_utc": "2026-12-26T12:30:00.000Z",
+      "status": "provenance_multi_source",
+      "independent_source_count": 2,
+      "providers": [
+        "espn.com",
+        "thesportsdb.com"
+      ],
+      "valid_source_records": 3,
+      "invalid_source_records": 0,
+      "latest_verified_at": "2026-12-25T21:12:12.689Z",
+      "evidence": [
+        {
+          "source": "ESPN",
+          "provider": "espn.com",
+          "source_url": "https://www.espn.com/soccer/scoreboard/_/league/eng.2",
+          "external_id": "2501517",
+          "verified_at": "2026-12-24T13:44:06.942Z"
+        },
+        {
+          "source": "TheSportsDB",
+          "provider": "thesportsdb.com",
+          "source_url": "https://www.thesportsdb.com/",
+          "external_id": "2501517",
+          "verified_at": "2026-12-25T15:47:11.510Z"
+        },
+        {
+          "source": "ESPN",
+          "provider": "espn.com",
+          "source_url": "https://www.espn.com/soccer/scoreboard/_/league/eng.2",
+          "external_id": "espn-401879681",
+          "verified_at": "2026-12-25T21:12:12.689Z"
+        }
+      ],
+      "invalid_records": []
+    },
+    {
+      "match_id": "espn-401878906",
+      "sport": "football",
+      "home": "Club Brugge",
+      "away": "Royal Charleroi SC",
+      "kickoff_utc": "2026-12-26T12:30:00.000Z",
+      "status": "provenance_multi_source",
+      "independent_source_count": 2,
+      "providers": [
+        "espn.com",
+        "thesportsdb.com"
+      ],
+      "valid_source_records": 2,
+      "invalid_source_records": 0,
+      "latest_verified_at": "2026-12-25T21:12:46.514Z",
+      "evidence": [
+        {
+          "source": "ESPN",
+          "provider": "espn.com",
+          "source_url": "https://www.espn.com/soccer/scoreboard/_/league/bel.1",
+          "external_id": "espn-401878906",
+          "verified_at": "2026-12-25T21:12:46.514Z"
+        },
+        {
+          "source": "TheSportsDB",
+          "provider": "thesportsdb.com",
+          "source_url": "https://www.thesportsdb.com/",
+          "external_id": "2496828",
+          "verified_at": "2026-12-25T16:12:52.768Z"
+        }
+      ],
+      "invalid_records": []
+    },
+    {
+      "match_id": "2654289",
+      "sport": "football",
+      "home": "USM El Harrach",
+      "away": "MC Saïda",
+      "kickoff_utc": "2026-12-26T13:00:00.000Z",
+      "status": "single_source_review",
+      "independent_source_count": 1,
+      "providers": [
+        "thesportsdb.com"
+      ],
+      "valid_source_records": 1,
+      "invalid_source_records": 0,
+      "latest_verified_at": "2026-12-25T20:37:51.869Z",
+      "evidence": [
+        {
+          "source": "TheSportsDB",
+          "provider": "thesportsdb.com",
+          "source_url": "https://www.thesportsdb.com/",
+          "external_id": "2654289",
+          "verified_at": "2026-12-25T20:37:51.869Z"
+        }
+      ],
+      "invalid_records": []
+    },
+    {
+      "match_id": "espn-401879197",
+      "sport": "football",
+      "home": "Everton",
+      "away": "Sunderland",
+      "kickoff_utc": "2026-12-26T15:00:00.000Z",
+      "status": "single_source_review",
+      "independent_source_count": 1,
+      "providers": [
+        "espn.com"
+      ],
+      "valid_source_records": 1,
+      "invalid_source_records": 0,
+      "latest_verified_at": "2026-12-25T21:12:08.055Z",
+      "evidence": [
+        {
+          "source": "ESPN",
+          "provider": "espn.com",
+          "source_url": "https://www.espn.com/soccer/scoreboard/_/league/eng.1",
+          "external_id": "espn-401879197",
+          "verified_at": "2026-12-25T21:12:08.055Z"
+        }
+      ],
+      "invalid_records": []
+    },
+    {
+      "match_id": "espn-401878734",
+      "sport": "football",
+      "home": "Fulham",
+      "away": "Brighton & Hove Albion",
+      "kickoff_utc": "2026-12-26T15:00:00.000Z",
+      "status": "single_source_review",
+      "independent_source_count": 1,
+      "providers": [
+        "espn.com"
+      ],
+      "valid_source_records": 1,
+      "invalid_source_records": 0,
+      "latest_verified_at": "2026-12-25T21:12:08.055Z",
+      "evidence": [
+        {
+          "source": "ESPN",
+          "provider": "espn.com",
+          "source_url": "https://www.espn.com/soccer/scoreboard/_/league/eng.1",
+          "external_id": "espn-401878734",
+          "verified_at": "2026-12-25T21:12:08.055Z"
+        }
+      ],
+      "invalid_records": []
+    },
+    {
+      "match_id": "openligadb-86695",
+      "sport": "football",
+      "home": "Ipswich Town",
+      "away": "Brentford F.C.",
+      "kickoff_utc": "2026-12-26T15:00:00.000Z",
+      "status": "single_source_review",
+      "independent_source_count": 1,
+      "providers": [
+        "openligadb.de"
+      ],
+      "valid_source_records": 1,
+      "invalid_source_records": 0,
+      "latest_verified_at": "2026-12-25T06:18:25.679Z",
+      "evidence": [
+        {
+          "source": "OpenLigaDB",
+          "provider": "openligadb.de",
+          "source_url": "https://api.openligadb.de/getmatchdata/pl/2026",
+          "external_id": "86695",
+          "verified_at": "2026-12-25T06:18:25.679Z"
+        }
+      ],
+      "invalid_records": []
+    },
+    {
+      "match_id": "espn-401878731",
+      "sport": "football",
+      "home": "Tottenham Hotspur",
+      "away": "AFC Bournemouth",
+      "kickoff_utc": "2026-12-26T15:00:00.000Z",
+      "status": "single_source_review",
+      "independent_source_count": 1,
+      "providers": [
+        "espn.com"
+      ],
+      "valid_source_records": 1,
+      "invalid_source_records": 0,
+      "latest_verified_at": "2026-12-25T21:12:08.055Z",
+      "evidence": [
+        {
+          "source": "ESPN",
+          "provider": "espn.com",
+          "source_url": "https://www.espn.com/soccer/scoreboard/_/league/eng.1",
+          "external_id": "espn-401878731",
+          "verified_at": "2026-12-25T21:12:08.055Z"
+        }
+      ],
+      "invalid_records": []
+    },
+    {
+      "match_id": "espn-401879196",
+      "sport": "football",
+      "home": "Ipswich Town",
+      "away": "Brentford",
+      "kickoff_utc": "2026-12-26T15:00:00.000Z",
+      "status": "single_source_review",
+      "independent_source_count": 1,
+      "providers": [
+        "espn.com"
+      ],
+      "valid_source_records": 1,
+      "invalid_source_records": 0,
+      "latest_verified_at": "2026-12-25T21:12:08.055Z",
+      "evidence": [
+        {
+          "source": "ESPN",
+          "provider": "espn.com",
+          "source_url": "https://www.espn.com/soccer/scoreboard/_/league/eng.1",
+          "external_id": "espn-401879196",
+          "verified_at": "2026-12-25T21:12:08.055Z"
+        }
+      ],
+      "invalid_records": []
+    },
+    {
+      "match_id": "espn-401880076",
+      "sport": "football",
+      "home": "Blackburn Rovers",
+      "away": "Birmingham City",
+      "kickoff_utc": "2026-12-26T15:00:00.000Z",
+      "status": "single_source_review",
+      "independent_source_count": 1,
+      "providers": [
+        "espn.com"
+      ],
+      "valid_source_records": 1,
+      "invalid_source_records": 0,
+      "latest_verified_at": "2026-12-25T21:12:12.689Z",
+      "evidence": [
+        {
+          "source": "ESPN",
+          "provider": "espn.com",
+          "source_url": "https://www.espn.com/soccer/scoreboard/_/league/eng.2",
+          "external_id": "espn-401880076",
+          "verified_at": "2026-12-25T21:12:12.689Z"
+        }
+      ],
+      "invalid_records": []
+    },
+    {
+      "match_id": "espn-401880074",
+      "sport": "football",
+      "home": "Cardiff City",
+      "away": "Millwall",
+      "kickoff_utc": "2026-12-26T15:00:00.000Z",
+      "status": "single_source_review",
+      "independent_source_count": 1,
+      "providers": [
+        "espn.com"
+      ],
+      "valid_source_records": 1,
+      "invalid_source_records": 0,
+      "latest_verified_at": "2026-12-25T21:12:12.689Z",
+      "evidence": [
+        {
+          "source": "ESPN",
+          "provider": "espn.com",
+          "source_url": "https://www.espn.com/soccer/scoreboard/_/league/eng.2",
+          "external_id": "espn-401880074",
+          "verified_at": "2026-12-25T21:12:12.689Z"
+        }
+      ],
+      "invalid_records": []
+    },
+    {
+      "match_id": "espn-401880073",
+      "sport": "football",
+      "home": "Charlton Athletic",
+      "away": "Southampton",
+      "kickoff_utc": "2026-12-26T15:00:00.000Z",
+      "status": "single_source_review",
+      "independent_source_count": 1,
+      "providers": [
+        "espn.com"
+      ],
+      "valid_source_records": 1,
+      "invalid_source_records": 0,
+      "latest_verified_at": "2026-12-25T21:12:12.689Z",
+      "evidence": [
+        {
+          "source": "ESPN",
+          "provider": "espn.com",
+          "source_url": "https://www.espn.com/soccer/scoreboard/_/league/eng.2",
+          "external_id": "espn-401880073",
+          "verified_at": "2026-12-25T21:12:12.689Z"
+        }
+      ],
+      "invalid_records": []
+    },
+    {
+      "match_id": "espn-401880072",
+      "sport": "football",
+      "home": "Lincoln City",
+      "away": "West Bromwich Albion",
+      "kickoff_utc": "2026-12-26T15:00:00.000Z",
+      "status": "single_source_review",
+      "independent_source_count": 1,
+      "providers": [
+        "espn.com"
+      ],
+      "valid_source_records": 1,
+      "invalid_source_records": 0,
+      "latest_verified_at": "2026-12-25T21:12:12.689Z",
+      "evidence": [
+        {
+          "source": "ESPN",
+          "provider": "espn.com",
+          "source_url": "https://www.espn.com/soccer/scoreboard/_/league/eng.2",
+          "external_id": "espn-401880072",
+          "verified_at": "2026-12-25T21:12:12.689Z"
+        }
+      ],
+      "invalid_records": []
+    },
+    {
+      "match_id": "espn-401880071",
+      "sport": "football",
+      "home": "Portsmouth",
+      "away": "Watford",
+      "kickoff_utc": "2026-12-26T15:00:00.000Z",
+      "status": "single_source_review",
+      "independent_source_count": 1,
+      "providers": [
+        "espn.com"
+      ],
+      "valid_source_records": 1,
+      "invalid_source_records": 0,
+      "latest_verified_at": "2026-12-25T21:12:12.689Z",
+      "evidence": [
+        {
+          "source": "ESPN",
+          "provider": "espn.com",
+          "source_url": "https://www.espn.com/soccer/scoreboard/_/league/eng.2",
+          "external_id": "espn-401880071",
+          "verified_at": "2026-12-25T21:12:12.689Z"
+        }
+      ],
+      "invalid_records": []
+    },
+    {
+      "match_id": "espn-401880070",
+      "sport": "football",
+      "home": "Preston North End",
+      "away": "Derby County",
+      "kickoff_utc": "2026-12-26T15:00:00.000Z",
+      "status": "single_source_review",
+      "independent_source_count": 1,
+      "providers": [
+        "espn.com"
+      ],
+      "valid_source_records": 1,
+      "invalid_source_records": 0,
+      "latest_verified_at": "2026-12-25T21:12:12.689Z",
+      "evidence": [
+        {
+          "source": "ESPN",
+          "provider": "espn.com",
+          "source_url": "https://www.espn.com/soccer/scoreboard/_/league/eng.2",
+          "external_id": "espn-401880070",
+          "verified_at": "2026-12-25T21:12:12.689Z"
+        }
+      ],
+      "invalid_records": []
+    },
+    {
+      "match_id": "espn-401880069",
+      "sport": "football",
+      "home": "Queens Park Rangers",
+      "away": "Bristol City",
+      "kickoff_utc": "2026-12-26T15:00:00.000Z",
+      "status": "single_source_review",
+      "independent_source_count": 1,
+      "providers": [
+        "espn.com"
+      ],
+      "valid_source_records": 1,
+      "invalid_source_records": 0,
+      "latest_verified_at": "2026-12-25T21:12:12.689Z",
+      "evidence": [
+        {
+          "source": "ESPN",
+          "provider": "espn.com",
+          "source_url": "https://www.espn.com/soccer/scoreboard/_/league/eng.2",
+          "external_id": "espn-401880069",
+          "verified_at": "2026-12-25T21:12:12.689Z"
+        }
+      ],
+      "invalid_records": []
+    },
+    {
+      "match_id": "espn-401879680",
+      "sport": "football",
+      "home": "Stoke City",
+      "away": "Wrexham",
+      "kickoff_utc": "2026-12-26T15:00:00.000Z",
+      "status": "single_source_review",
+      "independent_source_count": 1,
+      "providers": [
+        "espn.com"
+      ],
+      "valid_source_records": 1,
+      "invalid_source_records": 0,
+      "latest_verified_at": "2026-12-25T21:12:12.689Z",
+      "evidence": [
+        {
+          "source": "ESPN",
+          "provider": "espn.com",
+          "source_url": "https://www.espn.com/soccer/scoreboard/_/league/eng.2",
+          "external_id": "espn-401879680",
+          "verified_at": "2026-12-25T21:12:12.689Z"
+        }
+      ],
+      "invalid_records": []
+    },
+    {
+      "match_id": "espn-401879679",
+      "sport": "football",
+      "home": "West Ham United",
+      "away": "Norwich City",
+      "kickoff_utc": "2026-12-26T15:00:00.000Z",
+      "status": "single_source_review",
+      "independent_source_count": 1,
+      "providers": [
+        "espn.com"
+      ],
+      "valid_source_records": 1,
+      "invalid_source_records": 0,
+      "latest_verified_at": "2026-12-25T21:12:12.689Z",
+      "evidence": [
+        {
+          "source": "ESPN",
+          "provider": "espn.com",
+          "source_url": "https://www.espn.com/soccer/scoreboard/_/league/eng.2",
+          "external_id": "espn-401879679",
+          "verified_at": "2026-12-25T21:12:12.689Z"
+        }
+      ],
+      "invalid_records": []
+    },
+    {
+      "match_id": "espn-401879678",
+      "sport": "football",
+      "home": "Wolverhampton Wanderers",
+      "away": "Swansea City",
+      "kickoff_utc": "2026-12-26T15:00:00.000Z",
+      "status": "single_source_review",
+      "independent_source_count": 1,
+      "providers": [
+        "espn.com"
+      ],
+      "valid_source_records": 1,
+      "invalid_source_records": 0,
+      "latest_verified_at": "2026-12-25T21:12:12.689Z",
+      "evidence": [
+        {
+          "source": "ESPN",
+          "provider": "espn.com",
+          "source_url": "https://www.espn.com/soccer/scoreboard/_/league/eng.2",
+          "external_id": "espn-401879678",
+          "verified_at": "2026-12-25T21:12:12.689Z"
+        }
+      ],
+      "invalid_records": []
+    },
+    {
+      "match_id": "2494524",
+      "sport": "football",
+      "home": "Celtic",
+      "away": "Motherwell",
+      "kickoff_utc": "2026-12-26T15:00:00.000Z",
+      "status": "provenance_multi_source",
+      "independent_source_count": 2,
+      "providers": [
+        "espn.com",
+        "thesportsdb.com"
+      ],
+      "valid_source_records": 3,
+      "invalid_source_records": 0,
+      "latest_verified_at": "2026-12-25T21:12:17.519Z",
+      "evidence": [
+        {
+          "source": "ESPN",
+          "provider": "espn.com",
+          "source_url": "https://www.espn.com/soccer/scoreboard/_/league/sco.1",
+          "external_id": "2494524",
+          "verified_at": "2026-12-24T13:44:12.856Z"
+        },
+        {
+          "source": "TheSportsDB",
+          "provider": "thesportsdb.com",
+          "source_url": "https://www.thesportsdb.com/",
+          "external_id": "2494524",
+          "verified_at": "2026-12-25T15:47:18.222Z"
+        },
+        {
+          "source": "ESPN",
+          "provider": "espn.com",
+          "source_url": "https://www.espn.com/soccer/scoreboard/_/league/sco.1",
+          "external_id": "espn-401878302",
+          "verified_at": "2026-12-25T21:12:17.519Z"
+        }
+      ],
+      "invalid_records": []
+    },
+    {
+      "match_id": "espn-401878301",
+      "sport": "football",
+      "home": "Dundee",
+      "away": "St Mirren",
+      "kickoff_utc": "2026-12-26T15:00:00.000Z",
+      "status": "single_source_review",
+      "independent_source_count": 1,
+      "providers": [
+        "espn.com"
+      ],
+      "valid_source_records": 1,
+      "invalid_source_records": 0,
+      "latest_verified_at": "2026-12-25T21:12:17.519Z",
+      "evidence": [
+        {
+          "source": "ESPN",
+          "provider": "espn.com",
+          "source_url": "https://www.espn.com/soccer/scoreboard/_/league/sco.1",
+          "external_id": "espn-401878301",
+          "verified_at": "2026-12-25T21:12:17.519Z"
+        }
+      ],
+      "invalid_records": []
+    },
+    {
+      "match_id": "espn-401878300",
+      "sport": "football",
+      "home": "Falkirk",
+      "away": "Dundee United",
+      "kickoff_utc": "2026-12-26T15:00:00.000Z",
+      "status": "single_source_review",
+      "independent_source_count": 1,
+      "providers": [
+        "espn.com"
+      ],
+      "valid_source_records": 1,
+      "invalid_source_records": 0,
+      "latest_verified_at": "2026-12-25T21:12:17.519Z",
+      "evidence": [
+        {
+          "source": "ESPN",
+          "provider": "espn.com",
+          "source_url": "https://www.espn.com/soccer/scoreboard/_/league/sco.1",
+          "external_id": "espn-401878300",
+          "verified_at": "2026-12-25T21:12:17.519Z"
+        }
+      ],
+      "invalid_records": []
+    },
+    {
+      "match_id": "espn-401878297",
+      "sport": "football",
+      "home": "St Johnstone",
+      "away": "Aberdeen",
+      "kickoff_utc": "2026-12-26T15:00:00.000Z",
+      "status": "single_source_review",
+      "independent_source_count": 1,
+      "providers": [
+        "espn.com"
+      ],
+      "valid_source_records": 1,
+      "invalid_source_records": 0,
+      "latest_verified_at": "2026-12-25T21:12:17.519Z",
+      "evidence": [
+        {
+          "source": "ESPN",
+          "provider": "espn.com",
+          "source_url": "https://www.espn.com/soccer/scoreboard/_/league/sco.1",
+          "external_id": "espn-401878297",
+          "verified_at": "2026-12-25T21:12:17.519Z"
+        }
+      ],
+      "invalid_records": []
+    },
+    {
+      "match_id": "espn-401878903",
+      "sport": "football",
+      "home": "KV Kortrijk",
+      "away": "Cercle Brugge KSV",
+      "kickoff_utc": "2026-12-26T15:00:00.000Z",
+      "status": "single_source_review",
+      "independent_source_count": 1,
+      "providers": [
+        "espn.com"
+      ],
+      "valid_source_records": 1,
+      "invalid_source_records": 0,
+      "latest_verified_at": "2026-12-25T21:12:46.514Z",
+      "evidence": [
+        {
+          "source": "ESPN",
+          "provider": "espn.com",
+          "source_url": "https://www.espn.com/soccer/scoreboard/_/league/bel.1",
+          "external_id": "espn-401878903",
+          "verified_at": "2026-12-25T21:12:46.514Z"
+        }
+      ],
+      "invalid_records": []
+    },
+    {
+      "match_id": "lfp-alg-2026-12-26-crb-oa",
+      "sport": "football",
+      "home": "CR Belouizdad",
+      "away": "Olympique Akbou",
+      "kickoff_utc": "2026-12-26T17:00:00.000Z",
+      "status": "provenance_multi_source",
+      "independent_source_count": 3,
+      "providers": [
+        "algerie-foot.com",
+        "mediafootdz.dz",
+        "thesportsdb.com"
+      ],
+      "valid_source_records": 3,
+      "invalid_source_records": 0,
+      "latest_verified_at": "2026-12-25T20:37:45.146Z",
+      "evidence": [
+        {
+          "source": "MediaFootDZ",
+          "provider": "mediafootdz.dz",
+          "source_url": "https://mediafootdz.dz/ligue-1-mobilis-usma-mca-le-derby-algerois-officiellement-fixe-voici-le-programme-complet-des-matchs-en-retard/",
+          "external_id": "mediafootdz:lfp-alg-2026-12-26-crb-oa",
+          "verified_at": "2026-12-24T13:52:00.000Z"
+        },
+        {
+          "source": "Algerie-foot.com",
+          "provider": "algerie-foot.com",
+          "source_url": "https://algerie-foot.com/fr/la-ligue-professionnelle-fixe-les-dates/",
+          "external_id": "algerie-foot:lfp-alg-2026-12-26-crb-oa",
+          "verified_at": "2026-12-24T13:52:00.000Z"
+        },
+        {
+          "source": "TheSportsDB",
+          "provider": "thesportsdb.com",
+          "source_url": "https://www.thesportsdb.com/",
+          "external_id": "2558911",
+          "verified_at": "2026-12-25T20:37:45.146Z"
+        }
+      ],
+      "invalid_records": []
+    },
+    {
+      "match_id": "espn-401878902",
+      "sport": "football",
+      "home": "OH Leuven",
+      "away": "KVC Westerlo",
+      "kickoff_utc": "2026-12-26T17:15:00.000Z",
+      "status": "single_source_review",
+      "independent_source_count": 1,
+      "providers": [
+        "espn.com"
+      ],
+      "valid_source_records": 1,
+      "invalid_source_records": 0,
+      "latest_verified_at": "2026-12-25T21:12:46.514Z",
+      "evidence": [
+        {
+          "source": "ESPN",
+          "provider": "espn.com",
+          "source_url": "https://www.espn.com/soccer/scoreboard/_/league/bel.1",
+          "external_id": "espn-401878902",
+          "verified_at": "2026-12-25T21:12:46.514Z"
+        }
+      ],
+      "invalid_records": []
+    },
+    {
+      "match_id": "espn-401878733",
+      "sport": "football",
+      "home": "Hull City",
+      "away": "Liverpool",
+      "kickoff_utc": "2026-12-26T17:30:00.000Z",
+      "status": "single_source_review",
+      "independent_source_count": 1,
+      "providers": [
+        "espn.com"
+      ],
+      "valid_source_records": 1,
+      "invalid_source_records": 0,
+      "latest_verified_at": "2026-12-25T21:12:08.055Z",
+      "evidence": [
+        {
+          "source": "ESPN",
+          "provider": "espn.com",
+          "source_url": "https://www.espn.com/soccer/scoreboard/_/league/eng.1",
+          "external_id": "espn-401878733",
+          "verified_at": "2026-12-25T21:12:08.055Z"
+        }
+      ],
+      "invalid_records": []
+    },
+    {
+      "match_id": "espn-401878298",
+      "sport": "football",
+      "home": "Kilmarnock",
+      "away": "Rangers",
+      "kickoff_utc": "2026-12-26T17:45:00.000Z",
+      "status": "single_source_review",
+      "independent_source_count": 1,
+      "providers": [
+        "espn.com"
+      ],
+      "valid_source_records": 1,
+      "invalid_source_records": 0,
+      "latest_verified_at": "2026-12-25T21:12:17.519Z",
+      "evidence": [
+        {
+          "source": "ESPN",
+          "provider": "espn.com",
+          "source_url": "https://www.espn.com/soccer/scoreboard/_/league/sco.1",
+          "external_id": "espn-401878298",
+          "verified_at": "2026-12-25T21:12:17.519Z"
+        }
+      ],
+      "invalid_records": []
+    },
+    {
+      "match_id": "espn-basketball-401910187",
+      "sport": "basketball",
+      "home": "Washington Wizards",
+      "away": "Portland Trail Blazers",
+      "kickoff_utc": "2026-12-26T18:00:00.000Z",
+      "status": "single_source_review",
+      "independent_source_count": 1,
+      "providers": [
+        "espn.com"
+      ],
+      "valid_source_records": 1,
+      "invalid_source_records": 0,
+      "latest_verified_at": "2026-12-24T17:24:24.201Z",
+      "evidence": [
+        {
+          "source": "ESPN",
+          "provider": "espn.com",
+          "source_url": "https://www.espn.com/basketball/scoreboard/_/league/nba",
+          "external_id": "espn-basketball-401910187",
+          "verified_at": "2026-12-24T17:24:24.201Z"
+        }
+      ],
+      "invalid_records": []
+    },
+    {
+      "match_id": "espn-401878899",
+      "sport": "football",
+      "home": "RAAL La Louvière",
+      "away": "Waasland-Beveren",
+      "kickoff_utc": "2026-12-26T19:45:00.000Z",
+      "status": "single_source_review",
+      "independent_source_count": 1,
+      "providers": [
+        "espn.com"
+      ],
+      "valid_source_records": 1,
+      "invalid_source_records": 0,
+      "latest_verified_at": "2026-12-25T21:12:46.514Z",
+      "evidence": [
+        {
+          "source": "ESPN",
+          "provider": "espn.com",
+          "source_url": "https://www.espn.com/soccer/scoreboard/_/league/bel.1",
+          "external_id": "espn-401878899",
+          "verified_at": "2026-12-25T21:12:46.514Z"
+        }
+      ],
+      "invalid_records": []
+    },
+    {
+      "match_id": "espn-401878898",
+      "sport": "football",
+      "home": "Standard Liege",
+      "away": "Union St.-Gilloise",
+      "kickoff_utc": "2026-12-26T19:45:00.000Z",
+      "status": "single_source_review",
+      "independent_source_count": 1,
+      "providers": [
+        "espn.com"
+      ],
+      "valid_source_records": 1,
+      "invalid_source_records": 0,
+      "latest_verified_at": "2026-12-25T21:12:46.514Z",
+      "evidence": [
+        {
+          "source": "ESPN",
+          "provider": "espn.com",
+          "source_url": "https://www.espn.com/soccer/scoreboard/_/league/bel.1",
+          "external_id": "espn-401878898",
+          "verified_at": "2026-12-25T21:12:46.514Z"
+        }
+      ],
+      "invalid_records": []
+    },
+    {
+      "match_id": "espn-401878732",
+      "sport": "football",
+      "home": "Newcastle United",
+      "away": "Manchester City",
+      "kickoff_utc": "2026-12-26T20:00:00.000Z",
+      "status": "single_source_review",
+      "independent_source_count": 1,
+      "providers": [
+        "espn.com"
+      ],
+      "valid_source_records": 1,
+      "invalid_source_records": 0,
+      "latest_verified_at": "2026-12-25T21:12:08.055Z",
+      "evidence": [
+        {
+          "source": "ESPN",
+          "provider": "espn.com",
+          "source_url": "https://www.espn.com/soccer/scoreboard/_/league/eng.1",
+          "external_id": "espn-401878732",
+          "verified_at": "2026-12-25T21:12:08.055Z"
+        }
+      ],
+      "invalid_records": []
+    },
+    {
+      "match_id": "espn-basketball-401910188",
+      "sport": "basketball",
+      "home": "Atlanta Hawks",
+      "away": "Charlotte Hornets",
+      "kickoff_utc": "2026-12-26T20:30:00.000Z",
+      "status": "single_source_review",
+      "independent_source_count": 1,
+      "providers": [
+        "espn.com"
+      ],
+      "valid_source_records": 1,
+      "invalid_source_records": 0,
+      "latest_verified_at": "2026-12-24T17:24:24.201Z",
+      "evidence": [
+        {
+          "source": "ESPN",
+          "provider": "espn.com",
+          "source_url": "https://www.espn.com/basketball/scoreboard/_/league/nba",
+          "external_id": "espn-basketball-401910188",
+          "verified_at": "2026-12-24T17:24:24.201Z"
+        }
+      ],
+      "invalid_records": []
+    },
+    {
+      "match_id": "espn-basketball-401910189",
+      "sport": "basketball",
+      "home": "Utah Jazz",
+      "away": "Indiana Pacers",
+      "kickoff_utc": "2026-12-26T22:00:00.000Z",
+      "status": "single_source_review",
+      "independent_source_count": 1,
+      "providers": [
+        "espn.com"
+      ],
+      "valid_source_records": 1,
+      "invalid_source_records": 0,
+      "latest_verified_at": "2026-12-24T17:24:24.201Z",
+      "evidence": [
+        {
+          "source": "ESPN",
+          "provider": "espn.com",
+          "source_url": "https://www.espn.com/basketball/scoreboard/_/league/nba",
+          "external_id": "espn-basketball-401910189",
+          "verified_at": "2026-12-24T17:24:24.201Z"
+        }
+      ],
+      "invalid_records": []
+    },
+    {
+      "match_id": "espn-basketball-401910190",
+      "sport": "basketball",
+      "home": "Brooklyn Nets",
+      "away": "New Orleans Pelicans",
+      "kickoff_utc": "2026-12-26T23:00:00.000Z",
+      "status": "single_source_review",
+      "independent_source_count": 1,
+      "providers": [
+        "espn.com"
+      ],
+      "valid_source_records": 1,
+      "invalid_source_records": 0,
+      "latest_verified_at": "2026-12-24T17:24:24.201Z",
+      "evidence": [
+        {
+          "source": "ESPN",
+          "provider": "espn.com",
+          "source_url": "https://www.espn.com/basketball/scoreboard/_/league/nba",
+          "external_id": "espn-basketball-401910190",
+          "verified_at": "2026-12-24T17:24:24.201Z"
+        }
+      ],
+      "invalid_records": []
+    },
+    {
+      "match_id": "espn-basketball-401910191",
+      "sport": "basketball",
+      "home": "Orlando Magic",
+      "away": "Toronto Raptors",
+      "kickoff_utc": "2026-12-27T00:00:00.000Z",
+      "status": "single_source_review",
+      "independent_source_count": 1,
+      "providers": [
+        "espn.com"
+      ],
+      "valid_source_records": 1,
+      "invalid_source_records": 0,
+      "latest_verified_at": "2026-12-24T17:24:24.201Z",
+      "evidence": [
+        {
+          "source": "ESPN",
+          "provider": "espn.com",
+          "source_url": "https://www.espn.com/basketball/scoreboard/_/league/nba",
+          "external_id": "espn-basketball-401910191",
+          "verified_at": "2026-12-24T17:24:24.201Z"
+        }
+      ],
+      "invalid_records": []
+    },
+    {
+      "match_id": "espn-basketball-401910192",
+      "sport": "basketball",
+      "home": "Chicago Bulls",
+      "away": "Detroit Pistons",
+      "kickoff_utc": "2026-12-27T01:00:00.000Z",
+      "status": "single_source_review",
+      "independent_source_count": 1,
+      "providers": [
+        "espn.com"
+      ],
+      "valid_source_records": 1,
+      "invalid_source_records": 0,
+      "latest_verified_at": "2026-12-24T17:24:24.201Z",
+      "evidence": [
+        {
+          "source": "ESPN",
+          "provider": "espn.com",
+          "source_url": "https://www.espn.com/basketball/scoreboard/_/league/nba",
+          "external_id": "espn-basketball-401910192",
+          "verified_at": "2026-12-24T17:24:24.201Z"
+        }
+      ],
+      "invalid_records": []
+    },
+    {
+      "match_id": "espn-basketball-401910193",
+      "sport": "basketball",
+      "home": "Dallas Mavericks",
+      "away": "Phoenix Suns",
+      "kickoff_utc": "2026-12-27T01:00:00.000Z",
+      "status": "single_source_review",
+      "independent_source_count": 1,
+      "providers": [
+        "espn.com"
+      ],
+      "valid_source_records": 1,
+      "invalid_source_records": 0,
+      "latest_verified_at": "2026-12-24T17:24:24.201Z",
+      "evidence": [
+        {
+          "source": "ESPN",
+          "provider": "espn.com",
+          "source_url": "https://www.espn.com/basketball/scoreboard/_/league/nba",
+          "external_id": "espn-basketball-401910193",
+          "verified_at": "2026-12-24T17:24:24.201Z"
+        }
+      ],
+      "invalid_records": []
+    },
+    {
+      "match_id": "espn-basketball-401910194",
+      "sport": "basketball",
+      "home": "LA Clippers",
+      "away": "Memphis Grizzlies",
+      "kickoff_utc": "2026-12-27T03:30:00.000Z",
+      "status": "single_source_review",
+      "independent_source_count": 1,
+      "providers": [
+        "espn.com"
+      ],
+      "valid_source_records": 1,
+      "invalid_source_records": 0,
+      "latest_verified_at": "2026-12-24T17:24:24.201Z",
+      "evidence": [
+        {
+          "source": "ESPN",
+          "provider": "espn.com",
+          "source_url": "https://www.espn.com/basketball/scoreboard/_/league/nba",
+          "external_id": "espn-basketball-401910194",
+          "verified_at": "2026-12-24T17:24:24.201Z"
+        }
+      ],
+      "invalid_records": []
+    },
+    {
+      "match_id": "espn-401878299",
+      "sport": "football",
+      "home": "Heart of Midlothian",
+      "away": "Hibernian",
+      "kickoff_utc": "2026-12-27T12:00:00.000Z",
+      "status": "single_source_review",
+      "independent_source_count": 1,
+      "providers": [
+        "espn.com"
+      ],
+      "valid_source_records": 1,
+      "invalid_source_records": 0,
+      "latest_verified_at": "2026-12-25T21:12:19.066Z",
+      "evidence": [
+        {
+          "source": "ESPN",
+          "provider": "espn.com",
+          "source_url": "https://www.espn.com/soccer/scoreboard/_/league/sco.1",
+          "external_id": "espn-401878299",
+          "verified_at": "2026-12-25T21:12:19.066Z"
+        }
+      ],
+      "invalid_records": []
+    },
+    {
+      "match_id": "espn-401878901",
+      "sport": "football",
+      "home": "Anderlecht",
+      "away": "Sint-Truidense",
+      "kickoff_utc": "2026-12-27T12:30:00.000Z",
+      "status": "single_source_review",
+      "independent_source_count": 1,
+      "providers": [
+        "espn.com"
+      ],
+      "valid_source_records": 1,
+      "invalid_source_records": 0,
+      "latest_verified_at": "2026-12-24T17:22:32.864Z",
+      "evidence": [
+        {
+          "source": "ESPN",
+          "provider": "espn.com",
+          "source_url": "https://www.espn.com/soccer/scoreboard/_/league/bel.1",
+          "external_id": "espn-401878901",
+          "verified_at": "2026-12-24T17:22:32.864Z"
+        }
+      ],
+      "invalid_records": []
+    },
+    {
+      "match_id": "espn-401878736",
+      "sport": "football",
+      "home": "Coventry City",
+      "away": "Chelsea",
+      "kickoff_utc": "2026-12-27T14:00:00.000Z",
+      "status": "single_source_review",
+      "independent_source_count": 1,
+      "providers": [
+        "espn.com"
+      ],
+      "valid_source_records": 1,
+      "invalid_source_records": 0,
+      "latest_verified_at": "2026-12-24T17:19:49.740Z",
+      "evidence": [
+        {
+          "source": "ESPN",
+          "provider": "espn.com",
+          "source_url": "https://www.espn.com/soccer/scoreboard/_/league/eng.1",
+          "external_id": "espn-401878736",
+          "verified_at": "2026-12-24T17:19:49.740Z"
+        }
+      ],
+      "invalid_records": []
+    },
+    {
+      "match_id": "espn-401878905",
+      "sport": "football",
+      "home": "Racing Genk",
+      "away": "Lommel SK",
+      "kickoff_utc": "2026-12-27T15:00:00.000Z",
+      "status": "single_source_review",
+      "independent_source_count": 1,
+      "providers": [
+        "espn.com"
+      ],
+      "valid_source_records": 1,
+      "invalid_source_records": 0,
+      "latest_verified_at": "2026-12-24T17:22:32.864Z",
+      "evidence": [
+        {
+          "source": "ESPN",
+          "provider": "espn.com",
+          "source_url": "https://www.espn.com/soccer/scoreboard/_/league/bel.1",
+          "external_id": "espn-401878905",
+          "verified_at": "2026-12-24T17:22:32.864Z"
+        }
+      ],
+      "invalid_records": []
+    },
+    {
+      "match_id": "espn-401885351",
+      "sport": "football",
+      "home": "Santa Clara",
+      "away": "Estrela",
+      "kickoff_utc": "2026-12-27T15:30:00.000Z",
+      "status": "single_source_review",
+      "independent_source_count": 1,
+      "providers": [
+        "espn.com"
+      ],
+      "valid_source_records": 1,
+      "invalid_source_records": 0,
+      "latest_verified_at": "2026-12-25T21:13:08.298Z",
+      "evidence": [
+        {
+          "source": "ESPN",
+          "provider": "espn.com",
+          "source_url": "https://www.espn.com/soccer/scoreboard/_/league/por.1",
+          "external_id": "espn-401885351",
+          "verified_at": "2026-12-25T21:13:08.298Z"
+        }
+      ],
+      "invalid_records": []
+    },
+    {
+      "match_id": "espn-401879195",
+      "sport": "football",
+      "home": "Manchester United",
+      "away": "Nottingham Forest",
+      "kickoff_utc": "2026-12-27T16:30:00.000Z",
+      "status": "single_source_review",
+      "independent_source_count": 1,
+      "providers": [
+        "espn.com"
+      ],
+      "valid_source_records": 1,
+      "invalid_source_records": 0,
+      "latest_verified_at": "2026-12-24T17:19:49.740Z",
+      "evidence": [
+        {
+          "source": "ESPN",
+          "provider": "espn.com",
+          "source_url": "https://www.espn.com/soccer/scoreboard/_/league/eng.1",
+          "external_id": "espn-401879195",
+          "verified_at": "2026-12-24T17:19:49.740Z"
+        }
+      ],
+      "invalid_records": []
+    },
+    {
+      "match_id": "espn-401878904",
+      "sport": "football",
+      "home": "KAA Gent",
+      "away": "Antwerp",
+      "kickoff_utc": "2026-12-27T17:30:00.000Z",
+      "status": "single_source_review",
+      "independent_source_count": 1,
+      "providers": [
+        "espn.com"
+      ],
+      "valid_source_records": 1,
+      "invalid_source_records": 0,
+      "latest_verified_at": "2026-12-24T17:22:32.864Z",
+      "evidence": [
+        {
+          "source": "ESPN",
+          "provider": "espn.com",
+          "source_url": "https://www.espn.com/soccer/scoreboard/_/league/bel.1",
+          "external_id": "espn-401878904",
+          "verified_at": "2026-12-24T17:22:32.864Z"
+        }
+      ],
+      "invalid_records": []
+    },
+    {
+      "match_id": "espn-401878900",
+      "sport": "football",
+      "home": "KV Mechelen",
+      "away": "Zulte-Waregem",
+      "kickoff_utc": "2026-12-27T18:15:00.000Z",
+      "status": "single_source_review",
+      "independent_source_count": 1,
+      "providers": [
+        "espn.com"
+      ],
+      "valid_source_records": 1,
+      "invalid_source_records": 0,
+      "latest_verified_at": "2026-12-24T17:22:32.864Z",
+      "evidence": [
+        {
+          "source": "ESPN",
+          "provider": "espn.com",
+          "source_url": "https://www.espn.com/soccer/scoreboard/_/league/bel.1",
+          "external_id": "espn-401878900",
+          "verified_at": "2026-12-24T17:22:32.864Z"
+        }
+      ],
+      "invalid_records": []
+    },
+    {
+      "match_id": "espn-401878735",
+      "sport": "football",
+      "home": "Crystal Palace",
+      "away": "Arsenal",
+      "kickoff_utc": "2026-12-27T19:00:00.000Z",
+      "status": "single_source_review",
+      "independent_source_count": 1,
+      "providers": [
+        "espn.com"
+      ],
+      "valid_source_records": 1,
+      "invalid_source_records": 0,
+      "latest_verified_at": "2026-12-24T17:19:49.740Z",
+      "evidence": [
+        {
+          "source": "ESPN",
+          "provider": "espn.com",
+          "source_url": "https://www.espn.com/soccer/scoreboard/_/league/eng.1",
+          "external_id": "espn-401878735",
+          "verified_at": "2026-12-24T17:19:49.740Z"
+        }
+      ],
+      "invalid_records": []
+    },
+    {
+      "match_id": "espn-basketball-401925784",
+      "sport": "basketball",
+      "home": "Duquesne Dukes",
+      "away": "Cleary University Cougars",
+      "kickoff_utc": "2026-12-27T19:00:00.000Z",
+      "status": "single_source_review",
+      "independent_source_count": 1,
+      "providers": [
+        "espn.com"
+      ],
+      "valid_source_records": 1,
+      "invalid_source_records": 0,
+      "latest_verified_at": "2026-12-25T21:13:27.407Z",
+      "evidence": [
+        {
+          "source": "ESPN",
+          "provider": "espn.com",
+          "source_url": "https://www.espn.com/basketball/scoreboard/_/league/mens-college-basketball",
+          "external_id": "espn-basketball-401925784",
+          "verified_at": "2026-12-25T21:13:27.407Z"
+        }
+      ],
+      "invalid_records": []
+    },
+    {
+      "match_id": "espn-basketball-401911260",
+      "sport": "basketball",
+      "home": "Saint Louis Billikens",
+      "away": "Missouri Baptist Spartans",
+      "kickoff_utc": "2026-12-27T20:00:00.000Z",
+      "status": "single_source_review",
+      "independent_source_count": 1,
+      "providers": [
+        "espn.com"
+      ],
+      "valid_source_records": 1,
+      "invalid_source_records": 0,
+      "latest_verified_at": "2026-12-25T21:13:27.407Z",
+      "evidence": [
+        {
+          "source": "ESPN",
+          "provider": "espn.com",
+          "source_url": "https://www.espn.com/basketball/scoreboard/_/league/mens-college-basketball",
+          "external_id": "espn-basketball-401911260",
+          "verified_at": "2026-12-25T21:13:27.407Z"
+        }
+      ],
+      "invalid_records": []
+    },
+    {
+      "match_id": "espn-basketball-401910195",
+      "sport": "basketball",
+      "home": "Houston Rockets",
+      "away": "Oklahoma City Thunder",
+      "kickoff_utc": "2026-12-27T20:30:00.000Z",
+      "status": "single_source_review",
+      "independent_source_count": 1,
+      "providers": [
+        "espn.com"
+      ],
+      "valid_source_records": 1,
+      "invalid_source_records": 0,
+      "latest_verified_at": "2026-12-24T17:24:25.748Z",
+      "evidence": [
+        {
+          "source": "ESPN",
+          "provider": "espn.com",
+          "source_url": "https://www.espn.com/basketball/scoreboard/_/league/nba",
+          "external_id": "espn-basketball-401910195",
+          "verified_at": "2026-12-24T17:24:25.748Z"
+        }
+      ],
+      "invalid_records": []
+    },
+    {
+      "match_id": "espn-basketball-401928799",
+      "sport": "basketball",
+      "home": "Sam Houston Bearkats",
+      "away": "Our Lady of the Lake Saints",
+      "kickoff_utc": "2026-12-27T20:30:00.000Z",
+      "status": "single_source_review",
+      "independent_source_count": 1,
+      "providers": [
+        "espn.com"
+      ],
+      "valid_source_records": 1,
+      "invalid_source_records": 0,
+      "latest_verified_at": "2026-12-25T21:13:27.407Z",
+      "evidence": [
+        {
+          "source": "ESPN",
+          "provider": "espn.com",
+          "source_url": "https://www.espn.com/basketball/scoreboard/_/league/mens-college-basketball",
+          "external_id": "espn-basketball-401928799",
+          "verified_at": "2026-12-25T21:13:27.407Z"
+        }
+      ],
+      "invalid_records": []
+    },
+    {
+      "match_id": "espn-basketball-401920083",
+      "sport": "basketball",
+      "home": "George Mason Patriots",
+      "away": "McDaniel Green Terror",
+      "kickoff_utc": "2026-12-27T21:00:00.000Z",
+      "status": "single_source_review",
+      "independent_source_count": 1,
+      "providers": [
+        "espn.com"
+      ],
+      "valid_source_records": 1,
+      "invalid_source_records": 0,
+      "latest_verified_at": "2026-12-25T21:13:27.407Z",
+      "evidence": [
+        {
+          "source": "ESPN",
+          "provider": "espn.com",
+          "source_url": "https://www.espn.com/basketball/scoreboard/_/league/mens-college-basketball",
+          "external_id": "espn-basketball-401920083",
+          "verified_at": "2026-12-25T21:13:27.407Z"
+        }
+      ],
+      "invalid_records": []
+    },
+    {
+      "match_id": "espn-basketball-401910196",
+      "sport": "basketball",
+      "home": "Cleveland Cavaliers",
+      "away": "Washington Wizards",
+      "kickoff_utc": "2026-12-27T23:00:00.000Z",
+      "status": "single_source_review",
+      "independent_source_count": 1,
+      "providers": [
+        "espn.com"
+      ],
+      "valid_source_records": 1,
+      "invalid_source_records": 0,
+      "latest_verified_at": "2026-12-24T17:24:25.748Z",
+      "evidence": [
+        {
+          "source": "ESPN",
+          "provider": "espn.com",
+          "source_url": "https://www.espn.com/basketball/scoreboard/_/league/nba",
+          "external_id": "espn-basketball-401910196",
+          "verified_at": "2026-12-24T17:24:25.748Z"
+        }
+      ],
+      "invalid_records": []
+    },
+    {
+      "match_id": "espn-basketball-401910197",
+      "sport": "basketball",
+      "home": "Miami Heat",
+      "away": "Charlotte Hornets",
+      "kickoff_utc": "2026-12-27T23:00:00.000Z",
+      "status": "single_source_review",
+      "independent_source_count": 1,
+      "providers": [
+        "espn.com"
+      ],
+      "valid_source_records": 1,
+      "invalid_source_records": 0,
+      "latest_verified_at": "2026-12-24T17:24:25.748Z",
+      "evidence": [
+        {
+          "source": "ESPN",
+          "provider": "espn.com",
+          "source_url": "https://www.espn.com/basketball/scoreboard/_/league/nba",
+          "external_id": "espn-basketball-401910197",
+          "verified_at": "2026-12-24T17:24:25.748Z"
+        }
+      ],
+      "invalid_records": []
+    },
+    {
+      "match_id": "espn-basketball-401910198",
+      "sport": "basketball",
+      "home": "New York Knicks",
+      "away": "Brooklyn Nets",
+      "kickoff_utc": "2026-12-27T23:00:00.000Z",
+      "status": "single_source_review",
+      "independent_source_count": 1,
+      "providers": [
+        "espn.com"
+      ],
+      "valid_source_records": 1,
+      "invalid_source_records": 0,
+      "latest_verified_at": "2026-12-24T17:24:25.748Z",
+      "evidence": [
+        {
+          "source": "ESPN",
+          "provider": "espn.com",
+          "source_url": "https://www.espn.com/basketball/scoreboard/_/league/nba",
+          "external_id": "espn-basketball-401910198",
+          "verified_at": "2026-12-24T17:24:25.748Z"
+        }
+      ],
+      "invalid_records": []
+    },
+    {
+      "match_id": "espn-basketball-401910199",
+      "sport": "basketball",
+      "home": "Orlando Magic",
+      "away": "Milwaukee Bucks",
+      "kickoff_utc": "2026-12-27T23:00:00.000Z",
+      "status": "single_source_review",
+      "independent_source_count": 1,
+      "providers": [
+        "espn.com"
+      ],
+      "valid_source_records": 1,
+      "invalid_source_records": 0,
+      "latest_verified_at": "2026-12-24T17:24:25.748Z",
+      "evidence": [
+        {
+          "source": "ESPN",
+          "provider": "espn.com",
+          "source_url": "https://www.espn.com/basketball/scoreboard/_/league/nba",
+          "external_id": "espn-basketball-401910199",
+          "verified_at": "2026-12-24T17:24:25.748Z"
+        }
+      ],
+      "invalid_records": []
+    },
+    {
+      "match_id": "espn-basketball-401910200",
+      "sport": "basketball",
+      "home": "Sacramento Kings",
+      "away": "Utah Jazz",
+      "kickoff_utc": "2026-12-27T23:00:00.000Z",
+      "status": "single_source_review",
+      "independent_source_count": 1,
+      "providers": [
+        "espn.com"
+      ],
+      "valid_source_records": 1,
+      "invalid_source_records": 0,
+      "latest_verified_at": "2026-12-24T17:24:25.748Z",
+      "evidence": [
+        {
+          "source": "ESPN",
+          "provider": "espn.com",
+          "source_url": "https://www.espn.com/basketball/scoreboard/_/league/nba",
+          "external_id": "espn-basketball-401910200",
+          "verified_at": "2026-12-24T17:24:25.748Z"
+        }
+      ],
+      "invalid_records": []
+    },
+    {
+      "match_id": "espn-basketball-401910201",
+      "sport": "basketball",
+      "home": "Detroit Pistons",
+      "away": "Portland Trail Blazers",
+      "kickoff_utc": "2026-12-28T00:00:00.000Z",
+      "status": "single_source_review",
+      "independent_source_count": 1,
+      "providers": [
+        "espn.com"
+      ],
+      "valid_source_records": 1,
+      "invalid_source_records": 0,
+      "latest_verified_at": "2026-12-24T17:24:25.748Z",
+      "evidence": [
+        {
+          "source": "ESPN",
+          "provider": "espn.com",
+          "source_url": "https://www.espn.com/basketball/scoreboard/_/league/nba",
+          "external_id": "espn-basketball-401910201",
+          "verified_at": "2026-12-24T17:24:25.748Z"
+        }
+      ],
+      "invalid_records": []
+    },
+    {
+      "match_id": "espn-basketball-401910202",
+      "sport": "basketball",
+      "home": "San Antonio Spurs",
+      "away": "Atlanta Hawks",
+      "kickoff_utc": "2026-12-28T00:00:00.000Z",
+      "status": "single_source_review",
+      "independent_source_count": 1,
+      "providers": [
+        "espn.com"
+      ],
+      "valid_source_records": 1,
+      "invalid_source_records": 0,
+      "latest_verified_at": "2026-12-24T17:24:25.748Z",
+      "evidence": [
+        {
+          "source": "ESPN",
+          "provider": "espn.com",
+          "source_url": "https://www.espn.com/basketball/scoreboard/_/league/nba",
+          "external_id": "espn-basketball-401910202",
+          "verified_at": "2026-12-24T17:24:25.748Z"
+        }
+      ],
+      "invalid_records": []
+    },
+    {
+      "match_id": "espn-basketball-401910203",
+      "sport": "basketball",
+      "home": "Denver Nuggets",
+      "away": "Indiana Pacers",
+      "kickoff_utc": "2026-12-28T01:00:00.000Z",
+      "status": "single_source_review",
+      "independent_source_count": 1,
+      "providers": [
+        "espn.com"
+      ],
+      "valid_source_records": 1,
+      "invalid_source_records": 0,
+      "latest_verified_at": "2026-12-24T17:24:25.748Z",
+      "evidence": [
+        {
+          "source": "ESPN",
+          "provider": "espn.com",
+          "source_url": "https://www.espn.com/basketball/scoreboard/_/league/nba",
+          "external_id": "espn-basketball-401910203",
+          "verified_at": "2026-12-24T17:24:25.748Z"
+        }
+      ],
+      "invalid_records": []
+    },
+    {
+      "match_id": "espn-basketball-401910204",
+      "sport": "basketball",
+      "home": "Golden State Warriors",
+      "away": "Minnesota Timberwolves",
+      "kickoff_utc": "2026-12-28T01:30:00.000Z",
+      "status": "single_source_review",
+      "independent_source_count": 1,
+      "providers": [
+        "espn.com"
+      ],
+      "valid_source_records": 1,
+      "invalid_source_records": 0,
+      "latest_verified_at": "2026-12-24T17:24:25.748Z",
+      "evidence": [
+        {
+          "source": "ESPN",
+          "provider": "espn.com",
+          "source_url": "https://www.espn.com/basketball/scoreboard/_/league/nba",
+          "external_id": "espn-basketball-401910204",
+          "verified_at": "2026-12-24T17:24:25.748Z"
+        }
+      ],
+      "invalid_records": []
+    },
+    {
+      "match_id": "espn-basketball-401910205",
+      "sport": "basketball",
+      "home": "LA Clippers",
+      "away": "Philadelphia 76ers",
+      "kickoff_utc": "2026-12-28T02:00:00.000Z",
+      "status": "single_source_review",
+      "independent_source_count": 1,
+      "providers": [
+        "espn.com"
+      ],
+      "valid_source_records": 1,
+      "invalid_source_records": 0,
+      "latest_verified_at": "2026-12-24T17:24:25.748Z",
+      "evidence": [
+        {
+          "source": "ESPN",
+          "provider": "espn.com",
+          "source_url": "https://www.espn.com/basketball/scoreboard/_/league/nba",
+          "external_id": "espn-basketball-401910205",
+          "verified_at": "2026-12-24T17:24:25.748Z"
+        }
+      ],
+      "invalid_records": []
+    },
+    {
+      "match_id": "espn-basketball-401910206",
+      "sport": "basketball",
+      "home": "Los Angeles Lakers",
+      "away": "Memphis Grizzlies",
+      "kickoff_utc": "2026-12-28T02:00:00.000Z",
+      "status": "single_source_review",
+      "independent_source_count": 1,
+      "providers": [
+        "espn.com"
+      ],
+      "valid_source_records": 1,
+      "invalid_source_records": 0,
+      "latest_verified_at": "2026-12-24T17:24:25.748Z",
+      "evidence": [
+        {
+          "source": "ESPN",
+          "provider": "espn.com",
+          "source_url": "https://www.espn.com/basketball/scoreboard/_/league/nba",
+          "external_id": "espn-basketball-401910206",
+          "verified_at": "2026-12-24T17:24:25.748Z"
+        }
+      ],
+      "invalid_records": []
+    },
+    {
+      "match_id": "espn-basketball-401926823",
+      "sport": "basketball",
+      "home": "Drexel Dragons",
+      "away": "Cairn Highlanders",
+      "kickoff_utc": "2026-12-28T17:00:00.000Z",
+      "status": "single_source_review",
+      "independent_source_count": 1,
+      "providers": [
+        "espn.com"
+      ],
+      "valid_source_records": 1,
+      "invalid_source_records": 0,
+      "latest_verified_at": "2026-12-24T17:24:37.110Z",
+      "evidence": [
+        {
+          "source": "ESPN",
+          "provider": "espn.com",
+          "source_url": "https://www.espn.com/basketball/scoreboard/_/league/mens-college-basketball",
+          "external_id": "espn-basketball-401926823",
+          "verified_at": "2026-12-24T17:24:37.110Z"
+        }
+      ],
+      "invalid_records": []
+    },
+    {
+      "match_id": "espn-basketball-401919767",
+      "sport": "basketball",
+      "home": "Fairleigh Dickinson Knights",
+      "away": "Manhattanville Valiants",
+      "kickoff_utc": "2026-12-28T17:00:00.000Z",
+      "status": "single_source_review",
+      "independent_source_count": 1,
+      "providers": [
+        "espn.com"
+      ],
+      "valid_source_records": 1,
+      "invalid_source_records": 0,
+      "latest_verified_at": "2026-12-24T17:24:37.110Z",
+      "evidence": [
+        {
+          "source": "ESPN",
+          "provider": "espn.com",
+          "source_url": "https://www.espn.com/basketball/scoreboard/_/league/mens-college-basketball",
+          "external_id": "espn-basketball-401919767",
+          "verified_at": "2026-12-24T17:24:37.110Z"
+        }
+      ],
+      "invalid_records": []
+    },
+    {
+      "match_id": "espn-401885354",
+      "sport": "football",
+      "home": "Maritimo",
+      "away": "Braga",
+      "kickoff_utc": "2026-12-28T18:00:00.000Z",
+      "status": "single_source_review",
+      "independent_source_count": 1,
+      "providers": [
+        "espn.com"
+      ],
+      "valid_source_records": 1,
+      "invalid_source_records": 0,
+      "latest_verified_at": "2026-12-24T17:23:21.652Z",
+      "evidence": [
+        {
+          "source": "ESPN",
+          "provider": "espn.com",
+          "source_url": "https://www.espn.com/soccer/scoreboard/_/league/por.1",
+          "external_id": "espn-401885354",
+          "verified_at": "2026-12-24T17:23:21.652Z"
+        }
+      ],
+      "invalid_records": []
+    },
+    {
+      "match_id": "espn-basketball-401923267",
+      "sport": "basketball",
+      "home": "Florida Atlantic Owls",
+      "away": "St. Thomas (FL) Bobcats",
+      "kickoff_utc": "2026-12-28T18:00:00.000Z",
+      "status": "single_source_review",
+      "independent_source_count": 1,
+      "providers": [
+        "espn.com"
+      ],
+      "valid_source_records": 1,
+      "invalid_source_records": 0,
+      "latest_verified_at": "2026-12-24T17:24:37.110Z",
+      "evidence": [
+        {
+          "source": "ESPN",
+          "provider": "espn.com",
+          "source_url": "https://www.espn.com/basketball/scoreboard/_/league/mens-college-basketball",
+          "external_id": "espn-basketball-401923267",
+          "verified_at": "2026-12-24T17:24:37.110Z"
+        }
+      ],
+      "invalid_records": []
+    },
+    {
+      "match_id": "espn-401885355",
+      "sport": "football",
+      "home": "Gil Vicente",
+      "away": "Arouca",
+      "kickoff_utc": "2026-12-28T18:45:00.000Z",
+      "status": "single_source_review",
+      "independent_source_count": 1,
+      "providers": [
+        "espn.com"
+      ],
+      "valid_source_records": 1,
+      "invalid_source_records": 0,
+      "latest_verified_at": "2026-12-24T17:23:21.652Z",
+      "evidence": [
+        {
+          "source": "ESPN",
+          "provider": "espn.com",
+          "source_url": "https://www.espn.com/soccer/scoreboard/_/league/por.1",
+          "external_id": "espn-401885355",
+          "verified_at": "2026-12-24T17:23:21.652Z"
+        }
+      ],
+      "invalid_records": []
+    },
+    {
+      "match_id": "espn-basketball-401927356",
+      "sport": "basketball",
+      "home": "North Carolina Central Eagles",
+      "away": "Truett McConnell Bears",
+      "kickoff_utc": "2026-12-28T19:00:00.000Z",
+      "status": "single_source_review",
+      "independent_source_count": 1,
+      "providers": [
+        "espn.com"
+      ],
+      "valid_source_records": 1,
+      "invalid_source_records": 0,
+      "latest_verified_at": "2026-12-24T17:24:37.110Z",
+      "evidence": [
+        {
+          "source": "ESPN",
+          "provider": "espn.com",
+          "source_url": "https://www.espn.com/basketball/scoreboard/_/league/mens-college-basketball",
+          "external_id": "espn-basketball-401927356",
+          "verified_at": "2026-12-24T17:24:37.110Z"
+        }
+      ],
+      "invalid_records": []
+    },
+    {
+      "match_id": "espn-basketball-401922289",
+      "sport": "basketball",
+      "home": "South Carolina Upstate Spartans",
+      "away": "Virginia Lynchburg Dragons",
+      "kickoff_utc": "2026-12-28T19:00:00.000Z",
+      "status": "single_source_review",
+      "independent_source_count": 1,
+      "providers": [
+        "espn.com"
+      ],
+      "valid_source_records": 1,
+      "invalid_source_records": 0,
+      "latest_verified_at": "2026-12-24T17:24:37.110Z",
+      "evidence": [
+        {
+          "source": "ESPN",
+          "provider": "espn.com",
+          "source_url": "https://www.espn.com/basketball/scoreboard/_/league/mens-college-basketball",
+          "external_id": "espn-basketball-401922289",
+          "verified_at": "2026-12-24T17:24:37.110Z"
+        }
+      ],
+      "invalid_records": []
+    },
+    {
+      "match_id": "espn-basketball-401922216",
+      "sport": "basketball",
+      "home": "Florida Gulf Coast Eagles",
+      "away": "Florida Tech Panthers",
+      "kickoff_utc": "2026-12-28T19:00:00.000Z",
+      "status": "single_source_review",
+      "independent_source_count": 1,
+      "providers": [
+        "espn.com"
+      ],
+      "valid_source_records": 1,
+      "invalid_source_records": 0,
+      "latest_verified_at": "2026-12-24T17:24:37.110Z",
+      "evidence": [
+        {
+          "source": "ESPN",
+          "provider": "espn.com",
+          "source_url": "https://www.espn.com/basketball/scoreboard/_/league/mens-college-basketball",
+          "external_id": "espn-basketball-401922216",
+          "verified_at": "2026-12-24T17:24:37.110Z"
+        }
+      ],
+      "invalid_records": []
+    },
+    {
+      "match_id": "espn-basketball-401920884",
+      "sport": "basketball",
+      "home": "Jacksonville Dolphins",
+      "away": "Fort Lauderdale Eagles",
+      "kickoff_utc": "2026-12-28T19:00:00.000Z",
+      "status": "single_source_review",
+      "independent_source_count": 1,
+      "providers": [
+        "espn.com"
+      ],
+      "valid_source_records": 1,
+      "invalid_source_records": 0,
+      "latest_verified_at": "2026-12-24T17:24:37.110Z",
+      "evidence": [
+        {
+          "source": "ESPN",
+          "provider": "espn.com",
+          "source_url": "https://www.espn.com/basketball/scoreboard/_/league/mens-college-basketball",
+          "external_id": "espn-basketball-401920884",
+          "verified_at": "2026-12-24T17:24:37.110Z"
+        }
+      ],
+      "invalid_records": []
+    },
+    {
+      "match_id": "espn-basketball-401911269",
+      "sport": "basketball",
+      "home": "St. Bonaventure Bonnies",
+      "away": "Roberts Wesleyan Redhawks",
+      "kickoff_utc": "2026-12-28T19:00:00.000Z",
+      "status": "single_source_review",
+      "independent_source_count": 1,
+      "providers": [
+        "espn.com"
+      ],
+      "valid_source_records": 1,
+      "invalid_source_records": 0,
+      "latest_verified_at": "2026-12-24T17:24:37.110Z",
+      "evidence": [
+        {
+          "source": "ESPN",
+          "provider": "espn.com",
+          "source_url": "https://www.espn.com/basketball/scoreboard/_/league/mens-college-basketball",
+          "external_id": "espn-basketball-401911269",
+          "verified_at": "2026-12-24T17:24:37.110Z"
+        }
+      ],
+      "invalid_records": []
+    },
+    {
+      "match_id": "espn-basketball-401928393",
+      "sport": "basketball",
+      "home": "Grambling Tigers",
+      "away": "College of Biblical Studies Ambassadors",
+      "kickoff_utc": "2026-12-28T20:00:00.000Z",
+      "status": "single_source_review",
+      "independent_source_count": 1,
+      "providers": [
+        "espn.com"
+      ],
+      "valid_source_records": 1,
+      "invalid_source_records": 0,
+      "latest_verified_at": "2026-12-24T17:24:37.110Z",
+      "evidence": [
+        {
+          "source": "ESPN",
+          "provider": "espn.com",
+          "source_url": "https://www.espn.com/basketball/scoreboard/_/league/mens-college-basketball",
+          "external_id": "espn-basketball-401928393",
+          "verified_at": "2026-12-24T17:24:37.110Z"
+        }
+      ],
+      "invalid_records": []
+    },
+    {
+      "match_id": "espn-basketball-401928363",
+      "sport": "basketball",
+      "home": "Southern Jaguars",
+      "away": "Southern New Orleans Knights",
+      "kickoff_utc": "2026-12-28T20:00:00.000Z",
+      "status": "single_source_review",
+      "independent_source_count": 1,
+      "providers": [
+        "espn.com"
+      ],
+      "valid_source_records": 1,
+      "invalid_source_records": 0,
+      "latest_verified_at": "2026-12-24T17:24:37.110Z",
+      "evidence": [
+        {
+          "source": "ESPN",
+          "provider": "espn.com",
+          "source_url": "https://www.espn.com/basketball/scoreboard/_/league/mens-college-basketball",
+          "external_id": "espn-basketball-401928363",
+          "verified_at": "2026-12-24T17:24:37.110Z"
+        }
+      ],
+      "invalid_records": []
+    },
+    {
+      "match_id": "espn-basketball-401925716",
+      "sport": "basketball",
+      "home": "Winthrop Eagles",
+      "away": "Morris Hornets",
+      "kickoff_utc": "2026-12-28T20:00:00.000Z",
+      "status": "single_source_review",
+      "independent_source_count": 1,
+      "providers": [
+        "espn.com"
+      ],
+      "valid_source_records": 1,
+      "invalid_source_records": 0,
+      "latest_verified_at": "2026-12-24T17:24:37.110Z",
+      "evidence": [
+        {
+          "source": "ESPN",
+          "provider": "espn.com",
+          "source_url": "https://www.espn.com/basketball/scoreboard/_/league/mens-college-basketball",
+          "external_id": "espn-basketball-401925716",
+          "verified_at": "2026-12-24T17:24:37.110Z"
+        }
+      ],
+      "invalid_records": []
+    },
+    {
+      "match_id": "espn-401885352",
+      "sport": "football",
+      "home": "FC Porto",
+      "away": "C.D. Nacional",
+      "kickoff_utc": "2026-12-28T20:45:00.000Z",
+      "status": "single_source_review",
+      "independent_source_count": 1,
+      "providers": [
+        "espn.com"
+      ],
+      "valid_source_records": 1,
+      "invalid_source_records": 0,
+      "latest_verified_at": "2026-12-24T17:23:21.652Z",
+      "evidence": [
+        {
+          "source": "ESPN",
+          "provider": "espn.com",
+          "source_url": "https://www.espn.com/soccer/scoreboard/_/league/por.1",
+          "external_id": "espn-401885352",
+          "verified_at": "2026-12-24T17:23:21.652Z"
+        }
+      ],
+      "invalid_records": []
+    }
+  ]
+}
