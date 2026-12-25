@@ -54,6 +54,8 @@ jobs:
       - name: Validate scripts and run focused evidence tests
         run: |
           node --check scripts/brain-director.mjs
+          node --check scripts/calendar-organizer.mjs
+          node --check scripts/quality-agents.mjs
           node --check scripts/system-status.mjs
           node --check scripts/audit-api-football.mjs
           node --check scripts/simulate-matches.mjs
