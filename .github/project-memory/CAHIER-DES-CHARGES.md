@@ -820,3 +820,10 @@ Le cycle de coordination suivant a terminé avec succès et a corrigé le compta
 Le précédent compteur de 0 provenait de la déduplication : lorsqu'un résultat était déjà présent dans le flux récent, la version archivée et sa provenance étaient écartées. La correction conserve maintenant l'étiquette d'archive vérifiée sur le doublon correspondant. Les archives restent complémentaires et ne remplacent pas les résultats récents.
 
 La couverture vérifiée demeure football uniquement ; ne pas extrapoler ces statistiques à d'autres sports.
+
+
+### Résultat validé — première réutilisation réelle de la mémoire historique
+
+Le cycle du 25 décembre 2026 a terminé avec succès : recherche des archives, audit, consolidation, validation et simulation. Le simulateur a signalé `archive_research_used: true` et a effectivement intégré des résultats archivés à **39 simulations sur 105** ; 15 confrontations directes ont été disponibles comme contexte non prédictif. L'index comptait 3 173 scores finaux vérifiés, 408 profils d'équipes et 2 240 confrontations.
+
+Cette première intégration prouve le lien technique entre archives, mémoire et simulateur. Elle ne prouve pas encore la performance prédictive : aucune prévision n'était réglée dans le ledger à cette date. Les résultats historiques vérifiés de cet index proviennent d'OpenLigaDB ; la diversification des sources et l'extension aux autres sports restent des priorités.
