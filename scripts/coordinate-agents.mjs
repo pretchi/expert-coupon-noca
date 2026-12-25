@@ -7,6 +7,8 @@ let archiveResearch = { generated_at: null, coverage: {}, teams: {} };
 try { archiveResearch = JSON.parse(await fs.readFile("data/archive-research.json", "utf8")); } catch {}
 let archiveIntelligence = { generated_at: null, external_team_profiles: {}, external_cricket_matches: [], external_player_statistics: {} };
 try { archiveIntelligence = JSON.parse(await fs.readFile("data/archive-intelligence.json", "utf8")); } catch {}
+let prioritySourceVerification = { generated_at: null, matches: [] };
+try { prioritySourceVerification = JSON.parse(await fs.readFile("data/priority-source-verification.json", "utf8")); } catch {}
 const matches = Array.isArray(input.matches) ? input.matches : [];
 let calendarData = {};
 try { calendarData = JSON.parse(await fs.readFile("data/calendar.json", "utf8")); } catch {}
@@ -20,6 +22,12 @@ const canonicalMatches = Array.isArray(calendarData.days)
   : matches;
 const now = new Date();
 const generatedAt = now.toISOString();
+const sourceVerificationStamp = Date.parse(prioritySourceVerification.generated_at || "");
+const sourceVerificationFresh = Number.isFinite(sourceVerificationStamp) &&
+  now.getTime() - sourceVerificationStamp <= 8 * 60 * 60 * 1000 &&
+  now.getTime() >= sourceVerificationStamp - 5 * 60 * 1000;
+const sourceVerificationByMatch = new Map((sourceVerificationFresh && Array.isArray(prioritySourceVerification.matches)
+  ? prioritySourceVerification.matches : []).map(item => [String(item.match_id), item]));
 const sports = ["football", "basketball"];
 const promptCatalog = JSON.parse(await fs.readFile("config/agent-prompts.json", "utf8"));
 let simulationLab = { predictions: [], generated_at: null };
@@ -79,7 +87,7 @@ for (const item of priorityQueue) {
     { agent: "statistics-analyst", task: "build_statistical_comparison", depends_on: ["collect_team_form"] },
     { agent: "independent-simulator", task: "simulate_independent_match_outcomes", depends_on: ["collect_team_form", "build_statistical_comparison"] },
     { agent: "team-news-verifier", task: "check_team_news_and_lineups", depends_on: ["collect_team_form"] },
-    { agent: "verification-agent", task: "verify_sources_and_facts", depends_on: ["compare_recent_form", "build_statistical_comparison", "simulate_independent_match_outcomes", "check_team_news_and_lineups"] }
+    { agent: "verification-agent", task: "verify_sources_and_facts", depends_on: ["compare_recent_form", "build_statistical_comparison", "simulate_independent_match_outcomes"] }
   ];
   for (let stageIndex = 0; stageIndex < stages.length; stageIndex++) {
     const stage = stages[stageIndex];
@@ -92,13 +100,17 @@ for (const item of priorityQueue) {
           ? basketballEvidence || Boolean(match.statistics && match.statistics.home?.sample_size > 0 && match.statistics.away?.sample_size > 0 && match.statistics.source && match.statistics.verified_at)
           : stage.task === "simulate_independent_match_outcomes"
             ? Boolean(simulationFor(match))
-            : false;
+            : stage.task === "verify_sources_and_facts"
+              ? sourceVerificationByMatch.get(matchId)?.status === "provenance_multi_source"
+              : false;
     const taskId = `deep-${matchId}-${stage.task}`;
     const dependenciesReady = stage.depends_on.every(name =>
       completedTaskIds.has(`deep-${matchId}-${name}`)
     );
     const completed = evidenceReady && dependenciesReady;
-    const requiresDedicatedReview = ["check_team_news_and_lineups", "verify_sources_and_facts"].includes(stage.task);
+    const verificationStatus = sourceVerificationByMatch.get(matchId)?.status || "insufficient_provenance";
+    const requiresDedicatedReview = stage.task === "check_team_news_and_lineups" ||
+      (stage.task === "verify_sources_and_facts" && verificationStatus !== "provenance_multi_source");
     if (completed) completedTaskIds.add(taskId);
     taskQueue.push({
       task_id: taskId,
@@ -110,14 +122,29 @@ for (const item of priorityQueue) {
       task: stage.task,
       depends_on: stage.depends_on.map(name => `deep-${matchId}-${name}`),
       status: completed ? "completed" : requiresDedicatedReview ? "review_required" : "queued",
-      blocked_reason: requiresDedicatedReview
-        ? "Aucun exécuteur dédié ne collecte actuellement les actualités/compositions et ne réalise la vérification approfondie par rencontre."
+      blocked_reason: !requiresDedicatedReview ? null
+        : stage.task === "check_team_news_and_lineups"
+          ? "Aucun exécuteur dédié ne vérifie actuellement les annonces officielles et compositions pour cette rencontre."
+          : verificationStatus === "single_source_review"
+            ? "Une seule source indépendante récente est disponible; un recoupement supplémentaire est nécessaire."
+            : "La provenance des sources est absente, invalide ou trop ancienne pour une vérification fiable.",
+      evidence_source: completed
+        ? (stage.task === "simulate_independent_match_outcomes"
+          ? "independent-simulator / historical sports data"
+          : stage.task === "verify_sources_and_facts"
+            ? "priority-source-verification / " + (sourceVerificationByMatch.get(matchId)?.providers || []).join(", ")
+            : (match.statistics?.source || "ESPN"))
         : null,
-      evidence_source: completed ? (stage.task === "simulate_independent_match_outcomes" ? "independent-simulator / historical sports data" : (match.statistics?.source || "ESPN")) : null,
-      completed_at: completed ? (stage.task === "simulate_independent_match_outcomes"
-        ? (match.sport === "basketball" ? basketballSimulationLab.generated_at : simulationLab.generated_at)
-        : (match.statistics?.verified_at || generatedAt)) : null,
-      completion_rule: "Ne passer à completed qu'après collecte d'un résultat et de ses sources datées."
+      completed_at: completed
+        ? (stage.task === "simulate_independent_match_outcomes"
+          ? (match.sport === "basketball" ? basketballSimulationLab.generated_at : simulationLab.generated_at)
+          : stage.task === "verify_sources_and_facts"
+            ? prioritySourceVerification.generated_at
+            : (match.statistics?.verified_at || generatedAt))
+        : null,
+      completion_rule: stage.task === "verify_sources_and_facts"
+        ? "Ne terminer qu'après contrôle des URL, identifiants, horodatages récents et de deux fournisseurs indépendants; cela valide la provenance, pas les compositions."
+        : "Ne passer à completed qu'après collecte d'un résultat et de ses sources datées."
     });
   }
 }
@@ -255,8 +282,13 @@ const conflictFixtures = matches.filter(match => Array.isArray(match.source_reco
 
 addMessage("fixture-auditor", "central-coordinator", "quality_report", null,
   `Contrôle calendrier : ${matches.length} rencontres, ${invalidFixtures} fiches avec champs manquants, ${duplicates.length} groupes de doublons stricts, ${conflictFixtures} rencontres recoupées par plusieurs sources.`);
+const sourceVerificationRows = sourceVerificationFresh && Array.isArray(prioritySourceVerification.matches)
+  ? prioritySourceVerification.matches : [];
+const sourceVerificationMulti = sourceVerificationRows.filter(item => item.status === "provenance_multi_source").length;
+const sourceVerificationSingle = sourceVerificationRows.filter(item => item.status === "single_source_review").length;
+const sourceVerificationMissing = sourceVerificationRows.filter(item => item.status === "insufficient_provenance").length;
 addMessage("verification-agent", "central-coordinator", "cross_check", null,
-  `Contrôle croisé effectué sur les métadonnées et la provenance. Les divergences de sources restent signalées, elles ne sont pas résolues par supposition.`);
+  `Audit déterministe de provenance : ${sourceVerificationMulti} rencontres disposent d'au moins deux fournisseurs indépendants; ${sourceVerificationSingle} restent mono-source et ${sourceVerificationMissing} ont une provenance insuffisante. Contrôle limité aux URL, identifiants, dates et domaines; aucun contenu, blessure ou onze de départ n'est présumé vérifié.`);
 
 const sportSummaries = Object.fromEntries(sports.map(sport => {
   const own = reports.filter(report => report.sport === sport);
