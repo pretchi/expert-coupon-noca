@@ -10,6 +10,7 @@ const report = {
   status: "not_tested",
   requests_made: 0,
   quota_remaining: null,
+  fixtures_found: 0,
   sample_fixture: null,
   team_statistics: [],
   player_statistics: [],
@@ -45,7 +46,22 @@ if (!key) {
   try {
     const fixturePayload = await request("fixtures", { date, timezone: "UTC" });
     const fixtures = Array.isArray(fixturePayload?.response) ? fixturePayload.response : [];
-    const sample = fixtures.find(item => ["FT", "AET", "PEN"].includes(item.fixture?.status?.short));
+    report.fixtures_found = fixtures.length;
+    const finished = fixtures.filter(item => ["FT", "AET", "PEN"].includes(item.fixture?.status?.short));
+    const preferred = ["premier league", "la liga", "bundesliga", "serie a", "ligue 1",
+      "champions league", "europa league", "conference league", "eredivisie",
+      "primeira liga", "championship", "algeria ligue 1", "algerian ligue 1"];
+    const score = item => {
+      const league = String(item.league?.name || "").toLowerCase();
+      const country = String(item.league?.country || "").toLowerCase();
+      const exact = preferred.findIndex(name => league.includes(name));
+      if (exact >= 0) return 100 - exact;
+      if (["england", "spain", "germany", "italy", "france", "portugal", "netherlands"].includes(country)) return 50;
+      if (["international", "europe"].includes(country)) return 40;
+      return 0;
+    };
+    finished.sort((a, b) => score(b) - score(a));
+    const sample = finished[0];
     if (!sample) {
       if (report.status !== "quota_limited") report.status = "no_finished_fixture_sample";
       report.notes.push("Aucun match terminé trouvé pour la date UTC testée; aucun appel statistiques supplémentaire.");
@@ -57,6 +73,7 @@ if (!key) {
         home: sample.teams?.home?.name ?? null, away: sample.teams?.away?.name ?? null,
         status: sample.fixture?.status?.short ?? null
       };
+      if (score(sample) === 0) report.notes.push("Échantillon de secours : aucune compétition prioritaire reconnue dans les matchs terminés de cette date.");
       const stats = await request("fixtures/statistics", { fixture: fixtureId });
       report.team_statistics = [...new Set((stats?.response ?? [])
         .flatMap(team => (team.statistics ?? []).map(item => item.type).filter(Boolean)))];
@@ -79,7 +96,7 @@ if (!key) {
 await fs.mkdir("data", { recursive: true });
 await fs.writeFile(outputPath, JSON.stringify(report, null, 2) + "\n");
 console.log(JSON.stringify({
-  status: report.status, requests_made: report.requests_made,
+  status: report.status, fixtures_found: report.fixtures_found, requests_made: report.requests_made,
   quota_remaining: report.quota_remaining, sample_fixture: report.sample_fixture,
   team_statistics: report.team_statistics, player_statistics: report.player_statistics,
   notes: report.notes
