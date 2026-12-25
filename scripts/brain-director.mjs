@@ -113,14 +113,17 @@ add("archive-watch-agent", "check_archive_freshness", "normal",
   [], "scripts/archive.mjs", freshHours(archiveAt, 36) ? "completed" : "review_required",
   "Index d'archive horodaté et cohérent.");
 const archiveResearchFresh = freshHours(archiveResearch.generated_at, 36);
-const confirmedArchiveScores = Number(archiveResearch.coverage?.verified_finished || archiveResearch.coverage?.confirmed_score_records || 0);
 const archiveStudyFresh = freshHours(archiveStudy.generated_at, 36);
-const archiveMemoryReady = archiveResearchFresh && archiveStudyFresh && Number(archiveResearch.coverage?.archive_records_read || archiveResearch.coverage?.archive_entries || 0) > 0;
+const archiveIntelligenceFresh = freshHours(archiveIntelligence.generated_at, 36);
+const confirmedArchiveScores = Number(archiveResearch.coverage?.confirmed_score_records ?? archiveResearch.coverage?.verified_finished ?? 0);
+const archiveMemoryReady = archiveResearchFresh && archiveStudyFresh && archiveIntelligenceFresh &&
+  Number(archiveResearch.coverage?.archive_records_read || archiveResearch.coverage?.archive_entries || 0) > 0 &&
+  Number(archiveIntelligence.quality?.confirmed_score_records || 0) === confirmedArchiveScores;
 add("archive-research-agent", "study_and_index_verified_historical_archives", "high",
   "Étudier les archives terminées, extraire les résultats prouvés et préparer une mémoire historique réutilisable par le simulateur.",
   [], "scripts/archive-research-agent.mjs + scripts/archive-study-agent.mjs",
   archiveMemoryReady ? "completed" : "review_required",
-  "Index interne horodaté par sport, équipe, compétition et confrontation. Scores confirmés avec provenance : " + confirmedArchiveScores + ".");
+  "Étude, audit et index interne horodatés par sport, équipe, compétition et confrontation. Scores confirmés avec provenance : " + confirmedArchiveScores + ".");
 const counts = Object.fromEntries(["completed", "in_progress", "queued", "review_required"].map(status =>
   [status, orders.filter(order => order.status === status).length]));
 const output = {
