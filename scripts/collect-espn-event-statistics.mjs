@@ -351,6 +351,19 @@ cache.last_run = {
   horizon_hours: 72
 };
 await fs.writeFile(cachePath, JSON.stringify(cache, null, 2) + "\n");
+const eventRows = Object.values(cache.events || {});
+const statisticsSummary = { schema_version: 1, provider: cache.provider, generated_at: now.toISOString(), updated_at: cache.updated_at, blocked: Boolean(cache.blocked), total_events: eventRows.length, by_sport: {}, totals: { players: 0, team_stat_rows: 0, events_with_player_stats: 0, events_with_team_stats: 0 }, last_run: cache.last_run || null, notes: { football_player_stats: "Extraction depuis ESPN leaders activée; le cache actuel ne contient pas encore de fiches joueurs football.", basketball_player_stats: "Statistiques joueurs archivées; pas des blessures/compositions en temps réel." } };
+for (const event of eventRows) {
+  const sport = event.sport || "unknown";
+  const row = statisticsSummary.by_sport[sport] ||= { events: 0, players: 0, team_stat_rows: 0, events_with_player_stats: 0, events_with_team_stats: 0 };
+  const playerCount = (event.players || []).length;
+  const teamRows = (event.teams || []).reduce((sum, team) => sum + (team.statistics || []).length, 0);
+  row.events++; row.players += playerCount; row.team_stat_rows += teamRows;
+  statisticsSummary.totals.players += playerCount; statisticsSummary.totals.team_stat_rows += teamRows;
+  if (playerCount) { row.events_with_player_stats++; statisticsSummary.totals.events_with_player_stats++; }
+  if (teamRows) { row.events_with_team_stats++; statisticsSummary.totals.events_with_team_stats++; }
+}
+await fs.writeFile("data/espn-event-statistics-summary.json", JSON.stringify(statisticsSummary, null, 2) + "\n");
 await fs.writeFile(matchesPath, JSON.stringify({ ...input, matches,
   event_statistics_collection: cache.last_run,
   event_statistics_provider_status: blocked ? "paused_after_http_429" : "active"

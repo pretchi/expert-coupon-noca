@@ -1,0 +1,82 @@
+{
+  "schema_version": 1,
+  "provider": "ESPN public event summaries",
+  "generated_at": "2026-12-25T20:01:59.900Z",
+  "updated_at": "2026-12-25T20:00:57.882Z",
+  "blocked": false,
+  "total_events": 247,
+  "by_sport": {
+    "basketball": {
+      "events": 138,
+      "players": 2359,
+      "team_stat_rows": 5688,
+      "events_with_player_stats": 110,
+      "events_with_team_stats": 110
+    },
+    "football": {
+      "events": 109,
+      "players": 143,
+      "team_stat_rows": 6030,
+      "events_with_player_stats": 18,
+      "events_with_team_stats": 109
+    }
+  },
+  "totals": {
+    "players": 2502,
+    "team_stat_rows": 11718,
+    "events_with_player_stats": 128,
+    "events_with_team_stats": 219
+  },
+  "last_run": {
+    "requests": 36,
+    "succeeded": 34,
+    "no_statistics": 0,
+    "not_found": 2,
+    "errors": [
+      {
+        "event_id": "401920375",
+        "sport": "basketball",
+        "status": 404,
+        "message": "Event summary not found; cached to avoid repeated requests."
+      },
+      {
+        "event_id": "401921737",
+        "sport": "basketball",
+        "status": 404,
+        "message": "Event summary not found; cached to avoid repeated requests."
+      }
+    ],
+    "candidate_counts_by_sport": {
+      "football": 281,
+      "basketball": 232
+    },
+    "requested_by_sport": {
+      "football": 18,
+      "basketball": 18
+    },
+    "succeeded_by_sport": {
+      "football": 18,
+      "basketball": 16
+    },
+    "not_found_by_sport": {
+      "football": 0,
+      "basketball": 2
+    },
+    "attached_by_sport": {
+      "football": 236,
+      "basketball": 261
+    },
+    "queue_counts_by_sport": {
+      "football": 18,
+      "basketball": 18
+    },
+    "queued_remaining": 0,
+    "max_requests_per_run": 36,
+    "attached_result_rows": 497,
+    "horizon_hours": 72
+  },
+  "notes": {
+    "football_player_stats": "Extraction depuis ESPN leaders activée dans le prochain cycle; le cache actuel ne contient pas encore de fiches joueurs football.",
+    "basketball_player_stats": "Statistiques joueurs présentes dans les événements archivés; historiques, pas des blessures/compositions en temps réel."
+  }
+}
