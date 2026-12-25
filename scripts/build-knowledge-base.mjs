@@ -127,6 +127,7 @@ for (const profile of Object.values(archiveResearch.teams || {})) {
   for (const result of (profile.last_results || [])) {
     if (!result?.event_id || !Number.isFinite(Date.parse(result.date || "")) ||
         !/^https?:\/\//i.test(result.source_url || "") ||
+        !Number.isFinite(Date.parse(result.verified_at || "")) ||
         !["W", "D", "L"].includes(result.result) || !Number.isFinite(Number(result.score_for ?? result.goals_for)) || !Number.isFinite(Number(result.score_against ?? result.goals_against))) continue;
     const resultKey = [teamKey, String(result.event_id), result.date].join("|");
     database.results[resultKey] = {
