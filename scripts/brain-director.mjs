@@ -11,7 +11,9 @@ const [matchesData, board, health, registry, calendar, archive, simulation] = aw
   read("data/source-registry.json", { sources: [] }),
   read("data/calendar.json", {}),
   read("data/archive/index.json", {}),
-  read("data/simulation-lab.json", { predictions: [], generated_at: null })
+  read("data/simulation-lab.json", { predictions: [], generated_at: null }),
+  read("data/archive-research.json", { coverage: {}, teams: {}, head_to_head: {}, generated_at: null }),
+  read("data/archive-study.json", { archive: {}, generated_at: null })
 ]);
 const now = new Date();
 const nowIso = now.toISOString();
@@ -110,6 +112,14 @@ add("archive-watch-agent", "check_archive_freshness", "normal",
   "Contrôler la fraîcheur de l'archive et les rencontres terminées.",
   [], "scripts/archive.mjs", freshHours(archiveAt, 36) ? "completed" : "review_required",
   "Index d'archive horodaté et cohérent.");
+const researchFresh = freshHours(archiveResearch.generated_at, 36);
+const studyFresh = freshHours(archiveStudy.generated_at, 36);
+const verifiedArchiveResults = Number(archiveResearch.coverage?.verified_finished || 0);
+add("archive-research-agent", "study_and_index_verified_history", "high",
+  "Étudier les archives terminées avec score et provenance vérifiés, puis alimenter la mémoire sportive interne réutilisable.",
+  [], "scripts/study-archive.mjs + scripts/archive-study-agent.mjs",
+  researchFresh && studyFresh ? "completed" : "review_required",
+  "Profils d'équipes, confrontations, résultats historiques et rapport de couverture, tous traçables. Résultats vérifiés disponibles : " + verifiedArchiveResults + ".");
 const counts = Object.fromEntries(["completed", "in_progress", "queued", "review_required"].map(status =>
   [status, orders.filter(order => order.status === status).length]));
 const output = {
