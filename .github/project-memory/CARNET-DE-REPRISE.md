@@ -184,3 +184,12 @@ Le propriétaire travaille principalement depuis son téléphone Android. Privil
 - Commit : `f7d99185c71acd6ebdd152f47201c1f74b37290c`.
 - Validation : modification publiée sur `main`; test réel sur navigateur mobile non effectué.
 - Prochaine étape : ouvrir le site après actualisation complète, entrer dans une rubrique puis faire défiler vers le bas et vers le haut. Si le saut persiste, examiner les événements de navigation et le comportement du navigateur mobile.
+
+
+## 2026-12-25 — Deuxième correction ciblée du défilement mobile
+- Fichier modifié : `index.html`.
+- Diagnostic complémentaire : `IntersectionObserver` déclenchait `refreshSimulationData()` uniquement lorsque la rubrique Analyse approchait de l'écran. Cette fonction reconstruisait les cartes d'analyse pendant le défilement et pouvait modifier la hauteur du document au mauvais moment.
+- Correction : chargement des données de simulation dès l'initialisation de la page, suppression du déclenchement différé lié au défilement et retrait de la capture de scroll devenue inutile.
+- Commit : `5339cf2dfb1aaeda2be01af9e20d4f8e781889d0`.
+- Validation : changement publié sur `main`; pas de test réel sur le navigateur Android de l'utilisateur.
+- Prochaine étape : vérifier sur téléphone, après rechargement complet, si le retour/saut pendant le défilement vers le haut a disparu. Si non, reproduire précisément le point de départ et la rubrique où le saut se produit avant une nouvelle modification.
