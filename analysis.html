@@ -66,10 +66,34 @@ dialog#detail.dialog>#close{position:sticky;top:10px;float:right;z-index:40;marg
  #detailContent .detail{margin:9px 0;padding:13px;border-radius:12px}
 }
 </style>
+<style id="analysis-report-toolbar">
+/* Barre de commande fixe et lisible pendant le défilement du dossier */
+dialog#detail.dialog>.report-toolbar{
+ position:sticky;top:0;z-index:60;display:flex;align-items:center;justify-content:space-between;gap:12px;
+ min-height:58px;padding:9px 16px;background:#fff;border-bottom:1px solid #e2e8eb;
+ box-shadow:0 3px 14px #14212b0b
+}
+.report-toolbar-brand{display:flex;align-items:center;gap:9px;min-width:0}
+.report-toolbar-mark{display:grid;place-items:center;width:32px;height:32px;flex:none;border-radius:10px;background:#c9ed72;color:#17240e;font-size:14px;font-weight:1000}
+.report-toolbar-brand strong,.report-toolbar-brand small{display:block}
+.report-toolbar-brand strong{color:#17232d;font-size:10px;letter-spacing:.12em}
+.report-toolbar-brand small{margin-top:2px;color:#7b8794;font-size:9px;letter-spacing:.1em}
+dialog#detail.dialog>.report-toolbar>#close{
+ position:static;float:none;z-index:auto;flex:none;margin:0;padding:8px 11px;
+ border:1px solid #e0e6e9;border-radius:10px;background:#f8fafb;color:#263541;
+ font-size:11px;font-weight:850;box-shadow:none;cursor:pointer
+}
+dialog#detail.dialog>.report-toolbar>#close:focus-visible{outline:3px solid #b8e957;outline-offset:2px}
+@media(max-width:680px){
+ dialog#detail.dialog>.report-toolbar{min-height:54px;padding:8px 11px}
+ dialog#detail.dialog>.report-toolbar>#close{padding:7px 9px}
+ #detailContent{padding-top:0}
+}
+</style>
 </head><body><main class="wrap"><header class="top"><b>EXPERT COUPON · DOSSIERS ANALYTIQUES</b></header><nav class="site-nav" aria-label="Navigation principale"><a href="./index.html">⌂ Accueil</a><a href="./calendar.html">▦ À venir</a><a href="./live.html">● En direct</a><a href="./analysis.html">▥ Analyses</a><a href="./status.html">◉ Pilotage</a><a href="./local-ai.html">✦ IA locale</a></nav>
 <section class="hero"><small>RUBRIQUE INDÉPENDANTE</small><h1>Analyses vérifiées</h1><p class="muted">Cette page ne montre que les rencontres pour lesquelles un calcul ou une analyse réellement disponible a été publié. Une fiche s’ouvre au toucher. Les informations absentes restent absentes : aucune statistique n’est complétée artificiellement.</p><p class="muted" id="state">Chargement des analyses et simulations…</p></section>
 <div id="content"><div class="empty">Chargement…</div></div>
-<dialog id="detail" class="dialog"><button id="close" type="button">Fermer ✕</button><div id="detailContent"></div></dialog>
+<dialog id="detail" class="dialog"><div class="report-toolbar"><div class="report-toolbar-brand"><span class="report-toolbar-mark">EC</span><span><strong>EXPERT COUPON</strong><small>DOSSIER ANALYTIQUE</small></span></div><button id="close" type="button" aria-label="Fermer le dossier">Fermer <span aria-hidden="true">✕</span></button></div><div id="detailContent"></div></dialog>
 </main><script>
 (()=>{'use strict';
 const $=id=>document.getElementById(id),esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
