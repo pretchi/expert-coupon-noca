@@ -396,71 +396,11 @@ for (const league of additionalEspnLeagues) {
 }
 
 
- // ESPN Cricket publishes active series through its personalized public header.
- // Only scheduled or live fixtures are retained; finished/recent events are excluded.
- let cricketSeriesChecked = 0;
- let cricketFixturesCollected = 0;
- try {
-   const response = await fetch(
-     "https://site.api.espn.com/apis/personalized/v2/scoreboard/header?sport=cricket&region=in&tz=Asia/Calcutta",
-     { headers: { accept: "application/json", "user-agent": "ExpertCoupon-free-fixture-collector/1.0" }, signal: AbortSignal.timeout(8000) }
-   );
-   if (!response.ok) throw new Error(`HTTP ${response.status}`);
-   const payload = await response.json();
-   const series = (payload.sports || []).flatMap(item => item.leagues || []);
-   cricketSeriesChecked = series.length;
-   for (const competition of series) {
-     for (const event of competition.events || []) {
-       const competitors = event.competitors || [];
-       const homeCompetitor = competitors.find(item => item.homeAway === "home") || competitors[0];
-       const awayCompetitor = competitors.find(item => item.homeAway === "away") || competitors[1];
-       const nameOf = item => item?.displayName || item?.team?.displayName || item?.name || null;
-       const home = nameOf(homeCompetitor), away = nameOf(awayCompetitor);
-       const date = new Date(event.date || event.startDate || "");
-       const state = event.fullStatus?.type?.state || event.status?.type?.state || "";
-       const statusText = String(event.status || event.fullStatus?.type?.description || "").toLowerCase();
-       const live = state === "in" || statusText === "live";
-       const finished = state === "post" || state === "final" || statusText.includes("final");
-       if (!event.id || !home || !away || !Number.isFinite(date.getTime()) || finished) continue;
-       if (date > future || date < new Date(now.getTime() - 24 * 60 * 60 * 1000)) continue;
-       if (date < now && !live && state !== "pre") continue;
-       all.push({
-         id: `espn-cricket-${event.id}`,
-         sport: "cricket",
-         home,
-         away,
-         home_team_id: homeCompetitor?.id || homeCompetitor?.team?.id || null,
-         away_team_id: awayCompetitor?.id || awayCompetitor?.team?.id || null,
-         home_country_name: homeCompetitor?.location || null,
-         away_country_name: awayCompetitor?.location || null,
-         home_score: homeCompetitor?.score || null,
-         away_score: awayCompetitor?.score || null,
-         status_detail: event.fullStatus?.type?.description || event.status || null,
-         date: date.toISOString(),
-         competition: competition.name || "Cricket",
-         round: event.title || event.name || null,
-         cricket_series_id: String(competition.id || ""),
-         cricket_event_type: event.eventType || event.class?.name || null,
-         status: live ? "live" : date.getTime() <= now.getTime() ? "unknown" : "upcoming",
-         status_detail: date.getTime() <= now.getTime() && !live
-           ? "Horaire passé; ESPN indique encore un état pré-match. Statut conservé comme inconnu jusqu'à confirmation."
-           : event.fullStatus?.type?.description || event.status || null,
-         venue: event.location || event.venue?.fullName || null,
-         source: "ESPN",
-         source_url: event.link || event.links?.find(link => (link.rel || []).includes("event"))?.href || null,
-         verified_at: new Date().toISOString()
-       });
-       cricketFixturesCollected++;
-     }
-   }
-   console.log(`ESPN Cricket: ${cricketSeriesChecked} active series checked, ${cricketFixturesCollected} scheduled/live fixtures added.`);
- } catch (error) {
-   errors.push({ league: "ESPN Cricket active series", source: "ESPN", sport: "cricket", message: String(error) });
-   console.warn(`ESPN Cricket source error: ${error}`);
- }
+ // Cricket is paused: no active fixture requests are made for this sport.
+let cricketSeriesChecked = 0;
+let cricketFixturesCollected = 0;
 
-
- // Cross-checked LFP fixture notices for Algeria. These are factual schedule
+// Cross-checked LFP fixture notices for Algeria. These are factual schedule
  // overrides, retained only while kickoff is still in the future.
  const algerianSourceA = "https://mediafootdz.dz/ligue-1-mobilis-usma-mca-le-derby-algerois-officiellement-fixe-voici-le-programme-complet-des-matchs-en-retard/";
  const algerianSourceB = "https://algerie-foot.com/fr/la-ligue-professionnelle-fixe-les-dates/";
