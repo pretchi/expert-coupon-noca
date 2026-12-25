@@ -1,7 +1,9 @@
 import fs from "node:fs/promises";
 const now = new Date(), nowIso = now.toISOString();
 const matchesData = JSON.parse(await fs.readFile("data/matches.json","utf8"));
-const ACTIVE_SPORTS = new Set(["football", "basketball"]);\nconst matches = (Array.isArray(matchesData.matches) ? matchesData.matches : [])\n .filter(match => ACTIVE_SPORTS.has(String(match.sport || "").trim().toLowerCase()));
+const ACTIVE_SPORTS = new Set(["football", "basketball"]);
+const matches = (Array.isArray(matchesData.matches) ? matchesData.matches : [])
+ .filter(match => ACTIVE_SPORTS.has(String(match.sport || "").trim().toLowerCase()));
 const registry = JSON.parse(await fs.readFile("data/source-registry.json","utf8"));
 const archive = JSON.parse(await fs.readFile("data/archive/index.json","utf8"));
 let archiveResearch={coverage:{},generated_at:null};
