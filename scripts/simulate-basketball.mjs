@@ -49,9 +49,21 @@ function summarize(rows) {
       win_rate: selected.length ? selected.filter(row => row.result === "W").length / selected.length : null
     };
   };
+  const last5 = rows.slice(0, 5);
+  const last5Wins = last5.filter(row => row.result === "W").length;
+  const last5Losses = last5.filter(row => row.result === "L").length;
   return {
     sample_size: rows.length, wins, losses,
     win_rate: rows.length ? wins / rows.length : null,
+    last5: {
+      sample_size: last5.length,
+      form: last5.map(row => row.result).join(""),
+      wins: last5Wins,
+      losses: last5Losses,
+      win_rate: last5.length ? last5Wins / last5.length : null,
+      average_points_for: mean(last5.map(row => Number(row.points_for))),
+      average_points_against: mean(last5.map(row => Number(row.points_against)))
+    },
     average_points_for: mean(pointsFor),
     average_points_against: mean(pointsAgainst),
     average_total_points: mean(totals),
