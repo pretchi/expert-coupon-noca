@@ -1,0 +1,9 @@
+{
+  "generated_at": "2026-12-25T21:33:32.672Z",
+  "provider": "Groq",
+  "model": "openai/gpt-oss-20b",
+  "mode": "secondary_critical_review_only",
+  "match_id": "espn-basketball-401909099",
+  "review": "Les données présentent plusieurs incohérences :\n\n1. **Échantillon trop réduit** : 10 observations par équipe ne suffisent pas à estimer de façon fiable les moyennes de points (variance élevée).  \n2. **Variables contradictoires** : `home_at_home` et `away_away` sont identiques (4), mais il manque les valeurs `home_away` et `away_home`.  \n3. **Champ `football` inutile",
+  "disclaimer": "Avis secondaire uniquement; aucune modification des données, probabilités ou recommandations principales."
+}
