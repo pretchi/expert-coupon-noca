@@ -54,16 +54,18 @@ let endpoint="http://127.0.0.1:5000",lastMs=null;
 function tag(status){const map={completed:["Terminé","ok"],in_progress:["En cours","ok"],queued:["En attente","warn"],review_required:["À vérifier","warn"],operational:["Opérationnel","ok"],attention_required:["Attention","warn"]};return map[status]||[status||"Inconnu","warn"]}
 function setModel(id,infoId,available,detail){$(id).className="tag "+(available?"ok":"warn");$(id).textContent=available?"Disponible":"Non confirmé";$(infoId).textContent=detail}
 async function loadReports(){
- const [sys,health,board,brain]=await Promise.all(["system-status.json","agent-health.json","agent-board.json","brain-orders.json"].map(async file=>{const r=await fetch("./data/"+file+"?v="+Date.now(),{cache:"no-store"});if(!r.ok)throw Error(file+" indisponible");return r.json()}));
- const m=sys.metrics||{},s=sys.missions||{},a=health.summary||{},b=brain.summary||{};
+ const response=await fetch("./data/system-status.json?v="+Date.now(),{cache:"no-store"});
+ if(!response.ok)throw Error("system-status.json indisponible");
+ const sys=await response.json(),m=sys.metrics||{},s=sys.missions||{};
  const items=[["Rencontres actives",m.matches_active],["Rencontres archivées",m.archived_matches],["Agents suivis",(sys.agents||[]).length],["Missions totales",s.total],["Missions terminées",s.completed],["À vérifier",s.review_required],["Anomalies",m.anomalies_detected],["Sources actives",m.active_sources]];
  $("metrics").innerHTML=items.map(x=>'<div class="metric"><small>'+esc(x[0])+'</small><strong>'+Number(x[1]||0).toLocaleString("fr-FR")+'</strong></div>').join("");
  $("agents").innerHTML=(sys.agents||[]).map(x=>{const t=tag(x.status);return '<div class="agent"><span><b>'+esc(x.role||x.id)+'</b><small>'+esc(x.id)+'</small></span><span class="tag '+t[1]+'">'+esc(t[0])+'</span></div>'}).join("")||"Aucun agent publié.";
- $("orders").innerHTML=(brain.orders||[]).slice(0,10).map(x=>{const t=tag(x.status);return '<div class="order"><b>'+esc(x.assigned_agent)+'</b> · '+esc(x.task)+'<small>'+esc(x.reason)+' · '+esc(t[0])+'</small></div>'}).join("")||"Aucun ordre publié.";
+ $("orders").innerHTML=(sys.recent_orders||[]).map(x=>{const t=tag(x.status);return '<div class="order"><b>'+esc(x.assigned_agent||"Agent")+'</b> · '+esc(x.task||"Mission")+'<small>'+esc(x.reason||"")+' · '+esc(t[0])+'</small></div>'}).join("")||"Aucun ordre publié.";
  const issues=(sys.issues||[]).map(x=>'<li><b>'+esc(x.title)+'</b> — '+esc(x.detail)+'</li>').join("");
  $("issues").innerHTML=issues?'<ul>'+issues+'</ul>':"Aucune alerte dans le dernier rapport.";
  $("checkedAt").textContent="Rapports publiés : "+fmt(sys.generated_at)+" · Fuseau Algeria";
 }
+
 async function checkRelay(){
  const started=performance.now();
  try{
