@@ -7,15 +7,17 @@ import { gunzipSync } from "node:zlib";
 
 const execFileAsync = promisify(execFile);
 const now = new Date().toISOString();
+let previous = {};
+try { previous = JSON.parse(await fs.readFile("data/external-sports-knowledge.json", "utf8")); } catch {}
 const out = {
   schema_version: 1,
   generated_at: now,
   policy: "Historical and reference data only. Never treat as confirmed current fixture data. Every record retains source, licence and retrieval timestamp.",
-  sources: {},
-  team_results: [],
-  cricket_match_summaries: [],
-  nfl_player_stats: [],
-  nfl_reference: { status: "not_checked" },
+  sources: { ...(previous.sources || {}) },
+  team_results: (previous.team_results || []).filter(row => !["football", "basketball"].includes(row.sport)),
+  cricket_match_summaries: previous.cricket_match_summaries || [],
+  nfl_player_stats: previous.nfl_player_stats || [],
+  nfl_reference: previous.nfl_reference || { status: "paused; previous archive retained" },
   errors: []
 };
 const csvRows = text => {
@@ -49,8 +51,7 @@ const eloSports = [
   ["rugby", "rugby", "CC-BY-SA-4.0"],
   ["basketball", "basketball", "CC-BY-SA-4.0"],
   ["volleyball", "volleyball", "CC-BY-SA-4.0"],
-  ["handball", "handball", "CC-BY-SA-4.0"],
-  ["cricket", "cricket", "CC-BY-SA-4.0"]
+
 ];
 for (const [sport, slug, license] of eloSports) {
   const url = "https://elocross.com/" + slug + "/matches.csv";
@@ -80,130 +81,21 @@ for (const [sport, slug, license] of eloSports) {
   }
 }
 
-// Cricsheet: compact recent-played archive, not the 150 MB all-time archive.
-try {
-  const url = "https://cricsheet.org/downloads/recently_played_7_json.zip";
-  const response = await safeFetch(url);
-  const bytes = Buffer.from(await response.arrayBuffer());
-  const temp = await fs.mkdtemp(path.join(os.tmpdir(), "expert-coupon-cricsheet-"));
-  const zipPath = path.join(temp, "recent.zip");
-  const extractPath = path.join(temp, "json");
-  await fs.mkdir(extractPath);
-  await fs.writeFile(zipPath, bytes);
-  await execFileAsync("unzip", ["-oq", zipPath, "-d", extractPath], { maxBuffer: 8 * 1024 * 1024 });
-  const files = [];
-  async function walk(dir) {
-    for (const entry of await fs.readdir(dir, { withFileTypes: true })) {
-      const full = path.join(dir, entry.name);
-      if (entry.isDirectory()) await walk(full);
-      else if (entry.name.endsWith(".json")) files.push(full);
-    }
-  }
-  await walk(extractPath);
-  for (const file of files) {
-    try {
-      const match = JSON.parse(await fs.readFile(file, "utf8"));
-      const info = match.info || {};
-      const teams = info.teams || [];
-      const innings = match.innings || [];
-      const batters = {}, bowlers = {};
-      let totalRuns = 0, wickets = 0, deliveries = 0;
-      for (const inning of innings) for (const over of inning.overs || []) for (const delivery of over.deliveries || []) {
-        deliveries++;
-        const batter = delivery.batter;
-        const runs = delivery.runs || {};
-        totalRuns += Number(runs.total || 0);
-        if (batter) {
-          const entry = batters[batter] || (batters[batter] = { runs: 0, balls: 0, fours: 0, sixes: 0 });
-          entry.runs += Number(runs.batter || 0);
-          if (!(delivery.extras && (delivery.extras.wides || delivery.extras.noballs))) entry.balls++;
-          if (Number(runs.batter) === 4) entry.fours++;
-          if (Number(runs.batter) === 6) entry.sixes++;
-        }
-        const bowler = delivery.bowler;
-        if (bowler) {
-          const entry = bowlers[bowler] || (bowlers[bowler] = { runs_conceded: 0, wickets: 0, balls: 0 });
-          entry.runs_conceded += Number(runs.total || 0) - Number((delivery.extras || {}).byes || 0) - Number((delivery.extras || {}).legbyes || 0);
-          if (!(delivery.extras && (delivery.extras.wides || delivery.extras.noballs))) entry.balls++;
-        }
-        for (const wicket of delivery.wickets || []) {
-          wickets++;
-          const credited = !["run out", "retired hurt", "obstructing the field"].includes(String(wicket.kind || "").toLowerCase());
-          if (credited && delivery.bowler) bowlers[delivery.bowler].wickets++;
-        }
-      }
-      const date = (info.dates || [])[0] || null;
-      if (!date || teams.length < 2) continue;
-      out.cricket_match_summaries.push({
-        sport: "cricket", date, teams, gender: info.gender || null,
-        match_type: info.match_type || null, competition: info.event?.name || null,
-        venue: info.venue || null, city: info.city || null, outcome: info.outcome || null,
-        player_of_match: info.player_of_match || [], innings_count: innings.length,
-        deliveries, total_runs: totalRuns, wickets,
-        batting: batters, bowling: bowlers,
-        source: "Cricsheet", source_url: url, license: "ODbL-1.0", retrieved_at: now
-      });
-    } catch (error) {
-      out.errors.push({ source: "Cricsheet/file", file: path.basename(file), error: String(error) });
-    }
-  }
-  await fs.rm(temp, { recursive: true, force: true });
-  out.sources.cricsheet = { status: "collected", matches: out.cricket_match_summaries.length, url, license: "ODbL-1.0", scope: "recently played matches; ball-by-ball summaries", retrieved_at: now };
-} catch (error) {
-  out.sources.cricsheet = { status: "error", error: String(error), retrieved_at: now };
-  out.errors.push({ source: "Cricsheet", error: String(error) });
-}
+// Cricket is paused for new collection. Existing internal cricket summaries are retained unchanged.
+out.sources.cricsheet = previous.sources?.cricsheet
+  ? { ...previous.sources.cricsheet, status: "paused; historical archive retained" }
+  : { status: "paused; no historical archive existed" };
 
-// nflverse: fetch weekly player-level NFL statistics for the current season.
-try {
-  const response = await safeFetch("https://api.github.com/repos/nflverse/nflverse-data/releases/tags/stats_player");
-  const release = await response.json();
-  const currentSeason = new Date().getUTCFullYear();
-  const years = [currentSeason, currentSeason - 1];
-  const asset = (release.assets || []).find(item =>
-    years.some(year => item.name === "stats_player_week_" + year + ".csv.gz")
-  );
-  if (!asset) throw new Error("No current or previous season weekly player-stat asset found.");
-  const dataResponse = await safeFetch(asset.browser_download_url);
-  const csv = gunzipSync(Buffer.from(await dataResponse.arrayBuffer())).toString("utf8");
-  const rows = csvRows(csv);
-  const keep = [
-    "player_id", "player_display_name", "position", "season", "week", "season_type",
-    "game_id", "team", "opponent_team", "completions", "attempts", "passing_yards",
-    "passing_tds", "passing_interceptions", "carries", "rushing_yards", "rushing_tds",
-    "receptions", "targets", "receiving_yards", "receiving_tds", "def_tackles",
-    "def_sacks", "def_interceptions", "fg_made", "pat_made"
-  ];
-  out.nfl_player_stats = rows.filter(row => row.game_id && row.player_id).map(row => {
-    const item = {};
-    for (const key of keep) if (row[key] !== undefined && row[key] !== "") item[key] = row[key];
-    return item;
-  });
-  out.nfl_reference = {
-    status: "collected", release: release.tag_name || "stats_player",
-    asset_name: asset.name, download_url: asset.browser_download_url,
-    updated_at: asset.updated_at || release.published_at || null,
-    rows: out.nfl_player_stats.length, license: "CC-BY-4.0",
-    attribution: "nflverse and upstream data providers identified in the release",
-    note: "Weekly player-level NFL statistics; no FTN-labelled dataset included."
-  };
-  out.sources.nflverse = {
-    status: "collected", rows: out.nfl_player_stats.length,
-    url: asset.browser_download_url, license: "CC-BY-4.0",
-    scope: "weekly player statistics, game keyed", retrieved_at: now
-  };
-} catch (error) {
-  out.nfl_reference = { status: "error", error: String(error) };
-  out.sources.nflverse = { status: "error", url: "https://github.com/nflverse/nflverse-data/releases/tag/stats_player", license: "CC-BY-4.0", retrieved_at: now };
-  out.errors.push({ source: "nflverse", error: String(error) });
-}
+// NFL is outside the active football/basketball scope. Preserve any prior internal reference without new requests.
+out.sources.nflverse = previous.sources?.nflverse
+  ? { ...previous.sources.nflverse, status: "paused; historical reference retained" }
+  : { status: "paused; no historical reference existed" };
 
 await fs.mkdir("data", { recursive: true });
 await fs.writeFile("data/external-sports-knowledge.json", JSON.stringify(out) + "\n");
 console.log("External sports knowledge:", JSON.stringify({
   elo_results: out.team_results.length,
-  cricsheet_matches: out.cricket_match_summaries.length,
-  nflverse: out.nfl_reference.status,
-  nfl_player_rows: out.nfl_player_stats.length,
+  archived_cricket_matches_retained: out.cricket_match_summaries.length,
+  nfl_reference_retained: Boolean(out.nfl_reference),
   errors: out.errors.length
 }));
