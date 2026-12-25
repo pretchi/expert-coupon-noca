@@ -7,6 +7,7 @@ on:
       - "scripts/collect.mjs"
       - "scripts/collect-diversified-sources.mjs"
       - "scripts/collect-external-sports-data.mjs"
+      - "scripts/collect-balldontlie.mjs"
       - "scripts/update-source-registry.mjs"
       - "scripts/calendar-organizer.mjs"
       - ".github/workflows/collect.yml"
@@ -43,6 +44,7 @@ jobs:
           OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
           XAI_API_KEY: ${{ secrets.XAI_API_KEY }}
           GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+          BALLDONTLIE_API_KEY: ${{ secrets.BALLDONTLIE_API_KEY }}
         run: node scripts/check-api-keys.mjs
       - name: Check primary collector syntax
         run: |
@@ -50,6 +52,13 @@ jobs:
           node --check scripts/collect-diversified-sources.mjs
       - name: Collect public fixtures
         run: node scripts/collect.mjs
+      - name: Check and collect optional BALLDONTLIE free NBA fixtures
+        continue-on-error: true
+        env:
+          BALLDONTLIE_API_KEY: ${{ secrets.BALLDONTLIE_API_KEY }}
+        run: |
+          node --check scripts/collect-balldontlie.mjs
+          node scripts/collect-balldontlie.mjs
       - name: Check OpenLigaDB collector syntax
         run: node --check scripts/collect-openligadb.mjs
       - name: Collect OpenLigaDB fixtures, results and supported competitions
@@ -97,6 +106,8 @@ jobs:
             data/openligadb-status.json \
             data/thesportsdb-status.json \
             data/tavily-discovery-status.json \
+            data/balldontlie-data.json \
+            data/balldontlie-status.json \
             data/source-observations.json \
             data/source-registry.json; do
             if [ -f "$file" ]; then git add -f "$file"; fi
