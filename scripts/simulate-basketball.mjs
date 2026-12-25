@@ -92,8 +92,10 @@ const fixtures = matches.filter(match => match.sport === "basketball" &&
 const predictions = [];
 for (const match of fixtures) {
   const kickoff = Date.parse(match.date);
-  const homeProfile = teams[normalize(match.home)];
-  const awayProfile = teams[normalize(match.away)];
+  const leagueSlug = match.competition === "NBA" ? "nba"
+    : match.competition === "NCAA Men's Basketball" ? "mens-college-basketball" : null;
+  const homeProfile = leagueSlug ? teams[`${leagueSlug}|${normalize(match.home)}`] : null;
+  const awayProfile = leagueSlug ? teams[`${leagueSlug}|${normalize(match.away)}`] : null;
   const homeRows = (homeProfile?.last_results || []).filter(row => validResult(row, kickoff) && isBasketballResultFromCompetition(row, match.competition))
     .sort((a, b) => Date.parse(b.date) - Date.parse(a.date)).slice(0, 10);
   const awayRows = (awayProfile?.last_results || []).filter(row => validResult(row, kickoff) && isBasketballResultFromCompetition(row, match.competition))
