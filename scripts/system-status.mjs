@@ -5,7 +5,7 @@ const read = async (path, fallback = {}) => {
   catch { return fallback; }
 };
 const [matchesData, board, health, registry, calendar, orders, archive, agentExecutions,
-  thesportsdbStatus, openligadbStatus, tavilyStatus, openaiStatus, grokStatus, apiFootballAudit, basketballSimulationLab, prioritySourceVerification] = await Promise.all([
+  thesportsdbStatus, openligadbStatus, tavilyStatus, openaiStatus, grokStatus, apiFootballAudit, basketballSimulationLab, prioritySourceVerification, teamNewsVerification] = await Promise.all([
   read("data/matches.json", { matches: [] }),
   read("data/agent-board.json", { agents: [], task_queue: [], priority_queue: [] }),
   read("data/agent-health.json", { summary: {}, agents: [] }),
@@ -21,7 +21,8 @@ const [matchesData, board, health, registry, calendar, orders, archive, agentExe
   read("data/grok-review-status.json", {}),
   read("data/api-football-audit.json", {}),
   read("data/basketball-simulation-lab.json", { predictions: [] }),
-  read("data/priority-source-verification.json", { generated_at: null, summary: {} })
+  read("data/priority-source-verification.json", { generated_at: null, summary: {} }),
+  read("data/team-news-verification.json", { generated_at: null, summary: {}, quota_blocked: false })
 ]);
 const archiveResearch = await read("data/archive-research.json", { generated_at: null, coverage: {}, teams: {} });
 const [archiveStudy, archiveIntelligence] = await Promise.all([
@@ -175,6 +176,10 @@ const report = {
     priority_matches_multi_source_verified: Number(prioritySourceVerification.summary?.provenance_multi_source || 0),
     priority_matches_single_source_review: Number(prioritySourceVerification.summary?.single_source_review || 0),
     priority_matches_insufficient_provenance: Number(prioritySourceVerification.summary?.insufficient_provenance || 0),
+    priority_team_news_checked: Number(teamNewsVerification.summary?.checked || 0),
+    priority_team_news_pending: Number(teamNewsVerification.summary?.pending || 0),
+    priority_team_news_review_required: Number(teamNewsVerification.summary?.review_required || 0),
+    priority_team_news_quota_blocked: Boolean(teamNewsVerification.quota_blocked),
     api_sources_total: apiSources.length,
     api_sources_blocked: blockedApiSources.length,
     api_sources_waiting_for_quota: waitingQuotaSources.length,
