@@ -1,5 +1,7 @@
 import fs from "node:fs/promises";
 
+// External historical datasets are catalogued separately from verified club archives and never enter predictions automatically.
+
 const read = async (path, fallback) => {
   try { return JSON.parse(await fs.readFile(path, "utf8")); }
   catch { return fallback; }
