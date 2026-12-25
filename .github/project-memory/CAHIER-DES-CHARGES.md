@@ -1,0 +1,380 @@
+# Cahier des charges vivant — Expert Coupon
+
+> Document de reprise du projet pour les prochaines sessions ChatGPT et pour toute personne qui intervient sur le dépôt.  
+> **Dernière mise à jour : 25 décembre 2026**  
+> **Dépôt :** `pretchi/expert-coupon-noca` — branche `main`  
+> **Site :** https://pretchi.github.io/expert-coupon-noca/
+
+Ce document est la référence de continuité. Il décrit l'état observé dans GitHub et les décisions confirmées par le propriétaire du projet. Il doit être mis à jour à chaque évolution importante. Ne pas repartir de zéro et ne pas remplacer l'architecture existante sans raison démontrée.
+
+---
+
+## 1. Mission du projet
+
+Construire **Expert Coupon**, une plateforme mobile en français d'information, de vérification et d'analyse sportive multi-sports.
+
+Objectifs :
+- présenter les rencontres réelles, leurs sources et leur fraîcheur ;
+- fournir des analyses indépendantes des bookmakers ;
+- enrichir progressivement la base avec des statistiques vérifiables ;
+- conserver l'historique et les archives ;
+- coordonner des contrôles spécialisés et rendre leur état visible ;
+- rester léger et utilisable depuis un téléphone Android ;
+- ne jamais inventer une rencontre, une statistique, une composition ou une certitude.
+
+Le site est un outil d'analyse, pas une promesse de gain.
+
+## 2. Règles impératives et décisions déjà prises
+
+1. **Pas de données inventées.** Toute statistique affichée doit être issue d'une source identifiable, avec date de vérification et niveau de couverture.
+2. **Les bookmakers ne pilotent pas l'analyse.** Les cotes, marchés et mouvements de cotes peuvent éventuellement être affichés dans une couche de comparaison séparée, mais ne doivent jamais entrer dans les variables du simulateur ni dicter une prédiction.
+3. **Pas de source payante sans autorisation explicite.** Priorité aux sources gratuites. Avant toute activation d'une API, confirmer la gratuité réelle, les quotas et l'absence de facturation automatique.
+4. **Pas de boucle de relance après quota épuisé ou erreur bloquante.** Écarter la source pour le cycle et signaler le problème. Réactivation après contrôle manuel.
+5. Une tâche confiée à un agent n'est pas une tâche terminée. Seule une sortie vérifiable permet le statut « terminé ».
+6. Les rencontres terminées doivent quitter progressivement les listes actives et être conservées dans les archives.
+7. Écarter les doublons et les rencontres incomplètes ou contradictoires. Ne pas afficher de fausses cartes « aucune information ».
+8. Fuseau horaire d'affichage : **Africa/Algiers**.
+9. Interface prioritairement mobile : compacte, rapide, lisible sur téléphone, sans lourde interface de bureau.
+10. Préserver les pages et fonctions déjà présentes. Faire des changements ciblés, incrémentaux et vérifiables.
+11. **Architecture actuelle à conserver :** GitHub Pages + GitHub Actions + fichiers JSON versionnés. Pas de Cloudflare et pas de retour à Supabase pour le relais actuel.
+12. Le propriétaire travaille depuis son téléphone Android, sans PC. Les instructions techniques doivent donc être adaptées au mobile et éviter les longues manipulations manuelles.
+
+## 3. Architecture constatée dans le dépôt
+
+- Hébergement statique : GitHub Pages.
+- Dépôt public : `pretchi/expert-coupon-noca`.
+- Branche par défaut : `main`.
+- Collectes et traitements : scripts JavaScript dans `scripts/`.
+- Configuration des agents : `config/agent-prompts.json`.
+- Données et rapports : `data/*.json`.
+- Workflows : `.github/workflows/`.
+- Le site lit les fichiers JSON publiés dans le dépôt.
+- Aucun serveur web distant n'est nécessaire au fonctionnement des pages statiques.
+- La page IA locale se connecte au relais Termux/Ollama sur le téléphone.
+
+### Fichiers/pages principaux repérés
+
+| Chemin | Rôle |
+|---|---|
+| `index.html` | Accueil et espace principal des rencontres/analyses |
+| `calendar.html` | Calendrier des rencontres |
+| `database.html` | Banque de données / connaissances sportives |
+| `archive.html` | Archives des rencontres terminées |
+| `status.html` | Pilotage, sources, agents, quotas et alertes |
+| `local-ai.html` | Connexion au relais local Termux/Ollama et suivi IA |
+| `data/matches.json` | Rencontres actives et données associées |
+| `data/calendar.json` | Données organisées pour le calendrier |
+| `data/system-status.json` | État général calculé |
+| `data/agent-health.json` | Santé des contrôles/agents |
+| `data/agent-board.json` | Tableau des missions |
+| `data/brain-orders.json` | Ordres du coordinateur central |
+| `data/archive/` | Index et archives historiques |
+| `scripts/collect.mjs` | Collecte principale |
+| `scripts/calendar-organizer.mjs` | Organisation du calendrier |
+| `scripts/brain-director.mjs` | Coordination et ordres |
+| `scripts/build-knowledge-base.mjs` | Construction de la base de connaissances |
+| `scripts/analyze-priority-matches.mjs` | Analyse des rencontres prioritaires |
+| `scripts/archive.mjs` | Archivage |
+| `README.md` | Documentation technique existante |
+
+Ne pas supposer qu'un fichier non listé ici n'existe pas : consulter l'arborescence GitHub avant toute modification.
+
+## 4. État constaté au 25 décembre 2026
+
+### 4.1 État des données publié
+
+Dernier `data/system-status.json` lu : génération du **25/12/2026 à 17:34 UTC**.
+
+- 2 994 rencontres actives et examinées.
+- 3 933 rencontres archivées.
+- 12 000 observations de sources, dont 3 209 ajoutées au dernier cycle.
+- 5 anomalies signalées.
+- Répartition déclarée : football 2 460, basketball 528, cricket 6.
+- Tennis absent des données de ce cycle.
+- 8 sources actives et 21 sources candidates ; 2 domaines découverts en attente de revue.
+- OpenLigaDB représente 52,2 % des observations de source.
+- 381 rencontres prioritaires.
+- 1 307 tâches de revue approfondie en attente.
+- 16 missions déclarées : 5 terminées, 6 en attente et 5 nécessitant une revue.
+- État général publié : `attention_required`.
+
+Ces chiffres sont un instantané et doivent être relus dans les JSON au début de chaque nouvelle session ; ils ne doivent pas être considérés comme les chiffres actuels après cette date.
+
+### 4.2 Sources et quotas
+
+Le rapport de statut indique :
+- TheSportsDB et OpenLigaDB : utilisés lors du cycle observé.
+- Tavily, OpenAI et xAI Grok : en attente de confirmation explicite de quota gratuit ; ne pas les activer automatiquement.
+- Aucune facturation n'est autorisée sans accord explicite.
+
+Le README documente TheSportsDB avec une clé publique de test et quelques compétitions configurées. Le dépôt contient aussi des collecteurs ESPN et OpenLigaDB. Vérifier le code et les rapports de source avant de déclarer une source réellement active.
+
+### 4.3 Agents et automatisation
+
+Le dépôt possède déjà des scripts déterministes de contrôle, de collecte, de coordination et de rapport. Le rapport `agent-health.json` indique explicitement le mode :
+
+`deterministic_lightweight_audits_not_autonomous_llm`
+
+Cela signifie que les agents affichés ne doivent pas être présentés comme une équipe de modèles IA autonomes : plusieurs contrôles sont des scripts déterministes qui produisent des constats et des missions. La délégation effective à des modèles locaux reste un chantier distinct.
+
+### 4.4 Anomalies connues au dernier rapport
+
+- Tennis absent.
+- 5 anomalies à vérifier : statuts de cricket passés encore indiqués comme à venir, équipe générique « TBD » et équipes identiques sur une rencontre basketball.
+- Deux sources découvertes attendent une revue.
+- Six missions sont en attente.
+- Les quotas de Tavily, OpenAI et Grok ne sont pas confirmés.
+
+Ne pas corriger automatiquement une anomalie sportive sans preuve provenant d'une source fiable.
+
+## 5. Cahier des charges fonctionnel des rubriques
+
+### A. Accueil — `index.html`
+
+Doit être le point d'entrée rapide :
+- rencontres du jour et à venir ;
+- accès clair aux principales rubriques ;
+- recherche de rencontre ;
+- filtres utiles ;
+- cartes compactes et adaptées au téléphone ;
+- horaires en heure algérienne ;
+- priorité aux rencontres les plus proches ou pertinentes ;
+- pas de doublons.
+
+### B. Analyses — espace de l'accueil
+
+Demande utilisateur à réaliser/valider :
+- afficher uniquement les rencontres qui disposent réellement d'une analyse ;
+- organiser ces rencontres en **cartes/carrés** compacts ;
+- au clic sur une carte, ouvrir une fiche ou un panneau de détail avec l'analyse complète de cette rencontre ;
+- ne pas mélanger les rencontres non analysées à cette rubrique ;
+- afficher clairement les informations absentes et le niveau de fiabilité ;
+- ne pas inventer de conclusion quand les données sont insuffisantes.
+
+Les analyses complètes doivent être consultables sans transformer la navigation en changement de page involontaire.
+
+### C. Rencontres
+
+- lister les rencontres connues, avec filtres par sport, compétition et date ;
+- afficher source, statut et heure ;
+- distinguer à venir, en direct et terminées ;
+- exclure les doublons et les entrées non vérifiées ;
+- retirer les terminées des listes actives après confirmation et les archiver.
+
+### D. Calendrier — `calendar.html`
+
+- regrouper les rencontres par journée ;
+- permettre de replier/déplier chaque journée ;
+- classer les matchs par heure de coup d'envoi ;
+- afficher les heures en Africa/Algiers ;
+- éviter les doublons et conserver une navigation stable.
+
+### E. Banque de données — `database.html`
+
+À enrichir progressivement :
+- historiques de matchs et résultats ;
+- forme récente des équipes ;
+- statistiques d'équipe et, lorsque disponibles, de joueurs ;
+- statistiques de match : tirs, tirs cadrés, corners, cartons, fautes, coups francs, touches, buts par période, buteurs et passeurs ;
+- source et date de chaque donnée ;
+- taille d'échantillon et avertissement si l'échantillon est insuffisant.
+
+Ne jamais fabriquer ces statistiques. Si une source gratuite ne les fournit pas, les laisser indisponibles et chercher une autre source autorisée.
+
+### F. Archives — `archive.html`
+
+- conserver les rencontres passées ;
+- permettre une consultation par année/période ;
+- distinguer résultat confirmé et simple date passée ;
+- ne pas supprimer l'historique lors du nettoyage des rencontres actives.
+
+### G. Pilotage — `status.html`
+
+Montrer l'état réellement mesuré :
+- fraîcheur de la collecte ;
+- nombre de rencontres et répartition par sport ;
+- sources actives, candidates, bloquées ou en attente de quota ;
+- requêtes/quotas lorsque connus ;
+- agents, missions terminées/en cours/en attente/à revoir ;
+- anomalies et alertes ;
+- erreurs et dernière exécution.
+
+Ne pas présenter une mission « attribuée » comme « exécutée ».
+
+### H. IA locale — `local-ai.html`
+
+- suivre séparément la disponibilité du relais Termux et d'Ollama ;
+- contrôler la connexion sans lancer de génération automatiquement ;
+- lancer une génération uniquement sur action de l'utilisateur (ex. bouton de test ou analyse) ;
+- garder une interface courte et légère ;
+- ne demander aucun mot de passe ou `RELAY_SECRET` dans le flux souhaité par le propriétaire ;
+- ne pas annoncer une coopération Qwen/Llama si les deux modèles n'ont pas réellement été testés et confirmés.
+
+## 6. Relais local Termux / Ollama — état et contraintes
+
+Le propriétaire utilise Android/Termux et Ollama sur le même téléphone. Le relais local est actuellement un projet séparé du dépôt, avec le fichier signalé :
+
+`~/expert-coupon-relay/relay.py`
+
+État technique rapporté dans les échanges du 25/12/2026 :
+- Flask sur `127.0.0.1:5000`.
+- Ollama sur `127.0.0.1:11434`.
+- endpoint de santé `/health` et endpoint d'analyse `/analyze`.
+- modèle de relais récemment configuré : `default Light` (à recontrôler ; un ancien test a encore rapporté `default Chat`).
+- le test local curl avec en-tête Origin autorisé a déjà réussi en HTTP 200.
+- une requête sans Origin a été rejetée en HTTP 403, conformément au contrôle d'origine.
+- le site a toutefois déjà rencontré des échecs 502 et un état bloqué sur « Envoi » ; la connexion depuis le navigateur du site n'est donc pas considérée comme validée de bout en bout.
+- le téléphone et le navigateur peuvent appliquer des restrictions différentes à l'accès loopback depuis une page HTTPS.
+
+Décisions à respecter :
+- conserver la liaison directe site → relais Termux → Ollama comme direction actuelle ;
+- ne pas réintroduire Supabase ;
+- ne pas ajouter Cloudflare ;
+- ne pas demander de secret ou mot de passe de relais ;
+- réduire la taille du contexte envoyé au modèle et limiter les sorties pour accélérer les analyses ;
+- ne pas lancer Ollama en boucle ou démarrer plusieurs serveurs Flask sur le même port ;
+- ne pas confondre un test curl local réussi avec une connexion navigateur réellement fonctionnelle.
+
+**Validation restante :** tester depuis la page GitHub Pages sur le téléphone : état `/health`, clic d'analyse, réponse visible, gestion d'erreur et délai. Ne déclarer le relais opérationnel qu'après ce test complet.
+
+## 7. Règles d'analyse et du simulateur
+
+- Le simulateur doit calculer à partir de données sportives historiques vérifiées, pas à partir des cotes.
+- Séparer faits observés, calculs, hypothèses et inconnues.
+- Afficher la taille de l'échantillon.
+- Suspendre une prédiction si l'échantillon est insuffisant (le code actuel mentionne au moins 5 résultats vérifiés par équipe pour certaines prédictions).
+- Éviter le biais d'information future : une simulation historique ne doit utiliser que les informations disponibles à la date du match.
+- Les statistiques de tirs/corners/cartons/etc. ne sont utilisables que si une source les fournit réellement.
+- Les compositions et nouvelles d'effectifs nécessitent une source et un horodatage.
+- Une absence de données n'est pas une statistique égale à zéro.
+
+## 8. Organisation cible des agents
+
+Rôles déjà visibles dans les rapports ou les scripts :
+- calendar-organizer ;
+- fixture-auditor ;
+- football-specialist ;
+- basketball-specialist ;
+- tennis-specialist ;
+- cricket-specialist ;
+- form-analyst ;
+- statistics-analyst ;
+- team-news-verifier ;
+- verification-agent ;
+- central-coordinator ;
+- source-provenance-agent ;
+- fixture-sanity-agent ;
+- coverage-agent ;
+- archive-watch-agent ;
+- independent-simulator.
+
+À terme, le coordinateur central doit :
+1. distribuer les tâches aux spécialistes ;
+2. vérifier la source et la fraîcheur des résultats ;
+3. comparer les résultats indépendants et signaler les désaccords ;
+4. suivre quotas, erreurs, tâches en attente et sorties ;
+5. transmettre au simulateur uniquement des données validées ;
+6. produire un rapport lisible.
+
+Ne pas construire une architecture multi-agent lourde avant d'avoir stabilisé les données, les tâches et le relais local.
+
+## 9. Ordre de travail prioritaire
+
+### Priorité 1 — Stabiliser l'existant
+- vérifier la navigation entre toutes les rubriques ;
+- corriger le problème rapporté où le défilement vers le bas/haut dans une rubrique renvoyait à Accueil ;
+- vérifier que chaque lien ouvre la bonne rubrique et que le retour arrière fonctionne ;
+- conserver l'état de la rubrique active et éviter les redirections/ancres involontaires ;
+- tester sur téléphone.
+
+Le propriétaire a indiqué le 25/12 que la correction de navigation semblait bonne. Elle reste à revalider après les changements suivants.
+
+### Priorité 2 — Finaliser la rubrique Analyses
+- cartes/carrés uniquement pour les matchs analysés ;
+- clic → détail complet de la rencontre ;
+- recherche/tri si nécessaire ;
+- pas de mélange avec les rencontres non analysées.
+
+### Priorité 3 — Fiabiliser les données
+- traiter les anomalies signalées ;
+- améliorer la couverture des sports, notamment tennis ;
+- dédoublonner et normaliser les rencontres ;
+- améliorer les contrôles source/date/statut ;
+- ne pas gonfler les chiffres par des doublons.
+
+### Priorité 4 — Enrichir la banque de données
+- historiques et forme récente ;
+- statistiques détaillées uniquement à partir de sources vérifiées ;
+- couverture par sport et compétition ;
+- provenance visible.
+
+### Priorité 5 — Valider le relais Termux/Ollama depuis le navigateur
+- confirmer `/health` depuis la page ;
+- confirmer une vraie réponse `/analyze` affichée ;
+- réduire les prompts et la durée de génération ;
+- afficher les erreurs proprement et éviter le chargement infini.
+
+### Priorité 6 — Renforcer les analyses et le simulateur
+- relier les analyses à la banque vérifiée ;
+- séparer la couche bookmaker de la prédiction ;
+- suspendre les conclusions insuffisamment documentées.
+
+### Priorité 7 — Faire évoluer les agents
+- passer des audits déterministes à une délégation IA réelle seulement quand le relais est stable ;
+- conserver les preuves, statuts et quotas ;
+- commencer par un flux simple et mesurable.
+
+## 10. Procédure obligatoire au début de chaque nouvelle session
+
+Avant de modifier le site :
+1. ouvrir ce document ;
+2. vérifier la branche `main` et les derniers commits ;
+3. lire `README.md` ;
+4. relire `data/system-status.json` et `data/agent-health.json` pour l'état actuel ;
+5. inspecter les fichiers concernés avant de les modifier ;
+6. comparer le code réel à ce cahier des charges ;
+7. reprendre à la première tâche non terminée, sans redemander au propriétaire les informations déjà présentes.
+
+Après chaque évolution :
+1. effectuer un changement ciblé ;
+2. vérifier les liens, scripts et données concernés ;
+3. mettre à jour la section « État constaté » et les tâches ;
+4. noter les fichiers modifiés et le résultat du test ;
+5. ne jamais annoncer une validation qui n'a pas été effectuée.
+
+## 11. Journal de continuité
+
+### 25 décembre 2026
+- Dépôt confirmé : `pretchi/expert-coupon-noca`, branche `main`.
+- Les pages principales existent : accueil, calendrier, banque, archives, pilotage et IA locale.
+- Le dépôt contient déjà les scripts de collecte, de coordination, d'audit, de base de connaissances, d'analyse prioritaire et d'archivage.
+- Les rapports publiés montrent une automatisation déterministe réelle, mais pas encore une équipe d'IA locale autonome.
+- Le propriétaire demande une rubrique Analyses organisée en cartes/carrés ouvrant le détail complet.
+- Le propriétaire a signalé un problème de navigation entre rubriques lors du défilement ; correction annoncée comme probablement bonne, à revalider.
+- Le relais Termux/Ollama fonctionne lors de certains tests curl locaux, mais la connexion depuis le navigateur GitHub Pages reste à valider.
+- Le présent cahier des charges est ajouté pour servir de mémoire technique durable.
+
+### À compléter lors des prochaines sessions
+- [ ] Vérifier les derniers commits après le 25/12/2026.
+- [ ] Confirmer le fonctionnement de la navigation sur téléphone.
+- [ ] Vérifier précisément l'état de la rubrique Analyses et terminer les cartes + panneau de détail.
+- [ ] Vérifier le flux du relais depuis le navigateur, pas seulement avec curl.
+- [ ] Revoir les anomalies et la couverture sportive dans les données les plus récentes.
+- [ ] Mettre à jour ce journal après chaque étape validée.
+
+---
+
+## 12. Instruction permanente à l'assistant qui reprend le projet
+
+Tu travailles sur le projet existant **Expert Coupon**. Tu dois préserver le dépôt et les fonctions en place, avancer par petits changements vérifiables et privilégier le travail direct sur GitHub lorsque possible. Le propriétaire utilise principalement son téléphone Android : donne des instructions mobiles simples et n'exige pas de PC.
+
+Ne redemande pas les décisions déjà consignées ici. Ne recommence pas le projet, ne remplace pas l'architecture sans justification, n'ajoute ni Cloudflare ni Supabase au relais actuel, ne crée pas de mot de passe/secret de relais, n'active pas d'API payante et n'utilise jamais les cotes comme facteur prédictif.
+
+À chaque reprise, commence par vérifier les fichiers et les rapports actuels du dépôt : ce document est une mémoire de projet, mais **le code et les données les plus récents font foi**. Mets ce document à jour lorsque l'état change.
+
+
+---
+
+## Continuité entre les sessions
+
+Pour reprendre le travail après une pause, une coupure ou dans une nouvelle conversation, lire en priorité le **[Carnet de reprise](../.github/project-memory/CARNET-DE-REPRISE.md)**. Il indique le dernier point atteint, les tâches validées ou non, les tests réellement effectués, les blocages et la prochaine action exacte. Mettre ce carnet à jour à chaque étape importante. Le présent cahier des charges décrit les objectifs durables ; le carnet de reprise décrit l'avancement opérationnel. En cas de différence, vérifier les derniers commits et le code réel du dépôt.
