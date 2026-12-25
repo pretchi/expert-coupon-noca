@@ -574,7 +574,7 @@ async function requestLocalAi(match){
   }
  };
  try{
-  const submitted=await fetch(RELAY_ENDPOINT,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({action:'submit',agent:'expert-coupon-local-ai',payload})});
+  const submitted=await fetch(RELAY_ENDPOINT,{method:'POST',headers:{'Content-Type':'application/json','apikey':'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InBudmltZ3Zjb3pta21hZGdhd2pjIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTgxNTEyMTMsImV4cCI6MjExMzcyNzIxM30.fx0KFZFsK4oTFnL9_8umNHwbd9RMC8ySRvnvB2KtCuM','Authorization':'Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InBudmltZ3Zjb3pta21hZGdhd2pjIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTgxNTEyMTMsImV4cCI6MjExMzcyNzIxM30.fx0KFZFsK4oTFnL9_8umNHwbd9RMC8ySRvnvB2KtCuM'},body:JSON.stringify({action:'submit',agent:'expert-coupon-local-ai',payload})});
   const submittedData=await submitted.json();
   if(!submitted.ok||!submittedData.success||!submittedData.job?.id)throw new Error(submittedData.error||'La tâche n’a pas été enregistrée.');
   const jobId=submittedData.job.id;
@@ -582,7 +582,7 @@ async function requestLocalAi(match){
   const deadline=Date.now()+10*60*1000;
   while(Date.now()<deadline){
    await new Promise(resolve=>setTimeout(resolve,2500));
-   const response=await fetch(RELAY_ENDPOINT,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({action:'status',id:jobId})});
+   const response=await fetch(RELAY_ENDPOINT,{method:'POST',headers:{'Content-Type':'application/json','apikey':'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InBudmltZ3Zjb3pta21hZGdhd2pjIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTgxNTEyMTMsImV4cCI6MjExMzcyNzIxM30.fx0KFZFsK4oTFnL9_8umNHwbd9RMC8ySRvnvB2KtCuM','Authorization':'Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InBudmltZ3Zjb3pta21hZGdhd2pjIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTgxNTEyMTMsImV4cCI6MjExMzcyNzIxM30.fx0KFZFsK4oTFnL9_8umNHwbd9RMC8ySRvnvB2KtCuM'},body:JSON.stringify({action:'status',id:jobId})});
    const data=await response.json();
    if(!response.ok||!data.success)throw new Error(data.error||'Impossible de lire le statut de la tâche.');
    const job=data.job;
