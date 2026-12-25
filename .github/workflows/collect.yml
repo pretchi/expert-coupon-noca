@@ -6,6 +6,7 @@ on:
     paths:
       - "scripts/collect.mjs"
       - "scripts/collect-diversified-sources.mjs"
+      - "scripts/collect-football-data-org.mjs"
       - "scripts/collect-external-sports-data.mjs"
       - "scripts/collect-secondary-fixture-evidence.mjs"
       - "scripts/collect-balldontlie.mjs"
@@ -53,6 +54,13 @@ jobs:
           node --check scripts/collect-diversified-sources.mjs
       - name: Collect public fixtures
         run: node scripts/collect.mjs
+      - name: Check and collect optional Football-Data.org Free fixtures
+        continue-on-error: true
+        env:
+          FOOTBALL_DATA_API_KEY: ${{ secrets.FOOTBALL_DATA_API_KEY }}
+        run: |
+          node --check scripts/collect-football-data-org.mjs
+          node scripts/collect-football-data-org.mjs
       - name: Check and collect optional BALLDONTLIE free NBA fixtures
         continue-on-error: true
         env:
@@ -118,6 +126,8 @@ jobs:
             data/secondary-sources-status.json \\
             data/balldontlie-data.json \
             data/balldontlie-status.json \
+            data/football-data-org-data.json \
+            data/football-data-org-status.json \
             data/source-observations.json \
             data/source-registry.json; do
             if [ -f "$file" ]; then git add -f "$file"; fi
