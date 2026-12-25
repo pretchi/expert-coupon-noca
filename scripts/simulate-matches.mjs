@@ -19,9 +19,10 @@ const validHttpUrl = value => { try { const url = new URL(String(value || "")); 
 const normalize = value => String(value || "").normalize("NFKD").toLowerCase()
   .replace(/[\u0300-\u036f]/g, "").replace(/[^a-z0-9]+/g, " ").trim();
 const archiveProfiles = new Map(Object.values(archiveResearchFresh ? archiveStudy.teams || {} : {})
+  .filter(profile => profile.sport === "football" || (Array.isArray(profile.sports) && profile.sports.includes("football")))
   .map(profile => [normalize(profile.name), profile]));
 const archivedHeadToHead = archiveResearchFresh ? archiveStudy.head_to_head || {} : {};
-const archivePairKey = (home, away) => [normalize(home), normalize(away)].sort().join("|");
+const archivePairKey = (home, away) => `football|${[normalize(home), normalize(away)].sort().join("|")}`;
 const hasArchivedHeadToHead = fixture => Boolean((archivedHeadToHead[archivePairKey(fixture.home, fixture.away)]?.matches || []).some(item => item.sport === "football"));
 const validResult = item => item?.sport === "football" && item.goals_for !== null && item.goals_for !== undefined && item.goals_against !== null && item.goals_against !== undefined &&
   Number.isFinite(Date.parse(item?.date || "")) &&
