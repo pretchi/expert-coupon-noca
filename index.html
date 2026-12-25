@@ -556,20 +556,13 @@ async function requestLocalAi(match){
  if(localAiBusy||!match)return;
  localAiBusy=true;button.disabled=true;output.textContent='';
  state.textContent='Analyse express en cours…';
- // Envoi ultra-court : uniquement les équipes et 2 résultats récents chacune.
+ // Envoi minimal : aucune statistique, aucun historique, aucun objet imbriqué.
+ const shortText=value=>String(value??'').trim().slice(0,70);
  const compactMatch={
-  sport:match.sport||null,
-  competition:match.competition||null,
-  home:match.home||null,
-  away:match.away||null,
-  recent_results:Array.isArray(match.recent_results)?match.recent_results.slice(0,2).map(team=>({
-   team:team.team||team.name||null,
-   results:Array.isArray(team.results)?team.results.slice(0,2).map(item=>({
-    result:item.result||null,
-    goals_for:item.goals_for??null,
-    goals_against:item.goals_against??null
-   })): []
-  })): []
+  sport:shortText(match.sport),
+  competition:shortText(match.competition),
+  home:shortText(match.home),
+  away:shortText(match.away)
  };
  const controller=new AbortController();
  const timeout=setTimeout(()=>controller.abort(),45000);
