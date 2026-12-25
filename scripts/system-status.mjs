@@ -123,6 +123,13 @@ if (reviewRequiredMissions || queuedDeepReviewTasks || reviewRequiredDeepReviewT
     reviewRequiredDeepReviewTasks + " tâche(s) nécessitent une revue dédiée; " +
     queuedDeepReviewTasks + " tâche(s) attendent encore des preuves exploitables."
 });
+
+if (teamNewsVerification.quota_blocked) issues.push({
+  severity: "high",
+  code: "team_news_source_quota_blocked",
+  title: "Contrôle des actualités suspendu après HTTP 429",
+  detail: "Le contrôle ESPN a reçu HTTP 429. Aucun nouvel appel automatique ne sera tenté."
+});
 const sourceConfirmation = calendar.source_confirmation_summary || {};
 const singleSourceFixtures = Number(sourceConfirmation.single_source || 0);
 const confirmedFixtures = Number(calendar.total_matches || 0);
