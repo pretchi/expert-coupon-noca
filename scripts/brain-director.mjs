@@ -58,7 +58,7 @@ add("fixture-auditor", "audit_fixture_integrity", "high",
   targetIds, "scripts/quality-agents.mjs",
   healthFresh ? (anomalyCount ? "review_required" : "completed") : "queued",
   "Rapport d'anomalies avec gravité et références.");
-for (const sport of ["football", "basketball", "tennis", "cricket"]) {
+for (const sport of ["football", "basketball"]) {
   const own = upcoming.filter(match => match.sport === sport);
   const hasEvidence = own.some(match =>
     (Array.isArray(match.recent_results) && match.recent_results.some(team => Array.isArray(team.results) && team.results.length)) ||
@@ -88,7 +88,7 @@ if (missing.length) add("coverage-agent", "close_missing_sport_gaps", "critical"
   [], "scripts/quality-agents.mjs", "review_required",
   "Sports couverts, absents et sources candidates documentées.");
 else add("coverage-agent", "monitor_sport_coverage", "normal",
-  "Surveiller la présence des quatre sports.", [], "scripts/quality-agents.mjs",
+  "Surveiller la présence du football et du basketball.", [], "scripts/quality-agents.mjs",
   healthFresh ? "completed" : "queued", "Synthèse de couverture multi-sports.");
 add("source-provenance-agent", "catalogue_source_observations", "high",
   "Cataloguer les URLs observées sans les présenter comme des validations indépendantes.",
