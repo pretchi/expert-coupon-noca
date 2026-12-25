@@ -55,6 +55,7 @@ jobs:
         env:
           TAVILY_API_KEY: ${{ secrets.TAVILY_API_KEY }}
           TAVILY_FREE_QUOTA_CONFIRMED: ${{ vars.TAVILY_FREE_QUOTA_CONFIRMED }}
+        run: node scripts/collect-tavily-discovery.mjs
       - name: Check external sports collector syntax
         run: node --check scripts/collect-external-sports-data.mjs
       - name: Collect licensed historical and detailed sports datasets
@@ -81,6 +82,7 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           if [ -f data/openligadb-data.json ]; then git add -f data/openligadb-data.json; fi
+          git add -f data/source-observations.json data/source-registry.json
           if git diff --cached --quiet; then
             echo "Calendar unchanged."
             exit 0
