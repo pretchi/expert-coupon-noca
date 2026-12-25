@@ -525,3 +525,15 @@ L'audit du dépôt a montré que plusieurs anciennes notes mentionnaient des scr
 - **Contrôles :** compilation syntaxique réussie des scripts `system-status`, `validate-site`, `simulate-matches`, `build-knowledge-base`, `archive-research-agent` et `archive-study-agent`. Le déploiement Pages précédent a réussi avec la liste blanche de fichiers ; le déploiement du dernier commit est en cours au moment de cette note.
 - **Confidentialité :** les bases et archives restent hors du site Pages ; le dépôt GitHub étant public, elles restent accessibles depuis le dépôt lui-même. Ne pas qualifier ce stockage de confidentiel.
 - **Prochaine action :** confirmer le workflow de coordination du dernier commit et le déploiement Pages, puis tester sur Android les six rubriques et le défilement vers le haut/bas. Ensuite poursuivre la résolution d'identité d'équipe et l'élargissement des sources historiques multi-sports.
+
+
+### Validation finale du cycle archive → mémoire → simulateur — 25-12-2026 18:38 UTC
+
+- **Workflow de coordination :** run `51830346035` terminé avec succès. Les étapes d'étude d'archives, d'audit, de construction de mémoire, de validation et de simulation sont toutes vertes.
+- **Rapport historique :** `data/archive-research.json` généré à `18:38:09Z` ; 3 923 fiches lues, 3 222 explicitement terminées, 3 173 résultats finaux confirmés, 701 statuts non confirmés exclus, 49 scores manquants exclus, 408 profils d'équipes, 2 240 confrontations, 3 028 matchs avec événements de buts, 2 088 matchs avec buteur nommé.
+- **Audit secondaire :** `data/archive-study.json` et `data/archive-intelligence.json` générés ; 36 compétitions indexées. Aucune prédiction réglée à ce jour : précision, Brier et log-loss restent indisponibles, donc aucune performance ne doit être revendiquée.
+- **Banque de connaissances :** 3 003 fiches, 1 336 équipes, 6 026 résultats historiques, 8 domaines sources.
+- **Simulateur :** `data/simulation-lab.json` généré à `18:38:14Z` ; 105 simulations, 7 rencontres sans historique suffisant ; `archive_research_used: true`, 3 173 scores historiques confirmés disponibles, 39 simulations ont effectivement intégré des résultats archivés, 15 confrontations historiques disponibles comme contexte. Les confrontations directes ne sont pas utilisées pour calculer les probabilités.
+- **Limite de couverture :** les 3 173 résultats historiques confirmés de cet index proviennent d'OpenLigaDB ; le système doit encore diversifier les preuves et étendre la couverture historique vérifiée aux autres sports.
+- **Publication :** le workflow Pages assemble uniquement les six pages utilisateur et les données nécessaires à leur affichage ; l'étape d'assemblage sans archives ni base interne a réussi. Le déploiement Pages est en cours au moment de cette note.
+- **Prochaine priorité :** étendre la couverture historique multi-sports et multi-fournisseurs, puis augmenter le nombre de rencontres futures disposant d'un historique compatible ; ne pas modifier automatiquement les poids du simulateur tant que l'évaluation chronologique n'est pas suffisante.
