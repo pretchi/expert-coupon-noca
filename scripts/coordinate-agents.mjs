@@ -5,6 +5,8 @@ let externalSports = { generated_at: null, team_results: [], cricket_match_summa
 try { externalSports = JSON.parse(await fs.readFile("data/external-sports-knowledge.json", "utf8")); } catch {}
 let archiveResearch = { generated_at: null, coverage: {}, teams: {} };
 try { archiveResearch = JSON.parse(await fs.readFile("data/archive-research.json", "utf8")); } catch {}
+let archiveIntelligence = { generated_at: null, external_team_profiles: {}, external_cricket_matches: [], external_player_statistics: {} };
+try { archiveIntelligence = JSON.parse(await fs.readFile("data/archive-intelligence.json", "utf8")); } catch {}
 const matches = Array.isArray(input.matches) ? input.matches : [];
 const now = new Date();
 const generatedAt = now.toISOString();
@@ -109,7 +111,12 @@ const archiveSummary = {
   generated_at: archiveResearch.generated_at || null,
   verified_finished: Number(archiveResearch.coverage?.verified_finished || 0),
   teams_profiled: Object.keys(archiveResearch.teams || {}).length,
-  sports: archiveResearch.sport_counts || archiveResearch.sports || {}
+  sports: archiveResearch.sports || {},
+  sport_coverage: archiveResearch.sport_coverage || {},
+  external_memory_generated_at: archiveIntelligence.generated_at || null,
+  external_national_team_profiles: Object.keys(archiveIntelligence.external_team_profiles || {}).length,
+  external_cricket_matches: (archiveIntelligence.external_cricket_matches || []).length,
+  external_nfl_player_rows: Number(archiveIntelligence.external_player_statistics?.rows || 0)
 };
 for (const agent of (promptCatalog.agents || [])) {
   addMessage("source-data-hub", agent.id, "shared_external_sports_knowledge",
@@ -120,8 +127,8 @@ for (const agent of (promptCatalog.agents || [])) {
     "Cricsheet fournit des résumés dérivés des livraisons récentes; EloCross couvre uniquement les sélections nationales; nflverse fournit des statistiques hebdomadaires de joueurs NFL, par match."
   );
   addMessage("archive-research-agent", agent.id, "shared_verified_archive_knowledge", null,
-    "Mémoire historique interne disponible dans data/archive-research.json. Couverture : " + JSON.stringify(archiveSummary) +
-    " Utiliser uniquement les résultats confirmés, filtrer par sport/équipe/compétition/date, citer la source et la taille de l’échantillon. Ne jamais assimiler l’historique à une nouvelle ou à une composition actuelle.");
+    "Mémoire historique interne : data/archive-research.json pour les résultats canoniques de clubs; data/archive-intelligence.json pour les profils nationaux séparés par sport/niveau, les références cricket et les statistiques NFL. Couverture : " + JSON.stringify(archiveSummary) +
+    " Filtrer par sport, niveau, équipe, compétition et date; conserver source, URL, licence et taille d’échantillon. Ne jamais mélanger une sélection nationale avec un club ni assimiler l’historique à une composition actuelle.");
 }
 
 for (const item of priorityQueue) {
