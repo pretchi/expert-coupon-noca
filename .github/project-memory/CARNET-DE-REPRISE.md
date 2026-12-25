@@ -749,3 +749,17 @@ Lecture des archives annuelles :
 - Les statistiques de match non couvertes par le flux actuel sont explicitement listées comme indisponibles.
 - Compilation syntaxique des scripts des six pages et contrôle des six liens de navigation : succès.
 - Test visuel sur Android et vérification du déploiement Pages : encore à confirmer.
+
+
+### Validation finale — mémoire interne multi-sports et Pilotage — 25 décembre 2026
+
+- **Cycle agents vérifié :** workflow `51831598679` terminé avec succès. Les étapes archive, audit, base de connaissances, validation de la mémoire, simulation, état général et commit des rapports sont passées.
+- **Mémoire club :** 3 923 fiches d'archives lues ; 3 222 explicitement terminées ; 3 173 scores finaux vérifiés ; 701 statuts non confirmés et 49 scores absents exclus. 408 profils de clubs, 2 240 confrontations directes, 3 028 rencontres avec événements de buts, 3 140 mi-temps et 2 779 buteurs indexés.
+- **Mémoire externe :** 20 372 résultats nationaux validés, 927 profils séparés par sport et niveau sur six sports (football, rugby, basketball, volleyball, handball, cricket) ; 60 références de matchs cricket ; 19 400 lignes NFL pour 2 024 joueurs. Les profils nationaux restent séparés des clubs.
+- **Simulateur football :** 112 rencontres considérées, 105 simulées, 7 sans historique suffisant ; 43 simulations ont utilisé au moins un résultat d'archive ; 15 confrontations directes vérifiées. Les marchés événementiels non sourcés restent indisponibles.
+- **Coordination :** le coordinateur transmet désormais aux spécialistes les chemins `data/archive-research.json` et `data/archive-intelligence.json`, avec les règles de séparation club/sélection et sport/niveau.
+- **Pilotage :** ajout d'un résumé des références externes multi-sports à côté de la couverture des archives canoniques.
+- **Publication :** workflow Pages `51831639530` terminé avec succès ; étape de validation JavaScript réussie et artefact public assemblé sans les magasins internes d'archives et de banque de données.
+- **Contrôles :** compilation syntaxique des scripts d'archive, de validation, de base de connaissances, de simulation et d'état général réussie ; validateur d'archive exécuté avec succès.
+- **Limites à conserver :** l'archive canonique de clubs reste essentiellement football ; les six fiches cricket archivées du flux principal ne sont pas des résultats terminés confirmés. Les données externes sont principalement des sélections nationales, pas des historiques de clubs. Le simulateur courant reste football ; les références multi-sports sont préparées pour les spécialistes, pas encore converties en prédictions multi-sports.
+- **Prochaine action exacte :** brancher chaque profil externe au spécialiste de son sport avec filtre strict de niveau, format et période ; construire ensuite des simulateurs dédiés aux sports pour lesquels les historiques et statistiques sont suffisants. Ne pas utiliser les résultats nationaux comme historique de clubs.
