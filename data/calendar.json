@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-25T20:42:19.026Z",
+  "generated_at": "2026-12-25T20:44:10.033Z",
   "timezone": "Africa/Algiers",
   "organizer": "calendar-organizer",
   "agent_role": "Organisateur du calendrier",
@@ -280,15 +280,16 @@
           "source_domains": [
             "thesportsdb.com"
           ],
-          "information_level": "fixture_only",
+          "information_level": "enriched",
           "available_information": [
             "rencontre",
             "date_heure",
             "competition",
             "lieu",
-            "source"
+            "source",
+            "donnees_sportives"
           ],
-          "analysis_status": "waiting_for_verified_data",
+          "analysis_status": "available_or_partial",
           "kickoff_utc": "2026-12-26T13:00:00.000Z",
           "kickoff_local": "14:00",
           "day_key": "2026-12-26"
