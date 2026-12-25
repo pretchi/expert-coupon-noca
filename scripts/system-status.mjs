@@ -5,7 +5,7 @@ const read = async (path, fallback = {}) => {
   catch { return fallback; }
 };
 const [matchesData, board, health, registry, calendar, orders, archive,
-  thesportsdbStatus, openligadbStatus, tavilyStatus, tennisStatus, openaiStatus, grokStatus] = await Promise.all([
+  thesportsdbStatus, openligadbStatus, tavilyStatus, openaiStatus, grokStatus] = await Promise.all([
   read("data/matches.json", { matches: [] }),
   read("data/agent-board.json", { agents: [], task_queue: [], priority_queue: [] }),
   read("data/agent-health.json", { summary: {}, agents: [] }),
@@ -16,7 +16,6 @@ const [matchesData, board, health, registry, calendar, orders, archive,
   read("data/thesportsdb-status.json", {}),
   read("data/openligadb-status.json", {}),
   read("data/tavily-discovery-status.json", {}),
-  read("data/tennis-source-status.json", {}),
   read("data/openai-review-status.json", {}),
   read("data/grok-review-status.json", {})
 ]);
@@ -45,7 +44,6 @@ const apiSources = [
   apiRecord("thesportsdb", "TheSportsDB", thesportsdbStatus, thesportsdbStatus.requests_made, thesportsdbStatus.last_attempt_at || thesportsdbStatus.completed_at),
   apiRecord("openligadb", "OpenLigaDB", openligadbStatus, openligadbStatus.requests_made, openligadbStatus.last_attempt_at || openligadbStatus.completed_at),
   apiRecord("tavily", "Tavily", tavilyStatus, tavilyStatus.requests_made, tavilyStatus.last_search_date || tavilyStatus.generated_at),
-  apiRecord("livetennis", "Live Tennis API", tennisStatus, tennisStatus.tours_checked?.length, tennisStatus.last_attempt_date || tennisStatus.verified_at || tennisStatus.generated_at),
   apiRecord("openai", "OpenAI", openaiStatus, openaiStatus.last_attempt_date ? 1 : 0, openaiStatus.last_attempt_date || openaiStatus.last_success_date),
   apiRecord("grok", "xAI Grok", grokStatus, grokStatus.last_attempt_date ? 1 : 0, grokStatus.last_attempt_date || grokStatus.last_success_date)
 ];
