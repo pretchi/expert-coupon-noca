@@ -29,7 +29,7 @@ let missing = 0;
 let totalBytes = 0;
 for (const day of days) {
   const date = String(day.date || "");
-  if (!/^\\d{4}-\\d{2}-\\d{2}$/.test(date)) {
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(date)) {
     throw new Error("Invalid calendar day key: " + date);
   }
   const rows = [];
@@ -50,7 +50,7 @@ for (const day of days) {
     generated_at: matchesPayload.generated_at || calendar.generated_at || null,
     count: rows.length,
     matches: rows
-  }) + "\\n";
+  }) + "\n";
   const filePath = path.join(outputDir, date + ".json");
   await fs.writeFile(filePath, content);
   totalBytes += Buffer.byteLength(content);
