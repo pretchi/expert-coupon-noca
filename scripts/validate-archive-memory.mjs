@@ -65,6 +65,32 @@ if (!knowledge.stats || Number(knowledge.stats.verified_archived_results) !== Nu
 if (!knowledge.teams || !knowledge.results) fail("central knowledge base lacks team or result indexes");
 if (Number(coverage.verified_finished || 0) > 0 && usableTeamResults === 0) fail("verified archive results were not exposed in team retrieval profiles");
 
+
+const externalProfiles = intelligence.external_team_profiles || {};
+let externalUsableResults = 0;
+for (const [profileKey, profile] of Object.entries(externalProfiles)) {
+  if (!profile.sport || !profile.level || !Array.isArray(profile.last_results)) {
+    fail("external team profile lacks sport, level or result list: " + profileKey);
+    continue;
+  }
+  for (const result of profile.last_results) {
+    if (result.sport !== profile.sport || result.level !== profile.level ||
+        !dateOk(result.date) || !dateOk(result.verified_at) || !urlOk(result.source_url) ||
+        !result.license || !finiteScore(result.score_for) || !finiteScore(result.score_against) ||
+        !["W", "D", "L"].includes(result.result)) {
+      fail("unproven or malformed external team result for profile " + profileKey);
+      continue;
+    }
+    externalUsableResults++;
+  }
+}
+const externalExpected = Number(study.external_reference_catalogue?.scored_team_result_records || 0);
+if (externalExpected > 0 && externalUsableResults === 0) fail("external multi-sport results were not exposed in retrieval profiles");
+if (!Array.isArray(intelligence.external_cricket_matches)) fail("cricket retrieval index is missing");
+if (!intelligence.external_player_statistics || !Number.isFinite(Number(intelligence.external_player_statistics.rows))) {
+  fail("external player-statistics retrieval index is missing");
+}
+
 if (process.exitCode) process.exit(1);
 console.log("Internal archive memory validated:", JSON.stringify({
   archived_total: index.total_archived,
