@@ -105,10 +105,32 @@ await Promise.all(selectedLeagues.map(async slug => {
 for (const match of selected) {
   const slug = leagueSlugs.get(match.competition);
   const lookup = teamIdsByLeague.get(slug) || new Map();
-  const homeId = match.home_team_id || lookup.get(normalize(match.home));
-  const awayId = match.away_team_id || lookup.get(normalize(match.away));
-  if (homeId) { match.home_team_id = String(homeId); teamIds.set(String(homeId), match.home); teamSlugById.set(String(homeId), slug); }
-  if (awayId) { match.away_team_id = String(awayId); teamIds.set(String(awayId), match.away); teamSlugById.set(String(awayId), slug); }
+  // IDs from OpenLigaDB/API-Sports/etc. are not interchangeable with ESPN IDs.
+  // Resolve by the ESPN league roster first; only trust a supplied ID when the
+  // fixture itself is explicitly an ESPN fixture.
+  const suppliedIdsAreEspn = match.source === "ESPN" || String(match.id || "").startsWith("espn-") ||
+    match.home_team_id_source === "ESPN";
+  const suppliedHomeId = match.home_team_id ? String(match.home_team_id) : null;
+  const suppliedAwayId = match.away_team_id ? String(match.away_team_id) : null;
+  const homeId = lookup.get(normalize(match.home)) || (suppliedIdsAreEspn ? suppliedHomeId : null);
+  const awayId = lookup.get(normalize(match.away)) || (suppliedIdsAreEspn ? suppliedAwayId : null);
+  match.source_team_ids = {
+    ...(match.source_team_ids || {}),
+    home: suppliedHomeId && suppliedHomeId !== homeId ? suppliedHomeId : (match.source_team_ids?.home || null),
+    away: suppliedAwayId && suppliedAwayId !== awayId ? suppliedAwayId : (match.source_team_ids?.away || null)
+  };
+  if (homeId) {
+    match.home_team_id = String(homeId);
+    match.home_team_id_source = "ESPN";
+    teamIds.set(String(homeId), match.home);
+    teamSlugById.set(String(homeId), slug);
+  }
+  if (awayId) {
+    match.away_team_id = String(awayId);
+    match.away_team_id_source = "ESPN";
+    teamIds.set(String(awayId), match.away);
+    teamSlugById.set(String(awayId), slug);
+  }
 }
 const cache = new Map();
 const footballEventMeta = new Map();
