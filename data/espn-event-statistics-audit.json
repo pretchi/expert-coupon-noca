@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "audited_at": "2026-12-25T19:51:55.559Z",
+  "audited_at": "2026-12-25T19:54:13.008Z",
   "purpose": "One-sample internal validation only; no odds, no prediction inputs, no public publication.",
   "provider": "ESPN public event summary",
   "status": "sample_received_with_statistics",
@@ -44,7 +44,22 @@
     "turnoverPoints",
     "turnovers"
   ],
-  "available_player_statistics": [],
+  "available_player_statistics": [
+    "+/-",
+    "3PT",
+    "AST",
+    "BLK",
+    "DREB",
+    "FG",
+    "FT",
+    "MIN",
+    "OREB",
+    "PF",
+    "PTS",
+    "REB",
+    "STL",
+    "TO"
+  ],
   "notes": [],
   "payload_sections": [
     "againstTheSpread",

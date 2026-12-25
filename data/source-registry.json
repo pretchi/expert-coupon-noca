@@ -267,13 +267,15 @@
       "sports": [
         "football"
       ],
-      "status": "registered_key_pending_endpoint_test",
+      "status": "blocked_until_manual_review",
       "mode": "scheduled_collector_pending_validation",
       "api": "https://v3.football.api-sports.io",
       "api_key_secret": "API_FOOTBALL_KEY",
       "api_key_required": true,
       "request_policy": "One limited validation request first; no retry on HTTP 429, quota exhaustion or provider error. Respect the user's free-tier/no-overage constraint.",
-      "publication_review": "Do not activate ingestion or publish provider data until endpoint response, competition coverage, free-tier limits, attribution and reuse terms are checked. Fixtures only; never collect odds or bookmaker promotions."
+      "publication_review": "Do not activate ingestion or publish provider data until endpoint response, competition coverage, free-tier limits, attribution and reuse terms are checked. Fixtures only; never collect odds or bookmaker promotions.",
+      "last_checked": "2026-12-25T19:54:06.941Z",
+      "block_reason": "Provider reports account suspended; do not retry until manually reviewed."
     },
     {
       "id": "tavily-search-discovery",
@@ -783,9 +785,9 @@
         "URL copiée d'une fiche existante; ne constitue pas une validation indépendante."
       ],
       "first_seen": "2026-12-24T14:02:26.084Z",
-      "last_seen": "2026-12-25T19:53:06.063Z",
+      "last_seen": "2026-12-25T19:54:28.932Z",
       "last_verified": "2026-12-24T21:20:20.213Z",
-      "discovery_count": 3048,
+      "discovery_count": 3073,
       "status": "active",
       "registration_note": "Source déjà répertoriée ; points d'accès et usages observés mis à jour automatiquement."
     },
@@ -823,7 +825,8 @@
         "NOFV Regionalliga NordOst",
         "NOFV-Oberliga Süd",
         "Premier League 2026/2027",
-        "Regionalliga West Frauen"
+        "Regionalliga West Frauen",
+        "Scottish Premiership"
       ],
       "endpoint_patterns": [
         "api.openligadb.de/getmatchdata/bl1/{id}",
@@ -878,6 +881,7 @@
         "espn-401875667",
         "espn-401875669",
         "espn-401875670",
+        "espn-401878299",
         "espn-401878717",
         "espn-401878722",
         "espn-401878726",
@@ -886,6 +890,7 @@
         "espn-401878732",
         "espn-401878733",
         "espn-401878734",
+        "espn-401878735",
         "espn-401878736",
         "espn-401878737",
         "espn-401878904",
@@ -959,9 +964,7 @@
         "openligadb-83339",
         "openligadb-83340",
         "openligadb-83341",
-        "openligadb-83342",
-        "openligadb-83343",
-        "openligadb-83344"
+        "openligadb-83342"
       ],
       "discovered_by": [
         "source-provenance-agent"
@@ -970,9 +973,9 @@
         "URL copiée d'une fiche existante; ne constitue pas une validation indépendante."
       ],
       "first_seen": "2026-12-24T17:26:04.375Z",
-      "last_seen": "2026-12-25T19:53:06.063Z",
+      "last_seen": "2026-12-25T19:54:28.932Z",
       "last_verified": "2026-12-25T19:52:17.952Z",
-      "discovery_count": 818288,
+      "discovery_count": 830331,
       "status": "active",
       "registration_note": "Source déjà répertoriée ; points d'accès et usages observés mis à jour automatiquement."
     },
@@ -1148,9 +1151,9 @@
         "espn-401875776"
       ],
       "first_seen": "2026-12-24T04:27:23.851Z",
-      "last_seen": "2026-12-25T19:53:06.063Z",
+      "last_seen": "2026-12-25T19:54:28.932Z",
       "last_verified": "2026-12-25T19:52:59.435Z",
-      "discovery_count": 974190,
+      "discovery_count": 983644,
       "status": "active",
       "registration_note": "Source déjà répertoriée ; points d'accès et usages observés mis à jour automatiquement.",
       "discovered_by": [
@@ -1231,9 +1234,9 @@
         "URL copiée d'une fiche existante; ne constitue pas une validation indépendante."
       ],
       "first_seen": "2026-12-24T13:51:27.882Z",
-      "last_seen": "2026-12-25T19:53:06.063Z",
+      "last_seen": "2026-12-25T19:54:28.932Z",
       "last_verified": "2026-12-25T16:50:57.231Z",
-      "discovery_count": 4343,
+      "discovery_count": 4363,
       "status": "discovered_pending_review",
       "registration_note": "Source découverte automatiquement ; vérifier la couverture, les limites, les conditions et les droits de réutilisation avant activation."
     },
@@ -1273,9 +1276,9 @@
         "URL copiée d'une fiche existante; ne constitue pas une validation indépendante."
       ],
       "first_seen": "2026-12-24T14:02:26.084Z",
-      "last_seen": "2026-12-25T19:53:06.063Z",
+      "last_seen": "2026-12-25T19:54:28.932Z",
       "last_verified": "2026-12-24T21:20:20.213Z",
-      "discovery_count": 3444,
+      "discovery_count": 3473,
       "status": "active",
       "registration_note": "Source déjà répertoriée ; points d'accès et usages observés mis à jour automatiquement."
     },
@@ -1311,10 +1314,15 @@
         "site.api.espn.com/apis/site/v2/sports/basketball/nba/teams/{id}/schedule",
         "site.api.espn.com/apis/site/v2/sports/soccer/all/teams/",
         "site.api.espn.com/apis/site/v2/sports/soccer/all/teams/{id}/schedule",
+        "site.api.espn.com/apis/site/v2/sports/soccer/bel.1/summary",
         "site.api.espn.com/apis/site/v2/sports/soccer/bel.1/teams/{id}/schedule",
+        "site.api.espn.com/apis/site/v2/sports/soccer/eng.1/summary",
         "site.api.espn.com/apis/site/v2/sports/soccer/eng.1/teams/{id}/schedule",
+        "site.api.espn.com/apis/site/v2/sports/soccer/eng.2/summary",
         "site.api.espn.com/apis/site/v2/sports/soccer/eng.2/teams/{id}/schedule",
+        "site.api.espn.com/apis/site/v2/sports/soccer/por.1/summary",
         "site.api.espn.com/apis/site/v2/sports/soccer/por.1/teams/{id}/schedule",
+        "site.api.espn.com/apis/site/v2/sports/soccer/sco.1/summary",
         "site.api.espn.com/apis/site/v2/sports/soccer/sco.1/teams/{id}/schedule"
       ],
       "example_urls": [
@@ -1522,9 +1530,9 @@
         "espn-basketball-401905603"
       ],
       "first_seen": "2026-12-24T04:27:23.851Z",
-      "last_seen": "2026-12-25T19:53:06.063Z",
-      "last_verified": "2026-12-25T19:52:57.860Z",
-      "discovery_count": 283344,
+      "last_seen": "2026-12-25T19:54:28.932Z",
+      "last_verified": "2026-12-25T19:54:08.595Z",
+      "discovery_count": 286312,
       "status": "discovered_pending_review",
       "registration_note": "Source découverte automatiquement ; vérifier la couverture, les limites, les conditions et les droits de réutilisation avant activation.",
       "discovered_by": [],
@@ -1585,9 +1593,9 @@
         "espn-401884691"
       ],
       "first_seen": "2026-12-24T04:27:23.851Z",
-      "last_seen": "2026-12-25T19:53:06.063Z",
+      "last_seen": "2026-12-25T19:54:28.932Z",
       "last_verified": "2026-12-25T19:52:19.502Z",
-      "discovery_count": 9172,
+      "discovery_count": 9247,
       "status": "active",
       "registration_note": "Source déjà répertoriée ; points d'accès et usages observés mis à jour automatiquement.",
       "discovered_by": [
@@ -1598,7 +1606,7 @@
       ]
     }
   ],
-  "updated_at": "2026-12-25T19:53:06.063Z",
+  "updated_at": "2026-12-25T19:54:28.932Z",
   "discovery_summary": {
     "domains_catalogued": 7,
     "newly_discovered_pending_review": 2,
