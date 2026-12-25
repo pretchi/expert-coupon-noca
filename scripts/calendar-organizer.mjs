@@ -65,6 +65,16 @@ for (const match of matches) {
     source: match.source ?? null,
     source_url: match.source_url ?? null,
     ...sourceEvidence(match),
+    information_level: (match.statistics || match.recent_results || match.prediction || match.basketball_analysis || match.player_statistics || match.match_statistics) ? "enriched" : "fixture_only",
+    available_information: [
+      "rencontre",
+      "date_heure",
+      ...(match.competition ? ["competition"] : []),
+      ...(match.venue ? ["lieu"] : []),
+      ...(match.source || match.source_url || (match.source_records || []).length ? ["source"] : []),
+      ...(match.statistics || match.recent_results || match.prediction || match.basketball_analysis || match.player_statistics || match.match_statistics ? ["donnees_sportives"] : [])
+    ],
+    analysis_status: (match.statistics || match.recent_results || match.prediction || match.basketball_analysis || match.player_statistics || match.match_statistics) ? "available_or_partial" : "waiting_for_verified_data",
     kickoff_utc: date.toISOString(),
     kickoff_local: `${time.hour}:${time.minute}`,
     day_key: key
