@@ -1305,6 +1305,8 @@ async function load(){
    :Array.isArray(data.days)?data.days.flatMap(day=>Array.isArray(day.matches)?day.matches:[]):null;
   if(!Array.isArray(rows))throw Error('Format calendrier invalide');
   all=rows.filter(valid);
+  detailCache.clear();
+  detailPending.clear();
   visibleMatchLimit=MATCHES_PER_BATCH;
   if(all.length){
    try{localStorage.setItem(CACHE_KEY,JSON.stringify({matches:all,generated_at:data.generated_at||null}));}catch(cacheError){}
