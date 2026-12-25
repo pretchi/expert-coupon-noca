@@ -152,6 +152,8 @@ jobs:
             exit 0
           fi
           git commit -m "Daily specialist agent coordination"
+          # Keep generated, intentionally uncommitted outputs out of the rebase working tree.
+          git stash push --include-untracked -m "generated outputs before publish rebase" || true
           for attempt in 1 2 3 4 5 6 7 8 9 10; do
             git fetch origin main
             if ! git rebase origin/main; then
