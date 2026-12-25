@@ -1,7 +1,7 @@
 import fs from "node:fs/promises";
 const now = new Date(), nowIso = now.toISOString();
 const matchesData = JSON.parse(await fs.readFile("data/matches.json","utf8"));
-const matches = Array.isArray(matchesData.matches) ? matchesData.matches : [];
+const ACTIVE_SPORTS = new Set(["football", "basketball"]);\nconst matches = (Array.isArray(matchesData.matches) ? matchesData.matches : [])\n .filter(match => ACTIVE_SPORTS.has(String(match.sport || "").trim().toLowerCase()));
 const registry = JSON.parse(await fs.readFile("data/source-registry.json","utf8"));
 const archive = JSON.parse(await fs.readFile("data/archive/index.json","utf8"));
 let archiveResearch={coverage:{},generated_at:null};
@@ -54,7 +54,7 @@ for(const m of matches){
   anomalies.push({match_id:m.id,type:"identical_teams",severity:"high"});
 }
 const total=matches.length, ranked=Object.entries(sourceCounts).sort((a,b)=>b[1]-a[1]), top=ranked[0]||["none",0];
-const missing=["football","basketball","tennis","cricket"].filter(s=>!sportCounts[s]);
+const missing=["football","basketball"].filter(s=>!sportCounts[s]);
 const archiveTime=Date.parse(archive.generated_at||"");
 const report={generated_at:nowIso,execution_mode:"deterministic_lightweight_audits_not_autonomous_llm",
  summary:{matches_reviewed:total,source_observations_added:added,source_observations_total:inbox.observations.length,
