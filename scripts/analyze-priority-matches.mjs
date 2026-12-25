@@ -495,7 +495,6 @@ for (const match of basketballSelected) {
 }
 const basketballCache = new Map();
 const basketballErrors = [];
-const basketballEventMeta = new Map();
 const basketballBase = "https://site.api.espn.com/apis/site/v2/sports/basketball";
 function basketballScore(competitor) {
   let value = competitor?.score;
@@ -517,7 +516,6 @@ function parseBasketballSchedule(payload, teamId, teamName, slug) {
     const completed = state === "post" || competition?.status?.type?.completed === true;
     if (!own || !opponent || !completed || ownScore === null || opponentScore === null ||
         !Number.isFinite(date.getTime())) continue;
-    if (event.id) basketballEventMeta.set(String(event.id), { slug, date: date.toISOString() });
     results.push({
       event_id: String(event.id || ""),
       date: date.toISOString(),
@@ -550,84 +548,6 @@ for (let offset = 0; offset < basketballTeamEntries.length; offset += 8) {
     } catch (error) {
       basketballErrors.push({ team: team.team, team_id: team.team_id, league: team.slug, message: String(error) });
       basketballCache.set(key, []);
-    }
-  }));
-}
-// Bounded box-score enrichment. Stop immediately on HTTP 429; never retry.
-const basketballSummaryStats = new Map();
-const basketballSummaryErrors = [];
-const basketballEventIds = new Map();
-for (const match of basketballSelected) {
-  const slug = basketballLeagueSlugs.get(match.competition);
-  for (const teamId of [match.home_team_id, match.away_team_id].filter(Boolean)) {
-    const rows = basketballCache.get(slug + "|" + String(teamId)) || [];
-    for (const row of rows.slice(0, 5)) {
-      const eventId = String(row.event_id || "");
-      const meta = basketballEventMeta.get(eventId);
-      if (eventId && meta?.slug) basketballEventIds.set(eventId, meta);
-    }
-  }
-}
-const basketballSummaryQueue = [...basketballEventIds.entries()].slice(0, 100);
-let basketballSummaryRateLimited = false;
-const basketballStatAliases = {
-  rebounds: ["rebounds", "totalrebounds"],
-  offensive_rebounds: ["offensiverebounds"],
-  defensive_rebounds: ["defensiverebounds"],
-  assists: ["assists"], steals: ["steals"], blocks: ["blocks", "blockedshots"],
-  turnovers: ["turnovers", "totalturnovers"],
-  personal_fouls: ["fouls", "personalfouls"],
-  points_in_paint: ["pointsinpaint"], fast_break_points: ["fastbreakpoints"],
-  second_chance_points: ["secondchancepoints"], bench_points: ["benchpoints"],
-  field_goal_percentage: ["fieldgoalpct", "fieldgoalspercentage"],
-  three_point_percentage: ["threepointfieldgoalpct", "threepointpercentage"],
-  free_throw_percentage: ["freethrowpct", "freethrowpercentage"]
-};
-const basketballSummaryConcurrency = 5;
-for (let offset = 0; offset < basketballSummaryQueue.length && !basketballSummaryRateLimited; offset += basketballSummaryConcurrency) {
-  const batch = basketballSummaryQueue.slice(offset, offset + basketballSummaryConcurrency);
-  await Promise.all(batch.map(async ([eventId, meta]) => {
-    try {
-      const url = `${basketballBase}/${meta.slug}/summary?event=${encodeURIComponent(eventId)}`;
-      const response = await fetch(url, {
-        headers: { accept: "application/json", "user-agent": "ExpertCoupon-free-basketball-boxscores/1.0" },
-        signal: AbortSignal.timeout(12000)
-      });
-      if (response.status === 429) {
-        basketballSummaryRateLimited = true;
-        basketballSummaryErrors.push({ event_id: eventId, message: "HTTP 429 — collecte détaillée arrêtée sans nouvelle tentative." });
-        return;
-      }
-      if (!response.ok) throw new Error(`HTTP ${response.status}`);
-      const payload = await response.json();
-      for (const entry of Array.isArray(payload.boxscore?.teams) ? payload.boxscore.teams : []) {
-        const team = entry.team || {};
-        const raw = Array.isArray(entry.statistics) ? entry.statistics : [];
-        const normalized = Object.fromEntries(raw.map(stat => [
-          normalize(stat.name || stat.abbreviation || stat.displayName),
-          stat.value ?? stat.displayValue ?? null
-        ]).filter(([key, value]) => key && value !== null));
-        const statistics = {};
-        for (const [canonical, aliases] of Object.entries(basketballStatAliases)) {
-          const alias = aliases.find(key => Object.prototype.hasOwnProperty.call(normalized, key));
-          const value = alias ? normalized[alias] : null;
-          statistics[canonical] = value === null ? null : numericStat(value);
-        }
-        if (team.id && Object.values(statistics).some(value => value !== null)) {
-          basketballSummaryStats.set(`${eventId}|${String(team.id)}`, {
-            event_id: eventId, team_id: String(team.id),
-            team: team.displayName || team.name || null, date: meta.date,
-            statistics,
-            raw_statistics: raw.map(stat => ({
-              name: stat.name || stat.displayName || stat.abbreviation || null,
-              value: stat.displayValue ?? stat.value ?? null
-            })),
-            source: "ESPN basketball match summary", source_url: url, verified_at: retrievedAt
-          });
-        }
-      }
-    } catch (error) {
-      basketballSummaryErrors.push({ event_id: eventId, message: String(error) });
     }
   }));
 }
@@ -725,21 +645,6 @@ function summarizeBasketball(results, slug) {
     recent_results: results
   };
 }
-function summarizeDetailedBasketballTeamStats(results, teamId) {
-  const rows = results.map(row => basketballSummaryStats.get(
-    `${String(row.event_id || "")}|${String(teamId || "")}`
-  )).filter(Boolean);
-  const fields = Object.keys(basketballStatAliases);
-  const averages = Object.fromEntries(fields.map(field => {
-    const values = rows.map(row => row.statistics[field]).filter(Number.isFinite);
-    return [field, values.length ? Number((values.reduce((sum, value) => sum + value, 0) / values.length).toFixed(2)) : null];
-  }));
-  return {
-    sample_size: rows.length, averages, recent_matches: rows.slice(0, 5),
-    source: "ESPN basketball match summaries",
-    source_urls: [...new Set(rows.map(row => row.source_url))]
-  };
-}
 const blendedBasketballRate = (splitValue, splitCount, overallValue) =>
   splitCount >= 3 && Number.isFinite(splitValue)
     ? splitValue * 0.65 + overallValue * 0.35
@@ -759,8 +664,6 @@ for (const match of basketballSelected) {
   const awayResults = mergeBasketballResults(awayLive, awayHistory, kickoff);
   const home = summarizeBasketball(homeResults, slug);
   const away = summarizeBasketball(awayResults, slug);
-  home.detailed_statistics = summarizeDetailedBasketballTeamStats(homeResults, match.home_team_id);
-  away.detailed_statistics = summarizeDetailedBasketballTeamStats(awayResults, match.away_team_id);
   const enough = homeResults.length >= 5 && awayResults.length >= 5;
   let projection = null;
   let confidence = "limitée";
@@ -836,10 +739,6 @@ const basketballAnalysisCollection = {
   enriched_matches: basketballEnriched,
   teams_requested: basketballTeams.size,
   team_schedule_errors: basketballErrors,
-  detailed_summary_events_requested: basketballSummaryQueue.length,
-  detailed_summary_team_rows: basketballSummaryStats.size,
-  detailed_summary_errors: basketballSummaryErrors,
-  detailed_summary_rate_limited: basketballSummaryRateLimited,
   retrieved_at: retrievedAt
 };
 
