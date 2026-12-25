@@ -1,29 +1,32 @@
 {
   "schema_version": 1,
-  "audited_at": "2026-12-25T20:02:06.701Z",
+  "audited_at": "2026-12-25T20:03:31.730Z",
   "purpose": "One-sample internal validation only; no odds, no prediction inputs, no public publication.",
   "provider": "ESPN public event summary",
   "status": "sample_received_with_statistics",
   "requests_made": 1,
   "sample": {
     "sport": "football",
-    "slug": "sco.1",
-    "event_id": "401878319",
-    "match_id": "espn-401878297",
-    "upcoming_match": "St Johnstone - Aberdeen",
-    "historical_team": "St Johnstone",
-    "historical_opponent": "Celtic",
-    "historical_competition": "Scottish Premiership",
-    "historical_date": "2026-12-05T15:00:00.000Z",
-    "source_url": "https://site.api.espn.com/apis/site/v2/sports/soccer/sco.1/summary?event=401878319"
+    "slug": "eng.1",
+    "event_id": "401878751",
+    "match_id": "espn-401879197",
+    "upcoming_match": "Everton - Sunderland",
+    "historical_team": "Everton",
+    "historical_opponent": "Aston Villa",
+    "historical_competition": "English Premier League",
+    "historical_date": "2026-12-02T20:15:00.000Z",
+    "source_url": "https://site.api.espn.com/apis/site/v2/sports/soccer/eng.1/summary?event=401878751"
   },
   "available_team_statistics": [
+    "accurateCrosses",
+    "accurateLongBalls",
     "accuratePasses",
     "blockedShots",
     "crossPct",
     "effectiveClearance",
     "effectiveTackles",
     "foulsCommitted",
+    "interceptions",
     "longballPct",
     "offsides",
     "passPct",
@@ -36,6 +39,8 @@
     "shotsOnTarget",
     "tacklePct",
     "totalClearance",
+    "totalCrosses",
+    "totalLongBalls",
     "totalPasses",
     "totalShots",
     "totalTackles",
@@ -44,13 +49,15 @@
   ],
   "available_player_statistics": [
     "accuratePasses",
+    "bigChanceCreated",
     "defensiveInterventions",
+    "duelsWon",
     "effectiveTackles",
-    "goalsConceded",
+    "expectedGoals",
+    "expectedGoalsConceded",
     "saves",
     "shotsOnGoalAgainst",
     "shotsOnTarget",
-    "totalGoals",
     "totalPasses",
     "totalShots"
   ],
@@ -60,7 +67,7 @@
   "leader_player_count": 8,
   "leader_group_shapes": [
     {
-      "team": "Celtic",
+      "team": "Aston Villa",
       "categories": [
         {
           "name": "Total Shots",
@@ -81,7 +88,7 @@
       ]
     },
     {
-      "team": "St Johnstone",
+      "team": "Everton",
       "categories": [
         {
           "name": "Total Shots",

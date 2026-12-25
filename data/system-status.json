@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-25T20:02:23.584Z",
+  "generated_at": "2026-12-25T20:03:47.915Z",
   "timezone": "Africa/Algiers",
   "overall_status": "attention_required",
   "automation": {
@@ -85,7 +85,7 @@
   },
   "archive_research": {
     "agent_id": "archive-research-agent",
-    "generated_at": "2026-12-25T20:02:09.994Z",
+    "generated_at": "2026-12-25T20:03:36.473Z",
     "execution_mode": "deterministic_archive_research_not_autonomous_llm",
     "coverage": {
       "archive_records_read": 3923,
@@ -130,7 +130,7 @@
       "basketball_historical_results": 3395,
       "basketball_teams_profiled": 336,
       "basketball_analyses_available": 0,
-      "archive_intelligence_generated_at": "2026-12-25T20:02:11.661Z"
+      "archive_intelligence_generated_at": "2026-12-25T20:03:37.897Z"
     },
     "teams_profiled": 408,
     "policy": "Only source-verified finished results feed historical analysis."
@@ -178,7 +178,7 @@
     }
   ],
   "agent_execution": {
-    "generated_at": "2026-12-25T20:02:22.878Z",
+    "generated_at": "2026-12-25T20:03:47.272Z",
     "total": 22,
     "failed": 0,
     "executions": [
@@ -188,9 +188,9 @@
         "script": "scripts/check-api-keys.mjs",
         "status": "completed",
         "exit_code": 0,
-        "started_at": "2026-12-25T20:02:02.292Z",
-        "completed_at": "2026-12-25T20:02:02.321Z",
-        "duration_ms": 28,
+        "started_at": "2026-12-25T20:03:25.671Z",
+        "completed_at": "2026-12-25T20:03:25.696Z",
+        "duration_ms": 24,
         "error": null
       },
       {
@@ -199,9 +199,9 @@
         "script": "scripts/audit-api-football.mjs",
         "status": "completed",
         "exit_code": 0,
-        "started_at": "2026-12-25T20:02:02.650Z",
-        "completed_at": "2026-12-25T20:02:03.137Z",
-        "duration_ms": 487,
+        "started_at": "2026-12-25T20:03:25.726Z",
+        "completed_at": "2026-12-25T20:03:25.750Z",
+        "duration_ms": 24,
         "error": null
       },
       {
@@ -210,9 +210,9 @@
         "script": "scripts/coordinate-agents.mjs",
         "status": "completed",
         "exit_code": 0,
-        "started_at": "2026-12-25T20:02:03.176Z",
-        "completed_at": "2026-12-25T20:02:03.812Z",
-        "duration_ms": 636,
+        "started_at": "2026-12-25T20:03:25.783Z",
+        "completed_at": "2026-12-25T20:03:26.254Z",
+        "duration_ms": 471,
         "error": null
       },
       {
@@ -221,9 +221,9 @@
         "script": "scripts/analyze-priority-matches.mjs",
         "status": "completed",
         "exit_code": 0,
-        "started_at": "2026-12-25T20:02:03.851Z",
-        "completed_at": "2026-12-25T20:02:06.640Z",
-        "duration_ms": 2789,
+        "started_at": "2026-12-25T20:03:26.291Z",
+        "completed_at": "2026-12-25T20:03:31.678Z",
+        "duration_ms": 5387,
         "error": null
       },
       {
@@ -232,9 +232,9 @@
         "script": "scripts/audit-espn-event-statistics.mjs",
         "status": "completed",
         "exit_code": 0,
-        "started_at": "2026-12-25T20:02:06.679Z",
-        "completed_at": "2026-12-25T20:02:06.973Z",
-        "duration_ms": 293,
+        "started_at": "2026-12-25T20:03:31.712Z",
+        "completed_at": "2026-12-25T20:03:31.978Z",
+        "duration_ms": 266,
         "error": null
       },
       {
@@ -243,9 +243,9 @@
         "script": "scripts/collect-espn-event-statistics.mjs",
         "status": "completed",
         "exit_code": 0,
-        "started_at": "2026-12-25T20:02:07.017Z",
-        "completed_at": "2026-12-25T20:02:09.472Z",
-        "duration_ms": 2455,
+        "started_at": "2026-12-25T20:03:32.012Z",
+        "completed_at": "2026-12-25T20:03:36.030Z",
+        "duration_ms": 4018,
         "error": null
       },
       {
@@ -254,9 +254,9 @@
         "script": "scripts/review-with-openai.mjs",
         "status": "completed",
         "exit_code": 0,
-        "started_at": "2026-12-25T20:02:09.511Z",
-        "completed_at": "2026-12-25T20:02:09.541Z",
-        "duration_ms": 30,
+        "started_at": "2026-12-25T20:03:36.066Z",
+        "completed_at": "2026-12-25T20:03:36.094Z",
+        "duration_ms": 28,
         "error": null
       },
       {
@@ -265,9 +265,9 @@
         "script": "scripts/review-with-grok.mjs",
         "status": "completed",
         "exit_code": 0,
-        "started_at": "2026-12-25T20:02:09.612Z",
-        "completed_at": "2026-12-25T20:02:09.641Z",
-        "duration_ms": 29,
+        "started_at": "2026-12-25T20:03:36.126Z",
+        "completed_at": "2026-12-25T20:03:36.151Z",
+        "duration_ms": 24,
         "error": null
       },
       {
@@ -276,9 +276,9 @@
         "script": "scripts/archive.mjs",
         "status": "completed",
         "exit_code": 0,
-        "started_at": "2026-12-25T20:02:09.680Z",
-        "completed_at": "2026-12-25T20:02:09.932Z",
-        "duration_ms": 252,
+        "started_at": "2026-12-25T20:03:36.185Z",
+        "completed_at": "2026-12-25T20:03:36.418Z",
+        "duration_ms": 233,
         "error": null
       },
       {
@@ -287,9 +287,9 @@
         "script": "scripts/archive-research-agent.mjs",
         "status": "completed",
         "exit_code": 0,
-        "started_at": "2026-12-25T20:02:09.972Z",
-        "completed_at": "2026-12-25T20:02:10.318Z",
-        "duration_ms": 346,
+        "started_at": "2026-12-25T20:03:36.454Z",
+        "completed_at": "2026-12-25T20:03:36.750Z",
+        "duration_ms": 296,
         "error": null
       },
       {
@@ -298,9 +298,9 @@
         "script": "scripts/collect-external-sports-data.mjs",
         "status": "completed",
         "exit_code": 0,
-        "started_at": "2026-12-25T20:02:10.358Z",
-        "completed_at": "2026-12-25T20:02:11.415Z",
-        "duration_ms": 1057,
+        "started_at": "2026-12-25T20:03:36.796Z",
+        "completed_at": "2026-12-25T20:03:37.692Z",
+        "duration_ms": 896,
         "error": null
       },
       {
@@ -309,9 +309,9 @@
         "script": "scripts/archive-study-agent.mjs",
         "status": "completed",
         "exit_code": 0,
-        "started_at": "2026-12-25T20:02:11.456Z",
-        "completed_at": "2026-12-25T20:02:12.282Z",
-        "duration_ms": 826,
+        "started_at": "2026-12-25T20:03:37.726Z",
+        "completed_at": "2026-12-25T20:03:38.257Z",
+        "duration_ms": 531,
         "error": null
       },
       {
@@ -320,9 +320,9 @@
         "script": "scripts/build-knowledge-base.mjs",
         "status": "completed",
         "exit_code": 0,
-        "started_at": "2026-12-25T20:02:12.392Z",
-        "completed_at": "2026-12-25T20:02:18.428Z",
-        "duration_ms": 6036,
+        "started_at": "2026-12-25T20:03:38.291Z",
+        "completed_at": "2026-12-25T20:03:43.219Z",
+        "duration_ms": 4928,
         "error": null
       },
       {
@@ -331,9 +331,9 @@
         "script": "scripts/simulate-basketball.mjs",
         "status": "completed",
         "exit_code": 0,
-        "started_at": "2026-12-25T20:02:18.468Z",
-        "completed_at": "2026-12-25T20:02:18.943Z",
-        "duration_ms": 474,
+        "started_at": "2026-12-25T20:03:43.254Z",
+        "completed_at": "2026-12-25T20:03:43.694Z",
+        "duration_ms": 440,
         "error": null
       },
       {
@@ -342,9 +342,9 @@
         "script": "scripts/validate-archive-memory.mjs",
         "status": "completed",
         "exit_code": 0,
-        "started_at": "2026-12-25T20:02:18.983Z",
-        "completed_at": "2026-12-25T20:02:19.568Z",
-        "duration_ms": 585,
+        "started_at": "2026-12-25T20:03:43.742Z",
+        "completed_at": "2026-12-25T20:03:44.238Z",
+        "duration_ms": 496,
         "error": null
       },
       {
@@ -353,9 +353,9 @@
         "script": "scripts/simulate-matches.mjs",
         "status": "completed",
         "exit_code": 0,
-        "started_at": "2026-12-25T20:02:19.610Z",
-        "completed_at": "2026-12-25T20:02:20.175Z",
-        "duration_ms": 565,
+        "started_at": "2026-12-25T20:03:44.274Z",
+        "completed_at": "2026-12-25T20:03:44.788Z",
+        "duration_ms": 514,
         "error": null
       },
       {
@@ -364,9 +364,9 @@
         "script": "scripts/track-prediction-outcomes.mjs",
         "status": "completed",
         "exit_code": 0,
-        "started_at": "2026-12-25T20:02:20.216Z",
-        "completed_at": "2026-12-25T20:02:20.336Z",
-        "duration_ms": 120,
+        "started_at": "2026-12-25T20:03:44.822Z",
+        "completed_at": "2026-12-25T20:03:44.925Z",
+        "duration_ms": 103,
         "error": null
       },
       {
@@ -375,9 +375,9 @@
         "script": "scripts/quality-agents.mjs",
         "status": "completed",
         "exit_code": 0,
-        "started_at": "2026-12-25T20:02:20.374Z",
-        "completed_at": "2026-12-25T20:02:20.704Z",
-        "duration_ms": 330,
+        "started_at": "2026-12-25T20:03:44.958Z",
+        "completed_at": "2026-12-25T20:03:45.254Z",
+        "duration_ms": 296,
         "error": null
       },
       {
@@ -386,9 +386,9 @@
         "script": "scripts/update-source-registry.mjs",
         "status": "completed",
         "exit_code": 0,
-        "started_at": "2026-12-25T20:02:20.745Z",
-        "completed_at": "2026-12-25T20:02:21.114Z",
-        "duration_ms": 369,
+        "started_at": "2026-12-25T20:03:45.291Z",
+        "completed_at": "2026-12-25T20:03:45.835Z",
+        "duration_ms": 544,
         "error": null
       },
       {
@@ -397,9 +397,9 @@
         "script": "scripts/coordinate-agents.mjs",
         "status": "completed",
         "exit_code": 0,
-        "started_at": "2026-12-25T20:02:21.154Z",
-        "completed_at": "2026-12-25T20:02:21.752Z",
-        "duration_ms": 598,
+        "started_at": "2026-12-25T20:03:45.868Z",
+        "completed_at": "2026-12-25T20:03:46.401Z",
+        "duration_ms": 533,
         "error": null
       },
       {
@@ -408,9 +408,9 @@
         "script": "scripts/calendar-organizer.mjs",
         "status": "completed",
         "exit_code": 0,
-        "started_at": "2026-12-25T20:02:21.789Z",
-        "completed_at": "2026-12-25T20:02:22.535Z",
-        "duration_ms": 746,
+        "started_at": "2026-12-25T20:03:46.434Z",
+        "completed_at": "2026-12-25T20:03:46.970Z",
+        "duration_ms": 536,
         "error": null
       },
       {
@@ -419,21 +419,21 @@
         "script": "scripts/brain-director.mjs",
         "status": "completed",
         "exit_code": 0,
-        "started_at": "2026-12-25T20:02:22.574Z",
-        "completed_at": "2026-12-25T20:02:22.877Z",
-        "duration_ms": 303,
+        "started_at": "2026-12-25T20:03:47.003Z",
+        "completed_at": "2026-12-25T20:03:47.271Z",
+        "duration_ms": 268,
         "error": null
       }
     ]
   },
   "freshness": {
-    "matches_generated_at": "2026-12-25T20:02:04.479Z",
+    "matches_generated_at": "2026-12-25T20:03:26.924Z",
     "matches_age_hours": 0,
-    "health_generated_at": "2026-12-25T20:02:20.394Z",
+    "health_generated_at": "2026-12-25T20:03:44.977Z",
     "health_age_hours": 0,
-    "calendar_generated_at": "2026-12-25T20:02:21.955Z",
+    "calendar_generated_at": "2026-12-25T20:03:46.599Z",
     "calendar_age_hours": 0,
-    "archive_research_generated_at": "2026-12-25T20:02:09.994Z"
+    "archive_research_generated_at": "2026-12-25T20:03:36.473Z"
   },
   "missions": {
     "total": 15,
