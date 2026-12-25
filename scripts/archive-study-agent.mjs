@@ -11,7 +11,6 @@ const [archiveIndex, research, ledger] = await Promise.all([
 ]);
 const now = new Date().toISOString();
 const isHttpUrl = value => { try { const url = new URL(String(value || "")); return url.protocol === "http:" || url.protocol === "https:"; } catch { return false; } };
-const isHttpUrl = value => { try { const u = new URL(String(value || "")); return u.protocol === "http:" || u.protocol === "https:"; } catch { return false; } };
 const sourceRows = Object.entries(research.source_counts || {}).sort((a, b) => b[1] - a[1]);
 const totalSources = sourceRows.reduce((sum, [, count]) => sum + Number(count || 0), 0);
 const sports = Object.entries(research.sport_counts || {}).map(([sport, stats]) => ({
