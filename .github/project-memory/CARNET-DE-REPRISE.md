@@ -429,3 +429,14 @@ L'audit du dépôt a montré que plusieurs anciennes notes mentionnaient des scr
 - **Pilotage :** la page `status.html` présente déjà un résumé interne des archives (rencontres conservées, résultats vérifiés, équipes et confrontations) sans publier les dossiers détaillés.
 - **Limite importante :** les fichiers JSON servis par un dépôt public GitHub Pages sont techniquement téléchargeables. Ils sont internes à l'architecture et masqués de la navigation, mais pas confidentiels. Ne pas prétendre qu'ils sont protégés par authentification.
 - **Prochaine action :** laisser le workflow déclenché par la modification de `scripts/simulate-matches.mjs` terminer ; contrôler sa validation de mémoire, le résultat de la simulation et les rapports Pilotage. Puis étendre progressivement la mémoire étudiée aux autres sports, sans supposer que la couverture football actuelle est déjà multi-sports.
+
+
+### Résultat mesuré de l'étude des archives — cycle du 25-12-2026 à 18:34 UTC
+
+- L'agent `archive-research-agent` a terminé une étude réelle et a publié `data/archive-research.json`.
+- Couverture : 3 923 archives lues ; 3 222 rencontres explicitement terminées ; 3 173 résultats finaux vérifiés et sourcés ; 701 rencontres au statut non confirmé exclues ; 49 rencontres terminées sans score exploitable exclues.
+- Mémoire construite : 408 profils d'équipes, 2 240 confrontations historiques, 3 028 matchs avec événements de buts, 2 088 matchs avec nom de buteur.
+- Limite actuelle : les 3 173 résultats vérifiés de cet index proviennent d'OpenLigaDB ; ce n'est pas encore une validation indépendante multi-fournisseurs et la couverture historique vérifiée est essentiellement football.
+- Banque de connaissances après intégration : 3 003 fiches, 1 336 équipes, 6 026 résultats historiques, 8 domaines sources.
+- **Point à corriger avant validation finale :** le simulateur d'un cycle antérieur a indiqué `archive_research_used: false`, car le rapport secondaire `archive-intelligence.json` n'avait pas encore été généré dans ce cycle. Le workflow actuel a maintenant les deux étapes ordonnées (`archive-research-agent.mjs` puis `archive-study-agent.mjs`) et un run de coordination est en cours pour vérifier l'utilisation effective de la mémoire par le simulateur.
+- Le site Pages ne copie pas les archives annuelles ni les rapports détaillés internes dans son artefact public ; seul le résumé de Pilotage est exposé. Le dépôt GitHub reste public et les fichiers commités restent consultables directement dans le dépôt.
