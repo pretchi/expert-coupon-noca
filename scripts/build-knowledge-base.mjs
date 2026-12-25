@@ -234,7 +234,7 @@ for (const match of matches) {
       const old = basketballResults[resultKey] || {};
       basketballResults[resultKey] = {
         ...old, id: resultKey, event_id: eventId, date: item.date, sport: "basketball",
-        competition: item.competition || match.competition || null,
+        competition: item.competition || null, retrieved_for_competition: match.competition || null,
         team: teamName, opponent, side: item.venue || null,
         score_for: Number(pointsFor), score_against: Number(pointsAgainst), score_unit: "points",
         points_for: Number(pointsFor), points_against: Number(pointsAgainst),
