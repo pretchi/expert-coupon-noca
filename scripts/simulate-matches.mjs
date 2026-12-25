@@ -58,8 +58,19 @@ const validResult = item => item?.sport === "football" && item.goals_for !== nul
 const recentFor = (fixture, team, kickoff) => {
   const section = (fixture.recent_results || []).find(row => normalizeTeam(row.team) === normalizeTeam(team));
   const archived = (knowledge.teams?.[normalize(team)]?.last_results || []).filter(row => row.sport === "football");
-  const studied = (getArchiveProfile(team)?.last_results || []).filter(row => row.sport === "football")
-    .map(row => ({ ...row, team: row.team || team, event_id: row.event_id || row.match_id, dataset: "confirmed_archive" }));
+  const archiveProfile = getArchiveProfile(team);
+  const studied = (archiveProfile?.last_results || archiveProfile?.last_matches || [])
+    .map(row => ({
+      ...row,
+      sport: row.sport || archiveProfile?.sport || archiveProfile?.sports?.[0] || "unknown",
+      goals_for: row.goals_for ?? row.score_for,
+      goals_against: row.goals_against ?? row.score_against,
+      result: row.result || row.outcome,
+      team: row.team || team,
+      event_id: row.event_id || row.match_id,
+      dataset: "confirmed_archive"
+    }))
+    .filter(row => row.sport === "football");
   const combined = [...(section?.results || []), ...archived, ...studied];
   const unique = new Map();
   for (const row of combined) {
