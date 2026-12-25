@@ -535,6 +535,84 @@
       "data_license": "CC-BY-NC-SA-4.0",
       "condition": "Free API use is non-commercial only. Public data must be attributed and derived datasets shared under the same licence. Commercial use requires prior contact/licence. Do not use database dumps as current live schedule.",
       "admission": "Candidate for historical F1 results and race calendar only if Expert Coupon remains non-commercial; test endpoints and preserve attribution/share-alike before activation."
+    },
+    {
+      "id": "football-data-org-free-api",
+      "name": "football-data.org Free API",
+      "domain": "football-data.org",
+      "url": "https://www.football-data.org/",
+      "api": "https://api.football-data.org/v4",
+      "documentation": "https://www.football-data.org/documentation/api",
+      "role": [
+        "fixtures",
+        "delayed_scores",
+        "results",
+        "league_tables",
+        "competition_metadata"
+      ],
+      "sports": [
+        "football"
+      ],
+      "status": "candidate_free_key_publication_review",
+      "mode": "scheduled_collector_pending_validation",
+      "api_key_required": true,
+      "secret_name": "FOOTBALL_DATA_API_KEY",
+      "free_tier": {
+        "price": 0,
+        "competitions": 12,
+        "requests_per_minute": 10,
+        "live_scores": false,
+        "delayed_scores": true,
+        "delayed_schedules": true
+      },
+      "request_policy": "Use a small cached number of requests; no retries after HTTP 429 or provider errors.",
+      "publication_review": "Free plan is documented for 12 competitions with fixtures, delayed scores/schedules and tables. Confirm that the intended public-site display and caching comply with the provider's current terms before ingestion.",
+      "admission": "Candidate only. Add a free API key, test one endpoint and verify competition coverage and public reuse terms before activation. Never request paid endpoints."
+    },
+    {
+      "id": "balldontlie-free-basic-api",
+      "name": "BALLDONTLIE Free API",
+      "domain": "balldontlie.io",
+      "url": "https://www.balldontlie.io/",
+      "api": "https://api.balldontlie.io",
+      "documentation": "https://docs.balldontlie.io/",
+      "account_documentation": "https://www.balldontlie.io/account/",
+      "role": [
+        "fixtures",
+        "games",
+        "basic_results",
+        "team_metadata",
+        "player_metadata"
+      ],
+      "sports": [
+        "basketball",
+        "american_football",
+        "baseball",
+        "football"
+      ],
+      "competitions": [
+        "NBA",
+        "NFL",
+        "MLB",
+        "EPL"
+      ],
+      "status": "candidate_free_key_endpoint_and_terms_review",
+      "mode": "scheduled_collector_pending_validation",
+      "api_key_required": true,
+      "secret_name": "BALLDONTLIE_API_KEY",
+      "free_tier": {
+        "price": 0,
+        "requests_per_minute": 5,
+        "available_basic_endpoints": [
+          "teams",
+          "players",
+          "games"
+        ],
+        "advanced_game_statistics": false
+      },
+      "request_policy": "Cache responses; stay below 5 requests per minute; stop on HTTP 401/403/429 and do not retry quota errors.",
+      "publication_review": "Free account documentation lists basic teams, players and games for NBA, NFL, MLB and EPL. Advanced game/player statistics and many analytical endpoints are paid. Confirm public redistribution/display terms before publishing.",
+      "admission": "Candidate only. Validate one free games endpoint per selected league and public reuse terms before activation. Exclude all odds and paid endpoints."
     }
   ],
   "policies": {
