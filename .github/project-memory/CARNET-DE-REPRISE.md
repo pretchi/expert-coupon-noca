@@ -287,3 +287,14 @@ Vérification du code réel et corrections apportées :
 - L'étape d'audit écrit `data/archive-study.json` et `data/archive-intelligence.json`. Ce dernier est consommé par `scripts/build-knowledge-base.mjs`, puis la mémoire est disponible pour les agents et les analyses.
 - Le simulateur lit également `data/archive-research.json` et signale l'âge de la recherche historique ; les données anciennes ne doivent pas être utilisées lorsque la mémoire a dépassé la fenêtre de fraîcheur.
 - Le coordinateur central référence maintenant les deux scripts réellement exécutés.
+
+
+### Session — 25 décembre 2026 — Banque de données et Archives internes
+
+- **Décision propriétaire :** Banque de données et Archives ne sont pas des rubriques publiques de consultation. Elles constituent la mémoire interne des agents et du simulateur.
+- **Publication Pages :** `.github/workflows/pages.yml` assemble désormais un dossier `_site` avec seulement les six pages publiques (Accueil, À venir, En direct, Analyses, Pilotage, IA locale) et les quatre JSON nécessaires à leur fonctionnement. Les pages `database.html` et `archive.html` ainsi que les gros fichiers d'historique ne sont pas copiés dans l'artefact.
+- **Étude historique existante :** `scripts/study-archive.mjs` prépare `data/archive-research.json` ; `scripts/archive-study-agent.mjs` produit le rapport d'audit `data/archive-study.json` et l'index réutilisable `data/archive-intelligence.json`. Le workflow exécute l'étude après l'archivage, puis construit la banque de connaissances et lance le simulateur.
+- **Réutilisation par le simulateur :** `scripts/simulate-matches.mjs` lit les profils historiques récents avec fraîcheur limitée, URL source et date de vérification ; il filtre les résultats pour n'utiliser que ceux antérieurs au coup d'envoi. Les confrontations historiques restent un élément contextuel distinct des variables de probabilité si le modèle le prévoit.
+- **Contrôle effectué :** compilation syntaxique réussie des scripts Node concernés ; 7 blocs JavaScript des six pages publiques compilés sans erreur ; contrôle des liens de navigation sans lien vers les modules internes ; vérification de la construction sélective de l'artefact Pages.
+- **Limite importante :** dépôt GitHub toujours public. Les fichiers exclus de GitHub Pages restent accessibles depuis le dépôt public. Ne pas appeler cela « privé » ; un dépôt ou stockage privé authentifié est nécessaire pour une confidentialité réelle.
+- **À vérifier après le prochain workflow :** exécution complète de l'étude des archives, génération des trois rapports, statut vert de GitHub Actions et déploiement Pages réussi. Le test visuel Android reste à effectuer.
