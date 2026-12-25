@@ -320,6 +320,14 @@ const sourceVerificationMissing = sourceVerificationRows.filter(item => item.sta
 addMessage("verification-agent", "central-coordinator", "cross_check", null,
   `Audit déterministe de provenance : ${sourceVerificationMulti} rencontres disposent d'au moins deux fournisseurs indépendants; ${sourceVerificationSingle} restent mono-source et ${sourceVerificationMissing} ont une provenance insuffisante. Contrôle limité aux URL, identifiants, dates et domaines; aucun contenu, blessure ou onze de départ n'est présumé vérifié.`);
 
+const teamNewsRows = teamNewsReportFresh && Array.isArray(teamNewsVerification.entries) ? teamNewsVerification.entries : [];
+const teamNewsChecked = teamNewsRows.filter(item => item.status === "checked").length;
+const teamNewsPending = teamNewsRows.filter(item => item.status === "pending").length;
+const teamNewsReview = teamNewsRows.filter(item => item.status === "review_required" || item.status === "http_error" || item.status === "network_error").length;
+const teamNewsQuotaBlocked = Boolean(teamNewsVerification.quota_blocked);
+addMessage("team-news-verifier", "central-coordinator", "team_news_check", null,
+  `Contrôle des résumés ESPN : ${teamNewsChecked} rencontres vérifiées, ${teamNewsPending} en attente du prochain cycle limité, ${teamNewsReview} sans référence ou avec erreur${teamNewsQuotaBlocked ? "; appels suspendus après HTTP 429" : ""}. Les champs absents restent inconnus et ne sont pas interprétés comme une absence de blessure ou de composition.`);
+
 const sportSummaries = Object.fromEntries(sports.map(sport => {
   const own = reports.filter(report => report.sport === sport);
   return [sport, {
