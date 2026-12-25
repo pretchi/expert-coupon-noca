@@ -14,8 +14,8 @@ permissions:
   contents: write
 
 concurrency:
-  group: expert-coupon-team-badge-catalogue
-  cancel-in-progress: true
+  group: expert-coupon-data-writers
+  cancel-in-progress: false
 
 jobs:
   collect:
@@ -26,7 +26,7 @@ jobs:
         uses: actions/checkout@v4
         with:
           ref: main
-          fetch-depth: 1
+          fetch-depth: 0
       - name: Set up Node.js
         uses: actions/setup-node@v4
         with:
@@ -44,5 +44,27 @@ jobs:
             echo "Badge catalogue unchanged."
           else
             git commit -m "Refresh official team badge catalogue"
-            git push origin HEAD:main
+            for attempt in 1 2 3 4 5 6 7 8; do
+              git fetch origin main
+              if ! git rebase origin/main; then
+                conflicts="$(git diff --name-only --diff-filter=U)"
+                if [ "$conflicts" = "data/team-badges.json" ]; then
+                  git checkout --theirs -- data/team-badges.json
+                  git add data/team-badges.json
+                  GIT_EDITOR=true git rebase --continue
+                else
+                  git rebase --abort
+                  echo "Unexpected rebase conflict: $conflicts"
+                  exit 1
+                fi
+              fi
+              if git push origin HEAD:main; then
+                echo "Official team badge catalogue published."
+                exit 0
+              fi
+              echo "Push race on attempt $attempt; retrying."
+              sleep 2
+            done
+            echo "Could not publish team badge catalogue after 8 attempts."
+            exit 1
           fi
