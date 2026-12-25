@@ -17,7 +17,12 @@ function archiveKey(match) {
 }
 
 for (const original of active) {
-  const kickoff = Date.parse(original.date);
+  const kickoff = Date.parse(original.date || "");
+  // Ne jamais archiver une fiche sans date fiable ni la date sentinelle Unix 1970.
+  if (!Number.isFinite(kickoff) || kickoff <= 0 || String(original.date || "").startsWith("1970-01-01")) {
+    keep.push(original);
+    continue;
+  }
   const staleLive = original.status === "live" && Number.isFinite(kickoff)
     && now.getTime() - kickoff > staleLiveThreshold;
   const match = staleLive
