@@ -160,3 +160,18 @@ Si une information manque, inspecte le dépôt avant de poser une question. Si u
 Le propriétaire travaille principalement depuis son téléphone Android. Privilégie les modifications directes et ciblées sur GitHub, les étapes courtes et les consignes copiables. Ne lui demande pas d'utiliser un PC.
 
 **But final :** à n'importe quelle reprise, savoir ce qui est déjà fait, ce qui ne l'est pas, ce qui a été testé, où la dernière session s'est arrêtée et quelle est la prochaine action concrète.
+
+
+### Session — 2026-12-25 — Correction du retour involontaire en haut de page
+- **Objectif :** empêcher le site de ramener l'utilisateur vers l'accueil pendant la consultation et le défilement des rubriques.
+- **Point de départ :** le propriétaire signale que la navigation revient encore à Accueil.
+- **Fichiers lus :** `index.html`, `calendar.html`, `database.html`, `status.html`, `local-ai.html`, `archive.html`.
+- **Fichier modifié :** `index.html`.
+- **Diagnostic :** l'accueil reconstruisait intégralement les listes et la zone d'analyses toutes les 60 secondes avec `render()`. Cette reconstruction automatique pouvait déplacer la position de défilement pendant la consultation.
+- **Changement effectué :** suppression de cette reconstruction automatique périodique. L'actualisation des rencontres reste disponible avec le bouton « Actualiser » ; les mises à jour de simulation continuent de mettre à jour la zone d'analyses lorsqu'elles sont chargées.
+- **Tests réellement exécutés :** inspection des liens de navigation des six pages et vérification du code modifié sur GitHub. Aucun test réel sur navigateur mobile n'a encore été exécuté.
+- **Résultat observé :** commit créé sur `main` : `c11e17068633fef66601816ded1e3e9434e8b939`.
+- **Problèmes restants :** validation nécessaire sur le téléphone après le déploiement GitHub Pages. Si le saut persiste, relever la rubrique exacte et le geste qui le déclenche pour isoler un éventuel second problème.
+- **Décisions confirmées par le propriétaire :** conserver les rubriques existantes et corriger la navigation sans refonte globale.
+- **Prochaine action exacte :** ouvrir le site sur téléphone, parcourir Accueil, Calendrier, Analyses, Banque de données et Pilotage pendant plus d'une minute ; vérifier que le défilement reste dans la rubrique consultée.
+- **Commit GitHub :** `c11e17068633fef66601816ded1e3e9434e8b939`.
