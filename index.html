@@ -306,6 +306,10 @@ body:before{
 .analysis-squares{display:grid!important;grid-template-columns:repeat(auto-fill,minmax(170px,1fr))!important;gap:10px!important}
 .analysis-squares .analysis-tile{aspect-ratio:1/1!important;min-height:0!important;height:auto!important}
 @media(max-width:520px){.analysis-squares{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:8px!important}.analysis-squares .analysis-tile{padding:9px!important;gap:5px!important}.analysis-squares .analysis-tile-teams strong{font-size:clamp(11px,3vw,14px)!important}.analysis-squares .analysis-tile-signal{font-size:9px!important}}
+
+/* Team crests from verified ESPN team metadata; match cards only. */
+.teamhead{gap:8px}.team-crest{width:34px;height:34px;flex:none;object-fit:contain;filter:drop-shadow(0 2px 5px #0007)}
+@media(max-width:420px){.team-crest{width:29px;height:29px}}
 </style><style id="mobile-only-optimization">
 /* Expert Coupon — interface pensée d'abord pour téléphone */
 *{box-sizing:border-box}
@@ -679,7 +683,8 @@ function competitionInfo(m){
  const found=rules.find(([re])=>re.test(c));
  return found?{country:found[1],flag:found[2]}:{country:'',flag:''};
 }
-function teamMarkup(name,country,flag,align){return '<div class="team '+align+'"><span class="teamhead">'+(flag?'<span class="flag" role="img" aria-label="'+esc(country||'Pays non confirmé')+'" title="'+esc(country||'Pays non confirmé')+'">'+esc(flag)+'</span>':'<span class="flag flag-missing" aria-hidden="true">🌐</span>')+'<span class="teamname">'+esc(name)+'</span></span>'+(country?'<small class="teamcountry">'+esc(country)+'</small>':'<small class="teamcountry">Pays à confirmer</small>')+'</div>';}
+function teamCrestMarkup(url,name){try{const parsed=new URL(String(url||''));if(parsed.protocol!=='https:'||!parsed.hostname.endsWith('espncdn.com'))return '';return '<img class="team-crest" src="'+esc(parsed.href)+'" alt="" aria-label="Blason '+esc(name)+'" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.remove()">';}catch{return '';}}
+function teamMarkup(name,country,flag,align,logo){return '<div class="team '+align+'"><span class="teamhead">'+teamCrestMarkup(logo,name)+(flag?'<span class="flag" role="img" aria-label="'+esc(country||'Pays non confirmé')+'" title="'+esc(country||'Pays non confirmé')+'">'+esc(flag)+'</span>':'<span class="flag flag-missing" aria-hidden="true">🌐</span>')+'<span class="teamname">'+esc(name)+'</span></span>'+(country?'<small class="teamcountry">'+esc(country)+'</small>':'<small class="teamcountry">Pays à confirmer</small>')+'</div>';}
 function competitionMarkup(m){
  const info=competitionInfo(m);
  return '<span class="competition">'+(info.flag?'<span class="competition-flag" title="'+esc(info.country)+'">'+info.flag+'</span>':'')+'<span class="competition-name">'+esc(m.competition||m.sport)+'</span></span>';
@@ -731,7 +736,7 @@ function sourceConfirmationMarkup(m){
  const label=count>=2?count+' sources distinctes':count===1?'1 source · à recouper':'Source non confirmée';
  return '<div class="matchmeta"><span>'+esc(label)+'</span></div>';
 }
-function matchCard(m,i){return '<article class="match compact-match '+(priorityScore(m)>=4?'priority':'')+'" data-compact-match="'+i+'" tabindex="0" role="button" aria-label="Ouvrir les détails de '+esc(m.home)+' contre '+esc(m.away)+'"><div class="matchtop"><div class="compact-competition">'+competitionMarkup(m)+'</div><span class="compact-status '+esc(m.status||'unknown')+'">'+esc(({upcoming:'À venir',live:'En direct',finished:'Terminée'})[m.status]||'Statut inconnu')+'</span></div><div class="teams">'+teamMarkup(m.home,m.home_country,m.home_flag,'home')+'<div class="vs">VS</div>'+teamMarkup(m.away,m.away_country,m.away_flag,'away')+'</div>'+sourceConfirmationMarkup(m)+'<div class="compact-footer"><span class="compact-date">'+esc(matchDateFormatter.format(new Date(m.date)))+' · '+esc(timeLabel(m.date))+'</span><button type="button" class="details" data-detail="'+i+'">Détails du match <span aria-hidden="true">↗</span></button></div></article>';}
+function matchCard(m,i){return '<article class="match compact-match '+(priorityScore(m)>=4?'priority':'')+'" data-compact-match="'+i+'" tabindex="0" role="button" aria-label="Ouvrir les détails de '+esc(m.home)+' contre '+esc(m.away)+'"><div class="matchtop"><div class="compact-competition">'+competitionMarkup(m)+'</div><span class="compact-status '+esc(m.status||'unknown')+'">'+esc(({upcoming:'À venir',live:'En direct',finished:'Terminée'})[m.status]||'Statut inconnu')+'</span></div><div class="teams">'+teamMarkup(m.home,m.home_country,m.home_flag,'home',m.home_logo)+'<div class="vs">VS</div>'+teamMarkup(m.away,m.away_country,m.away_flag,'away',m.away_logo)+'</div>'+sourceConfirmationMarkup(m)+'<div class="compact-footer"><span class="compact-date">'+esc(matchDateFormatter.format(new Date(m.date)))+' · '+esc(timeLabel(m.date))+'</span><button type="button" class="details" data-detail="'+i+'">Détails du match <span aria-hidden="true">↗</span></button></div></article>';}
 
 function footballEvidenceMarkup(m){
  const h=m?.statistics?.home||{},a=m?.statistics?.away||{},h2h=m?.head_to_head||{};
