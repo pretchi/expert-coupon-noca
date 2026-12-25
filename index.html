@@ -1019,7 +1019,7 @@ function renderEventStatistics(m){
  const sides={home:[m.home,'home','home_team','local'],away:[m.away,'away','away_team','visitor']};
  const norm=v=>String(v||'').toLowerCase().normalize('NFKD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]+/g,' ').trim();
  const apiRows=roots.flatMap(root=>Array.isArray(root)?root:[]).concat(recentEventRows);
- const apiAliases={shots:['Total Shots','Shots','totalShots'],shots_on_target:['Shots on Goal','Shots on Target','shotsOnTarget'],shots_off_target:['Shots off Goal','Shots off Target','shotsOffTarget'],corners:['Corner Kicks','Corners','cornerKicks','wonCorners'],yellow_cards:['Yellow Cards','yellowCards'],red_cards:['Red Cards','redCards'],fouls:['Fouls','foulsCommitted'],offsides:['Offsides','offsides'],saves:['Goalkeeper Saves','Saves','saves'],throw_ins:['Throw-ins','Throw Ins','throwIns'],free_kicks:['Free Kicks','freeKicks'],penalties:['Penalties','penalties','penaltyKickShots'],penalty_goals:['Penalty Goals','penaltyKickGoals'],substitutions:['Substitutions','substitutions'],blocked_shots:['Blocked Shots','blockedShots'],possession:['Ball Possession','Possession','possessionPct'],completed_passes:['Completed Passes','completedPasses','accuratePasses'],total_passes:['Total Passes','totalPasses','Passes'],pass_accuracy:['Pass Completion','Pass Completion %','passingAccuracy','passPct'],tackles:['Total Tackles','Tackles','totalTackles'],effective_tackles:['Effective Tackles','effectiveTackles'],tackle_accuracy:['Tackle %','tacklePct'],interceptions:['Interceptions','interceptions'],clearances:['Clearances','Total Clearances','totalClearance','effectiveClearance'],crosses:['Crosses','Total Crosses','totalCrosses'],accurate_crosses:['Accurate Crosses','accurateCrosses'],long_balls:['Long Balls','Total Long Balls','totalLongBalls'],accurate_long_balls:['Accurate Long Balls','accurateLongBalls'],long_ball_accuracy:['Long Ball %','longballPct'],shot_accuracy:['On Target %','shotPct'],total_rebounds:['Total Rebounds','totalRebounds'],offensive_rebounds:['Offensive Rebounds','offensiveRebounds'],defensive_rebounds:['Defensive Rebounds','defensiveRebounds'],assists:['Assists','assists'],steals:['Steals','steals'],blocks:['Blocks','blocks'],turnovers:['Turnovers','turnovers','totalTurnovers'],three_point_field_goal_pct:['3 Point Field Goal Percentage','threePointFieldGoalPct'],free_throw_pct:['Free Throw Percentage','freeThrowPct'],field_goal_pct:['Field Goal Percentage','fieldGoalPct'],points_in_paint:['Points in Paint','pointsInPaint'],fast_break_points:['Fast Break Points','fastBreakPoints'],turnover_points:['Turnover Points','turnoverPoints'],technical_fouls:['Technical Fouls','technicalFouls','totalTechnicalFouls'],largest_lead:['Largest Lead','largestLead'],lead_changes:['Lead Changes','leadChanges'],long_balls:['Total Long Balls','totalLongBalls'],penalty_goals:['Penalty Kick Goals','penaltyKickGoals']};
+ const apiAliases={shots:['Total Shots','Shots','totalShots'],shots_on_target:['Shots on Goal','Shots on Target','shotsOnTarget'],shots_off_target:['Shots off Goal','Shots off Target','shotsOffTarget'],corners:['Corner Kicks','Corners','cornerKicks','wonCorners'],yellow_cards:['Yellow Cards','yellowCards'],red_cards:['Red Cards','redCards'],fouls:['Fouls','foulsCommitted'],offsides:['Offsides','offsides'],saves:['Goalkeeper Saves','Saves','saves'],throw_ins:['Throw-ins','Throw Ins','throwIns'],free_kicks:['Free Kicks','freeKicks'],penalties:['Penalties','penalties','penaltyKickShots'],penalty_goals:['Penalty Goals','penaltyKickGoals'],substitutions:['Substitutions','substitutions'],blocked_shots:['Blocked Shots','blockedShots'],possession:['Ball Possession','Possession','possessionPct'],completed_passes:['Completed Passes','completedPasses','accuratePasses'],total_passes:['Total Passes','totalPasses','Passes'],pass_accuracy:['Pass Completion','Pass Completion %','passingAccuracy','passPct'],tackles:['Total Tackles','Tackles','totalTackles'],effective_tackles:['Effective Tackles','effectiveTackles'],tackle_accuracy:['Tackle %','tacklePct'],interceptions:['Interceptions','interceptions'],clearances:['Clearances','Total Clearances','totalClearance','effectiveClearance'],crosses:['Crosses','Total Crosses','totalCrosses'],accurate_crosses:['Accurate Crosses','accurateCrosses'],long_balls:['Long Balls','Total Long Balls','totalLongBalls'],accurate_long_balls:['Accurate Long Balls','accurateLongBalls'],long_ball_accuracy:['Long Ball %','longballPct'],shot_accuracy:['On Target %','shotPct'],total_rebounds:['Total Rebounds','totalRebounds'],offensive_rebounds:['Offensive Rebounds','offensiveRebounds'],defensive_rebounds:['Defensive Rebounds','defensiveRebounds'],assists:['Assists','assists'],steals:['Steals','steals'],blocks:['Blocks','blocks'],turnovers:['Turnovers','turnovers','totalTurnovers'],three_point_field_goal_pct:['3 Point Field Goal Percentage','threePointFieldGoalPct'],free_throw_pct:['Free Throw Percentage','freeThrowPct'],field_goal_pct:['Field Goal Percentage','fieldGoalPct'],points_in_paint:['Points in Paint','pointsInPaint'],fast_break_points:['Fast Break Points','fastBreakPoints'],turnover_points:['Turnover Points','turnoverPoints'],technical_fouls:['Technical Fouls','technicalFouls','totalTechnicalFouls'],largest_lead:['Largest Lead','largestLead'],lead_changes:['Lead Changes','leadChanges'],long_balls:['Total Long Balls','totalLongBalls'],penalty_goals:['Penalty Kick Goals','penaltyKickGoals'],first_half_goals:['First Half Goals','firstHalfGoals'],second_half_goals:['Second Half Goals','secondHalfGoals'],field_goals_made_attempted:['Field Goals Made-Field Goals Attempted','fieldGoalsMade-fieldGoalsAttempted'],three_point_field_goals_made_attempted:['Three Point Field Goals Made-Three Point Field Goals Attempted','threePointFieldGoalsMade-threePointFieldGoalsAttempted'],free_throws_made_attempted:['Free Throws Made-Free Throws Attempted','freeThrowsMade-freeThrowsAttempted']};
  const apiSamples={home:{},away:{}};
  const apiValue=(side,key)=>{
   const team=norm(sides[side][0]),values=[];
@@ -1035,7 +1035,25 @@ function renderEventStatistics(m){
    }
   }
   apiSamples[side][key]=values.length;
-  return values.length?Number((values.reduce((sum,value)=>sum+value,0)/values.length).toFixed(1)):null;
+  if(!values.length)return null;
+  const average=values.reduce((sum,value)=>sum+value,0)/values.length;
+  const percentageKeys=['pass_accuracy','shot_accuracy','cross_accuracy','tackle_accuracy','long_ball_accuracy'];
+  return Number((percentageKeys.includes(key)&&average>0&&average<=1?average*100:average).toFixed(1));
+ };
+ const apiTextValue=(side,key)=>{
+  const team=norm(sides[side][0]);
+  for(const row of apiRows){
+   const rowTeam=norm(row?.team?.name||row?.team_name||row?.name);
+   if(!rowTeam||!(rowTeam===team||rowTeam.includes(team)||team.includes(rowTeam)))continue;
+   for(const stat of Array.isArray(row.statistics)?row.statistics:[]){
+    const type=norm(stat?.type||stat?.name||stat?.label);
+    if((apiAliases[key]||[]).some(alias=>type===norm(alias)||type.includes(norm(alias)))){
+     const raw=stat.display_value??stat.displayValue??stat.value;
+     if(raw!==null&&raw!==undefined&&raw!=="")return String(raw);
+    }
+   }
+  }
+  return null;
  };
  const number=(v)=>v!==null&&v!==undefined&&v!==''&&Number.isFinite(Number(String(v).replace('%','')))?Number(String(v).replace('%','')):null;
  const read=(obj,keys)=>{
@@ -1078,13 +1096,17 @@ function renderEventStatistics(m){
   ['Interceptions football',['interceptions'],'interceptions'],['Dégagements',['clearances'],'clearances'],
   ['Centres',['crosses'],'crosses'],['Longs ballons',['long_balls'],'long_balls'],['Buts sur penalty',['penalty_goals'],'penalty_goals'],
   ['Fautes techniques',['technical_fouls'],'technical_fouls'],['Points après pertes de balle',['turnover_points'],'turnover_points'],
-  ['Plus grand avantage au score',['largest_lead'],'largest_lead'],['Changements de leader',['lead_changes'],'lead_changes']
+  ['Plus grand avantage au score',['largest_lead'],'largest_lead'],['Changements de leader',['lead_changes'],'lead_changes'],
+  ['Tirs réussis / tentés (dernier match)',['field_goals_made_attempted'],'field_goals_made_attempted','text'],
+  ['3 points réussis / tentés (dernier match)',['three_point_field_goals_made_attempted'],'three_point_field_goals_made_attempted','text'],
+  ['Lancers francs réussis / tentés (dernier match)',['free_throws_made_attempted'],'free_throws_made_attempted','text']
  ];
- const cards=metrics.map(([label,keys,apiKey])=>{
-  const h=pick('home',keys,apiKey),a=pick('away',keys,apiKey),suffix=label==='Possession'?'%':'';
+ const cards=metrics.map(([label,keys,apiKey,format])=>{
+  const value=(side)=>format==='text'?apiTextValue(side,apiKey):pick(side,keys,apiKey);
+  const h=value('home'),a=value('away'),suffix=label==='Possession'||label.includes('(%)')?'%':'';
   if(h===null&&a===null)return '';
   const sampleNote=apiKey&&(apiSamples.home[apiKey]||apiSamples.away[apiKey])?' · Échantillon : '+(apiSamples.home[apiKey]||0)+' / '+(apiSamples.away[apiKey]||0)+' match(s)':'';
-  return '<div class="analysis-evidence-item"><strong>'+esc(label)+'</strong><small>'+esc(m.home)+': '+(h===null?'—':h+suffix)+' · '+esc(m.away)+': '+(a===null?'—':a+suffix)+sampleNote+'</small></div>';
+  return '<div class="analysis-evidence-item"><strong>'+esc(label)+'</strong><small>'+esc(m.home)+': '+(h===null?'—':esc(h)+suffix)+' · '+esc(m.away)+': '+(a===null?'—':esc(a)+suffix)+sampleNote+'</small></div>';
  }).filter(Boolean).join('');
  const playerSource=m.player_statistics||m.players||m.lineups||m.player_events||
   recentSections.flatMap(section=>(section.results||[]).flatMap(row=>row.event_statistics?.player_statistics||[]));
