@@ -211,6 +211,41 @@
       "api_key_required": false,
       "data_license": "CC0-1.0 / Public Domain",
       "publication_review": "CC0-1.0 date-level cross-check only. Enrich existing football fixtures by team pair and date; never create new active fixtures or infer kickoff times. Current-season data refreshes daily but upstream source updates may lag."
+    },
+    {
+      "id": "football-data-org-free-fixtures",
+      "name": "football-data.org Free API",
+      "domain": "football-data.org",
+      "role": [
+        "fixtures",
+        "delayed_results",
+        "league_tables",
+        "competition_metadata"
+      ],
+      "sports": [
+        "football"
+      ],
+      "status": "waiting_for_free_api_key",
+      "mode": "guarded_daily_free_tier",
+      "api_key_required": true,
+      "api_key_secret": "FOOTBALL_DATA_API_KEY",
+      "free_tier": {
+        "price": 0,
+        "competitions": 12,
+        "requests_per_minute": 10,
+        "includes": [
+          "fixtures",
+          "delayed_scores",
+          "results",
+          "league_tables"
+        ]
+      },
+      "attribution": {
+        "required": true,
+        "text": "Football data provided by the Football-Data.org API",
+        "url": "https://www.football-data.org/"
+      },
+      "publication_review": "Free-tier fixtures and delayed scores only. One request/day; no paid endpoints, odds or retries after auth/quota errors. Use only while subscription is active and keep API key in GitHub Secrets."
     }
   ],
   "candidate_sources": [
@@ -316,8 +351,8 @@
       "sports": [
         "football"
       ],
-      "status": "candidate_free_key_publication_review",
-      "mode": "scheduled_collector_pending_validation",
+      "status": "integrated_waiting_for_free_api_key",
+      "mode": "guarded_daily_free_tier",
       "api_key_required": true,
       "secret_name": "FOOTBALL_DATA_API_KEY",
       "free_tier": {
@@ -336,7 +371,9 @@
       "admission": "Candidate only: configure a free key, test one permitted competition endpoint, verify attribution/reuse terms and deduplication before activation.",
       "api_key_secret": "FOOTBALL_DATA_KEY",
       "priority_order": 1,
-      "integration_order": 5
+      "integration_order": 5,
+      "last_validation": "2026-12-25",
+      "validation_note": "Free plan is €0, 12 competitions, fixtures and delayed scores, 10 calls/min. API terms require visible attribution and keep key private. Connector is coded but makes zero calls until FOOTBALL_DATA_API_KEY is configured; one request/day, no retries on 401/403/429."
     },
     {
       "id": "api-sports-basketball-free",
@@ -1610,7 +1647,7 @@
       ]
     }
   ],
-  "updated_at": "2026-12-25T21:42:21.785Z",
+  "updated_at": "2026-12-25T21:43:38.794Z",
   "discovery_summary": {
     "domains_catalogued": 7,
     "newly_discovered_pending_review": 1,
