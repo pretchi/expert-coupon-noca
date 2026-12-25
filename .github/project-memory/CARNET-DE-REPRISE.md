@@ -662,3 +662,12 @@ Lecture des archives annuelles :
 - La validation a ensuite arrêté le cycle avec : `retrieval index does not match the current archive index`. La cause est un index de récupération plus ancien que l'index d'archives, car l'étape d'audit de récupération n'était pas présente dans la version du workflow utilisée par ce run.
 - Le workflow courant sur `main` contient maintenant l'étape explicite `archive-study-agent` entre la recherche historique et la validation, et conserve les fichiers d'audit. Une nouvelle exécution est en attente ; la simulation de ce cycle n'a donc pas été exécutée après l'échec.
 - Ne pas considérer la nouvelle correspondance des noms comme validée en production tant que le prochain run n'a pas passé le validateur puis régénéré `data/simulation-lab.json`.
+
+
+### Contrôle de workflow et correction de l'ordre d'audit — 25 décembre 2026
+
+- Le déploiement Pages `51830653005` a terminé avec succès. L'étape « Assemble public site without internal archive and database stores » et l'envoi de l'artefact ont réussi.
+- Une exécution de coordination ultérieure (`51830573020`) a échoué à `validate-archive-memory.mjs` avec : `retrieval index does not match the current archive index`. Cette exécution n'avait pas lancé l'étape d'audit `archive-study-agent.mjs` avant la validation ; l'index de récupération n'était donc pas régénéré pour le nouvel index d'archives.
+- Le workflow courant `.github/workflows/agents.yml` inclut explicitement, dans l'ordre : `archive-research-agent.mjs` → `archive-study-agent.mjs` → `build-knowledge-base.mjs` → `validate-archive-memory.mjs` → `simulate-matches.mjs`.
+- Une nouvelle exécution avec cette chaîne corrigée est en attente ; ne pas la déclarer verte avant sa conclusion.
+- La dernière simulation publiée après raccordement reste mesurée à 39 rencontres sur 105 utilisant au moins un historique d'équipe archivé, avec 15 confrontations vérifiées disponibles en contexte.
