@@ -58,6 +58,8 @@ jobs:
           LIVE_TENNIS_API_KEY: ${{ secrets.LIVE_TENNIS_API_KEY }}
           LIVE_TENNIS_FREE_QUOTA_CONFIRMED: ${{ vars.LIVE_TENNIS_FREE_QUOTA_CONFIRMED }}
         run: node scripts/collect-tennis-fallback.mjs
+      - name: Check external sports collector syntax
+        run: node --check scripts/collect-external-sports-data.mjs
       - name: Collect licensed historical and detailed sports datasets
         continue-on-error: true
         run: node scripts/collect-external-sports-data.mjs
