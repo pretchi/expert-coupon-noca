@@ -16,20 +16,23 @@ async function writeJson(file, value) {
   await fs.mkdir("data", { recursive: true });
   await fs.writeFile(file, JSON.stringify(value, null, 2) + "\n");
 }
-const norm = value => String(value || "").normalize("NFKD").replace(/\p{M}/gu, "").toLowerCase().replace(/[^a-z0-9]+/g, " ").trim();
+const norm = value => String(value || "").normalize("NFKD").replace(/\p{M}/gu, "").toLowerCase()
+  .replace(/\b(the|fc|afc|cf|sc|ac|club)\b/g, " ").replace(/[^a-z0-9]+/g, " ").replace(/\s+/g, " ").trim();
 const validTeam = value => Boolean(String(value || "").trim()) && !/^(tbd|tbc|tba|unknown|home team|away team|team [ab])$/i.test(String(value).trim());
 
-async function collectSportingEvents() {
+async function collectSportingEvents(existingFixtures) {
   const cachePath = "data/sporting-events-cache.json";
   const statusPath = "data/sporting-events-status.json";
   let cache = await readJson(cachePath, { generated_at: null, events: [] });
   let status = await readJson(statusPath, { provider: "Sporting Events", requests_made: 0 });
   const slot = Math.floor(now.getTime() / (4 * HOUR));
+  const cacheAge = cache.generated_at ? now.getTime() - Date.parse(cache.generated_at) : Infinity;
+  const cacheFresh = Number.isFinite(cacheAge) && cacheAge >= 0 && cacheAge <= 8 * HOUR;
   if (status.last_attempt_slot !== slot) {
     status = { ...status, last_attempt_slot: slot, last_attempt_at: now.toISOString(), state: "request_started", requests_made: 0 };
     const feeds = [
       ["football", "https://sporting-events.org/data/football.json"],
-      ["basketball", "https://sporting-events.org/data/basketball.json"]
+      ["basketball", "https://sporting-events.org/data/nba.json"]
     ];
     const events = [];
     const errors = [];
@@ -39,42 +42,92 @@ async function collectSportingEvents() {
         const payload = await fetchJson(url);
         if (!Array.isArray(payload.events)) throw new Error("Unexpected events payload");
         for (const event of payload.events) events.push({ ...event, _sport: sport, _feed_url: url, _generated_at: payload.generated || null });
-      } catch (error) { errors.push({ sport, url, error: String(error) }); }
+      } catch (error) { errors.push({ sport, url, error: String(error).slice(0, 240) }); }
     }
     if (events.length) {
       cache = { generated_at: now.toISOString(), events, errors };
       await writeJson(cachePath, cache);
+    } else if (!cacheFresh) {
+      cache = { generated_at: null, events: [], errors };
     }
-    status = { ...status, state: errors.length ? (events.length ? "partial" : "error") : "completed", errors, events_seen: events.length, completed_at: now.toISOString() };
+    status = {
+      ...status,
+      state: errors.length ? (events.length ? "partial" : cacheFresh ? "cached_fallback" : "unavailable") : "completed",
+      errors, events_seen: events.length, completed_at: now.toISOString()
+    };
     await writeJson(statusPath, status);
   }
+  const usableCache = cache.generated_at && cacheFresh || cache.generated_at && now.getTime() - Date.parse(cache.generated_at) <= 8 * HOUR;
   const matches = [];
-  let rejected = 0;
-  for (const event of cache.events || []) {
+  let rejected = 0, footballCrossChecks = 0, nbaAdded = 0, nbaEnriched = 0;
+  const teamKey = value => {
+    const valueNorm = norm(value).replace(/\b(the|fc|afc|cf|sc|ac|club)\b/g, " ").replace(/\s+/g, " ").trim();
+    const aliases = new Map([["la clippers", "los angeles clippers"], ["los angeles clippers", "los angeles clippers"]]);
+    return aliases.get(valueNorm) || valueNorm;
+  };
+  const findExisting = (sport, home, away, kickoff) => {
+    const h = teamKey(home), a = teamKey(away), t = kickoff.getTime();
+    return existingFixtures.find(match => {
+      if (match.sport !== sport || teamKey(match.home) !== h || teamKey(match.away) !== a) return false;
+      const existingTime = Date.parse(match.date || "");
+      return Number.isFinite(existingTime) && Math.abs(existingTime - t) <= 36 * HOUR;
+    }) || null;
+  };
+  if (usableCache) for (const event of cache.events || []) {
     const sport = event._sport;
-    if (!["football", "basketball"].includes(sport)) continue;
+    if (!["football", "basketball"].includes(sport) || event.status !== "scheduled") continue;
     const home = String(event.home_team || "").trim();
     const away = String(event.away_team || "").trim();
     const date = String(event.date_utc || "").slice(0, 10);
     const time = String(event.time_utc || "").slice(0, 5);
     if (!validTeam(home) || !validTeam(away) || !/^\d{4}-\d{2}-\d{2}$/.test(date) || !/^([01]\d|2[0-3]):[0-5]\d$/.test(time)) { rejected++; continue; }
     const kickoff = new Date(date + "T" + time + ":00Z");
-    if (!Number.isFinite(kickoff.getTime()) || kickoff <= now || kickoff.getTime() > now.getTime() + 365 * 24 * HOUR) { rejected++; continue; }
-    const pageUrl = String(event.url || "").startsWith("https://sporting-events.org/") ? event.url : "https://sporting-events.org/data/";
-    const sourceUrl = "https://sporting-events.org/data/";
+    if (!Number.isFinite(kickoff.getTime()) || kickoff <= now || kickoff.getTime() > now.getTime() + 45 * 24 * HOUR) { rejected++; continue; }
+    const sourceUrl = sport === "basketball" ? "https://sporting-events.org/data/nba/" : "https://sporting-events.org/data/";
+    const eventUrl = String(event.url || "").startsWith("https://sporting-events.org/event/") ? event.url : sourceUrl;
     const ext = `sporting-events:${sport}:${event.match ?? norm(home)+"-"+norm(away)}:${date}`;
+    const existing = findExisting(sport, home, away, kickoff);
+    const sourceRecord = {
+      source: "Sporting Events", source_url: sourceUrl, verified_at: cache.generated_at || now.toISOString(),
+      external_id: ext, event_url: eventUrl, license: "Free with attribution"
+    };
+    if (sport === "football") {
+      // The general football feed does not identify the league reliably. It may
+      // corroborate an existing fixture, but it must not create generic "Football" cards.
+      if (!existing) { rejected++; continue; }
+      existing.sources = [...new Set([...(existing.sources || (existing.source ? [existing.source] : [])), "Sporting Events"])];
+      existing.source_urls = [...new Set([...(existing.source_urls || []), sourceUrl, eventUrl])];
+      const records = [...(existing.source_records || []), sourceRecord];
+      existing.source_records = [...new Map(records.map(row => [`${row.source}|${row.external_id}`, row])).values()];
+      existing.sporting_events_event_url = eventUrl;
+      footballCrossChecks++;
+      continue;
+    }
+    if (existing) {
+      existing.sources = [...new Set([...(existing.sources || (existing.source ? [existing.source] : [])), "Sporting Events"])];
+      existing.source_urls = [...new Set([...(existing.source_urls || []), sourceUrl, eventUrl])];
+      const records = [...(existing.source_records || []), sourceRecord];
+      existing.source_records = [...new Map(records.map(row => [`${row.source}|${row.external_id}`, row])).values()];
+      existing.sporting_events_event_url = eventUrl;
+      nbaEnriched++;
+      continue;
+    }
     matches.push({
-      id: ext, sport, home, away, date: kickoff.toISOString(),
-      competition: String(event.league || event.competition_name || (sport === "football" ? "Football" : "Basketball")),
-      status: "upcoming", venue: event.city || null,
-      source: "Sporting Events", source_url: sourceUrl,
-      source_urls: [sourceUrl, pageUrl],
-      source_records: [{ source: "Sporting Events", source_url: sourceUrl, verified_at: cache.generated_at || now.toISOString(), external_id: ext, event_url: pageUrl }],
+      id: ext, sport: "basketball", home, away, date: kickoff.toISOString(), competition: "NBA",
+      status: "upcoming", venue: event.city || null, country: event.country || "United States",
+      source: "Sporting Events", source_url: sourceUrl, source_urls: [sourceUrl, eventUrl],
+      source_records: [sourceRecord], sporting_events_event_url: eventUrl,
       verified_at: cache.generated_at || now.toISOString(),
-      source_data_quality: { kickoff_precision: "minute", status_from_provider: event.status || null, country: event.country || null }
+      source_data_quality: { kickoff_precision: "minute", timezone: "UTC", status_from_provider: event.status, attribution_required: true }
     });
+    nbaAdded++;
   }
-  status = { ...status, accepted_future_fixtures: matches.length, rejected_missing_or_invalid_fields: rejected };
+  status = {
+    ...status, cache_age_hours: Number.isFinite(cacheAge) ? Math.round(cacheAge / HOUR * 10) / 10 : null,
+    cache_used: Boolean(usableCache), accepted_new_nba_fixtures: nbaAdded,
+    football_cross_checks: footballCrossChecks, nba_existing_fixtures_enriched: nbaEnriched,
+    rejected_missing_past_or_out_of_window: rejected
+  };
   await writeJson(statusPath, status);
   return matches;
 }
@@ -184,7 +237,7 @@ async function collectForecastZonePriors() {
       existing = {
         schema_version: 1, generated_at: now.toISOString(),
         policy: "Season-level context only. Never treat aggregate values as match-specific statistics, live form, confirmed lineups, or match predictions. Use match counts and data_to freshness.",
-        source: "Forecast.Zone", source_url: "https://forecast.zone/data",
+        source: "Forecast.Zone", source_url: "https://forecast.zone/data", upstream_dependency: "API-Football",
         attribution: "Data: Forecast.Zone (forecast.zone), CC BY 4.0",
         license: "CC-BY-4.0", methodology_url: "https://forecast.zone/methodology",
         datasets
@@ -198,7 +251,7 @@ async function collectForecastZonePriors() {
 }
 
 export async function collectDiversifiedSources(fixtures) {
-  const sporting = await collectSportingEvents();
+  const sporting = await collectSportingEvents(fixtures);
   const openfootball = await collectOpenFootball(fixtures);
   const forecast = await collectForecastZonePriors();
   console.log("Diversified sources:", JSON.stringify({
