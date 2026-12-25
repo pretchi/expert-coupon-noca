@@ -10,7 +10,7 @@
 
 À chaque nouvelle session, lire ce carnet en premier, puis vérifier le dépôt et les fichiers mentionnés. Ne pas se fier uniquement à la date ou à l'ancien état décrit ici : GitHub et les données les plus récentes font foi.
 
-**Point d'entrée de reprise :** la section « Prochaine action exacte » ci-dessous.
+**Point d'entrée de reprise :** la dernière session datée en fin de carnet, puis la section « Prochaine action exacte » mise à jour ci-dessous.
 
 Ne pas demander à l'utilisateur de répéter les informations déjà présentes dans ce carnet ou dans le cahier des charges.
 
@@ -193,3 +193,29 @@ Le propriétaire travaille principalement depuis son téléphone Android. Privil
 - Commit : `5339cf2dfb1aaeda2be01af9e20d4f8e781889d0`.
 - Validation : changement publié sur `main`; pas de test réel sur le navigateur Android de l'utilisateur.
 - Prochaine étape : vérifier sur téléphone, après rechargement complet, si le retour/saut pendant le défilement vers le haut a disparu. Si non, reproduire précisément le point de départ et la rubrique où le saut se produit avant une nouvelle modification.
+
+
+### Session — 2026-12-25 — Première séparation réelle des rubriques
+
+- **Objectif de la session :** commencer l'implémentation des huit espaces indépendants et éliminer les renvois d'Analyses vers une ancre de l'Accueil.
+- **Point de départ :** le propriétaire demande de commencer le travail ; le problème de navigation persiste et les rubriques étaient encore mélangées.
+- **Fichiers lus :** `index.html`, `calendar.html`, `database.html`, `archive.html`, `status.html`, `local-ai.html`, `data/matches.json`, `data/calendar.json`, `data/simulation-lab.json`, `scripts/calendar-organizer.mjs`, `scripts/validate-site.mjs`, cahier et carnet.
+- **Fichiers créés :** `analysis.html`, `live.html`.
+- **Fichiers modifiés :** `index.html`, `calendar.html`, `database.html`, `archive.html`, `status.html`, `local-ai.html`, `scripts/calendar-organizer.mjs`, `scripts/validate-site.mjs`, cahier et carnet.
+- **Changements effectués :**
+  - navigation commune à huit rubriques sur les huit pages ;
+  - Accueil filtré sur les rencontres `upcoming` des prochaines 24 heures, avec recalcul local chaque minute et sans nouvelle collecte ;
+  - nouvelle page En direct limitée au statut source explicite `live` ;
+  - nouvelle page Analyses construite à partir des simulations publiées et des analyses disponibles, sous forme de cartes compactes ouvrant une fiche ;
+  - À venir filtré côté navigateur et dans le générateur pour conserver uniquement les rencontres futures explicitement `upcoming` ;
+  - validateur étendu aux huit pages.
+- **Tests réellement exécutés :**
+  - compilation syntaxique réussie des huit scripts JavaScript intégrés aux pages ;
+  - compilation syntaxique réussie des deux scripts Node après analyse en mode module ;
+  - vérification des huit liens de navigation sur chacune des huit pages ;
+  - vérification des liens locaux des pages : aucun lien interne vers une page manquante détecté.
+- **Résultat observé :** commits publiés sur `main`, dernier changement fonctionnel connu : `54b1d5b80d0779082acae676f5ee0d0bce4f2fb7` pour le filtre À venir ; les mises à jour de navigation/validation et d'Accueil ont suivi. Une exécution GitHub Actions a été observée en cours, mais son résultat final reste à vérifier.
+- **Problèmes restants :** test visuel réel sur Android non effectué ; vérifier que GitHub Pages a bien publié les pages et que le workflow de déploiement/validation est vert ; enrichir la fiche d'analyse et vérifier le cycle de vie avec les prochaines données.
+- **Décisions confirmées par le propriétaire :** huit rubriques réellement indépendantes ; analyses en carrés ; ne pas inventer les informations ; Accueil limité à 24 heures.
+- **Prochaine action exacte :** vérifier le dernier workflow GitHub Actions et contrôler les pages publiées sur téléphone.
+- **Commit GitHub :** commits multiples sur `main` ; dernier code fonctionnel à contrôler : consulter le dernier SHA de la branche.
