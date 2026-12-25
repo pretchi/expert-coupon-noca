@@ -33,3 +33,15 @@ test("sample summaries: reject impossible sample sizes and percentages", () => {
   assert.equal(isValidSampleSummary({ sample_size: -1, win_rate: 60 }), false);
   assert.equal(isValidSampleSummary({ sample_size: 5, win_rate: 140 }), false);
 });
+
+import { isBasketballResultFromCompetition } from "../scripts/basketball-validation.mjs";
+
+test("basketball history: never mixes ESPN league schedules with colliding team IDs", () => {
+  const nbaRow = { source_url: "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/teams/13/schedule" };
+  const ncaaRow = { source_url: "https://site.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/teams/13/schedule" };
+  assert.equal(isBasketballResultFromCompetition(nbaRow, "NBA"), true);
+  assert.equal(isBasketballResultFromCompetition(ncaaRow, "NBA"), false);
+  assert.equal(isBasketballResultFromCompetition(nbaRow, "NCAA Men's Basketball"), false);
+  assert.equal(isBasketballResultFromCompetition(ncaaRow, "NCAA Men's Basketball"), true);
+  assert.equal(isBasketballResultFromCompetition(nbaRow, "Unknown League"), false);
+});
