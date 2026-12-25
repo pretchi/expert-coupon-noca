@@ -10,8 +10,13 @@ try { archiveIntelligence = JSON.parse(await fs.readFile("data/archive-intellige
 const matches = Array.isArray(input.matches) ? input.matches : [];
 let calendarData = {};
 try { calendarData = JSON.parse(await fs.readFile("data/calendar.json", "utf8")); } catch {}
+// Le calendrier public est volontairement léger et ne transporte pas les dossiers
+// statistiques complets. Réattacher les preuves brutes par identifiant avant
+// d'évaluer les missions, sans modifier l'ordre ni les horaires du calendrier.
+const rawMatchById = new Map(matches.filter(match => match?.id != null).map(match => [String(match.id), match]));
 const canonicalMatches = Array.isArray(calendarData.days)
   ? calendarData.days.flatMap(day => Array.isArray(day.matches) ? day.matches : [])
+    .map(calendarMatch => ({ ...(rawMatchById.get(String(calendarMatch.id)) || {}), ...calendarMatch }))
   : matches;
 const now = new Date();
 const generatedAt = now.toISOString();
