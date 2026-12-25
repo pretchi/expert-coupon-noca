@@ -99,6 +99,7 @@ jobs:
               fi
               while IFS= read -r file; do
                 case "$file" in
+                  data/openligadb-data.json|data/source-observations.json|data/source-registry.json)
                     git checkout --theirs -- "$file"
                     git add "$file"
                     ;;
