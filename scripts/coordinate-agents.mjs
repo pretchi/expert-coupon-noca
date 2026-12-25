@@ -9,6 +9,8 @@ let archiveIntelligence = { generated_at: null, external_team_profiles: {}, exte
 try { archiveIntelligence = JSON.parse(await fs.readFile("data/archive-intelligence.json", "utf8")); } catch {}
 let prioritySourceVerification = { generated_at: null, matches: [] };
 try { prioritySourceVerification = JSON.parse(await fs.readFile("data/priority-source-verification.json", "utf8")); } catch {}
+let teamNewsVerification = { generated_at: null, entries: [], quota_blocked: false };
+try { teamNewsVerification = JSON.parse(await fs.readFile("data/team-news-verification.json", "utf8")); } catch {}
 const matches = Array.isArray(input.matches) ? input.matches : [];
 let calendarData = {};
 try { calendarData = JSON.parse(await fs.readFile("data/calendar.json", "utf8")); } catch {}
@@ -28,6 +30,12 @@ const sourceVerificationFresh = Number.isFinite(sourceVerificationStamp) &&
   now.getTime() >= sourceVerificationStamp - 5 * 60 * 1000;
 const sourceVerificationByMatch = new Map((sourceVerificationFresh && Array.isArray(prioritySourceVerification.matches)
   ? prioritySourceVerification.matches : []).map(item => [String(item.match_id), item]));
+const teamNewsStamp = Date.parse(teamNewsVerification.generated_at || "");
+const teamNewsReportFresh = Number.isFinite(teamNewsStamp) &&
+  now.getTime() - teamNewsStamp <= 8 * 60 * 60 * 1000 &&
+  now.getTime() >= teamNewsStamp - 5 * 60 * 1000;
+const teamNewsByMatch = new Map((teamNewsReportFresh && Array.isArray(teamNewsVerification.entries)
+  ? teamNewsVerification.entries : []).map(item => [String(item.match_id), item]));
 const sports = ["football", "basketball"];
 const promptCatalog = JSON.parse(await fs.readFile("config/agent-prompts.json", "utf8"));
 let simulationLab = { predictions: [], generated_at: null };
@@ -86,7 +94,7 @@ for (const item of priorityQueue) {
     { agent: "form-analyst", task: "compare_recent_form", depends_on: ["collect_team_form"] },
     { agent: "statistics-analyst", task: "build_statistical_comparison", depends_on: ["collect_team_form"] },
     { agent: "independent-simulator", task: "simulate_independent_match_outcomes", depends_on: ["collect_team_form", "build_statistical_comparison"] },
-    { agent: "team-news-verifier", task: "check_team_news_and_lineups", depends_on: ["collect_team_form"] },
+    { agent: "team-news-verifier", task: "check_team_news_and_lineups", depends_on: [] },
     { agent: "verification-agent", task: "verify_sources_and_facts", depends_on: ["compare_recent_form", "build_statistical_comparison", "simulate_independent_match_outcomes"] }
   ];
   for (let stageIndex = 0; stageIndex < stages.length; stageIndex++) {
@@ -100,7 +108,15 @@ for (const item of priorityQueue) {
           ? basketballEvidence || Boolean(match.statistics && match.statistics.home?.sample_size > 0 && match.statistics.away?.sample_size > 0 && match.statistics.source && match.statistics.verified_at)
           : stage.task === "simulate_independent_match_outcomes"
             ? Boolean(simulationFor(match))
-            : stage.task === "verify_sources_and_facts"
+            : stage.task === "check_team_news_and_lineups"
+              ? (() => {
+                  const news = teamNewsByMatch.get(matchId);
+                  const checkedAt = Date.parse(news?.checked_at || "");
+                  return news?.status === "checked" && Number.isFinite(checkedAt) &&
+                    now.getTime() - checkedAt <= 8 * 60 * 60 * 1000 &&
+                    now.getTime() >= checkedAt - 5 * 60 * 1000;
+                })()
+              : stage.task === "verify_sources_and_facts"
               ? sourceVerificationByMatch.get(matchId)?.status === "provenance_multi_source"
               : false;
     const taskId = `deep-${matchId}-${stage.task}`;
@@ -109,8 +125,12 @@ for (const item of priorityQueue) {
     );
     const completed = evidenceReady && dependenciesReady;
     const verificationStatus = sourceVerificationByMatch.get(matchId)?.status || "insufficient_provenance";
-    const requiresDedicatedReview = stage.task === "check_team_news_and_lineups" ||
-      (stage.task === "verify_sources_and_facts" && verificationStatus !== "provenance_multi_source");
+    const teamNewsResult = teamNewsByMatch.get(matchId);
+    const teamNewsHasReference = Boolean(teamNewsResult?.summary_url || teamNewsResult?.event_id);
+    const teamNewsStatus = teamNewsResult?.status || "pending";
+    const requiresDedicatedReview = stage.task === "check_team_news_and_lineups"
+      ? (!teamNewsHasReference || ["review_required", "http_error", "network_error", "quota_blocked"].includes(teamNewsStatus))
+      : stage.task === "verify_sources_and_facts" && verificationStatus !== "provenance_multi_source";
     if (completed) completedTaskIds.add(taskId);
     taskQueue.push({
       task_id: taskId,
@@ -124,27 +144,37 @@ for (const item of priorityQueue) {
       status: completed ? "completed" : requiresDedicatedReview ? "review_required" : "queued",
       blocked_reason: !requiresDedicatedReview ? null
         : stage.task === "check_team_news_and_lineups"
-          ? "Aucun exécuteur dédié ne vérifie actuellement les annonces officielles et compositions pour cette rencontre."
+          ? teamNewsStatus === "quota_blocked"
+            ? "ESPN a répondu HTTP 429; aucun nouvel appel automatique ne sera tenté."
+            : teamNewsHasReference
+              ? "Le résumé ESPN n'a pas pu être vérifié; les actualités et compositions restent inconnues."
+              : "Aucune référence d'événement ESPN exploitable pour vérifier les actualités et compositions."
           : verificationStatus === "single_source_review"
             ? "Une seule source indépendante récente est disponible; un recoupement supplémentaire est nécessaire."
             : "La provenance des sources est absente, invalide ou trop ancienne pour une vérification fiable.",
       evidence_source: completed
         ? (stage.task === "simulate_independent_match_outcomes"
           ? "independent-simulator / historical sports data"
-          : stage.task === "verify_sources_and_facts"
-            ? "priority-source-verification / " + (sourceVerificationByMatch.get(matchId)?.providers || []).join(", ")
-            : (match.statistics?.source || "ESPN"))
+          : stage.task === "check_team_news_and_lineups"
+            ? "ESPN event summary / " + (teamNewsResult?.summary_url || "")
+            : stage.task === "verify_sources_and_facts"
+              ? "priority-source-verification / " + (sourceVerificationByMatch.get(matchId)?.providers || []).join(", ")
+              : (match.statistics?.source || "ESPN"))
         : null,
       completed_at: completed
         ? (stage.task === "simulate_independent_match_outcomes"
           ? (match.sport === "basketball" ? basketballSimulationLab.generated_at : simulationLab.generated_at)
-          : stage.task === "verify_sources_and_facts"
-            ? prioritySourceVerification.generated_at
-            : (match.statistics?.verified_at || generatedAt))
+          : stage.task === "check_team_news_and_lineups"
+            ? teamNewsResult.checked_at
+            : stage.task === "verify_sources_and_facts"
+              ? prioritySourceVerification.generated_at
+              : (match.statistics?.verified_at || generatedAt))
         : null,
-      completion_rule: stage.task === "verify_sources_and_facts"
-        ? "Ne terminer qu'après contrôle des URL, identifiants, horodatages récents et de deux fournisseurs indépendants; cela valide la provenance, pas les compositions."
-        : "Ne passer à completed qu'après collecte d'un résultat et de ses sources datées."
+      completion_rule: stage.task === "check_team_news_and_lineups"
+        ? "Terminer après une réponse HTTP 200 datée du résumé ESPN; les champs absents restent inconnus et ne prouvent pas l'absence de blessure ou de composition."
+        : stage.task === "verify_sources_and_facts"
+          ? "Ne terminer qu'après contrôle des URL, identifiants, horodatages récents et de deux fournisseurs indépendants; cela valide la provenance, pas les compositions."
+          : "Ne passer à completed qu'après collecte d'un résultat et de ses sources datées."
     });
   }
 }
