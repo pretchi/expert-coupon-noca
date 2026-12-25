@@ -58,6 +58,9 @@ jobs:
           LIVE_TENNIS_API_KEY: ${{ secrets.LIVE_TENNIS_API_KEY }}
           LIVE_TENNIS_FREE_QUOTA_CONFIRMED: ${{ vars.LIVE_TENNIS_FREE_QUOTA_CONFIRMED }}
         run: node scripts/collect-tennis-fallback.mjs
+      - name: Collect licensed historical and detailed sports datasets
+        continue-on-error: true
+        run: node scripts/collect-external-sports-data.mjs
       - name: Validate merged sports data
         run: node scripts/validate-data.mjs
       - name: Archive finished fixtures and expire stale live labels
@@ -78,7 +81,7 @@ jobs:
           set -euo pipefail
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add -f data/matches.json data/calendar.json data/source-registry.json data/match-knowledge.json data/source-observations.json data/tennis-source-status.json data/tavily-discovery-status.json data/openligadb-status.json data/thesportsdb-status.json data/archive/
+          git add -f data/matches.json data/calendar.json data/source-registry.json data/match-knowledge.json data/source-observations.json data/tennis-source-status.json data/tavily-discovery-status.json data/openligadb-status.json data/thesportsdb-status.json data/external-sports-knowledge.json data/archive/
           if [ -f data/openligadb-data.json ]; then git add -f data/openligadb-data.json; fi
           if git diff --cached --quiet; then
             echo "Calendar unchanged."
