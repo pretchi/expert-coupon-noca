@@ -550,3 +550,11 @@ L'audit du dépôt a montré que plusieurs anciennes notes mentionnaient des scr
 - Couverture confirmée de cette archive : football uniquement.
 - Confidentialité : les fichiers ne sont pas dans l'artefact Pages ni dans la navigation publique, mais le dépôt GitHub est public ; les fichiers bruts restent consultables sur GitHub.
 - **Prochaine action :** continuer à améliorer les correspondances d'identités équipe/source et élargir la couverture multi-sports avec des scores structurés et vérifiés. Contrôler ensuite le déploiement Pages du commit de données.
+
+### Résultat confirmé — la mémoire d'archives alimente maintenant le simulateur
+
+- Archive intelligence : 3 173 scores finaux confirmés, 408 profils d'équipes, 2 240 confrontations, 3 028 matchs avec événements de but.
+- Simulation du cycle 18:38:14Z : `archive_research_used: true`, source `data/archive-intelligence.json`, 39 rencontres avec au moins un historique d'équipe archivé, 15 confrontations directes vérifiées.
+- 105 simulations générées sur 112 rencontres candidates ; 7 manquent encore d'un échantillon historique suffisant.
+- L'ancien compteur `fixtures_with_archived_history: 0` provenait du cycle précédent et est désormais remplacé par 39 après amélioration du rapprochement des noms d'équipes.
+- Limite restante : l'archive analysée couvre actuellement le football et une seule source principale, OpenLigaDB. Étendre la mémoire aux autres sports et fournisseurs reste le prochain gros chantier.
