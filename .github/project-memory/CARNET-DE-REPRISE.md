@@ -643,3 +643,14 @@ Lecture des archives annuelles :
 - **Limites restantes :** l'archive vérifiée présente dans ce lot est football uniquement et issue d'OpenLigaDB ; enrichir les autres sports et recouper les résultats avec des fournisseurs indépendants. Les tirs, corners, cartons, fautes et marchés joueurs restent indisponibles sans sources événementielles adaptées.
 - **Confidentialité :** les interfaces HTML publiques de Banque de données et Archives sont supprimées. Les fichiers JSON du dépôt public restent accessibles directement sur GitHub ; aucune confidentialité technique n'est garantie par le seul retrait de la navigation.
 - **Prochaine action exacte :** contrôler le prochain cycle complet, confirmer que le simulateur conserve l'utilisation effective des archives (pas seulement `archive_research_used=true`, mais aussi des échantillons d'archives non nuls), puis enrichir progressivement la couverture événementielle et multi-sports sans inventer les champs absents.
+
+
+### Résultat vérifié du cycle d'étude historique — commit `ad4662103a7eacfc3c60f6a6cf12ef655c2b4fff`
+
+- **Étude d'archives :** 3 923 fiches lues ; 3 222 explicitement terminées ; 3 173 résultats confirmés ; 701 passées non confirmées écartées des bilans ; 49 terminées sans score final exploitable ; 408 profils d'équipes ; 2 240 paires de confrontations ; 36 compétitions indexées ; 3 028 rencontres avec événements de buts ; 2 088 avec buteurs nommés.
+- **Audit interne :** `data/archive-study.json` et `data/archive-intelligence.json` ont été générés et committés. `validate-archive-memory.mjs` a terminé avec succès dans le cycle observé.
+- **Simulation :** `data/simulation-lab.json` confirme `archive_research_used: true`, mémoire fraîche `data/archive-intelligence.json`, 3 173 scores historiques confirmés ; 105 simulations produites sur 112 rencontres examinées ; 39 rencontres avec historique d'équipe réutilisé ; 15 avec confrontation directe vérifiée.
+- **Correction des noms d'équipes :** la normalisation canonique des variantes de suffixes/prefixes de clubs a permis de faire passer l'utilisation observée des archives de 0 à 39 rencontres sur le rapport généré après correction.
+- **Publication :** commit de données `ad4662103a7eacfc3c60f6a6cf12ef655c2b4fff` ; déploiement Pages associé terminé avec succès.
+- **Limite du cycle :** un des runs de coordination a échoué à sa dernière étape de push après plusieurs courses concurrentes, alors que les données issues du cycle ont été committées par un cycle concurrent. Le workflow a été renforcé avec dix tentatives et une pause ; surveiller le prochain run pour confirmer la stabilité de la publication des données.
+- **Prochaine action :** vérifier le run le plus récent après les commits du 25 décembre ; conserver les compteurs 3 173 / 39 comme référence seulement jusqu'au prochain cycle. Continuer ensuite à enrichir les sports autres que football et à intégrer les événements détaillés uniquement lorsqu'ils sont sourcés.
