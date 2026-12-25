@@ -825,6 +825,7 @@ function detail(m,inlineCard=null){
  }
  $('marketChoice').innerHTML='<div class="market featured"><span class="market-kicker">MARCHÉ À PRIVILÉGIER POUR L’ANALYSE</span><strong>'+esc(preferred[0])+'</strong><small>'+esc(preferred[1])+'</small><p class="hint" style="margin:7px 0 0">'+esc(preferred[2])+'</p><p style="margin:9px 0 0;color:var(--amber);font-size:12px"><strong>'+(evidenceReady?'À confirmer avec les statistiques disponibles.':'Aucune statistique de forme dans cette fiche : ne pas transformer ce marché en pari conseillé.')+'</strong></p></div>';
  const independent=simulationByMatch.get(String(m.id));
+ let simulationMarketsHtml='';
  if(independent){
   const names={1:'Victoire domicile',X:'Match nul',2:'Victoire extérieure'};
   const best=(independent.markets?.result_1x2||[])[0];
@@ -832,9 +833,9 @@ function detail(m,inlineCard=null){
   const totalMarkup=totals.filter(x=>[1.5,2.5,3.5].includes(Number(x.line))).map(x=>'<div class="market"><strong>Plus de '+x.line+' but(s)</strong><small>'+Number(x.over_percent).toFixed(1)+'% · Moins : '+Number(x.under_percent).toFixed(1)+'%</small></div>').join('');
   const btts=independent.markets?.both_teams_to_score||{};
   $('marketChoice').innerHTML='<div class="market featured"><span class="market-kicker">TENDANCE DU SIMULATEUR INDÉPENDANT</span><strong>'+esc(names[best?.selection]||'Résultat incertain')+'</strong><small>'+Number(best?.probability_percent||0).toFixed(1)+'% selon le modèle</small><p class="hint" style="margin:7px 0 0">Buts attendus : '+Number(independent.expected_goals?.home||0).toFixed(2)+' – '+Number(independent.expected_goals?.away||0).toFixed(2)+'. Échantillon : '+esc(independent.evidence?.home_recent_matches||0)+' / '+esc(independent.evidence?.away_recent_matches||0)+' résultats.</p><p style="margin:9px 0 0;color:var(--amber);font-size:12px"><strong>Diagnostic exploratoire, pas une recommandation de pari : modèle non encore validé par backtest.</strong></p></div>';
-  $('marketlist').innerHTML=totalMarkup+'<div class="market"><strong>Les deux équipes marquent</strong><small>Oui : '+Number(btts.yes_percent||0).toFixed(1)+'% · Non : '+Number(btts.no_percent||0).toFixed(1)+'%</small></div><div class="market"><strong>Double chance</strong><small>'+ (independent.markets?.double_chance||[]).map(x=>esc(x.selection)+' : '+Number(x.probability_percent).toFixed(1)+'%').join(' · ')+'</small></div>';
+  simulationMarketsHtml=totalMarkup+'<div class="market"><strong>Les deux équipes marquent</strong><small>Oui : '+Number(btts.yes_percent||0).toFixed(1)+'% · Non : '+Number(btts.no_percent||0).toFixed(1)+'%</small></div><div class="market"><strong>Double chance</strong><small>'+ (independent.markets?.double_chance||[]).map(x=>esc(x.selection)+' : '+Number(x.probability_percent).toFixed(1)+'%').join(' · ')+'</small></div>';
  }
- $('marketlist').innerHTML=markets.slice(1).map(x=>'<div class="market"><strong>'+esc(x[0])+'</strong><small>'+esc(x[1])+'</small><p class="hint" style="margin:6px 0 0">'+esc(x[2])+'</p></div>').join('');
+ $('marketlist').innerHTML=simulationMarketsHtml+markets.slice(1).map(x=>'<div class="market"><strong>'+esc(x[0])+'</strong><small>'+esc(x[1])+'</small><p class="hint" style="margin:6px 0 0">'+esc(x[2])+'</p></div>').join('');
  const q=(site,terms)=>'https://www.google.com/search?q='+encodeURIComponent('site:'+site+' "'+m.home+'" "'+m.away+'" '+terms+' '+(m.competition||''));
  const groups=[
   ['Données et forme', [['ESPN','espn.com','stats standings form'],['Soccerway','soccerway.com','results form table'],['WorldFootball.net','worldfootball.net','match results'] ]],
