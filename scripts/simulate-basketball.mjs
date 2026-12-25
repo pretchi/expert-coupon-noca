@@ -1,0 +1,173 @@
+import fs from "node:fs/promises";
+
+const read = async (path, fallback) => {
+  try { return JSON.parse(await fs.readFile(path, "utf8")); }
+  catch { return fallback; }
+};
+const matchesData = await read("data/matches.json", { matches: [] });
+const knowledge = await read("data/match-knowledge.json", { sport_history: {} });
+const history = knowledge.sport_history?.basketball || { teams: {}, results: {} };
+const teams = history.teams || {};
+const now = new Date();
+const nowMs = now.getTime();
+const horizonMs = nowMs + 7 * 24 * 60 * 60 * 1000;
+const maxHistoryMs = 180 * 24 * 60 * 60 * 1000;
+const generatedAt = now.toISOString();
+const normalize = value => String(value || "").normalize("NFKD").toLowerCase()
+  .replace(/[\u0300-\u036f]/g, "").replace(/[^a-z0-9]+/g, " ").trim();
+const validUrl = value => {
+  try { const url = new URL(value); return url.protocol === "https:" || url.protocol === "http:"; }
+  catch { return false; }
+};
+const validResult = (row, kickoff) => {
+  const date = Date.parse(row?.date || "");
+  const verified = Date.parse(row?.verified_at || "");
+  return row?.sport === "basketball" && Number.isFinite(date) && date < kickoff &&
+    date >= kickoff - maxHistoryMs && Number.isFinite(verified) && verified <= nowMs &&
+    validUrl(row.source_url) && Number.isFinite(Number(row.points_for)) &&
+    Number.isFinite(Number(row.points_against)) && Number(row.points_for) >= 0 &&
+    Number(row.points_against) >= 0 && ["W", "L"].includes(row.result);
+};
+const mean = values => values.length ? values.reduce((sum, value) => sum + value, 0) / values.length : null;
+const blend = (venueValue, venueCount, overallValue) =>
+  venueCount >= 3 && venueValue !== null && overallValue !== null
+    ? venueValue * 0.65 + overallValue * 0.35
+    : overallValue;
+function summarize(rows) {
+  const wins = rows.filter(row => row.result === "W").length;
+  const losses = rows.filter(row => row.result === "L").length;
+  const pointsFor = rows.map(row => Number(row.points_for));
+  const pointsAgainst = rows.map(row => Number(row.points_against));
+  const totals = rows.map(row => Number(row.points_for) + Number(row.points_against));
+  const venueRows = side => rows.filter(row => row.side === side);
+  const venueSummary = side => {
+    const selected = venueRows(side);
+    return {
+      sample_size: selected.length,
+      average_points_for: mean(selected.map(row => Number(row.points_for))),
+      average_points_against: mean(selected.map(row => Number(row.points_against))),
+      win_rate: selected.length ? selected.filter(row => row.result === "W").length / selected.length : null
+    };
+  };
+  return {
+    sample_size: rows.length, wins, losses,
+    win_rate: rows.length ? wins / rows.length : null,
+    average_points_for: mean(pointsFor),
+    average_points_against: mean(pointsAgainst),
+    average_total_points: mean(totals),
+    average_margin: mean(rows.map(row => Number(row.points_for) - Number(row.points_against))),
+    venue_split: { home: venueSummary("home"), away: venueSummary("away") },
+    total_thresholds: [160, 180, 200, 220, 240].map(threshold => ({
+      threshold,
+      over_rate: rows.length ? totals.filter(total => total > threshold).length / rows.length : null,
+      sample_size: rows.length
+    })),
+    recent_results: rows.slice(0, 10).map(row => ({
+      date: row.date, opponent: row.opponent, venue: row.side,
+      points_for: row.points_for, points_against: row.points_against,
+      result: row.result, source: row.source, source_url: row.source_url,
+      verified_at: row.verified_at
+    }))
+  };
+}
+const matches = Array.isArray(matchesData.matches) ? matchesData.matches : [];
+const fixtures = matches.filter(match => match.sport === "basketball" &&
+  String(match.status || "").toLowerCase() === "upcoming" &&
+  Number.isFinite(Date.parse(match.date)) &&
+  Date.parse(match.date) > nowMs && Date.parse(match.date) <= horizonMs)
+  .sort((a, b) => Date.parse(a.date) - Date.parse(b.date));
+const predictions = [];
+for (const match of fixtures) {
+  const kickoff = Date.parse(match.date);
+  const homeProfile = teams[normalize(match.home)];
+  const awayProfile = teams[normalize(match.away)];
+  const homeRows = (homeProfile?.last_results || []).filter(row => validResult(row, kickoff))
+    .sort((a, b) => Date.parse(b.date) - Date.parse(a.date)).slice(0, 10);
+  const awayRows = (awayProfile?.last_results || []).filter(row => validResult(row, kickoff))
+    .sort((a, b) => Date.parse(b.date) - Date.parse(a.date)).slice(0, 10);
+  const home = summarize(homeRows);
+  const away = summarize(awayRows);
+  const homeVenue = home.venue_split.home;
+  const awayVenue = away.venue_split.away;
+  const enough = homeRows.length >= 5 && awayRows.length >= 5;
+  let projection = null;
+  let confidence = "limitée";
+  let status = "insufficient_history";
+  if (enough) {
+    const homeAttack = blend(homeVenue.average_points_for, homeVenue.sample_size, home.average_points_for);
+    const homeDefence = blend(homeVenue.average_points_against, homeVenue.sample_size, home.average_points_against);
+    const awayAttack = blend(awayVenue.average_points_for, awayVenue.sample_size, away.average_points_for);
+    const awayDefence = blend(awayVenue.average_points_against, awayVenue.sample_size, away.average_points_against);
+    const homePoints = (homeAttack + awayDefence) / 2;
+    const awayPoints = (awayAttack + homeDefence) / 2;
+    const margin = homePoints - awayPoints;
+    projection = {
+      home_points: Number(homePoints.toFixed(1)),
+      away_points: Number(awayPoints.toFixed(1)),
+      total_points: Number((homePoints + awayPoints).toFixed(1)),
+      home_margin: Number(margin.toFixed(1)),
+      lean: Math.abs(margin) < 3 ? "match_serre" : margin > 0 ? "avantage_domicile" : "avantage_exterieur",
+      method: "moyenne attaque/défense avec pondération domicile/extérieur (65 % venue, 35 % global si échantillon venue ≥ 3)"
+    };
+    confidence = homeRows.length >= 8 && awayRows.length >= 8 &&
+      homeVenue.sample_size >= 3 && awayVenue.sample_size >= 3 ? "modérée" : "limitée";
+    status = "available";
+  }
+  const usedRows = [...homeRows, ...awayRows];
+  const sourceUrls = [...new Set(usedRows.map(row => row.source_url).filter(validUrl))];
+  const dates = usedRows.map(row => Date.parse(row.date)).filter(Number.isFinite);
+  predictions.push({
+    match_id: String(match.id), sport: "basketball", status,
+    home: match.home, away: match.away, date: match.date,
+    competition: match.competition || null,
+    model: "Expert Coupon Basketball Simulator v1",
+    generated_at: generatedAt,
+    sample: {
+      home: homeRows.length, away: awayRows.length,
+      home_at_home: homeVenue.sample_size, away_away: awayVenue.sample_size
+    },
+    home_team_id: match.home_team_id || null, away_team_id: match.away_team_id || null,
+    home, away, projection, confidence,
+    evidence: {
+      home_recent_matches: homeRows.length, away_recent_matches: awayRows.length,
+      home_confirmed_archive_sample: 0, away_confirmed_archive_sample: 0,
+      archive_used: false, source_urls: sourceUrls,
+      source_count: sourceUrls.length,
+      source_domain_count: new Set(sourceUrls.map(url => new URL(url).hostname)).size,
+      latest_result_date: dates.length ? new Date(Math.max(...dates)).toISOString() : null,
+      data_source: "Historique interne des résultats récents ESPN",
+      historical_window_days: 180
+    },
+    independence: {
+      bookmaker_data_used: false,
+      inputs: ["Résultats terminés ESPN conservés dans la banque interne", "Points marqués et encaissés", "Forme récente", "Séparation domicile/extérieur"]
+    },
+    limitations: [
+      "Modèle indicatif non calibré par backtest suffisant.",
+      "Blessures, rotations, compositions, rythme, fatigue et temps de repos non intégrés.",
+      "Aucune cote ni donnée bookmaker n'entre dans le calcul.",
+      "L'historique utilisé est celui du club et ne doit pas être remplacé par des résultats de sélections nationales."
+    ],
+    note: status === "available"
+      ? "Projection indépendante basée sur les résultats ESPN vérifiés enregistrés dans la banque interne."
+      : "Analyse non produite : échantillon récent vérifié insuffisant pour une ou les deux équipes."
+  });
+}
+const available = predictions.filter(item => item.status === "available");
+const output = {
+  schema_version: 1,
+  generated_at: generatedAt,
+  model: "Expert Coupon Basketball Simulator v1",
+  policy: "No bookmaker inputs; only verified completed ESPN team results stored in the internal basketball history.",
+  coverage: {
+    fixtures_considered: fixtures.length,
+    simulated: available.length,
+    insufficient_history: predictions.length - available.length,
+    teams_profiled: Object.keys(teams).length,
+    verified_historical_results: Object.keys(history.results || {}).length,
+    source_domains: new Set(available.flatMap(item => item.evidence.source_urls).map(url => new URL(url).hostname)).size
+  },
+  predictions
+};
+await fs.writeFile("data/basketball-simulation-lab.json", JSON.stringify(output, null, 2) + "\n");
+console.log("Basketball simulation lab updated:", JSON.stringify(output.coverage));
