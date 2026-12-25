@@ -11,7 +11,7 @@ on:
       - "scripts/coordinate-agents.mjs"
       - "scripts/brain-director.mjs"
       - "scripts/archive.mjs"
-      - "scripts/archive-research-agent.mjs"
+      - "scripts/study-archive.mjs"\n      - "scripts/archive-study-agent.mjs"
       - "scripts/build-knowledge-base.mjs"
       - "config/agent-prompts.json"
       - ".github/workflows/agents.yml"
@@ -44,7 +44,7 @@ jobs:
         with:
           node-version: 22
       - name: Validate brain, status and simulator script syntax
-        run: node --check scripts/brain-director.mjs && node --check scripts/system-status.mjs && node --check scripts/audit-api-football.mjs && node --check scripts/simulate-matches.mjs && node --check scripts/track-prediction-outcomes.mjs && node --check scripts/archive-research-agent.mjs && node --check scripts/build-knowledge-base.mjs
+        run: node --check scripts/brain-director.mjs && node --check scripts/system-status.mjs && node --check scripts/audit-api-football.mjs && node --check scripts/simulate-matches.mjs && node --check scripts/track-prediction-outcomes.mjs && node --check scripts/study-archive.mjs && node --check scripts/archive-study-agent.mjs && node --check scripts/build-knowledge-base.mjs
       - name: Check registered API secrets (values never exposed)
         env:
           TAVILY_API_KEY: ${{ secrets.TAVILY_API_KEY }}
@@ -78,7 +78,9 @@ jobs:
       - name: Archive finished fixtures and expire stale live labels
         run: node scripts/archive.mjs
       - name: Study verified historical archives for internal reuse
-        run: node scripts/archive-research-agent.mjs
+        run: node scripts/study-archive.mjs
+      - name: Audit archive coverage and prediction evaluation
+        run: node scripts/archive-study-agent.mjs
       - name: Build the reusable sports knowledge base
         run: node scripts/build-knowledge-base.mjs
       - name: Run independent sports-only match simulations using refreshed archive memory
