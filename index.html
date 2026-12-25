@@ -1069,17 +1069,27 @@ function renderEventStatistics(m){
   if(h===null&&a===null)return '';
   return '<div class="analysis-evidence-item"><strong>'+esc(label)+'</strong><small>'+esc(m.home)+': '+(h===null?'—':h+suffix)+' · '+esc(m.away)+': '+(a===null?'—':a+suffix)+'</small></div>';
  }).filter(Boolean).join('');
- const playerSource=m.player_statistics||m.players||m.lineups||m.player_events;
+ const playerSource=m.player_statistics||m.players||m.lineups||m.player_events||
+  recentSections.flatMap(section=>(section.results||[]).flatMap(row=>row.event_statistics?.player_statistics||[]));
  let playerRows=[];
  if(Array.isArray(playerSource))playerRows=playerSource.flatMap(x=>Array.isArray(x?.players)?x.players:[x]);
  else if(Array.isArray(playerSource?.players))playerRows=playerSource.players;
  else if(playerSource&&typeof playerSource==='object')playerRows=Object.values(playerSource).flatMap(x=>Array.isArray(x)?x:Array.isArray(x?.players)?x.players:[]);
- const playerValue=(p,keys)=>{for(const key of keys){const v=p?.[key]??p?.statistics?.[0]?.[key];if(v!==undefined&&v!==null&&v!=='')return v;}return null;};
+ const playerValue=(p,keys)=>{
+  for(const key of keys){const v=p?.[key];if(v!==undefined&&v!==null&&v!=='')return v;}
+  const stats=Array.isArray(p?.statistics)?p.statistics:[];
+  const aliases=keys.map(norm);
+  const row=stats.find(stat=>aliases.some(alias=>norm(stat.name||stat.label)===alias||norm(stat.name||stat.label).includes(alias)));
+  return row?.value??row?.display_value??null;
+ };
+ const playerFields=m.sport==='basketball'
+  ?[['Points',['points','pts']],['Rebonds',['rebounds','reb','total rebounds']],['Passes décisives',['assists','ast']],['Interceptions',['steals','stl']],['Contres',['blocks','blk']],['Pertes de balle',['turnovers','to']],['Minutes',['minutes','min']]]
+  :[['Buts',['goals','scored']],['Passes décisives',['assists','goal_assists']],['Tirs',['shots','total_shots']],['Tirs cadrés',['shots_on_target','on_target']],['Fautes commises',['fouls','fouls_committed']],['Cartons jaunes',['yellow_cards']],['Cartons rouges',['red_cards']],['Minutes',['minutes','minutes_played']]];
  const players=playerRows.length?'<div class="analysis-evidence-grid">'+playerRows.slice(0,30).map(p=>{
-  const person=p.player||p,name=person.name||person.player_name||person.full_name||'Joueur non identifié',team=p.team?.name||p.team_name||'Équipe non précisée';
-  const fields=[['Buts',['goals','scored']],['Passes décisives',['assists','goal_assists']],['Tirs',['shots','total_shots']],['Tirs cadrés',['shots_on_target','on_target']],['Fautes commises',['fouls','fouls_committed']],['Fautes subies',['fouls_suffered','fouls_drawn']],['Cartons jaunes',['yellow_cards']],['Cartons rouges',['red_cards']],['Minutes',['minutes','minutes_played']]].map(([label,keys])=>label+': '+(playerValue(p,keys)??'indisponible')).join(' · ');
+  const person=p.player||p,name=person.name||person.player_name||person.full_name||person.displayName||'Joueur non identifié',team=typeof p.team==='string'?p.team:(p.team?.name||p.team_name||'Équipe non précisée');
+  const fields=playerFields.map(([label,keys])=>label+': '+(playerValue(p,keys)??'indisponible')).join(' · ');
   return '<div class="analysis-evidence-item"><strong>'+esc(name)+'</strong><small>'+esc(team)+' · '+esc(fields)+'</small></div>';
- }).join('')+'</div>':'<p class="analysis-source-note"><strong>Joueurs, buteurs possibles, passeurs et statistiques individuelles :</strong> données indisponibles pour cette rencontre. Aucun joueur ni buteur potentiel ne sera inventé.</p>';
+ }).join('')+'</div>':'<p class="analysis-source-note"><strong>Statistiques individuelles des joueurs :</strong> indisponibles dans les résumés consultés pour cette rencontre. Aucun joueur ni buteur potentiel ne sera inventé.</p>';
  const firstRecentEvent=recentSections.flatMap(section=>section.results||[]).map(row=>row.event_statistics).find(Boolean)||null;
  const source=roots.map(root=>root.source||root.provider).find(Boolean)||m.event_statistics?.source||m.statistics?.source||firstRecentEvent?.source||null;
  const sourceUrl=roots.map(root=>root.source_url||root.url).find(url=>typeof url==='string'&&(url.startsWith('https://')||url.startsWith('http://')))||m.event_statistics?.source_url||m.statistics?.source_url||firstRecentEvent?.source_url||null;
