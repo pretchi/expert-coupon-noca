@@ -10,7 +10,7 @@ const history = knowledge.sport_history?.basketball || { teams: {}, results: {} 
 const teams = history.teams || {};
 const now = new Date();
 const nowMs = now.getTime();
-const horizonMs = nowMs + 7 * 24 * 60 * 60 * 1000;
+const horizonMs = nowMs + 72 * 60 * 60 * 1000;
 const maxHistoryMs = 180 * 24 * 60 * 60 * 1000;
 const generatedAt = now.toISOString();
 const normalize = value => String(value || "").normalize("NFKD").toLowerCase()
