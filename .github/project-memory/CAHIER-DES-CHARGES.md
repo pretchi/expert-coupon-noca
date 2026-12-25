@@ -508,3 +508,27 @@ Clarification confirmée par le propriétaire le 25 décembre 2026 :
 - Le rapport de l'agent est publié dans `data/archive-research.json`, consommé par le coordinateur, le tableau de qualité, l'état système et le simulateur.
 - Les profils historiques contiennent des résultats avec score, date, source et preuve ; le simulateur les filtre avant le coup d'envoi et sur une fenêtre historique limitée. Les confrontations directes sont conservées comme contexte distinct.
 - Ce traitement est automatisé et déterministe ; il ne faut pas le présenter comme un LLM autonome. La qualité dépend des preuves réellement conservées dans les archives.
+
+
+## 5.4 Banque de données et archives — fonctionnement exclusivement interne
+
+Décision du propriétaire :
+
+- **Banque de données** et **Archives** ne sont pas des rubriques destinées à la navigation courante de l'utilisateur. Elles ne doivent pas apparaître dans la navigation principale ni dans les raccourcis d'Accueil. L'accès technique de maintenance peut rester disponible depuis Pilotage.
+- La banque de données conserve les fiches, statistiques réellement disponibles, résultats, historiques, sources, URL, dates de vérification, échantillons et limites.
+- Les archives conservent l'historique des rencontres terminées et les données originales nécessaires aux audits.
+- Un agent dédié à l'étude des archives travaille automatiquement après les cycles de collecte/coordination. Il contrôle la preuve source et le score final, établit des profils historiques par équipe/sport/compétition et les confrontations directes, puis produit un rapport de couverture et de qualité.
+- Ses résultats alimentent la mémoire sportive réutilisable pour les agents spécialisés et le simulateur. Il transmet l'échantillon, la période, la provenance et les lacunes ; l'historique ne prouve jamais une composition ou une forme actuelle.
+- Les archives sans statut terminé confirmé, sans score final structuré ou sans source vérifiable restent conservées pour audit mais sont exclues des statistiques réutilisables.
+- Les archives ne modifient pas automatiquement les paramètres du simulateur : tout ajustement doit être soutenu par une évaluation chronologique suffisante et vérifiable.
+- Navigation utilisateur : Accueil, À venir, En direct, Analyses, Pilotage et IA locale.
+
+**Implémentation déjà présente dans le dépôt :**
+- `scripts/archive.mjs` classe les rencontres terminées et met à jour `data/archive/`.
+- `scripts/study-archive.mjs` parcourt les archives et calcule les profils et résultats historiques vérifiés.
+- `scripts/archive-study-agent.mjs` produit le rapport d'audit de couverture et d'évaluation historique.
+- `scripts/build-knowledge-base.mjs` importe les résultats de `data/archive-research.json` dans la mémoire sportive réutilisable.
+- `.github/workflows/agents.yml` exécute l'étude historique, son audit et la construction de la banque de connaissances après la collecte/coordination ; les rapports `data/archive-research.json` et `data/archive-study.json` sont conservés.
+- `scripts/brain-director.mjs` suit la fraîcheur et les résultats de l'agent historique.
+
+**Limite de confidentialité :** masquer ces modules dans la navigation et utiliser `noindex` ne rend pas les fichiers privés. Tant que le dépôt GitHub et GitHub Pages sont publics, les données commitées peuvent rester consultables par URL directe. Une confidentialité réelle nécessitera un dépôt privé et/ou un stockage/backend privé authentifié.
