@@ -288,311 +288,6 @@
   ],
   "candidate_sources": [
     {
-      "id": "statsbomb-open-data",
-      "name": "StatsBomb Open Data",
-      "role": [
-        "event_data",
-        "lineups",
-        "match_statistics",
-        "xg"
-      ],
-      "sports": [
-        "football"
-      ],
-      "status": "restricted_research_only",
-      "condition": "Public data is subject to a non-commercial research agreement and attribution/logo requirements. Not a general live fixture feed. Do not ingest into the public site's reusable match database without a separate permitted-use review."
-    },
-    {
-      "id": "football-data-co-uk",
-      "name": "football-data.co.uk",
-      "role": [
-        "historical_results",
-        "match_statistics"
-      ],
-      "sports": [
-        "football"
-      ],
-      "status": "candidate",
-      "condition": "Review site terms, attribution and permitted reuse before ingestion."
-    },
-    {
-      "id": "atp-official-calendar",
-      "name": "ATP Tour official calendar",
-      "domain": "atptour.com",
-      "url": "https://www.atptour.com/en/tournaments",
-      "status": "calendar_reference_only",
-      "role": [
-        "tournament_calendar"
-      ],
-      "condition": "Official tournament dates and levels; not a match-by-match draw or kickoff feed.",
-      "sports": [
-        "tennis"
-      ],
-      "api_key_required": false,
-      "admission": "Retain as a tournament-discovery reference only; never manufacture player fixtures from a tournament listing."
-    },
-    {
-      "id": "wta-official-calendar",
-      "name": "WTA official tournament calendar",
-      "domain": "wtatennis.com",
-      "url": "https://www.wtatennis.com/tournaments",
-      "status": "calendar_reference_only",
-      "role": [
-        "tournament_calendar"
-      ],
-      "condition": "Official tournament calendar; use only within published access and reuse terms.",
-      "sports": [
-        "tennis"
-      ],
-      "api_key_required": false,
-      "admission": "Retain as a tournament-discovery reference only; never manufacture player fixtures from a tournament listing."
-    },
-    {
-      "id": "itf-official-calendar",
-      "name": "ITF World Tennis calendar",
-      "domain": "worldtennis.com",
-      "url": "https://www.worldtennis.com/en/",
-      "status": "calendar_reference_only",
-      "role": [
-        "tournament_calendar",
-        "weekly_tournament_coverage"
-      ],
-      "condition": "Official ITF tournament overview; individual match fixtures and start times must be separately confirmed.",
-      "sports": [
-        "tennis"
-      ],
-      "api_key_required": false,
-      "admission": "Retain as a tournament-discovery reference only; never manufacture player fixtures from a tournament listing."
-    },
-    {
-      "id": "api-sports-football",
-      "name": "API-Sports / API-Football",
-      "domain": "api-football.com",
-      "role": [
-        "fixtures",
-        "match_status",
-        "results",
-        "league_metadata"
-      ],
-      "sports": [
-        "football"
-      ],
-      "status": "blocked_until_manual_review",
-      "mode": "scheduled_collector_pending_validation",
-      "api": "https://v3.football.api-sports.io",
-      "api_key_secret": "API_FOOTBALL_KEY",
-      "api_key_required": true,
-      "request_policy": "One limited validation request first; no retry on HTTP 429, quota exhaustion or provider error. Respect the user's free-tier/no-overage constraint.",
-      "publication_review": "Do not activate ingestion or publish provider data until endpoint response, competition coverage, free-tier limits, attribution and reuse terms are checked. Fixtures only; never collect odds or bookmaker promotions.",
-      "last_checked": "2026-12-25T21:37:17.356Z",
-      "block_reason": "Provider reports account suspended; do not retry until manually reviewed."
-    },
-    {
-      "id": "tavily-search-discovery",
-      "name": "Tavily Search",
-      "domain": "tavily.com",
-      "role": [
-        "web_search",
-        "fixture_calendar_discovery"
-      ],
-      "sports": [
-        "football",
-        "basketball",
-        "tennis",
-        "cricket"
-      ],
-      "status": "discovery_only",
-      "mode": "optional_daily_search",
-      "api": "https://api.tavily.com/search",
-      "documentation": "https://docs.tavily.com/documentation/api-reference/endpoint/search",
-      "api_key_required": true,
-      "free_tier_note": "Respecter le quota du compte; une seule recherche basic par jour UTC, cinq résultats maximum.",
-      "admission": "Les résultats sont des pistes documentaires. Aucun match n'est ajouté sans vérification indépendante."
-    },
-    {
-      "id": "open-matchday-football-stats",
-      "name": "open-matchday",
-      "domain": "github.com",
-      "url": "https://github.com/oladeeayo/open-matchday",
-      "role": [
-        "historical_results",
-        "shots",
-        "shots_on_target",
-        "corners",
-        "cards",
-        "fouls",
-        "xg",
-        "player_statistics"
-      ],
-      "sports": [
-        "football"
-      ],
-      "status": "restricted_non_commercial_pending_review",
-      "api_key_required": false,
-      "free": true,
-      "condition": "Dataset public quotidien 2026/27 et statistiques détaillées; usage expressément limité à l'information et au non-commercial, avec conditions des fournisseurs amont. Ne pas ingérer dans le site public sans confirmation d'usage non commercial et revue des droits amont. Ignorer complètement les fichiers odds_*."
-    },
-    {
-      "id": "wyscout-public-event-dataset",
-      "name": "Soccer Match Event Dataset (Wyscout / Figshare)",
-      "domain": "figshare.com",
-      "url": "https://doi.org/10.6084/m9.figshare.c.4415000.v5",
-      "role": [
-        "historical_event_data",
-        "shots",
-        "fouls",
-        "corners",
-        "throw_ins",
-        "touch_events",
-        "player_events"
-      ],
-      "sports": [
-        "football"
-      ],
-      "status": "candidate_historical_research",
-      "api_key_required": false,
-      "free": true,
-      "condition": "Licence CC BY 4.0 et attribution/citation obligatoires. Environ 1 941 matchs et 3,25 millions d'événements sur les saisons 2016-2018; utile pour taxonomie, priors et backtests de méthode, pas pour la forme actuelle des équipes."
-    },
-    {
-      "id": "cornerflick-match-data",
-      "name": "Cornerflick match data",
-      "domain": "cornerflick.com",
-      "url": "https://cornerflick.com/data",
-      "role": [
-        "match_statistics",
-        "shots",
-        "corners",
-        "lineups",
-        "match_events"
-      ],
-      "sports": [
-        "football"
-      ],
-      "status": "blocked_bulk_access_review",
-      "api_key_required": false,
-      "free": true,
-      "condition": "La page data annonce CC BY 4.0, mais les conditions interdisent le scraping, la collecte ou le téléchargement en masse sauf autorisation légale et les données sous-jacentes relèvent de fournisseurs tiers. Ne pas automatiser ni télécharger en masse sans autorisation écrite."
-    },
-    {
-      "id": "statyx-free-api",
-      "name": "Statyx",
-      "domain": "api.statyx.io",
-      "role": [
-        "fixtures",
-        "results",
-        "standings",
-        "player_profiles",
-        "injuries",
-        "depth_charts"
-      ],
-      "sports": [
-        "football",
-        "american_football",
-        "basketball",
-        "baseball",
-        "hockey"
-      ],
-      "status": "candidate",
-      "condition": "Free API key required. Terms allow use in own app and derived analysis but prohibit raw data feed/bulk redistribution and sharing keys. Activate only after a key is configured and endpoints/quotas are tested."
-    },
-    {
-      "id": "sportsevents24-public-events",
-      "name": "SportsEvents24",
-      "domain": "sportsevents24.com",
-      "sports": [
-        "football",
-        "basketball",
-        "cricket",
-        "ice_hockey",
-        "volleyball",
-        "handball",
-        "rugby",
-        "american_football",
-        "baseball"
-      ],
-      "role": [
-        "fixtures",
-        "results",
-        "tournaments"
-      ],
-      "status": "candidate_terms_and_endpoint_review",
-      "mode": "manual_validation_required",
-      "api_key_required": false,
-      "free_tier": {
-        "price": 0,
-        "requests_per_day": 100,
-        "records_per_month_without_key": 500,
-        "records_per_month_with_free_key": 1000
-      },
-      "documentation": "https://sportsevents24.com/api",
-      "admission": "Ne pas activer avant vérification de la réponse réelle, des conditions de réutilisation/publication et de l'apport net par sport. Quotas modestes; pas de collecte massive."
-    },
-    {
-      "id": "sportscore-free-api",
-      "name": "SportScore public API",
-      "domain": "sportscore.com",
-      "url": "https://sportscore.com/developers/",
-      "documentation": "https://sportscore.com/developers/terms/",
-      "api": "https://sportscore.com/api/widget/",
-      "role": [
-        "live_scores",
-        "fixtures_by_team",
-        "results",
-        "standings",
-        "top_scorers",
-        "player_statistics",
-        "match_details"
-      ],
-      "sports": [
-        "football",
-        "basketball",
-        "cricket",
-        "tennis"
-      ],
-      "status": "candidate_permission_and_api_terms_pending",
-      "mode": "public_api_no_key",
-      "api_key_required": false,
-      "free_tier": {
-        "price": 0,
-        "requests_per_24h_per_ip": 10000,
-        "cache_seconds": 60
-      },
-      "attribution": "A visible clickable SportScore link is required on every page/surface rendering its data.",
-      "condition": "Developer documentation advertises a free API with attribution, but the general terms restrict automated requests, scraping, rehosting and public redistribution. Do not automate or cache responses until API-specific reuse permission is confirmed in writing. Exclude odds fields.",
-      "admission": "Not approved for ingestion. Require explicit confirmation that API access terms permit automated derived use on this public site, then validate attribution and one response per sport."
-    },
-    {
-      "id": "jolpica-f1-api",
-      "name": "Jolpica F1 API",
-      "domain": "api.jolpi.ca",
-      "url": "https://api.jolpi.ca/ergast/f1/",
-      "documentation": "https://github.com/jolpica/jolpica-f1",
-      "role": [
-        "formula_one_calendar",
-        "race_results",
-        "qualifying",
-        "driver_standings",
-        "constructor_standings",
-        "laps",
-        "pit_stops"
-      ],
-      "sports": [
-        "formula_one"
-      ],
-      "status": "candidate_noncommercial_only",
-      "mode": "public_api_no_key",
-      "api_key_required": false,
-      "free_tier": {
-        "price": 0,
-        "requests_per_second": 4,
-        "requests_per_hour": 500
-      },
-      "data_license": "CC-BY-NC-SA-4.0",
-      "condition": "Free API use is non-commercial only. Public data must be attributed and derived datasets shared under the same licence. Commercial use requires prior contact/licence. Do not use database dumps as current live schedule.",
-      "admission": "Candidate for historical F1 results and race calendar only if Expert Coupon remains non-commercial; test endpoints and preserve attribution/share-alike before activation."
-    },
-    {
       "id": "football-data-org-free-api",
       "name": "football-data.org Free API",
       "domain": "football-data.org",
@@ -627,7 +322,8 @@
       "request_policy": "Use only free-tier competitions and endpoints; maximum 10 requests/minute. No paid statistics, lineups, cards, corners or odds add-ons.",
       "publication_review": "Visible attribution and confirmation of public-site reuse required before activation. Coverage is limited to the 12 competitions listed by the provider.",
       "admission": "Candidate only: configure a free key, test one permitted competition endpoint, verify attribution/reuse terms and deduplication before activation.",
-      "api_key_secret": "FOOTBALL_DATA_KEY"
+      "api_key_secret": "FOOTBALL_DATA_KEY",
+      "priority_order": 1
     },
     {
       "id": "balldontlie-free-basic-api",
@@ -673,7 +369,7 @@
       "request_policy": "One GET /v1/games per four-hour slot, seven-day window, maximum 100 records; no pagination; no retry after 401/403/429; stop until manual review.",
       "publication_review": "Provider Terms of Service section 6 (updated 2026-12-20) expressly permits personal/commercial copying, caching, storing, publishing, displaying and distributing lawfully obtained data. Provider disclaims official status and guarantees; independently cross-check. Free games endpoint only. Never request odds, props or paid statistics.",
       "admission": "Collector integrated but remains inactive until BALLDONTLIE_API_KEY is configured. No request is sent without the secret.",
-      "priority_order": 1,
+      "priority_order": 2,
       "api_key_secret": "BALLDONTLIE_API_KEY"
     },
     {
@@ -705,7 +401,247 @@
       },
       "request_policy": "GET requests only; read quota headers; cache results; no retry after HTTP 429 or quota exhaustion; never request or store odds.",
       "publication_review": "Provider terms state that data availability varies by competition and is not guaranteed. Review public-site reuse and attribution for data/assets before publication; exclude paid upgrades.",
-      "admission": "Candidate only: configure a free-tier key, test one low-cost league/fixtures response and one statistics response, verify the competition coverage, quota headers, terms and normalized fields before activation."
+      "admission": "Candidate only: configure a free-tier key, test one low-cost league/fixtures response and one statistics response, verify the competition coverage, quota headers, terms and normalized fields before activation.",
+      "priority_order": 3
+    },
+    {
+      "id": "statyx-free-api",
+      "name": "Statyx",
+      "domain": "api.statyx.io",
+      "role": [
+        "fixtures",
+        "results",
+        "standings",
+        "player_profiles",
+        "injuries",
+        "depth_charts"
+      ],
+      "sports": [
+        "football",
+        "american_football",
+        "basketball",
+        "baseball",
+        "hockey"
+      ],
+      "status": "candidate",
+      "condition": "Free API key required. Terms allow use in own app and derived analysis but prohibit raw data feed/bulk redistribution and sharing keys. Activate only after a key is configured and endpoints/quotas are tested.",
+      "priority_order": 4
+    },
+    {
+      "id": "football-data-co-uk",
+      "name": "football-data.co.uk",
+      "role": [
+        "historical_results",
+        "match_statistics"
+      ],
+      "sports": [
+        "football"
+      ],
+      "status": "candidate",
+      "condition": "Review site terms, attribution and permitted reuse before ingestion.",
+      "priority_order": 5
+    },
+    {
+      "id": "tavily-search-discovery",
+      "name": "Tavily Search",
+      "domain": "tavily.com",
+      "role": [
+        "web_search",
+        "fixture_calendar_discovery"
+      ],
+      "sports": [
+        "football",
+        "basketball",
+        "tennis",
+        "cricket"
+      ],
+      "status": "discovery_only",
+      "mode": "optional_daily_search",
+      "api": "https://api.tavily.com/search",
+      "documentation": "https://docs.tavily.com/documentation/api-reference/endpoint/search",
+      "api_key_required": true,
+      "free_tier_note": "Respecter le quota du compte; une seule recherche basic par jour UTC, cinq résultats maximum.",
+      "admission": "Les résultats sont des pistes documentaires. Aucun match n'est ajouté sans vérification indépendante.",
+      "priority_order": 6
+    },
+    {
+      "id": "sportsevents24-public-events",
+      "name": "SportsEvents24",
+      "domain": "sportsevents24.com",
+      "sports": [
+        "football",
+        "basketball",
+        "cricket",
+        "ice_hockey",
+        "volleyball",
+        "handball",
+        "rugby",
+        "american_football",
+        "baseball"
+      ],
+      "role": [
+        "fixtures",
+        "results",
+        "tournaments"
+      ],
+      "status": "candidate_terms_and_endpoint_review",
+      "mode": "manual_validation_required",
+      "api_key_required": false,
+      "free_tier": {
+        "price": 0,
+        "requests_per_day": 100,
+        "records_per_month_without_key": 500,
+        "records_per_month_with_free_key": 1000
+      },
+      "documentation": "https://sportsevents24.com/api",
+      "admission": "Ne pas activer avant vérification de la réponse réelle, des conditions de réutilisation/publication et de l'apport net par sport. Quotas modestes; pas de collecte massive.",
+      "priority_order": 7
+    },
+    {
+      "id": "wyscout-public-event-dataset",
+      "name": "Soccer Match Event Dataset (Wyscout / Figshare)",
+      "domain": "figshare.com",
+      "url": "https://doi.org/10.6084/m9.figshare.c.4415000.v5",
+      "role": [
+        "historical_event_data",
+        "shots",
+        "fouls",
+        "corners",
+        "throw_ins",
+        "touch_events",
+        "player_events"
+      ],
+      "sports": [
+        "football"
+      ],
+      "status": "candidate_historical_research",
+      "api_key_required": false,
+      "free": true,
+      "condition": "Licence CC BY 4.0 et attribution/citation obligatoires. Environ 1 941 matchs et 3,25 millions d'événements sur les saisons 2016-2018; utile pour taxonomie, priors et backtests de méthode, pas pour la forme actuelle des équipes.",
+      "priority_order": 8
+    },
+    {
+      "id": "open-matchday-football-stats",
+      "name": "open-matchday",
+      "domain": "github.com",
+      "url": "https://github.com/oladeeayo/open-matchday",
+      "role": [
+        "historical_results",
+        "shots",
+        "shots_on_target",
+        "corners",
+        "cards",
+        "fouls",
+        "xg",
+        "player_statistics"
+      ],
+      "sports": [
+        "football"
+      ],
+      "status": "restricted_non_commercial_pending_review",
+      "api_key_required": false,
+      "free": true,
+      "condition": "Dataset public quotidien 2026/27 et statistiques détaillées; usage expressément limité à l'information et au non-commercial, avec conditions des fournisseurs amont. Ne pas ingérer dans le site public sans confirmation d'usage non commercial et revue des droits amont. Ignorer complètement les fichiers odds_*.",
+      "priority_order": 9
+    },
+    {
+      "id": "statsbomb-open-data",
+      "name": "StatsBomb Open Data",
+      "role": [
+        "event_data",
+        "lineups",
+        "match_statistics",
+        "xg"
+      ],
+      "sports": [
+        "football"
+      ],
+      "status": "restricted_research_only",
+      "condition": "Public data is subject to a non-commercial research agreement and attribution/logo requirements. Not a general live fixture feed. Do not ingest into the public site's reusable match database without a separate permitted-use review.",
+      "priority_order": 10
+    },
+    {
+      "id": "jolpica-f1-api",
+      "name": "Jolpica F1 API",
+      "domain": "api.jolpi.ca",
+      "url": "https://api.jolpi.ca/ergast/f1/",
+      "documentation": "https://github.com/jolpica/jolpica-f1",
+      "role": [
+        "formula_one_calendar",
+        "race_results",
+        "qualifying",
+        "driver_standings",
+        "constructor_standings",
+        "laps",
+        "pit_stops"
+      ],
+      "sports": [
+        "formula_one"
+      ],
+      "status": "candidate_noncommercial_only",
+      "mode": "public_api_no_key",
+      "api_key_required": false,
+      "free_tier": {
+        "price": 0,
+        "requests_per_second": 4,
+        "requests_per_hour": 500
+      },
+      "data_license": "CC-BY-NC-SA-4.0",
+      "condition": "Free API use is non-commercial only. Public data must be attributed and derived datasets shared under the same licence. Commercial use requires prior contact/licence. Do not use database dumps as current live schedule.",
+      "admission": "Candidate for historical F1 results and race calendar only if Expert Coupon remains non-commercial; test endpoints and preserve attribution/share-alike before activation.",
+      "priority_order": 11
+    },
+    {
+      "id": "atp-official-calendar",
+      "name": "ATP Tour official calendar",
+      "domain": "atptour.com",
+      "url": "https://www.atptour.com/en/tournaments",
+      "status": "calendar_reference_only",
+      "role": [
+        "tournament_calendar"
+      ],
+      "condition": "Official tournament dates and levels; not a match-by-match draw or kickoff feed.",
+      "sports": [
+        "tennis"
+      ],
+      "api_key_required": false,
+      "admission": "Retain as a tournament-discovery reference only; never manufacture player fixtures from a tournament listing.",
+      "priority_order": 12
+    },
+    {
+      "id": "wta-official-calendar",
+      "name": "WTA official tournament calendar",
+      "domain": "wtatennis.com",
+      "url": "https://www.wtatennis.com/tournaments",
+      "status": "calendar_reference_only",
+      "role": [
+        "tournament_calendar"
+      ],
+      "condition": "Official tournament calendar; use only within published access and reuse terms.",
+      "sports": [
+        "tennis"
+      ],
+      "api_key_required": false,
+      "admission": "Retain as a tournament-discovery reference only; never manufacture player fixtures from a tournament listing.",
+      "priority_order": 13
+    },
+    {
+      "id": "itf-official-calendar",
+      "name": "ITF World Tennis calendar",
+      "domain": "worldtennis.com",
+      "url": "https://www.worldtennis.com/en/",
+      "status": "calendar_reference_only",
+      "role": [
+        "tournament_calendar",
+        "weekly_tournament_coverage"
+      ],
+      "condition": "Official ITF tournament overview; individual match fixtures and start times must be separately confirmed.",
+      "sports": [
+        "tennis"
+      ],
+      "api_key_required": false,
+      "admission": "Retain as a tournament-discovery reference only; never manufacture player fixtures from a tournament listing.",
+      "priority_order": 14
     },
     {
       "id": "cricketdata-free-live-score-api",
@@ -736,7 +672,88 @@
       },
       "request_policy": "Maximum 100 requests/day on lifetime-free plan. Cache responses, track quota, no retries after quota errors, no paid endpoints.",
       "publication_review": "Provider terms restrict free access to personal, non-commercial use. Do not activate on a commercial or monetized public service without a paid licence or written permission. Verify rights for any redistributed scorecard or derived dataset.",
-      "admission": "Candidate only: activate only after confirming the site's non-commercial status or obtaining written permission, then test currentMatches and scorecard responses within the free quota."
+      "admission": "Candidate only: activate only after confirming the site's non-commercial status or obtaining written permission, then test currentMatches and scorecard responses within the free quota.",
+      "priority_order": 15
+    },
+    {
+      "id": "sportscore-free-api",
+      "name": "SportScore public API",
+      "domain": "sportscore.com",
+      "url": "https://sportscore.com/developers/",
+      "documentation": "https://sportscore.com/developers/terms/",
+      "api": "https://sportscore.com/api/widget/",
+      "role": [
+        "live_scores",
+        "fixtures_by_team",
+        "results",
+        "standings",
+        "top_scorers",
+        "player_statistics",
+        "match_details"
+      ],
+      "sports": [
+        "football",
+        "basketball",
+        "cricket",
+        "tennis"
+      ],
+      "status": "candidate_permission_and_api_terms_pending",
+      "mode": "public_api_no_key",
+      "api_key_required": false,
+      "free_tier": {
+        "price": 0,
+        "requests_per_24h_per_ip": 10000,
+        "cache_seconds": 60
+      },
+      "attribution": "A visible clickable SportScore link is required on every page/surface rendering its data.",
+      "condition": "Developer documentation advertises a free API with attribution, but the general terms restrict automated requests, scraping, rehosting and public redistribution. Do not automate or cache responses until API-specific reuse permission is confirmed in writing. Exclude odds fields.",
+      "admission": "Not approved for ingestion. Require explicit confirmation that API access terms permit automated derived use on this public site, then validate attribution and one response per sport.",
+      "priority_order": 16
+    },
+    {
+      "id": "cornerflick-match-data",
+      "name": "Cornerflick match data",
+      "domain": "cornerflick.com",
+      "url": "https://cornerflick.com/data",
+      "role": [
+        "match_statistics",
+        "shots",
+        "corners",
+        "lineups",
+        "match_events"
+      ],
+      "sports": [
+        "football"
+      ],
+      "status": "blocked_bulk_access_review",
+      "api_key_required": false,
+      "free": true,
+      "condition": "La page data annonce CC BY 4.0, mais les conditions interdisent le scraping, la collecte ou le téléchargement en masse sauf autorisation légale et les données sous-jacentes relèvent de fournisseurs tiers. Ne pas automatiser ni télécharger en masse sans autorisation écrite.",
+      "priority_order": 17
+    },
+    {
+      "id": "api-sports-football",
+      "name": "API-Sports / API-Football",
+      "domain": "api-football.com",
+      "role": [
+        "fixtures",
+        "match_status",
+        "results",
+        "league_metadata"
+      ],
+      "sports": [
+        "football"
+      ],
+      "status": "blocked_until_manual_review",
+      "mode": "scheduled_collector_pending_validation",
+      "api": "https://v3.football.api-sports.io",
+      "api_key_secret": "API_FOOTBALL_KEY",
+      "api_key_required": true,
+      "request_policy": "One limited validation request first; no retry on HTTP 429, quota exhaustion or provider error. Respect the user's free-tier/no-overage constraint.",
+      "publication_review": "Do not activate ingestion or publish provider data until endpoint response, competition coverage, free-tier limits, attribution and reuse terms are checked. Fixtures only; never collect odds or bookmaker promotions.",
+      "last_checked": "2026-12-25T21:37:17.356Z",
+      "block_reason": "Provider reports account suspended; do not retry until manually reviewed.",
+      "priority_order": 18
     }
   ],
   "policies": {
