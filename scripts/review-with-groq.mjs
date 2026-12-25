@@ -78,18 +78,18 @@ const evidence = {
   date: match.date,
   home: match.home,
   away: match.away,
-  football: match.prediction?.status === "available" ? {
+  ...(match.prediction?.status === "available" ? { football: {
     sample: match.prediction.sample,
     expected_goals: match.prediction.expected_goals,
     probabilities: match.prediction.probabilities,
     form: match.prediction.form_comparison,
     confidence: match.prediction.confidence
-  } : null,
-  basketball: match.basketball_analysis?.status === "available" ? {
+  } } : {}),
+  ...(match.basketball_analysis?.status === "available" ? { basketball: {
     sample: match.basketball_analysis.sample,
     projection: match.basketball_analysis.projection,
     confidence: match.basketball_analysis.confidence
-  } : null
+  } } : {})
 };
 
 // Save the attempt before network access: no automatic retries or repeat calls today.
@@ -119,7 +119,7 @@ try {
       messages: [
         {
           role: "system",
-          content: "Tu es un contrôleur statistique secondaire indépendant. Tu ne fais aucune recherche et ne prédis pas le résultat. N'utilise jamais les cotes. Vérifie uniquement les incohérences, limites d'échantillon et données manquantes. N'invente rien. Réponds en français en moins de 100 mots. Ton avis ne modifie jamais l'analyse ni les probabilités principales."
+          content: "Tu es un contrôleur statistique secondaire indépendant. Tu ne fais aucune recherche et ne prédis pas le résultat. N'utilise jamais les cotes. Vérifie uniquement les incohérences, limites d'échantillon et données manquantes. N'invente rien. Signale au maximum 3 problèmes concrets. Réponds en français en moins de 60 mots. Ton avis ne modifie jamais l'analyse ni les probabilités principales."
         },
         {
           role: "user",
