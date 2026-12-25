@@ -109,7 +109,7 @@ const archiveSummary = {
   generated_at: archiveResearch.generated_at || null,
   verified_finished: Number(archiveResearch.coverage?.verified_finished || 0),
   teams_profiled: Object.keys(archiveResearch.teams || {}).length,
-  sports: archiveResearch.sport_counts || {}
+  sports: archiveResearch.sport_counts || archiveResearch.sports || {}
 };
 for (const agent of (promptCatalog.agents || [])) {
   addMessage("source-data-hub", agent.id, "shared_external_sports_knowledge",
