@@ -33,8 +33,8 @@ const validHttpUrl = value => { try { const url = new URL(String(value || "")); 
 const normalize = value => String(value || "").normalize("NFKD").toLowerCase()
   .replace(/[\u0300-\u036f]/g, "").replace(/[^a-z0-9]+/g, " ").trim();
 const normalizeTeam = value => normalize(value)
-  .replace(/^(?:fc|afc|cf|sc|sv|fk|ac|as|cd|rc)\\s+/, "")
-  .replace(/\\s+(?:fc|f c|afc|cf|sc|sv|fk|ac|as|cd|rc)$/, "").trim();
+  .replace(/^(?:fc|afc|cf|sc|sv|fk|ac|as|cd|rc)\s+/, "")
+  .replace(/\s+(?:fc|f c|afc|cf|sc|sv|fk|ac|as|cd|rc)$/, "").trim();
 const archiveProfiles = new Map();
 for (const profile of Object.values(archiveMemoryTeams)
   .filter(profile => profile.sport === "football" || (Array.isArray(profile.sports) && profile.sports.includes("football")))) {
