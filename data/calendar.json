@@ -1,57 +1,24 @@
 {
-  "generated_at": "2026-12-25T19:28:19.703Z",
+  "generated_at": "2026-12-25T19:31:28.968Z",
   "timezone": "Africa/Algiers",
   "organizer": "calendar-organizer",
   "agent_role": "Organisateur du calendrier",
   "agent_prompt": "Ta mission unique est d'organiser toutes les rencontres. Classe-les par date locale Africa/Algiers puis par heure de coup d'envoi croissante. Regroupe les matchs par journée et compétition si utile. Conserve les identifiants et sources. Signale les dates/heures absentes, ambiguës ou contradictoires sans les deviner. Ne fais aucune analyse sportive, aucun pronostic et ne modifies pas les autres données.\n\nCONTRAT D'EXECUTION\nObjectif : Produire le calendrier canonique, rien d'autre.\nEntrées : data/matches.json\nSorties attendues : data/calendar.json\nÉtapes obligatoires : Valider chaque date et fuseau source. | Convertir l'heure en Africa/Algiers sans changer l'instant UTC. | Regrouper par date locale, puis trier par heure. | Mettre à part les fiches sans horaire fiable. | Contrôler que chaque identifiant source apparaît une seule fois.\nTransmission : Transmettre les anomalies de dates à fixture-auditor.",
   "purpose": "Organisation des rencontres uniquement par journée et heure locale.",
-  "total_matches": 2913,
-  "scheduled_matches": 2913,
+  "total_matches": 2912,
+  "scheduled_matches": 2912,
   "unscheduled_count": 0,
   "source_confirmation_summary": {
     "multi_source": 120,
-    "single_source": 2793,
+    "single_source": 2792,
     "no_source_evidence": 0
   },
   "days": [
     {
       "date": "2026-12-25",
       "title": "vendredi 25 décembre 2026",
-      "match_count": 2,
+      "match_count": 1,
       "matches": [
-        {
-          "id": "espn-basketball-401909098",
-          "sport": "basketball",
-          "home": "Boston Celtics",
-          "away": "Miami Heat",
-          "home_country": "États-Unis",
-          "home_flag": "🇺🇸",
-          "away_country": "États-Unis",
-          "away_flag": "🇺🇸",
-          "competition": "NBA",
-          "status": "upcoming",
-          "venue": "TD Garden",
-          "source": "ESPN",
-          "source_url": "https://www.espn.com/basketball/scoreboard/_/league/nba",
-          "source_confirmation_level": "single_source",
-          "independent_source_count": 1,
-          "source_domains": [
-            "espn.com"
-          ],
-          "information_level": "enriched",
-          "available_information": [
-            "rencontre",
-            "date_heure",
-            "competition",
-            "lieu",
-            "source",
-            "donnees_sportives"
-          ],
-          "analysis_status": "available_or_partial",
-          "kickoff_utc": "2026-12-25T19:30:00.000Z",
-          "kickoff_local": "20:30",
-          "day_key": "2026-12-25"
-        },
         {
           "id": "espn-basketball-401909099",
           "sport": "basketball",
