@@ -405,6 +405,10 @@ body,.wrap,#matches,#analysisShelf,#analysisCards{overflow-anchor:none}
 @media(max-width:900px){#analysisCards .analysis-squares{grid-template-columns:repeat(3,minmax(0,1fr))!important}}
 @media(max-width:650px){#analysisCards .analysis-squares{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:8px!important}#analysisCards .analysis-tile{padding:9px!important;gap:5px!important}#analysisCards .analysis-tile-teams strong{font-size:clamp(11px,3vw,14px)!important}}
 </style>
+
+<style id="verified-data-bank-style">
+.data-bank{margin:18px 0 22px;padding:15px;border:1px solid #294665;border-radius:16px;background:linear-gradient(135deg,#10253b,#0b192b)}.data-bank-head{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;flex-wrap:wrap;margin-bottom:11px}.data-bank-head strong{font-size:14px;letter-spacing:.04em}.data-bank-head small,.data-bank-note{color:var(--muted);font-size:11px}.data-bank-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.data-bank-item{min-width:0;padding:10px;border:1px solid #263e59;border-radius:11px;background:#09182a}.data-bank-item strong{display:block;font-size:21px;line-height:1.2;color:#8ff0c4}.data-bank-item span{display:block;margin-top:4px;color:#b7c9de;font-size:10px;line-height:1.35}.data-bank-note{margin:10px 0 0;line-height:1.5}@media(max-width:430px){.data-bank{padding:11px}.data-bank-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.data-bank-item strong{font-size:19px}}
+</style>
 </head>
 <body><main class="wrap">
 <header class="top">
@@ -414,12 +418,12 @@ body,.wrap,#matches,#analysisShelf,#analysisCards{overflow-anchor:none}
 </header>
 <section class="hero hero-premium" aria-label="Accueil Expert Coupon">
 <div class="hero-copy"><div class="eyebrow">CENTRE D’INTELLIGENCE SPORTIVE</div><h2>ANALYSEZ.<br><span>COMPRENEZ.</span><br>ANTICIPEZ.</h2><p>La donnée avant la décision.</p><p>Rencontres classées par coup d’envoi, informations recoupées et une banque de connaissances qui s’enrichit à chaque cycle.</p><a class="hero-cta" href="./calendar.html">Explorer le calendrier <span>↗</span></a></div>
-<div class="hero-artwork" aria-hidden="true"><div class="stadium-ring"></div><div class="stadium-ring ring-two"></div><div class="hero-number">10</div><div class="hero-ball">⚽</div><div class="hero-sidecard"><span>EXPERT INSIGHT</span><strong>SPORT<br>INTELLIGENCE</strong><small>FOOTBALL · BASKET · TENNIS</small></div></div>
+<div class="hero-artwork" aria-hidden="true"><div class="stadium-ring"></div><div class="stadium-ring ring-two"></div><div class="hero-number">10</div><div class="hero-ball">⚽</div><div class="hero-sidecard"><span>EXPERT INSIGHT</span><strong>SPORT<br>INTELLIGENCE</strong><small>FOOTBALL · BASKETBALL</small></div></div>
 <div class="hero-foot"><span>EXPERT COUPON / 2026</span><span>DES DONNÉES. DES PREUVES. PAS DE PROMESSES.</span></div>
 </section>
 <nav class="workspace-nav" aria-label="Accès rapide au travail"><a href="./analysis.html"><b>01</b><span>Analyses vérifiées</span></a><a href="./calendar.html"><b>02</b><span>Toutes les rencontres à venir</span></a><a href="./live.html"><b>03</b><span>Rencontres en direct</span></a><a href="./status.html"><b>05</b><span>Pilotage du système</span></a></nav>
 <div class="workspace-kicker">01 · CHOISIR LE SPORT</div>
-<nav class="toolbar" id="sports"><button class="tab active" data-sport="all">🌐 Tous</button><button class="tab" data-sport="football">⚽ Football</button><button class="tab" data-sport="basketball">🏀 Basket</button><button class="tab" data-sport="cricket">🏏 Cricket</button><button class="tab" data-sport="tennis">🎾 Tennis</button></nav>
+<nav class="toolbar" id="sports"><button class="tab active" data-sport="all">🌐 Tous</button><button class="tab" data-sport="football">⚽ Football</button><button class="tab" data-sport="basketball">🏀 Basket</button></nav>
 <section class="match-search" id="matchSearch" aria-label="Recherche de rencontres">
 <div class="workspace-kicker">02 · RECHERCHER UN MATCH</div>
 <label for="matchSearchInput">Chercher par équipe, compétition, pays, sport ou date</label>
@@ -429,6 +433,19 @@ body,.wrap,#matches,#analysisShelf,#analysisCards{overflow-anchor:none}
 <div class="workspace-kicker">FENÊTRE TEMPORELLE GLISSANTE · 24 HEURES</div><div class="toolbar" id="filters"><span class="hint">Les rencontres quittent Accueil dès leur heure de début prévue. Le statut live reste réservé à une confirmation de source.</span><button class="primary" id="refresh">↻ Actualiser</button></div>
 <div class="workspace-kicker" id="dashboard">RENCONTRES DANS LES 24 PROCHAINES HEURES</div><section class="stats"><div class="stat"><strong id="received">—</strong><span>Rencontres reçues</span></div><div class="stat"><strong id="shown">—</strong><span>Dans les prochaines 24 h</span></div><div class="stat"><strong id="updated">—</strong><span>Dernière actualisation</span></div><div class="stat"><strong id="priorityCount">—</strong><span>À analyser d’abord</span></div></section>
 
+
+<section class="data-bank" id="dataBank" aria-label="Richesse vérifiée de la banque de données">
+ <div class="data-bank-head"><strong>▦ BANQUE DE DONNÉES · FOOTBALL & BASKETBALL</strong><small id="bankUpdated">Vérification du dernier cycle…</small></div>
+ <div class="data-bank-grid">
+  <div class="data-bank-item"><strong id="bankFootball">—</strong><span>Rencontres football actives</span></div>
+  <div class="data-bank-item"><strong id="bankBasketball">—</strong><span>Rencontres basketball actives</span></div>
+  <div class="data-bank-item"><strong id="bankArchive">—</strong><span>Résultats archivés vérifiés</span></div>
+  <div class="data-bank-item"><strong id="bankTeams">—</strong><span>Équipes profilées dans les archives</span></div>
+  <div class="data-bank-item"><strong id="bankObservations">—</strong><span>Observations de sources conservées</span></div>
+  <div class="data-bank-item"><strong id="bankBasketHistory">—</strong><span>Résultats historiques basketball référencés</span></div>
+ </div>
+ <p class="data-bank-note" id="bankNote">Les chiffres proviennent du rapport interne du dernier cycle. Les archives historiques ne sont pas présentées comme des statistiques du prochain match.</p>
+</section>
 <div class="sectionhead" id="matches-heading"><h3>Rencontres & pronostics</h3><a href="./calendar.html" style="color:var(--green);font-weight:800;text-decoration:none">Calendrier ↗</a> · <span class="hint">Triées par jour puis par heure · heure d’Algérie</span></div><nav class="calendarbar" id="calendarDays" aria-label="Choisir un jour"><button class="daychip active" data-day="all"><strong>Tous</strong><small>Les dates</small></button></nav><div class="sectionhead"><h3 id="heading">Rencontres disponibles</h3><span class="hint" id="period">Priorité = informations vérifiables + échéance proche</span></div><section class="matches" id="matches"><div class="empty"><strong>En attente des données sportives</strong><p>Le calendrier gratuit est actualisé automatiquement par GitHub Actions.</p></div></section>
 
 <div class="notice">Les analyses sont informatives et ne garantissent aucun résultat. Les statistiques ne sont affichées que si elles sont fournies par une source vérifiable. Les cotes et promotions des bookmakers sont exclues des calculs.</div>
@@ -1172,6 +1189,21 @@ function loadTeamAnalysis(m){
  }
  box.innerHTML='<strong>Collecte en attente.</strong><p class="hint" style="margin:6px 0 0">Les résultats récents vérifiés ne sont pas encore disponibles pour cette rencontre. Le site attend une collecte depuis ses sources autorisées ; aucune donnée ne sera inventée ni récupérée depuis un fournisseur non validé.</p>';
 }
+
+async function refreshDataBank(){
+ const ids=['bankFootball','bankBasketball','bankArchive','bankTeams','bankObservations','bankBasketHistory'];
+ const fmt=value=>Number.isFinite(Number(value))?new Intl.NumberFormat('fr-FR').format(Number(value)):'—';
+ try{
+  const response=await fetch('./data/system-status.json',{headers:{accept:'application/json'},cache:'no-store'});
+  if(!response.ok)throw Error('Rapport indisponible');
+  const report=await response.json(),m=report.metrics||{},a=report.archive_research?.coverage||{};
+  const values=[m.sport_counts?.football,m.sport_counts?.basketball,m.verified_archived_results,m.archive_teams_profiled,m.source_observations,a.basketball_historical_results];
+  ids.forEach((id,index)=>{const node=$(id);if(node)node.textContent=fmt(values[index]);});
+  const stamp=report.generated_at?new Intl.DateTimeFormat('fr-FR',{day:'2-digit',month:'short',hour:'2-digit',minute:'2-digit',timeZone:'Africa/Algiers'}).format(new Date(report.generated_at)):'date non communiquée';
+  $('bankUpdated').textContent='Cycle vérifié · '+stamp;
+  $('bankNote').textContent=(m.queued_deep_review_tasks??0)+' missions approfondies restent en attente de preuves. Les références historiques basketball sont conservées séparément ; elles ne deviennent pas automatiquement des analyses de rencontres.';
+ }catch(error){$('bankUpdated').textContent='Rapport temporairement indisponible';$('bankNote').textContent='La banque interne reste conservée. Les chiffres seront affichés au prochain chargement réussi du rapport.';}
+}
 async function refreshSimulationData(){
  try{
   const response=await fetch('./data/simulation-lab.json',{headers:{accept:'application/json'},cache:'default'});
@@ -1212,6 +1244,6 @@ $('calendarDays').addEventListener('click',e=>{const b=e.target.closest('[data-d
 $('filters').addEventListener('click',e=>{const b=e.target.closest('[data-status]');if(b){status=b.dataset.status;visibleMatchLimit=MATCHES_PER_BATCH;document.querySelectorAll('.filter').forEach(x=>x.classList.toggle('active',x===b));render();}});
 $('instantDiagnostic').addEventListener('click',()=>{const match=all.find(item=>String(item.id??(item.home+'-'+item.away+'-'+item.date))===$('modal').dataset.matchId);showInstantDiagnostic(match);});
 $('askLocalAi').addEventListener('click',()=>{const match=all.find(item=>String(item.id??(item.home+'-'+item.away+'-'+item.date))===$('modal').dataset.matchId);requestLocalAi(match);});
-$('refresh').addEventListener('click',load);$('close').addEventListener('click',()=>{const modal=$('modal');modal.close();delete modal.dataset.matchId;modal.classList.remove('inline-details');document.body.appendChild(modal);});/* Chargements effectués au démarrage : aucune reconstruction différée au passage d'une rubrique pendant le défilement. */load();refreshSimulationData();setInterval(()=>{const signature=filtered().map(m=>String(m.id)).join('|');if(signature!==homeWindowSignature)render();},60000);
+$('refresh').addEventListener('click',load);$('close').addEventListener('click',()=>{const modal=$('modal');modal.close();delete modal.dataset.matchId;modal.classList.remove('inline-details');document.body.appendChild(modal);});/* Chargements effectués au démarrage : aucune reconstruction différée au passage d'une rubrique pendant le défilement. */load();refreshSimulationData();refreshDataBank();setInterval(()=>{const signature=filtered().map(m=>String(m.id)).join('|');if(signature!==homeWindowSignature)render();},60000);
 })();
 </script></body></html>
