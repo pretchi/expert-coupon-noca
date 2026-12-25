@@ -634,7 +634,7 @@ function renderAnalysisShelf(base){
   return !!(sim&&Array.isArray(sim.markets?.result_1x2)&&sim.markets.result_1x2.filter(x=>['1','X','2'].includes(String(x.selection))&&Number.isFinite(Number(x.probability_percent))).length===3);
  };
  const analyzed=(base||[]).filter(m=>{
-  if(!m||!['upcoming','live'].includes(String(m.status||'').toLowerCase())||!Number.isFinite(Date.parse(m.date))||Date.parse(m.date)<=now)return false;
+  if(!m||!['upcoming','live'].includes(String(m.status||'').toLowerCase())||!Number.isFinite(Date.parse(m.date))||(String(m.status).toLowerCase()!=='live'&&Date.parse(m.date)<=now))return false;
   if(m.sport==='football')return hasSimulation(m)||m.prediction?.status==='available';
   if(m.sport==='basketball')return m.basketball_analysis?.status==='available'&&!!m.basketball_analysis?.projection;
   return m.analysis_status==='available'||m.analysis?.status==='available'||m.sport_analysis?.status==='available';
@@ -729,8 +729,18 @@ function showInstantDiagnostic(match){
  const output=$('instantResult');
  if(!match)return;
  const sim=simulationByMatch.get(String(match.id));
+ if(match.sport==='basketball'){
+  const b=match.basketball_analysis||{},p=b.projection||{};
+  if(b.status!=='available'||!Number.isFinite(Number(p.home_points))||!Number.isFinite(Number(p.away_points))){
+   output.textContent='Projection basket non disponible : les données vérifiées ne suffisent pas. Aucun score ne sera inventé.';
+   return;
+  }
+  const lean=p.lean==='avantage_domicile'?'Avantage '+match.home:p.lean==='avantage_exterieur'?'Avantage '+match.away:'Match serré';
+  output.textContent='Tendance principale : '+lean+'.\\nProjection : '+match.home+' '+Number(p.home_points).toFixed(1)+' — '+match.away+' '+Number(p.away_points).toFixed(1)+' points.\\nÉchantillon : '+(b.sample?.home??'—')+' / '+(b.sample?.away??'—')+' matchs.\\nRisque : projection indicative ; blessures, rotations et compositions non confirmées.';
+  return;
+ }
  if(match.sport!=='football'){
-  output.textContent='Le diagnostic instantané est actuellement disponible uniquement pour le football.';
+  output.textContent='Analyse spécifique non disponible pour ce sport : les données nécessaires ne sont pas encore confirmées.';
   return;
  }
  if(!sim){
@@ -945,6 +955,7 @@ function detail(m,inlineCard=null){
   modal.scrollIntoView({behavior:'smooth',block:'nearest'});
  }else{if(modal.open)modal.close();modal.classList.remove('inline-details');if(!document.body.contains(modal))document.body.appendChild(modal);modal.showModal();}
  loadTeamAnalysis(m);
+ showInstantDiagnostic(m);
 }
 
 function renderHeadToHead(m){
