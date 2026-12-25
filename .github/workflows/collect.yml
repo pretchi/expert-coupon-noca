@@ -56,13 +56,6 @@ jobs:
         env:
           TAVILY_API_KEY: ${{ secrets.TAVILY_API_KEY }}
           TAVILY_FREE_QUOTA_CONFIRMED: ${{ vars.TAVILY_FREE_QUOTA_CONFIRMED }}
-        run: node scripts/collect-tavily-discovery.mjs
-      - name: Collect tennis fixtures from independent free fallback (optional)
-        continue-on-error: true
-        env:
-          LIVE_TENNIS_API_KEY: ${{ secrets.LIVE_TENNIS_API_KEY }}
-          LIVE_TENNIS_FREE_QUOTA_CONFIRMED: ${{ vars.LIVE_TENNIS_FREE_QUOTA_CONFIRMED }}
-        run: node scripts/collect-tennis-fallback.mjs
       - name: Check external sports collector syntax
         run: node --check scripts/collect-external-sports-data.mjs
       - name: Collect licensed historical and detailed sports datasets
