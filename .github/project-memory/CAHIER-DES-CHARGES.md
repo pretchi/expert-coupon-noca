@@ -732,3 +732,32 @@ La chaîne actuellement présente dans `main` comprend deux étapes complémenta
 Le workflow actif exécute ces étapes dans cet ordre après l'archivage. Le site Pages est assemblé dans `_site` à partir des six pages utilisateur et de quatre fichiers de données nécessaires à l'affichage ; les fichiers annuels d'archives et les rapports internes de recherche ne sont pas copiés dans l'artefact Pages. Le dépôt GitHub reste public : les fichiers versionnés peuvent toutefois être consultés directement dans le dépôt.
 
 Ne pas retirer ces étapes sans vérifier les contrats de fichiers du simulateur et du validateur. Les anciennes notes parlant d'une seule sortie canonique peuvent être lues comme historiques ; la chaîne ci-dessus est la référence opérationnelle la plus récente.
+
+
+## 5.4 Banque de données et archives — mémoire interne, non rubrique publique
+
+Décision du propriétaire : **la Banque de données et les Archives sont des composants internes de la plateforme**. Elles ne doivent pas apparaître comme des pages ou des destinations dans la navigation utilisateur principale. Elles ne doivent pas encombrer les rubriques Accueil, À venir, En direct ou Analyses.
+
+- Les fichiers structurés restent gérés dans `data/` : archives annuelles, index d'archives, banque de connaissances, recherche historique, intelligence d'archives, rapports et registre des sources.
+- La conservation d'une rencontre dans les archives ne signifie pas que son résultat est confirmé. Seules les rencontres explicitement terminées, avec score exploitable, URL source et horodatage de vérification, alimentent les statistiques historiques.
+- Les archives sans preuve suffisante restent conservées comme éléments non confirmés, mais sont exclues des calculs de forme, bilans, confrontations et simulations.
+- Les statistiques absentes (corners, tirs, cartons, fautes, événements joueurs, etc.) restent inconnues ; elles ne sont jamais reconstituées à partir du score final.
+- Le tableau Pilotage peut exposer un résumé opérationnel de cette mémoire (volume conservé, résultats confirmés, équipes étudiées, confrontations et fraîcheur de l'agent), mais pas transformer la banque ou les archives en pages publiques de navigation.
+- Les fichiers JSON du dépôt GitHub Pages restent techniquement téléchargeables tant que le dépôt est public. « Interne » signifie ici interne à l'architecture et absent de l'interface de navigation, et non secret ou protégé par authentification. Une confidentialité réelle nécessiterait une architecture privée distincte.
+
+### Agent d'étude des archives et restitution au simulateur
+
+Le rôle existant `archive-research-agent` et le traitement `scripts/archive-study-agent.mjs` sont conservés et renforcés ; ne pas créer un agent concurrent inutile.
+
+Chaîne obligatoire à chaque cycle de données :
+1. `scripts/archive.mjs` conserve les rencontres archivées et sépare les statuts terminés confirmés des résultats incertains.
+2. `scripts/archive-research-agent.mjs` étudie les archives annuelles, contrôle les preuves et construit les profils d'équipes, historiques de résultats, confrontations, compétitions et buteurs documentés.
+3. `scripts/archive-study-agent.mjs` audite la couverture et la qualité, puis publie `data/archive-study.json` et `data/archive-intelligence.json`, mémoire interne structurée pour réutilisation.
+4. `scripts/build-knowledge-base.mjs` enrichit la base de connaissances.
+5. `scripts/validate-archive-memory.mjs` vérifie les preuves, les dates, les scores et la cohérence avant utilisation.
+6. `scripts/simulate-matches.mjs` consulte désormais en priorité `data/archive-intelligence.json` lorsque cette mémoire est fraîche et possède des scores confirmés ; sinon, il peut revenir à `data/archive-research.json` si cette dernière est fraîche. Il ne consomme que les résultats antérieurs au coup d'envoi, avec URL source et horodatage valides.
+7. Le coordinateur et Pilotage rendent visibles l'état réel, les volumes et les éventuels blocages. Le mode d'exécution doit rester qualifié de déterministe tant qu'un véritable LLM n'exécute pas ces missions.
+
+Le workflow `.github/workflows/agents.yml` exécute l'étude des archives avant la simulation et doit se déclencher si le script d'étude est modifié. Aucune archive ne peut être supprimée uniquement parce qu'elle n'est pas immédiatement utile : elle est conservée pour une recherche future.
+
+Règle de restitution : quand une future analyse demande l'historique d'une équipe, d'un joueur, d'une compétition ou d'une confrontation, l'agent doit retrouver les données pertinentes, fournir leur provenance, leur date, leur échantillon et signaler les lacunes. Ne jamais traiter une absence de données comme une valeur nulle ou une preuve négative.
