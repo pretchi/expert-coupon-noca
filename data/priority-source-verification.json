@@ -1,15 +1,15 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-25T21:37:42.699Z",
+  "generated_at": "2026-12-25T21:58:52.145Z",
   "window_hours": 72,
   "execution_mode": "deterministic_source_provenance_audit_no_page_content_claims",
-  "limitations": "Contrôle des URL, identifiants externes, horodatages et domaines fournisseurs. Ce rapport ne prétend pas vérifier le contenu des pages, les compositions ou les blessures.",
+  "limitations": "Contrôle des URL, identifiants externes, horodatages et domaines fournisseurs. Les références secondaires dont la filiation amont n’est pas établie sont exclues du décompte indépendant. Ce rapport ne prétend pas vérifier le contenu des pages, les compositions ou les blessures.",
   "summary": {
-    "priority_matches_checked": 82,
+    "priority_matches_checked": 80,
     "provenance_multi_source": 5,
-    "single_source_review": 77,
+    "single_source_review": 75,
     "insufficient_provenance": 0,
-    "invalid_source_records": 0
+    "invalid_source_records": 40
   },
   "matches": [
     {
@@ -24,7 +24,7 @@
         "espn.com"
       ],
       "valid_source_records": 1,
-      "invalid_source_records": 0,
+      "invalid_source_records": 1,
       "latest_verified_at": "2026-12-25T21:13:24.281Z",
       "evidence": [
         {
@@ -35,7 +35,18 @@
           "verified_at": "2026-12-25T21:13:24.281Z"
         }
       ],
-      "invalid_records": []
+      "invalid_records": [
+        {
+          "source": "Sporting Events",
+          "provider": "sporting-events.org",
+          "source_url": "https://sporting-events.org/data/nba/",
+          "external_id": "sporting-events:basketball:57:2026-12-25",
+          "verified_at": "2026-12-25T21:46:11.339Z",
+          "reasons": [
+            "upstream_independence_not_verified"
+          ]
+        }
+      ]
     },
     {
       "match_id": "espn-basketball-401909100",
@@ -49,7 +60,7 @@
         "espn.com"
       ],
       "valid_source_records": 1,
-      "invalid_source_records": 0,
+      "invalid_source_records": 1,
       "latest_verified_at": "2026-12-25T21:13:24.281Z",
       "evidence": [
         {
@@ -60,7 +71,18 @@
           "verified_at": "2026-12-25T21:13:24.281Z"
         }
       ],
-      "invalid_records": []
+      "invalid_records": [
+        {
+          "source": "Sporting Events",
+          "provider": "sporting-events.org",
+          "source_url": "https://sporting-events.org/data/nba/",
+          "external_id": "sporting-events:basketball:58:2026-12-26",
+          "verified_at": "2026-12-25T21:46:11.339Z",
+          "reasons": [
+            "upstream_independence_not_verified"
+          ]
+        }
+      ]
     },
     {
       "match_id": "espn-basketball-401909101",
@@ -74,7 +96,7 @@
         "espn.com"
       ],
       "valid_source_records": 1,
-      "invalid_source_records": 0,
+      "invalid_source_records": 1,
       "latest_verified_at": "2026-12-25T21:13:24.281Z",
       "evidence": [
         {
@@ -85,7 +107,18 @@
           "verified_at": "2026-12-25T21:13:24.281Z"
         }
       ],
-      "invalid_records": []
+      "invalid_records": [
+        {
+          "source": "Sporting Events",
+          "provider": "sporting-events.org",
+          "source_url": "https://sporting-events.org/data/nba/",
+          "external_id": "sporting-events:basketball:59:2026-12-26",
+          "verified_at": "2026-12-25T21:46:11.339Z",
+          "reasons": [
+            "upstream_independence_not_verified"
+          ]
+        }
+      ]
     },
     {
       "match_id": "espn-401878737",
@@ -101,7 +134,7 @@
         "thesportsdb.com"
       ],
       "valid_source_records": 3,
-      "invalid_source_records": 0,
+      "invalid_source_records": 1,
       "latest_verified_at": "2026-12-25T21:12:08.055Z",
       "evidence": [
         {
@@ -126,7 +159,18 @@
           "verified_at": "2026-12-25T06:18:25.679Z"
         }
       ],
-      "invalid_records": []
+      "invalid_records": [
+        {
+          "source": "OpenFootball",
+          "provider": "openfootball.org",
+          "source_url": "https://github.com/openfootball/football.json/blob/master/2026-27/en.1.json",
+          "external_id": "openfootball:2026-27:en.1.json:2026-12-26:aston villa:leeds united",
+          "verified_at": "2026-12-25T21:46:11.339Z",
+          "reasons": [
+            "upstream_independence_not_verified"
+          ]
+        }
+      ]
     },
     {
       "match_id": "espn-401880075",
@@ -140,7 +184,7 @@
         "espn.com"
       ],
       "valid_source_records": 1,
-      "invalid_source_records": 0,
+      "invalid_source_records": 1,
       "latest_verified_at": "2026-12-25T21:12:12.689Z",
       "evidence": [
         {
@@ -151,7 +195,18 @@
           "verified_at": "2026-12-25T21:12:12.689Z"
         }
       ],
-      "invalid_records": []
+      "invalid_records": [
+        {
+          "source": "OpenFootball",
+          "provider": "openfootball.org",
+          "source_url": "https://github.com/openfootball/football.json/blob/master/2026-27/en.2.json",
+          "external_id": "openfootball:2026-27:en.2.json:2026-12-26:bolton wanderers:burnley",
+          "verified_at": "2026-12-25T21:46:11.339Z",
+          "reasons": [
+            "upstream_independence_not_verified"
+          ]
+        }
+      ]
     },
     {
       "match_id": "2501517",
@@ -166,7 +221,7 @@
         "thesportsdb.com"
       ],
       "valid_source_records": 3,
-      "invalid_source_records": 0,
+      "invalid_source_records": 1,
       "latest_verified_at": "2026-12-25T21:12:12.689Z",
       "evidence": [
         {
@@ -191,7 +246,18 @@
           "verified_at": "2026-12-25T21:12:12.689Z"
         }
       ],
-      "invalid_records": []
+      "invalid_records": [
+        {
+          "source": "OpenFootball",
+          "provider": "openfootball.org",
+          "source_url": "https://github.com/openfootball/football.json/blob/master/2026-27/en.2.json",
+          "external_id": "openfootball:2026-27:en.2.json:2026-12-26:sheffield united:middlesbrough",
+          "verified_at": "2026-12-25T21:46:11.339Z",
+          "reasons": [
+            "upstream_independence_not_verified"
+          ]
+        }
+      ]
     },
     {
       "match_id": "espn-401878906",
@@ -207,14 +273,14 @@
       ],
       "valid_source_records": 2,
       "invalid_source_records": 0,
-      "latest_verified_at": "2026-12-25T21:12:46.514Z",
+      "latest_verified_at": "2026-12-25T21:56:16.599Z",
       "evidence": [
         {
           "source": "ESPN",
           "provider": "espn.com",
           "source_url": "https://www.espn.com/soccer/scoreboard/_/league/bel.1",
           "external_id": "espn-401878906",
-          "verified_at": "2026-12-25T21:12:46.514Z"
+          "verified_at": "2026-12-25T21:56:16.599Z"
         },
         {
           "source": "TheSportsDB",
@@ -263,7 +329,7 @@
         "espn.com"
       ],
       "valid_source_records": 1,
-      "invalid_source_records": 0,
+      "invalid_source_records": 1,
       "latest_verified_at": "2026-12-25T21:12:08.055Z",
       "evidence": [
         {
@@ -274,7 +340,18 @@
           "verified_at": "2026-12-25T21:12:08.055Z"
         }
       ],
-      "invalid_records": []
+      "invalid_records": [
+        {
+          "source": "OpenFootball",
+          "provider": "openfootball.org",
+          "source_url": "https://github.com/openfootball/football.json/blob/master/2026-27/en.1.json",
+          "external_id": "openfootball:2026-27:en.1.json:2026-12-26:everton:sunderland",
+          "verified_at": "2026-12-25T21:46:11.339Z",
+          "reasons": [
+            "upstream_independence_not_verified"
+          ]
+        }
+      ]
     },
     {
       "match_id": "espn-401878734",
@@ -288,7 +365,7 @@
         "espn.com"
       ],
       "valid_source_records": 1,
-      "invalid_source_records": 0,
+      "invalid_source_records": 1,
       "latest_verified_at": "2026-12-25T21:12:08.055Z",
       "evidence": [
         {
@@ -299,7 +376,18 @@
           "verified_at": "2026-12-25T21:12:08.055Z"
         }
       ],
-      "invalid_records": []
+      "invalid_records": [
+        {
+          "source": "OpenFootball",
+          "provider": "openfootball.org",
+          "source_url": "https://github.com/openfootball/football.json/blob/master/2026-27/en.1.json",
+          "external_id": "openfootball:2026-27:en.1.json:2026-12-26:fulham:brighton hove albion",
+          "verified_at": "2026-12-25T21:46:11.339Z",
+          "reasons": [
+            "upstream_independence_not_verified"
+          ]
+        }
+      ]
     },
     {
       "match_id": "openligadb-86695",
@@ -338,7 +426,7 @@
         "espn.com"
       ],
       "valid_source_records": 1,
-      "invalid_source_records": 0,
+      "invalid_source_records": 1,
       "latest_verified_at": "2026-12-25T21:12:08.055Z",
       "evidence": [
         {
@@ -349,7 +437,18 @@
           "verified_at": "2026-12-25T21:12:08.055Z"
         }
       ],
-      "invalid_records": []
+      "invalid_records": [
+        {
+          "source": "OpenFootball",
+          "provider": "openfootball.org",
+          "source_url": "https://github.com/openfootball/football.json/blob/master/2026-27/en.1.json",
+          "external_id": "openfootball:2026-27:en.1.json:2026-12-26:tottenham hotspur:bournemouth",
+          "verified_at": "2026-12-25T21:46:11.339Z",
+          "reasons": [
+            "upstream_independence_not_verified"
+          ]
+        }
+      ]
     },
     {
       "match_id": "espn-401879196",
@@ -363,7 +462,7 @@
         "espn.com"
       ],
       "valid_source_records": 1,
-      "invalid_source_records": 0,
+      "invalid_source_records": 1,
       "latest_verified_at": "2026-12-25T21:12:08.055Z",
       "evidence": [
         {
@@ -374,7 +473,18 @@
           "verified_at": "2026-12-25T21:12:08.055Z"
         }
       ],
-      "invalid_records": []
+      "invalid_records": [
+        {
+          "source": "OpenFootball",
+          "provider": "openfootball.org",
+          "source_url": "https://github.com/openfootball/football.json/blob/master/2026-27/en.1.json",
+          "external_id": "openfootball:2026-27:en.1.json:2026-12-26:ipswich town:brentford",
+          "verified_at": "2026-12-25T21:46:11.339Z",
+          "reasons": [
+            "upstream_independence_not_verified"
+          ]
+        }
+      ]
     },
     {
       "match_id": "espn-401880076",
@@ -388,7 +498,7 @@
         "espn.com"
       ],
       "valid_source_records": 1,
-      "invalid_source_records": 0,
+      "invalid_source_records": 1,
       "latest_verified_at": "2026-12-25T21:12:12.689Z",
       "evidence": [
         {
@@ -399,7 +509,18 @@
           "verified_at": "2026-12-25T21:12:12.689Z"
         }
       ],
-      "invalid_records": []
+      "invalid_records": [
+        {
+          "source": "OpenFootball",
+          "provider": "openfootball.org",
+          "source_url": "https://github.com/openfootball/football.json/blob/master/2026-27/en.2.json",
+          "external_id": "openfootball:2026-27:en.2.json:2026-12-26:blackburn rovers:birmingham city",
+          "verified_at": "2026-12-25T21:46:11.339Z",
+          "reasons": [
+            "upstream_independence_not_verified"
+          ]
+        }
+      ]
     },
     {
       "match_id": "espn-401880074",
@@ -413,7 +534,7 @@
         "espn.com"
       ],
       "valid_source_records": 1,
-      "invalid_source_records": 0,
+      "invalid_source_records": 1,
       "latest_verified_at": "2026-12-25T21:12:12.689Z",
       "evidence": [
         {
@@ -424,7 +545,18 @@
           "verified_at": "2026-12-25T21:12:12.689Z"
         }
       ],
-      "invalid_records": []
+      "invalid_records": [
+        {
+          "source": "OpenFootball",
+          "provider": "openfootball.org",
+          "source_url": "https://github.com/openfootball/football.json/blob/master/2026-27/en.2.json",
+          "external_id": "openfootball:2026-27:en.2.json:2026-12-26:cardiff city:millwall",
+          "verified_at": "2026-12-25T21:46:11.339Z",
+          "reasons": [
+            "upstream_independence_not_verified"
+          ]
+        }
+      ]
     },
     {
       "match_id": "espn-401880073",
@@ -438,7 +570,7 @@
         "espn.com"
       ],
       "valid_source_records": 1,
-      "invalid_source_records": 0,
+      "invalid_source_records": 1,
       "latest_verified_at": "2026-12-25T21:12:12.689Z",
       "evidence": [
         {
@@ -449,7 +581,18 @@
           "verified_at": "2026-12-25T21:12:12.689Z"
         }
       ],
-      "invalid_records": []
+      "invalid_records": [
+        {
+          "source": "OpenFootball",
+          "provider": "openfootball.org",
+          "source_url": "https://github.com/openfootball/football.json/blob/master/2026-27/en.2.json",
+          "external_id": "openfootball:2026-27:en.2.json:2026-12-26:charlton athletic:southampton",
+          "verified_at": "2026-12-25T21:46:11.339Z",
+          "reasons": [
+            "upstream_independence_not_verified"
+          ]
+        }
+      ]
     },
     {
       "match_id": "espn-401880072",
@@ -463,7 +606,7 @@
         "espn.com"
       ],
       "valid_source_records": 1,
-      "invalid_source_records": 0,
+      "invalid_source_records": 1,
       "latest_verified_at": "2026-12-25T21:12:12.689Z",
       "evidence": [
         {
@@ -474,7 +617,18 @@
           "verified_at": "2026-12-25T21:12:12.689Z"
         }
       ],
-      "invalid_records": []
+      "invalid_records": [
+        {
+          "source": "OpenFootball",
+          "provider": "openfootball.org",
+          "source_url": "https://github.com/openfootball/football.json/blob/master/2026-27/en.2.json",
+          "external_id": "openfootball:2026-27:en.2.json:2026-12-26:lincoln city:west bromwich albion",
+          "verified_at": "2026-12-25T21:46:11.339Z",
+          "reasons": [
+            "upstream_independence_not_verified"
+          ]
+        }
+      ]
     },
     {
       "match_id": "espn-401880071",
@@ -488,7 +642,7 @@
         "espn.com"
       ],
       "valid_source_records": 1,
-      "invalid_source_records": 0,
+      "invalid_source_records": 1,
       "latest_verified_at": "2026-12-25T21:12:12.689Z",
       "evidence": [
         {
@@ -499,7 +653,18 @@
           "verified_at": "2026-12-25T21:12:12.689Z"
         }
       ],
-      "invalid_records": []
+      "invalid_records": [
+        {
+          "source": "OpenFootball",
+          "provider": "openfootball.org",
+          "source_url": "https://github.com/openfootball/football.json/blob/master/2026-27/en.2.json",
+          "external_id": "openfootball:2026-27:en.2.json:2026-12-26:portsmouth:watford",
+          "verified_at": "2026-12-25T21:46:11.339Z",
+          "reasons": [
+            "upstream_independence_not_verified"
+          ]
+        }
+      ]
     },
     {
       "match_id": "espn-401880070",
@@ -513,7 +678,7 @@
         "espn.com"
       ],
       "valid_source_records": 1,
-      "invalid_source_records": 0,
+      "invalid_source_records": 1,
       "latest_verified_at": "2026-12-25T21:12:12.689Z",
       "evidence": [
         {
@@ -524,7 +689,18 @@
           "verified_at": "2026-12-25T21:12:12.689Z"
         }
       ],
-      "invalid_records": []
+      "invalid_records": [
+        {
+          "source": "OpenFootball",
+          "provider": "openfootball.org",
+          "source_url": "https://github.com/openfootball/football.json/blob/master/2026-27/en.2.json",
+          "external_id": "openfootball:2026-27:en.2.json:2026-12-26:preston north end:derby county",
+          "verified_at": "2026-12-25T21:46:11.339Z",
+          "reasons": [
+            "upstream_independence_not_verified"
+          ]
+        }
+      ]
     },
     {
       "match_id": "espn-401880069",
@@ -538,7 +714,7 @@
         "espn.com"
       ],
       "valid_source_records": 1,
-      "invalid_source_records": 0,
+      "invalid_source_records": 1,
       "latest_verified_at": "2026-12-25T21:12:12.689Z",
       "evidence": [
         {
@@ -549,7 +725,18 @@
           "verified_at": "2026-12-25T21:12:12.689Z"
         }
       ],
-      "invalid_records": []
+      "invalid_records": [
+        {
+          "source": "OpenFootball",
+          "provider": "openfootball.org",
+          "source_url": "https://github.com/openfootball/football.json/blob/master/2026-27/en.2.json",
+          "external_id": "openfootball:2026-27:en.2.json:2026-12-26:queens park rangers:bristol city",
+          "verified_at": "2026-12-25T21:46:11.339Z",
+          "reasons": [
+            "upstream_independence_not_verified"
+          ]
+        }
+      ]
     },
     {
       "match_id": "espn-401879680",
@@ -563,7 +750,7 @@
         "espn.com"
       ],
       "valid_source_records": 1,
-      "invalid_source_records": 0,
+      "invalid_source_records": 1,
       "latest_verified_at": "2026-12-25T21:12:12.689Z",
       "evidence": [
         {
@@ -574,7 +761,18 @@
           "verified_at": "2026-12-25T21:12:12.689Z"
         }
       ],
-      "invalid_records": []
+      "invalid_records": [
+        {
+          "source": "OpenFootball",
+          "provider": "openfootball.org",
+          "source_url": "https://github.com/openfootball/football.json/blob/master/2026-27/en.2.json",
+          "external_id": "openfootball:2026-27:en.2.json:2026-12-26:stoke city:wrexham",
+          "verified_at": "2026-12-25T21:46:11.339Z",
+          "reasons": [
+            "upstream_independence_not_verified"
+          ]
+        }
+      ]
     },
     {
       "match_id": "espn-401879679",
@@ -588,7 +786,7 @@
         "espn.com"
       ],
       "valid_source_records": 1,
-      "invalid_source_records": 0,
+      "invalid_source_records": 1,
       "latest_verified_at": "2026-12-25T21:12:12.689Z",
       "evidence": [
         {
@@ -599,7 +797,18 @@
           "verified_at": "2026-12-25T21:12:12.689Z"
         }
       ],
-      "invalid_records": []
+      "invalid_records": [
+        {
+          "source": "OpenFootball",
+          "provider": "openfootball.org",
+          "source_url": "https://github.com/openfootball/football.json/blob/master/2026-27/en.2.json",
+          "external_id": "openfootball:2026-27:en.2.json:2026-12-26:west ham united:norwich city",
+          "verified_at": "2026-12-25T21:46:11.339Z",
+          "reasons": [
+            "upstream_independence_not_verified"
+          ]
+        }
+      ]
     },
     {
       "match_id": "espn-401879678",
@@ -613,7 +822,7 @@
         "espn.com"
       ],
       "valid_source_records": 1,
-      "invalid_source_records": 0,
+      "invalid_source_records": 1,
       "latest_verified_at": "2026-12-25T21:12:12.689Z",
       "evidence": [
         {
@@ -624,7 +833,18 @@
           "verified_at": "2026-12-25T21:12:12.689Z"
         }
       ],
-      "invalid_records": []
+      "invalid_records": [
+        {
+          "source": "OpenFootball",
+          "provider": "openfootball.org",
+          "source_url": "https://github.com/openfootball/football.json/blob/master/2026-27/en.2.json",
+          "external_id": "openfootball:2026-27:en.2.json:2026-12-26:wolverhampton wanderers:swansea city",
+          "verified_at": "2026-12-25T21:46:11.339Z",
+          "reasons": [
+            "upstream_independence_not_verified"
+          ]
+        }
+      ]
     },
     {
       "match_id": "2494524",
@@ -640,7 +860,7 @@
       ],
       "valid_source_records": 3,
       "invalid_source_records": 0,
-      "latest_verified_at": "2026-12-25T21:12:17.519Z",
+      "latest_verified_at": "2026-12-25T21:55:47.478Z",
       "evidence": [
         {
           "source": "ESPN",
@@ -661,7 +881,7 @@
           "provider": "espn.com",
           "source_url": "https://www.espn.com/soccer/scoreboard/_/league/sco.1",
           "external_id": "espn-401878302",
-          "verified_at": "2026-12-25T21:12:17.519Z"
+          "verified_at": "2026-12-25T21:55:47.478Z"
         }
       ],
       "invalid_records": []
@@ -679,14 +899,14 @@
       ],
       "valid_source_records": 1,
       "invalid_source_records": 0,
-      "latest_verified_at": "2026-12-25T21:12:17.519Z",
+      "latest_verified_at": "2026-12-25T21:55:47.478Z",
       "evidence": [
         {
           "source": "ESPN",
           "provider": "espn.com",
           "source_url": "https://www.espn.com/soccer/scoreboard/_/league/sco.1",
           "external_id": "espn-401878301",
-          "verified_at": "2026-12-25T21:12:17.519Z"
+          "verified_at": "2026-12-25T21:55:47.478Z"
         }
       ],
       "invalid_records": []
@@ -704,14 +924,14 @@
       ],
       "valid_source_records": 1,
       "invalid_source_records": 0,
-      "latest_verified_at": "2026-12-25T21:12:17.519Z",
+      "latest_verified_at": "2026-12-25T21:55:47.478Z",
       "evidence": [
         {
           "source": "ESPN",
           "provider": "espn.com",
           "source_url": "https://www.espn.com/soccer/scoreboard/_/league/sco.1",
           "external_id": "espn-401878300",
-          "verified_at": "2026-12-25T21:12:17.519Z"
+          "verified_at": "2026-12-25T21:55:47.478Z"
         }
       ],
       "invalid_records": []
@@ -729,14 +949,14 @@
       ],
       "valid_source_records": 1,
       "invalid_source_records": 0,
-      "latest_verified_at": "2026-12-25T21:12:17.519Z",
+      "latest_verified_at": "2026-12-25T21:55:47.478Z",
       "evidence": [
         {
           "source": "ESPN",
           "provider": "espn.com",
           "source_url": "https://www.espn.com/soccer/scoreboard/_/league/sco.1",
           "external_id": "espn-401878297",
-          "verified_at": "2026-12-25T21:12:17.519Z"
+          "verified_at": "2026-12-25T21:55:47.478Z"
         }
       ],
       "invalid_records": []
@@ -754,14 +974,14 @@
       ],
       "valid_source_records": 1,
       "invalid_source_records": 0,
-      "latest_verified_at": "2026-12-25T21:12:46.514Z",
+      "latest_verified_at": "2026-12-25T21:56:16.599Z",
       "evidence": [
         {
           "source": "ESPN",
           "provider": "espn.com",
           "source_url": "https://www.espn.com/soccer/scoreboard/_/league/bel.1",
           "external_id": "espn-401878903",
-          "verified_at": "2026-12-25T21:12:46.514Z"
+          "verified_at": "2026-12-25T21:56:16.599Z"
         }
       ],
       "invalid_records": []
@@ -820,14 +1040,14 @@
       ],
       "valid_source_records": 1,
       "invalid_source_records": 0,
-      "latest_verified_at": "2026-12-25T21:12:46.514Z",
+      "latest_verified_at": "2026-12-25T21:56:16.599Z",
       "evidence": [
         {
           "source": "ESPN",
           "provider": "espn.com",
           "source_url": "https://www.espn.com/soccer/scoreboard/_/league/bel.1",
           "external_id": "espn-401878902",
-          "verified_at": "2026-12-25T21:12:46.514Z"
+          "verified_at": "2026-12-25T21:56:16.599Z"
         }
       ],
       "invalid_records": []
@@ -844,7 +1064,7 @@
         "espn.com"
       ],
       "valid_source_records": 1,
-      "invalid_source_records": 0,
+      "invalid_source_records": 1,
       "latest_verified_at": "2026-12-25T21:12:08.055Z",
       "evidence": [
         {
@@ -855,7 +1075,18 @@
           "verified_at": "2026-12-25T21:12:08.055Z"
         }
       ],
-      "invalid_records": []
+      "invalid_records": [
+        {
+          "source": "OpenFootball",
+          "provider": "openfootball.org",
+          "source_url": "https://github.com/openfootball/football.json/blob/master/2026-27/en.1.json",
+          "external_id": "openfootball:2026-27:en.1.json:2026-12-26:hull city:liverpool",
+          "verified_at": "2026-12-25T21:46:11.339Z",
+          "reasons": [
+            "upstream_independence_not_verified"
+          ]
+        }
+      ]
     },
     {
       "match_id": "espn-401878298",
@@ -870,14 +1101,14 @@
       ],
       "valid_source_records": 1,
       "invalid_source_records": 0,
-      "latest_verified_at": "2026-12-25T21:12:17.519Z",
+      "latest_verified_at": "2026-12-25T21:55:47.478Z",
       "evidence": [
         {
           "source": "ESPN",
           "provider": "espn.com",
           "source_url": "https://www.espn.com/soccer/scoreboard/_/league/sco.1",
           "external_id": "espn-401878298",
-          "verified_at": "2026-12-25T21:12:17.519Z"
+          "verified_at": "2026-12-25T21:55:47.478Z"
         }
       ],
       "invalid_records": []
@@ -894,7 +1125,7 @@
         "espn.com"
       ],
       "valid_source_records": 1,
-      "invalid_source_records": 0,
+      "invalid_source_records": 1,
       "latest_verified_at": "2026-12-24T17:24:24.201Z",
       "evidence": [
         {
@@ -905,7 +1136,18 @@
           "verified_at": "2026-12-24T17:24:24.201Z"
         }
       ],
-      "invalid_records": []
+      "invalid_records": [
+        {
+          "source": "Sporting Events",
+          "provider": "sporting-events.org",
+          "source_url": "https://sporting-events.org/data/nba/",
+          "external_id": "sporting-events:basketball:60:2026-12-26",
+          "verified_at": "2026-12-25T21:46:11.339Z",
+          "reasons": [
+            "upstream_independence_not_verified"
+          ]
+        }
+      ]
     },
     {
       "match_id": "espn-401878899",
@@ -920,14 +1162,14 @@
       ],
       "valid_source_records": 1,
       "invalid_source_records": 0,
-      "latest_verified_at": "2026-12-25T21:12:46.514Z",
+      "latest_verified_at": "2026-12-25T21:56:16.599Z",
       "evidence": [
         {
           "source": "ESPN",
           "provider": "espn.com",
           "source_url": "https://www.espn.com/soccer/scoreboard/_/league/bel.1",
           "external_id": "espn-401878899",
-          "verified_at": "2026-12-25T21:12:46.514Z"
+          "verified_at": "2026-12-25T21:56:16.599Z"
         }
       ],
       "invalid_records": []
@@ -945,14 +1187,14 @@
       ],
       "valid_source_records": 1,
       "invalid_source_records": 0,
-      "latest_verified_at": "2026-12-25T21:12:46.514Z",
+      "latest_verified_at": "2026-12-25T21:56:16.599Z",
       "evidence": [
         {
           "source": "ESPN",
           "provider": "espn.com",
           "source_url": "https://www.espn.com/soccer/scoreboard/_/league/bel.1",
           "external_id": "espn-401878898",
-          "verified_at": "2026-12-25T21:12:46.514Z"
+          "verified_at": "2026-12-25T21:56:16.599Z"
         }
       ],
       "invalid_records": []
@@ -969,7 +1211,7 @@
         "espn.com"
       ],
       "valid_source_records": 1,
-      "invalid_source_records": 0,
+      "invalid_source_records": 1,
       "latest_verified_at": "2026-12-25T21:12:08.055Z",
       "evidence": [
         {
@@ -980,7 +1222,18 @@
           "verified_at": "2026-12-25T21:12:08.055Z"
         }
       ],
-      "invalid_records": []
+      "invalid_records": [
+        {
+          "source": "OpenFootball",
+          "provider": "openfootball.org",
+          "source_url": "https://github.com/openfootball/football.json/blob/master/2026-27/en.1.json",
+          "external_id": "openfootball:2026-27:en.1.json:2026-12-26:newcastle united:manchester city",
+          "verified_at": "2026-12-25T21:46:11.339Z",
+          "reasons": [
+            "upstream_independence_not_verified"
+          ]
+        }
+      ]
     },
     {
       "match_id": "espn-basketball-401910188",
@@ -994,7 +1247,7 @@
         "espn.com"
       ],
       "valid_source_records": 1,
-      "invalid_source_records": 0,
+      "invalid_source_records": 1,
       "latest_verified_at": "2026-12-24T17:24:24.201Z",
       "evidence": [
         {
@@ -1005,7 +1258,18 @@
           "verified_at": "2026-12-24T17:24:24.201Z"
         }
       ],
-      "invalid_records": []
+      "invalid_records": [
+        {
+          "source": "Sporting Events",
+          "provider": "sporting-events.org",
+          "source_url": "https://sporting-events.org/data/nba/",
+          "external_id": "sporting-events:basketball:61:2026-12-26",
+          "verified_at": "2026-12-25T21:46:11.339Z",
+          "reasons": [
+            "upstream_independence_not_verified"
+          ]
+        }
+      ]
     },
     {
       "match_id": "espn-basketball-401910189",
@@ -1019,7 +1283,7 @@
         "espn.com"
       ],
       "valid_source_records": 1,
-      "invalid_source_records": 0,
+      "invalid_source_records": 1,
       "latest_verified_at": "2026-12-24T17:24:24.201Z",
       "evidence": [
         {
@@ -1030,7 +1294,18 @@
           "verified_at": "2026-12-24T17:24:24.201Z"
         }
       ],
-      "invalid_records": []
+      "invalid_records": [
+        {
+          "source": "Sporting Events",
+          "provider": "sporting-events.org",
+          "source_url": "https://sporting-events.org/data/nba/",
+          "external_id": "sporting-events:basketball:62:2026-12-26",
+          "verified_at": "2026-12-25T21:46:11.339Z",
+          "reasons": [
+            "upstream_independence_not_verified"
+          ]
+        }
+      ]
     },
     {
       "match_id": "espn-basketball-401910190",
@@ -1044,7 +1319,7 @@
         "espn.com"
       ],
       "valid_source_records": 1,
-      "invalid_source_records": 0,
+      "invalid_source_records": 1,
       "latest_verified_at": "2026-12-24T17:24:24.201Z",
       "evidence": [
         {
@@ -1055,7 +1330,18 @@
           "verified_at": "2026-12-24T17:24:24.201Z"
         }
       ],
-      "invalid_records": []
+      "invalid_records": [
+        {
+          "source": "Sporting Events",
+          "provider": "sporting-events.org",
+          "source_url": "https://sporting-events.org/data/nba/",
+          "external_id": "sporting-events:basketball:63:2026-12-26",
+          "verified_at": "2026-12-25T21:46:11.339Z",
+          "reasons": [
+            "upstream_independence_not_verified"
+          ]
+        }
+      ]
     },
     {
       "match_id": "espn-basketball-401910191",
@@ -1069,7 +1355,7 @@
         "espn.com"
       ],
       "valid_source_records": 1,
-      "invalid_source_records": 0,
+      "invalid_source_records": 1,
       "latest_verified_at": "2026-12-24T17:24:24.201Z",
       "evidence": [
         {
@@ -1080,7 +1366,18 @@
           "verified_at": "2026-12-24T17:24:24.201Z"
         }
       ],
-      "invalid_records": []
+      "invalid_records": [
+        {
+          "source": "Sporting Events",
+          "provider": "sporting-events.org",
+          "source_url": "https://sporting-events.org/data/nba/",
+          "external_id": "sporting-events:basketball:64:2026-12-27",
+          "verified_at": "2026-12-25T21:46:11.339Z",
+          "reasons": [
+            "upstream_independence_not_verified"
+          ]
+        }
+      ]
     },
     {
       "match_id": "espn-basketball-401910192",
@@ -1094,7 +1391,7 @@
         "espn.com"
       ],
       "valid_source_records": 1,
-      "invalid_source_records": 0,
+      "invalid_source_records": 1,
       "latest_verified_at": "2026-12-24T17:24:24.201Z",
       "evidence": [
         {
@@ -1105,32 +1402,18 @@
           "verified_at": "2026-12-24T17:24:24.201Z"
         }
       ],
-      "invalid_records": []
-    },
-    {
-      "match_id": "espn-basketball-401910193",
-      "sport": "basketball",
-      "home": "Dallas Mavericks",
-      "away": "Phoenix Suns",
-      "kickoff_utc": "2026-12-27T01:00:00.000Z",
-      "status": "single_source_review",
-      "independent_source_count": 1,
-      "providers": [
-        "espn.com"
-      ],
-      "valid_source_records": 1,
-      "invalid_source_records": 0,
-      "latest_verified_at": "2026-12-24T17:24:24.201Z",
-      "evidence": [
+      "invalid_records": [
         {
-          "source": "ESPN",
-          "provider": "espn.com",
-          "source_url": "https://www.espn.com/basketball/scoreboard/_/league/nba",
-          "external_id": "espn-basketball-401910193",
-          "verified_at": "2026-12-24T17:24:24.201Z"
+          "source": "Sporting Events",
+          "provider": "sporting-events.org",
+          "source_url": "https://sporting-events.org/data/nba/",
+          "external_id": "sporting-events:basketball:65:2026-12-27",
+          "verified_at": "2026-12-25T21:46:11.339Z",
+          "reasons": [
+            "upstream_independence_not_verified"
+          ]
         }
-      ],
-      "invalid_records": []
+      ]
     },
     {
       "match_id": "espn-basketball-401910194",
@@ -1144,7 +1427,7 @@
         "espn.com"
       ],
       "valid_source_records": 1,
-      "invalid_source_records": 0,
+      "invalid_source_records": 1,
       "latest_verified_at": "2026-12-24T17:24:24.201Z",
       "evidence": [
         {
@@ -1155,7 +1438,18 @@
           "verified_at": "2026-12-24T17:24:24.201Z"
         }
       ],
-      "invalid_records": []
+      "invalid_records": [
+        {
+          "source": "Sporting Events",
+          "provider": "sporting-events.org",
+          "source_url": "https://sporting-events.org/data/nba/",
+          "external_id": "sporting-events:basketball:67:2026-12-27",
+          "verified_at": "2026-12-25T21:46:11.339Z",
+          "reasons": [
+            "upstream_independence_not_verified"
+          ]
+        }
+      ]
     },
     {
       "match_id": "espn-401878299",
@@ -1170,14 +1464,14 @@
       ],
       "valid_source_records": 1,
       "invalid_source_records": 0,
-      "latest_verified_at": "2026-12-25T21:12:19.066Z",
+      "latest_verified_at": "2026-12-25T21:55:49.140Z",
       "evidence": [
         {
           "source": "ESPN",
           "provider": "espn.com",
           "source_url": "https://www.espn.com/soccer/scoreboard/_/league/sco.1",
           "external_id": "espn-401878299",
-          "verified_at": "2026-12-25T21:12:19.066Z"
+          "verified_at": "2026-12-25T21:55:49.140Z"
         }
       ],
       "invalid_records": []
@@ -1270,14 +1564,14 @@
       ],
       "valid_source_records": 1,
       "invalid_source_records": 0,
-      "latest_verified_at": "2026-12-25T21:13:08.298Z",
+      "latest_verified_at": "2026-12-25T21:56:34.465Z",
       "evidence": [
         {
           "source": "ESPN",
           "provider": "espn.com",
           "source_url": "https://www.espn.com/soccer/scoreboard/_/league/por.1",
           "external_id": "espn-401885351",
-          "verified_at": "2026-12-25T21:13:08.298Z"
+          "verified_at": "2026-12-25T21:56:34.465Z"
         }
       ],
       "invalid_records": []
@@ -1395,14 +1689,14 @@
       ],
       "valid_source_records": 1,
       "invalid_source_records": 0,
-      "latest_verified_at": "2026-12-25T21:13:27.407Z",
+      "latest_verified_at": "2026-12-25T21:56:53.858Z",
       "evidence": [
         {
           "source": "ESPN",
           "provider": "espn.com",
           "source_url": "https://www.espn.com/basketball/scoreboard/_/league/mens-college-basketball",
           "external_id": "espn-basketball-401925784",
-          "verified_at": "2026-12-25T21:13:27.407Z"
+          "verified_at": "2026-12-25T21:56:53.858Z"
         }
       ],
       "invalid_records": []
@@ -1420,14 +1714,14 @@
       ],
       "valid_source_records": 1,
       "invalid_source_records": 0,
-      "latest_verified_at": "2026-12-25T21:13:27.407Z",
+      "latest_verified_at": "2026-12-25T21:56:53.858Z",
       "evidence": [
         {
           "source": "ESPN",
           "provider": "espn.com",
           "source_url": "https://www.espn.com/basketball/scoreboard/_/league/mens-college-basketball",
           "external_id": "espn-basketball-401911260",
-          "verified_at": "2026-12-25T21:13:27.407Z"
+          "verified_at": "2026-12-25T21:56:53.858Z"
         }
       ],
       "invalid_records": []
@@ -1444,7 +1738,7 @@
         "espn.com"
       ],
       "valid_source_records": 1,
-      "invalid_source_records": 0,
+      "invalid_source_records": 1,
       "latest_verified_at": "2026-12-24T17:24:25.748Z",
       "evidence": [
         {
@@ -1455,7 +1749,18 @@
           "verified_at": "2026-12-24T17:24:25.748Z"
         }
       ],
-      "invalid_records": []
+      "invalid_records": [
+        {
+          "source": "Sporting Events",
+          "provider": "sporting-events.org",
+          "source_url": "https://sporting-events.org/data/nba/",
+          "external_id": "sporting-events:basketball:68:2026-12-27",
+          "verified_at": "2026-12-25T21:46:11.339Z",
+          "reasons": [
+            "upstream_independence_not_verified"
+          ]
+        }
+      ]
     },
     {
       "match_id": "espn-basketball-401928799",
@@ -1470,14 +1775,14 @@
       ],
       "valid_source_records": 1,
       "invalid_source_records": 0,
-      "latest_verified_at": "2026-12-25T21:13:27.407Z",
+      "latest_verified_at": "2026-12-25T21:56:53.858Z",
       "evidence": [
         {
           "source": "ESPN",
           "provider": "espn.com",
           "source_url": "https://www.espn.com/basketball/scoreboard/_/league/mens-college-basketball",
           "external_id": "espn-basketball-401928799",
-          "verified_at": "2026-12-25T21:13:27.407Z"
+          "verified_at": "2026-12-25T21:56:53.858Z"
         }
       ],
       "invalid_records": []
@@ -1495,14 +1800,14 @@
       ],
       "valid_source_records": 1,
       "invalid_source_records": 0,
-      "latest_verified_at": "2026-12-25T21:13:27.407Z",
+      "latest_verified_at": "2026-12-25T21:56:53.858Z",
       "evidence": [
         {
           "source": "ESPN",
           "provider": "espn.com",
           "source_url": "https://www.espn.com/basketball/scoreboard/_/league/mens-college-basketball",
           "external_id": "espn-basketball-401920083",
-          "verified_at": "2026-12-25T21:13:27.407Z"
+          "verified_at": "2026-12-25T21:56:53.858Z"
         }
       ],
       "invalid_records": []
@@ -1519,7 +1824,7 @@
         "espn.com"
       ],
       "valid_source_records": 1,
-      "invalid_source_records": 0,
+      "invalid_source_records": 1,
       "latest_verified_at": "2026-12-24T17:24:25.748Z",
       "evidence": [
         {
@@ -1530,32 +1835,18 @@
           "verified_at": "2026-12-24T17:24:25.748Z"
         }
       ],
-      "invalid_records": []
-    },
-    {
-      "match_id": "espn-basketball-401910197",
-      "sport": "basketball",
-      "home": "Miami Heat",
-      "away": "Charlotte Hornets",
-      "kickoff_utc": "2026-12-27T23:00:00.000Z",
-      "status": "single_source_review",
-      "independent_source_count": 1,
-      "providers": [
-        "espn.com"
-      ],
-      "valid_source_records": 1,
-      "invalid_source_records": 0,
-      "latest_verified_at": "2026-12-24T17:24:25.748Z",
-      "evidence": [
+      "invalid_records": [
         {
-          "source": "ESPN",
-          "provider": "espn.com",
-          "source_url": "https://www.espn.com/basketball/scoreboard/_/league/nba",
-          "external_id": "espn-basketball-401910197",
-          "verified_at": "2026-12-24T17:24:25.748Z"
+          "source": "Sporting Events",
+          "provider": "sporting-events.org",
+          "source_url": "https://sporting-events.org/data/nba/",
+          "external_id": "sporting-events:basketball:69:2026-12-27",
+          "verified_at": "2026-12-25T21:46:11.339Z",
+          "reasons": [
+            "upstream_independence_not_verified"
+          ]
         }
-      ],
-      "invalid_records": []
+      ]
     },
     {
       "match_id": "espn-basketball-401910198",
@@ -1569,7 +1860,7 @@
         "espn.com"
       ],
       "valid_source_records": 1,
-      "invalid_source_records": 0,
+      "invalid_source_records": 1,
       "latest_verified_at": "2026-12-24T17:24:25.748Z",
       "evidence": [
         {
@@ -1580,7 +1871,18 @@
           "verified_at": "2026-12-24T17:24:25.748Z"
         }
       ],
-      "invalid_records": []
+      "invalid_records": [
+        {
+          "source": "Sporting Events",
+          "provider": "sporting-events.org",
+          "source_url": "https://sporting-events.org/data/nba/",
+          "external_id": "sporting-events:basketball:71:2026-12-27",
+          "verified_at": "2026-12-25T21:46:11.339Z",
+          "reasons": [
+            "upstream_independence_not_verified"
+          ]
+        }
+      ]
     },
     {
       "match_id": "espn-basketball-401910199",
@@ -1594,7 +1896,7 @@
         "espn.com"
       ],
       "valid_source_records": 1,
-      "invalid_source_records": 0,
+      "invalid_source_records": 1,
       "latest_verified_at": "2026-12-24T17:24:25.748Z",
       "evidence": [
         {
@@ -1605,7 +1907,18 @@
           "verified_at": "2026-12-24T17:24:25.748Z"
         }
       ],
-      "invalid_records": []
+      "invalid_records": [
+        {
+          "source": "Sporting Events",
+          "provider": "sporting-events.org",
+          "source_url": "https://sporting-events.org/data/nba/",
+          "external_id": "sporting-events:basketball:72:2026-12-27",
+          "verified_at": "2026-12-25T21:46:11.339Z",
+          "reasons": [
+            "upstream_independence_not_verified"
+          ]
+        }
+      ]
     },
     {
       "match_id": "espn-basketball-401910200",
@@ -1619,7 +1932,7 @@
         "espn.com"
       ],
       "valid_source_records": 1,
-      "invalid_source_records": 0,
+      "invalid_source_records": 1,
       "latest_verified_at": "2026-12-24T17:24:25.748Z",
       "evidence": [
         {
@@ -1630,7 +1943,18 @@
           "verified_at": "2026-12-24T17:24:25.748Z"
         }
       ],
-      "invalid_records": []
+      "invalid_records": [
+        {
+          "source": "Sporting Events",
+          "provider": "sporting-events.org",
+          "source_url": "https://sporting-events.org/data/nba/",
+          "external_id": "sporting-events:basketball:73:2026-12-27",
+          "verified_at": "2026-12-25T21:46:11.339Z",
+          "reasons": [
+            "upstream_independence_not_verified"
+          ]
+        }
+      ]
     },
     {
       "match_id": "espn-basketball-401910201",
@@ -1644,7 +1968,7 @@
         "espn.com"
       ],
       "valid_source_records": 1,
-      "invalid_source_records": 0,
+      "invalid_source_records": 1,
       "latest_verified_at": "2026-12-24T17:24:25.748Z",
       "evidence": [
         {
@@ -1655,7 +1979,18 @@
           "verified_at": "2026-12-24T17:24:25.748Z"
         }
       ],
-      "invalid_records": []
+      "invalid_records": [
+        {
+          "source": "Sporting Events",
+          "provider": "sporting-events.org",
+          "source_url": "https://sporting-events.org/data/nba/",
+          "external_id": "sporting-events:basketball:74:2026-12-28",
+          "verified_at": "2026-12-25T21:46:11.339Z",
+          "reasons": [
+            "upstream_independence_not_verified"
+          ]
+        }
+      ]
     },
     {
       "match_id": "espn-basketball-401910202",
@@ -1669,7 +2004,7 @@
         "espn.com"
       ],
       "valid_source_records": 1,
-      "invalid_source_records": 0,
+      "invalid_source_records": 1,
       "latest_verified_at": "2026-12-24T17:24:25.748Z",
       "evidence": [
         {
@@ -1680,7 +2015,18 @@
           "verified_at": "2026-12-24T17:24:25.748Z"
         }
       ],
-      "invalid_records": []
+      "invalid_records": [
+        {
+          "source": "Sporting Events",
+          "provider": "sporting-events.org",
+          "source_url": "https://sporting-events.org/data/nba/",
+          "external_id": "sporting-events:basketball:75:2026-12-28",
+          "verified_at": "2026-12-25T21:46:11.339Z",
+          "reasons": [
+            "upstream_independence_not_verified"
+          ]
+        }
+      ]
     },
     {
       "match_id": "espn-basketball-401910203",
@@ -1694,7 +2040,7 @@
         "espn.com"
       ],
       "valid_source_records": 1,
-      "invalid_source_records": 0,
+      "invalid_source_records": 1,
       "latest_verified_at": "2026-12-24T17:24:25.748Z",
       "evidence": [
         {
@@ -1705,7 +2051,18 @@
           "verified_at": "2026-12-24T17:24:25.748Z"
         }
       ],
-      "invalid_records": []
+      "invalid_records": [
+        {
+          "source": "Sporting Events",
+          "provider": "sporting-events.org",
+          "source_url": "https://sporting-events.org/data/nba/",
+          "external_id": "sporting-events:basketball:76:2026-12-28",
+          "verified_at": "2026-12-25T21:46:11.339Z",
+          "reasons": [
+            "upstream_independence_not_verified"
+          ]
+        }
+      ]
     },
     {
       "match_id": "espn-basketball-401910204",
@@ -1719,7 +2076,7 @@
         "espn.com"
       ],
       "valid_source_records": 1,
-      "invalid_source_records": 0,
+      "invalid_source_records": 1,
       "latest_verified_at": "2026-12-24T17:24:25.748Z",
       "evidence": [
         {
@@ -1730,7 +2087,18 @@
           "verified_at": "2026-12-24T17:24:25.748Z"
         }
       ],
-      "invalid_records": []
+      "invalid_records": [
+        {
+          "source": "Sporting Events",
+          "provider": "sporting-events.org",
+          "source_url": "https://sporting-events.org/data/nba/",
+          "external_id": "sporting-events:basketball:77:2026-12-28",
+          "verified_at": "2026-12-25T21:46:11.339Z",
+          "reasons": [
+            "upstream_independence_not_verified"
+          ]
+        }
+      ]
     },
     {
       "match_id": "espn-basketball-401910205",
@@ -1744,7 +2112,7 @@
         "espn.com"
       ],
       "valid_source_records": 1,
-      "invalid_source_records": 0,
+      "invalid_source_records": 1,
       "latest_verified_at": "2026-12-24T17:24:25.748Z",
       "evidence": [
         {
@@ -1755,7 +2123,18 @@
           "verified_at": "2026-12-24T17:24:25.748Z"
         }
       ],
-      "invalid_records": []
+      "invalid_records": [
+        {
+          "source": "Sporting Events",
+          "provider": "sporting-events.org",
+          "source_url": "https://sporting-events.org/data/nba/",
+          "external_id": "sporting-events:basketball:78:2026-12-28",
+          "verified_at": "2026-12-25T21:46:11.339Z",
+          "reasons": [
+            "upstream_independence_not_verified"
+          ]
+        }
+      ]
     },
     {
       "match_id": "espn-basketball-401910206",
@@ -1769,7 +2148,7 @@
         "espn.com"
       ],
       "valid_source_records": 1,
-      "invalid_source_records": 0,
+      "invalid_source_records": 1,
       "latest_verified_at": "2026-12-24T17:24:25.748Z",
       "evidence": [
         {
@@ -1780,7 +2159,18 @@
           "verified_at": "2026-12-24T17:24:25.748Z"
         }
       ],
-      "invalid_records": []
+      "invalid_records": [
+        {
+          "source": "Sporting Events",
+          "provider": "sporting-events.org",
+          "source_url": "https://sporting-events.org/data/nba/",
+          "external_id": "sporting-events:basketball:79:2026-12-28",
+          "verified_at": "2026-12-25T21:46:11.339Z",
+          "reasons": [
+            "upstream_independence_not_verified"
+          ]
+        }
+      ]
     },
     {
       "match_id": "espn-basketball-401926823",
