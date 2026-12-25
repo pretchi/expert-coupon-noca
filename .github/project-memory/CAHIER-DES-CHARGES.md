@@ -662,3 +662,27 @@ La seule chaîne active est :
 Le seul rapport canonique de recherche historique est `data/archive-research.json`. Le Pilotage affiche ce rapport ; il ne doit pas charger de second rapport d'audit qui n'est plus généré. Le simulateur et la banque de connaissances doivent consommer les champs réellement présents dans ce rapport (`teams[*].last_results`, `head_to_head`, couverture et provenance).
 
 La Banque de données et les Archives ne sont plus des pages HTML publiques. Leur contenu est une mémoire interne du pipeline et n'est pas proposé comme rubrique dans la navigation utilisateur. La limite de confidentialité du dépôt public reste applicable : les fichiers versionnés peuvent être lus par accès direct au dépôt.
+
+
+### Contrôle du 25 décembre 2026 après le cycle de 18:33 UTC
+
+L'agent a effectivement produit sa mémoire et le coordinateur a enregistré sa mission comme terminée :
+
+- Archives parcourues : **3 923** fiches.
+- Rencontres explicitement terminées examinées : **3 222**.
+- Résultats acceptés avec score exploitable et preuve de source horodatée : **3 173**.
+- Fiches écartées car statut final non confirmé : **701**.
+- Fiches écartées car score manquant : **49**.
+- Profils d'équipes : **408** ; paires de confrontations directes : **2 240**.
+- Matchs avec données de mi-temps : **3 140** ; événements de but : **3 028** ; buteurs nommés : **2 088**.
+- Couverture actuelle de cette mémoire : football seulement, avec OpenLigaDB comme source principale.
+
+Le fichier `data/archive-research.json` a été généré le `2026-12-25T18:33:23.309Z`. `data/brain-orders.json` et `data/system-status.json` marquent `archive-research-agent` comme `completed`.
+
+Le simulateur a consommé cette mémoire fraîche : `archive_research_used: true`, 3 173 résultats archivés confirmés disponibles et 15 confrontations directes vérifiées trouvées. En revanche, `fixtures_with_archived_history: 0` pour les 105 simulations publiées : les profils d'équipes archivés n'ont pas encore de correspondance exploitable avec les équipes de ces rencontres. Le prochain travail doit améliorer la couverture et la résolution d'identité des équipes sans associer des noms par supposition.
+
+**Interprétation de « vérifié » :** score final accompagné d'une URL source et d'un horodatage ; cela ne signifie pas que chaque score a été recoupé par deux fournisseurs indépendants. Le lot actuel ne prouve pas encore une mémoire mondiale et multi-sports complète.
+
+### Limite importante de confidentialité
+
+Le dépôt GitHub `pretchi/expert-coupon-noca` est actuellement public. Le workflow Pages exclut bien les archives et bases internes de l'artefact du site, mais les fichiers versionnés dans le dépôt public restent consultables sur GitHub. « Interne au site » ne signifie donc pas « privé/confidentiel ». Pour empêcher aussi l'accès public aux archives sur GitHub, le propriétaire devra rendre le dépôt privé depuis les paramètres GitHub ou déplacer les données vers un stockage privé autorisé. Ne pas prétendre que le dépôt actuel est privé.
