@@ -650,3 +650,15 @@ Décision complémentaire du propriétaire : la Banque de données et les Archiv
 **Limite de confidentialité à connaître :** retirer les pages de la navigation ne rend pas les fichiers JSON privés. Tant que le dépôt GitHub reste public, les données sous `data/` peuvent être consultées directement dans le dépôt. Une confidentialité réelle nécessiterait un dépôt privé ou un stockage privé séparé ; aucun changement de visibilité du dépôt n'est effectué sans accord explicite.
 
 **État de réalisation :** les deux interfaces publiques ont été supprimées et les liens retirés. Le pipeline existant de recherche historique, de consolidation et de simulation est présent dans le code ; son exécution réelle sur le dernier commit doit être confirmée par GitHub Actions avant de marquer l'agent comme opérationnel.
+
+
+### Décision de continuité — version faisant foi pour l'étude des archives (25-12-2026)
+
+Les anciennes mentions de `study-archive.mjs`, `archive-study-agent.mjs`, `archive-study.json` et `archive-intelligence.json` dans les notes historiques sont obsolètes. Elles ne décrivent plus le pipeline actif.
+
+La seule chaîne active est :
+`archive.mjs` → `archive-research-agent.mjs` → `build-knowledge-base.mjs` → `simulate-matches.mjs` → `track-prediction-outcomes.mjs`.
+
+Le seul rapport canonique de recherche historique est `data/archive-research.json`. Le Pilotage affiche ce rapport ; il ne doit pas charger de second rapport d'audit qui n'est plus généré. Le simulateur et la banque de connaissances doivent consommer les champs réellement présents dans ce rapport (`teams[*].last_results`, `head_to_head`, couverture et provenance).
+
+La Banque de données et les Archives ne sont plus des pages HTML publiques. Leur contenu est une mémoire interne du pipeline et n'est pas proposé comme rubrique dans la navigation utilisateur. La limite de confidentialité du dépôt public reste applicable : les fichiers versionnés peuvent être lus par accès direct au dépôt.
