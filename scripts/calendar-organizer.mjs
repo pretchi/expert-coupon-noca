@@ -167,6 +167,8 @@ const days = [...dayMap.entries()]
     return { date: key, title, match_count: items.length, matches: items };
   });
 
+const publishedMatchCount = days.reduce((total, day) => total + day.match_count, 0);
+
 const output = {
   generated_at: generatedAt,
   timezone: timeZone,
@@ -174,8 +176,8 @@ const output = {
   agent_role: calendarAgent.role,
   agent_prompt: calendarAgent.prompt,
   purpose: "Organisation des rencontres uniquement par journée et heure locale.",
-  total_matches: matches.length,
-  scheduled_matches: matches.length - unscheduled.length,
+  total_matches: publishedMatchCount,
+  scheduled_matches: publishedMatchCount,
   unscheduled_count: unscheduled.length,
   source_confirmation_summary: trustSummary,
   days,
@@ -183,4 +185,4 @@ const output = {
 };
 
 await fs.writeFile("data/calendar.json", JSON.stringify(output, null, 2) + "\n");
-console.log(`Calendar organizer: ${output.scheduled_matches}/${matches.length} rencontres rangées sur ${days.length} journées; ${unscheduled.length} sans date/heure valide.`);
+console.log(`Calendar organizer: ${output.scheduled_matches}/${output.total_matches} rencontres rangées sur ${days.length} journées; ${unscheduled.length} sans date/heure valide.`);
