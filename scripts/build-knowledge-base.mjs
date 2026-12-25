@@ -128,17 +128,22 @@ for (const team of Object.values(database.teams)) {
   };
 }
 database.external_sports = {
-  generated_at: externalSports.generated_at || null,\n  team_results: externalSports.team_results || [],
-  cricket_match_summaries: externalSports.cricket_match_summaries || [],
-  nfl_reference: externalSports.nfl_reference || { status: 'not_loaded' },
+  data_file: "data/external-sports-knowledge.json",
+  generated_at: externalSports.generated_at || null,
+  national_team_results: (externalSports.team_results || []).length,
+  cricket_match_summaries: (externalSports.cricket_match_summaries || []).length,
+  nfl_reference: externalSports.nfl_reference || { status: "not_loaded" },
   sources: externalSports.sources || {},
-  policy: externalSports.policy || 'Historical/reference only; verify match identity and date before use.'\n};\ndatabase.updated_at = now;\ndatabase.stats = {
+  policy: externalSports.policy || "Historical/reference only; verify match identity and date before use."
+};
+database.updated_at = now;\ndatabase.stats = {
   fixtures: Object.keys(database.fixtures).length,
   teams: Object.keys(database.teams).length,
   historical_results: Object.keys(database.results).length,
   source_domains: Object.keys(database.sources).length,
   matches_processed_this_run: matches.length,
-  external_national_team_results: (externalSports.team_results || []).length,\n  external_cricket_matches: (externalSports.cricket_match_summaries || []).length
+  external_national_team_results: (externalSports.team_results || []).length,
+  external_cricket_matches: (externalSports.cricket_match_summaries || []).length
 };
 await fs.writeFile(databasePath, JSON.stringify(database, null, 2) + "\n");
 console.log("Sports knowledge base updated:", JSON.stringify(database.stats));
