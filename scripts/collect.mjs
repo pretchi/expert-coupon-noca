@@ -504,9 +504,15 @@ function findExisting(match) {
   const identity = fixtureIdentity(match);
   const timestamp = Date.parse(match.date);
   for (const [key, item] of unique) {
-    if (key !== identity || !Number.isFinite(timestamp)) continue;
+    if (!Number.isFinite(timestamp) || item.sport !== match.sport) continue;
     const existingTime = Date.parse(item.date);
-    if (Number.isFinite(existingTime) && Math.abs(existingTime - timestamp) <= 36 * 60 * 60 * 1000) return key;
+    if (!Number.isFinite(existingTime)) continue;
+    const sameTeams = canonicalTeam(item.home) === canonicalTeam(match.home)
+      && canonicalTeam(item.away) === canonicalTeam(match.away);
+    if (key === identity && Math.abs(existingTime - timestamp) <= 36 * 60 * 60 * 1000) return key;
+    // Different providers may label the same competition differently. Merge
+    // same-direction team pairs within 12 hours, then retain the specific league name.
+    if (sameTeams && Math.abs(existingTime - timestamp) <= 12 * 60 * 60 * 1000) return key;
   }
   return null;
 }
@@ -566,7 +572,9 @@ for (const rawIncoming of [...previousMatches, ...all]) {
       ...(current.source_urls || []), current.source_url,
       ...(incoming.source_urls || []), incoming.source_url
     ].filter(Boolean))],
-    verified_at: [current.verified_at, incoming.verified_at].filter(Boolean).sort().at(-1) || null
+    verified_at: [current.verified_at, incoming.verified_at].filter(Boolean).sort().at(-1) || null,
+    competition: [current.competition, incoming.competition].find(value => value && !/^(football|basketball)$/i.test(String(value).trim()))
+      || current.competition || incoming.competition
   };
   unique.delete(existingKey);
   unique.set(identity, merged);
