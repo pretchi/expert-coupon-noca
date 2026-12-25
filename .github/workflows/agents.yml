@@ -75,6 +75,8 @@ jobs:
         run: node scripts/review-with-grok.mjs
       - name: Archive finished fixtures and expire stale live labels
         run: node scripts/archive.mjs
+      - name: Study verified archives for future agent and simulator use
+        run: node scripts/study-archive.mjs
       - name: Build the reusable sports knowledge base
         run: node scripts/build-knowledge-base.mjs
       - name: Run independent sports-only match simulations
@@ -106,7 +108,7 @@ jobs:
           set -euo pipefail
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add -f data/api-football-audit.json data/matches.json data/agent-board.json data/agent-reports.json data/calendar.json data/source-registry.json data/match-knowledge.json data/source-observations.json data/agent-health.json data/brain-orders.json data/system-status.json data/simulation-lab.json data/prediction-ledger.json data/archive-study.json data/archive/
+          git add -f data/api-football-audit.json data/matches.json data/agent-board.json data/agent-reports.json data/calendar.json data/source-registry.json data/match-knowledge.json data/source-observations.json data/agent-health.json data/brain-orders.json data/system-status.json data/simulation-lab.json data/prediction-ledger.json data/archive-research.json data/archive-study.json data/archive/
           for file in data/openai-review.json data/openai-review-status.json data/grok-review.json data/grok-review-status.json; do
             if [ -f "$file" ]; then git add -f "$file"; fi
           done
