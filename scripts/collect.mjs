@@ -63,6 +63,22 @@ const skipped = [];
 const isGenericTeamName = value => /^(tbd|tbc|tba|unknown|home team|away team|team [ab])$/i.test(String(value || "").trim());
 let thesportsdbBlockedForCycle = !thesportsdbAttemptedThisRun;
 
+function safeBadgeUrl(value, allowedHosts) {
+  try {
+    const url = new URL(String(value || ""));
+    if (url.protocol !== "https:") return null;
+    const host = url.hostname.toLowerCase();
+    return allowedHosts.some(allowed => host === allowed || host.endsWith("." + allowed)) ? url.href : null;
+  } catch { return null; }
+}
+
+function espnTeamBadge(team) {
+  const logos = Array.isArray(team?.logos) ? team.logos : [];
+  const preferred = logos.find(item => Array.isArray(item.rel) && item.rel.some(rel => /default|full/i.test(rel)))
+    || logos[0];
+  return safeBadgeUrl(preferred?.href || team?.logo?.href || team?.logo, ["espncdn.com"]);
+}
+
 function parseEventDate(event) {
   if (event.strTimestamp) {
     const parsed = new Date(String(event.strTimestamp));
@@ -106,6 +122,8 @@ function eventToMatch(event, league) {
     competition: event.strLeague || league.label,
     status,
     venue: event.strVenue || null,
+    ...(safeBadgeUrl(event.strHomeTeamBadge, ["thesportsdb.com"]) ? { home_badge_url: safeBadgeUrl(event.strHomeTeamBadge, ["thesportsdb.com"]) } : {}),
+    ...(safeBadgeUrl(event.strAwayTeamBadge, ["thesportsdb.com"]) ? { away_badge_url: safeBadgeUrl(event.strAwayTeamBadge, ["thesportsdb.com"]) } : {}),
     source: "TheSportsDB",
     source_url: "https://www.thesportsdb.com/",
     verified_at: new Date().toISOString()
@@ -209,6 +227,8 @@ async function appendEspnEvents(events, label, slug) {
       id: `espn-${event.id}`, sport: "football", home, away,
       home_team_id: homeCompetitor?.team?.id || null,
       away_team_id: awayCompetitor?.team?.id || null,
+      ...(espnTeamBadge(homeCompetitor?.team) ? { home_badge_url: espnTeamBadge(homeCompetitor?.team) } : {}),
+      ...(espnTeamBadge(awayCompetitor?.team) ? { away_badge_url: espnTeamBadge(awayCompetitor?.team) } : {}),
       home_record: seasonRecord(homeCompetitor),
       away_record: seasonRecord(awayCompetitor),
       date: date.toISOString(),
@@ -340,6 +360,8 @@ async function appendAdditionalSportEvents(events, league) {
       home, away,
       home_team_id: first?.team?.id || first?.athlete?.id || first?.id || null,
       away_team_id: second?.team?.id || second?.athlete?.id || second?.id || null,
+      ...(espnTeamBadge(first?.team) ? { home_badge_url: espnTeamBadge(first?.team) } : {}),
+      ...(espnTeamBadge(second?.team) ? { away_badge_url: espnTeamBadge(second?.team) } : {}),
       date: date.toISOString(),
       competition: competitionName,
       round: competition?.round?.displayName || null,
