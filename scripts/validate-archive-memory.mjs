@@ -66,7 +66,7 @@ if (!knowledge.archive_research || knowledge.archive_research.generated_at !== r
 if (!knowledge.stats || Number(knowledge.stats.verified_archived_results) !== Number(coverage.confirmed_score_records || 0)) {
   fail("central knowledge base verified archive score count does not match research");
 }
-if (!knowledge.archive_intelligence || !knowledge.teams || !knowledge.results) {
+if (!knowledge.archive_research || !knowledge.teams || !knowledge.results) {
   fail("central knowledge base is missing internal archive/team/result indexes");
 }
 
