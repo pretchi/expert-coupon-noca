@@ -1,29 +1,32 @@
 {
   "schema_version": 1,
-  "audited_at": "2026-12-25T20:18:30.999Z",
+  "audited_at": "2026-12-25T20:28:02.002Z",
   "purpose": "One-sample internal validation only; no odds, no prediction inputs, no public publication.",
   "provider": "ESPN public event summary",
   "status": "sample_received_with_statistics",
   "requests_made": 1,
   "sample": {
     "sport": "football",
-    "slug": "bel.1",
-    "event_id": "401878946",
-    "match_id": "espn-401878901",
-    "upcoming_match": "Anderlecht - Sint-Truidense",
-    "historical_team": "Anderlecht",
-    "historical_opponent": "Club Brugge",
-    "historical_competition": "Belgian Pro League",
-    "historical_date": "2026-11-08T12:30:00.000Z",
-    "source_url": "https://site.api.espn.com/apis/site/v2/sports/soccer/bel.1/summary?event=401878946"
+    "slug": "por.1",
+    "event_id": "401885399",
+    "match_id": "espn-401885355",
+    "upcoming_match": "Gil Vicente - Arouca",
+    "historical_team": "Arouca",
+    "historical_opponent": "FC Famalicao",
+    "historical_competition": "Portuguese Primeira Liga",
+    "historical_date": "2026-11-06T20:45:00.000Z",
+    "source_url": "https://site.api.espn.com/apis/site/v2/sports/soccer/por.1/summary?event=401885399"
   },
   "available_team_statistics": [
+    "accurateCrosses",
+    "accurateLongBalls",
     "accuratePasses",
     "blockedShots",
     "crossPct",
     "effectiveClearance",
     "effectiveTackles",
     "foulsCommitted",
+    "interceptions",
     "longballPct",
     "offsides",
     "passPct",
@@ -36,6 +39,8 @@
     "shotsOnTarget",
     "tacklePct",
     "totalClearance",
+    "totalCrosses",
+    "totalLongBalls",
     "totalPasses",
     "totalShots",
     "totalTackles",
@@ -44,7 +49,9 @@
   ],
   "available_player_statistics": [
     "accuratePasses",
+    "bigChanceCreated",
     "defensiveInterventions",
+    "duelsWon",
     "effectiveTackles",
     "goalsConceded",
     "saves",
@@ -57,10 +64,10 @@
   "notes": [],
   "player_group_shapes": [],
   "leader_group_count": 2,
-  "leader_player_count": 7,
+  "leader_player_count": 8,
   "leader_group_shapes": [
     {
-      "team": "Club Brugge",
+      "team": "FC Famalicao",
       "categories": [
         {
           "name": "Total Shots",
@@ -76,12 +83,12 @@
         },
         {
           "name": "Saves",
-          "leaders": 0
+          "leaders": 1
         }
       ]
     },
     {
-      "team": "Anderlecht",
+      "team": "Arouca",
       "categories": [
         {
           "name": "Total Shots",
