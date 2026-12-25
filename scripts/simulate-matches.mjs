@@ -9,7 +9,7 @@ const readJson = async (path, fallback) => {
 const [matchesData, knowledge, archiveStudy] = await Promise.all([
   readJson("data/matches.json", { matches: [] }),
   readJson("data/match-knowledge.json", { fixtures: {}, results: {}, teams: {} }),
-  readJson("data/archive-intelligence.json", { generated_at: null, teams: {}, head_to_head: {} })
+  readJson("data/archive-research.json", { generated_at: null, teams: {}, head_to_head: {} })
 ]);
 const archiveResearchAge = Date.now() - Date.parse(archiveStudy.generated_at || "");
 const archiveResearchFresh = Number.isFinite(archiveResearchAge) && archiveResearchAge >= 0 && archiveResearchAge <= 36 * 60 * 60 * 1000 && Number(archiveStudy.quality?.confirmed_score_records || 0) > 0;
@@ -80,7 +80,7 @@ candidates.splice(0, candidates.length, ...uniqueFixtures.values());
 const predictions = [];
 const coverage = { football_fixtures_considered: candidates.length, simulated: 0, insufficient_history: 0,
   archive_research_used: archiveResearchFresh,
-  archive_memory_file: "data/archive-intelligence.json",
+  archive_memory_file: "data/archive-research.json",
   archive_confirmed_score_records: Number(archiveStudy.quality?.confirmed_score_records || 0), archive_research_generated_at: archiveResearchFresh ? archiveStudy.generated_at : null,
   fixtures_with_archived_history: 0,
   fixtures_with_verified_head_to_head: candidates.filter(item => (item.head_to_head?.matches || []).length > 0 || hasArchivedHeadToHead(item)).length,
