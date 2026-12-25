@@ -9,7 +9,6 @@ on:
       - "scripts/collect-diversified-sources.mjs"
       - "scripts/collect-football-data-org.mjs"
       - "scripts/collect-external-sports-data.mjs"
-      - "scripts/collect-secondary-fixture-evidence.mjs"
       - "scripts/collect-balldontlie.mjs"
       - "scripts/update-source-registry.mjs"
       - "scripts/calendar-organizer.mjs"
@@ -85,11 +84,6 @@ jobs:
       - name: Collect licensed historical and detailed sports datasets
         continue-on-error: true
         run: node scripts/collect-external-sports-data.mjs
-      - name: Check secondary fixture evidence collector syntax
-        run: node --check scripts/collect-secondary-fixture-evidence.mjs
-      - name: Collect secondary fixture cross-check evidence (daily, no fixture creation)
-        continue-on-error: true
-        run: node scripts/collect-secondary-fixture-evidence.mjs
       - name: Validate merged sports data
         run: node scripts/validate-data.mjs
       - name: Archive finished fixtures and expire stale live labels
@@ -160,7 +154,7 @@ jobs:
               fi
               while IFS= read -r file; do
                 case "$file" in
-                  data/matches.json|data/calendar.json|data/match-knowledge.json|data/external-sports-knowledge.json|data/openligadb-data.json|data/openligadb-status.json|data/thesportsdb-status.json|data/tavily-discovery-status.json|data/secondary-fixture-evidence.json|data/secondary-sources-status.json|data/balldontlie-data.json|data/balldontlie-status.json|data/source-observations.json|data/source-registry.json|data/archive/*)
+                  data/matches.json|data/calendar.json|data/match-knowledge.json|data/external-sports-knowledge.json|data/openligadb-data.json|data/openligadb-status.json|data/thesportsdb-status.json|data/tavily-discovery-status.json|data/balldontlie-data.json|data/balldontlie-status.json|data/source-observations.json|data/source-registry.json|data/archive/*)
                     git checkout --theirs -- "$file"
                     git add "$file"
                     ;;
