@@ -234,8 +234,8 @@
         "results",
         "tournaments"
       ],
-      "status": "candidate_terms_and_endpoint_review",
-      "mode": "manual_validation_required",
+      "status": "integrated_guarded_pending_live_validation",
+      "mode": "scheduled_collector_every_other_day",
       "api_key_required": false,
       "free_tier": {
         "price": 0,
@@ -246,7 +246,9 @@
       "documentation": "https://sportsevents24.com/api",
       "admission": "Ne pas activer avant vérification de la réponse réelle, des conditions de réutilisation/publication et de l'apport net par sport. Quotas modestes; pas de collecte massive.",
       "priority_order": 7,
-      "integration_order": 3
+      "integration_order": 3,
+      "request_policy": "One request every other UTC day; 25 records maximum; rotate football/basketball country selection; monthly internal ceiling 375 records (provider no-key cap 500); no retries; 401/403 manual review; 429 pause until month reset.",
+      "integration": "scripts/collect-diversified-sources.mjs; data/sportsevents24-cache.json; data/sportsevents24-status.json"
     },
     {
       "id": "balldontlie-free-basic-api",
@@ -275,8 +277,8 @@
         "MLB",
         "EPL"
       ],
-      "status": "candidate_waiting_for_secret",
-      "mode": "optional_scheduled_collector",
+      "status": "integrated_waiting_for_free_key",
+      "mode": "scheduled_collector_daily_nba_fixtures",
       "api_key_required": true,
       "secret_name": "BALLDONTLIE_API_KEY",
       "free_tier": {
@@ -289,12 +291,13 @@
         ],
         "advanced_game_statistics": false
       },
-      "request_policy": "One GET /v1/games per four-hour slot, seven-day window, maximum 100 records; no pagination; no retry after 401/403/429; stop until manual review.",
+      "request_policy": "One request per UTC day, next seven days only, 100 records maximum; no pagination; no odds endpoints; no retry on 401/403/429; pause on access/rate errors.",
       "publication_review": "Provider Terms of Service section 6 (updated 2026-12-20) expressly permits personal/commercial copying, caching, storing, publishing, displaying and distributing lawfully obtained data. Provider disclaims official status and guarantees; independently cross-check. Free games endpoint only. Never request odds, props or paid statistics.",
       "admission": "Collector integrated but remains inactive until BALLDONTLIE_API_KEY is configured. No request is sent without the secret.",
       "priority_order": 2,
       "api_key_secret": "BALLDONTLIE_API_KEY",
-      "integration_order": 4
+      "integration_order": 4,
+      "integration": "scripts/collect-diversified-sources.mjs; secret BALLDONTLIE_API_KEY; data/balldontlie-cache.json; data/balldontlie-status.json"
     },
     {
       "id": "football-data-org-free-api",
