@@ -34,7 +34,8 @@ permissions:
   contents: write
 
 concurrency:
-  group: expert-coupon-agent-writers
+  # All workflows that commit generated sports data share one lock.
+  group: expert-coupon-data-writers
   cancel-in-progress: false
 
 jobs:
