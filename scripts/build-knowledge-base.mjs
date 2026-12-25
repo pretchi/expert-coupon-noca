@@ -234,7 +234,13 @@ for (const team of Object.values(database.teams)) {
   };
 }
 
-const basketballResults = { ...(database.sport_history?.basketball?.results || {}) };
+const basketballSlugFromUrl = value =>
+  String(value || "").match(/\/sports\/basketball\/(nba|mens-college-basketball)\//i)?.[1] || null;
+// Discard legacy rows without a verifiable NBA/NCAA ESPN schedule path. They cannot be safely assigned.
+const basketballResults = Object.fromEntries(
+  Object.entries(database.sport_history?.basketball?.results || {})
+    .filter(([, row]) => basketballSlugFromUrl(row.source_url))
+);
 let basketballFixturesWithAnalysis = 0;
 for (const match of matches) {
   if (match.sport !== "basketball" || match.basketball_analysis?.status !== "available") continue;
@@ -255,11 +261,13 @@ for (const match of matches) {
           !Number.isFinite(Date.parse(item.verified_at || ""))) continue;
       const opponent = item.opponent || (side === "home" ? match.away : match.home);
       const eventId = String(item.event_id || ["basketball", item.date, normalize(teamName), normalize(opponent)].join("|"));
-      const teamKey = normalize(teamName);
+      const leagueSlug = basketballSlugFromUrl(item.source_url);
+      if (!leagueSlug) continue;
+      const teamKey = `${leagueSlug}|${normalize(teamName)}`;
       const resultKey = [teamKey, eventId, item.date].join("|");
       const old = basketballResults[resultKey] || {};
       basketballResults[resultKey] = {
-        ...old, id: resultKey, event_id: eventId, date: item.date, sport: "basketball",
+        ...old, id: resultKey, event_id: eventId, date: item.date, sport: "basketball", league_slug: leagueSlug,
         competition: item.competition || null, retrieved_for_competition: match.competition || null,
         team: teamName, team_id: match[side + "_team_id"] ? String(match[side + "_team_id"]) : null, opponent, side: item.venue || null,
         score_for: Number(pointsFor), score_against: Number(pointsAgainst), score_unit: "points",
@@ -274,10 +282,12 @@ for (const match of matches) {
 }
 const basketballTeams = {};
 for (const result of Object.values(basketballResults)) {
-  const key = normalize(result.team);
-  if (!key) continue;
+  const leagueSlug = result.league_slug || basketballSlugFromUrl(result.source_url);
+  const teamNameKey = normalize(result.team);
+  if (!leagueSlug || !teamNameKey) continue;
+  const key = `${leagueSlug}|${teamNameKey}`;
   const profile = basketballTeams[key] || (basketballTeams[key] = {
-    id: key, name: result.team, sport: "basketball", sports: ["basketball"],
+    id: key, league_slug: leagueSlug, name: result.team, sport: "basketball", sports: ["basketball"],
     team_ids: [], competitions: [], source_urls: [], last_results: []
   });
   if (result.team_id && !profile.team_ids.includes(result.team_id)) profile.team_ids.push(result.team_id);
