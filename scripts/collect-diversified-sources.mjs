@@ -89,7 +89,9 @@ async function collectSportingEvents(existingFixtures) {
     const existing = findExisting(sport, home, away, kickoff);
     const sourceRecord = {
       source: "Sporting Events", source_url: sourceUrl, verified_at: cache.generated_at || now.toISOString(),
-      external_id: ext, event_url: eventUrl, license: "Free with attribution"
+      external_id: ext, event_url: eventUrl, license: "Free with attribution",
+      role: "secondary_fixture_cross_check",
+      independence: "unverified_upstream_lineage_do_not_count_as_independent_confirmation"
     };
     if (sport === "football") {
       // The general football feed does not identify the league reliably. It may
@@ -183,7 +185,9 @@ async function collectSportsEvents24() {
           status:"upcoming",venue:event.venue||event.city||null,source:"SportsEvents24",
           source_url:"https://sportsevents24.com/api",source_urls:["https://sportsevents24.com/api"],
           source_records:[{source:"SportsEvents24",source_url:"https://sportsevents24.com/api",verified_at:now.toISOString(),
-            external_id:String(id),license:"Free open beta; visible attribution"}]};
+            external_id:String(id),license:"Free open beta; visible attribution",
+            role:"secondary_fixture_cross_check",
+            independence:"unverified_upstream_lineage_do_not_count_as_independent_confirmation"}]};
       }).filter(Boolean);
       cache={generated_at:now.toISOString(),month,events:normalized};
       await writeJson(cachePath,cache);
@@ -252,7 +256,8 @@ async function collectOpenFootball(existingFixtures) {
     if (!priorRecords.some(record => record.source === "OpenFootball" && record.external_id === externalId)) {
       target.source_records = [...priorRecords, {
         source: "OpenFootball", source_url: sourceUrl, verified_at: cache.generated_at || now.toISOString(),
-        external_id: externalId, date_precision: "date_only", role: "independent_fixture_date_cross_check"
+        external_id: externalId, date_precision: "date_only", role: "secondary_fixture_cross_check",
+        independence: "unverified_upstream_lineage_do_not_count_as_independent_confirmation"
       }];
       recordsAdded.push(externalId);
     }
