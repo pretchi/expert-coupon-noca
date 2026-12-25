@@ -89,6 +89,16 @@ while (queue.length < maxRequests && (bySport.football.length || bySport.basketb
 }
 const teamStatRows = payload => {
   const rows = [];
+  const periodScores = new Map();
+  const headerCompetitors = payload.header?.competitions?.[0]?.competitors || [];
+  for (const competitor of headerCompetitors) {
+    const teamId = String(competitor.team?.id || competitor.id || "");
+    const linescores = Array.isArray(competitor.linescores) ? competitor.linescores : [];
+    if (!teamId || linescores.length < 2) continue;
+    const firstHalf = linescores[0]?.value ?? linescores[0]?.displayValue;
+    const secondHalf = linescores[1]?.value ?? linescores[1]?.displayValue;
+    periodScores.set(teamId, { firstHalf, secondHalf });
+  }
   for (const team of payload.boxscore?.teams || []) {
     const stats = [];
     for (const stat of team.statistics || []) {
@@ -99,8 +109,16 @@ const teamStatRows = payload => {
       stats.push({ name: String(name), label: String(stat.label || stat.name || name),
         value: numeric, display_value: stat.displayValue !== undefined ? String(stat.displayValue) : (raw === null ? null : String(raw)) });
     }
+    const teamId = String(team.team?.id || team.id || "");
+    const periods = periodScores.get(teamId);
+    if (periods) {
+      const first = periods.firstHalf === null || periods.firstHalf === undefined ? null : Number(periods.firstHalf);
+      const second = periods.secondHalf === null || periods.secondHalf === undefined ? null : Number(periods.secondHalf);
+      if (Number.isFinite(first)) stats.push({ name: "firstHalfGoals", label: "First Half Goals", value: first, display_value: String(first) });
+      if (Number.isFinite(second)) stats.push({ name: "secondHalfGoals", label: "Second Half Goals", value: second, display_value: String(second) });
+    }
     rows.push({
-      team_id: String(team.team?.id || team.id || ""),
+      team_id: teamId,
       name: team.team?.displayName || team.team?.name || team.displayName || team.name || null,
       statistics: stats
     });
