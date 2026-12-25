@@ -8,6 +8,11 @@ try { archiveResearch = JSON.parse(await fs.readFile("data/archive-research.json
 let archiveIntelligence = { generated_at: null, external_team_profiles: {}, external_cricket_matches: [], external_player_statistics: {} };
 try { archiveIntelligence = JSON.parse(await fs.readFile("data/archive-intelligence.json", "utf8")); } catch {}
 const matches = Array.isArray(input.matches) ? input.matches : [];
+let calendarData = {};
+try { calendarData = JSON.parse(await fs.readFile("data/calendar.json", "utf8")); } catch {}
+const canonicalMatches = Array.isArray(calendarData.days)
+  ? calendarData.days.flatMap(day => Array.isArray(day.matches) ? day.matches : [])
+  : matches;
 const now = new Date();
 const generatedAt = now.toISOString();
 const sports = ["football", "basketball"];
@@ -23,7 +28,7 @@ const reports = [];
 const DEEP_REVIEW_WINDOW_HOURS = 72;
 // Seules les rencontres des 72 prochaines heures entrent dans l'analyse approfondie.
 // Le calendrier général reste indépendant et conserve toutes les rencontres à venir.
-const priorityQueue = matches
+const priorityQueue = canonicalMatches
   .map(match => ({ match, kickoff: Date.parse(match.date) }))
   .filter(item => sports.includes(item.match.sport) && Number.isFinite(item.kickoff) && item.kickoff >= now.getTime() && item.kickoff <= now.getTime() + DEEP_REVIEW_WINDOW_HOURS * 60 * 60 * 1000)
   .sort((a, b) => a.kickoff - b.kickoff);
