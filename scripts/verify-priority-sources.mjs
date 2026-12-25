@@ -33,6 +33,8 @@ export function inspectMatchProvenance(match, nowMs = Date.now(), maxAgeHours = 
   for (const record of records) {
     const reasons = [];
     const provider = canonicalProvider(record?.source_url);
+    const secondaryOnly = record?.role === "secondary_fixture_cross_check" || String(record?.independence || "").startsWith("unverified_upstream_lineage");
+    if (secondaryOnly) reasons.push("upstream_independence_not_verified");
     const verifiedAt = Date.parse(record?.verified_at || "");
     if (!String(record?.source || "").trim()) reasons.push("source_name_missing");
     if (!provider) reasons.push("source_url_invalid");
@@ -98,7 +100,7 @@ export async function buildPrioritySourceReport(dataDir = "data", nowMs = Date.n
     generated_at: new Date(nowMs).toISOString(),
     window_hours: MAX_SOURCE_AGE_HOURS,
     execution_mode: "deterministic_source_provenance_audit_no_page_content_claims",
-    limitations: "Contrôle des URL, identifiants externes, horodatages et domaines fournisseurs. Ce rapport ne prétend pas vérifier le contenu des pages, les compositions ou les blessures.",
+    limitations: "Contrôle des URL, identifiants externes, horodatages et domaines fournisseurs. Les références secondaires dont la filiation amont n’est pas établie sont exclues du décompte indépendant. Ce rapport ne prétend pas vérifier le contenu des pages, les compositions ou les blessures.",
     summary: {
       priority_matches_checked: results.length,
       provenance_multi_source: count("provenance_multi_source"),
