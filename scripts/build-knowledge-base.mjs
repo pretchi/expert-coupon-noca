@@ -136,7 +136,8 @@ database.external_sports = {
   sources: externalSports.sources || {},
   policy: externalSports.policy || "Historical/reference only; verify match identity and date before use."
 };
-database.updated_at = now;\ndatabase.stats = {
+database.updated_at = now;
+database.stats = {
   fixtures: Object.keys(database.fixtures).length,
   teams: Object.keys(database.teams).length,
   historical_results: Object.keys(database.results).length,
