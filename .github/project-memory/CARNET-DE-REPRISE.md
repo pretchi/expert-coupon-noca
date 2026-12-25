@@ -613,3 +613,16 @@ Lecture des archives annuelles :
 - Test de récupération hors exécution du simulateur : sur les 105 rencontres prioritaires de l'échantillon, 43 ont au moins un profil historique récupérable et 36 disposent d'au moins trois résultats archivés pour chacune des deux équipes. Ce chiffre est un contrôle de correspondance, pas encore le résultat d'une simulation publiée.
 - Exécution GitHub Actions `51830573020` en cours : la collecte des résultats récents a réussi ; l'étape d'étude des archives, la validation et la nouvelle simulation sont encore à venir.
 - **Prochaine action :** attendre la fin de cette exécution, puis lire `data/simulation-lab.json` et vérifier le nombre réel de simulations ayant consommé les archives avant de déclarer la liaison validée.
+
+
+### Cycle de validation réel — 25 décembre 2026, 18:37 UTC
+
+- **GitHub Actions :** le cycle `Recurring sports agent coordination` (run `51830280085`) s'est terminé avec succès. Étude des archives, audit, banque centrale, validation de cohérence, simulation et orchestration ont tous réussi.
+- **Archives :** 3 923 fiches examinées ; 3 222 explicitement terminées ; 3 173 résultats avec score final et source horodatée ; 701 statuts non confirmés exclus ; 49 résultats terminés sans score exploitable exclus.
+- **Mémoire :** 408 profils d'équipes, 2 240 confrontations directes, 36 compétitions indexées, 3 028 rencontres avec événements de but, 2 088 avec buteurs nommés. Source historique observée : OpenLigaDB.
+- **Banque centrale :** 3 003 fiches de rencontres, 1 336 équipes, 6 026 résultats historiques, 8 domaines de sources ; 3 173 résultats archivés vérifiés intégrés.
+- **Simulateur :** 112 rencontres de football considérées, 105 simulations publiées, 7 sans historique suffisant ; 39 rencontres ont effectivement réutilisé des résultats d'archives et 15 disposaient d'une confrontation historique vérifiée. Les cotes bookmaker ne sont pas des entrées. Les marchés corners/tirs/cartons/fautes restent indisponibles sans événements sources.
+- **Évaluation :** 105 prévisions en attente ; 0 résultat réglé à ce cycle ; aucune précision ni calibration revendiquée ; aucun ajustement automatique des paramètres.
+- **Pages :** déploiement GitHub Pages réussi (run `51830525846`). L'artefact public a passé la validation JavaScript et n'inclut pas les données internes d'archives/banque.
+- **Limites de couverture à traiter :** l'historique exploitable est actuellement principalement football/OpenLigaDB ; la couverture tennis reste absente. Il faut diversifier les sources historiques gratuites et valider la couverture basketball/cricket avant de revendiquer un simulateur multi-sports complet.
+- **Prochaine action exacte :** étendre la mémoire historique aux autres sports à partir de sources publiques gratuites et vérifiables ; ensuite auditer les fiches d'analyses pour afficher les échantillons d'archives et les limites dans chaque dossier.
