@@ -56,12 +56,13 @@ for (const [sport, slug, license] of eloSports) {
   try {
     const response = await safeFetch(url, { headers: { accept: "text/csv" } });
     const rows = csvRows(await response.text());
+    const historyCutoff = new Date(Date.now() - 8 * 365.25 * 24 * 60 * 60 * 1000).toISOString().slice(0, 10);
     let added = 0;
     for (const row of rows) {
       const date = String(row.date || "").slice(0, 10);
       const home = row.home, away = row.away;
       const hs = Number(row.home_score), as = Number(row.away_score);
-      if (!/^\d{4}-\d{2}-\d{2}$/.test(date) || !home || !away || !Number.isFinite(hs) || !Number.isFinite(as)) continue;
+      if (!/^\d{4}-\d{2}-\d{2}$/.test(date) || date < historyCutoff || !home || !away || !Number.isFinite(hs) || !Number.isFinite(as)) continue;
       out.team_results.push({
         sport, level: "national_team", date, home, away, home_score: hs, away_score: as,
         competition: row.competition || null, neutral: row.neutral === "1",
