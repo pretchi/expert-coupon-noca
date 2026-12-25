@@ -5,7 +5,7 @@ const read = async (path, fallback = {}) => {
   catch { return fallback; }
 };
 const [matchesData, board, health, registry, calendar, orders, archive, agentExecutions,
-  thesportsdbStatus, openligadbStatus, tavilyStatus, openaiStatus, grokStatus] = await Promise.all([
+  thesportsdbStatus, openligadbStatus, tavilyStatus, openaiStatus, grokStatus, apiFootballAudit] = await Promise.all([
   read("data/matches.json", { matches: [] }),
   read("data/agent-board.json", { agents: [], task_queue: [], priority_queue: [] }),
   read("data/agent-health.json", { summary: {}, agents: [] }),
@@ -18,7 +18,8 @@ const [matchesData, board, health, registry, calendar, orders, archive, agentExe
   read("data/openligadb-status.json", {}),
   read("data/tavily-discovery-status.json", {}),
   read("data/openai-review-status.json", {}),
-  read("data/grok-review-status.json", {})
+  read("data/grok-review-status.json", {}),
+  read("data/api-football-audit.json", {})
 ]);
 const archiveResearch = await read("data/archive-research.json", { generated_at: null, coverage: {}, teams: {} });
 const [archiveStudy, archiveIntelligence] = await Promise.all([
@@ -70,7 +71,12 @@ const apiSources = [
   apiRecord("openligadb", "OpenLigaDB", openligadbStatus, openligadbStatus.requests_made, openligadbStatus.last_attempt_at || openligadbStatus.completed_at),
   apiRecord("tavily", "Tavily", tavilyStatus, tavilyStatus.requests_made, tavilyStatus.last_search_date || tavilyStatus.generated_at),
   apiRecord("openai", "OpenAI", openaiStatus, openaiStatus.last_attempt_date ? 1 : 0, openaiStatus.last_attempt_date || openaiStatus.last_success_date),
-  apiRecord("grok", "xAI Grok", grokStatus, grokStatus.last_attempt_date ? 1 : 0, grokStatus.last_attempt_date || grokStatus.last_success_date)
+  apiRecord("grok", "xAI Grok", grokStatus, grokStatus.last_attempt_date ? 1 : 0, grokStatus.last_attempt_date || grokStatus.last_success_date),
+  apiRecord("api-football", "API-Football", {
+    blocked_until_manual_review: apiFootballAudit.status === "blocked_account_suspended",
+    state: apiFootballAudit.status || "not_audited",
+    api_key_configured: apiFootballAudit.status === "blocked_account_suspended"
+  }, apiFootballAudit.requests_made, apiFootballAudit.audited_at)
 ];
 const blockedApiSources = apiSources.filter(source => source.blocked_until_manual_review);
 const waitingQuotaSources = apiSources.filter(source => source.state === "waiting_for_free_quota_confirmation");
