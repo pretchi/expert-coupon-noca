@@ -4,7 +4,7 @@ const read = async (path, fallback = {}) => {
   try { return JSON.parse(await fs.readFile(path, "utf8")); }
   catch { return fallback; }
 };
-const [matchesData, board, health, registry, calendar, archive, simulation, archiveResearch, archiveStudy] = await Promise.all([
+const [matchesData, board, health, registry, calendar, archive, simulation, archiveResearch, archiveStudy, archiveIntelligence] = await Promise.all([
   read("data/matches.json", { matches: [] }),
   read("data/agent-board.json", { agents: [], messages: [], task_queue: [], priority_queue: [] }),
   read("data/agent-health.json", { summary: {}, agents: [] }),
@@ -13,7 +13,8 @@ const [matchesData, board, health, registry, calendar, archive, simulation, arch
   read("data/archive/index.json", {}),
   read("data/simulation-lab.json", { predictions: [], generated_at: null }),
   read("data/archive-research.json", { coverage: {}, teams: {}, generated_at: null }),
-  read("data/archive-study.json", { coverage: {}, generated_at: null })
+  read("data/archive-study.json", { coverage: {}, generated_at: null }),
+  read("data/archive-intelligence.json", { quality: {}, teams: {}, generated_at: null })
 ]);
 const now = new Date();
 const nowIso = now.toISOString();
