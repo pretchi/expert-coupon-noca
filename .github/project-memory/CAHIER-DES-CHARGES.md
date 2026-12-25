@@ -621,7 +621,7 @@ Ses missions :
 `scripts/simulate-matches.mjs` doit lire `data/archive-research.json` seulement si l'étude est suffisamment récente et contient des résultats confirmés. Il peut alors utiliser les historiques vérifiés des équipes et les confrontations antérieures au coup d'envoi. Les confrontations directes restent un contexte explicatif et ne doivent pas être injectées dans les probabilités si le modèle ne les utilise pas explicitement.
 
 ### Confidentialité et publication
-« Interne » signifie non présenté dans la navigation publique et non inclus dans l'artefact GitHub Pages. Les fichiers restent présents dans le dépôt privé de travail du projet et sont consommés par les workflows. Le fait qu'un fichier soit dans le dépôt GitHub ne doit pas être confondu avec sa publication sur le site Pages.
+« Interne » signifie non présenté dans la navigation publique et non inclus dans l'artefact GitHub Pages. Les fichiers restent présents dans le dépôt GitHub de travail et sont consommés par les workflows. Attention : le dépôt `pretchi/expert-coupon-noca` est actuellement public. Les archives et bases internes ne sont pas publiées dans l'artefact Pages, mais leurs fichiers bruts restent consultables dans le dépôt public. « Non affiché sur le site » ne signifie donc pas « confidentiel ». Une confidentialité réelle nécessitera un stockage privé séparé ou un changement de visibilité du dépôt, à décider sans casser GitHub Pages.
 
 ### État observé le 25 décembre 2026
 - La navigation des six pages HTML existantes ne comporte aucun lien vers `database.html` ou `archive.html`.
