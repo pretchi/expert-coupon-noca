@@ -33,6 +33,64 @@ const validExternalRow = row => Number.isFinite(Date.parse(row?.date || "")) &&
   Number.isFinite(Date.parse(row?.retrieved_at || "")) &&
   Boolean(row?.license);
 const externalTeamRows = (external.team_results || []).filter(validExternalRow);
+
+const normalizeExternalTeam = value => String(value || "").normalize("NFKD").toLowerCase()
+  .replace(/[\\u0300-\\u036f]/g, "").replace(/[^a-z0-9]+/g, " ").trim();
+const externalScoredRows = externalTeamRows.filter(row => {
+  const home = Number(row.home_score), away = Number(row.away_score);
+  if (!Number.isFinite(home) || !Number.isFinite(away) || home < 0 || away < 0) return false;
+  if (!["home_win", "away_win", "draw"].includes(row.result)) return false;
+  return row.result === "home_win" ? home > away : row.result === "away_win" ? away > home : home === away;
+});
+const externalTeamProfiles = {};
+const scoreUnitForSport = sport => sport === "football" || sport === "handball" ? "goals"
+  : sport === "basketball" || sport === "rugby" ? "points"
+  : sport === "cricket" ? "runs" : "sport_score";
+const addExternalTeamResult = (row, side) => {
+  const sport = row.sport || "unknown", level = row.level || "unknown";
+  const name = side === "home" ? row.home : row.away;
+  const opponent = side === "home" ? row.away : row.home;
+  const scoreFor = Number(side === "home" ? row.home_score : row.away_score);
+  const scoreAgainst = Number(side === "home" ? row.away_score : row.home_score);
+  const result = row.result === "draw" ? "D"
+    : row.result === (side === "home" ? "home_win" : "away_win") ? "W" : "L";
+  const key = [sport, level, normalizeExternalTeam(name)].join("|");
+  const profile = externalTeamProfiles[key] || (externalTeamProfiles[key] = {
+    name, sport, sports: [sport], level, matches: 0, wins: 0, draws: 0, losses: 0,
+    score_for: 0, score_against: 0, score_unit: scoreUnitForSport(sport),
+    competitions: [], sources: [], last_results: []
+  });
+  const eventId = [sport, level, row.date, normalizeExternalTeam(row.home), normalizeExternalTeam(row.away)].join("|");
+  profile.matches++;
+  if (result === "W") profile.wins++;
+  else if (result === "D") profile.draws++;
+  else profile.losses++;
+  profile.score_for += scoreFor;
+  profile.score_against += scoreAgainst;
+  if (row.competition && !profile.competitions.includes(row.competition)) profile.competitions.push(row.competition);
+  if (row.source && !profile.sources.includes(row.source)) profile.sources.push(row.source);
+  profile.last_results.push({
+    event_id: eventId, date: row.date, sport, level, competition: row.competition || null,
+    team: name, opponent, venue: side, score_for: scoreFor, score_against: scoreAgainst,
+    goals_for: sport === "football" || sport === "handball" ? scoreFor : null,
+    goals_against: sport === "football" || sport === "handball" ? scoreAgainst : null,
+    score_unit: scoreUnitForSport(sport), result, neutral: Boolean(row.neutral),
+    source: row.source || "unknown", source_url: row.source_url,
+    source_record_url: row.source_record_url || null, verified_at: row.retrieved_at,
+    license: row.license
+  });
+};
+for (const row of externalScoredRows) {
+  addExternalTeamResult(row, "home");
+  addExternalTeamResult(row, "away");
+}
+for (const profile of Object.values(externalTeamProfiles)) {
+  profile.last_results.sort((a, b) => Date.parse(b.date) - Date.parse(a.date));
+  profile.last_results = profile.last_results.slice(0, 25);
+  profile.average_score_for = profile.matches ? Number((profile.score_for / profile.matches).toFixed(3)) : null;
+  profile.average_score_against = profile.matches ? Number((profile.score_against / profile.matches).toFixed(3)) : null;
+  profile.form_last_5 = profile.last_results.slice(0, 5).map(row => row.result).join("");
+}
 const externalSportsCoverage = Object.fromEntries([...new Set(externalTeamRows.map(row => row.sport || "unknown"))].map(sport => {
   const rows = externalTeamRows.filter(row => row.sport === sport);
   return [sport, {
@@ -51,6 +109,9 @@ const externalReferenceCatalogue = {
   generated_at: external.generated_at || null,
   policy: "Références historiques externes séparées de l'archive canonique. Elles ne deviennent pas des résultats de club ni des scores finaux vérifiés sans contrôle d'identité, de date et de source.",
   team_result_records: externalTeamRows.length,
+  scored_team_result_records: externalScoredRows.length,
+  external_team_profiles: Object.keys(externalTeamProfiles).length,
+  team_results_source_file: "data/external-sports-knowledge.json",
   sports: externalSportsCoverage,
   cricket: {
     verified_reference_matches: cricketRows.length,
@@ -179,7 +240,26 @@ const intelligence = {
   competitions: research.competitions || {},
   head_to_head: research.head_to_head || {},
   retrieval_index: research.retrieval_index || [],
-  external_reference_catalogue: externalReferenceCatalogue
+  external_reference_catalogue: externalReferenceCatalogue,
+  external_team_profiles: externalTeamProfiles,
+  external_cricket_matches: cricketRows.map(row => ({
+    sport: "cricket", date: row.date, teams: row.teams, gender: row.gender || null,
+    match_type: row.match_type || null, competition: row.competition || null,
+    venue: row.venue || null, city: row.city || null, outcome: row.outcome || null,
+    player_of_match: row.player_of_match || [], innings_count: row.innings_count || null,
+    deliveries: row.deliveries || null, total_runs: row.total_runs || null, wickets: row.wickets || null,
+    batting_players: Object.keys(row.batting || {}).length, bowling_players: Object.keys(row.bowling || {}).length,
+    source: row.source || null, source_url: row.source_url, source_record_url: row.source_record_url || null,
+    license: row.license, verified_at: row.retrieved_at, source_file: "data/external-sports-knowledge.json"
+  })),
+  external_player_statistics: {
+    sport: "american_football", source_file: "data/external-sports-knowledge.json",
+    rows: (external.nfl_player_stats || []).length,
+    unique_players: new Set((external.nfl_player_stats || []).map(row => row.player_id || row.player_display_name).filter(Boolean)).size,
+    seasons: [...new Set((external.nfl_player_stats || []).map(row => String(row.season || "")).filter(Boolean))].sort(),
+    source: "nflverse", url: nflSource.url || null, license: nflSource.license || null,
+    retrieved_at: nflSource.retrieved_at || null, scope: "player statistics; not match scores"
+  }
 };
 await fs.writeFile("data/archive-study.json", JSON.stringify(report, null, 2) + "\n");
 await fs.writeFile("data/archive-intelligence.json", JSON.stringify(intelligence, null, 2) + "\n");
