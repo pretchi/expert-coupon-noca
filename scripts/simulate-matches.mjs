@@ -57,7 +57,8 @@ const validResult = item => item?.sport === "football" && item.goals_for !== nul
   Number.isFinite(Date.parse(item.verified_at || ""));
 const recentFor = (fixture, team, kickoff) => {
   const section = (fixture.recent_results || []).find(row => normalizeTeam(row.team) === normalizeTeam(team));
-  const archived = (knowledge.teams?.[normalize(team)]?.last_results || []).filter(row => row.sport === "football");
+  const archived = (knowledge.teams?.[normalize(team)]?.last_results || []).filter(row => row.sport === "football")
+    .map(row => ({ ...row, dataset: row.archived === true ? "confirmed_archive" : "knowledge_base" }));
   const archiveProfile = getArchiveProfile(team);
   const studied = (archiveProfile?.last_results || archiveProfile?.last_matches || [])
     .map(row => ({
@@ -137,8 +138,8 @@ for (const fixture of candidates) {
     coverage.insufficient_history++;
     continue;
   }
-  const homeArchived = homeRows.filter(row => row.dataset === "confirmed_archive").length;
-  const awayArchived = awayRows.filter(row => row.dataset === "confirmed_archive").length;
+  const homeArchived = homeRows.filter(row => row.dataset === "confirmed_archive" || row.archived === true).length;
+  const awayArchived = awayRows.filter(row => row.dataset === "confirmed_archive" || row.archived === true).length;
   if (homeArchived || awayArchived) coverage.fixtures_with_archived_history++;
   const homeAttack = venueRate(homeRows, "goals_for", "home", weightedMean(homeRows.map(x => Number(x.goals_for))));
   const homeDefence = venueRate(homeRows, "goals_against", "home", weightedMean(homeRows.map(x => Number(x.goals_against))));
