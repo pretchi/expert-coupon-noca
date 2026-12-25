@@ -174,6 +174,76 @@
       "data_license": "CC-BY-4.0 (exclude FTN-labelled datasets)",
       "attribution": "nflverse and upstream providers identified in the release",
       "publication_review": "Only the weekly player-statistics CSV release is ingested. Keep source attribution and exclude FTN-labelled data; no unverified team/game inference."
+    },
+    {
+      "id": "sporting-events-public-fixtures",
+      "name": "Sporting Events public fixture datasets",
+      "domain": "sporting-events.org",
+      "url": "https://sporting-events.org/data/",
+      "role": [
+        "fixtures",
+        "results",
+        "event_dates",
+        "kickoff_times_utc",
+        "teams",
+        "venue_city",
+        "country"
+      ],
+      "sports": [
+        "football",
+        "basketball"
+      ],
+      "mode": "scheduled_collector",
+      "status": "active",
+      "schedule": "every 4 hours; cached within each collection slot",
+      "api_key_required": false,
+      "data_license": "Free for personal and commercial use with visible attribution",
+      "attribution": "Required visible credit with link: https://sporting-events.org/data/",
+      "publication_review": "Timed fixtures only; exclude events with missing kickoff time or generic teams; ignore all non-football/basketball feeds. Filter past events even if provider marks them scheduled. Source is independent from ESPN/OpenLigaDB; preserve event URL and retrieval timestamp."
+    },
+    {
+      "id": "openfootball-date-crosscheck",
+      "name": "OpenFootball football.json",
+      "domain": "github.com/openfootball/football.json",
+      "url": "https://github.com/openfootball/football.json",
+      "role": [
+        "fixture_date_cross_check",
+        "historical_results_reference"
+      ],
+      "sports": [
+        "football"
+      ],
+      "mode": "daily_date_only_cross_check",
+      "status": "active",
+      "schedule": "once per UTC day; 8 current-season league files",
+      "api_key_required": false,
+      "data_license": "CC0-1.0 / Public Domain",
+      "publication_review": "Date-only fixture source. Used solely to corroborate existing fixtures by team pair and date; never creates a kickoff time or new active fixture. No time inference. Coverage limited to available leagues."
+    },
+    {
+      "id": "forecast-zone-season-priors",
+      "name": "Forecast.Zone football season datasets",
+      "domain": "forecast.zone",
+      "url": "https://forecast.zone/data",
+      "role": [
+        "league_season_averages",
+        "team_season_averages",
+        "goals",
+        "cards",
+        "fouls",
+        "corners",
+        "shots_on_target"
+      ],
+      "sports": [
+        "football"
+      ],
+      "mode": "daily_reference_dataset",
+      "status": "active",
+      "schedule": "once per UTC day; season-level CSV references",
+      "api_key_required": false,
+      "data_license": "CC-BY-4.0",
+      "attribution": "Data: Forecast.Zone (forecast.zone), CC BY 4.0",
+      "publication_review": "Reference context only, never match-level statistics or live form. Store matches_* sample counts and data_to freshness; do not use as prediction input until a separately validated model integration. Required visible attribution and licence link."
     }
   ],
   "candidate_sources": [
@@ -343,27 +413,6 @@
       "api_key_required": false,
       "free": true,
       "condition": "Licence CC BY 4.0 et attribution/citation obligatoires. Environ 1 941 matchs et 3,25 millions d'événements sur les saisons 2016-2018; utile pour taxonomie, priors et backtests de méthode, pas pour la forme actuelle des équipes."
-    },
-    {
-      "id": "forecast-zone-football-aggregates",
-      "name": "Forecast.Zone football datasets",
-      "domain": "forecast.zone",
-      "url": "https://forecast.zone/data",
-      "role": [
-        "league_season_averages",
-        "team_season_averages",
-        "shots_on_target",
-        "corners",
-        "cards",
-        "fouls"
-      ],
-      "sports": [
-        "football"
-      ],
-      "status": "candidate_aggregated_priors",
-      "api_key_required": false,
-      "free": true,
-      "condition": "Licence CC BY 4.0 avec attribution; données agrégées par saison/équipe sur environ dix ligues, sans lignes match par match. Utilisable comme prior de compétition après contrôle du nombre de matchs et de la méthodologie, pas comme donnée individuelle d'une rencontre."
     },
     {
       "id": "cornerflick-match-data",
@@ -646,93 +695,6 @@
       "request_policy": "Maximum 100 requests/day on lifetime-free plan. Cache responses, track quota, no retries after quota errors, no paid endpoints.",
       "publication_review": "Provider terms restrict free access to personal, non-commercial use. Do not activate on a commercial or monetized public service without a paid licence or written permission. Verify rights for any redistributed scorecard or derived dataset.",
       "admission": "Candidate only: activate only after confirming the site's non-commercial status or obtaining written permission, then test currentMatches and scorecard responses within the free quota."
-    },
-    {
-      "id": "openfootball-football-json",
-      "name": "OpenFootball football.json",
-      "domain": "github.com/openfootball/football.json",
-      "url": "https://github.com/openfootball/football.json",
-      "api": "https://raw.githubusercontent.com/openfootball/football.json/master/",
-      "documentation": "https://github.com/openfootball/football.json#readme",
-      "role": [
-        "fixtures",
-        "historical_results",
-        "matchday",
-        "team_names",
-        "date_level_cross_check"
-      ],
-      "sports": [
-        "football"
-      ],
-      "status": "candidate_free_public_domain_date_level",
-      "mode": "static_json_no_key",
-      "api_key_required": false,
-      "free_tier": {
-        "price": 0,
-        "requests_per_day": null,
-        "authentication": false
-      },
-      "data_license": "CC0-1.0 / Public Domain",
-      "update_note": "Latest season JSON is regenerated daily at 05:00 UTC; upstream Football.TXT inputs are not guaranteed to update daily.",
-      "data_limits": "Provides match date, teams, round and scores when known. Do not assume exact kickoff time, venue, live status or complete coverage.",
-      "condition": "Use only as a supplementary fixture/date/result cross-check. Preserve missing kickoff as unknown; never fabricate a time. Verify each league-season file exists and compare against an independent source before inserting a fixture.",
-      "admission": "Free and public-domain source verified. Candidate only until a small sample of current-season JSON files is fetched, parsed and compared with existing fixtures; no collector enabled yet."
-    },
-    {
-      "id": "sporting-events-org-fixtures",
-      "name": "Sporting Events public fixture datasets",
-      "domain": "sporting-events.org",
-      "url": "https://sporting-events.org/data/",
-      "api": "https://sporting-events.org/data/",
-      "documentation": "https://sporting-events.org/data/",
-      "role": [
-        "fixtures",
-        "event_dates",
-        "kickoff_times_utc",
-        "teams",
-        "venue_city",
-        "country",
-        "event_links"
-      ],
-      "sports": [
-        "football",
-        "basketball",
-        "ice_hockey",
-        "american_football",
-        "baseball",
-        "rugby",
-        "cricket"
-      ],
-      "status": "candidate_free_commercial_attribution_required",
-      "mode": "static_json_csv_datasets",
-      "api_key_required": false,
-      "free_tier": {
-        "price": 0,
-        "signup_required": false,
-        "formats": [
-          "JSON",
-          "CSV"
-        ]
-      },
-      "data_license": "Free for personal and commercial use with a visible attribution link to the dataset page or sporting-events.org.",
-      "attribution": {
-        "required": true,
-        "url": "https://sporting-events.org/data/",
-        "text": "Source: Sporting Events"
-      },
-      "data_fields": [
-        "date_utc",
-        "time_utc",
-        "fixture",
-        "home_team",
-        "away_team",
-        "city",
-        "country",
-        "status",
-        "event_url"
-      ],
-      "limitations": "Fixture/calendar data only; not live scores, team form, match statistics or player performance. Tennis JSON currently lists tournament-level events rather than player-vs-player matches, so tennis is excluded. Some records in other datasets are event-level rather than team-vs-team fixtures; reject records without both participants. Verify dataset generated timestamp and freshness on every run. Do not infer a kickoff when time_utc is empty.",
-      "admission": "Rights and free access are documented. Before activation, validate JSON schema, freshness, sport coverage, duplicate handling and the site attribution display. Import only verified match-level fixtures; keep event links and source timestamps."
     }
   ],
   "policies": {
@@ -1615,7 +1577,7 @@
       ]
     }
   ],
-  "updated_at": "2026-12-25T21:37:42.074Z",
+  "updated_at": "2026-12-25T21:40:33.056Z",
   "discovery_summary": {
     "domains_catalogued": 7,
     "newly_discovered_pending_review": 1,
