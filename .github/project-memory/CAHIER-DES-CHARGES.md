@@ -761,3 +761,18 @@ Chaîne obligatoire à chaque cycle de données :
 Le workflow `.github/workflows/agents.yml` exécute l'étude des archives avant la simulation et doit se déclencher si le script d'étude est modifié. Aucune archive ne peut être supprimée uniquement parce qu'elle n'est pas immédiatement utile : elle est conservée pour une recherche future.
 
 Règle de restitution : quand une future analyse demande l'historique d'une équipe, d'un joueur, d'une compétition ou d'une confrontation, l'agent doit retrouver les données pertinentes, fournir leur provenance, leur date, leur échantillon et signaler les lacunes. Ne jamais traiter une absence de données comme une valeur nulle ou une preuve négative.
+
+
+### Suivi du fonctionnement réel de la mémoire historique — 25 décembre 2026
+
+Le dernier cycle de données observé confirme désormais le raccordement effectif de l'étude historique au simulateur :
+
+- `data/simulation-lab.json` indique `archive_research_used: true`, avec le rapport historique daté du même cycle.
+- 3 173 scores finaux historiques sont retenus après lecture de 3 923 archives ; 701 statuts non confirmés et 49 scores absents sont exclus.
+- L'index historique contient 408 profils d'équipes et 2 240 paires de confrontations directes.
+- Le simulateur a produit 105 simulations sur 112 rencontres candidates et a trouvé des confrontations historiques vérifiées pour 15 rencontres.
+- **Limite importante :** aucune des 105 simulations n'a encore incorporé de résultat d'équipe provenant directement de l'archive (`fixtures_with_archived_history: 0`). Le rapport est chargé, mais les clubs présents dans l'archive actuelle ne recoupent pas encore les équipes de ces rencontres prioritaires. Cela ne doit pas être présenté comme une utilisation effective de la forme historique des équipes.
+- **Couverture actuelle de l'archive étudiée :** football uniquement ; 100 % des résultats vérifiés proviennent d'OpenLigaDB. La mémoire multi-sports et le recoupement de plusieurs sources restent à développer.
+- Aucune performance prédictive n'est revendiquée : 105 prédictions sont en attente de rapprochement et 0 n'est encore réglée dans le rapport étudié.
+
+L'agent historique continue de fonctionner à chaque cycle de collecte (planification du collecteur toutes les quatre heures, puis déclenchement du workflow d'agents après succès). Son mode actuel est un traitement déterministe auditable, et non un agent LLM autonome. Le simulateur doit distinguer : mémoire chargée, mémoire consultée, échantillon réellement utilisé pour une équipe et confrontation directe utilisée.
