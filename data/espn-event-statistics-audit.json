@@ -1,29 +1,32 @@
 {
   "schema_version": 1,
-  "audited_at": "2026-12-25T20:35:46.113Z",
+  "audited_at": "2026-12-25T20:42:28.077Z",
   "purpose": "One-sample internal validation only; no odds, no prediction inputs, no public publication.",
   "provider": "ESPN public event summary",
   "status": "sample_received_with_statistics",
   "requests_made": 1,
   "sample": {
     "sport": "football",
-    "slug": "sco.1",
-    "event_id": "401878346",
-    "match_id": "espn-401878301",
-    "upcoming_match": "Dundee - St Mirren",
-    "historical_team": "St Mirren",
-    "historical_opponent": "Motherwell",
-    "historical_competition": "Scottish Premiership",
-    "historical_date": "2026-10-31T15:00:00.000Z",
-    "source_url": "https://site.api.espn.com/apis/site/v2/sports/soccer/sco.1/summary?event=401878346"
+    "slug": "bel.1",
+    "event_id": "401878961",
+    "match_id": "espn-401878898",
+    "upcoming_match": "Standard Liege - Union St.-Gilloise",
+    "historical_team": "Union St.-Gilloise",
+    "historical_opponent": "Cercle Brugge KSV",
+    "historical_competition": "Belgian Pro League",
+    "historical_date": "2026-10-25T18:15:00.000Z",
+    "source_url": "https://site.api.espn.com/apis/site/v2/sports/soccer/bel.1/summary?event=401878961"
   },
   "available_team_statistics": [
+    "accurateCrosses",
+    "accurateLongBalls",
     "accuratePasses",
     "blockedShots",
     "crossPct",
     "effectiveClearance",
     "effectiveTackles",
     "foulsCommitted",
+    "interceptions",
     "longballPct",
     "offsides",
     "passPct",
@@ -36,6 +39,8 @@
     "shotsOnTarget",
     "tacklePct",
     "totalClearance",
+    "totalCrosses",
+    "totalLongBalls",
     "totalPasses",
     "totalShots",
     "totalTackles",
@@ -44,7 +49,9 @@
   ],
   "available_player_statistics": [
     "accuratePasses",
+    "bigChanceCreated",
     "defensiveInterventions",
+    "duelsWon",
     "effectiveTackles",
     "goalsConceded",
     "saves",
@@ -60,7 +67,7 @@
   "leader_player_count": 8,
   "leader_group_shapes": [
     {
-      "team": "Motherwell",
+      "team": "Union St.-Gilloise",
       "categories": [
         {
           "name": "Total Shots",
@@ -81,7 +88,7 @@
       ]
     },
     {
-      "team": "St Mirren",
+      "team": "Cercle Brugge KSV",
       "categories": [
         {
           "name": "Total Shots",
