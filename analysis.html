@@ -6,50 +6,72 @@
 @media(max-width:700px){.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}.tile{padding:9px;border-radius:12px}.site-nav{grid-template-columns:repeat(2,minmax(0,1fr))}.tile-bottom{display:block}.tile-teams{font-size:13px}}
 </style>
 <style id="professional-modal-system">
-/* Fenêtre de détail — cohérence avec les panneaux de la page Analyses */
+/* Dossier d'analyse — tableau de bord éditorial avec sections hiérarchisées */
 dialog.dialog#detail{
- width:min(720px,calc(100vw - 24px));max-width:720px;max-height:88dvh;margin:auto;
- overflow:auto;overscroll-behavior:contain;padding:18px;
- color:var(--text);background:linear-gradient(145deg,#122941,#0b1a2d);
- border:1px solid var(--line);border-radius:18px;box-shadow:0 24px 76px #0009;
- scrollbar-width:thin
+ width:min(1040px,calc(100vw - 32px));max-width:1040px;max-height:92dvh;margin:auto;
+ padding:22px;overflow:auto;overscroll-behavior:contain;scrollbar-width:thin;
+ color:var(--text);background:linear-gradient(155deg,#102944 0%,#09182b 76%);
+ border:1px solid #315577;border-radius:22px;box-shadow:0 30px 100px #000b
 }
-dialog.dialog#detail::backdrop{background:#020711d9;backdrop-filter:blur(4px)}
+dialog.dialog#detail::backdrop{background:#020711e8;backdrop-filter:blur(7px)}
 dialog.dialog#detail>#close{
- position:sticky;top:0;float:right;z-index:5;margin:-7px -7px 8px 10px;
- padding:8px 11px;border:1px solid #315579;border-radius:9px;
- background:#173b5d;color:#fff;font-size:12px;font-weight:800
+ position:sticky;top:0;float:right;z-index:20;margin:0 0 -42px 12px;
+ padding:9px 13px;border:1px solid #426487;border-radius:10px;
+ background:#102b49;color:#edf5ff;font-size:12px;font-weight:850
 }
 dialog.dialog#detail #detailContent{clear:both;min-width:0}
-dialog.dialog#detail #detailContent h1,
-dialog.dialog#detail #detailContent h2,
-dialog.dialog#detail #detailContent h3{color:var(--text);letter-spacing:-.02em}
-dialog.dialog#detail #detailContent h2{font-size:19px;margin:4px 0 12px}
-dialog.dialog#detail #detailContent h3{font-size:14px;margin:16px 0 8px}
+dialog.dialog#detail #detailContent>h2{
+ margin:0;padding:3px 110px 5px 0;color:#fff;font-size:clamp(24px,4vw,36px);
+ line-height:1.1;letter-spacing:-.045em
+}
+dialog.dialog#detail #detailContent>p{
+ margin:0 0 16px;color:#9fb4cc;font-size:12px;letter-spacing:.02em
+}
+dialog.dialog#detail #detailContent{
+ display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px
+}
+dialog.dialog#detail #detailContent>h2,
+dialog.dialog#detail #detailContent>p{grid-column:1/-1}
 dialog.dialog#detail #detailContent section,
 dialog.dialog#detail #detailContent .tile,
 dialog.dialog#detail #detailContent .card{
- min-width:0;margin:10px 0;padding:12px;border:1px solid var(--line);
- border-radius:13px;background:linear-gradient(145deg,#122941,#0c1d31)
+ min-width:0;margin:0;padding:15px;border:1px solid #294562;
+ border-radius:15px;background:linear-gradient(155deg,#122b47,#0b1b30);
+ box-shadow:0 8px 24px #0002;overflow-wrap:anywhere
 }
+dialog.dialog#detail #detailContent section:nth-of-type(n+7){grid-column:1/-1}
+dialog.dialog#detail #detailContent h3{
+ display:flex;align-items:center;gap:9px;margin:0 0 12px;padding:0 0 10px;
+ border-bottom:1px solid #294562;color:#f1f6ff;font-size:14px;font-weight:900;line-height:1.35
+}
+dialog.dialog#detail #detailContent h3:before{
+ content:"";flex:none;width:4px;height:18px;border-radius:5px;background:#f4c64f
+}
+dialog.dialog#detail #detailContent p{margin:7px 0;line-height:1.65}
 dialog.dialog#detail #detailContent small,
-dialog.dialog#detail #detailContent .muted{color:var(--muted)}
-dialog.dialog#detail #detailContent a{color:#8fc5ff;overflow-wrap:anywhere}
-dialog.dialog#detail #detailContent strong{color:#edf5ff}
+dialog.dialog#detail #detailContent .muted{color:#9bb0c8}
+dialog.dialog#detail #detailContent a{color:#a9d5ff;overflow-wrap:anywhere}
+dialog.dialog#detail #detailContent strong{color:#f5f8ff}
+dialog.dialog#detail #detailContent ul{padding-left:19px;line-height:1.65}
+dialog.dialog#detail #detailContent details{
+ margin:9px 0;padding:12px;border:1px solid #294562;border-radius:11px;background:#08182b
+}
+dialog.dialog#detail #detailContent summary{cursor:pointer;line-height:1.5}
 dialog.dialog#detail #detailContent table{width:100%;border-collapse:collapse}
 dialog.dialog#detail #detailContent th,
-dialog.dialog#detail #detailContent td{padding:8px 6px;border-bottom:1px solid var(--line);text-align:left}
-@media(max-width:600px){
- dialog.dialog#detail{width:calc(100vw - 14px);max-height:91dvh;padding:13px;border-radius:16px}
- dialog.dialog#detail>#close{margin:-4px -4px 7px 8px}
+dialog.dialog#detail #detailContent td{padding:9px 7px;border-bottom:1px solid #294562;text-align:left}
+@media(max-width:680px){
+ dialog.dialog#detail{width:calc(100vw - 14px);max-height:93dvh;padding:13px;border-radius:18px}
+ dialog.dialog#detail>#close{top:0;margin:-3px -3px 8px 8px;padding:8px 10px}
+ dialog.dialog#detail #detailContent{display:block}
+ dialog.dialog#detail #detailContent>h2{font-size:24px;padding-right:90px}
  dialog.dialog#detail #detailContent section,
  dialog.dialog#detail #detailContent .tile,
- dialog.dialog#detail #detailContent .card{padding:10px;margin:8px 0}
- dialog.dialog#detail #detailContent table{font-size:12px}
+ dialog.dialog#detail #detailContent .card{margin:10px 0;padding:12px}
 }
 @media(prefers-reduced-motion:no-preference){
- dialog.dialog#detail[open]{animation:ecAnalysisModalIn .16s ease-out}
- @keyframes ecAnalysisModalIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+ dialog.dialog#detail[open]{animation:ecAnalysisModalIn .2s cubic-bezier(.2,.8,.2,1)}
+ @keyframes ecAnalysisModalIn{from{opacity:0;transform:translateY(12px) scale(.99)}to{opacity:1;transform:translateY(0) scale(1)}}
 }
 </style>
 </head><body><main class="wrap"><header class="top"><b>EXPERT COUPON · DOSSIERS ANALYTIQUES</b></header><nav class="site-nav" aria-label="Navigation principale"><a href="./index.html">⌂ Accueil</a><a href="./calendar.html">▦ À venir</a><a href="./live.html">● En direct</a><a href="./analysis.html">▥ Analyses</a><a href="./status.html">◉ Pilotage</a><a href="./local-ai.html">✦ IA locale</a></nav>
