@@ -953,3 +953,18 @@ Le cycle de simulation du 18:42:30Z a aussi confirmé 43 rencontres avec au moin
 - Si le score n'est pas communiqué, la carte conserve simplement l'affichage des équipes sans inventer de score.
 - Le statut live reste conditionné à une valeur `live` explicite et à une URL de source consultable.
 - Contrôle syntaxique relancé : les scripts intégrés des six pages publiques compilent sans erreur et chacune possède les six liens de navigation attendus.
+
+### Raccordement automatique du collecteur multi-sports — correction proposée le 25 décembre 2026
+
+Contrôle du cycle de 18:46 UTC : le fichier `data/external-sports-knowledge.json` contenait toujours un instantané généré à 16:50:58 UTC, alors que le workflow de coordination avait produit de nouveaux rapports à 18:46 UTC. Le workflow `.github/workflows/agents.yml` ne lançait pas `scripts/collect-external-sports-data.mjs`, et son étape de commit n'ajoutait pas le fichier externe. La mémoire multi-sports était donc partagée aux agents mais pas rafraîchie par le cycle régulier.
+
+Correction ciblée proposée dans la branche `fix/refresh-external-sports-memory` :
+- déclencher le workflow si le collecteur multi-sports change ;
+- contrôler sa syntaxe avant exécution ;
+- lancer le collecteur après la construction de l'archive canonique et avant l'étude/index externe qui le consomme ;
+- continuer le cycle principal si une source externe est indisponible, le script enregistrant les erreurs par source ;
+- ajouter explicitement `data/external-sports-knowledge.json` aux rapports commités pour conserver le nouvel horodatage et les résultats.
+
+Périmètres à préserver : EloCross reste limité aux sélections nationales ; Cricsheet aux résumés de matchs de cricket ; nflverse aux statistiques de joueurs NFL. Ces références ne deviennent ni des résultats de clubs, ni des statistiques d'une rencontre à venir, ni des entrées automatiques du simulateur football. La correction ne change pas les modèles prédictifs.
+
+État : modification préparée sur une branche dédiée ; elle ne sera considérée validée qu'après contrôle de la PR et exécution réussie du workflow avec un nouvel horodatage de collecte.
