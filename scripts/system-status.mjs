@@ -87,14 +87,24 @@ const activeAnomalies = Array.isArray(health.anomalies)
       return match && ["football", "basketball"].includes(String(match.sport || "").toLowerCase());
     })
   : null;
-const anomalyCount = activeAnomalies
-  ? new Set(activeAnomalies.map(item => String(item.match_id))).size
+const anomalyRows = activeAnomalies
+  || (Array.isArray(health.anomalies) ? health.anomalies : []);
+const anomalyCount = anomalyRows.length
+  ? new Set(anomalyRows.map(item => String(item.match_id))).size
   : Number(healthSummary.anomalies_detected || 0);
+const highAnomalyCount = new Set(anomalyRows
+  .filter(item => ["high", "critical"].includes(String(item.severity || "").toLowerCase()))
+  .map(item => String(item.match_id))).size;
 const executionRows = Array.isArray(agentExecutions.executions) ? agentExecutions.executions : [];
 const failedExecutions = executionRows.filter(item => item.status === "failed");
 const issues = [];
 if (missingSports.length) issues.push({ severity: "high", code: "missing_sports", title: "Couverture sportive à compléter", detail: missingSportDetails });
-if (anomalyCount) issues.push({ severity: "high", code: "data_anomalies", title: "Anomalies à vérifier", detail: anomalyCount + " anomalie(s) détectée(s)." });
+if (anomalyCount) issues.push({
+  severity: highAnomalyCount ? "high" : "normal",
+  code: "data_anomalies",
+  title: "Anomalies à vérifier",
+  detail: anomalyCount + " anomalie(s) détectée(s), dont " + highAnomalyCount + " critique(s) ou élevée(s)."
+});
 if (failedExecutions.length) issues.push({ severity: "high", code: "agent_execution_failures", title: "Étapes agents en échec", detail: failedExecutions.length + " étape(s) isolée(s) : " + failedExecutions.map(item => item.agent_id).join(", ") + ". Les autres étapes ont continué." });
 if (Number(healthSummary.top_source_share_percent || 0) >= 70) issues.push({ severity: "high", code: "source_concentration", title: "Source trop dominante", detail: healthSummary.top_source + " représente " + healthSummary.top_source_share_percent + "% des observations comptées." });
 if (pendingSources.length) issues.push({ severity: "normal", code: "pending_sources", title: "Sources découvertes à examiner", detail: pendingSources.length + " domaine(s) en attente de revue des conditions et de la couverture." });
