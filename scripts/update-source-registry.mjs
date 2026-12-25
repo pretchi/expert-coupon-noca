@@ -5,6 +5,16 @@ const matchesPath = "data/matches.json";
 const observationsPath = "data/source-observations.json";
 const now = new Date().toISOString();
 const registry = JSON.parse(await fs.readFile(registryPath, "utf8"));
+let apiFootballAudit = {};
+try { apiFootballAudit = JSON.parse(await fs.readFile("data/api-football-audit.json", "utf8")); } catch {}
+if (apiFootballAudit.status === "blocked_account_suspended") {
+  const source = (registry.candidate_sources || []).find(item => item.id === "api-sports-football");
+  if (source) {
+    source.status = "blocked_until_manual_review";
+    source.last_checked = apiFootballAudit.audited_at || now;
+    source.block_reason = "Provider reports account suspended; do not retry until manually reviewed.";
+  }
+}
 const data = JSON.parse(await fs.readFile(matchesPath, "utf8"));
 const matches = Array.isArray(data.matches) ? data.matches : [];
 let sourceInbox = { observations: [] };
