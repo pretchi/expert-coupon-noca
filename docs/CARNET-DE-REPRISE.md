@@ -1,0 +1,162 @@
+# CARNET DE REPRISE — EXPERT COUPON
+
+> **But :** permettre à ChatGPT de reprendre le travail exactement là où il s'est arrêté après une pause, une coupure, un changement de conversation ou une interruption technique.  
+> **Projet :** pretchi/expert-coupon-noca — branche main  
+> **Site :** https://pretchi.github.io/expert-coupon-noca/  
+> **Fuseau du projet :** Africa/Algiers  
+> **Dernière mise à jour de ce carnet :** 25 décembre 2026
+
+## RÈGLE N°1 — LIRE CE FICHIER AVANT DE REPRENDRE
+
+À chaque nouvelle session, lire ce carnet en premier, puis vérifier le dépôt et les fichiers mentionnés. Ne pas se fier uniquement à la date ou à l'ancien état décrit ici : GitHub et les données les plus récentes font foi.
+
+**Point d'entrée de reprise :** la section « Prochaine action exacte » ci-dessous.
+
+Ne pas demander à l'utilisateur de répéter les informations déjà présentes dans ce carnet ou dans le cahier des charges.
+
+## 1. POSITION EXACTE DU PROJET
+
+### Dernier jalon enregistré
+Le cahier des charges vivant a été créé dans `docs/CAHIER-DES-CHARGES.md`. Ce carnet de reprise est le complément opérationnel qui sert à suivre la progression réelle, session après session.
+
+### Dernier travail fonctionnel demandé
+Le propriétaire veut continuer l'organisation des rubriques du site, en particulier :
+- rubrique **Analyses** : uniquement les rencontres effectivement analysées, affichées sous forme de cartes/carrés ; le clic ouvre l'analyse complète de la rencontre ;
+- rubrique **Banque de données** : enrichissement par des données sportives vérifiables ;
+- navigation stable : le défilement dans une rubrique ne doit jamais renvoyer involontairement à Accueil.
+
+Le propriétaire a signalé que le problème de navigation semblait corrigé, mais il faut le retester après les modifications.
+
+### État de réalisation de ce jalon
+- [x] Cahier des charges général ajouté dans GitHub.
+- [x] Carnet de reprise créé pour les pauses et coupures.
+- [ ] Audit détaillé du code actuel de la rubrique Analyses.
+- [ ] Cartes/carrés d'analyses et ouverture du détail vérifiés sur téléphone.
+- [ ] Banque de données auditée et plan d'enrichissement relié aux sources réelles.
+- [ ] Navigation entre toutes les rubriques revalidée après les changements.
+
+**Important :** les cases non cochées ne signifient pas que rien n'existe dans le code. Elles signifient que ce point n'a pas encore été validé comme terminé dans ce carnet.
+
+## 2. PROCHAINE ACTION EXACTE — À FAIRE EN PREMIER
+
+1. Lire `docs/CAHIER-DES-CHARGES.md`.
+2. Lire les dernières versions de `index.html`, `database.html`, `data/matches.json`, `data/system-status.json` et les scripts d'analyse pertinents.
+3. Repérer précisément dans `index.html` la section qui affiche les analyses et la manière dont une analyse est stockée/associée à une rencontre.
+4. Faire un audit ciblé : distinguer les analyses réellement générées des simples rencontres ou données brutes.
+5. Implémenter ou corriger uniquement la rubrique Analyses : cartes compactes, clic vers détail complet, état vide propre, aucune donnée inventée.
+6. Vérifier que le détail s'ouvre sans navigation accidentelle vers Accueil et que le défilement reste stable.
+7. Mettre à jour ce carnet avec les fichiers touchés, tests réellement exécutés et prochaine action.
+
+Ne pas commencer par une refonte globale du site. Ne pas modifier les collecteurs ou le relais local si ce n'est pas nécessaire à ce jalon.
+
+## 3. TABLEAU DE SUIVI DES GRANDS CHANTIERS
+
+| Chantier | État de reprise | Critère de validation |
+|---|---|---|
+| Navigation entre rubriques | À revalider | Chaque rubrique reste active au défilement, liens et retour fonctionnent |
+| Accueil | Existant, audit non consigné ici | Rencontres utiles, données fraîches, affichage mobile |
+| Analyses en cartes | À faire/valider | Seulement analyses réelles ; clic ouvre le détail complet |
+| Banque de données | Existe, enrichissement à poursuivre | Statistiques sourcées, horodatées, échantillon indiqué |
+| Calendrier | Existe | Jours repliables, ordre chronologique, heure algérienne |
+| Archives | Existe | Matchs terminés conservés et séparés des listes actives |
+| Tableau des agents | Existe | Statuts issus de sorties réelles, tâches et erreurs visibles |
+| Qualité des rencontres | À améliorer | Doublons/anomalies détectés, aucune correction non sourcée |
+| Couverture multi-sports | Incomplète au dernier rapport | Sports disponibles et manquants explicitement indiqués |
+| Simulateur indépendant | Existe partiellement | Données vérifiées ; bookmakers exclus des variables prédictives |
+| Relais Termux/Ollama | Tests locaux partiels | Test navigateur GitHub Pages → Termux → Ollama réussi |
+| Délégation IA multi-agents | Non validée comme autonome | Tâches exécutées avec preuves et sorties vérifiables |
+
+## 4. DERNIER ÉTAT TECHNIQUE CONNU — À NE PAS PRENDRE POUR UN ÉTAT ACTUEL
+
+Au rapport du 25 décembre 2026 vers 17:34 :
+- 2 994 rencontres actives examinées ;
+- 3 933 rencontres archivées ;
+- 12 000 observations de sources ;
+- 5 anomalies ;
+- sports présents : football, basketball, cricket ; tennis absent ;
+- 8 sources actives, 21 candidates, 2 sources découvertes à examiner ;
+- 1 307 tâches de revue approfondie en attente ;
+- statut général : `attention_required`.
+
+Sources en attente de confirmation gratuite : Tavily, OpenAI et xAI Grok. Ne pas les activer sans confirmation de l'absence de facturation.
+
+Agents : les rapports indiquent `deterministic_lightweight_audits_not_autonomous_llm`. Les contrôles actuels sont donc en partie des audits déterministes ; ne pas les présenter comme des agents IA autonomes.
+
+## 5. RELAIS LOCAL — POINT DE REPRISE SÉPARÉ
+
+Le propriétaire souhaite conserver le flux direct :
+**site GitHub Pages → relais Flask Termux → Ollama local**.
+
+Informations communiquées :
+- fichier relais : `~/expert-coupon-relay/relay.py` ;
+- Flask : `127.0.0.1:5000` ;
+- Ollama : `127.0.0.1:11434` ;
+- endpoints : `/health` et `/analyze` ;
+- modèle récemment configuré : `default Light`, à confirmer ;
+- des tests curl locaux ont réussi, mais des erreurs 502 et un chargement « Envoi » ont été vus depuis le site.
+
+Contraintes absolues :
+- pas de Supabase ;
+- pas de Cloudflare ;
+- pas de mot de passe ni de `RELAY_SECRET` ;
+- ne pas confondre succès curl local et succès depuis le navigateur HTTPS ;
+- génération uniquement sur action, pas pendant le contrôle de santé ;
+- réponses courtes et prompts réduits ;
+- éviter les processus Flask multiples sur le même port.
+
+Ne reprendre ce chantier qu'après le jalon Analyses, sauf si le propriétaire le demande explicitement ou si le fonctionnement du site en dépend.
+
+## 6. RÈGLES DE TRAVAIL APRÈS CHAQUE ÉTAPE
+
+Après chaque changement de code :
+1. noter le chemin exact de chaque fichier modifié ;
+2. noter ce qui a changé, en termes simples ;
+3. indiquer les vérifications réellement effectuées ;
+4. séparer « fait », « partiellement fait », « non testé » et « bloqué » ;
+5. cocher une tâche uniquement après validation ;
+6. noter la prochaine action exacte ;
+7. mettre à jour ce fichier dans le même ensemble de travail quand c'est possible.
+
+Ne jamais écrire « terminé » si seul le code a été modifié sans test. Ne jamais déclarer le site vérifié si seule l'API GitHub a été consultée. Ne jamais déclarer le relais navigateur opérationnel après un simple test curl local.
+
+## 7. MODÈLE DE JOURNAL À AJOUTER À CHAQUE SESSION
+
+Copier ce modèle à la fin du journal, avec une nouvelle date :
+
+### Session — AAAA-MM-JJ — [sujet]
+- **Objectif de la session :**
+- **Point de départ :**
+- **Fichiers lus :**
+- **Fichiers modifiés :**
+- **Changements effectués :**
+- **Tests réellement exécutés :**
+- **Résultat observé :**
+- **Problèmes restants :**
+- **Décisions confirmées par le propriétaire :**
+- **Prochaine action exacte :**
+- **Commit GitHub :**
+
+Ne pas effacer les anciennes entrées : le journal doit conserver l'historique des reprises.
+
+## 8. JOURNAL DES SESSIONS
+
+### Session — 2026-12-25 — Création de la mémoire durable
+- **Objectif :** documenter le projet et permettre une reprise après pause/coupure.
+- **Point de départ :** dépôt `pretchi/expert-coupon-noca`, branche `main`.
+- **Fichiers lus :** README, pages principales, rapports de statut et santé, listes de scripts et données du dépôt.
+- **Fichiers créés :** `docs/CAHIER-DES-CHARGES.md`, puis `docs/CARNET-DE-REPRISE.md`.
+- **Changements :** formalisation de l'architecture, des règles, de l'état constaté, des rubriques, du relais local et de l'ordre des priorités.
+- **Tests :** relecture du fichier de cahier des charges après création ; carnet à vérifier après son commit.
+- **Non effectué :** aucune modification fonctionnelle du site dans cette session.
+- **Prochaine action exacte :** auditer puis finaliser la rubrique Analyses en cartes avec détail complet, sans refonte globale.
+- **Commit du cahier des charges :** `225ac6a8a93ce85cf484bbf0c04d61568ac9bd3a`.
+
+## 9. CONSIGNE DE REPRISE À CHATGPT
+
+Tu reprends un projet en cours, pas un nouveau projet. Commence par ce carnet, puis vérifie le cahier des charges et l'état réel de GitHub. Va directement à la « Prochaine action exacte ». N'explique pas à nouveau tout le projet au propriétaire et ne lui demande pas de répéter les étapes précédentes.
+
+Si une information manque, inspecte le dépôt avant de poser une question. Si une coupure survient au milieu d'une tâche, reprends depuis le dernier fichier et le dernier test consignés ; vérifie d'abord si le changement a été commité pour éviter les doublons. Si le code a avancé sans que le carnet soit à jour, le code et les commits priment : reconstruis l'état, puis corrige le carnet.
+
+Le propriétaire travaille principalement depuis son téléphone Android. Privilégie les modifications directes et ciblées sur GitHub, les étapes courtes et les consignes copiables. Ne lui demande pas d'utiliser un PC.
+
+**But final :** à n'importe quelle reprise, savoir ce qui est déjà fait, ce qui ne l'est pas, ce qui a été testé, où la dernière session s'est arrêtée et quelle est la prochaine action concrète.
