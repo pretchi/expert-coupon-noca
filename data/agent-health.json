@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-25T18:19:14.391Z",
+  "generated_at": "2026-12-25T18:33:28.174Z",
   "execution_mode": "deterministic_lightweight_audits_not_autonomous_llm",
   "summary": {
     "matches_reviewed": 2994,
@@ -11,8 +11,9 @@
     ],
     "top_source": "OpenLigaDB",
     "top_source_share_percent": 52.2,
-    "archive_total": 3933,
-    "archive_generated_at": "2026-12-25T18:19:13.397Z"
+    "archive_total": 3923,
+    "archive_generated_at": "2026-12-25T18:33:23.160Z",
+    "archive_verified_results": 3173
   },
   "agents": [
     {
@@ -36,8 +37,15 @@
     {
       "id": "archive-watch-agent",
       "status": "completed",
-      "archive_total": 3933,
-      "generated_at": "2026-12-25T18:19:13.397Z"
+      "archive_total": 3923,
+      "generated_at": "2026-12-25T18:33:23.160Z"
+    },
+    {
+      "id": "archive-research-agent",
+      "status": "completed",
+      "verified_finished": 3173,
+      "rejected_unconfirmed": 701,
+      "generated_at": "2026-12-25T18:33:23.309Z"
     }
   ],
   "source_counts": {
@@ -97,19 +105,19 @@
       "match_id": "espn-cricket-1568026",
       "type": "past_upcoming_status",
       "severity": "review",
-      "age_hours": 11.8
+      "age_hours": 12.1
     },
     {
       "match_id": "espn-cricket-1567256",
       "type": "past_upcoming_status",
       "severity": "review",
-      "age_hours": 11.8
+      "age_hours": 12.1
     },
     {
       "match_id": "espn-cricket-1567255",
       "type": "past_upcoming_status",
       "severity": "review",
-      "age_hours": 11.8
+      "age_hours": 12.1
     },
     {
       "match_id": "espn-basketball-401940318",

@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-25T18:19:16.098Z",
+  "generated_at": "2026-12-25T18:33:29.802Z",
   "timezone": "Africa/Algiers",
   "overall_status": "attention_required",
   "automation": {
@@ -18,7 +18,10 @@
   "metrics": {
     "matches_active": 2994,
     "matches_reviewed": 2994,
-    "archived_matches": 3933,
+    "archived_matches": 3923,
+    "verified_archived_results": 3173,
+    "archive_teams_profiled": 408,
+    "archive_research_age_hours": 0,
     "source_observations": 12000,
     "source_observations_added_last_cycle": 3209,
     "anomalies_detected": 5,
@@ -36,10 +39,29 @@
     "top_source": "OpenLigaDB",
     "top_source_share_percent": 52.2,
     "priority_fixtures": 381,
-    "queued_deep_review_tasks": 1307,
+    "queued_deep_review_tasks": 1288,
     "api_sources_total": 5,
     "api_sources_blocked": 0,
     "api_sources_waiting_for_quota": 3
+  },
+  "archive_research": {
+    "agent_id": "archive-research-agent",
+    "generated_at": "2026-12-25T18:33:23.309Z",
+    "execution_mode": "deterministic_archive_research_not_autonomous_llm",
+    "coverage": {
+      "archive_records_read": 3923,
+      "explicitly_finished": 3222,
+      "verified_finished": 3173,
+      "rejected_unconfirmed": 701,
+      "rejected_without_source": 0,
+      "rejected_without_score": 49,
+      "rejected_invalid_date": 0,
+      "matches_with_half_time": 3140,
+      "matches_with_goal_events": 3028,
+      "matches_with_named_scorers": 2088
+    },
+    "teams_profiled": 408,
+    "policy": "Only source-verified finished results feed historical analysis."
   },
   "api_sources": [
     {
@@ -84,16 +106,17 @@
     }
   ],
   "freshness": {
-    "matches_generated_at": "2026-12-25T18:18:58.714Z",
+    "matches_generated_at": "2026-12-25T18:33:03.394Z",
     "matches_age_hours": 0,
-    "health_generated_at": "2026-12-25T18:19:14.391Z",
+    "health_generated_at": "2026-12-25T18:33:28.174Z",
     "health_age_hours": 0,
-    "calendar_generated_at": "2026-12-25T18:19:15.195Z",
-    "calendar_age_hours": 0
+    "calendar_generated_at": "2026-12-25T18:33:28.969Z",
+    "calendar_age_hours": 0,
+    "archive_research_generated_at": "2026-12-25T18:33:23.309Z"
   },
   "missions": {
-    "total": 16,
-    "completed": 5,
+    "total": 17,
+    "completed": 6,
     "in_progress": 0,
     "queued": 6,
     "review_required": 5
@@ -184,14 +207,20 @@
       "orders": 1
     },
     {
+      "id": "independent-simulator",
+      "role": "Agent de simulation prédictive indépendante",
+      "status": "completed",
+      "orders": 1
+    },
+    {
       "id": "archive-watch-agent",
       "role": "Agent de surveillance des archives",
       "status": "completed",
       "orders": 1
     },
     {
-      "id": "independent-simulator",
-      "role": "Agent de simulation prédictive indépendante",
+      "id": "archive-research-agent",
+      "role": "Agent interne de recherche et mémoire historique",
       "status": "completed",
       "orders": 1
     }

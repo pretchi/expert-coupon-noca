@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "created_at": "2026-12-25T17:21:56.292Z",
-  "updated_at": "2026-12-25T18:19:14.283Z",
+  "updated_at": "2026-12-25T18:33:28.060Z",
   "pending": {
     "2494524": {
       "match_id": "2494524",
@@ -9,12 +9,12 @@
       "kickoff": "2026-12-26T15:00:00.000Z",
       "home": "Celtic",
       "away": "Motherwell",
-      "generated_at": "2026-12-25T18:19:14.206Z",
+      "generated_at": "2026-12-25T18:33:27.983Z",
       "model": "recency_weighted_independent_poisson_goals_v1",
       "probabilities": {
-        "1": 0.73,
-        "2": 0.113,
-        "X": 0.157
+        "1": 0.5584415584415584,
+        "2": 0.22277722277722278,
+        "X": 0.21878121878121878
       },
       "evidence": {
         "home_recent_matches": 10,
@@ -26,6 +26,9 @@
         ],
         "source_count": 2,
         "source_domain_count": 1,
+        "home_confirmed_archive_sample": 0,
+        "away_confirmed_archive_sample": 0,
+        "archive_research_generated_at": "2026-12-25T18:33:23.309Z",
         "latest_result_date": "2026-12-20T12:00:00.000Z"
       }
     },
@@ -35,12 +38,12 @@
       "kickoff": "2026-12-26T12:30:00.000Z",
       "home": "Sheffield United",
       "away": "Middlesbrough",
-      "generated_at": "2026-12-25T18:19:14.206Z",
+      "generated_at": "2026-12-25T18:33:27.983Z",
       "model": "recency_weighted_independent_poisson_goals_v1",
       "probabilities": {
-        "1": 0.532,
-        "2": 0.205,
-        "X": 0.263
+        "1": 0.32299999999999995,
+        "2": 0.40399999999999997,
+        "X": 0.273
       },
       "evidence": {
         "home_recent_matches": 10,
@@ -52,6 +55,9 @@
         ],
         "source_count": 2,
         "source_domain_count": 1,
+        "home_confirmed_archive_sample": 0,
+        "away_confirmed_archive_sample": 0,
+        "archive_research_generated_at": "2026-12-25T18:33:23.309Z",
         "latest_result_date": "2026-12-19T15:00:00.000Z"
       }
     },
@@ -61,1047 +67,7 @@
       "kickoff": "2026-12-26T12:30:00.000Z",
       "home": "Aston Villa",
       "away": "Leeds United",
-      "generated_at": "2026-12-25T18:19:14.206Z",
-      "model": "recency_weighted_independent_poisson_goals_v1",
-      "probabilities": {
-        "1": 0.4135864135864135,
-        "2": 0.30669330669330663,
-        "X": 0.2797202797202797
-      },
-      "evidence": {
-        "home_recent_matches": 10,
-        "away_recent_matches": 10,
-        "minimum_sample": 10,
-        "source_urls": [
-          "https://site.api.espn.com/apis/site/v2/sports/soccer/all/teams/362/schedule",
-          "https://site.api.espn.com/apis/site/v2/sports/soccer/all/teams/357/schedule"
-        ],
-        "source_count": 2,
-        "source_domain_count": 1,
-        "latest_result_date": "2026-12-21T20:00:00.000Z"
-      }
-    },
-    "espn-401880075": {
-      "match_id": "espn-401880075",
-      "competition": "English Championship",
-      "kickoff": "2026-12-26T12:30:00.000Z",
-      "home": "Bolton Wanderers",
-      "away": "Burnley",
-      "generated_at": "2026-12-25T18:19:14.206Z",
-      "model": "recency_weighted_independent_poisson_goals_v1",
-      "probabilities": {
-        "1": 0.48,
-        "2": 0.29,
-        "X": 0.23
-      },
-      "evidence": {
-        "home_recent_matches": 10,
-        "away_recent_matches": 10,
-        "minimum_sample": 10,
-        "source_urls": [
-          "https://site.api.espn.com/apis/site/v2/sports/soccer/all/teams/358/schedule",
-          "https://site.api.espn.com/apis/site/v2/sports/soccer/all/teams/379/schedule"
-        ],
-        "source_count": 2,
-        "source_domain_count": 1,
-        "latest_result_date": "2026-12-19T15:00:00.000Z"
-      }
-    },
-    "espn-401879197": {
-      "match_id": "espn-401879197",
-      "competition": "English Premier League",
-      "kickoff": "2026-12-26T15:00:00.000Z",
-      "home": "Everton",
-      "away": "Sunderland",
-      "generated_at": "2026-12-25T18:19:14.206Z",
-      "model": "recency_weighted_independent_poisson_goals_v1",
-      "probabilities": {
-        "1": 0.584,
-        "2": 0.18,
-        "X": 0.23600000000000002
-      },
-      "evidence": {
-        "home_recent_matches": 10,
-        "away_recent_matches": 10,
-        "minimum_sample": 10,
-        "source_urls": [
-          "https://site.api.espn.com/apis/site/v2/sports/soccer/all/teams/368/schedule",
-          "https://site.api.espn.com/apis/site/v2/sports/soccer/all/teams/366/schedule"
-        ],
-        "source_count": 2,
-        "source_domain_count": 1,
-        "latest_result_date": "2026-12-20T14:00:00.000Z"
-      }
-    },
-    "espn-401878734": {
-      "match_id": "espn-401878734",
-      "competition": "English Premier League",
-      "kickoff": "2026-12-26T15:00:00.000Z",
-      "home": "Fulham",
-      "away": "Brighton & Hove Albion",
-      "generated_at": "2026-12-25T18:19:14.206Z",
-      "model": "recency_weighted_independent_poisson_goals_v1",
-      "probabilities": {
-        "1": 0.22699999999999998,
-        "2": 0.418,
-        "X": 0.355
-      },
-      "evidence": {
-        "home_recent_matches": 10,
-        "away_recent_matches": 10,
-        "minimum_sample": 10,
-        "source_urls": [
-          "https://site.api.espn.com/apis/site/v2/sports/soccer/all/teams/370/schedule",
-          "https://site.api.espn.com/apis/site/v2/sports/soccer/all/teams/331/schedule"
-        ],
-        "source_count": 2,
-        "source_domain_count": 1,
-        "latest_result_date": "2026-12-20T14:00:00.000Z"
-      }
-    },
-    "espn-401879196": {
-      "match_id": "espn-401879196",
-      "competition": "English Premier League",
-      "kickoff": "2026-12-26T15:00:00.000Z",
-      "home": "Ipswich Town",
-      "away": "Brentford",
-      "generated_at": "2026-12-25T18:19:14.206Z",
-      "model": "recency_weighted_independent_poisson_goals_v1",
-      "probabilities": {
-        "1": 0.18600000000000003,
-        "2": 0.602,
-        "X": 0.212
-      },
-      "evidence": {
-        "home_recent_matches": 10,
-        "away_recent_matches": 10,
-        "minimum_sample": 10,
-        "source_urls": [
-          "https://site.api.espn.com/apis/site/v2/sports/soccer/all/teams/373/schedule",
-          "https://site.api.espn.com/apis/site/v2/sports/soccer/all/teams/337/schedule"
-        ],
-        "source_count": 2,
-        "source_domain_count": 1,
-        "latest_result_date": "2026-12-20T14:00:00.000Z"
-      }
-    },
-    "espn-401878731": {
-      "match_id": "espn-401878731",
-      "competition": "English Premier League",
-      "kickoff": "2026-12-26T15:00:00.000Z",
-      "home": "Tottenham Hotspur",
-      "away": "AFC Bournemouth",
-      "generated_at": "2026-12-25T18:19:14.206Z",
-      "model": "recency_weighted_independent_poisson_goals_v1",
-      "probabilities": {
-        "1": 0.57,
-        "2": 0.21899999999999997,
-        "X": 0.21100000000000002
-      },
-      "evidence": {
-        "home_recent_matches": 10,
-        "away_recent_matches": 10,
-        "minimum_sample": 10,
-        "source_urls": [
-          "https://site.api.espn.com/apis/site/v2/sports/soccer/all/teams/367/schedule",
-          "https://site.api.espn.com/apis/site/v2/sports/soccer/all/teams/349/schedule"
-        ],
-        "source_count": 2,
-        "source_domain_count": 1,
-        "latest_result_date": "2026-12-19T17:30:00.000Z"
-      }
-    },
-    "espn-401880076": {
-      "match_id": "espn-401880076",
-      "competition": "English Championship",
-      "kickoff": "2026-12-26T15:00:00.000Z",
-      "home": "Blackburn Rovers",
-      "away": "Birmingham City",
-      "generated_at": "2026-12-25T18:19:14.206Z",
-      "model": "recency_weighted_independent_poisson_goals_v1",
-      "probabilities": {
-        "1": 0.28300000000000003,
-        "2": 0.431,
-        "X": 0.28600000000000003
-      },
-      "evidence": {
-        "home_recent_matches": 10,
-        "away_recent_matches": 10,
-        "minimum_sample": 10,
-        "source_urls": [
-          "https://site.api.espn.com/apis/site/v2/sports/soccer/all/teams/365/schedule",
-          "https://site.api.espn.com/apis/site/v2/sports/soccer/all/teams/392/schedule"
-        ],
-        "source_count": 2,
-        "source_domain_count": 1,
-        "latest_result_date": "2026-12-19T15:00:00.000Z"
-      }
-    },
-    "espn-401880074": {
-      "match_id": "espn-401880074",
-      "competition": "English Championship",
-      "kickoff": "2026-12-26T15:00:00.000Z",
-      "home": "Cardiff City",
-      "away": "Millwall",
-      "generated_at": "2026-12-25T18:19:14.206Z",
-      "model": "recency_weighted_independent_poisson_goals_v1",
-      "probabilities": {
-        "1": 0.5264735264735265,
-        "2": 0.28071928071928076,
-        "X": 0.19280719280719283
-      },
-      "evidence": {
-        "home_recent_matches": 10,
-        "away_recent_matches": 10,
-        "minimum_sample": 10,
-        "source_urls": [
-          "https://site.api.espn.com/apis/site/v2/sports/soccer/all/teams/347/schedule",
-          "https://site.api.espn.com/apis/site/v2/sports/soccer/all/teams/391/schedule"
-        ],
-        "source_count": 2,
-        "source_domain_count": 1,
-        "latest_result_date": "2026-12-19T12:30:00.000Z"
-      }
-    },
-    "espn-401880073": {
-      "match_id": "espn-401880073",
-      "competition": "English Championship",
-      "kickoff": "2026-12-26T15:00:00.000Z",
-      "home": "Charlton Athletic",
-      "away": "Southampton",
-      "generated_at": "2026-12-25T18:19:14.206Z",
-      "model": "recency_weighted_independent_poisson_goals_v1",
-      "probabilities": {
-        "1": 0.677,
-        "2": 0.131,
-        "X": 0.192
-      },
-      "evidence": {
-        "home_recent_matches": 10,
-        "away_recent_matches": 10,
-        "minimum_sample": 10,
-        "source_urls": [
-          "https://site.api.espn.com/apis/site/v2/sports/soccer/all/teams/372/schedule",
-          "https://site.api.espn.com/apis/site/v2/sports/soccer/all/teams/376/schedule"
-        ],
-        "source_count": 2,
-        "source_domain_count": 1,
-        "latest_result_date": "2026-12-19T15:00:00.000Z"
-      }
-    },
-    "espn-401880072": {
-      "match_id": "espn-401880072",
-      "competition": "English Championship",
-      "kickoff": "2026-12-26T15:00:00.000Z",
-      "home": "Lincoln City",
-      "away": "West Bromwich Albion",
-      "generated_at": "2026-12-25T18:19:14.206Z",
-      "model": "recency_weighted_independent_poisson_goals_v1",
-      "probabilities": {
-        "1": 0.26126126126126126,
-        "2": 0.4784784784784784,
-        "X": 0.2602602602602602
-      },
-      "evidence": {
-        "home_recent_matches": 10,
-        "away_recent_matches": 10,
-        "minimum_sample": 10,
-        "source_urls": [
-          "https://site.api.espn.com/apis/site/v2/sports/soccer/all/teams/314/schedule",
-          "https://site.api.espn.com/apis/site/v2/sports/soccer/all/teams/383/schedule"
-        ],
-        "source_count": 2,
-        "source_domain_count": 1,
-        "latest_result_date": "2026-12-19T15:00:00.000Z"
-      }
-    },
-    "espn-401880071": {
-      "match_id": "espn-401880071",
-      "competition": "English Championship",
-      "kickoff": "2026-12-26T15:00:00.000Z",
-      "home": "Portsmouth",
-      "away": "Watford",
-      "generated_at": "2026-12-25T18:19:14.206Z",
-      "model": "recency_weighted_independent_poisson_goals_v1",
-      "probabilities": {
-        "1": 0.4605394605394606,
-        "2": 0.3026973026973027,
-        "X": 0.23676323676323677
-      },
-      "evidence": {
-        "home_recent_matches": 10,
-        "away_recent_matches": 10,
-        "minimum_sample": 10,
-        "source_urls": [
-          "https://site.api.espn.com/apis/site/v2/sports/soccer/all/teams/385/schedule",
-          "https://site.api.espn.com/apis/site/v2/sports/soccer/all/teams/395/schedule"
-        ],
-        "source_count": 2,
-        "source_domain_count": 1,
-        "latest_result_date": "2026-12-19T15:00:00.000Z"
-      }
-    },
-    "espn-401880070": {
-      "match_id": "espn-401880070",
-      "competition": "English Championship",
-      "kickoff": "2026-12-26T15:00:00.000Z",
-      "home": "Preston North End",
-      "away": "Derby County",
-      "generated_at": "2026-12-25T18:19:14.206Z",
-      "model": "recency_weighted_independent_poisson_goals_v1",
-      "probabilities": {
-        "1": 0.41700000000000004,
-        "2": 0.314,
-        "X": 0.26899999999999996
-      },
-      "evidence": {
-        "home_recent_matches": 10,
-        "away_recent_matches": 10,
-        "minimum_sample": 10,
-        "source_urls": [
-          "https://site.api.espn.com/apis/site/v2/sports/soccer/all/teams/394/schedule",
-          "https://site.api.espn.com/apis/site/v2/sports/soccer/all/teams/374/schedule"
-        ],
-        "source_count": 2,
-        "source_domain_count": 1,
-        "latest_result_date": "2026-12-19T15:00:00.000Z"
-      }
-    },
-    "espn-401880069": {
-      "match_id": "espn-401880069",
-      "competition": "English Championship",
-      "kickoff": "2026-12-26T15:00:00.000Z",
-      "home": "Queens Park Rangers",
-      "away": "Bristol City",
-      "generated_at": "2026-12-25T18:19:14.206Z",
-      "model": "recency_weighted_independent_poisson_goals_v1",
-      "probabilities": {
-        "1": 0.584,
-        "2": 0.182,
-        "X": 0.23399999999999999
-      },
-      "evidence": {
-        "home_recent_matches": 10,
-        "away_recent_matches": 10,
-        "minimum_sample": 10,
-        "source_urls": [
-          "https://site.api.espn.com/apis/site/v2/sports/soccer/all/teams/334/schedule",
-          "https://site.api.espn.com/apis/site/v2/sports/soccer/all/teams/333/schedule"
-        ],
-        "source_count": 2,
-        "source_domain_count": 1,
-        "latest_result_date": "2026-12-19T15:00:00.000Z"
-      }
-    },
-    "espn-401879680": {
-      "match_id": "espn-401879680",
-      "competition": "English Championship",
-      "kickoff": "2026-12-26T15:00:00.000Z",
-      "home": "Stoke City",
-      "away": "Wrexham",
-      "generated_at": "2026-12-25T18:19:14.206Z",
-      "model": "recency_weighted_independent_poisson_goals_v1",
-      "probabilities": {
-        "1": 0.531,
-        "2": 0.134,
-        "X": 0.335
-      },
-      "evidence": {
-        "home_recent_matches": 10,
-        "away_recent_matches": 10,
-        "minimum_sample": 10,
-        "source_urls": [
-          "https://site.api.espn.com/apis/site/v2/sports/soccer/all/teams/336/schedule",
-          "https://site.api.espn.com/apis/site/v2/sports/soccer/all/teams/352/schedule"
-        ],
-        "source_count": 2,
-        "source_domain_count": 1,
-        "latest_result_date": "2026-12-19T15:00:00.000Z"
-      }
-    },
-    "espn-401879679": {
-      "match_id": "espn-401879679",
-      "competition": "English Championship",
-      "kickoff": "2026-12-26T15:00:00.000Z",
-      "home": "West Ham United",
-      "away": "Norwich City",
-      "generated_at": "2026-12-25T18:19:14.206Z",
-      "model": "recency_weighted_independent_poisson_goals_v1",
-      "probabilities": {
-        "1": 0.2217782217782218,
-        "2": 0.5514485514485515,
-        "X": 0.22677322677322678
-      },
-      "evidence": {
-        "home_recent_matches": 10,
-        "away_recent_matches": 10,
-        "minimum_sample": 10,
-        "source_urls": [
-          "https://site.api.espn.com/apis/site/v2/sports/soccer/all/teams/371/schedule",
-          "https://site.api.espn.com/apis/site/v2/sports/soccer/all/teams/381/schedule"
-        ],
-        "source_count": 2,
-        "source_domain_count": 1,
-        "latest_result_date": "2026-12-19T15:00:00.000Z"
-      }
-    },
-    "espn-401879678": {
-      "match_id": "espn-401879678",
-      "competition": "English Championship",
-      "kickoff": "2026-12-26T15:00:00.000Z",
-      "home": "Wolverhampton Wanderers",
-      "away": "Swansea City",
-      "generated_at": "2026-12-25T18:19:14.206Z",
-      "model": "recency_weighted_independent_poisson_goals_v1",
-      "probabilities": {
-        "1": 0.6136136136136136,
-        "2": 0.18918918918918917,
-        "X": 0.19719719719719717
-      },
-      "evidence": {
-        "home_recent_matches": 10,
-        "away_recent_matches": 10,
-        "minimum_sample": 10,
-        "source_urls": [
-          "https://site.api.espn.com/apis/site/v2/sports/soccer/all/teams/380/schedule",
-          "https://site.api.espn.com/apis/site/v2/sports/soccer/all/teams/318/schedule"
-        ],
-        "source_count": 2,
-        "source_domain_count": 1,
-        "latest_result_date": "2026-12-19T15:00:00.000Z"
-      }
-    },
-    "espn-401878301": {
-      "match_id": "espn-401878301",
-      "competition": "Scottish Premiership",
-      "kickoff": "2026-12-26T15:00:00.000Z",
-      "home": "Dundee",
-      "away": "St Mirren",
-      "generated_at": "2026-12-25T18:19:14.206Z",
-      "model": "recency_weighted_independent_poisson_goals_v1",
-      "probabilities": {
-        "1": 0.196,
-        "2": 0.615,
-        "X": 0.18899999999999997
-      },
-      "evidence": {
-        "home_recent_matches": 10,
-        "away_recent_matches": 10,
-        "minimum_sample": 10,
-        "source_urls": [
-          "https://site.api.espn.com/apis/site/v2/sports/soccer/all/teams/261/schedule",
-          "https://site.api.espn.com/apis/site/v2/sports/soccer/all/teams/250/schedule"
-        ],
-        "source_count": 2,
-        "source_domain_count": 1,
-        "latest_result_date": "2026-12-19T15:00:00.000Z"
-      }
-    },
-    "espn-401878300": {
-      "match_id": "espn-401878300",
-      "competition": "Scottish Premiership",
-      "kickoff": "2026-12-26T15:00:00.000Z",
-      "home": "Falkirk",
-      "away": "Dundee United",
-      "generated_at": "2026-12-25T18:19:14.206Z",
-      "model": "recency_weighted_independent_poisson_goals_v1",
-      "probabilities": {
-        "1": 0.442,
-        "2": 0.294,
-        "X": 0.264
-      },
-      "evidence": {
-        "home_recent_matches": 10,
-        "away_recent_matches": 10,
-        "minimum_sample": 10,
-        "source_urls": [
-          "https://site.api.espn.com/apis/site/v2/sports/soccer/all/teams/254/schedule",
-          "https://site.api.espn.com/apis/site/v2/sports/soccer/all/teams/264/schedule"
-        ],
-        "source_count": 2,
-        "source_domain_count": 1,
-        "latest_result_date": "2026-12-19T15:00:00.000Z"
-      }
-    },
-    "espn-401878297": {
-      "match_id": "espn-401878297",
-      "competition": "Scottish Premiership",
-      "kickoff": "2026-12-26T15:00:00.000Z",
-      "home": "St Johnstone",
-      "away": "Aberdeen",
-      "generated_at": "2026-12-25T18:19:14.206Z",
-      "model": "recency_weighted_independent_poisson_goals_v1",
-      "probabilities": {
-        "1": 0.392,
-        "2": 0.384,
-        "X": 0.22399999999999998
-      },
-      "evidence": {
-        "home_recent_matches": 10,
-        "away_recent_matches": 10,
-        "minimum_sample": 10,
-        "source_urls": [
-          "https://site.api.espn.com/apis/site/v2/sports/soccer/all/teams/267/schedule",
-          "https://site.api.espn.com/apis/site/v2/sports/soccer/all/teams/263/schedule"
-        ],
-        "source_count": 2,
-        "source_domain_count": 1,
-        "latest_result_date": "2026-12-20T12:00:00.000Z"
-      }
-    },
-    "espn-401878903": {
-      "match_id": "espn-401878903",
-      "competition": "Belgian Pro League",
-      "kickoff": "2026-12-26T15:00:00.000Z",
-      "home": "KV Kortrijk",
-      "away": "Cercle Brugge KSV",
-      "generated_at": "2026-12-25T18:19:14.206Z",
-      "model": "recency_weighted_independent_poisson_goals_v1",
-      "probabilities": {
-        "1": 0.46399999999999997,
-        "2": 0.287,
-        "X": 0.249
-      },
-      "evidence": {
-        "home_recent_matches": 10,
-        "away_recent_matches": 10,
-        "minimum_sample": 10,
-        "source_urls": [
-          "https://site.api.espn.com/apis/site/v2/sports/soccer/all/teams/5786/schedule",
-          "https://site.api.espn.com/apis/site/v2/sports/soccer/all/teams/3610/schedule"
-        ],
-        "source_count": 2,
-        "source_domain_count": 1,
-        "latest_result_date": "2026-12-20T15:00:00.000Z"
-      }
-    },
-    "espn-401878733": {
-      "match_id": "espn-401878733",
-      "competition": "English Premier League",
-      "kickoff": "2026-12-26T17:30:00.000Z",
-      "home": "Hull City",
-      "away": "Liverpool",
-      "generated_at": "2026-12-25T18:19:14.206Z",
-      "model": "recency_weighted_independent_poisson_goals_v1",
-      "probabilities": {
-        "1": 0.452,
-        "2": 0.29100000000000004,
-        "X": 0.257
-      },
-      "evidence": {
-        "home_recent_matches": 10,
-        "away_recent_matches": 10,
-        "minimum_sample": 10,
-        "source_urls": [
-          "https://site.api.espn.com/apis/site/v2/sports/soccer/all/teams/306/schedule",
-          "https://site.api.espn.com/apis/site/v2/sports/soccer/all/teams/364/schedule"
-        ],
-        "source_count": 2,
-        "source_domain_count": 1,
-        "latest_result_date": "2026-12-19T17:30:00.000Z"
-      }
-    },
-    "espn-401878298": {
-      "match_id": "espn-401878298",
-      "competition": "Scottish Premiership",
-      "kickoff": "2026-12-26T17:45:00.000Z",
-      "home": "Kilmarnock",
-      "away": "Rangers",
-      "generated_at": "2026-12-25T18:19:14.206Z",
-      "model": "recency_weighted_independent_poisson_goals_v1",
-      "probabilities": {
-        "1": 0.2607392607392608,
-        "2": 0.5354645354645355,
-        "X": 0.2037962037962038
-      },
-      "evidence": {
-        "home_recent_matches": 10,
-        "away_recent_matches": 10,
-        "minimum_sample": 10,
-        "source_urls": [
-          "https://site.api.espn.com/apis/site/v2/sports/soccer/all/teams/260/schedule",
-          "https://site.api.espn.com/apis/site/v2/sports/soccer/all/teams/257/schedule"
-        ],
-        "source_count": 2,
-        "source_domain_count": 1,
-        "latest_result_date": "2026-12-20T14:30:00.000Z"
-      }
-    },
-    "espn-401878899": {
-      "match_id": "espn-401878899",
-      "competition": "Belgian Pro League",
-      "kickoff": "2026-12-26T19:45:00.000Z",
-      "home": "RAAL La Louvière",
-      "away": "Waasland-Beveren",
-      "generated_at": "2026-12-25T18:19:14.206Z",
-      "model": "recency_weighted_independent_poisson_goals_v1",
-      "probabilities": {
-        "1": 0.47,
-        "2": 0.293,
-        "X": 0.237
-      },
-      "evidence": {
-        "home_recent_matches": 10,
-        "away_recent_matches": 10,
-        "minimum_sample": 10,
-        "source_urls": [
-          "https://site.api.espn.com/apis/site/v2/sports/soccer/all/teams/131235/schedule",
-          "https://site.api.espn.com/apis/site/v2/sports/soccer/all/teams/13450/schedule"
-        ],
-        "source_count": 2,
-        "source_domain_count": 1,
-        "latest_result_date": "2026-12-19T19:45:00.000Z"
-      }
-    },
-    "espn-401878732": {
-      "match_id": "espn-401878732",
-      "competition": "English Premier League",
-      "kickoff": "2026-12-26T20:00:00.000Z",
-      "home": "Newcastle United",
-      "away": "Manchester City",
-      "generated_at": "2026-12-25T18:19:14.206Z",
-      "model": "recency_weighted_independent_poisson_goals_v1",
-      "probabilities": {
-        "1": 0.426,
-        "2": 0.318,
-        "X": 0.256
-      },
-      "evidence": {
-        "home_recent_matches": 10,
-        "away_recent_matches": 10,
-        "minimum_sample": 10,
-        "source_urls": [
-          "https://site.api.espn.com/apis/site/v2/sports/soccer/all/teams/361/schedule",
-          "https://site.api.espn.com/apis/site/v2/sports/soccer/all/teams/382/schedule"
-        ],
-        "source_count": 2,
-        "source_domain_count": 1,
-        "latest_result_date": "2026-12-19T15:00:00.000Z"
-      }
-    },
-    "espn-401878299": {
-      "match_id": "espn-401878299",
-      "competition": "Scottish Premiership",
-      "kickoff": "2026-12-27T12:00:00.000Z",
-      "home": "Heart of Midlothian",
-      "away": "Hibernian",
-      "generated_at": "2026-12-25T18:19:14.206Z",
-      "model": "recency_weighted_independent_poisson_goals_v1",
-      "probabilities": {
-        "1": 0.457,
-        "2": 0.321,
-        "X": 0.222
-      },
-      "evidence": {
-        "home_recent_matches": 10,
-        "away_recent_matches": 10,
-        "minimum_sample": 10,
-        "source_urls": [
-          "https://site.api.espn.com/apis/site/v2/sports/soccer/all/teams/262/schedule",
-          "https://site.api.espn.com/apis/site/v2/sports/soccer/all/teams/258/schedule"
-        ],
-        "source_count": 2,
-        "source_domain_count": 1,
-        "latest_result_date": "2026-12-20T14:30:00.000Z"
-      }
-    },
-    "espn-401878901": {
-      "match_id": "espn-401878901",
-      "competition": "Belgian Pro League",
-      "kickoff": "2026-12-27T12:30:00.000Z",
-      "home": "Anderlecht",
-      "away": "Sint-Truidense",
-      "generated_at": "2026-12-25T18:19:14.206Z",
-      "model": "recency_weighted_independent_poisson_goals_v1",
-      "probabilities": {
-        "1": 0.518,
-        "2": 0.254,
-        "X": 0.228
-      },
-      "evidence": {
-        "home_recent_matches": 10,
-        "away_recent_matches": 10,
-        "minimum_sample": 10,
-        "source_urls": [
-          "https://site.api.espn.com/apis/site/v2/sports/soccer/all/teams/441/schedule",
-          "https://site.api.espn.com/apis/site/v2/sports/soccer/all/teams/936/schedule"
-        ],
-        "source_count": 2,
-        "source_domain_count": 1,
-        "latest_result_date": "2026-12-20T15:00:00.000Z"
-      }
-    },
-    "espn-401878736": {
-      "match_id": "espn-401878736",
-      "competition": "English Premier League",
-      "kickoff": "2026-12-27T14:00:00.000Z",
-      "home": "Coventry City",
-      "away": "Chelsea",
-      "generated_at": "2026-12-25T18:19:14.206Z",
-      "model": "recency_weighted_independent_poisson_goals_v1",
-      "probabilities": {
-        "1": 0.3743743743743743,
-        "2": 0.41241241241241244,
-        "X": 0.2132132132132132
-      },
-      "evidence": {
-        "home_recent_matches": 10,
-        "away_recent_matches": 10,
-        "minimum_sample": 10,
-        "source_urls": [
-          "https://site.api.espn.com/apis/site/v2/sports/soccer/all/teams/388/schedule",
-          "https://site.api.espn.com/apis/site/v2/sports/soccer/all/teams/363/schedule"
-        ],
-        "source_count": 2,
-        "source_domain_count": 1,
-        "latest_result_date": "2026-12-21T20:00:00.000Z"
-      }
-    },
-    "espn-401878905": {
-      "match_id": "espn-401878905",
-      "competition": "Belgian Pro League",
-      "kickoff": "2026-12-27T15:00:00.000Z",
-      "home": "Racing Genk",
-      "away": "Lommel SK",
-      "generated_at": "2026-12-25T18:19:14.206Z",
-      "model": "recency_weighted_independent_poisson_goals_v1",
-      "probabilities": {
-        "1": 0.455,
-        "2": 0.318,
-        "X": 0.22699999999999998
-      },
-      "evidence": {
-        "home_recent_matches": 10,
-        "away_recent_matches": 10,
-        "minimum_sample": 10,
-        "source_urls": [
-          "https://site.api.espn.com/apis/site/v2/sports/soccer/all/teams/938/schedule",
-          "https://site.api.espn.com/apis/site/v2/sports/soccer/all/teams/22269/schedule"
-        ],
-        "source_count": 2,
-        "source_domain_count": 1,
-        "latest_result_date": "2026-12-19T19:45:00.000Z"
-      }
-    },
-    "espn-401885351": {
-      "match_id": "espn-401885351",
-      "competition": "Portuguese Primeira Liga",
-      "kickoff": "2026-12-27T15:30:00.000Z",
-      "home": "Santa Clara",
-      "away": "Estrela",
-      "generated_at": "2026-12-25T18:19:14.206Z",
-      "model": "recency_weighted_independent_poisson_goals_v1",
-      "probabilities": {
-        "1": 0.377,
-        "2": 0.379,
-        "X": 0.244
-      },
-      "evidence": {
-        "home_recent_matches": 10,
-        "away_recent_matches": 10,
-        "minimum_sample": 10,
-        "source_urls": [
-          "https://site.api.espn.com/apis/site/v2/sports/soccer/all/teams/12215/schedule",
-          "https://site.api.espn.com/apis/site/v2/sports/soccer/all/teams/21610/schedule"
-        ],
-        "source_count": 2,
-        "source_domain_count": 1,
-        "latest_result_date": "2026-12-20T20:30:00.000Z"
-      }
-    },
-    "espn-401879195": {
-      "match_id": "espn-401879195",
-      "competition": "English Premier League",
-      "kickoff": "2026-12-27T16:30:00.000Z",
-      "home": "Manchester United",
-      "away": "Nottingham Forest",
-      "generated_at": "2026-12-25T18:19:14.206Z",
-      "model": "recency_weighted_independent_poisson_goals_v1",
-      "probabilities": {
-        "1": 0.445,
-        "2": 0.331,
-        "X": 0.22399999999999998
-      },
-      "evidence": {
-        "home_recent_matches": 10,
-        "away_recent_matches": 10,
-        "minimum_sample": 10,
-        "source_urls": [
-          "https://site.api.espn.com/apis/site/v2/sports/soccer/all/teams/360/schedule",
-          "https://site.api.espn.com/apis/site/v2/sports/soccer/all/teams/393/schedule"
-        ],
-        "source_count": 2,
-        "source_domain_count": 1,
-        "latest_result_date": "2026-12-20T16:30:00.000Z"
-      }
-    },
-    "espn-401878904": {
-      "match_id": "espn-401878904",
-      "competition": "Belgian Pro League",
-      "kickoff": "2026-12-27T17:30:00.000Z",
-      "home": "KAA Gent",
-      "away": "Antwerp",
-      "generated_at": "2026-12-25T18:19:14.206Z",
-      "model": "recency_weighted_independent_poisson_goals_v1",
-      "probabilities": {
-        "1": 0.6026026026026027,
-        "2": 0.19319319319319322,
-        "X": 0.2042042042042042
-      },
-      "evidence": {
-        "home_recent_matches": 10,
-        "away_recent_matches": 10,
-        "minimum_sample": 10,
-        "source_urls": [
-          "https://site.api.espn.com/apis/site/v2/sports/soccer/all/teams/3611/schedule",
-          "https://site.api.espn.com/apis/site/v2/sports/soccer/all/teams/17544/schedule"
-        ],
-        "source_count": 2,
-        "source_domain_count": 1,
-        "latest_result_date": "2026-12-20T18:15:00.000Z"
-      }
-    },
-    "espn-401878735": {
-      "match_id": "espn-401878735",
-      "competition": "English Premier League",
-      "kickoff": "2026-12-27T19:00:00.000Z",
-      "home": "Crystal Palace",
-      "away": "Arsenal",
-      "generated_at": "2026-12-25T18:19:14.206Z",
-      "model": "recency_weighted_independent_poisson_goals_v1",
-      "probabilities": {
-        "1": 0.369,
-        "2": 0.381,
-        "X": 0.25
-      },
-      "evidence": {
-        "home_recent_matches": 10,
-        "away_recent_matches": 10,
-        "minimum_sample": 10,
-        "source_urls": [
-          "https://site.api.espn.com/apis/site/v2/sports/soccer/all/teams/384/schedule",
-          "https://site.api.espn.com/apis/site/v2/sports/soccer/all/teams/359/schedule"
-        ],
-        "source_count": 2,
-        "source_domain_count": 1,
-        "latest_result_date": "2026-12-20T16:30:00.000Z"
-      }
-    },
-    "espn-401885354": {
-      "match_id": "espn-401885354",
-      "competition": "Portuguese Primeira Liga",
-      "kickoff": "2026-12-28T18:00:00.000Z",
-      "home": "Maritimo",
-      "away": "Braga",
-      "generated_at": "2026-12-25T18:19:14.206Z",
-      "model": "recency_weighted_independent_poisson_goals_v1",
-      "probabilities": {
-        "1": 0.35200000000000004,
-        "2": 0.377,
-        "X": 0.271
-      },
-      "evidence": {
-        "home_recent_matches": 10,
-        "away_recent_matches": 10,
-        "minimum_sample": 10,
-        "source_urls": [
-          "https://site.api.espn.com/apis/site/v2/sports/soccer/all/teams/552/schedule",
-          "https://site.api.espn.com/apis/site/v2/sports/soccer/all/teams/2994/schedule"
-        ],
-        "source_count": 2,
-        "source_domain_count": 1,
-        "latest_result_date": "2026-12-22T18:45:00.000Z"
-      }
-    },
-    "espn-401885355": {
-      "match_id": "espn-401885355",
-      "competition": "Portuguese Primeira Liga",
-      "kickoff": "2026-12-28T18:45:00.000Z",
-      "home": "Gil Vicente",
-      "away": "Arouca",
-      "generated_at": "2026-12-25T18:19:14.206Z",
-      "model": "recency_weighted_independent_poisson_goals_v1",
-      "probabilities": {
-        "1": 0.39799999999999996,
-        "2": 0.36200000000000004,
-        "X": 0.24
-      },
-      "evidence": {
-        "home_recent_matches": 10,
-        "away_recent_matches": 10,
-        "minimum_sample": 10,
-        "source_urls": [
-          "https://site.api.espn.com/apis/site/v2/sports/soccer/all/teams/3699/schedule",
-          "https://site.api.espn.com/apis/site/v2/sports/soccer/all/teams/15784/schedule"
-        ],
-        "source_count": 2,
-        "source_domain_count": 1,
-        "latest_result_date": "2026-12-19T20:30:00.000Z"
-      }
-    },
-    "espn-401885352": {
-      "match_id": "espn-401885352",
-      "competition": "Portuguese Primeira Liga",
-      "kickoff": "2026-12-28T20:45:00.000Z",
-      "home": "FC Porto",
-      "away": "C.D. Nacional",
-      "generated_at": "2026-12-25T18:19:14.206Z",
-      "model": "recency_weighted_independent_poisson_goals_v1",
-      "probabilities": {
-        "1": 0.548,
-        "2": 0.21800000000000003,
-        "X": 0.234
-      },
-      "evidence": {
-        "home_recent_matches": 10,
-        "away_recent_matches": 10,
-        "minimum_sample": 10,
-        "source_urls": [
-          "https://site.api.espn.com/apis/site/v2/sports/soccer/all/teams/437/schedule",
-          "https://site.api.espn.com/apis/site/v2/sports/soccer/all/teams/3472/schedule"
-        ],
-        "source_count": 2,
-        "source_domain_count": 1,
-        "latest_result_date": "2026-12-21T20:45:00.000Z"
-      }
-    },
-    "espn-401879666": {
-      "match_id": "espn-401879666",
-      "competition": "English Championship",
-      "kickoff": "2026-12-29T18:00:00.000Z",
-      "home": "Wrexham",
-      "away": "Blackburn Rovers",
-      "generated_at": "2026-12-25T18:19:14.206Z",
-      "model": "recency_weighted_independent_poisson_goals_v1",
-      "probabilities": {
-        "1": 0.644,
-        "2": 0.15,
-        "X": 0.20600000000000002
-      },
-      "evidence": {
-        "home_recent_matches": 10,
-        "away_recent_matches": 10,
-        "minimum_sample": 10,
-        "source_urls": [
-          "https://site.api.espn.com/apis/site/v2/sports/soccer/all/teams/352/schedule",
-          "https://site.api.espn.com/apis/site/v2/sports/soccer/all/teams/365/schedule"
-        ],
-        "source_count": 2,
-        "source_domain_count": 1,
-        "latest_result_date": "2026-12-19T15:00:00.000Z"
-      }
-    },
-    "espn-401885357": {
-      "match_id": "espn-401885357",
-      "competition": "Portuguese Primeira Liga",
-      "kickoff": "2026-12-29T18:45:00.000Z",
-      "home": "Casa Pia",
-      "away": "FC Famalicao",
-      "generated_at": "2026-12-25T18:19:14.206Z",
-      "model": "recency_weighted_independent_poisson_goals_v1",
-      "probabilities": {
-        "1": 0.293,
-        "2": 0.43799999999999994,
-        "X": 0.26899999999999996
-      },
-      "evidence": {
-        "home_recent_matches": 10,
-        "away_recent_matches": 10,
-        "minimum_sample": 10,
-        "source_urls": [
-          "https://site.api.espn.com/apis/site/v2/sports/soccer/all/teams/21581/schedule",
-          "https://site.api.espn.com/apis/site/v2/sports/soccer/all/teams/12698/schedule"
-        ],
-        "source_count": 2,
-        "source_domain_count": 1,
-        "latest_result_date": "2026-12-21T20:45:00.000Z"
-      }
-    },
-    "espn-401879190": {
-      "match_id": "espn-401879190",
-      "competition": "English Premier League",
-      "kickoff": "2026-12-29T19:30:00.000Z",
-      "home": "Hull City",
-      "away": "Leeds United",
-      "generated_at": "2026-12-25T18:19:14.206Z",
-      "model": "recency_weighted_independent_poisson_goals_v1",
-      "probabilities": {
-        "1": 0.49700000000000005,
-        "2": 0.21600000000000003,
-        "X": 0.287
-      },
-      "evidence": {
-        "home_recent_matches": 10,
-        "away_recent_matches": 10,
-        "minimum_sample": 10,
-        "source_urls": [
-          "https://site.api.espn.com/apis/site/v2/sports/soccer/all/teams/306/schedule",
-          "https://site.api.espn.com/apis/site/v2/sports/soccer/all/teams/357/schedule"
-        ],
-        "source_count": 2,
-        "source_domain_count": 1,
-        "latest_result_date": "2026-12-19T15:00:00.000Z"
-      }
-    },
-    "espn-401879186": {
-      "match_id": "espn-401879186",
-      "competition": "English Premier League",
-      "kickoff": "2026-12-29T19:30:00.000Z",
-      "home": "Tottenham Hotspur",
-      "away": "Brighton & Hove Albion",
-      "generated_at": "2026-12-25T18:19:14.206Z",
-      "model": "recency_weighted_independent_poisson_goals_v1",
-      "probabilities": {
-        "1": 0.5435435435435435,
-        "2": 0.14414414414414414,
-        "X": 0.31231231231231227
-      },
-      "evidence": {
-        "home_recent_matches": 10,
-        "away_recent_matches": 10,
-        "minimum_sample": 10,
-        "source_urls": [
-          "https://site.api.espn.com/apis/site/v2/sports/soccer/all/teams/367/schedule",
-          "https://site.api.espn.com/apis/site/v2/sports/soccer/all/teams/331/schedule"
-        ],
-        "source_count": 2,
-        "source_domain_count": 1,
-        "latest_result_date": "2026-12-20T14:00:00.000Z"
-      }
-    },
-    "espn-401879676": {
-      "match_id": "espn-401879676",
-      "competition": "English Championship",
-      "kickoff": "2026-12-29T19:45:00.000Z",
-      "home": "Bristol City",
-      "away": "Stoke City",
-      "generated_at": "2026-12-25T18:19:14.206Z",
-      "model": "recency_weighted_independent_poisson_goals_v1",
-      "probabilities": {
-        "1": 0.21899999999999997,
-        "2": 0.588,
-        "X": 0.193
-      },
-      "evidence": {
-        "home_recent_matches": 10,
-        "away_recent_matches": 10,
-        "minimum_sample": 10,
-        "source_urls": [
-          "https://site.api.espn.com/apis/site/v2/sports/soccer/all/teams/333/schedule",
-          "https://site.api.espn.com/apis/site/v2/sports/soccer/all/teams/336/schedule"
-        ],
-        "source_count": 2,
-        "source_domain_count": 1,
-        "latest_result_date": "2026-12-19T15:00:00.000Z"
-      }
-    },
-    "espn-401879675": {
-      "match_id": "espn-401879675",
-      "competition": "English Championship",
-      "kickoff": "2026-12-29T19:45:00.000Z",
-      "home": "Burnley",
-      "away": "Lincoln City",
-      "generated_at": "2026-12-25T18:19:14.206Z",
+      "generated_at": "2026-12-25T18:33:27.983Z",
       "model": "recency_weighted_independent_poisson_goals_v1",
       "probabilities": {
         "1": 0.485,
@@ -1113,11 +79,1190 @@
         "away_recent_matches": 10,
         "minimum_sample": 10,
         "source_urls": [
+          "https://site.api.espn.com/apis/site/v2/sports/soccer/all/teams/362/schedule",
+          "https://api.openligadb.de/getmatchdata/pl/2026",
+          "https://api.openligadb.de/getmatchdata/ucl/2026",
+          "https://site.api.espn.com/apis/site/v2/sports/soccer/all/teams/357/schedule"
+        ],
+        "source_count": 4,
+        "source_domain_count": 2,
+        "home_confirmed_archive_sample": 0,
+        "away_confirmed_archive_sample": 0,
+        "archive_research_generated_at": "2026-12-25T18:33:23.309Z",
+        "latest_result_date": "2026-12-21T20:00:00.000Z"
+      }
+    },
+    "espn-401880075": {
+      "match_id": "espn-401880075",
+      "competition": "English Championship",
+      "kickoff": "2026-12-26T12:30:00.000Z",
+      "home": "Bolton Wanderers",
+      "away": "Burnley",
+      "generated_at": "2026-12-25T18:33:27.983Z",
+      "model": "recency_weighted_independent_poisson_goals_v1",
+      "probabilities": {
+        "1": 0.473,
+        "2": 0.304,
+        "X": 0.223
+      },
+      "evidence": {
+        "home_recent_matches": 10,
+        "away_recent_matches": 10,
+        "minimum_sample": 10,
+        "source_urls": [
+          "https://site.api.espn.com/apis/site/v2/sports/soccer/all/teams/358/schedule",
+          "https://site.api.espn.com/apis/site/v2/sports/soccer/all/teams/379/schedule"
+        ],
+        "source_count": 2,
+        "source_domain_count": 1,
+        "home_confirmed_archive_sample": 0,
+        "away_confirmed_archive_sample": 0,
+        "archive_research_generated_at": "2026-12-25T18:33:23.309Z",
+        "latest_result_date": "2026-12-19T15:00:00.000Z"
+      }
+    },
+    "espn-401879197": {
+      "match_id": "espn-401879197",
+      "competition": "English Premier League",
+      "kickoff": "2026-12-26T15:00:00.000Z",
+      "home": "Everton",
+      "away": "Sunderland",
+      "generated_at": "2026-12-25T18:33:27.983Z",
+      "model": "recency_weighted_independent_poisson_goals_v1",
+      "probabilities": {
+        "1": 0.4405594405594406,
+        "2": 0.3236763236763237,
+        "X": 0.2357642357642358
+      },
+      "evidence": {
+        "home_recent_matches": 10,
+        "away_recent_matches": 10,
+        "minimum_sample": 10,
+        "source_urls": [
+          "https://site.api.espn.com/apis/site/v2/sports/soccer/all/teams/368/schedule",
+          "https://site.api.espn.com/apis/site/v2/sports/soccer/all/teams/366/schedule",
+          "https://api.openligadb.de/getmatchdata/pl/2026"
+        ],
+        "source_count": 3,
+        "source_domain_count": 2,
+        "home_confirmed_archive_sample": 0,
+        "away_confirmed_archive_sample": 0,
+        "archive_research_generated_at": "2026-12-25T18:33:23.309Z",
+        "latest_result_date": "2026-12-20T14:00:00.000Z"
+      }
+    },
+    "espn-401878734": {
+      "match_id": "espn-401878734",
+      "competition": "English Premier League",
+      "kickoff": "2026-12-26T15:00:00.000Z",
+      "home": "Fulham",
+      "away": "Brighton & Hove Albion",
+      "generated_at": "2026-12-25T18:33:27.983Z",
+      "model": "recency_weighted_independent_poisson_goals_v1",
+      "probabilities": {
+        "1": 0.124,
+        "2": 0.6579999999999999,
+        "X": 0.218
+      },
+      "evidence": {
+        "home_recent_matches": 10,
+        "away_recent_matches": 10,
+        "minimum_sample": 10,
+        "source_urls": [
+          "https://site.api.espn.com/apis/site/v2/sports/soccer/all/teams/370/schedule",
+          "https://site.api.espn.com/apis/site/v2/sports/soccer/all/teams/331/schedule",
+          "https://api.openligadb.de/getmatchdata/pl/2026"
+        ],
+        "source_count": 3,
+        "source_domain_count": 2,
+        "home_confirmed_archive_sample": 0,
+        "away_confirmed_archive_sample": 0,
+        "archive_research_generated_at": "2026-12-25T18:33:23.309Z",
+        "latest_result_date": "2026-12-20T14:00:00.000Z"
+      }
+    },
+    "espn-401879196": {
+      "match_id": "espn-401879196",
+      "competition": "English Premier League",
+      "kickoff": "2026-12-26T15:00:00.000Z",
+      "home": "Ipswich Town",
+      "away": "Brentford",
+      "generated_at": "2026-12-25T18:33:27.983Z",
+      "model": "recency_weighted_independent_poisson_goals_v1",
+      "probabilities": {
+        "1": 0.122,
+        "2": 0.701,
+        "X": 0.177
+      },
+      "evidence": {
+        "home_recent_matches": 10,
+        "away_recent_matches": 10,
+        "minimum_sample": 10,
+        "source_urls": [
+          "https://site.api.espn.com/apis/site/v2/sports/soccer/all/teams/373/schedule",
+          "https://api.openligadb.de/getmatchdata/pl/2026",
+          "https://site.api.espn.com/apis/site/v2/sports/soccer/all/teams/337/schedule"
+        ],
+        "source_count": 3,
+        "source_domain_count": 2,
+        "home_confirmed_archive_sample": 0,
+        "away_confirmed_archive_sample": 0,
+        "archive_research_generated_at": "2026-12-25T18:33:23.309Z",
+        "latest_result_date": "2026-12-20T14:00:00.000Z"
+      }
+    },
+    "espn-401878731": {
+      "match_id": "espn-401878731",
+      "competition": "English Premier League",
+      "kickoff": "2026-12-26T15:00:00.000Z",
+      "home": "Tottenham Hotspur",
+      "away": "AFC Bournemouth",
+      "generated_at": "2026-12-25T18:33:27.983Z",
+      "model": "recency_weighted_independent_poisson_goals_v1",
+      "probabilities": {
+        "1": 0.551,
+        "2": 0.21899999999999997,
+        "X": 0.23
+      },
+      "evidence": {
+        "home_recent_matches": 10,
+        "away_recent_matches": 10,
+        "minimum_sample": 10,
+        "source_urls": [
+          "https://site.api.espn.com/apis/site/v2/sports/soccer/all/teams/367/schedule",
+          "https://site.api.espn.com/apis/site/v2/sports/soccer/all/teams/349/schedule",
+          "https://api.openligadb.de/getmatchdata/pl/2026",
+          "https://api.openligadb.de/getmatchdata/uel2026/2026"
+        ],
+        "source_count": 4,
+        "source_domain_count": 2,
+        "home_confirmed_archive_sample": 0,
+        "away_confirmed_archive_sample": 0,
+        "archive_research_generated_at": "2026-12-25T18:33:23.309Z",
+        "latest_result_date": "2026-12-19T17:30:00.000Z"
+      }
+    },
+    "espn-401880076": {
+      "match_id": "espn-401880076",
+      "competition": "English Championship",
+      "kickoff": "2026-12-26T15:00:00.000Z",
+      "home": "Blackburn Rovers",
+      "away": "Birmingham City",
+      "generated_at": "2026-12-25T18:33:27.983Z",
+      "model": "recency_weighted_independent_poisson_goals_v1",
+      "probabilities": {
+        "1": 0.325,
+        "2": 0.436,
+        "X": 0.239
+      },
+      "evidence": {
+        "home_recent_matches": 10,
+        "away_recent_matches": 10,
+        "minimum_sample": 10,
+        "source_urls": [
+          "https://site.api.espn.com/apis/site/v2/sports/soccer/all/teams/365/schedule",
+          "https://site.api.espn.com/apis/site/v2/sports/soccer/all/teams/392/schedule"
+        ],
+        "source_count": 2,
+        "source_domain_count": 1,
+        "home_confirmed_archive_sample": 0,
+        "away_confirmed_archive_sample": 0,
+        "archive_research_generated_at": "2026-12-25T18:33:23.309Z",
+        "latest_result_date": "2026-12-19T15:00:00.000Z"
+      }
+    },
+    "espn-401880074": {
+      "match_id": "espn-401880074",
+      "competition": "English Championship",
+      "kickoff": "2026-12-26T15:00:00.000Z",
+      "home": "Cardiff City",
+      "away": "Millwall",
+      "generated_at": "2026-12-25T18:33:27.983Z",
+      "model": "recency_weighted_independent_poisson_goals_v1",
+      "probabilities": {
+        "1": 0.45199999999999996,
+        "2": 0.32699999999999996,
+        "X": 0.22099999999999997
+      },
+      "evidence": {
+        "home_recent_matches": 10,
+        "away_recent_matches": 10,
+        "minimum_sample": 10,
+        "source_urls": [
+          "https://site.api.espn.com/apis/site/v2/sports/soccer/all/teams/347/schedule",
+          "https://site.api.espn.com/apis/site/v2/sports/soccer/all/teams/391/schedule"
+        ],
+        "source_count": 2,
+        "source_domain_count": 1,
+        "home_confirmed_archive_sample": 0,
+        "away_confirmed_archive_sample": 0,
+        "archive_research_generated_at": "2026-12-25T18:33:23.309Z",
+        "latest_result_date": "2026-12-19T12:30:00.000Z"
+      }
+    },
+    "espn-401880073": {
+      "match_id": "espn-401880073",
+      "competition": "English Championship",
+      "kickoff": "2026-12-26T15:00:00.000Z",
+      "home": "Charlton Athletic",
+      "away": "Southampton",
+      "generated_at": "2026-12-25T18:33:27.983Z",
+      "model": "recency_weighted_independent_poisson_goals_v1",
+      "probabilities": {
+        "1": 0.38038038038038036,
+        "2": 0.3693693693693693,
+        "X": 0.2502502502502502
+      },
+      "evidence": {
+        "home_recent_matches": 10,
+        "away_recent_matches": 10,
+        "minimum_sample": 10,
+        "source_urls": [
+          "https://site.api.espn.com/apis/site/v2/sports/soccer/all/teams/372/schedule",
+          "https://site.api.espn.com/apis/site/v2/sports/soccer/all/teams/376/schedule"
+        ],
+        "source_count": 2,
+        "source_domain_count": 1,
+        "home_confirmed_archive_sample": 0,
+        "away_confirmed_archive_sample": 0,
+        "archive_research_generated_at": "2026-12-25T18:33:23.309Z",
+        "latest_result_date": "2026-12-19T15:00:00.000Z"
+      }
+    },
+    "espn-401880072": {
+      "match_id": "espn-401880072",
+      "competition": "English Championship",
+      "kickoff": "2026-12-26T15:00:00.000Z",
+      "home": "Lincoln City",
+      "away": "West Bromwich Albion",
+      "generated_at": "2026-12-25T18:33:27.983Z",
+      "model": "recency_weighted_independent_poisson_goals_v1",
+      "probabilities": {
+        "1": 0.19780219780219782,
+        "2": 0.5524475524475525,
+        "X": 0.24975024975024976
+      },
+      "evidence": {
+        "home_recent_matches": 10,
+        "away_recent_matches": 10,
+        "minimum_sample": 10,
+        "source_urls": [
+          "https://site.api.espn.com/apis/site/v2/sports/soccer/all/teams/314/schedule",
+          "https://site.api.espn.com/apis/site/v2/sports/soccer/all/teams/383/schedule"
+        ],
+        "source_count": 2,
+        "source_domain_count": 1,
+        "home_confirmed_archive_sample": 0,
+        "away_confirmed_archive_sample": 0,
+        "archive_research_generated_at": "2026-12-25T18:33:23.309Z",
+        "latest_result_date": "2026-12-19T15:00:00.000Z"
+      }
+    },
+    "espn-401880071": {
+      "match_id": "espn-401880071",
+      "competition": "English Championship",
+      "kickoff": "2026-12-26T15:00:00.000Z",
+      "home": "Portsmouth",
+      "away": "Watford",
+      "generated_at": "2026-12-25T18:33:27.983Z",
+      "model": "recency_weighted_independent_poisson_goals_v1",
+      "probabilities": {
+        "1": 0.376,
+        "2": 0.349,
+        "X": 0.275
+      },
+      "evidence": {
+        "home_recent_matches": 10,
+        "away_recent_matches": 10,
+        "minimum_sample": 10,
+        "source_urls": [
+          "https://site.api.espn.com/apis/site/v2/sports/soccer/all/teams/385/schedule",
+          "https://site.api.espn.com/apis/site/v2/sports/soccer/all/teams/395/schedule"
+        ],
+        "source_count": 2,
+        "source_domain_count": 1,
+        "home_confirmed_archive_sample": 0,
+        "away_confirmed_archive_sample": 0,
+        "archive_research_generated_at": "2026-12-25T18:33:23.309Z",
+        "latest_result_date": "2026-12-19T15:00:00.000Z"
+      }
+    },
+    "espn-401880070": {
+      "match_id": "espn-401880070",
+      "competition": "English Championship",
+      "kickoff": "2026-12-26T15:00:00.000Z",
+      "home": "Preston North End",
+      "away": "Derby County",
+      "generated_at": "2026-12-25T18:33:27.983Z",
+      "model": "recency_weighted_independent_poisson_goals_v1",
+      "probabilities": {
+        "1": 0.358,
+        "2": 0.363,
+        "X": 0.27899999999999997
+      },
+      "evidence": {
+        "home_recent_matches": 10,
+        "away_recent_matches": 10,
+        "minimum_sample": 10,
+        "source_urls": [
+          "https://site.api.espn.com/apis/site/v2/sports/soccer/all/teams/394/schedule",
+          "https://site.api.espn.com/apis/site/v2/sports/soccer/all/teams/374/schedule"
+        ],
+        "source_count": 2,
+        "source_domain_count": 1,
+        "home_confirmed_archive_sample": 0,
+        "away_confirmed_archive_sample": 0,
+        "archive_research_generated_at": "2026-12-25T18:33:23.309Z",
+        "latest_result_date": "2026-12-19T15:00:00.000Z"
+      }
+    },
+    "espn-401880069": {
+      "match_id": "espn-401880069",
+      "competition": "English Championship",
+      "kickoff": "2026-12-26T15:00:00.000Z",
+      "home": "Queens Park Rangers",
+      "away": "Bristol City",
+      "generated_at": "2026-12-25T18:33:27.983Z",
+      "model": "recency_weighted_independent_poisson_goals_v1",
+      "probabilities": {
+        "1": 0.5754245754245755,
+        "2": 0.2037962037962038,
+        "X": 0.2207792207792208
+      },
+      "evidence": {
+        "home_recent_matches": 10,
+        "away_recent_matches": 10,
+        "minimum_sample": 10,
+        "source_urls": [
+          "https://site.api.espn.com/apis/site/v2/sports/soccer/all/teams/334/schedule",
+          "https://site.api.espn.com/apis/site/v2/sports/soccer/all/teams/333/schedule"
+        ],
+        "source_count": 2,
+        "source_domain_count": 1,
+        "home_confirmed_archive_sample": 0,
+        "away_confirmed_archive_sample": 0,
+        "archive_research_generated_at": "2026-12-25T18:33:23.309Z",
+        "latest_result_date": "2026-12-19T15:00:00.000Z"
+      }
+    },
+    "espn-401879680": {
+      "match_id": "espn-401879680",
+      "competition": "English Championship",
+      "kickoff": "2026-12-26T15:00:00.000Z",
+      "home": "Stoke City",
+      "away": "Wrexham",
+      "generated_at": "2026-12-25T18:33:27.983Z",
+      "model": "recency_weighted_independent_poisson_goals_v1",
+      "probabilities": {
+        "1": 0.32299999999999995,
+        "2": 0.38,
+        "X": 0.297
+      },
+      "evidence": {
+        "home_recent_matches": 10,
+        "away_recent_matches": 10,
+        "minimum_sample": 10,
+        "source_urls": [
+          "https://site.api.espn.com/apis/site/v2/sports/soccer/all/teams/336/schedule",
+          "https://site.api.espn.com/apis/site/v2/sports/soccer/all/teams/352/schedule"
+        ],
+        "source_count": 2,
+        "source_domain_count": 1,
+        "home_confirmed_archive_sample": 0,
+        "away_confirmed_archive_sample": 0,
+        "archive_research_generated_at": "2026-12-25T18:33:23.309Z",
+        "latest_result_date": "2026-12-19T15:00:00.000Z"
+      }
+    },
+    "espn-401879679": {
+      "match_id": "espn-401879679",
+      "competition": "English Championship",
+      "kickoff": "2026-12-26T15:00:00.000Z",
+      "home": "West Ham United",
+      "away": "Norwich City",
+      "generated_at": "2026-12-25T18:33:27.983Z",
+      "model": "recency_weighted_independent_poisson_goals_v1",
+      "probabilities": {
+        "1": 0.284,
+        "2": 0.47100000000000003,
+        "X": 0.245
+      },
+      "evidence": {
+        "home_recent_matches": 10,
+        "away_recent_matches": 10,
+        "minimum_sample": 10,
+        "source_urls": [
+          "https://site.api.espn.com/apis/site/v2/sports/soccer/all/teams/371/schedule",
+          "https://site.api.espn.com/apis/site/v2/sports/soccer/all/teams/381/schedule"
+        ],
+        "source_count": 2,
+        "source_domain_count": 1,
+        "home_confirmed_archive_sample": 0,
+        "away_confirmed_archive_sample": 0,
+        "archive_research_generated_at": "2026-12-25T18:33:23.309Z",
+        "latest_result_date": "2026-12-19T15:00:00.000Z"
+      }
+    },
+    "espn-401879678": {
+      "match_id": "espn-401879678",
+      "competition": "English Championship",
+      "kickoff": "2026-12-26T15:00:00.000Z",
+      "home": "Wolverhampton Wanderers",
+      "away": "Swansea City",
+      "generated_at": "2026-12-25T18:33:27.983Z",
+      "model": "recency_weighted_independent_poisson_goals_v1",
+      "probabilities": {
+        "1": 0.417,
+        "2": 0.33699999999999997,
+        "X": 0.24599999999999997
+      },
+      "evidence": {
+        "home_recent_matches": 10,
+        "away_recent_matches": 10,
+        "minimum_sample": 10,
+        "source_urls": [
+          "https://site.api.espn.com/apis/site/v2/sports/soccer/all/teams/380/schedule",
+          "https://site.api.espn.com/apis/site/v2/sports/soccer/all/teams/318/schedule"
+        ],
+        "source_count": 2,
+        "source_domain_count": 1,
+        "home_confirmed_archive_sample": 0,
+        "away_confirmed_archive_sample": 0,
+        "archive_research_generated_at": "2026-12-25T18:33:23.309Z",
+        "latest_result_date": "2026-12-19T15:00:00.000Z"
+      }
+    },
+    "espn-401878301": {
+      "match_id": "espn-401878301",
+      "competition": "Scottish Premiership",
+      "kickoff": "2026-12-26T15:00:00.000Z",
+      "home": "Dundee",
+      "away": "St Mirren",
+      "generated_at": "2026-12-25T18:33:27.983Z",
+      "model": "recency_weighted_independent_poisson_goals_v1",
+      "probabilities": {
+        "1": 0.298,
+        "2": 0.48100000000000004,
+        "X": 0.221
+      },
+      "evidence": {
+        "home_recent_matches": 10,
+        "away_recent_matches": 10,
+        "minimum_sample": 10,
+        "source_urls": [
+          "https://site.api.espn.com/apis/site/v2/sports/soccer/all/teams/261/schedule",
+          "https://site.api.espn.com/apis/site/v2/sports/soccer/all/teams/250/schedule"
+        ],
+        "source_count": 2,
+        "source_domain_count": 1,
+        "home_confirmed_archive_sample": 0,
+        "away_confirmed_archive_sample": 0,
+        "archive_research_generated_at": "2026-12-25T18:33:23.309Z",
+        "latest_result_date": "2026-12-19T15:00:00.000Z"
+      }
+    },
+    "espn-401878300": {
+      "match_id": "espn-401878300",
+      "competition": "Scottish Premiership",
+      "kickoff": "2026-12-26T15:00:00.000Z",
+      "home": "Falkirk",
+      "away": "Dundee United",
+      "generated_at": "2026-12-25T18:33:27.983Z",
+      "model": "recency_weighted_independent_poisson_goals_v1",
+      "probabilities": {
+        "1": 0.475,
+        "2": 0.282,
+        "X": 0.243
+      },
+      "evidence": {
+        "home_recent_matches": 10,
+        "away_recent_matches": 10,
+        "minimum_sample": 10,
+        "source_urls": [
+          "https://site.api.espn.com/apis/site/v2/sports/soccer/all/teams/254/schedule",
+          "https://site.api.espn.com/apis/site/v2/sports/soccer/all/teams/264/schedule"
+        ],
+        "source_count": 2,
+        "source_domain_count": 1,
+        "home_confirmed_archive_sample": 0,
+        "away_confirmed_archive_sample": 0,
+        "archive_research_generated_at": "2026-12-25T18:33:23.309Z",
+        "latest_result_date": "2026-12-19T15:00:00.000Z"
+      }
+    },
+    "espn-401878297": {
+      "match_id": "espn-401878297",
+      "competition": "Scottish Premiership",
+      "kickoff": "2026-12-26T15:00:00.000Z",
+      "home": "St Johnstone",
+      "away": "Aberdeen",
+      "generated_at": "2026-12-25T18:33:27.983Z",
+      "model": "recency_weighted_independent_poisson_goals_v1",
+      "probabilities": {
+        "1": 0.43699999999999994,
+        "2": 0.352,
+        "X": 0.211
+      },
+      "evidence": {
+        "home_recent_matches": 10,
+        "away_recent_matches": 10,
+        "minimum_sample": 10,
+        "source_urls": [
+          "https://site.api.espn.com/apis/site/v2/sports/soccer/all/teams/267/schedule",
+          "https://site.api.espn.com/apis/site/v2/sports/soccer/all/teams/263/schedule"
+        ],
+        "source_count": 2,
+        "source_domain_count": 1,
+        "home_confirmed_archive_sample": 0,
+        "away_confirmed_archive_sample": 0,
+        "archive_research_generated_at": "2026-12-25T18:33:23.309Z",
+        "latest_result_date": "2026-12-20T12:00:00.000Z"
+      }
+    },
+    "espn-401878903": {
+      "match_id": "espn-401878903",
+      "competition": "Belgian Pro League",
+      "kickoff": "2026-12-26T15:00:00.000Z",
+      "home": "KV Kortrijk",
+      "away": "Cercle Brugge KSV",
+      "generated_at": "2026-12-25T18:33:27.983Z",
+      "model": "recency_weighted_independent_poisson_goals_v1",
+      "probabilities": {
+        "1": 0.272,
+        "2": 0.505,
+        "X": 0.223
+      },
+      "evidence": {
+        "home_recent_matches": 10,
+        "away_recent_matches": 10,
+        "minimum_sample": 10,
+        "source_urls": [
+          "https://site.api.espn.com/apis/site/v2/sports/soccer/all/teams/5786/schedule",
+          "https://site.api.espn.com/apis/site/v2/sports/soccer/all/teams/3610/schedule"
+        ],
+        "source_count": 2,
+        "source_domain_count": 1,
+        "home_confirmed_archive_sample": 0,
+        "away_confirmed_archive_sample": 0,
+        "archive_research_generated_at": "2026-12-25T18:33:23.309Z",
+        "latest_result_date": "2026-12-20T15:00:00.000Z"
+      }
+    },
+    "espn-401878733": {
+      "match_id": "espn-401878733",
+      "competition": "English Premier League",
+      "kickoff": "2026-12-26T17:30:00.000Z",
+      "home": "Hull City",
+      "away": "Liverpool",
+      "generated_at": "2026-12-25T18:33:27.983Z",
+      "model": "recency_weighted_independent_poisson_goals_v1",
+      "probabilities": {
+        "1": 0.373,
+        "2": 0.37799999999999995,
+        "X": 0.249
+      },
+      "evidence": {
+        "home_recent_matches": 10,
+        "away_recent_matches": 10,
+        "minimum_sample": 10,
+        "source_urls": [
+          "https://site.api.espn.com/apis/site/v2/sports/soccer/all/teams/306/schedule",
+          "https://api.openligadb.de/getmatchdata/pl/2026",
+          "https://site.api.espn.com/apis/site/v2/sports/soccer/all/teams/364/schedule"
+        ],
+        "source_count": 3,
+        "source_domain_count": 2,
+        "home_confirmed_archive_sample": 0,
+        "away_confirmed_archive_sample": 0,
+        "archive_research_generated_at": "2026-12-25T18:33:23.309Z",
+        "latest_result_date": "2026-12-19T17:30:00.000Z"
+      }
+    },
+    "espn-401878298": {
+      "match_id": "espn-401878298",
+      "competition": "Scottish Premiership",
+      "kickoff": "2026-12-26T17:45:00.000Z",
+      "home": "Kilmarnock",
+      "away": "Rangers",
+      "generated_at": "2026-12-25T18:33:27.983Z",
+      "model": "recency_weighted_independent_poisson_goals_v1",
+      "probabilities": {
+        "1": 0.209,
+        "2": 0.5820000000000001,
+        "X": 0.209
+      },
+      "evidence": {
+        "home_recent_matches": 10,
+        "away_recent_matches": 10,
+        "minimum_sample": 10,
+        "source_urls": [
+          "https://site.api.espn.com/apis/site/v2/sports/soccer/all/teams/260/schedule",
+          "https://site.api.espn.com/apis/site/v2/sports/soccer/all/teams/257/schedule"
+        ],
+        "source_count": 2,
+        "source_domain_count": 1,
+        "home_confirmed_archive_sample": 0,
+        "away_confirmed_archive_sample": 0,
+        "archive_research_generated_at": "2026-12-25T18:33:23.309Z",
+        "latest_result_date": "2026-12-20T14:30:00.000Z"
+      }
+    },
+    "espn-401878899": {
+      "match_id": "espn-401878899",
+      "competition": "Belgian Pro League",
+      "kickoff": "2026-12-26T19:45:00.000Z",
+      "home": "RAAL La Louvière",
+      "away": "Waasland-Beveren",
+      "generated_at": "2026-12-25T18:33:27.983Z",
+      "model": "recency_weighted_independent_poisson_goals_v1",
+      "probabilities": {
+        "1": 0.344,
+        "2": 0.42100000000000004,
+        "X": 0.235
+      },
+      "evidence": {
+        "home_recent_matches": 10,
+        "away_recent_matches": 10,
+        "minimum_sample": 10,
+        "source_urls": [
+          "https://site.api.espn.com/apis/site/v2/sports/soccer/all/teams/131235/schedule",
+          "https://site.api.espn.com/apis/site/v2/sports/soccer/all/teams/13450/schedule"
+        ],
+        "source_count": 2,
+        "source_domain_count": 1,
+        "home_confirmed_archive_sample": 0,
+        "away_confirmed_archive_sample": 0,
+        "archive_research_generated_at": "2026-12-25T18:33:23.309Z",
+        "latest_result_date": "2026-12-19T19:45:00.000Z"
+      }
+    },
+    "espn-401878732": {
+      "match_id": "espn-401878732",
+      "competition": "English Premier League",
+      "kickoff": "2026-12-26T20:00:00.000Z",
+      "home": "Newcastle United",
+      "away": "Manchester City",
+      "generated_at": "2026-12-25T18:33:27.983Z",
+      "model": "recency_weighted_independent_poisson_goals_v1",
+      "probabilities": {
+        "1": 0.38799999999999996,
+        "2": 0.379,
+        "X": 0.233
+      },
+      "evidence": {
+        "home_recent_matches": 10,
+        "away_recent_matches": 10,
+        "minimum_sample": 10,
+        "source_urls": [
+          "https://site.api.espn.com/apis/site/v2/sports/soccer/all/teams/361/schedule",
+          "https://site.api.espn.com/apis/site/v2/sports/soccer/all/teams/382/schedule",
+          "https://api.openligadb.de/getmatchdata/pl/2026",
+          "https://api.openligadb.de/getmatchdata/ucl/2026"
+        ],
+        "source_count": 4,
+        "source_domain_count": 2,
+        "home_confirmed_archive_sample": 0,
+        "away_confirmed_archive_sample": 0,
+        "archive_research_generated_at": "2026-12-25T18:33:23.309Z",
+        "latest_result_date": "2026-12-19T15:00:00.000Z"
+      }
+    },
+    "espn-401878299": {
+      "match_id": "espn-401878299",
+      "competition": "Scottish Premiership",
+      "kickoff": "2026-12-27T12:00:00.000Z",
+      "home": "Heart of Midlothian",
+      "away": "Hibernian",
+      "generated_at": "2026-12-25T18:33:27.983Z",
+      "model": "recency_weighted_independent_poisson_goals_v1",
+      "probabilities": {
+        "1": 0.593,
+        "2": 0.215,
+        "X": 0.192
+      },
+      "evidence": {
+        "home_recent_matches": 10,
+        "away_recent_matches": 10,
+        "minimum_sample": 10,
+        "source_urls": [
+          "https://site.api.espn.com/apis/site/v2/sports/soccer/all/teams/262/schedule",
+          "https://site.api.espn.com/apis/site/v2/sports/soccer/all/teams/258/schedule"
+        ],
+        "source_count": 2,
+        "source_domain_count": 1,
+        "home_confirmed_archive_sample": 0,
+        "away_confirmed_archive_sample": 0,
+        "archive_research_generated_at": "2026-12-25T18:33:23.309Z",
+        "latest_result_date": "2026-12-20T14:30:00.000Z"
+      }
+    },
+    "espn-401878901": {
+      "match_id": "espn-401878901",
+      "competition": "Belgian Pro League",
+      "kickoff": "2026-12-27T12:30:00.000Z",
+      "home": "Anderlecht",
+      "away": "Sint-Truidense",
+      "generated_at": "2026-12-25T18:33:27.983Z",
+      "model": "recency_weighted_independent_poisson_goals_v1",
+      "probabilities": {
+        "1": 0.381,
+        "2": 0.38799999999999996,
+        "X": 0.231
+      },
+      "evidence": {
+        "home_recent_matches": 10,
+        "away_recent_matches": 10,
+        "minimum_sample": 10,
+        "source_urls": [
+          "https://site.api.espn.com/apis/site/v2/sports/soccer/all/teams/441/schedule",
+          "https://site.api.espn.com/apis/site/v2/sports/soccer/all/teams/936/schedule"
+        ],
+        "source_count": 2,
+        "source_domain_count": 1,
+        "home_confirmed_archive_sample": 0,
+        "away_confirmed_archive_sample": 0,
+        "archive_research_generated_at": "2026-12-25T18:33:23.309Z",
+        "latest_result_date": "2026-12-20T15:00:00.000Z"
+      }
+    },
+    "espn-401878736": {
+      "match_id": "espn-401878736",
+      "competition": "English Premier League",
+      "kickoff": "2026-12-27T14:00:00.000Z",
+      "home": "Coventry City",
+      "away": "Chelsea",
+      "generated_at": "2026-12-25T18:33:27.983Z",
+      "model": "recency_weighted_independent_poisson_goals_v1",
+      "probabilities": {
+        "1": 0.23,
+        "2": 0.561,
+        "X": 0.209
+      },
+      "evidence": {
+        "home_recent_matches": 10,
+        "away_recent_matches": 10,
+        "minimum_sample": 10,
+        "source_urls": [
+          "https://site.api.espn.com/apis/site/v2/sports/soccer/all/teams/388/schedule",
+          "https://api.openligadb.de/getmatchdata/pl/2026",
+          "https://site.api.espn.com/apis/site/v2/sports/soccer/all/teams/363/schedule"
+        ],
+        "source_count": 3,
+        "source_domain_count": 2,
+        "home_confirmed_archive_sample": 0,
+        "away_confirmed_archive_sample": 0,
+        "archive_research_generated_at": "2026-12-25T18:33:23.309Z",
+        "latest_result_date": "2026-12-21T20:00:00.000Z"
+      }
+    },
+    "espn-401878905": {
+      "match_id": "espn-401878905",
+      "competition": "Belgian Pro League",
+      "kickoff": "2026-12-27T15:00:00.000Z",
+      "home": "Racing Genk",
+      "away": "Lommel SK",
+      "generated_at": "2026-12-25T18:33:27.983Z",
+      "model": "recency_weighted_independent_poisson_goals_v1",
+      "probabilities": {
+        "1": 0.4094094094094094,
+        "2": 0.3593593593593593,
+        "X": 0.23123123123123124
+      },
+      "evidence": {
+        "home_recent_matches": 10,
+        "away_recent_matches": 10,
+        "minimum_sample": 10,
+        "source_urls": [
+          "https://site.api.espn.com/apis/site/v2/sports/soccer/all/teams/938/schedule",
+          "https://site.api.espn.com/apis/site/v2/sports/soccer/all/teams/22269/schedule"
+        ],
+        "source_count": 2,
+        "source_domain_count": 1,
+        "home_confirmed_archive_sample": 0,
+        "away_confirmed_archive_sample": 0,
+        "archive_research_generated_at": "2026-12-25T18:33:23.309Z",
+        "latest_result_date": "2026-12-19T19:45:00.000Z"
+      }
+    },
+    "espn-401885351": {
+      "match_id": "espn-401885351",
+      "competition": "Portuguese Primeira Liga",
+      "kickoff": "2026-12-27T15:30:00.000Z",
+      "home": "Santa Clara",
+      "away": "Estrela",
+      "generated_at": "2026-12-25T18:33:27.983Z",
+      "model": "recency_weighted_independent_poisson_goals_v1",
+      "probabilities": {
+        "1": 0.385,
+        "2": 0.354,
+        "X": 0.261
+      },
+      "evidence": {
+        "home_recent_matches": 10,
+        "away_recent_matches": 10,
+        "minimum_sample": 10,
+        "source_urls": [
+          "https://site.api.espn.com/apis/site/v2/sports/soccer/all/teams/12215/schedule",
+          "https://site.api.espn.com/apis/site/v2/sports/soccer/all/teams/21610/schedule"
+        ],
+        "source_count": 2,
+        "source_domain_count": 1,
+        "home_confirmed_archive_sample": 0,
+        "away_confirmed_archive_sample": 0,
+        "archive_research_generated_at": "2026-12-25T18:33:23.309Z",
+        "latest_result_date": "2026-12-20T20:30:00.000Z"
+      }
+    },
+    "espn-401879195": {
+      "match_id": "espn-401879195",
+      "competition": "English Premier League",
+      "kickoff": "2026-12-27T16:30:00.000Z",
+      "home": "Manchester United",
+      "away": "Nottingham Forest",
+      "generated_at": "2026-12-25T18:33:27.983Z",
+      "model": "recency_weighted_independent_poisson_goals_v1",
+      "probabilities": {
+        "1": 0.26899999999999996,
+        "2": 0.513,
+        "X": 0.218
+      },
+      "evidence": {
+        "home_recent_matches": 10,
+        "away_recent_matches": 10,
+        "minimum_sample": 10,
+        "source_urls": [
+          "https://site.api.espn.com/apis/site/v2/sports/soccer/all/teams/360/schedule",
+          "https://site.api.espn.com/apis/site/v2/sports/soccer/all/teams/393/schedule",
+          "https://api.openligadb.de/getmatchdata/pl/2026"
+        ],
+        "source_count": 3,
+        "source_domain_count": 2,
+        "home_confirmed_archive_sample": 0,
+        "away_confirmed_archive_sample": 0,
+        "archive_research_generated_at": "2026-12-25T18:33:23.309Z",
+        "latest_result_date": "2026-12-20T16:30:00.000Z"
+      }
+    },
+    "espn-401878904": {
+      "match_id": "espn-401878904",
+      "competition": "Belgian Pro League",
+      "kickoff": "2026-12-27T17:30:00.000Z",
+      "home": "KAA Gent",
+      "away": "Antwerp",
+      "generated_at": "2026-12-25T18:33:27.983Z",
+      "model": "recency_weighted_independent_poisson_goals_v1",
+      "probabilities": {
+        "1": 0.4565434565434565,
+        "2": 0.3116883116883117,
+        "X": 0.23176823176823175
+      },
+      "evidence": {
+        "home_recent_matches": 10,
+        "away_recent_matches": 10,
+        "minimum_sample": 10,
+        "source_urls": [
+          "https://site.api.espn.com/apis/site/v2/sports/soccer/all/teams/3611/schedule",
+          "https://api.openligadb.de/getmatchdata/uecl2026/2026",
+          "https://site.api.espn.com/apis/site/v2/sports/soccer/all/teams/17544/schedule"
+        ],
+        "source_count": 3,
+        "source_domain_count": 2,
+        "home_confirmed_archive_sample": 0,
+        "away_confirmed_archive_sample": 0,
+        "archive_research_generated_at": "2026-12-25T18:33:23.309Z",
+        "latest_result_date": "2026-12-20T18:15:00.000Z"
+      }
+    },
+    "espn-401878735": {
+      "match_id": "espn-401878735",
+      "competition": "English Premier League",
+      "kickoff": "2026-12-27T19:00:00.000Z",
+      "home": "Crystal Palace",
+      "away": "Arsenal",
+      "generated_at": "2026-12-25T18:33:27.983Z",
+      "model": "recency_weighted_independent_poisson_goals_v1",
+      "probabilities": {
+        "1": 0.348,
+        "2": 0.43700000000000006,
+        "X": 0.215
+      },
+      "evidence": {
+        "home_recent_matches": 10,
+        "away_recent_matches": 10,
+        "minimum_sample": 10,
+        "source_urls": [
+          "https://site.api.espn.com/apis/site/v2/sports/soccer/all/teams/384/schedule",
+          "https://site.api.espn.com/apis/site/v2/sports/soccer/all/teams/359/schedule"
+        ],
+        "source_count": 2,
+        "source_domain_count": 1,
+        "home_confirmed_archive_sample": 0,
+        "away_confirmed_archive_sample": 0,
+        "archive_research_generated_at": "2026-12-25T18:33:23.309Z",
+        "latest_result_date": "2026-12-20T16:30:00.000Z"
+      }
+    },
+    "espn-401885354": {
+      "match_id": "espn-401885354",
+      "competition": "Portuguese Primeira Liga",
+      "kickoff": "2026-12-28T18:00:00.000Z",
+      "home": "Maritimo",
+      "away": "Braga",
+      "generated_at": "2026-12-25T18:33:27.983Z",
+      "model": "recency_weighted_independent_poisson_goals_v1",
+      "probabilities": {
+        "1": 0.26726726726726724,
+        "2": 0.5165165165165165,
+        "X": 0.21621621621621623
+      },
+      "evidence": {
+        "home_recent_matches": 10,
+        "away_recent_matches": 10,
+        "minimum_sample": 10,
+        "source_urls": [
+          "https://site.api.espn.com/apis/site/v2/sports/soccer/all/teams/552/schedule",
+          "https://site.api.espn.com/apis/site/v2/sports/soccer/all/teams/2994/schedule"
+        ],
+        "source_count": 2,
+        "source_domain_count": 1,
+        "home_confirmed_archive_sample": 0,
+        "away_confirmed_archive_sample": 0,
+        "archive_research_generated_at": "2026-12-25T18:33:23.309Z",
+        "latest_result_date": "2026-12-22T18:45:00.000Z"
+      }
+    },
+    "espn-401885355": {
+      "match_id": "espn-401885355",
+      "competition": "Portuguese Primeira Liga",
+      "kickoff": "2026-12-28T18:45:00.000Z",
+      "home": "Gil Vicente",
+      "away": "Arouca",
+      "generated_at": "2026-12-25T18:33:27.983Z",
+      "model": "recency_weighted_independent_poisson_goals_v1",
+      "probabilities": {
+        "1": 0.38538538538538536,
+        "2": 0.3413413413413413,
+        "X": 0.2732732732732733
+      },
+      "evidence": {
+        "home_recent_matches": 10,
+        "away_recent_matches": 10,
+        "minimum_sample": 10,
+        "source_urls": [
+          "https://site.api.espn.com/apis/site/v2/sports/soccer/all/teams/3699/schedule",
+          "https://site.api.espn.com/apis/site/v2/sports/soccer/all/teams/15784/schedule"
+        ],
+        "source_count": 2,
+        "source_domain_count": 1,
+        "home_confirmed_archive_sample": 0,
+        "away_confirmed_archive_sample": 0,
+        "archive_research_generated_at": "2026-12-25T18:33:23.309Z",
+        "latest_result_date": "2026-12-19T20:30:00.000Z"
+      }
+    },
+    "espn-401885352": {
+      "match_id": "espn-401885352",
+      "competition": "Portuguese Primeira Liga",
+      "kickoff": "2026-12-28T20:45:00.000Z",
+      "home": "FC Porto",
+      "away": "C.D. Nacional",
+      "generated_at": "2026-12-25T18:33:27.983Z",
+      "model": "recency_weighted_independent_poisson_goals_v1",
+      "probabilities": {
+        "1": 0.56,
+        "2": 0.21,
+        "X": 0.23
+      },
+      "evidence": {
+        "home_recent_matches": 10,
+        "away_recent_matches": 10,
+        "minimum_sample": 10,
+        "source_urls": [
+          "https://site.api.espn.com/apis/site/v2/sports/soccer/all/teams/437/schedule",
+          "https://api.openligadb.de/getmatchdata/ucl/2026",
+          "https://site.api.espn.com/apis/site/v2/sports/soccer/all/teams/3472/schedule"
+        ],
+        "source_count": 3,
+        "source_domain_count": 2,
+        "home_confirmed_archive_sample": 0,
+        "away_confirmed_archive_sample": 0,
+        "archive_research_generated_at": "2026-12-25T18:33:23.309Z",
+        "latest_result_date": "2026-12-21T20:45:00.000Z"
+      }
+    },
+    "espn-401879666": {
+      "match_id": "espn-401879666",
+      "competition": "English Championship",
+      "kickoff": "2026-12-29T18:00:00.000Z",
+      "home": "Wrexham",
+      "away": "Blackburn Rovers",
+      "generated_at": "2026-12-25T18:33:27.983Z",
+      "model": "recency_weighted_independent_poisson_goals_v1",
+      "probabilities": {
+        "1": 0.49700000000000005,
+        "2": 0.24,
+        "X": 0.263
+      },
+      "evidence": {
+        "home_recent_matches": 10,
+        "away_recent_matches": 10,
+        "minimum_sample": 10,
+        "source_urls": [
+          "https://site.api.espn.com/apis/site/v2/sports/soccer/all/teams/352/schedule",
+          "https://site.api.espn.com/apis/site/v2/sports/soccer/all/teams/365/schedule"
+        ],
+        "source_count": 2,
+        "source_domain_count": 1,
+        "home_confirmed_archive_sample": 0,
+        "away_confirmed_archive_sample": 0,
+        "archive_research_generated_at": "2026-12-25T18:33:23.309Z",
+        "latest_result_date": "2026-12-19T15:00:00.000Z"
+      }
+    },
+    "espn-401885357": {
+      "match_id": "espn-401885357",
+      "competition": "Portuguese Primeira Liga",
+      "kickoff": "2026-12-29T18:45:00.000Z",
+      "home": "Casa Pia",
+      "away": "FC Famalicao",
+      "generated_at": "2026-12-25T18:33:27.983Z",
+      "model": "recency_weighted_independent_poisson_goals_v1",
+      "probabilities": {
+        "1": 0.377,
+        "2": 0.377,
+        "X": 0.24600000000000002
+      },
+      "evidence": {
+        "home_recent_matches": 10,
+        "away_recent_matches": 10,
+        "minimum_sample": 10,
+        "source_urls": [
+          "https://site.api.espn.com/apis/site/v2/sports/soccer/all/teams/21581/schedule",
+          "https://site.api.espn.com/apis/site/v2/sports/soccer/all/teams/12698/schedule"
+        ],
+        "source_count": 2,
+        "source_domain_count": 1,
+        "home_confirmed_archive_sample": 0,
+        "away_confirmed_archive_sample": 0,
+        "archive_research_generated_at": "2026-12-25T18:33:23.309Z",
+        "latest_result_date": "2026-12-21T20:45:00.000Z"
+      }
+    },
+    "espn-401879190": {
+      "match_id": "espn-401879190",
+      "competition": "English Premier League",
+      "kickoff": "2026-12-29T19:30:00.000Z",
+      "home": "Hull City",
+      "away": "Leeds United",
+      "generated_at": "2026-12-25T18:33:27.983Z",
+      "model": "recency_weighted_independent_poisson_goals_v1",
+      "probabilities": {
+        "1": 0.301,
+        "2": 0.425,
+        "X": 0.27399999999999997
+      },
+      "evidence": {
+        "home_recent_matches": 10,
+        "away_recent_matches": 10,
+        "minimum_sample": 10,
+        "source_urls": [
+          "https://site.api.espn.com/apis/site/v2/sports/soccer/all/teams/306/schedule",
+          "https://api.openligadb.de/getmatchdata/pl/2026",
+          "https://site.api.espn.com/apis/site/v2/sports/soccer/all/teams/357/schedule"
+        ],
+        "source_count": 3,
+        "source_domain_count": 2,
+        "home_confirmed_archive_sample": 0,
+        "away_confirmed_archive_sample": 0,
+        "archive_research_generated_at": "2026-12-25T18:33:23.309Z",
+        "latest_result_date": "2026-12-19T15:00:00.000Z"
+      }
+    },
+    "espn-401879186": {
+      "match_id": "espn-401879186",
+      "competition": "English Premier League",
+      "kickoff": "2026-12-29T19:30:00.000Z",
+      "home": "Tottenham Hotspur",
+      "away": "Brighton & Hove Albion",
+      "generated_at": "2026-12-25T18:33:27.983Z",
+      "model": "recency_weighted_independent_poisson_goals_v1",
+      "probabilities": {
+        "1": 0.2167832167832168,
+        "2": 0.5204795204795205,
+        "X": 0.2627372627372628
+      },
+      "evidence": {
+        "home_recent_matches": 10,
+        "away_recent_matches": 10,
+        "minimum_sample": 10,
+        "source_urls": [
+          "https://site.api.espn.com/apis/site/v2/sports/soccer/all/teams/367/schedule",
+          "https://site.api.espn.com/apis/site/v2/sports/soccer/all/teams/331/schedule",
+          "https://api.openligadb.de/getmatchdata/pl/2026"
+        ],
+        "source_count": 3,
+        "source_domain_count": 2,
+        "home_confirmed_archive_sample": 0,
+        "away_confirmed_archive_sample": 0,
+        "archive_research_generated_at": "2026-12-25T18:33:23.309Z",
+        "latest_result_date": "2026-12-20T14:00:00.000Z"
+      }
+    },
+    "espn-401879676": {
+      "match_id": "espn-401879676",
+      "competition": "English Championship",
+      "kickoff": "2026-12-29T19:45:00.000Z",
+      "home": "Bristol City",
+      "away": "Stoke City",
+      "generated_at": "2026-12-25T18:33:27.983Z",
+      "model": "recency_weighted_independent_poisson_goals_v1",
+      "probabilities": {
+        "1": 0.15415415415415418,
+        "2": 0.6416416416416416,
+        "X": 0.2042042042042042
+      },
+      "evidence": {
+        "home_recent_matches": 10,
+        "away_recent_matches": 10,
+        "minimum_sample": 10,
+        "source_urls": [
+          "https://site.api.espn.com/apis/site/v2/sports/soccer/all/teams/333/schedule",
+          "https://site.api.espn.com/apis/site/v2/sports/soccer/all/teams/336/schedule"
+        ],
+        "source_count": 2,
+        "source_domain_count": 1,
+        "home_confirmed_archive_sample": 0,
+        "away_confirmed_archive_sample": 0,
+        "archive_research_generated_at": "2026-12-25T18:33:23.309Z",
+        "latest_result_date": "2026-12-19T15:00:00.000Z"
+      }
+    },
+    "espn-401879675": {
+      "match_id": "espn-401879675",
+      "competition": "English Championship",
+      "kickoff": "2026-12-29T19:45:00.000Z",
+      "home": "Burnley",
+      "away": "Lincoln City",
+      "generated_at": "2026-12-25T18:33:27.983Z",
+      "model": "recency_weighted_independent_poisson_goals_v1",
+      "probabilities": {
+        "1": 0.37,
+        "2": 0.384,
+        "X": 0.24600000000000002
+      },
+      "evidence": {
+        "home_recent_matches": 10,
+        "away_recent_matches": 10,
+        "minimum_sample": 10,
+        "source_urls": [
           "https://site.api.espn.com/apis/site/v2/sports/soccer/all/teams/379/schedule",
           "https://site.api.espn.com/apis/site/v2/sports/soccer/all/teams/314/schedule"
         ],
         "source_count": 2,
         "source_domain_count": 1,
+        "home_confirmed_archive_sample": 0,
+        "away_confirmed_archive_sample": 0,
+        "archive_research_generated_at": "2026-12-25T18:33:23.309Z",
         "latest_result_date": "2026-12-19T15:00:00.000Z"
       }
     },
@@ -1127,12 +1272,12 @@
       "kickoff": "2026-12-29T19:45:00.000Z",
       "home": "Derby County",
       "away": "Sheffield United",
-      "generated_at": "2026-12-25T18:19:14.206Z",
+      "generated_at": "2026-12-25T18:33:27.983Z",
       "model": "recency_weighted_independent_poisson_goals_v1",
       "probabilities": {
-        "1": 0.483,
-        "2": 0.271,
-        "X": 0.24600000000000002
+        "1": 0.29600000000000004,
+        "2": 0.439,
+        "X": 0.265
       },
       "evidence": {
         "home_recent_matches": 10,
@@ -1144,6 +1289,9 @@
         ],
         "source_count": 2,
         "source_domain_count": 1,
+        "home_confirmed_archive_sample": 0,
+        "away_confirmed_archive_sample": 0,
+        "archive_research_generated_at": "2026-12-25T18:33:23.309Z",
         "latest_result_date": "2026-12-19T15:00:00.000Z"
       }
     },
@@ -1153,12 +1301,12 @@
       "kickoff": "2026-12-29T19:45:00.000Z",
       "home": "Middlesbrough",
       "away": "Bolton Wanderers",
-      "generated_at": "2026-12-25T18:19:14.206Z",
+      "generated_at": "2026-12-25T18:33:27.983Z",
       "model": "recency_weighted_independent_poisson_goals_v1",
       "probabilities": {
-        "1": 0.5015015015015015,
-        "2": 0.26626626626626626,
-        "X": 0.23223223223223222
+        "1": 0.439,
+        "2": 0.312,
+        "X": 0.249
       },
       "evidence": {
         "home_recent_matches": 10,
@@ -1170,6 +1318,9 @@
         ],
         "source_count": 2,
         "source_domain_count": 1,
+        "home_confirmed_archive_sample": 0,
+        "away_confirmed_archive_sample": 0,
+        "archive_research_generated_at": "2026-12-25T18:33:23.309Z",
         "latest_result_date": "2026-12-19T15:00:00.000Z"
       }
     },
@@ -1179,12 +1330,12 @@
       "kickoff": "2026-12-29T19:45:00.000Z",
       "home": "Millwall",
       "away": "Portsmouth",
-      "generated_at": "2026-12-25T18:19:14.206Z",
+      "generated_at": "2026-12-25T18:33:27.983Z",
       "model": "recency_weighted_independent_poisson_goals_v1",
       "probabilities": {
-        "1": 0.37799999999999995,
-        "2": 0.292,
-        "X": 0.33
+        "1": 0.345,
+        "2": 0.34700000000000003,
+        "X": 0.308
       },
       "evidence": {
         "home_recent_matches": 10,
@@ -1196,6 +1347,9 @@
         ],
         "source_count": 2,
         "source_domain_count": 1,
+        "home_confirmed_archive_sample": 0,
+        "away_confirmed_archive_sample": 0,
+        "archive_research_generated_at": "2026-12-25T18:33:23.309Z",
         "latest_result_date": "2026-12-19T15:00:00.000Z"
       }
     },
@@ -1205,12 +1359,12 @@
       "kickoff": "2026-12-29T19:45:00.000Z",
       "home": "Norwich City",
       "away": "Charlton Athletic",
-      "generated_at": "2026-12-25T18:19:14.206Z",
+      "generated_at": "2026-12-25T18:33:27.983Z",
       "model": "recency_weighted_independent_poisson_goals_v1",
       "probabilities": {
-        "1": 0.624,
-        "2": 0.155,
-        "X": 0.221
+        "1": 0.51,
+        "2": 0.253,
+        "X": 0.237
       },
       "evidence": {
         "home_recent_matches": 10,
@@ -1222,6 +1376,9 @@
         ],
         "source_count": 2,
         "source_domain_count": 1,
+        "home_confirmed_archive_sample": 0,
+        "away_confirmed_archive_sample": 0,
+        "archive_research_generated_at": "2026-12-25T18:33:23.309Z",
         "latest_result_date": "2026-12-19T15:00:00.000Z"
       }
     },
@@ -1231,12 +1388,12 @@
       "kickoff": "2026-12-29T19:45:00.000Z",
       "home": "Swansea City",
       "away": "Queens Park Rangers",
-      "generated_at": "2026-12-25T18:19:14.206Z",
+      "generated_at": "2026-12-25T18:33:27.983Z",
       "model": "recency_weighted_independent_poisson_goals_v1",
       "probabilities": {
-        "1": 0.579,
-        "2": 0.19,
-        "X": 0.231
+        "1": 0.445,
+        "2": 0.309,
+        "X": 0.24600000000000002
       },
       "evidence": {
         "home_recent_matches": 10,
@@ -1248,6 +1405,9 @@
         ],
         "source_count": 2,
         "source_domain_count": 1,
+        "home_confirmed_archive_sample": 0,
+        "away_confirmed_archive_sample": 0,
+        "archive_research_generated_at": "2026-12-25T18:33:23.309Z",
         "latest_result_date": "2026-12-19T15:00:00.000Z"
       }
     },
@@ -1257,12 +1417,12 @@
       "kickoff": "2026-12-29T19:45:00.000Z",
       "home": "Watford",
       "away": "Wolverhampton Wanderers",
-      "generated_at": "2026-12-25T18:19:14.206Z",
+      "generated_at": "2026-12-25T18:33:27.983Z",
       "model": "recency_weighted_independent_poisson_goals_v1",
       "probabilities": {
-        "1": 0.36800000000000005,
-        "2": 0.338,
-        "X": 0.29400000000000004
+        "1": 0.257,
+        "2": 0.512,
+        "X": 0.231
       },
       "evidence": {
         "home_recent_matches": 10,
@@ -1274,6 +1434,9 @@
         ],
         "source_count": 2,
         "source_domain_count": 1,
+        "home_confirmed_archive_sample": 0,
+        "away_confirmed_archive_sample": 0,
+        "archive_research_generated_at": "2026-12-25T18:33:23.309Z",
         "latest_result_date": "2026-12-19T15:00:00.000Z"
       }
     },
@@ -1283,12 +1446,12 @@
       "kickoff": "2026-12-29T19:45:00.000Z",
       "home": "West Bromwich Albion",
       "away": "Preston North End",
-      "generated_at": "2026-12-25T18:19:14.206Z",
+      "generated_at": "2026-12-25T18:33:27.983Z",
       "model": "recency_weighted_independent_poisson_goals_v1",
       "probabilities": {
-        "1": 0.45,
-        "2": 0.264,
-        "X": 0.28600000000000003
+        "1": 0.508,
+        "2": 0.22699999999999998,
+        "X": 0.265
       },
       "evidence": {
         "home_recent_matches": 10,
@@ -1300,6 +1463,9 @@
         ],
         "source_count": 2,
         "source_domain_count": 1,
+        "home_confirmed_archive_sample": 0,
+        "away_confirmed_archive_sample": 0,
+        "archive_research_generated_at": "2026-12-25T18:33:23.309Z",
         "latest_result_date": "2026-12-19T12:30:00.000Z"
       }
     },
@@ -1309,12 +1475,12 @@
       "kickoff": "2026-12-29T20:00:00.000Z",
       "home": "Birmingham City",
       "away": "Cardiff City",
-      "generated_at": "2026-12-25T18:19:14.206Z",
+      "generated_at": "2026-12-25T18:33:27.983Z",
       "model": "recency_weighted_independent_poisson_goals_v1",
       "probabilities": {
-        "1": 0.41,
-        "2": 0.37200000000000005,
-        "X": 0.218
+        "1": 0.364,
+        "2": 0.42100000000000004,
+        "X": 0.215
       },
       "evidence": {
         "home_recent_matches": 10,
@@ -1326,6 +1492,9 @@
         ],
         "source_count": 2,
         "source_domain_count": 1,
+        "home_confirmed_archive_sample": 0,
+        "away_confirmed_archive_sample": 0,
+        "archive_research_generated_at": "2026-12-25T18:33:23.309Z",
         "latest_result_date": "2026-12-19T12:30:00.000Z"
       }
     },
@@ -1335,12 +1504,12 @@
       "kickoff": "2026-12-29T20:15:00.000Z",
       "home": "Everton",
       "away": "Manchester City",
-      "generated_at": "2026-12-25T18:19:14.206Z",
+      "generated_at": "2026-12-25T18:33:27.983Z",
       "model": "recency_weighted_independent_poisson_goals_v1",
       "probabilities": {
-        "1": 0.556,
-        "2": 0.23199999999999998,
-        "X": 0.212
+        "1": 0.317,
+        "2": 0.46299999999999997,
+        "X": 0.22
       },
       "evidence": {
         "home_recent_matches": 10,
@@ -1348,10 +1517,15 @@
         "minimum_sample": 10,
         "source_urls": [
           "https://site.api.espn.com/apis/site/v2/sports/soccer/all/teams/368/schedule",
-          "https://site.api.espn.com/apis/site/v2/sports/soccer/all/teams/382/schedule"
+          "https://site.api.espn.com/apis/site/v2/sports/soccer/all/teams/382/schedule",
+          "https://api.openligadb.de/getmatchdata/pl/2026",
+          "https://api.openligadb.de/getmatchdata/ucl/2026"
         ],
-        "source_count": 2,
-        "source_domain_count": 1,
+        "source_count": 4,
+        "source_domain_count": 2,
+        "home_confirmed_archive_sample": 0,
+        "away_confirmed_archive_sample": 0,
+        "archive_research_generated_at": "2026-12-25T18:33:23.309Z",
         "latest_result_date": "2026-12-20T14:00:00.000Z"
       }
     },
@@ -1361,12 +1535,12 @@
       "kickoff": "2026-12-29T20:15:00.000Z",
       "home": "Southampton",
       "away": "West Ham United",
-      "generated_at": "2026-12-25T18:19:14.206Z",
+      "generated_at": "2026-12-25T18:33:27.983Z",
       "model": "recency_weighted_independent_poisson_goals_v1",
       "probabilities": {
-        "1": 0.5275275275275275,
-        "2": 0.2392392392392392,
-        "X": 0.23323323323323322
+        "1": 0.33166833166833165,
+        "2": 0.4165834165834166,
+        "X": 0.2517482517482517
       },
       "evidence": {
         "home_recent_matches": 10,
@@ -1378,6 +1552,9 @@
         ],
         "source_count": 2,
         "source_domain_count": 1,
+        "home_confirmed_archive_sample": 0,
+        "away_confirmed_archive_sample": 0,
+        "archive_research_generated_at": "2026-12-25T18:33:23.309Z",
         "latest_result_date": "2026-12-19T15:00:00.000Z"
       }
     },
@@ -1387,12 +1564,12 @@
       "kickoff": "2026-12-29T20:45:00.000Z",
       "home": "Benfica",
       "away": "Sporting CP",
-      "generated_at": "2026-12-25T18:19:14.206Z",
+      "generated_at": "2026-12-25T18:33:27.983Z",
       "model": "recency_weighted_independent_poisson_goals_v1",
       "probabilities": {
-        "1": 0.5770000000000001,
-        "2": 0.21600000000000003,
-        "X": 0.207
+        "1": 0.435,
+        "2": 0.368,
+        "X": 0.19699999999999998
       },
       "evidence": {
         "home_recent_matches": 10,
@@ -1400,10 +1577,14 @@
         "minimum_sample": 10,
         "source_urls": [
           "https://site.api.espn.com/apis/site/v2/sports/soccer/all/teams/1929/schedule",
-          "https://site.api.espn.com/apis/site/v2/sports/soccer/all/teams/2250/schedule"
+          "https://site.api.espn.com/apis/site/v2/sports/soccer/all/teams/2250/schedule",
+          "https://api.openligadb.de/getmatchdata/ucl/2026"
         ],
-        "source_count": 2,
-        "source_domain_count": 1,
+        "source_count": 3,
+        "source_domain_count": 2,
+        "home_confirmed_archive_sample": 0,
+        "away_confirmed_archive_sample": 0,
+        "archive_research_generated_at": "2026-12-25T18:33:23.309Z",
         "latest_result_date": "2026-12-22T20:45:00.000Z"
       }
     },
@@ -1413,12 +1594,12 @@
       "kickoff": "2026-12-30T19:30:00.000Z",
       "home": "Coventry City",
       "away": "Brentford",
-      "generated_at": "2026-12-25T18:19:14.206Z",
+      "generated_at": "2026-12-25T18:33:27.983Z",
       "model": "recency_weighted_independent_poisson_goals_v1",
       "probabilities": {
-        "1": 0.239,
-        "2": 0.55,
-        "X": 0.21100000000000002
+        "1": 0.16699999999999998,
+        "2": 0.639,
+        "X": 0.19399999999999998
       },
       "evidence": {
         "home_recent_matches": 10,
@@ -1426,10 +1607,14 @@
         "minimum_sample": 10,
         "source_urls": [
           "https://site.api.espn.com/apis/site/v2/sports/soccer/all/teams/388/schedule",
+          "https://api.openligadb.de/getmatchdata/pl/2026",
           "https://site.api.espn.com/apis/site/v2/sports/soccer/all/teams/337/schedule"
         ],
-        "source_count": 2,
-        "source_domain_count": 1,
+        "source_count": 3,
+        "source_domain_count": 2,
+        "home_confirmed_archive_sample": 0,
+        "away_confirmed_archive_sample": 0,
+        "archive_research_generated_at": "2026-12-25T18:33:23.309Z",
         "latest_result_date": "2026-12-19T15:00:00.000Z"
       }
     },
@@ -1439,12 +1624,12 @@
       "kickoff": "2026-12-30T19:30:00.000Z",
       "home": "Crystal Palace",
       "away": "AFC Bournemouth",
-      "generated_at": "2026-12-25T18:19:14.206Z",
+      "generated_at": "2026-12-25T18:33:27.983Z",
       "model": "recency_weighted_independent_poisson_goals_v1",
       "probabilities": {
-        "1": 0.474,
-        "2": 0.312,
-        "X": 0.214
+        "1": 0.5284715284715285,
+        "2": 0.2627372627372628,
+        "X": 0.2087912087912088
       },
       "evidence": {
         "home_recent_matches": 10,
@@ -1452,10 +1637,15 @@
         "minimum_sample": 10,
         "source_urls": [
           "https://site.api.espn.com/apis/site/v2/sports/soccer/all/teams/384/schedule",
-          "https://site.api.espn.com/apis/site/v2/sports/soccer/all/teams/349/schedule"
+          "https://site.api.espn.com/apis/site/v2/sports/soccer/all/teams/349/schedule",
+          "https://api.openligadb.de/getmatchdata/pl/2026",
+          "https://api.openligadb.de/getmatchdata/uel2026/2026"
         ],
-        "source_count": 2,
-        "source_domain_count": 1,
+        "source_count": 4,
+        "source_domain_count": 2,
+        "home_confirmed_archive_sample": 0,
+        "away_confirmed_archive_sample": 0,
+        "archive_research_generated_at": "2026-12-25T18:33:23.309Z",
         "latest_result_date": "2026-12-20T14:00:00.000Z"
       }
     },
@@ -1465,12 +1655,12 @@
       "kickoff": "2026-12-30T19:30:00.000Z",
       "home": "Fulham",
       "away": "Arsenal",
-      "generated_at": "2026-12-25T18:19:14.206Z",
+      "generated_at": "2026-12-25T18:33:27.983Z",
       "model": "recency_weighted_independent_poisson_goals_v1",
       "probabilities": {
-        "1": 0.2167832167832168,
-        "2": 0.5214785214785216,
-        "X": 0.26173826173826176
+        "1": 0.24275724275724278,
+        "2": 0.5324675324675324,
+        "X": 0.2247752247752248
       },
       "evidence": {
         "home_recent_matches": 10,
@@ -1482,6 +1672,9 @@
         ],
         "source_count": 2,
         "source_domain_count": 1,
+        "home_confirmed_archive_sample": 0,
+        "away_confirmed_archive_sample": 0,
+        "archive_research_generated_at": "2026-12-25T18:33:23.309Z",
         "latest_result_date": "2026-12-20T16:30:00.000Z"
       }
     },
@@ -1491,12 +1684,12 @@
       "kickoff": "2026-12-30T19:30:00.000Z",
       "home": "Manchester United",
       "away": "Sunderland",
-      "generated_at": "2026-12-25T18:19:14.206Z",
+      "generated_at": "2026-12-25T18:33:27.983Z",
       "model": "recency_weighted_independent_poisson_goals_v1",
       "probabilities": {
-        "1": 0.45899999999999996,
-        "2": 0.302,
-        "X": 0.239
+        "1": 0.348,
+        "2": 0.429,
+        "X": 0.223
       },
       "evidence": {
         "home_recent_matches": 10,
@@ -1504,10 +1697,14 @@
         "minimum_sample": 10,
         "source_urls": [
           "https://site.api.espn.com/apis/site/v2/sports/soccer/all/teams/360/schedule",
-          "https://site.api.espn.com/apis/site/v2/sports/soccer/all/teams/366/schedule"
+          "https://site.api.espn.com/apis/site/v2/sports/soccer/all/teams/366/schedule",
+          "https://api.openligadb.de/getmatchdata/pl/2026"
         ],
-        "source_count": 2,
-        "source_domain_count": 1,
+        "source_count": 3,
+        "source_domain_count": 2,
+        "home_confirmed_archive_sample": 0,
+        "away_confirmed_archive_sample": 0,
+        "archive_research_generated_at": "2026-12-25T18:33:23.309Z",
         "latest_result_date": "2026-12-20T16:30:00.000Z"
       }
     },
@@ -1517,12 +1714,12 @@
       "kickoff": "2026-12-30T19:30:00.000Z",
       "home": "Newcastle United",
       "away": "Nottingham Forest",
-      "generated_at": "2026-12-25T18:19:14.206Z",
+      "generated_at": "2026-12-25T18:33:27.983Z",
       "model": "recency_weighted_independent_poisson_goals_v1",
       "probabilities": {
-        "1": 0.423,
-        "2": 0.301,
-        "X": 0.276
+        "1": 0.43200000000000005,
+        "2": 0.315,
+        "X": 0.253
       },
       "evidence": {
         "home_recent_matches": 10,
@@ -1530,10 +1727,14 @@
         "minimum_sample": 10,
         "source_urls": [
           "https://site.api.espn.com/apis/site/v2/sports/soccer/all/teams/361/schedule",
-          "https://site.api.espn.com/apis/site/v2/sports/soccer/all/teams/393/schedule"
+          "https://site.api.espn.com/apis/site/v2/sports/soccer/all/teams/393/schedule",
+          "https://api.openligadb.de/getmatchdata/pl/2026"
         ],
-        "source_count": 2,
-        "source_domain_count": 1,
+        "source_count": 3,
+        "source_domain_count": 2,
+        "home_confirmed_archive_sample": 0,
+        "away_confirmed_archive_sample": 0,
+        "archive_research_generated_at": "2026-12-25T18:33:23.309Z",
         "latest_result_date": "2026-12-20T14:00:00.000Z"
       }
     },
@@ -1543,12 +1744,12 @@
       "kickoff": "2026-12-30T19:45:00.000Z",
       "home": "Aberdeen",
       "away": "Motherwell",
-      "generated_at": "2026-12-25T18:19:14.206Z",
+      "generated_at": "2026-12-25T18:33:27.983Z",
       "model": "recency_weighted_independent_poisson_goals_v1",
       "probabilities": {
-        "1": 0.31,
-        "2": 0.434,
-        "X": 0.256
+        "1": 0.254,
+        "2": 0.49200000000000005,
+        "X": 0.254
       },
       "evidence": {
         "home_recent_matches": 10,
@@ -1560,6 +1761,9 @@
         ],
         "source_count": 2,
         "source_domain_count": 1,
+        "home_confirmed_archive_sample": 0,
+        "away_confirmed_archive_sample": 0,
+        "archive_research_generated_at": "2026-12-25T18:33:23.309Z",
         "latest_result_date": "2026-12-20T12:00:00.000Z"
       }
     },
@@ -1569,12 +1773,12 @@
       "kickoff": "2026-12-30T19:45:00.000Z",
       "home": "Dundee United",
       "away": "Celtic",
-      "generated_at": "2026-12-25T18:19:14.206Z",
+      "generated_at": "2026-12-25T18:33:27.983Z",
       "model": "recency_weighted_independent_poisson_goals_v1",
       "probabilities": {
-        "1": 0.22,
-        "2": 0.581,
-        "X": 0.19899999999999998
+        "1": 0.21121121121121122,
+        "2": 0.5935935935935935,
+        "X": 0.19519519519519518
       },
       "evidence": {
         "home_recent_matches": 10,
@@ -1586,6 +1790,9 @@
         ],
         "source_count": 2,
         "source_domain_count": 1,
+        "home_confirmed_archive_sample": 0,
+        "away_confirmed_archive_sample": 0,
+        "archive_research_generated_at": "2026-12-25T18:33:23.309Z",
         "latest_result_date": "2026-12-20T12:00:00.000Z"
       }
     },
@@ -1595,12 +1802,12 @@
       "kickoff": "2026-12-30T19:45:00.000Z",
       "home": "Hibernian",
       "away": "St Mirren",
-      "generated_at": "2026-12-25T18:19:14.206Z",
+      "generated_at": "2026-12-25T18:33:27.983Z",
       "model": "recency_weighted_independent_poisson_goals_v1",
       "probabilities": {
-        "1": 0.23800000000000002,
-        "2": 0.5539999999999999,
-        "X": 0.20800000000000002
+        "1": 0.414,
+        "2": 0.364,
+        "X": 0.222
       },
       "evidence": {
         "home_recent_matches": 10,
@@ -1612,6 +1819,9 @@
         ],
         "source_count": 2,
         "source_domain_count": 1,
+        "home_confirmed_archive_sample": 0,
+        "away_confirmed_archive_sample": 0,
+        "archive_research_generated_at": "2026-12-25T18:33:23.309Z",
         "latest_result_date": "2026-12-19T15:00:00.000Z"
       }
     },
@@ -1621,12 +1831,12 @@
       "kickoff": "2026-12-30T19:45:00.000Z",
       "home": "Kilmarnock",
       "away": "Falkirk",
-      "generated_at": "2026-12-25T18:19:14.206Z",
+      "generated_at": "2026-12-25T18:33:27.983Z",
       "model": "recency_weighted_independent_poisson_goals_v1",
       "probabilities": {
-        "1": 0.3543543543543543,
-        "2": 0.4304304304304304,
-        "X": 0.2152152152152152
+        "1": 0.312,
+        "2": 0.434,
+        "X": 0.254
       },
       "evidence": {
         "home_recent_matches": 10,
@@ -1638,6 +1848,9 @@
         ],
         "source_count": 2,
         "source_domain_count": 1,
+        "home_confirmed_archive_sample": 0,
+        "away_confirmed_archive_sample": 0,
+        "archive_research_generated_at": "2026-12-25T18:33:23.309Z",
         "latest_result_date": "2026-12-19T15:00:00.000Z"
       }
     },
@@ -1647,12 +1860,12 @@
       "kickoff": "2026-12-30T19:45:00.000Z",
       "home": "Rangers",
       "away": "Dundee",
-      "generated_at": "2026-12-25T18:19:14.206Z",
+      "generated_at": "2026-12-25T18:33:27.983Z",
       "model": "recency_weighted_independent_poisson_goals_v1",
       "probabilities": {
-        "1": 0.763,
-        "2": 0.085,
-        "X": 0.152
+        "1": 0.738,
+        "2": 0.10400000000000001,
+        "X": 0.158
       },
       "evidence": {
         "home_recent_matches": 10,
@@ -1664,6 +1877,9 @@
         ],
         "source_count": 2,
         "source_domain_count": 1,
+        "home_confirmed_archive_sample": 0,
+        "away_confirmed_archive_sample": 0,
+        "archive_research_generated_at": "2026-12-25T18:33:23.309Z",
         "latest_result_date": "2026-12-20T14:30:00.000Z"
       }
     },
@@ -1673,12 +1889,12 @@
       "kickoff": "2026-12-30T19:45:00.000Z",
       "home": "St Johnstone",
       "away": "Heart of Midlothian",
-      "generated_at": "2026-12-25T18:19:14.206Z",
+      "generated_at": "2026-12-25T18:33:27.983Z",
       "model": "recency_weighted_independent_poisson_goals_v1",
       "probabilities": {
-        "1": 0.154,
-        "2": 0.6890000000000001,
-        "X": 0.157
+        "1": 0.223,
+        "2": 0.601,
+        "X": 0.17600000000000002
       },
       "evidence": {
         "home_recent_matches": 10,
@@ -1690,6 +1906,9 @@
         ],
         "source_count": 2,
         "source_domain_count": 1,
+        "home_confirmed_archive_sample": 0,
+        "away_confirmed_archive_sample": 0,
+        "archive_research_generated_at": "2026-12-25T18:33:23.309Z",
         "latest_result_date": "2026-12-20T14:30:00.000Z"
       }
     },
@@ -1699,12 +1918,12 @@
       "kickoff": "2026-12-30T20:15:00.000Z",
       "home": "Aston Villa",
       "away": "Liverpool",
-      "generated_at": "2026-12-25T18:19:14.206Z",
+      "generated_at": "2026-12-25T18:33:27.983Z",
       "model": "recency_weighted_independent_poisson_goals_v1",
       "probabilities": {
-        "1": 0.3793793793793794,
-        "2": 0.3733733733733734,
-        "X": 0.24724724724724725
+        "1": 0.539,
+        "2": 0.253,
+        "X": 0.20800000000000002
       },
       "evidence": {
         "home_recent_matches": 10,
@@ -1712,10 +1931,15 @@
         "minimum_sample": 10,
         "source_urls": [
           "https://site.api.espn.com/apis/site/v2/sports/soccer/all/teams/362/schedule",
+          "https://api.openligadb.de/getmatchdata/pl/2026",
+          "https://api.openligadb.de/getmatchdata/ucl/2026",
           "https://site.api.espn.com/apis/site/v2/sports/soccer/all/teams/364/schedule"
         ],
-        "source_count": 2,
-        "source_domain_count": 1,
+        "source_count": 4,
+        "source_domain_count": 2,
+        "home_confirmed_archive_sample": 0,
+        "away_confirmed_archive_sample": 0,
+        "archive_research_generated_at": "2026-12-25T18:33:23.309Z",
         "latest_result_date": "2026-12-21T20:00:00.000Z"
       }
     },
@@ -1725,12 +1949,12 @@
       "kickoff": "2026-12-30T20:15:00.000Z",
       "home": "Ipswich Town",
       "away": "Chelsea",
-      "generated_at": "2026-12-25T18:19:14.206Z",
+      "generated_at": "2026-12-25T18:33:27.983Z",
       "model": "recency_weighted_independent_poisson_goals_v1",
       "probabilities": {
-        "1": 0.32299999999999995,
-        "2": 0.45399999999999996,
-        "X": 0.223
+        "1": 0.17882117882117882,
+        "2": 0.6243756243756244,
+        "X": 0.1968031968031968
       },
       "evidence": {
         "home_recent_matches": 10,
@@ -1738,10 +1962,14 @@
         "minimum_sample": 10,
         "source_urls": [
           "https://site.api.espn.com/apis/site/v2/sports/soccer/all/teams/373/schedule",
+          "https://api.openligadb.de/getmatchdata/pl/2026",
           "https://site.api.espn.com/apis/site/v2/sports/soccer/all/teams/363/schedule"
         ],
-        "source_count": 2,
-        "source_domain_count": 1,
+        "source_count": 3,
+        "source_domain_count": 2,
+        "home_confirmed_archive_sample": 0,
+        "away_confirmed_archive_sample": 0,
+        "archive_research_generated_at": "2026-12-25T18:33:23.309Z",
         "latest_result_date": "2026-12-21T20:00:00.000Z"
       }
     },
@@ -1751,12 +1979,12 @@
       "kickoff": "2026-12-30T20:15:00.000Z",
       "home": "Estoril",
       "away": "Alverca",
-      "generated_at": "2026-12-25T18:19:14.206Z",
+      "generated_at": "2026-12-25T18:33:27.983Z",
       "model": "recency_weighted_independent_poisson_goals_v1",
       "probabilities": {
-        "1": 0.36200000000000004,
-        "2": 0.379,
-        "X": 0.259
+        "1": 0.26,
+        "2": 0.501,
+        "X": 0.239
       },
       "evidence": {
         "home_recent_matches": 10,
@@ -1768,6 +1996,9 @@
         ],
         "source_count": 2,
         "source_domain_count": 1,
+        "home_confirmed_archive_sample": 0,
+        "away_confirmed_archive_sample": 0,
+        "archive_research_generated_at": "2026-12-25T18:33:23.309Z",
         "latest_result_date": "2026-12-22T20:45:00.000Z"
       }
     },
@@ -1777,12 +2008,12 @@
       "kickoff": "2026-12-31T13:10:00.000Z",
       "home": "Al Ettifaq",
       "away": "Al Fayha",
-      "generated_at": "2026-12-25T18:19:14.206Z",
+      "generated_at": "2026-12-25T18:33:27.983Z",
       "model": "recency_weighted_independent_poisson_goals_v1",
       "probabilities": {
-        "1": 0.359,
-        "2": 0.389,
-        "X": 0.252
+        "1": 0.3606393606393607,
+        "2": 0.4085914085914086,
+        "X": 0.2307692307692308
       },
       "evidence": {
         "home_recent_matches": 10,
@@ -1794,6 +2025,9 @@
         ],
         "source_count": 2,
         "source_domain_count": 1,
+        "home_confirmed_archive_sample": 0,
+        "away_confirmed_archive_sample": 0,
+        "archive_research_generated_at": "2026-12-25T18:33:23.309Z",
         "latest_result_date": "2026-12-16T16:00:00.000Z"
       }
     },
@@ -1803,12 +2037,12 @@
       "kickoff": "2026-12-31T15:10:00.000Z",
       "home": "Al Kholood",
       "away": "Al Hazem",
-      "generated_at": "2026-12-25T18:19:14.206Z",
+      "generated_at": "2026-12-25T18:33:27.983Z",
       "model": "recency_weighted_independent_poisson_goals_v1",
       "probabilities": {
-        "1": 0.287,
-        "2": 0.517,
-        "X": 0.196
+        "1": 0.46,
+        "2": 0.33799999999999997,
+        "X": 0.20199999999999999
       },
       "evidence": {
         "home_recent_matches": 10,
@@ -1820,6 +2054,9 @@
         ],
         "source_count": 2,
         "source_domain_count": 1,
+        "home_confirmed_archive_sample": 0,
+        "away_confirmed_archive_sample": 0,
+        "archive_research_generated_at": "2026-12-25T18:33:23.309Z",
         "latest_result_date": "2026-12-16T14:30:00.000Z"
       }
     },
@@ -1829,12 +2066,12 @@
       "kickoff": "2026-12-31T17:00:00.000Z",
       "home": "Al Ittihad",
       "away": "Al Taawoun",
-      "generated_at": "2026-12-25T18:19:14.206Z",
+      "generated_at": "2026-12-25T18:33:27.983Z",
       "model": "recency_weighted_independent_poisson_goals_v1",
       "probabilities": {
-        "1": 0.364,
-        "2": 0.39899999999999997,
-        "X": 0.237
+        "1": 0.3196803196803197,
+        "2": 0.44255744255744256,
+        "X": 0.2377622377622378
       },
       "evidence": {
         "home_recent_matches": 10,
@@ -1846,6 +2083,9 @@
         ],
         "source_count": 2,
         "source_domain_count": 1,
+        "home_confirmed_archive_sample": 0,
+        "away_confirmed_archive_sample": 0,
+        "archive_research_generated_at": "2026-12-25T18:33:23.309Z",
         "latest_result_date": "2026-12-21T17:00:00.000Z"
       }
     },
@@ -1855,12 +2095,12 @@
       "kickoff": "2027-01-01T12:30:00.000Z",
       "home": "Millwall",
       "away": "Wolverhampton Wanderers",
-      "generated_at": "2026-12-25T18:19:14.206Z",
+      "generated_at": "2026-12-25T18:33:27.983Z",
       "model": "recency_weighted_independent_poisson_goals_v1",
       "probabilities": {
-        "1": 0.385,
-        "2": 0.331,
-        "X": 0.284
+        "1": 0.249,
+        "2": 0.498,
+        "X": 0.253
       },
       "evidence": {
         "home_recent_matches": 10,
@@ -1872,6 +2112,9 @@
         ],
         "source_count": 2,
         "source_domain_count": 1,
+        "home_confirmed_archive_sample": 0,
+        "away_confirmed_archive_sample": 0,
+        "archive_research_generated_at": "2026-12-25T18:33:23.309Z",
         "latest_result_date": "2026-12-19T15:00:00.000Z"
       }
     },
@@ -1881,12 +2124,12 @@
       "kickoff": "2027-01-01T12:50:00.000Z",
       "home": "Abha",
       "away": "Al Fateh",
-      "generated_at": "2026-12-25T18:19:14.206Z",
+      "generated_at": "2026-12-25T18:33:27.983Z",
       "model": "recency_weighted_independent_poisson_goals_v1",
       "probabilities": {
-        "1": 0.47200000000000003,
-        "2": 0.265,
-        "X": 0.263
+        "1": 0.428,
+        "2": 0.299,
+        "X": 0.273
       },
       "evidence": {
         "home_recent_matches": 10,
@@ -1898,6 +2141,9 @@
         ],
         "source_count": 2,
         "source_domain_count": 1,
+        "home_confirmed_archive_sample": 0,
+        "away_confirmed_archive_sample": 0,
+        "archive_research_generated_at": "2026-12-25T18:33:23.309Z",
         "latest_result_date": "2026-12-17T16:00:00.000Z"
       }
     },
@@ -1907,12 +2153,12 @@
       "kickoff": "2027-01-01T14:00:00.000Z",
       "home": "Neom SC",
       "away": "Al Ahli",
-      "generated_at": "2026-12-25T18:19:14.206Z",
+      "generated_at": "2026-12-25T18:33:27.983Z",
       "model": "recency_weighted_independent_poisson_goals_v1",
       "probabilities": {
-        "1": 0.533,
-        "2": 0.23300000000000004,
-        "X": 0.234
+        "1": 0.235,
+        "2": 0.5429999999999999,
+        "X": 0.222
       },
       "evidence": {
         "home_recent_matches": 10,
@@ -1924,6 +2170,9 @@
         ],
         "source_count": 2,
         "source_domain_count": 1,
+        "home_confirmed_archive_sample": 0,
+        "away_confirmed_archive_sample": 0,
+        "archive_research_generated_at": "2026-12-25T18:33:23.309Z",
         "latest_result_date": "2026-12-16T14:45:00.000Z"
       }
     },
@@ -1933,12 +2182,12 @@
       "kickoff": "2027-01-01T15:00:00.000Z",
       "home": "Birmingham City",
       "away": "Portsmouth",
-      "generated_at": "2026-12-25T18:19:14.206Z",
+      "generated_at": "2026-12-25T18:33:27.983Z",
       "model": "recency_weighted_independent_poisson_goals_v1",
       "probabilities": {
-        "1": 0.36,
-        "2": 0.371,
-        "X": 0.26899999999999996
+        "1": 0.397,
+        "2": 0.316,
+        "X": 0.287
       },
       "evidence": {
         "home_recent_matches": 10,
@@ -1950,6 +2199,9 @@
         ],
         "source_count": 2,
         "source_domain_count": 1,
+        "home_confirmed_archive_sample": 0,
+        "away_confirmed_archive_sample": 0,
+        "archive_research_generated_at": "2026-12-25T18:33:23.309Z",
         "latest_result_date": "2026-12-19T15:00:00.000Z"
       }
     },
@@ -1959,12 +2211,12 @@
       "kickoff": "2027-01-01T15:00:00.000Z",
       "home": "Bristol City",
       "away": "West Ham United",
-      "generated_at": "2026-12-25T18:19:14.206Z",
+      "generated_at": "2026-12-25T18:33:27.983Z",
       "model": "recency_weighted_independent_poisson_goals_v1",
       "probabilities": {
-        "1": 0.17300000000000001,
-        "2": 0.638,
-        "X": 0.18899999999999997
+        "1": 0.156,
+        "2": 0.633,
+        "X": 0.21100000000000002
       },
       "evidence": {
         "home_recent_matches": 10,
@@ -1976,6 +2228,9 @@
         ],
         "source_count": 2,
         "source_domain_count": 1,
+        "home_confirmed_archive_sample": 0,
+        "away_confirmed_archive_sample": 0,
+        "archive_research_generated_at": "2026-12-25T18:33:23.309Z",
         "latest_result_date": "2026-12-19T12:30:00.000Z"
       }
     },
@@ -1985,12 +2240,12 @@
       "kickoff": "2027-01-01T15:00:00.000Z",
       "home": "Derby County",
       "away": "Blackburn Rovers",
-      "generated_at": "2026-12-25T18:19:14.206Z",
+      "generated_at": "2026-12-25T18:33:27.983Z",
       "model": "recency_weighted_independent_poisson_goals_v1",
       "probabilities": {
-        "1": 0.551,
-        "2": 0.22699999999999998,
-        "X": 0.222
+        "1": 0.41800000000000004,
+        "2": 0.323,
+        "X": 0.259
       },
       "evidence": {
         "home_recent_matches": 10,
@@ -2002,6 +2257,9 @@
         ],
         "source_count": 2,
         "source_domain_count": 1,
+        "home_confirmed_archive_sample": 0,
+        "away_confirmed_archive_sample": 0,
+        "archive_research_generated_at": "2026-12-25T18:33:23.309Z",
         "latest_result_date": "2026-12-19T15:00:00.000Z"
       }
     },
@@ -2011,12 +2269,12 @@
       "kickoff": "2027-01-01T15:00:00.000Z",
       "home": "Middlesbrough",
       "away": "Preston North End",
-      "generated_at": "2026-12-25T18:19:14.206Z",
+      "generated_at": "2026-12-25T18:33:27.983Z",
       "model": "recency_weighted_independent_poisson_goals_v1",
       "probabilities": {
-        "1": 0.455,
-        "2": 0.264,
-        "X": 0.281
+        "1": 0.48100000000000004,
+        "2": 0.245,
+        "X": 0.27399999999999997
       },
       "evidence": {
         "home_recent_matches": 10,
@@ -2028,6 +2286,9 @@
         ],
         "source_count": 2,
         "source_domain_count": 1,
+        "home_confirmed_archive_sample": 0,
+        "away_confirmed_archive_sample": 0,
+        "archive_research_generated_at": "2026-12-25T18:33:23.309Z",
         "latest_result_date": "2026-12-19T15:00:00.000Z"
       }
     },
@@ -2037,12 +2298,12 @@
       "kickoff": "2027-01-01T15:00:00.000Z",
       "home": "Norwich City",
       "away": "Lincoln City",
-      "generated_at": "2026-12-25T18:19:14.206Z",
+      "generated_at": "2026-12-25T18:33:27.983Z",
       "model": "recency_weighted_independent_poisson_goals_v1",
       "probabilities": {
-        "1": 0.623,
-        "2": 0.174,
-        "X": 0.203
+        "1": 0.555,
+        "2": 0.223,
+        "X": 0.222
       },
       "evidence": {
         "home_recent_matches": 10,
@@ -2054,6 +2315,9 @@
         ],
         "source_count": 2,
         "source_domain_count": 1,
+        "home_confirmed_archive_sample": 0,
+        "away_confirmed_archive_sample": 0,
+        "archive_research_generated_at": "2026-12-25T18:33:23.309Z",
         "latest_result_date": "2026-12-19T15:00:00.000Z"
       }
     },
@@ -2063,12 +2327,12 @@
       "kickoff": "2027-01-01T15:00:00.000Z",
       "home": "Southampton",
       "away": "Cardiff City",
-      "generated_at": "2026-12-25T18:19:14.206Z",
+      "generated_at": "2026-12-25T18:33:27.983Z",
       "model": "recency_weighted_independent_poisson_goals_v1",
       "probabilities": {
-        "1": 0.593,
-        "2": 0.201,
-        "X": 0.20600000000000002
+        "1": 0.35600000000000004,
+        "2": 0.435,
+        "X": 0.209
       },
       "evidence": {
         "home_recent_matches": 10,
@@ -2080,6 +2344,9 @@
         ],
         "source_count": 2,
         "source_domain_count": 1,
+        "home_confirmed_archive_sample": 0,
+        "away_confirmed_archive_sample": 0,
+        "archive_research_generated_at": "2026-12-25T18:33:23.309Z",
         "latest_result_date": "2026-12-19T15:00:00.000Z"
       }
     },
@@ -2089,12 +2356,12 @@
       "kickoff": "2027-01-01T15:00:00.000Z",
       "home": "Swansea City",
       "away": "Charlton Athletic",
-      "generated_at": "2026-12-25T18:19:14.206Z",
+      "generated_at": "2026-12-25T18:33:27.983Z",
       "model": "recency_weighted_independent_poisson_goals_v1",
       "probabilities": {
-        "1": 0.6409999999999999,
-        "2": 0.142,
-        "X": 0.217
+        "1": 0.4254254254254254,
+        "2": 0.32232232232232233,
+        "X": 0.25225225225225223
       },
       "evidence": {
         "home_recent_matches": 10,
@@ -2106,6 +2373,9 @@
         ],
         "source_count": 2,
         "source_domain_count": 1,
+        "home_confirmed_archive_sample": 0,
+        "away_confirmed_archive_sample": 0,
+        "archive_research_generated_at": "2026-12-25T18:33:23.309Z",
         "latest_result_date": "2026-12-19T12:30:00.000Z"
       }
     },
@@ -2115,12 +2385,12 @@
       "kickoff": "2027-01-01T15:00:00.000Z",
       "home": "Watford",
       "away": "Queens Park Rangers",
-      "generated_at": "2026-12-25T18:19:14.206Z",
+      "generated_at": "2026-12-25T18:33:27.983Z",
       "model": "recency_weighted_independent_poisson_goals_v1",
       "probabilities": {
-        "1": 0.45299999999999996,
-        "2": 0.27,
-        "X": 0.27699999999999997
+        "1": 0.3546453546453547,
+        "2": 0.40059940059940063,
+        "X": 0.24475524475524477
       },
       "evidence": {
         "home_recent_matches": 10,
@@ -2132,6 +2402,9 @@
         ],
         "source_count": 2,
         "source_domain_count": 1,
+        "home_confirmed_archive_sample": 0,
+        "away_confirmed_archive_sample": 0,
+        "archive_research_generated_at": "2026-12-25T18:33:23.309Z",
         "latest_result_date": "2026-12-19T15:00:00.000Z"
       }
     },
@@ -2141,12 +2414,12 @@
       "kickoff": "2027-01-01T15:00:00.000Z",
       "home": "West Bromwich Albion",
       "away": "Stoke City",
-      "generated_at": "2026-12-25T18:19:14.206Z",
+      "generated_at": "2026-12-25T18:33:27.983Z",
       "model": "recency_weighted_independent_poisson_goals_v1",
       "probabilities": {
-        "1": 0.556,
-        "2": 0.201,
-        "X": 0.243
+        "1": 0.447,
+        "2": 0.278,
+        "X": 0.275
       },
       "evidence": {
         "home_recent_matches": 10,
@@ -2158,6 +2431,9 @@
         ],
         "source_count": 2,
         "source_domain_count": 1,
+        "home_confirmed_archive_sample": 0,
+        "away_confirmed_archive_sample": 0,
+        "archive_research_generated_at": "2026-12-25T18:33:23.309Z",
         "latest_result_date": "2026-12-19T15:00:00.000Z"
       }
     },
@@ -2167,12 +2443,12 @@
       "kickoff": "2027-01-01T15:00:00.000Z",
       "home": "Wrexham",
       "away": "Bolton Wanderers",
-      "generated_at": "2026-12-25T18:19:14.206Z",
+      "generated_at": "2026-12-25T18:33:27.983Z",
       "model": "recency_weighted_independent_poisson_goals_v1",
       "probabilities": {
-        "1": 0.495,
-        "2": 0.271,
-        "X": 0.23399999999999999
+        "1": 0.40399999999999997,
+        "2": 0.336,
+        "X": 0.26
       },
       "evidence": {
         "home_recent_matches": 10,
@@ -2184,6 +2460,9 @@
         ],
         "source_count": 2,
         "source_domain_count": 1,
+        "home_confirmed_archive_sample": 0,
+        "away_confirmed_archive_sample": 0,
+        "archive_research_generated_at": "2026-12-25T18:33:23.309Z",
         "latest_result_date": "2026-12-19T15:00:00.000Z"
       }
     },
@@ -2193,12 +2472,12 @@
       "kickoff": "2027-01-01T16:30:00.000Z",
       "home": "Al Nassr",
       "away": "Al Hilal",
-      "generated_at": "2026-12-25T18:19:14.206Z",
+      "generated_at": "2026-12-25T18:33:27.983Z",
       "model": "recency_weighted_independent_poisson_goals_v1",
       "probabilities": {
-        "1": 0.40259740259740256,
-        "2": 0.3826173826173826,
-        "X": 0.21478521478521478
+        "1": 0.36963036963036966,
+        "2": 0.4045954045954046,
+        "X": 0.2257742257742258
       },
       "evidence": {
         "home_recent_matches": 10,
@@ -2210,6 +2489,9 @@
         ],
         "source_count": 2,
         "source_domain_count": 1,
+        "home_confirmed_archive_sample": 0,
+        "away_confirmed_archive_sample": 0,
+        "archive_research_generated_at": "2026-12-25T18:33:23.309Z",
         "latest_result_date": "2026-12-21T14:45:00.000Z"
       }
     },
@@ -2219,12 +2501,12 @@
       "kickoff": "2027-01-01T17:30:00.000Z",
       "home": "Burnley",
       "away": "Sheffield United",
-      "generated_at": "2026-12-25T18:19:14.206Z",
+      "generated_at": "2026-12-25T18:33:27.983Z",
       "model": "recency_weighted_independent_poisson_goals_v1",
       "probabilities": {
-        "1": 0.395,
-        "2": 0.365,
-        "X": 0.24
+        "1": 0.26926926926926925,
+        "2": 0.49649649649649646,
+        "X": 0.2342342342342342
       },
       "evidence": {
         "home_recent_matches": 10,
@@ -2236,20 +2518,589 @@
         ],
         "source_count": 2,
         "source_domain_count": 1,
+        "home_confirmed_archive_sample": 0,
+        "away_confirmed_archive_sample": 0,
+        "archive_research_generated_at": "2026-12-25T18:33:23.309Z",
         "latest_result_date": "2026-12-19T15:00:00.000Z"
+      }
+    },
+    "openligadb-86692": {
+      "match_id": "openligadb-86692",
+      "competition": "Premier League 2026/2027",
+      "kickoff": "2026-12-26T15:00:00.000Z",
+      "home": "Everton FC",
+      "away": "Sunderland",
+      "generated_at": "2026-12-25T18:33:27.983Z",
+      "model": "recency_weighted_independent_poisson_goals_v1",
+      "probabilities": {
+        "1": 0.332,
+        "2": 0.425,
+        "X": 0.243
+      },
+      "evidence": {
+        "home_recent_matches": 10,
+        "away_recent_matches": 10,
+        "minimum_sample": 10,
+        "source_urls": [
+          "https://api.openligadb.de/getmatchdata/pl/2026",
+          "https://site.api.espn.com/apis/site/v2/sports/soccer/all/teams/366/schedule"
+        ],
+        "source_count": 2,
+        "source_domain_count": 2,
+        "home_confirmed_archive_sample": 0,
+        "away_confirmed_archive_sample": 0,
+        "archive_research_generated_at": "2026-12-25T18:33:23.309Z",
+        "latest_result_date": "2026-12-20T14:00:00.000Z"
+      }
+    },
+    "openligadb-86693": {
+      "match_id": "openligadb-86693",
+      "competition": "Premier League 2026/2027",
+      "kickoff": "2026-12-26T15:00:00.000Z",
+      "home": "Fulham FC",
+      "away": "Brighton & Hove Albion",
+      "generated_at": "2026-12-25T18:33:27.983Z",
+      "model": "recency_weighted_independent_poisson_goals_v1",
+      "probabilities": {
+        "1": 0.13313313313313313,
+        "2": 0.6436436436436436,
+        "X": 0.22322322322322322
+      },
+      "evidence": {
+        "home_recent_matches": 10,
+        "away_recent_matches": 10,
+        "minimum_sample": 10,
+        "source_urls": [
+          "https://api.openligadb.de/getmatchdata/pl/2026",
+          "https://site.api.espn.com/apis/site/v2/sports/soccer/all/teams/331/schedule"
+        ],
+        "source_count": 2,
+        "source_domain_count": 2,
+        "home_confirmed_archive_sample": 0,
+        "away_confirmed_archive_sample": 0,
+        "archive_research_generated_at": "2026-12-25T18:33:23.309Z",
+        "latest_result_date": "2026-12-20T14:00:00.000Z"
+      }
+    },
+    "openligadb-86695": {
+      "match_id": "openligadb-86695",
+      "competition": "Premier League 2026/2027",
+      "kickoff": "2026-12-26T15:00:00.000Z",
+      "home": "Ipswich Town",
+      "away": "Brentford F.C.",
+      "generated_at": "2026-12-25T18:33:27.983Z",
+      "model": "recency_weighted_independent_poisson_goals_v1",
+      "probabilities": {
+        "1": 0.11888111888111888,
+        "2": 0.7032967032967032,
+        "X": 0.17782217782217782
+      },
+      "evidence": {
+        "home_recent_matches": 10,
+        "away_recent_matches": 10,
+        "minimum_sample": 10,
+        "source_urls": [
+          "https://site.api.espn.com/apis/site/v2/sports/soccer/all/teams/373/schedule",
+          "https://api.openligadb.de/getmatchdata/pl/2026"
+        ],
+        "source_count": 2,
+        "source_domain_count": 2,
+        "home_confirmed_archive_sample": 0,
+        "away_confirmed_archive_sample": 0,
+        "archive_research_generated_at": "2026-12-25T18:33:23.309Z",
+        "latest_result_date": "2026-12-20T14:00:00.000Z"
+      }
+    },
+    "openligadb-86698": {
+      "match_id": "openligadb-86698",
+      "competition": "Premier League 2026/2027",
+      "kickoff": "2026-12-26T15:00:00.000Z",
+      "home": "Tottenham Hotspur FC",
+      "away": "AFC Bournemouth",
+      "generated_at": "2026-12-25T18:33:27.983Z",
+      "model": "recency_weighted_independent_poisson_goals_v1",
+      "probabilities": {
+        "1": 0.525,
+        "2": 0.244,
+        "X": 0.231
+      },
+      "evidence": {
+        "home_recent_matches": 10,
+        "away_recent_matches": 10,
+        "minimum_sample": 10,
+        "source_urls": [
+          "https://api.openligadb.de/getmatchdata/pl/2026",
+          "https://site.api.espn.com/apis/site/v2/sports/soccer/all/teams/452/schedule",
+          "https://site.api.espn.com/apis/site/v2/sports/soccer/all/teams/349/schedule",
+          "https://api.openligadb.de/getmatchdata/uel2026/2026"
+        ],
+        "source_count": 4,
+        "source_domain_count": 2,
+        "home_confirmed_archive_sample": 0,
+        "away_confirmed_archive_sample": 0,
+        "archive_research_generated_at": "2026-12-25T18:33:23.309Z",
+        "latest_result_date": "2026-12-19T17:30:00.000Z"
+      }
+    },
+    "openligadb-86694": {
+      "match_id": "openligadb-86694",
+      "competition": "Premier League 2026/2027",
+      "kickoff": "2026-12-26T17:30:00.000Z",
+      "home": "Hull City",
+      "away": "FC Liverpool",
+      "generated_at": "2026-12-25T18:33:27.983Z",
+      "model": "recency_weighted_independent_poisson_goals_v1",
+      "probabilities": {
+        "1": 0.552,
+        "2": 0.20600000000000002,
+        "X": 0.242
+      },
+      "evidence": {
+        "home_recent_matches": 10,
+        "away_recent_matches": 10,
+        "minimum_sample": 10,
+        "source_urls": [
+          "https://site.api.espn.com/apis/site/v2/sports/soccer/all/teams/306/schedule",
+          "https://api.openligadb.de/getmatchdata/pl/2026",
+          "https://site.api.espn.com/apis/site/v2/sports/soccer/all/teams/370/schedule",
+          "https://api.openligadb.de/getmatchdata/ucl/2026"
+        ],
+        "source_count": 4,
+        "source_domain_count": 2,
+        "home_confirmed_archive_sample": 0,
+        "away_confirmed_archive_sample": 0,
+        "archive_research_generated_at": "2026-12-25T18:33:23.309Z",
+        "latest_result_date": "2026-12-19T17:30:00.000Z"
+      }
+    },
+    "espn-401878898": {
+      "match_id": "espn-401878898",
+      "competition": "Belgian Pro League",
+      "kickoff": "2026-12-26T19:45:00.000Z",
+      "home": "Standard Liege",
+      "away": "Union St.-Gilloise",
+      "generated_at": "2026-12-25T18:33:27.983Z",
+      "model": "recency_weighted_independent_poisson_goals_v1",
+      "probabilities": {
+        "1": 0.22822822822822822,
+        "2": 0.5575575575575575,
+        "X": 0.2142142142142142
+      },
+      "evidence": {
+        "home_recent_matches": 10,
+        "away_recent_matches": 10,
+        "minimum_sample": 10,
+        "source_urls": [
+          "https://site.api.espn.com/apis/site/v2/sports/soccer/all/teams/559/schedule",
+          "https://site.api.espn.com/apis/site/v2/sports/soccer/all/teams/5807/schedule"
+        ],
+        "source_count": 2,
+        "source_domain_count": 1,
+        "home_confirmed_archive_sample": 0,
+        "away_confirmed_archive_sample": 0,
+        "archive_research_generated_at": "2026-12-25T18:33:23.309Z",
+        "latest_result_date": "2026-12-20T17:30:00.000Z"
+      }
+    },
+    "openligadb-86697": {
+      "match_id": "openligadb-86697",
+      "competition": "Premier League 2026/2027",
+      "kickoff": "2026-12-26T20:00:00.000Z",
+      "home": "Newcastle United FC",
+      "away": "Manchester City",
+      "generated_at": "2026-12-25T18:33:27.983Z",
+      "model": "recency_weighted_independent_poisson_goals_v1",
+      "probabilities": {
+        "1": 0.395,
+        "2": 0.369,
+        "X": 0.23600000000000002
+      },
+      "evidence": {
+        "home_recent_matches": 10,
+        "away_recent_matches": 10,
+        "minimum_sample": 10,
+        "source_urls": [
+          "https://api.openligadb.de/getmatchdata/pl/2026",
+          "https://site.api.espn.com/apis/site/v2/sports/soccer/all/teams/382/schedule",
+          "https://api.openligadb.de/getmatchdata/ucl/2026"
+        ],
+        "source_count": 3,
+        "source_domain_count": 2,
+        "home_confirmed_archive_sample": 0,
+        "away_confirmed_archive_sample": 0,
+        "archive_research_generated_at": "2026-12-25T18:33:23.309Z",
+        "latest_result_date": "2026-12-19T15:00:00.000Z"
+      }
+    },
+    "openligadb-86690": {
+      "match_id": "openligadb-86690",
+      "competition": "Premier League 2026/2027",
+      "kickoff": "2026-12-27T14:00:00.000Z",
+      "home": "Coventry City",
+      "away": "Chelsea FC",
+      "generated_at": "2026-12-25T18:33:27.983Z",
+      "model": "recency_weighted_independent_poisson_goals_v1",
+      "probabilities": {
+        "1": 0.17582417582417584,
+        "2": 0.6343656343656344,
+        "X": 0.18981018981018982
+      },
+      "evidence": {
+        "home_recent_matches": 10,
+        "away_recent_matches": 10,
+        "minimum_sample": 10,
+        "source_urls": [
+          "https://site.api.espn.com/apis/site/v2/sports/soccer/all/teams/388/schedule",
+          "https://api.openligadb.de/getmatchdata/pl/2026",
+          "https://site.api.espn.com/apis/site/v2/sports/soccer/all/teams/364/schedule"
+        ],
+        "source_count": 3,
+        "source_domain_count": 2,
+        "home_confirmed_archive_sample": 0,
+        "away_confirmed_archive_sample": 0,
+        "archive_research_generated_at": "2026-12-25T18:33:23.309Z",
+        "latest_result_date": "2026-12-19T17:30:00.000Z"
+      }
+    },
+    "openligadb-86696": {
+      "match_id": "openligadb-86696",
+      "competition": "Premier League 2026/2027",
+      "kickoff": "2026-12-27T16:30:00.000Z",
+      "home": "Manchester United FC",
+      "away": "Nottingham Forest",
+      "generated_at": "2026-12-25T18:33:27.983Z",
+      "model": "recency_weighted_independent_poisson_goals_v1",
+      "probabilities": {
+        "1": 0.26899999999999996,
+        "2": 0.513,
+        "X": 0.218
+      },
+      "evidence": {
+        "home_recent_matches": 10,
+        "away_recent_matches": 10,
+        "minimum_sample": 10,
+        "source_urls": [
+          "https://api.openligadb.de/getmatchdata/pl/2026",
+          "https://api.openligadb.de/getmatchdata/ucl/2026",
+          "https://site.api.espn.com/apis/site/v2/sports/soccer/all/teams/393/schedule"
+        ],
+        "source_count": 3,
+        "source_domain_count": 2,
+        "home_confirmed_archive_sample": 0,
+        "away_confirmed_archive_sample": 0,
+        "archive_research_generated_at": "2026-12-25T18:33:23.309Z",
+        "latest_result_date": "2026-12-20T16:30:00.000Z"
+      }
+    },
+    "openligadb-86691": {
+      "match_id": "openligadb-86691",
+      "competition": "Premier League 2026/2027",
+      "kickoff": "2026-12-27T19:00:00.000Z",
+      "home": "Crystal Palace FC",
+      "away": "FC Arsenal",
+      "generated_at": "2026-12-25T18:33:27.983Z",
+      "model": "recency_weighted_independent_poisson_goals_v1",
+      "probabilities": {
+        "1": 0.336,
+        "2": 0.455,
+        "X": 0.209
+      },
+      "evidence": {
+        "home_recent_matches": 10,
+        "away_recent_matches": 10,
+        "minimum_sample": 10,
+        "source_urls": [
+          "https://api.openligadb.de/getmatchdata/pl/2026",
+          "https://api.openligadb.de/getmatchdata/uel2026/2026",
+          "https://api.openligadb.de/getmatchdata/ucl/2026"
+        ],
+        "source_count": 3,
+        "source_domain_count": 1,
+        "home_confirmed_archive_sample": 0,
+        "away_confirmed_archive_sample": 0,
+        "archive_research_generated_at": "2026-12-25T18:33:23.309Z",
+        "latest_result_date": "2026-12-20T16:30:00.000Z"
+      }
+    },
+    "openligadb-86708": {
+      "match_id": "openligadb-86708",
+      "competition": "Premier League 2026/2027",
+      "kickoff": "2026-12-29T19:30:00.000Z",
+      "home": "Tottenham Hotspur FC",
+      "away": "Brighton & Hove Albion",
+      "generated_at": "2026-12-25T18:33:27.983Z",
+      "model": "recency_weighted_independent_poisson_goals_v1",
+      "probabilities": {
+        "1": 0.19899999999999998,
+        "2": 0.55,
+        "X": 0.251
+      },
+      "evidence": {
+        "home_recent_matches": 10,
+        "away_recent_matches": 10,
+        "minimum_sample": 10,
+        "source_urls": [
+          "https://api.openligadb.de/getmatchdata/pl/2026",
+          "https://site.api.espn.com/apis/site/v2/sports/soccer/all/teams/452/schedule",
+          "https://site.api.espn.com/apis/site/v2/sports/soccer/all/teams/331/schedule"
+        ],
+        "source_count": 3,
+        "source_domain_count": 2,
+        "home_confirmed_archive_sample": 0,
+        "away_confirmed_archive_sample": 0,
+        "archive_research_generated_at": "2026-12-25T18:33:23.309Z",
+        "latest_result_date": "2026-12-20T14:00:00.000Z"
+      }
+    },
+    "openligadb-86702": {
+      "match_id": "openligadb-86702",
+      "competition": "Premier League 2026/2027",
+      "kickoff": "2026-12-29T20:15:00.000Z",
+      "home": "Everton FC",
+      "away": "Manchester City",
+      "generated_at": "2026-12-25T18:33:27.983Z",
+      "model": "recency_weighted_independent_poisson_goals_v1",
+      "probabilities": {
+        "1": 0.22377622377622378,
+        "2": 0.5664335664335665,
+        "X": 0.2097902097902098
+      },
+      "evidence": {
+        "home_recent_matches": 10,
+        "away_recent_matches": 10,
+        "minimum_sample": 10,
+        "source_urls": [
+          "https://api.openligadb.de/getmatchdata/pl/2026",
+          "https://site.api.espn.com/apis/site/v2/sports/soccer/all/teams/382/schedule",
+          "https://api.openligadb.de/getmatchdata/ucl/2026"
+        ],
+        "source_count": 3,
+        "source_domain_count": 2,
+        "home_confirmed_archive_sample": 0,
+        "away_confirmed_archive_sample": 0,
+        "archive_research_generated_at": "2026-12-25T18:33:23.309Z",
+        "latest_result_date": "2026-12-20T14:00:00.000Z"
+      }
+    },
+    "openligadb-86700": {
+      "match_id": "openligadb-86700",
+      "competition": "Premier League 2026/2027",
+      "kickoff": "2026-12-30T19:30:00.000Z",
+      "home": "Coventry City",
+      "away": "Brentford F.C.",
+      "generated_at": "2026-12-25T18:33:27.983Z",
+      "model": "recency_weighted_independent_poisson_goals_v1",
+      "probabilities": {
+        "1": 0.16383616383616384,
+        "2": 0.6403596403596403,
+        "X": 0.19580419580419584
+      },
+      "evidence": {
+        "home_recent_matches": 10,
+        "away_recent_matches": 10,
+        "minimum_sample": 10,
+        "source_urls": [
+          "https://site.api.espn.com/apis/site/v2/sports/soccer/all/teams/388/schedule",
+          "https://api.openligadb.de/getmatchdata/pl/2026"
+        ],
+        "source_count": 2,
+        "source_domain_count": 2,
+        "home_confirmed_archive_sample": 0,
+        "away_confirmed_archive_sample": 0,
+        "archive_research_generated_at": "2026-12-25T18:33:23.309Z",
+        "latest_result_date": "2026-12-19T15:00:00.000Z"
+      }
+    },
+    "openligadb-86701": {
+      "match_id": "openligadb-86701",
+      "competition": "Premier League 2026/2027",
+      "kickoff": "2026-12-30T19:30:00.000Z",
+      "home": "Crystal Palace FC",
+      "away": "AFC Bournemouth",
+      "generated_at": "2026-12-25T18:33:27.983Z",
+      "model": "recency_weighted_independent_poisson_goals_v1",
+      "probabilities": {
+        "1": 0.5115115115115115,
+        "2": 0.28228228228228225,
+        "X": 0.20620620620620622
+      },
+      "evidence": {
+        "home_recent_matches": 10,
+        "away_recent_matches": 10,
+        "minimum_sample": 10,
+        "source_urls": [
+          "https://api.openligadb.de/getmatchdata/pl/2026",
+          "https://api.openligadb.de/getmatchdata/uel2026/2026",
+          "https://site.api.espn.com/apis/site/v2/sports/soccer/all/teams/349/schedule"
+        ],
+        "source_count": 3,
+        "source_domain_count": 2,
+        "home_confirmed_archive_sample": 0,
+        "away_confirmed_archive_sample": 0,
+        "archive_research_generated_at": "2026-12-25T18:33:23.309Z",
+        "latest_result_date": "2026-12-20T14:00:00.000Z"
+      }
+    },
+    "openligadb-86703": {
+      "match_id": "openligadb-86703",
+      "competition": "Premier League 2026/2027",
+      "kickoff": "2026-12-30T19:30:00.000Z",
+      "home": "Fulham FC",
+      "away": "FC Arsenal",
+      "generated_at": "2026-12-25T18:33:27.983Z",
+      "model": "recency_weighted_independent_poisson_goals_v1",
+      "probabilities": {
+        "1": 0.254,
+        "2": 0.519,
+        "X": 0.22699999999999998
+      },
+      "evidence": {
+        "home_recent_matches": 10,
+        "away_recent_matches": 10,
+        "minimum_sample": 10,
+        "source_urls": [
+          "https://api.openligadb.de/getmatchdata/pl/2026",
+          "https://api.openligadb.de/getmatchdata/ucl/2026"
+        ],
+        "source_count": 2,
+        "source_domain_count": 1,
+        "home_confirmed_archive_sample": 0,
+        "away_confirmed_archive_sample": 0,
+        "archive_research_generated_at": "2026-12-25T18:33:23.309Z",
+        "latest_result_date": "2026-12-20T16:30:00.000Z"
+      }
+    },
+    "openligadb-86706": {
+      "match_id": "openligadb-86706",
+      "competition": "Premier League 2026/2027",
+      "kickoff": "2026-12-30T19:30:00.000Z",
+      "home": "Manchester United FC",
+      "away": "Sunderland",
+      "generated_at": "2026-12-25T18:33:27.983Z",
+      "model": "recency_weighted_independent_poisson_goals_v1",
+      "probabilities": {
+        "1": 0.348,
+        "2": 0.429,
+        "X": 0.223
+      },
+      "evidence": {
+        "home_recent_matches": 10,
+        "away_recent_matches": 10,
+        "minimum_sample": 10,
+        "source_urls": [
+          "https://api.openligadb.de/getmatchdata/pl/2026",
+          "https://api.openligadb.de/getmatchdata/ucl/2026",
+          "https://site.api.espn.com/apis/site/v2/sports/soccer/all/teams/366/schedule"
+        ],
+        "source_count": 3,
+        "source_domain_count": 2,
+        "home_confirmed_archive_sample": 0,
+        "away_confirmed_archive_sample": 0,
+        "archive_research_generated_at": "2026-12-25T18:33:23.309Z",
+        "latest_result_date": "2026-12-20T16:30:00.000Z"
+      }
+    },
+    "openligadb-86707": {
+      "match_id": "openligadb-86707",
+      "competition": "Premier League 2026/2027",
+      "kickoff": "2026-12-30T19:30:00.000Z",
+      "home": "Newcastle United FC",
+      "away": "Nottingham Forest",
+      "generated_at": "2026-12-25T18:33:27.983Z",
+      "model": "recency_weighted_independent_poisson_goals_v1",
+      "probabilities": {
+        "1": 0.441,
+        "2": 0.303,
+        "X": 0.256
+      },
+      "evidence": {
+        "home_recent_matches": 10,
+        "away_recent_matches": 10,
+        "minimum_sample": 10,
+        "source_urls": [
+          "https://api.openligadb.de/getmatchdata/pl/2026",
+          "https://site.api.espn.com/apis/site/v2/sports/soccer/all/teams/393/schedule"
+        ],
+        "source_count": 2,
+        "source_domain_count": 2,
+        "home_confirmed_archive_sample": 0,
+        "away_confirmed_archive_sample": 0,
+        "archive_research_generated_at": "2026-12-25T18:33:23.309Z",
+        "latest_result_date": "2026-12-20T14:00:00.000Z"
+      }
+    },
+    "openligadb-86699": {
+      "match_id": "openligadb-86699",
+      "competition": "Premier League 2026/2027",
+      "kickoff": "2026-12-30T20:15:00.000Z",
+      "home": "Aston Villa",
+      "away": "FC Liverpool",
+      "generated_at": "2026-12-25T18:33:27.983Z",
+      "model": "recency_weighted_independent_poisson_goals_v1",
+      "probabilities": {
+        "1": 0.703,
+        "2": 0.124,
+        "X": 0.17300000000000001
+      },
+      "evidence": {
+        "home_recent_matches": 10,
+        "away_recent_matches": 10,
+        "minimum_sample": 10,
+        "source_urls": [
+          "https://site.api.espn.com/apis/site/v2/sports/soccer/all/teams/362/schedule",
+          "https://api.openligadb.de/getmatchdata/pl/2026",
+          "https://api.openligadb.de/getmatchdata/ucl/2026",
+          "https://site.api.espn.com/apis/site/v2/sports/soccer/all/teams/370/schedule"
+        ],
+        "source_count": 4,
+        "source_domain_count": 2,
+        "home_confirmed_archive_sample": 0,
+        "away_confirmed_archive_sample": 0,
+        "archive_research_generated_at": "2026-12-25T18:33:23.309Z",
+        "latest_result_date": "2026-12-21T20:00:00.000Z"
+      }
+    },
+    "openligadb-86705": {
+      "match_id": "openligadb-86705",
+      "competition": "Premier League 2026/2027",
+      "kickoff": "2026-12-30T20:15:00.000Z",
+      "home": "Ipswich Town",
+      "away": "Chelsea FC",
+      "generated_at": "2026-12-25T18:33:27.983Z",
+      "model": "recency_weighted_independent_poisson_goals_v1",
+      "probabilities": {
+        "1": 0.131,
+        "2": 0.695,
+        "X": 0.174
+      },
+      "evidence": {
+        "home_recent_matches": 10,
+        "away_recent_matches": 10,
+        "minimum_sample": 10,
+        "source_urls": [
+          "https://site.api.espn.com/apis/site/v2/sports/soccer/all/teams/373/schedule",
+          "https://api.openligadb.de/getmatchdata/pl/2026",
+          "https://site.api.espn.com/apis/site/v2/sports/soccer/all/teams/364/schedule"
+        ],
+        "source_count": 3,
+        "source_domain_count": 2,
+        "home_confirmed_archive_sample": 0,
+        "away_confirmed_archive_sample": 0,
+        "archive_research_generated_at": "2026-12-25T18:33:23.309Z",
+        "latest_result_date": "2026-12-20T14:00:00.000Z"
       }
     }
   },
   "settled": [],
   "summary": {
     "settled_predictions": 0,
-    "pending_predictions": 86,
+    "pending_predictions": 105,
     "accuracy_percent": null,
     "mean_brier_score_1x2": null,
     "mean_log_loss": null,
-    "last_reconciliation_at": "2026-12-25T18:19:14.283Z",
+    "last_reconciliation_at": "2026-12-25T18:33:28.060Z",
     "newly_settled_this_run": 0,
-    "forecasts_stored_or_updated_this_run": 86,
+    "forecasts_stored_or_updated_this_run": 105,
     "policy": "Évaluation uniquement sur les scores finaux archivés avec statut finished et source vérifiable. Aucun ajustement automatique du modèle."
   }
 }
