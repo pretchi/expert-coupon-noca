@@ -112,6 +112,7 @@ for (const profile of Object.values(archiveResearch.teams || {})) {
   for (const competition of (profile.competitions || [])) if (!team.competitions.includes(competition)) team.competitions.push(competition);
   team.archive_profile = {
     archive_matches: Number(profile.archive_matches || 0),
+    confirmed_results: Number(profile.confirmed_results || 0),
     wins: Number(profile.wins || 0), draws: Number(profile.draws || 0), losses: Number(profile.losses || 0),
     score_for: Number(profile.score_for ?? profile.goals_for ?? 0), score_against: Number(profile.score_against ?? profile.goals_against ?? 0),
     goals_for: profile.goals_for ?? null, goals_against: profile.goals_against ?? null,
@@ -156,7 +157,7 @@ database.archive_research = {
   agent_id: archiveResearch.agent_id || "archive-research-agent",
   execution_mode: archiveResearch.execution_mode || "not_available",
   coverage: archiveResearch.coverage || {},
-  sports: archiveResearch.sports || {},
+  sports: archiveResearch.sport_counts || archiveResearch.sports || {},
   source_counts: archiveResearch.source_counts || {},
   policy: archiveResearch.policy || []
 };
@@ -210,7 +211,7 @@ database.stats = {
   historical_results: Object.keys(database.results).length,
   source_domains: Object.keys(database.sources).length,
   matches_processed_this_run: matches.length,
-  verified_archived_results: Number(archiveResearch.coverage?.verified_finished || 0),
+  verified_archived_results: Number(archiveResearch.coverage?.confirmed_score_records || 0),
   external_national_team_results: (externalSports.team_results || []).length,
   external_cricket_matches: (externalSports.cricket_match_summaries || []).length,
   archived_teams_profiled: Object.keys(archiveResearch.teams || {}).length
