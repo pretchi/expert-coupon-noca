@@ -4,6 +4,7 @@ on:
   push:
     branches: [main]
     paths:
+      - "scripts/audit-api-football.mjs"
       - "scripts/simulate-matches.mjs"
       - "scripts/track-prediction-outcomes.mjs"
       - "scripts/coordinate-agents.mjs"
