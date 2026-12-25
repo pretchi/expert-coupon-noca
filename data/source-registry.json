@@ -54,6 +54,27 @@
       "publication_review": "Respect free-tier limits, attribution and current provider terms; requests are deliberately spaced to avoid rate limiting."
     },
     {
+      "id": "sportscore-match-details",
+      "name": "SportScore",
+      "domain": "sportscore.com",
+      "role": [
+        "recent_results",
+        "team_form",
+        "head_to_head"
+      ],
+      "sports": [
+        "football",
+        "basketball",
+        "cricket",
+        "tennis"
+      ],
+      "mode": "not_used",
+      "status": "disabled",
+      "schedule": "none",
+      "api_key_required": false,
+      "publication_review": "Removed from the public site and data pipeline. Do not reactivate without a fresh terms-of-use and legal review for the intended jurisdiction."
+    },
+    {
       "id": "mediafootdz-fixtures",
       "name": "MediaFootDZ",
       "domain": "mediafootdz.dz",
@@ -531,9 +552,9 @@
         "URL copiée d'une fiche existante; ne constitue pas une validation indépendante."
       ],
       "first_seen": "2026-12-24T14:02:26.084Z",
-      "last_seen": "2026-12-25T16:16:31.317Z",
+      "last_seen": "2026-12-25T16:51:03.593Z",
       "last_verified": "2026-12-24T21:20:20.213Z",
-      "discovery_count": 1598,
+      "discovery_count": 1623,
       "status": "active",
       "registration_note": "Source déjà répertoriée ; points d'accès et usages observés mis à jour automatiquement."
     },
@@ -563,9 +584,9 @@
         "Documentation: https://docs.livetennisapi.com/live-scores.html. Source alternative cataloguée durablement. Seul GET /fixtures du niveau gratuit est autorisé; aucune donnée de cote ou de prédiction n'est utilisée."
       ],
       "first_seen": "2026-12-24T15:50:45.677Z",
-      "last_seen": "2026-12-25T16:16:31.317Z",
+      "last_seen": "2026-12-25T16:51:03.593Z",
       "last_verified": null,
-      "discovery_count": 28,
+      "discovery_count": 29,
       "status": "discovered_pending_review",
       "registration_note": "Source découverte automatiquement ; vérifier la couverture, les limites, les conditions et les droits de réutilisation avant activation."
     },
@@ -747,9 +768,9 @@
         "URL copiée d'une fiche existante; ne constitue pas une validation indépendante."
       ],
       "first_seen": "2026-12-24T17:26:04.375Z",
-      "last_seen": "2026-12-25T16:16:31.317Z",
-      "last_verified": "2026-12-25T16:14:10.531Z",
-      "discovery_count": 132478,
+      "last_seen": "2026-12-25T16:51:03.593Z",
+      "last_verified": "2026-12-25T16:50:16.671Z",
+      "discovery_count": 144319,
       "status": "active",
       "registration_note": "Source déjà répertoriée ; points d'accès et usages observés mis à jour automatiquement."
     },
@@ -925,9 +946,9 @@
         "espn-401875776"
       ],
       "first_seen": "2026-12-24T04:27:23.851Z",
-      "last_seen": "2026-12-25T16:16:31.317Z",
-      "last_verified": "2026-12-25T16:14:09.326Z",
-      "discovery_count": 426386,
+      "last_seen": "2026-12-25T16:51:03.593Z",
+      "last_verified": "2026-12-25T16:50:57.130Z",
+      "discovery_count": 435786,
       "status": "active",
       "registration_note": "Source déjà répertoriée ; points d'accès et usages observés mis à jour automatiquement.",
       "discovered_by": [
@@ -1008,9 +1029,9 @@
         "URL copiée d'une fiche existante; ne constitue pas une validation indépendante."
       ],
       "first_seen": "2026-12-24T13:51:27.882Z",
-      "last_seen": "2026-12-25T16:16:31.317Z",
-      "last_verified": "2026-12-25T16:14:09.528Z",
-      "discovery_count": 2343,
+      "last_seen": "2026-12-25T16:51:03.593Z",
+      "last_verified": "2026-12-25T16:50:57.231Z",
+      "discovery_count": 2384,
       "status": "discovered_pending_review",
       "registration_note": "Source découverte automatiquement ; vérifier la couverture, les limites, les conditions et les droits de réutilisation avant activation."
     },
@@ -1050,9 +1071,9 @@
         "URL copiée d'une fiche existante; ne constitue pas une validation indépendante."
       ],
       "first_seen": "2026-12-24T14:02:26.084Z",
-      "last_seen": "2026-12-25T16:16:31.317Z",
+      "last_seen": "2026-12-25T16:51:03.593Z",
       "last_verified": "2026-12-24T21:20:20.213Z",
-      "discovery_count": 1762,
+      "discovery_count": 1791,
       "status": "active",
       "registration_note": "Source déjà répertoriée ; points d'accès et usages observés mis à jour automatiquement."
     },
@@ -1294,9 +1315,9 @@
         "espn-basketball-401905605"
       ],
       "first_seen": "2026-12-24T04:27:23.851Z",
-      "last_seen": "2026-12-25T16:16:31.317Z",
-      "last_verified": "2026-12-25T16:16:15.025Z",
-      "discovery_count": 127057,
+      "last_seen": "2026-12-25T16:51:03.593Z",
+      "last_verified": "2026-12-25T16:50:53.987Z",
+      "discovery_count": 129709,
       "status": "discovered_pending_review",
       "registration_note": "Source découverte automatiquement ; vérifier la couverture, les limites, les conditions et les droits de réutilisation avant activation.",
       "discovered_by": [],
@@ -1357,9 +1378,9 @@
         "espn-401884691"
       ],
       "first_seen": "2026-12-24T04:27:23.851Z",
-      "last_seen": "2026-12-25T16:16:31.317Z",
-      "last_verified": "2026-12-25T16:13:30.264Z",
-      "discovery_count": 4820,
+      "last_seen": "2026-12-25T16:51:03.593Z",
+      "last_verified": "2026-12-25T16:50:18.283Z",
+      "discovery_count": 4897,
       "status": "active",
       "registration_note": "Source déjà répertoriée ; points d'accès et usages observés mis à jour automatiquement.",
       "discovered_by": [
@@ -1370,71 +1391,12 @@
       ]
     }
   ],
-  "updated_at": "2026-12-25T16:51:03.833Z",
+  "updated_at": "2026-12-25T16:51:03.593Z",
   "discovery_summary": {
     "domains_catalogued": 8,
     "newly_discovered_pending_review": 3,
     "observed_this_run": 8,
     "source_observations_processed": 12000,
     "match_records_scanned": 2994
-  },
-  "retired_sources": [
-    {
-      "id": "sportscore-match-details",
-      "name": "SportScore",
-      "domain": "sportscore.com",
-      "role": [
-        "recent_results",
-        "team_form",
-        "head_to_head"
-      ],
-      "sports": [
-        "football",
-        "basketball",
-        "cricket",
-        "tennis"
-      ],
-      "mode": "not_used",
-      "status": "retired",
-      "schedule": "none",
-      "api_key_required": false,
-      "publication_review": "Removed from the public site and data pipeline. Do not reactivate without a fresh terms-of-use and legal review for the intended jurisdiction.",
-      "retired_at": "2026-12-25",
-      "retirement_reason": "Conditions publiques interdisant l'extraction automatisée, l'agrégation et la republication sans consentement exprès; aucune activation sans autorisation écrite."
-    },
-    {
-      "id": "api-tennis-free",
-      "name": "api.tennis",
-      "domain": "api.tennis",
-      "role": [
-        "tennis_fixtures",
-        "tennis_results",
-        "set_scores",
-        "official_rankings"
-      ],
-      "sports": [
-        "tennis"
-      ],
-      "status": "rejected",
-      "mode": "optional_monthly_quota",
-      "api": "https://api.tennis/v1/matches/upcoming",
-      "documentation": "https://api.tennis/docs.html",
-      "api_key_required": true,
-      "secret_name": "API_TENNIS_KEY",
-      "free_tier": {
-        "price": 0,
-        "requests_per_month": 250,
-        "requests_per_second": 1,
-        "commercial_use": false
-      },
-      "limitations": [
-        "Le calendrier gratuit ne couvre que 1 à 2 jours à venir.",
-        "Quota mensuel limité; appels regroupés et mis en cache.",
-        "Aucun appel avant configuration d'une clé gratuite et confirmation d'un usage non commercial."
-      ],
-      "admission": "Activer uniquement après ajout d'une clé gratuite, validation réelle du format de réponse et contrôle du quota. Ne jamais utiliser les estimations calculées par le fournisseur.",
-      "retired_at": "2026-12-25T16:51:03.829Z",
-      "retirement_reason": "Écartée : couverture jugée trop limitée pour apporter une valeur suffisante au site."
-    }
-  ]
+  }
 }
