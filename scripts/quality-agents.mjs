@@ -4,6 +4,8 @@ const matchesData = JSON.parse(await fs.readFile("data/matches.json","utf8"));
 const matches = Array.isArray(matchesData.matches) ? matchesData.matches : [];
 const registry = JSON.parse(await fs.readFile("data/source-registry.json","utf8"));
 const archive = JSON.parse(await fs.readFile("data/archive/index.json","utf8"));
+let archiveResearch={coverage:{},generated_at:null};
+try { archiveResearch=JSON.parse(await fs.readFile("data/archive-research.json","utf8")); } catch {}
 const observationsPath = "data/source-observations.json";
 let inbox = {schema_version:1,updated_at:null,observations:[]};
 try { inbox = JSON.parse(await fs.readFile(observationsPath,"utf8")); } catch {}
@@ -55,12 +57,13 @@ const report={generated_at:nowIso,execution_mode:"deterministic_lightweight_audi
  summary:{matches_reviewed:total,source_observations_added:added,source_observations_total:inbox.observations.length,
  anomalies_detected:anomalies.length,missing_sports:missing,top_source:top[0],
  top_source_share_percent:total?Math.round(top[1]/total*1000)/10:0,archive_total:Number(archive.total_archived||0),
- archive_generated_at:archive.generated_at||null},
+ archive_generated_at:archive.generated_at||null,archive_verified_results:Number(archiveResearch.coverage?.verified_finished||0)},
  agents:[
  {id:"source-provenance-agent",status:"completed",items_added:added},
  {id:"fixture-sanity-agent",status:"completed",anomalies:anomalies.length},
  {id:"coverage-agent",status:"completed",missing_sports:missing,top_source:top[0]},
- {id:"archive-watch-agent",status:archiveTime&&now.getTime()-archiveTime<36*3600000?"completed":"review_required",archive_total:Number(archive.total_archived||0),generated_at:archive.generated_at||null}],
+ {id:"archive-watch-agent",status:archiveTime&&now.getTime()-archiveTime<36*3600000?"completed":"review_required",archive_total:Number(archive.total_archived||0),generated_at:archive.generated_at||null},
+ {id:"archive-research-agent",status:archiveResearch.generated_at&&archiveResearch.coverage?.verified_finished!==undefined?"completed":"review_required",verified_finished:Number(archiveResearch.coverage?.verified_finished||0),rejected_unconfirmed:Number(archiveResearch.coverage?.rejected_unconfirmed||0),generated_at:archiveResearch.generated_at||null}],
  source_counts:sourceCounts,sport_counts:sportCounts,competition_counts:competitionCounts,anomalies};
 await fs.writeFile("data/agent-health.json",JSON.stringify(report,null,2)+"\n");
 console.log(`Lightweight agents: ${total} matches, ${anomalies.length} anomalies, ${added} provenance observations added.`);
