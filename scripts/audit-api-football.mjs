@@ -2,11 +2,10 @@ import fs from "node:fs/promises";
 
 const key = process.env.API_FOOTBALL_KEY;
 const outputPath = "data/api-football-audit.json";
-const date = new Date(Date.now() - 86400000).toISOString().slice(0, 10);
 const report = {
   provider: "API-Sports / API-Football",
   audited_at: new Date().toISOString(),
-  sample_date_utc: date,
+  dates_checked: [],
   status: "not_tested",
   requests_made: 0,
   quota_remaining: null,
@@ -32,58 +31,87 @@ if (!key) {
     report.quota_remaining = response.headers.get("x-ratelimit-requests-remaining") ?? report.quota_remaining;
     if (response.status === 429) {
       report.status = "quota_limited";
-      report.notes.push("HTTP 429 reçu. Aucun nouvel essai effectué.");
+      report.notes.push("HTTP 429 reçu. Arrêt immédiat, aucun nouvel essai.");
       return null;
     }
     const payload = await response.json().catch(() => ({}));
-    if (!response.ok || (Array.isArray(payload.errors) && payload.errors.length)) {
-      report.notes.push(`${endpoint}: HTTP ${response.status}; erreur fournisseur présente.`);
+    if (!response.ok || (payload.errors && Object.keys(payload.errors).length)) {
+      report.notes.push(`${endpoint}: réponse fournisseur en erreur (HTTP ${response.status}).`);
       return null;
     }
     return payload;
   };
 
+  const preferredCountries = new Set([
+    "algeria", "england", "spain", "germany", "italy", "france",
+    "portugal", "netherlands", "europe", "world"
+  ]);
+  const preferredLeagues = [
+    "champions league", "europa league", "conference league",
+    "premier league", "la liga", "bundesliga", "serie a", "ligue 1",
+    "algeria ligue 1", "ligue 1"
+  ];
+  const fixtureScore = item => {
+    const country = String(item.league?.country || "").toLowerCase();
+    const league = String(item.league?.name || "").toLowerCase();
+    if (!preferredCountries.has(country)) return 0;
+    const leagueIndex = preferredLeagues.findIndex(name => league.includes(name));
+    return 100 + (leagueIndex < 0 ? 0 : 30 - leagueIndex);
+  };
+
   try {
-    const fixturePayload = await request("fixtures", { date, timezone: "UTC" });
-    const fixtures = Array.isArray(fixturePayload?.response) ? fixturePayload.response : [];
-    report.fixtures_found = fixtures.length;
-    const finished = fixtures.filter(item => ["FT", "AET", "PEN"].includes(item.fixture?.status?.short));
-    const preferred = ["premier league", "la liga", "bundesliga", "serie a", "ligue 1",
-      "champions league", "europa league", "conference league", "eredivisie",
-      "primeira liga", "championship", "algeria ligue 1", "algerian ligue 1"];
-    const score = item => {
-      const league = String(item.league?.name || "").toLowerCase();
-      const country = String(item.league?.country || "").toLowerCase();
-      const exact = preferred.findIndex(name => league.includes(name));
-      if (exact >= 0) return 100 - exact;
-      if (["england", "spain", "germany", "italy", "france", "portugal", "netherlands"].includes(country)) return 50;
-      if (["international", "europe"].includes(country)) return 40;
-      return 0;
-    };
-    finished.sort((a, b) => score(b) - score(a));
-    const sample = finished[0];
-    if (!sample) {
+    const candidates = [];
+    for (let offset = 1; offset <= 3; offset++) {
+      const date = new Date(Date.now() - offset * 86400000).toISOString().slice(0, 10);
+      report.dates_checked.push(date);
+      const payload = await request("fixtures", { date, timezone: "UTC" });
+      if (report.status === "quota_limited") break;
+      const fixtures = Array.isArray(payload?.response) ? payload.response : [];
+      report.fixtures_found += fixtures.length;
+      for (const item of fixtures) {
+        if (["FT", "AET", "PEN"].includes(item.fixture?.status?.short)) {
+          candidates.push({ item, score: fixtureScore(item) });
+        }
+      }
+      if (candidates.some(candidate => candidate.score > 0)) break;
+    }
+
+    candidates.sort((a, b) => b.score - a.score);
+    const selected = candidates[0];
+    if (!selected) {
       if (report.status !== "quota_limited") report.status = "no_finished_fixture_sample";
-      report.notes.push("Aucun match terminé trouvé pour la date UTC testée; aucun appel statistiques supplémentaire.");
+      report.notes.push("Aucun match terminé exploitable trouvé sur les trois dates contrôlées.");
     } else if (report.status !== "quota_limited") {
+      const sample = selected.item;
       const fixtureId = sample.fixture?.id;
       report.sample_fixture = {
-        id: fixtureId, date: sample.fixture?.date ?? null,
-        league: sample.league?.name ?? null, country: sample.league?.country ?? null,
-        home: sample.teams?.home?.name ?? null, away: sample.teams?.away?.name ?? null,
+        id: fixtureId,
+        date: sample.fixture?.date ?? null,
+        league: sample.league?.name ?? null,
+        country: sample.league?.country ?? null,
+        home: sample.teams?.home?.name ?? null,
+        away: sample.teams?.away?.name ?? null,
         status: sample.fixture?.status?.short ?? null
       };
-      if (score(sample) === 0) report.notes.push("Échantillon de secours : aucune compétition prioritaire reconnue dans les matchs terminés de cette date.");
+      if (selected.score === 0) {
+        report.notes.push("Échantillon de secours hors pays prioritaires; ne pas généraliser sa couverture.");
+      }
       const stats = await request("fixtures/statistics", { fixture: fixtureId });
-      report.team_statistics = [...new Set((stats?.response ?? [])
-        .flatMap(team => (team.statistics ?? []).map(item => item.type).filter(Boolean)))];
+      if (report.status !== "quota_limited") {
+        report.team_statistics = [...new Set((stats?.response ?? [])
+          .flatMap(team => (team.statistics ?? []).map(item => item.type).filter(Boolean)))];
+      }
       if (report.status !== "quota_limited") {
         const players = await request("fixtures/players", { fixture: fixtureId });
         report.player_statistics = [...new Set((players?.response ?? [])
-          .flatMap(team => (team.players ?? []).flatMap(player => Object.keys(player.statistics?.[0] ?? {}))))];
-        if (report.status !== "quota_limited") {
-          report.status = report.team_statistics.length || report.player_statistics.length
-            ? "sample_received" : "endpoints_replied_without_statistics";
+          .flatMap(team => (team.players ?? [])
+            .flatMap(player => Object.keys(player.statistics?.[0] ?? {}))))];
+      }
+      if (report.status !== "quota_limited") {
+        report.status = report.team_statistics.length || report.player_statistics.length
+          ? "sample_received" : "endpoints_replied_without_statistics";
+        if (report.status === "endpoints_replied_without_statistics") {
+          report.notes.push("Les endpoints ont répondu, mais cet échantillon ne contient pas de statistiques.");
         }
       }
     }
@@ -96,8 +124,13 @@ if (!key) {
 await fs.mkdir("data", { recursive: true });
 await fs.writeFile(outputPath, JSON.stringify(report, null, 2) + "\n");
 console.log(JSON.stringify({
-  status: report.status, fixtures_found: report.fixtures_found, requests_made: report.requests_made,
-  quota_remaining: report.quota_remaining, sample_fixture: report.sample_fixture,
-  team_statistics: report.team_statistics, player_statistics: report.player_statistics,
+  status: report.status,
+  dates_checked: report.dates_checked,
+  fixtures_found: report.fixtures_found,
+  requests_made: report.requests_made,
+  quota_remaining: report.quota_remaining,
+  sample_fixture: report.sample_fixture,
+  team_statistics: report.team_statistics,
+  player_statistics: report.player_statistics,
   notes: report.notes
 }, null, 2));
