@@ -555,8 +555,14 @@ function showInstantDiagnostic(match){
  const output=$('instantResult');
  if(!match)return;
  const sim=simulationByMatch.get(String(match.id));
- if(match.sport!=='football'||!sim){
-  output.textContent='Diagnostic indisponible : le simulateur ne dispose pas de résultats vérifiés suffisants pour cette rencontre. Aucun pronostic ne sera inventé.';
+ if(match.sport!=='football'){
+  output.textContent='Le diagnostic instantané est actuellement disponible uniquement pour le football.';
+  return;
+ }
+ if(!sim){
+  const covered=simulationCoverage?.simulated;
+  const considered=simulationCoverage?.football_fixtures_considered;
+  output.textContent='Cette rencontre ne possède pas encore de simulation calculée. Le simulateur couvre actuellement '+(Number.isFinite(Number(covered))?covered:'un nombre limité de')+' rencontres sur '+(Number.isFinite(Number(considered))?considered:'les rencontres')+' examinées. Elle ne fait pas partie des matchs calculés. Aucun chiffre ni pronostic ne sera inventé.';
   return;
  }
  const outcomes=Array.isArray(sim.markets?.result_1x2)?sim.markets.result_1x2:[];
@@ -612,7 +618,7 @@ async function requestLocalAi(match){
  if(match.sport!=='football'||!simulation){
   state.textContent='Analyse IA non lancée.';
   output.textContent=match.sport==='football'
-   ?'Simulation statistique indisponible : résultats vérifiés insuffisants. Aucun pronostic ne sera inventé.'
+   ?'Analyse non lancée : aucune simulation calculée pour cette rencontre. Le moteur IA interprète uniquement les chiffres du simulateur ; il ne crée pas de statistiques manquantes.'
    :'Le moteur statistique de ce sport n’est pas encore disponible. Aucune conclusion IA sans données calculées et vérifiées.';
   return;
  }
@@ -808,8 +814,9 @@ async function refreshSimulationData(){
   if(!response.ok)throw Error('Simulation indisponible');
   const data=await response.json();
   simulationByMatch=new Map((Array.isArray(data.predictions)?data.predictions:[]).map(item=>[String(item.match_id),item]));
+  simulationCoverage=data.coverage||null;
   if(all.length)renderAnalysisShelf(filtered());
- }catch(error){simulationByMatch=new Map();}
+ }catch(error){simulationByMatch=new Map();simulationCoverage=null;}
 }
 const CACHE_KEY='expert-coupon-matches-cache-v1';
 async function load(){
