@@ -48,7 +48,7 @@ ul{margin:7px 0 0;padding-left:19px}li{margin:6px 0}.agentlist,.orderlist{displa
 <p class="footer">Expert Coupon · Fuseau des horaires sportifs : Africa/Algiers · Surveillance locale sans génération automatique. Les données publiques du tableau reflètent le dernier cycle publié.</p>
 </main>
 <script>
-const $=id=>document.getElementById(id),esc=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;',"'":"&#39;"}[c]));
+const $=id=>document.getElementById(id),esc=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const fmt=v=>{const d=new Date(v);return Number.isFinite(+d)?new Intl.DateTimeFormat("fr-FR",{dateStyle:"short",timeStyle:"short",timeZone:"Africa/Algiers"}).format(d):"—"};
 let endpoint="http://127.0.0.1:5000",lastMs=null;
 function tag(status){const map={completed:["Terminé","ok"],in_progress:["En cours","ok"],queued:["En attente","warn"],review_required:["À vérifier","warn"],operational:["Opérationnel","ok"],attention_required:["Attention","warn"]};return map[status]||[status||"Inconnu","warn"]}
