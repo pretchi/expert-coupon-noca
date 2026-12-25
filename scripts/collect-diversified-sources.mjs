@@ -76,27 +76,29 @@ async function collectSportingEvents(existingFixtures) {
   if (usableCache) for (const event of cache.events || []) {
     const sport = event._sport;
     if (!["football", "basketball"].includes(sport) || event.status !== "scheduled") continue;
-    const home = String(event.home_team || "").trim();
-    const away = String(event.away_team || "").trim();
-    const date = String(event.date_utc || "").slice(0, 10);
-    const time = String(event.time_utc || "").slice(0, 5);
-    if (!validTeam(home) || !validTeam(away) || !/^\d{4}-\d{2}-\d{2}$/.test(date) || !/^([01]\d|2[0-3]):[0-5]\d$/.test(time)) { rejected++; continue; }
+    const home = String(event.home_team || event.homeTeam || event.home || "").trim();
+    const away = String(event.away_team || event.awayTeam || event.away || "").trim();
+    const rawDate = String(event.date_utc || event.scheduled_at || event.datetime || event.date || "");
+    const date = rawDate.slice(0, 10);
+    const time = String(event.time_utc || event.kickoff_utc || rawDate.slice(11, 16) || "").slice(0, 5);
+    if (!validTeam(home) || !validTeam(away) || home.toLowerCase() === away.toLowerCase()
+      || !/^\d{4}-\d{2}-\d{2}$/.test(date) || !/^([01]\d|2[0-3]):[0-5]\d$/.test(time)) { rejected++; continue; }
     const kickoff = new Date(date + "T" + time + ":00Z");
-    if (!Number.isFinite(kickoff.getTime()) || kickoff <= now || kickoff.getTime() > now.getTime() + 45 * 24 * HOUR) { rejected++; continue; }
+    if (!Number.isFinite(kickoff.getTime()) || kickoff <= now || kickoff.getTime() > now.getTime() + 60 * 24 * HOUR) { rejected++; continue; }
     const sourceUrl = sport === "basketball" ? "https://sporting-events.org/data/nba/" : "https://sporting-events.org/data/";
     const eventUrl = String(event.url || "").startsWith("https://sporting-events.org/event/") ? event.url : sourceUrl;
-    const ext = `sporting-events:${sport}:${event.match ?? norm(home)+"-"+norm(away)}:${date}`;
+    const ext = `sporting-events:${sport}:${event.match ?? event.id ?? norm(home)+"-"+norm(away)}:${date}`;
     const existing = findExisting(sport, home, away, kickoff);
+    const country = String(event.country || event.country_name || "").trim();
+    const competition = String(event.competition || event.competition_name || event.league || event.league_name
+      || event.tournament || event.tournament_name || (sport === "basketball" ? "NBA" : country ? `Football - ${country}` : "Football (compétition non précisée)")).trim();
     const sourceRecord = {
       source: "Sporting Events", source_url: sourceUrl, verified_at: cache.generated_at || now.toISOString(),
       external_id: ext, event_url: eventUrl, license: "Free with attribution",
       role: "secondary_fixture_cross_check",
       independence: "unverified_upstream_lineage_do_not_count_as_independent_confirmation"
     };
-    if (sport === "football") {
-      // The general football feed does not identify the league reliably. It may
-      // corroborate an existing fixture, but it must not create generic "Football" cards.
-      if (!existing) { rejected++; continue; }
+    if (sport === "football" && existing) {
       existing.sources = [...new Set([...(existing.sources || (existing.source ? [existing.source] : [])), "Sporting Events"])];
       existing.source_urls = [...new Set([...(existing.source_urls || []), sourceUrl, eventUrl])];
       const records = [...(existing.source_records || []), sourceRecord];
@@ -115,14 +117,16 @@ async function collectSportingEvents(existingFixtures) {
       continue;
     }
     matches.push({
-      id: ext, sport: "basketball", home, away, date: kickoff.toISOString(), competition: "NBA",
-      status: "upcoming", venue: event.city || null, country: event.country || "United States",
+      id: ext, sport, home, away, date: kickoff.toISOString(), competition,
+      status: "upcoming", venue: event.venue || event.city || null, country: country || (sport === "basketball" ? "United States" : null),
       source: "Sporting Events", source_url: sourceUrl, source_urls: [sourceUrl, eventUrl],
       source_records: [sourceRecord], sporting_events_event_url: eventUrl,
       verified_at: cache.generated_at || now.toISOString(),
-      source_data_quality: { kickoff_precision: "minute", timezone: "UTC", status_from_provider: event.status, attribution_required: true }
+      source_data_quality: { kickoff_precision: "minute", timezone: "UTC", status_from_provider: event.status,
+        competition_from_provider: Boolean(event.competition || event.competition_name || event.league || event.league_name || event.tournament || event.tournament_name),
+        source_confidence: "single_provider", attribution_required: true }
     });
-    nbaAdded++;
+    if (sport === "basketball") nbaAdded++;
   }
   status = {
     ...status, cache_age_hours: Number.isFinite(cacheAge) ? Math.round(cacheAge / HOUR * 10) / 10 : null,
