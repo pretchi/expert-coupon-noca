@@ -48,6 +48,9 @@ const hasVerifiedBasketballAnalysis = match => Boolean(
   Number.isFinite(Number(match.basketball_analysis.projection?.total_points))
 );
 const taskQueue = [];
+// Une mission ne peut être terminée que si ses propres preuves existent ET
+// si toutes ses dépendances sont déjà terminées dans ce même cycle.
+const completedTaskIds = new Set();
 const specialistBySport = {
   football: "football-specialist",
   basketball: "basketball-specialist",
@@ -76,8 +79,14 @@ for (const item of priorityQueue) {
           : stage.task === "simulate_independent_match_outcomes"
             ? simulationFresh && simulationByMatch.has(matchId)
             : false;
+    const taskId = `deep-${matchId}-${stage.task}`;
+    const dependenciesReady = stage.depends_on.every(name =>
+      completedTaskIds.has(`deep-${matchId}-${name}`)
+    );
+    const completed = evidenceReady && dependenciesReady;
+    if (completed) completedTaskIds.add(taskId);
     taskQueue.push({
-      task_id: `deep-${matchId}-${stage.task}`,
+      task_id: taskId,
       match_id: matchId,
       priority_rank: item.rank,
       kickoff: new Date(item.kickoff).toISOString(),
@@ -85,9 +94,9 @@ for (const item of priorityQueue) {
       assigned_agent: stage.agent,
       task: stage.task,
       depends_on: stage.depends_on.map(name => `deep-${matchId}-${name}`),
-      status: evidenceReady ? "completed" : "queued",
-      evidence_source: evidenceReady ? (stage.task === "simulate_independent_match_outcomes" ? "independent-simulator / historical sports data" : (match.statistics?.source || "ESPN")) : null,
-      completed_at: evidenceReady ? (stage.task === "simulate_independent_match_outcomes" ? simulationLab.generated_at : (match.statistics?.verified_at || generatedAt)) : null,
+      status: completed ? "completed" : "queued",
+      evidence_source: completed ? (stage.task === "simulate_independent_match_outcomes" ? "independent-simulator / historical sports data" : (match.statistics?.source || "ESPN")) : null,
+      completed_at: completed ? (stage.task === "simulate_independent_match_outcomes" ? simulationLab.generated_at : (match.statistics?.verified_at || generatedAt)) : null,
       completion_rule: "Ne passer à completed qu'après collecte d'un résultat et de ses sources datées."
     });
   }
