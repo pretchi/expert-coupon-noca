@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#071426"><title>Analyses sportives — Expert Coupon</title>
+<style>
+:root{color-scheme:dark;--bg:#071426;--panel:#10233a;--line:#203b59;--muted:#9bb0c8;--text:#edf5ff;--green:#67e6ae;--amber:#ffd17c}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 15% 0,#12345a 0,transparent 32%),var(--bg);color:var(--text);font:14px/1.5 system-ui,sans-serif}.wrap{max-width:1120px;margin:auto;padding:16px 12px 48px}.top{padding:14px;border:1px solid var(--line);border-radius:15px;background:#0c1d31;margin-bottom:12px}.site-nav{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin:10px 0 18px;padding:7px;border:1px solid var(--line);border-radius:13px;background:#091a2d}.site-nav a{padding:9px 4px;text-align:center;border-radius:8px;color:#b8d9f7;text-decoration:none;font-size:11px;font-weight:800}.site-nav a[href="./analysis.html"]{background:#173b5d;color:#fff}.hero,.tile,.empty{background:linear-gradient(145deg,#122941,#0d1c30);border:1px solid var(--line);border-radius:15px;padding:14px}.hero{margin-bottom:15px}.hero h1{font-size:clamp(25px,6vw,36px);margin:4px 0}.muted,small{color:var(--muted)}.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.tile{aspect-ratio:1/1;min-width:0;width:100%;display:flex;flex-direction:column;justify-content:space-between;text-align:left;color:var(--text);cursor:pointer;overflow:hidden}.tile:focus-visible{outline:2px solid var(--green);outline-offset:2px}.tile-top,.tile-bottom{display:flex;justify-content:space-between;gap:6px;font-size:10px;color:var(--muted)}.tile-teams{display:grid;gap:5px;font-size:clamp(12px,2.5vw,17px);font-weight:900;overflow-wrap:anywhere}.tile-signal{font-size:12px;color:var(--green);font-weight:800}.day{margin:16px 0}.day h2{font-size:15px;padding:9px 12px;border:1px solid var(--line);border-radius:10px;background:#0b1d31}.empty{text-align:center;padding:28px}.dialog{width:min(720px,calc(100% - 24px));max-height:88vh;overflow:auto;background:#0b1a2d;color:var(--text);border:1px solid #315579;border-radius:16px;padding:18px}.dialog::backdrop{background:#020711d9}.dialog button{float:right;background:#173b5d;color:white;border:1px solid #315579;border-radius:8px;padding:8px}.detail{padding:12px;background:#10233a;border:1px solid var(--line);border-radius:10px;margin:9px 0;overflow-wrap:anywhere}.detail h3{margin:0 0 6px}.detail p{margin:4px 0}.source a{color:#9acbff;overflow-wrap:anywhere}
+@media(max-width:700px){.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}.tile{padding:9px;border-radius:12px}.site-nav{grid-template-columns:repeat(2,minmax(0,1fr))}.tile-bottom{display:block}.tile-teams{font-size:13px}}
+</style></head><body><main class="wrap"><header class="top"><b>EXPERT COUPON · DOSSIERS ANALYTIQUES</b></header><nav class="site-nav" aria-label="Navigation principale"><a href="./index.html">⌂ Accueil</a><a href="./calendar.html">▦ À venir</a><a href="./live.html">● En direct</a><a href="./analysis.html">▥ Analyses</a><a href="./database.html">▤ Banque de données</a><a href="./archive.html">▣ Archives</a><a href="./status.html">◉ Pilotage</a><a href="./local-ai.html">✦ IA locale</a></nav>
+<section class="hero"><small>RUBRIQUE INDÉPENDANTE</small><h1>Analyses vérifiées</h1><p class="muted">Cette page ne montre que les rencontres pour lesquelles un calcul ou une analyse réellement disponible a été publié. Une fiche s’ouvre au toucher. Les informations absentes restent absentes : aucune statistique n’est complétée artificiellement.</p><p class="muted" id="state">Chargement des analyses et simulations…</p></section>
+<div id="content"><div class="empty">Chargement…</div></div>
+<dialog id="detail" class="dialog"><button id="close" type="button">Fermer ✕</button><div id="detailContent"></div></dialog>
+</main><script>
+(()=>{'use strict';
+const $=id=>document.getElementById(id),esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const date=v=>{const d=new Date(v);return Number.isFinite(+d)?new Intl.DateTimeFormat('fr-FR',{dateStyle:'full',timeStyle:'short',timeZone:'Africa/Algiers'}).format(d):'Date non communiquée'};
+const pct=v=>Number.isFinite(Number(v))?Number(v).toFixed(1)+' %':'Non disponible';
+const sourceLinks=m=>[...new Set([...(m.source_urls||[]),...(m.source_records||[]).map(x=>x.source_url).filter(Boolean)])].map(u=>'<p class="source"><a href="'+esc(u)+'" target="_blank" rel="noopener noreferrer">'+esc(u)+'</a></p>').join('')||'<p class="muted">Aucune URL de source publiée avec cette rencontre.</p>';
+async function load(){
+ try{
+  const [mr,sr]=await Promise.all([fetch('./data/matches.json',{cache:'no-store'}),fetch('./data/simulation-lab.json',{cache:'no-store'})]);
+  if(!mr.ok||!sr.ok)throw Error('Fichiers de données indisponibles');
+  const md=await mr.json(),sd=await sr.json(),matches=Array.isArray(md)?md:(md.matches||[]);
+  const byId=new Map(matches.map(m=>[String(m.id),m])),predictions=Array.isArray(sd.predictions)?sd.predictions:[];
+  const rows=new Map();
+  for(const p of predictions){const m=byId.get(String(p.match_id));if(m)rows.set(String(m.id),{m,p,kind:'football'});}
+  for(const m of matches){
+   const b=m.basketball_analysis||{};
+   if(b.status==='available'&&b.projection)rows.set(String(m.id),{m,p:b,kind:'basketball'});
+   else if(m.prediction?.status==='available')rows.set(String(m.id),{m,p:m.prediction,kind:'football'});
+   else if(['available'].includes(m.analysis_status)||m.analysis?.status==='available'||m.sport_analysis?.status==='available')rows.set(String(m.id),{m,p:m.analysis||m.sport_analysis||{},kind:m.sport});
+  }
+  const list=[...rows.values()].sort((a,b)=>Date.parse(a.m.date)-Date.parse(b.m.date));
+  $('state').textContent=list.length+' analyse(s) répertoriée(s) · simulation publiée : '+date(sd.generated_at);
+  if(!list.length){$('content').innerHTML='<div class="empty"><b>Aucune analyse validée pour le moment</b><p class="muted">Les rencontres sans calcul disponible restent dans leurs rubriques respectives, pas ici.</p></div>';return;}
+  const groups=new Map();for(const row of list){const k=new Intl.DateTimeFormat('en-CA',{timeZone:'Africa/Algiers',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date(row.m.date));if(!groups.has(k))groups.set(k,[]);groups.get(k).push(row);}
+  $('content').innerHTML=[...groups.entries()].map(([day,items])=>'<section class="day"><h2>'+esc(date(day+'T12:00:00Z').split(' à ')[0])+' · '+items.length+' analyse(s)</h2><div class="grid">'+items.map(({m,p,kind})=>{
+   const best=(p.markets?.result_1x2||[]).slice().sort((a,b)=>Number(b.probability_percent)-Number(a.probability_percent))[0];
+   const signal=best?((best.selection==='1'?m.home:best.selection==='2'?m.away:'Match nul')+' · '+pct(best.probability_percent)):p.projection?.lean||p.statistical_lean?.outcome||'Analyse disponible';
+   const sample=p.sample?((p.sample.home??'—')+' / '+(p.sample.away??'—')+' matchs'):'Échantillon non communiqué';
+   return '<button class="tile" type="button" data-id="'+esc(m.id)+'"><span class="tile-top"><span>'+esc(m.competition||m.sport||kind)+'</span><b>'+esc(new Intl.DateTimeFormat('fr-FR',{hour:'2-digit',minute:'2-digit',timeZone:'Africa/Algiers'}).format(new Date(m.date)))+'</b></span><span class="tile-teams"><span>'+esc(m.home)+'</span><small>VS</small><span>'+esc(m.away)+'</span></span><span class="tile-signal">'+esc(signal)+'</span><span class="tile-bottom"><span>'+esc(kind.toUpperCase())+'</span><small>'+esc(sample)+'</small></span></button>';
+  }).join('')+'</div></section>').join('');
+  $('content').querySelectorAll('[data-id]').forEach(btn=>btn.addEventListener('click',()=>{const row=rows.get(btn.dataset.id);if(!row)return;const {m,p}=row;
+   const markets=p.markets||{},outcomes=markets.result_1x2||[];
+   const probs=outcomes.map(x=>'<p><b>'+esc(x.selection)+'</b> : '+pct(x.probability_percent??(Number(x.probability)*100))+'</p>').join('');
+   const stats=m.basketball_analysis||{};
+   $('detailContent').innerHTML='<h2>'+esc(m.home)+' — '+esc(m.away)+'</h2><p class="muted">'+esc(m.competition||m.sport)+' · '+esc(date(m.date))+'</p><section class="detail"><h3>Résultat de l’analyse</h3>'+probs+(p.expected_goals?'<p>Buts attendus : '+esc(p.expected_goals.home)+' — '+esc(p.expected_goals.away)+'</p>':'')+(p.projection?'<p>Projection : '+esc(JSON.stringify(p.projection))+'</p>':'')+'<p>Modèle : '+esc(p.model||'non communiqué')+'</p><p>Confiance : '+esc(p.confidence||'non communiquée')+'</p><p>Échantillon : '+esc(JSON.stringify(p.sample||{}))+'</p></section><section class="detail"><h3>Indépendance et limites</h3><p>Utilisation de données bookmaker : '+(p.independence?.bookmaker_data_used===false?'Non':'Non précisée')+'</p><p>Statistiques absentes : non calculées.</p><p class="muted">'+esc(p.note||p.message||'Les projections restent conditionnées à la qualité et à la taille de l’échantillon.')+'</p></section><section class="detail"><h3>Sources de la rencontre</h3>'+sourceLinks(m)+'</section>';
+   $('detail').showModal();
+  }));
+ }catch(e){$('state').textContent='Erreur de chargement : '+e.message;$('content').innerHTML='<div class="empty">Impossible de charger les analyses publiées.</div>';}
+}
+$('close').addEventListener('click',()=>$('detail').close());load();
+})();
+</script></body></html>
