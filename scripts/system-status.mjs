@@ -53,16 +53,7 @@ const sportCollectionDiagnostics = {
   cricket_series_checked: Number(matchesData.cricket_series_checked || 0),
   cricket_fixtures_collected: Number(matchesData.cricket_fixtures_collected || 0)
 };
-const missingSportDetails = missingSports.map(sport => {
-  if (sport !== "tennis") return sport + " : aucune rencontre source dans le cycle.";
-  const tours = ["atp", "wta"].map(tour => {
-    const d = sportCollectionDiagnostics.additional_sport_diagnostics[tour] || {};
-    return tour.toUpperCase() + " : " + Number(d.fixtures_accepted || 0) + " retenue(s), " +
-      Number(d.rejected_outside_collection_window || 0) + " hors fenêtre, " +
-      Number(d.rejected_missing_id_or_players || 0) + " sans identifiants/joueurs.";
-  });
-  return "Tennis — contrôle ESPN effectué, aucune rencontre future exploitable : " + tours.join(" ");
-}).join(" | ");
+const missingSportDetails = missingSports.map(sport => sport + " : aucune rencontre source dans le cycle.").join(" | ");
 const activeSources = (registry.sources || []).filter(source => source.status === "active");
 const discoveredSources = registry.discovered_sources || [];
 const pendingSources = discoveredSources.filter(source => source.status === "discovered_pending_review");
