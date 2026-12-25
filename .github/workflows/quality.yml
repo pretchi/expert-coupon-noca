@@ -34,6 +34,15 @@ jobs:
           while IFS= read -r -d '' file; do
             node --check "$file"
           done < <(find scripts -type f -name '*.mjs' -print0)
+      - name: Verify mobile daily detail shard generation
+        shell: bash
+        run: |
+          set -euo pipefail
+          tmp="$(mktemp -d)"
+          mkdir -p "$tmp/data"
+          cp data/matches.json data/calendar.json "$tmp/data/"
+          node scripts/build-public-match-details.mjs "$tmp/data"
+          node -e 'const fs=require("node:fs"),path=require("node:path"); const dir=process.argv[1]; const calendar=JSON.parse(fs.readFileSync(path.join(dir,"calendar.json"),"utf8")); const shardDir=path.join(dir,"match-details"); const files=fs.readdirSync(shardDir).filter(name=>name.endsWith(".json")); const expected=calendar.days.reduce((sum,day)=>sum+(day.matches||[]).length,0); const actual=files.reduce((sum,file)=>sum+JSON.parse(fs.readFileSync(path.join(shardDir,file),"utf8")).matches.length,0); if(actual!==expected) throw new Error("Daily detail shards cover "+actual+" of "+expected+" calendar fixtures."); console.log("Daily detail shards:",files.length,"days,",actual,"fixtures.");' "$tmp/data"
       - name: Run unit and evidence regression tests
         run: node --test tests/*.test.mjs
       - name: Validate inline JavaScript in the site
@@ -49,5 +58,6 @@ jobs:
         run: node scripts/validate-data.mjs
       - name: Validate generated calendar and agent coordination
         run: |
-          node -e "const c=require('./data/calendar.json'); if(!Array.isArray(c.days)||c.scheduled_matches+c.unscheduled_count!==c.total_matches) process.exit(1); console.log('Calendar:',c.total_matches,'fixtures across',c.days.length,'days')"
+          node scripts/calendar-organizer.mjs
+          node -e "const c=require('./data/calendar.json'); const rows=(c.days||[]).flatMap(d=>d.matches||[]); if(!Array.isArray(c.days)||c.scheduled_matches+c.unscheduled_count!==c.total_matches||rows.some(m=>!m.date||!m.id)) process.exit(1); console.log('Calendar:',c.total_matches,'fixtures across',c.days.length,'days with ISO dates')"
           node -e "const b=require('./data/agent-board.json'); const o=require('./data/brain-orders.json'); const s=require('./data/system-status.json'); if(!Array.isArray(b.messages)||!Array.isArray(b.agents)||!b.coordinator||!Array.isArray(o.orders)||!b.brain_director||s.schema_version!==1||!Array.isArray(s.issues)) process.exit(1); console.log('Coordination:',b.agents.length,'agents,',o.orders.length,'orders,',s.issues.length,'issues')"
