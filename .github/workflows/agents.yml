@@ -80,6 +80,8 @@ jobs:
         run: node scripts/archive.mjs
       - name: Study verified archives and build reusable historical memory
         run: node scripts/archive-research-agent.mjs
+      - name: Audit archive quality and build internal retrieval index
+        run: node scripts/archive-study-agent.mjs
         run: node scripts/archive-research-agent.mjs
       - name: Build the reusable sports knowledge base
         run: node scripts/build-knowledge-base.mjs
