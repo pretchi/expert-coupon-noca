@@ -59,6 +59,7 @@ for (const fixture of candidates) {
 candidates.splice(0, candidates.length, ...uniqueFixtures.values());
 const predictions = [];
 const coverage = { football_fixtures_considered: candidates.length, simulated: 0, insufficient_history: 0,
+  fixtures_with_verified_head_to_head: candidates.filter(item => (item.head_to_head?.matches || []).length > 0).length,
   markets_predicted: ["1X2", "double_chance", "total_goals", "both_teams_to_score", "top_exact_scores"],
   markets_waiting_for_event_data: ["shots", "shots_on_target", "corners", "yellow_cards", "red_cards",
     "fouls", "throw_ins", "offsides", "goalkeeper_saves", "player_props"] };
@@ -99,7 +100,17 @@ for (const fixture of candidates) {
     kickoff: fixture.date, home: fixture.home, away: fixture.away,
     generated_at: nowIso, agent: "independent-match-simulator-v1",
     independence: { bookmaker_data_used: false, other_agent_predictions_used: false,
-      inputs: ["recent_verified_team_results", "home_away_split", "recency_weighting"] },
+      inputs: ["recent_verified_team_results", "home_away_split", "recency_weighting"],
+      contextual_evidence_not_used_for_probabilities: ["verified_head_to_head"] },
+    contextual_evidence: {
+      head_to_head: {
+        sample_size: (fixture.head_to_head?.matches || []).length,
+        home_team_record: fixture.head_to_head?.home_team_record || null,
+        matches: (fixture.head_to_head?.matches || []).slice(0, 5),
+        status: fixture.head_to_head?.status || "not_found",
+        influence_on_probabilities: false
+      }
+    },
     model: "recency_weighted_independent_poisson_goals_v1",
     expected_goals: { home: Math.round(lambdaHome * 100) / 100, away: Math.round(lambdaAway * 100) / 100 },
     markets: {
