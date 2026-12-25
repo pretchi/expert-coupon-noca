@@ -57,7 +57,7 @@ for (const match of matches) {
         String(result.source || "").toLowerCase() !== "espn") continue;
     const key = [match.sport, slug, eventId].join("|");
     if (cache.events[key]?.status === "available" || cache.events[key]?.status === "no_statistics" ||
-        cache.events[key]?.status === "blocked_http_429") continue;
+        cache.events[key]?.status === "not_found" || cache.events[key]?.status === "blocked_http_429") continue;
     if (key === auditEventKey) continue;
     const previous = candidates.get(key);
     const item = {
