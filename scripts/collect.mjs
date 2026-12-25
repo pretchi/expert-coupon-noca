@@ -50,13 +50,11 @@ if (thesportsdbManuallyBlocked) {
   await fs.mkdir("data", { recursive: true });
   await fs.writeFile(thesportsdbStatusPath, JSON.stringify(thesportsdbStatus, null, 2) + "\n");
 }
-const allowedSports = new Set(["football", "basketball", "cricket", "tennis"]);
+const allowedSports = new Set(["football", "basketball"]);
 const sportAliases = new Map([
   ["soccer", "football"],
   ["football", "football"],
   ["basketball", "basketball"],
-  ["cricket", "cricket"],
-  ["tennis", "tennis"]
 ]);
 const all = [];
 const errors = [];
@@ -269,13 +267,11 @@ for (const [index, [slug, label]] of espnLeagues.entries()) {
 }
 
 
-// Additional ESPN public scoreboards: basketball and tennis.
+// Additional ESPN public scoreboards: basketball only; tennis is paused.
 // These are fixture-only records; no odds or promotional data are requested.
 const additionalEspnLeagues = [
   { sport: "basketball", slug: "nba", label: "NBA" },
   { sport: "basketball", slug: "mens-college-basketball", label: "NCAA Men's Basketball" },
-  { sport: "tennis", slug: "atp", label: "ATP Tour" },
-  { sport: "tennis", slug: "wta", label: "WTA Tour" }
 ];
 const additionalSportCounts = Object.fromEntries(additionalEspnLeagues.map(league => [league.slug, 0]));
 // Keep explicit rejection counters so an empty sport is diagnosable rather than silently unexplained.
