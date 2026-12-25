@@ -31,8 +31,11 @@ function parts(date, options) {
 }
 
 for (const match of matches) {
-  // La rubrique À venir ne contient que les statuts futurs explicitement publiés.
+  // À venir exige un statut futur et une preuve de source consultable.
   if (String(match.status || "").toLowerCase() !== "upcoming") continue;
+  const hasSourceUrl = /^https?:\\/\\//i.test(match.source_url || "") ||
+    (Array.isArray(match.source_records) && match.source_records.some(item => /^https?:\\/\\//i.test(item?.source_url || item?.url || "")));
+  if (!hasSourceUrl) continue;
   const timestamp = Date.parse(match.date);
   if (!Number.isFinite(timestamp)) {
     unscheduled.push({
