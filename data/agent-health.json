@@ -1,16 +1,16 @@
 {
-  "generated_at": "2026-12-25T19:17:38.856Z",
+  "generated_at": "2026-12-25T19:21:32.091Z",
   "execution_mode": "deterministic_lightweight_audits_not_autonomous_llm",
   "summary": {
     "matches_reviewed": 2988,
     "source_observations_added": 3202,
     "source_observations_total": 12000,
-    "anomalies_detected": 2,
+    "anomalies_detected": 1,
     "missing_sports": [],
     "top_source": "OpenLigaDB",
     "top_source_share_percent": 52.3,
     "archive_total": 3923,
-    "archive_generated_at": "2026-12-25T19:17:26.947Z",
+    "archive_generated_at": "2026-12-25T19:21:18.149Z",
     "archive_verified_results": 3173
   },
   "agents": [
@@ -22,7 +22,7 @@
     {
       "id": "fixture-sanity-agent",
       "status": "completed",
-      "anomalies": 2
+      "anomalies": 1
     },
     {
       "id": "coverage-agent",
@@ -34,14 +34,14 @@
       "id": "archive-watch-agent",
       "status": "completed",
       "archive_total": 3923,
-      "generated_at": "2026-12-25T19:17:26.947Z"
+      "generated_at": "2026-12-25T19:21:18.149Z"
     },
     {
       "id": "archive-research-agent",
       "status": "completed",
       "verified_finished": 3173,
       "rejected_unconfirmed": 701,
-      "generated_at": "2026-12-25T19:17:27.323Z"
+      "generated_at": "2026-12-25T19:21:18.406Z"
     }
   ],
   "source_counts": {
