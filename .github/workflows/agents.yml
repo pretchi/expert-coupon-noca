@@ -8,6 +8,7 @@ on:
       - "scripts/simulate-matches.mjs"
       - "scripts/simulate-basketball.mjs"
       - "scripts/analyze-priority-matches.mjs"
+      - "scripts/audit-espn-event-statistics.mjs"
       - "scripts/track-prediction-outcomes.mjs"
       - "scripts/calendar-organizer.mjs"
       - "scripts/coordinate-agents.mjs"
@@ -62,6 +63,7 @@ jobs:
           node --check scripts/simulate-matches.mjs
           node --check scripts/simulate-basketball.mjs
           node --check scripts/analyze-priority-matches.mjs
+          node --check scripts/audit-espn-event-statistics.mjs
           node --check scripts/analysis-validation.mjs
           node --check scripts/run-agent-step.mjs
           node --check scripts/track-prediction-outcomes.mjs
@@ -89,6 +91,9 @@ jobs:
         run: node scripts/run-agent-step.mjs "calendar-priority" "Build priority queue from earliest kickoffs" "scripts/coordinate-agents.mjs"
       - name: Collect recent team results for priority fixtures
         run: node scripts/run-agent-step.mjs "recent-form-analysis" "Collect recent team results for priority fixtures" "scripts/analyze-priority-matches.mjs"
+      - name: Audit one recent ESPN event for detailed team and player statistics
+        continue-on-error: true
+        run: node scripts/run-agent-step.mjs "espn-event-statistics-audit" "Audit one recent ESPN event for detailed team and player statistics" "scripts/audit-espn-event-statistics.mjs"
       - name: Run quota-limited OpenAI secondary review
         continue-on-error: true
         env:
@@ -143,7 +148,7 @@ jobs:
           set -euo pipefail
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add -f data/api-football-audit.json data/matches.json data/agent-board.json data/agent-reports.json data/calendar.json data/source-registry.json data/match-knowledge.json data/archive-research.json data/archive-study.json data/archive-intelligence.json data/external-sports-knowledge.json data/source-observations.json data/agent-health.json data/agent-execution-errors.json data/brain-orders.json data/system-status.json data/simulation-lab.json data/basketball-simulation-lab.json data/prediction-ledger.json data/archive/
+          git add -f data/api-football-audit.json data/espn-event-statistics-audit.json data/matches.json data/agent-board.json data/agent-reports.json data/calendar.json data/source-registry.json data/match-knowledge.json data/archive-research.json data/archive-study.json data/archive-intelligence.json data/external-sports-knowledge.json data/source-observations.json data/agent-health.json data/agent-execution-errors.json data/brain-orders.json data/system-status.json data/simulation-lab.json data/basketball-simulation-lab.json data/prediction-ledger.json data/archive/
           for file in data/openai-review.json data/openai-review-status.json data/grok-review.json data/grok-review-status.json; do
             if [ -f "$file" ]; then git add -f "$file"; fi
           done
