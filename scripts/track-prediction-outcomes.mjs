@@ -11,12 +11,15 @@ const readJson = async (path, fallback) => {
 };
 const finiteScore = value => {
   if (typeof value === "number") return Number.isInteger(value) && value >= 0 ? value : null;
-  if (typeof value !== "string" || !/^\\d+$/.test(value.trim())) return null;
+  if (typeof value !== "string" || !/^[0-9]+$/.test(value.trim())) return null;
   const score = Number(value.trim());
   return Number.isSafeInteger(score) && score >= 0 ? score : null;
 };
 const validSource = match => [match.source_url, ...(match.source_urls || []), ...(match.source_records || []).map(item => item?.source_url)]
-  .some(url => typeof url === "string" && /^https?:\\/\\//i.test(url));
+  .some(url => {
+    try { return ["http:", "https:"].includes(new URL(url).protocol); }
+    catch { return false; }
+  });
 const actualOutcome = match => {
   if (match.sport !== "football" || match.status !== "finished" || match.archive_status !== "finished" || !validSource(match)) return null;
   const home = finiteScore(match.home_score);
@@ -34,9 +37,10 @@ const normalizeProbabilities = market => {
 };
 const scoreForecast = (probabilities, outcome) => {
   const brier = ["1", "X", "2"].reduce((sum, key) => sum + Math.pow(probabilities[key] - (key === outcome.selection ? 1 : 0), 2), 0);
+  const predicted = ["1", "X", "2"].sort((a, b) => probabilities[b] - probabilities[a])[0];
   return {
-    predicted_selection: ["1", "X", "2"].sort((a, b) => probabilities[b] - probabilities[a])[0],
-    correct: ["1", "X", "2"].sort((a, b) => probabilities[b] - probabilities[a])[0] === outcome.selection,
+    predicted_selection: predicted,
+    correct: predicted === outcome.selection,
     brier_score_1x2: Number(brier.toFixed(6)),
     log_loss: Number((-Math.log(Math.max(1e-6, probabilities[outcome.selection]))).toFixed(6))
   };
@@ -49,7 +53,7 @@ ledger.settled ||= [];
 
 const archived = [];
 for (const entry of await fs.readdir(archiveDir).catch(() => [])) {
-  if (!/^matches-\\d{4}\\.json$/.test(entry)) continue;
+  if (!/^matches-[0-9]{4}[.]json$/.test(entry)) continue;
   const file = await readJson(`${archiveDir}/${entry}`, null);
   if (Array.isArray(file?.matches)) archived.push(...file.matches);
 }
@@ -60,7 +64,12 @@ for (const match of archived) {
 }
 
 let newlySettled = 0;
+const settledIds = new Set(ledger.settled.map(item => String(item.match_id)));
 for (const [matchId, forecast] of Object.entries(ledger.pending)) {
+  if (settledIds.has(matchId)) {
+    delete ledger.pending[matchId];
+    continue;
+  }
   const final = outcomes.get(matchId);
   if (!final) continue;
   const metrics = scoreForecast(forecast.probabilities, final);
@@ -68,8 +77,7 @@ for (const [matchId, forecast] of Object.entries(ledger.pending)) {
     match_id: matchId, sport: "football", competition: forecast.competition,
     kickoff: forecast.kickoff, home: forecast.home, away: forecast.away,
     forecast_generated_at: forecast.generated_at,
-    probabilities: forecast.probabilities,
-    model: forecast.model,
+    probabilities: forecast.probabilities, model: forecast.model,
     outcome: { home_score: final.home_score, away_score: final.away_score, selection: final.selection },
     result_source: final.match.source || null,
     result_source_url: final.match.source_url || final.match.source_urls?.[0] || null,
@@ -77,15 +85,16 @@ for (const [matchId, forecast] of Object.entries(ledger.pending)) {
     evaluated_at: now, ...metrics
   });
   delete ledger.pending[matchId];
+  settledIds.add(matchId);
   newlySettled++;
 }
 
 let forecastsStored = 0;
 for (const prediction of simulation.predictions || []) {
   if (prediction.sport !== "football" || !prediction.match_id || !Number.isFinite(Date.parse(prediction.kickoff || ""))) continue;
-  if (Date.parse(prediction.generated_at || "") > Date.parse(prediction.kickoff)) continue;
+  if (!Number.isFinite(Date.parse(prediction.generated_at || "")) || Date.parse(prediction.generated_at) > Date.parse(prediction.kickoff)) continue;
   const matchId = String(prediction.match_id);
-  if (ledger.settled.some(item => item.match_id === matchId)) continue;
+  if (settledIds.has(matchId)) continue;
   const probabilities = normalizeProbabilities(prediction.markets?.result_1x2);
   if (!probabilities) continue;
   const previous = ledger.pending[matchId];
@@ -115,7 +124,7 @@ ledger.summary = {
   forecasts_stored_or_updated_this_run: forecastsStored,
   policy: "Évaluation uniquement sur les scores finaux archivés avec statut finished et source vérifiable. Aucun ajustement automatique du modèle."
 };
-await fs.writeFile(ledgerPath, JSON.stringify(ledger, null, 2) + "\\n");
+await fs.writeFile(ledgerPath, JSON.stringify(ledger, null, 2) + "\n");
 
 simulation.learning_status = {
   outcome_tracking: "active",
@@ -124,5 +133,5 @@ simulation.learning_status = {
   evaluation: ledger.summary,
   note: "Les prévisions sont conservées avant le coup d'envoi puis évaluées sur les scores finaux vérifiés. Aucun paramètre n'est modifié automatiquement."
 };
-await fs.writeFile(simulationPath, JSON.stringify(simulation, null, 2) + "\\n");
+await fs.writeFile(simulationPath, JSON.stringify(simulation, null, 2) + "\n");
 console.log(`Prediction tracking: ${forecastsStored} forecasts stored/updated; ${newlySettled} newly evaluated; ${count} verified outcomes total; ${Object.keys(ledger.pending).length} pending.`);
