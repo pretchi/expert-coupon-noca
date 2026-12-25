@@ -1,16 +1,16 @@
 {
-  "generated_at": "2026-12-25T19:10:04.273Z",
+  "generated_at": "2026-12-25T19:13:46.590Z",
   "timezone": "Africa/Algiers",
   "organizer": "calendar-organizer",
   "agent_role": "Organisateur du calendrier",
   "agent_prompt": "Ta mission unique est d'organiser toutes les rencontres. Classe-les par date locale Africa/Algiers puis par heure de coup d'envoi croissante. Regroupe les matchs par journée et compétition si utile. Conserve les identifiants et sources. Signale les dates/heures absentes, ambiguës ou contradictoires sans les deviner. Ne fais aucune analyse sportive, aucun pronostic et ne modifies pas les autres données.\n\nCONTRAT D'EXECUTION\nObjectif : Produire le calendrier canonique, rien d'autre.\nEntrées : data/matches.json\nSorties attendues : data/calendar.json\nÉtapes obligatoires : Valider chaque date et fuseau source. | Convertir l'heure en Africa/Algiers sans changer l'instant UTC. | Regrouper par date locale, puis trier par heure. | Mettre à part les fiches sans horaire fiable. | Contrôler que chaque identifiant source apparaît une seule fois.\nTransmission : Transmettre les anomalies de dates à fixture-auditor.",
   "purpose": "Organisation des rencontres uniquement par journée et heure locale.",
-  "total_matches": 2916,
-  "scheduled_matches": 2916,
+  "total_matches": 2914,
+  "scheduled_matches": 2914,
   "unscheduled_count": 0,
   "source_confirmation_summary": {
     "multi_source": 120,
-    "single_source": 2796,
+    "single_source": 2794,
     "no_source_evidence": 0
   },
   "days": [
@@ -90,40 +90,8 @@
     {
       "date": "2026-12-26",
       "title": "samedi 26 décembre 2026",
-      "match_count": 38,
+      "match_count": 36,
       "matches": [
-        {
-          "id": "espn-cricket-1528713",
-          "sport": "cricket",
-          "home": "Australia",
-          "away": "New Zealand",
-          "home_country": "Australie",
-          "home_flag": "🇦🇺",
-          "away_country": "Nouvelle-Zélande",
-          "away_flag": "🇳🇿",
-          "competition": "New Zealand tour of Australia 2026/27",
-          "status": "upcoming",
-          "venue": "Melbourne Cricket Ground",
-          "source": "ESPN",
-          "source_url": "https://www.espn.in/cricket/series/24270/game/1528713/australia-vs-new-zealand-3rd-test-24270",
-          "source_confirmation_level": "single_source",
-          "independent_source_count": 1,
-          "source_domains": [
-            "espn.com"
-          ],
-          "information_level": "fixture_only",
-          "available_information": [
-            "rencontre",
-            "date_heure",
-            "competition",
-            "lieu",
-            "source"
-          ],
-          "analysis_status": "waiting_for_verified_data",
-          "kickoff_utc": "2026-12-25T23:30:00.000Z",
-          "kickoff_local": "00:30",
-          "day_key": "2026-12-26"
-        },
         {
           "id": "espn-basketball-401909100",
           "sport": "basketball",
@@ -188,38 +156,6 @@
           "analysis_status": "available_or_partial",
           "kickoff_utc": "2026-12-26T03:30:00.000Z",
           "kickoff_local": "04:30",
-          "day_key": "2026-12-26"
-        },
-        {
-          "id": "espn-cricket-1545509",
-          "sport": "cricket",
-          "home": "Sydney Sixers",
-          "away": "Brisbane Heat",
-          "home_country": "Australie",
-          "home_flag": "🇦🇺",
-          "away_country": "Australie",
-          "away_flag": "🇦🇺",
-          "competition": "Big Bash League",
-          "status": "upcoming",
-          "venue": "Sydney Cricket Ground",
-          "source": "ESPN",
-          "source_url": "https://www.espn.in/cricket/series/8044/game/1545509/sydney-sixers-vs-brisbane-heat-12th-match-big-bash-league-2026-27",
-          "source_confirmation_level": "single_source",
-          "independent_source_count": 1,
-          "source_domains": [
-            "espn.com"
-          ],
-          "information_level": "fixture_only",
-          "available_information": [
-            "rencontre",
-            "date_heure",
-            "competition",
-            "lieu",
-            "source"
-          ],
-          "analysis_status": "waiting_for_verified_data",
-          "kickoff_utc": "2026-12-26T07:05:00.000Z",
-          "kickoff_local": "08:05",
           "day_key": "2026-12-26"
         },
         {
