@@ -135,6 +135,10 @@ export async function buildTeamNewsReport(dataDir = "data", fetchImpl = fetch, n
       entries.push(old);
       continue;
     }
+    if (old?.status === "network_error" && fresh(old.checked_at, nowMs)) {
+      entries.push(old);
+      continue;
+    }
     if (quotaBlocked) {
       entries.push({
         ...old,
@@ -154,8 +158,9 @@ export async function buildTeamNewsReport(dataDir = "data", fetchImpl = fetch, n
     entries.push(null);
   }
 
-  for (let index = 0; index < pending.length && requestsMade < MAX_REQUESTS_PER_RUN; index++) {
-    const { match, reference } = pending[index];
+  let pendingCursor = 0;
+  while (pendingCursor < pending.length && requestsMade < MAX_REQUESTS_PER_RUN) {
+    const { match, reference } = pending[pendingCursor++];
     const entryIndex = entries.findIndex(item => item === null);
     if (entryIndex < 0) break;
     const checkedAt = new Date(nowMs).toISOString();
@@ -227,7 +232,7 @@ export async function buildTeamNewsReport(dataDir = "data", fetchImpl = fetch, n
 
   for (let index = 0; index < entries.length; index++) {
     if (entries[index] === null) {
-      const { match, reference, old } = pending.shift();
+      const { match, reference, old } = pending[pendingCursor++];
       entries[index] = old || {
         match_id: String(match.id),
         sport: match.sport,
