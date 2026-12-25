@@ -679,3 +679,15 @@ Lecture des archives annuelles :
 - Les 6 fiches cricket sont au statut `unknown` / `past_result_unconfirmed`. Deux contiennent des scores d'innings partiels ou en cours, mais aucune ne porte une confirmation de fin exploitable. Elles ne doivent donc pas être intégrées aux bilans historiques comme résultats définitifs.
 - La mémoire historique vérifiée actuelle est donc essentiellement football. L'agent sait traiter les sports selon les champs disponibles, mais la couverture multi-sports dépend d'abord de l'archivage de rencontres terminées et confirmées pour basketball, cricket, tennis et les autres sports.
 - **Prochaine extension après stabilisation du pipeline :** enrichir les sources historiques multi-sports et leurs statuts de fin ; ne jamais convertir un score partiel de cricket ou un statut inconnu en résultat final.
+
+
+### Session complémentaire — fiches d'analyse et suivi Pilotage (25 décembre 2026)
+
+- **Page Analyses :** la fiche au clic présente maintenant les marchés effectivement calculés (1X2, double chance, lignes de buts, BTTS, scores les plus probables), les buts attendus, l'échantillon récent, les résultats d'archives utilisés, les sources, les confrontations séparées, le modèle, l'indépendance et les limites.
+- **Sources d'analyse :** les liens affichés incluent les URL utilisées par la simulation, pas seulement les URL attachées à la rencontre.
+- **Pilotage :** `scripts/system-status.mjs` expose désormais les nombres de confrontations directes, compétitions indexées, entrées de récupération et buteurs étudiés dans les indicateurs internes d'archives.
+- **État de données observé au dernier cycle publié :** 3 923 archives conservées ; 3 222 statuts terminés explicites ; 3 173 résultats avec score et preuve ; 701 statuts non confirmés exclus ; 49 scores non prouvés ; 408 profils d'équipes ; 2 240 paires H2H ; 3 028 archives avec événements de but ; 2 088 avec buteurs nommés. Source de ces résultats : OpenLigaDB uniquement, couverture football uniquement.
+- **Réutilisation par le simulateur au dernier cycle :** 105 simulations sur 112 rencontres prioritaires ; 39 rencontres avec au moins un historique d'archive utilisé ; 15 confrontations directes vérifiées conservées comme contexte. Les archives H2H ne pilotent pas directement les probabilités.
+- **Tests :** compilation syntaxique réussie de `analysis.html`, `system-status.mjs`, `archive-research-agent.mjs`, `archive-study-agent.mjs`, `validate-archive-memory.mjs`, `build-knowledge-base.mjs` et `simulate-matches.mjs`.
+- **Publication :** le déploiement Pages incluant la fiche d'analyse complète a terminé avec succès. Le nouveau cycle de coordination après l'ajout des métriques Pilotage est encore en attente ; ne pas déclarer sa validation finale avant les logs.
+- **Prochaine action exacte :** vérifier le prochain workflow complet, confirmer que `validate-archive-memory.mjs` réussit et que `data/system-status.json` expose les 2 240 confrontations ; poursuivre ensuite l'audit de couverture multi-sports et des sources événementielles.
