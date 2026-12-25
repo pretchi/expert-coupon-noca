@@ -3,6 +3,7 @@ import os from "node:os";
 import path from "node:path";
 import { execFile } from "node:child_process";
 import { promisify } from "node:util";
+import { gunzipSync } from "node:zlib";
 
 const execFileAsync = promisify(execFile);
 const now = new Date().toISOString();
@@ -13,6 +14,7 @@ const out = {
   sources: {},
   team_results: [],
   cricket_match_summaries: [],
+  nfl_player_stats: [],
   nfl_reference: { status: "not_checked" },
   errors: []
 };
@@ -153,26 +155,47 @@ try {
   out.errors.push({ source: "Cricsheet", error: String(error) });
 }
 
-// nflverse: identify the current public release and collect metadata only here.
-// The detailed PBP files are large; downstream activation requires a matching current-season asset.
+// nflverse: fetch weekly player-level NFL statistics for the current season.
 try {
-  const response = await safeFetch("https://api.github.com/repos/nflverse/nflverse-data/releases");
-  const releases = await response.json();
-  const release = Array.isArray(releases) ? releases.find(item => /pbp|play.by.play/i.test(item.tag_name + " " + item.name)) : null;
-  const assets = release?.assets || [];
-  const asset = assets.find(item => /\.csv\.gz$/i.test(item.name) && /(pbp|play.by.play)/i.test(item.name));
+  const response = await safeFetch("https://api.github.com/repos/nflverse/nflverse-data/releases/tags/stats_player");
+  const release = await response.json();
+  const currentSeason = new Date().getUTCFullYear();
+  const years = [currentSeason, currentSeason - 1];
+  const asset = (release.assets || []).find(item =>
+    years.some(year => item.name === "stats_player_week_" + year + ".csv.gz")
+  );
+  if (!asset) throw new Error("No current or previous season weekly player-stat asset found.");
+  const dataResponse = await safeFetch(asset.browser_download_url);
+  const csv = gunzipSync(Buffer.from(await dataResponse.arrayBuffer())).toString("utf8");
+  const rows = csvRows(csv);
+  const keep = [
+    "player_id", "player_display_name", "position", "season", "week", "season_type",
+    "game_id", "team", "opponent_team", "completions", "attempts", "passing_yards",
+    "passing_tds", "passing_interceptions", "carries", "rushing_yards", "rushing_tds",
+    "receptions", "targets", "receiving_yards", "receiving_tds", "def_tackles",
+    "def_sacks", "def_interceptions", "fg_made", "pat_made"
+  ];
+  out.nfl_player_stats = rows.filter(row => row.game_id && row.player_id).map(row => {
+    const item = {};
+    for (const key of keep) if (row[key] !== undefined && row[key] !== "") item[key] = row[key];
+    return item;
+  });
   out.nfl_reference = {
-    status: asset ? "release_asset_identified_not_downloaded" : "no_current_pbp_asset_found",
-    release: release?.tag_name || null,
-    asset_name: asset?.name || null,
-    download_url: asset?.browser_download_url || null,
-    updated_at: asset?.updated_at || release?.published_at || null,
-    license: "CC-BY-4.0 (verify per release; exclude FTN-labelled data)",
-    note: "Metadata discovery only; never ingest FTN-labelled datasets. PBP download and schema mapping remain a separate bounded task."
+    status: "collected", release: release.tag_name || "stats_player",
+    asset_name: asset.name, download_url: asset.browser_download_url,
+    updated_at: asset.updated_at || release.published_at || null,
+    rows: out.nfl_player_stats.length, license: "CC-BY-4.0",
+    attribution: "nflverse and upstream data providers identified in the release",
+    note: "Weekly player-level NFL statistics; no FTN-labelled dataset included."
   };
-  out.sources.nflverse = { status: out.nfl_reference.status, url: "https://github.com/nflverse/nflverse-data/releases", license: out.nfl_reference.license, retrieved_at: now };
+  out.sources.nflverse = {
+    status: "collected", rows: out.nfl_player_stats.length,
+    url: asset.browser_download_url, license: "CC-BY-4.0",
+    scope: "weekly player statistics, game keyed", retrieved_at: now
+  };
 } catch (error) {
   out.nfl_reference = { status: "error", error: String(error) };
+  out.sources.nflverse = { status: "error", url: "https://github.com/nflverse/nflverse-data/releases/tag/stats_player", license: "CC-BY-4.0", retrieved_at: now };
   out.errors.push({ source: "nflverse", error: String(error) });
 }
 
@@ -182,5 +205,6 @@ console.log("External sports knowledge:", JSON.stringify({
   elo_results: out.team_results.length,
   cricsheet_matches: out.cricket_match_summaries.length,
   nflverse: out.nfl_reference.status,
+  nfl_player_rows: out.nfl_player_stats.length,
   errors: out.errors.length
 }));
