@@ -5,6 +5,8 @@ const matchesFile = "data/matches.json";
 const boardFile = "data/agent-board.json";
 const input = JSON.parse(await fs.readFile(matchesFile, "utf8"));
 const board = JSON.parse(await fs.readFile(boardFile, "utf8"));
+let archiveResearch = { generated_at: null, coverage: {}, teams: {}, head_to_head: {} };
+try { archiveResearch = JSON.parse(await fs.readFile("data/archive-research.json", "utf8")); } catch {}
 const matches = Array.isArray(input.matches) ? input.matches : [];
 const priority = Array.isArray(board.priority_queue) ? board.priority_queue : [];
 const priorityIds = new Set(priority.map(item => String(item.match_id)));
@@ -27,6 +29,42 @@ const leagueSlugs = new Map([
 ]);
 const normalize = value => String(value || "").normalize("NFKD").toLowerCase()
   .replace(/[\u0300-\u036f]/g, "").replace(/[^a-z0-9]+/g, " ").trim();
+const archiveResearchAge = Date.now() - Date.parse(archiveResearch.generated_at || "");
+const archiveResearchFresh = Number.isFinite(archiveResearchAge) && archiveResearchAge >= 0 && archiveResearchAge <= 36 * 60 * 60 * 1000;
+const archiveProfiles = new Map();
+if (archiveResearchFresh) for (const profile of Object.values(archiveResearch.teams || {})) {
+  if (profile.sport !== "football") continue;
+  const key = normalize(profile.name);
+  if (key) archiveProfiles.set(key, profile);
+}
+const archiveResultsFor = (teamName, kickoff) => {
+  const profile = archiveProfiles.get(normalize(teamName));
+  return (profile?.last_results || []).filter(row => {
+    const date = Date.parse(row.date || ""), verified = Date.parse(row.verified_at || "");
+    return Number.isFinite(date) && date < kickoff && date >= kickoff - 180 * 86400000 &&
+      Number.isFinite(verified) && verified <= Date.now() && isHttpUrl(row.source_url) &&
+      Number.isFinite(Number(row.goals_for ?? row.score_for)) && Number.isFinite(Number(row.goals_against ?? row.score_against));
+  }).map(row => ({
+    event_id: String(row.event_id || row.match_id || ""), date: new Date(row.date).toISOString(),
+    competition: row.competition || null, opponent: row.opponent || null, venue: row.venue || null,
+    goals_for: Number(row.goals_for ?? row.score_for), goals_against: Number(row.goals_against ?? row.score_against),
+    halftime_goals_for: row.halftime_goals_for ?? null, halftime_goals_against: row.halftime_goals_against ?? null,
+    result: row.result || row.outcome, source: row.source || "Archive vérifiée", source_url: row.source_url,
+    verified_at: row.verified_at, license: row.license || null, archived: true
+  }));
+};
+const mergeVerifiedResults = (liveRows, archiveRows, kickoff) => {
+  const unique = new Map();
+  for (const row of [...liveRows, ...archiveRows]) {
+    const date = Date.parse(row.date || "");
+    if (!Number.isFinite(date) || date >= kickoff || !isValidFootballResult(row) || !isHttpUrl(row.source_url) || !Date.parse(row.verified_at || "")) continue;
+    const key = row.event_id ? String(row.event_id) : [date, normalize(row.opponent), row.goals_for, row.goals_against].join("|");
+    const previous = unique.get(key);
+    if (!previous || row.archived === true) unique.set(key, row);
+  }
+  return [...unique.values()].sort((a, b) => Date.parse(b.date) - Date.parse(a.date)).slice(0, 10);
+};
+
 const teamIds = new Map();
 const teamIdsByLeague = new Map();
 const errors = [];
@@ -131,6 +169,10 @@ function summarize(results) {
   const cleanSheets = results.filter(item => item.goals_against === 0).length;
   const bothScored = results.filter(item => item.goals_for > 0 && item.goals_against > 0).length;
   const totals = results.map(item => item.goals_for + item.goals_against);
+  const halftimeRows = results.filter(item => item.halftime_goals_for !== null && item.halftime_goals_for !== undefined &&
+    item.halftime_goals_against !== null && item.halftime_goals_against !== undefined);
+  const halftimeFor = halftimeRows.reduce((sum, item) => sum + Number(item.halftime_goals_for), 0);
+  const halftimeAgainst = halftimeRows.reduce((sum, item) => sum + Number(item.halftime_goals_against), 0);
   const points = wins * 3 + draws;
   const lastFive = results.slice(0, 5);
   const lastFiveWins = lastFive.filter(item => item.result === "W").length;
@@ -159,6 +201,16 @@ function summarize(results) {
   const rate = (count, n) => n ? Number((count / n * 100).toFixed(1)) : null;
   return {
     sample_size: played, wins, draws, losses,
+    archive_sample_size: results.filter(item => item.archived === true).length,
+    source_count: new Set(results.map(item => item.source).filter(Boolean)).size,
+    source_urls: [...new Set(results.map(item => item.source_url).filter(isHttpUrl))],
+    half_time: {
+      sample_size: halftimeRows.length,
+      average_goals_for: halftimeRows.length ? Number((halftimeFor / halftimeRows.length).toFixed(2)) : null,
+      average_goals_against: halftimeRows.length ? Number((halftimeAgainst / halftimeRows.length).toFixed(2)) : null,
+      second_half_goals_for: halftimeRows.length ? Number((halftimeRows.reduce((sum, item) => sum + Number(item.goals_for) - Number(item.halftime_goals_for), 0) / halftimeRows.length).toFixed(2)) : null,
+      second_half_goals_against: halftimeRows.length ? Number((halftimeRows.reduce((sum, item) => sum + Number(item.goals_against) - Number(item.halftime_goals_against), 0) / halftimeRows.length).toFixed(2)) : null
+    },
     win_rate: rate(wins, played),
     points, points_per_match: played ? Number((points / played).toFixed(2)) : null,
     goals_for: goalsFor, goals_against: goalsAgainst,
@@ -286,8 +338,13 @@ for (const match of matches) {
   if (!priorityIds.has(String(match.id)) || match.sport !== "football") continue;
   const homeId = match.home_team_id ? String(match.home_team_id) : null;
   const awayId = match.away_team_id ? String(match.away_team_id) : null;
-  const homeResults = homeId ? (cache.get(homeId) || []) : [];
-  const awayResults = awayId ? (cache.get(awayId) || []) : [];
+  const kickoff = Date.parse(match.date);
+  const homeLiveResults = homeId ? (cache.get(homeId) || []) : [];
+  const awayLiveResults = awayId ? (cache.get(awayId) || []) : [];
+  const homeArchiveResults = archiveResultsFor(match.home, kickoff);
+  const awayArchiveResults = archiveResultsFor(match.away, kickoff);
+  const homeResults = mergeVerifiedResults(homeLiveResults, homeArchiveResults, kickoff);
+  const awayResults = mergeVerifiedResults(awayLiveResults, awayArchiveResults, kickoff);
   match.recent_results = [
     { team: match.home, team_id: homeId, results: homeResults, summary: summarize(homeResults) },
     { team: match.away, team_id: awayId, results: awayResults, summary: summarize(awayResults) }
@@ -602,8 +659,11 @@ await fs.writeFile(matchesFile, JSON.stringify({
   analysis_collection: {
     provider: "ESPN public team schedules",
     selected_matches: selected.length,
-    analysis_window_days: 7,
-    selection_policy: "Toutes les rencontres des 7 prochains jours, par ordre de coup d'envoi",
+    analysis_window_hours: 72,
+    selection_policy: "Rencontres prioritaires des 72 prochaines heures, par ordre de coup d'envoi",
+    archive_research_used: archiveResearchFresh,
+    archive_research_generated_at: archiveResearchFresh ? archiveResearch.generated_at : null,
+    verified_archive_team_profiles: archiveProfiles.size,
     enriched_matches: enriched,
     teams_requested: teamIds.size,
     team_schedule_errors: errors,
