@@ -722,3 +722,14 @@ Lecture des archives annuelles :
 - **Validation :** `validate-archive-memory.mjs` vérifie que les totaux par sport correspondent au total de l'index et au nombre global de résultats vérifiés.
 - **Tests de syntaxe :** compilation réussie de l'agent d'archives, de l'agent d'audit, du validateur, du constructeur de base, du simulateur, du rapport système et de la page Pilotage.
 - **État restant :** le workflow de coordination qui doit régénérer les rapports avec cette nouvelle ventilation est en attente ; confirmer sa réussite avant de considérer le nouveau rapport par sport comme publié.
+
+### Session — 2026-12-25 18:45 UTC — Mémoire historique interne validée
+
+- **Décision appliquée :** Banque de données et Archives restent des modules de mémoire internes, absents de la navigation utilisateur et de l'artefact GitHub Pages. Le déploiement public ne copie que les six pages et les quatre JSON nécessaires à leur affichage.
+- **Agent historique exécuté :** `archive-research-agent`, suivi de l'étape d'audit et d'index interne. Le workflow `51831222973` s'est terminé avec succès.
+- **Archives de clubs étudiées :** 3 923 fiches lues ; 3 222 explicitement terminées ; 3 173 résultats acceptés avec score et preuve source horodatée ; 701 statuts non confirmés et 49 scores absents exclus des bilans. 408 profils d'équipes et 2 240 paires de confrontations ; 3 140 résultats avec mi-temps ; 3 028 événements de buts ; 2 088 fiches avec buteurs nommés.
+- **Références externes multi-sports séparées :** 20 372 résultats d'équipes nationales, 927 profils, couvrant football, rugby, basketball, volleyball, handball et cricket ; 60 résumés de matchs de cricket Cricsheet ; 19 400 lignes de statistiques NFL pour 2 024 joueurs. Les profils conservent sport, niveau, source, licence et date ; ils ne sont pas mélangés aux archives des clubs.
+- **Simulateur :** mémoire d'archives fraîche utilisée ; 105 simulations sur 112 candidates, 7 sans historique suffisant ; 43 simulations ont intégré au moins un résultat d'archive ; 15 confrontations directes vérifiées disponibles ; aucune donnée bookmaker utilisée. Les prédictions ne sont pas encore évaluées : 0 résultat final rapproché dans le ledger à ce cycle.
+- **Mode réel :** traitements déterministes et auditables, pas un LLM autonome. Les données manquantes restent absentes.
+- **Confidentialité :** les archives et bases internes sont exclues de l'artefact Pages. Le dépôt GitHub restant public, les fichiers versionnés demeurent consultables directement sur GitHub ; cela n'est pas une confidentialité complète.
+- **Prochaine action exacte :** brancher progressivement les références nationales, cricket et statistiques joueurs aux spécialistes de leur sport, sans jamais mélanger sélections nationales et clubs. Vérifier ensuite les sources d'événements (tirs, corners, cartons, fautes) avant de les intégrer au simulateur. Étendre la couverture sans prétendre qu'elle est déjà mondiale ou complète.
