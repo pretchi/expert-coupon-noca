@@ -416,3 +416,16 @@ L'audit du dépôt a montré que plusieurs anciennes notes mentionnaient des scr
 - **État des Actions au moment de la note :** workflow de coordination en attente ; aucune réussite complète du nouveau cycle ni preuve de consommation par le simulateur encore revendiquée.
 - **Confidentialité :** « interne » signifie non exposé dans la navigation et utilisé par le moteur ; le dépôt GitHub demeure public. Pour rendre les fichiers réellement privés, il faudra une migration vers un dépôt privé ou un stockage authentifié.
 - **Prochaine action exacte :** laisser terminer le workflow, lire les logs de l'étape `validate-archive-memory.mjs`, puis vérifier `archive_research_used` et les résultats effectivement retenus dans `data/simulation-lab.json`.
+
+
+### Session continue — Banque de données et Archives internes
+
+- **Demande du propriétaire :** ne pas présenter Banque de données et Archives comme rubriques publiques de navigation ; conserver ces éléments en interne et charger un agent de les étudier pour les restituer ultérieurement au simulateur lorsqu'ils seront utiles.
+- **Audit du dépôt :** les pages de navigation publiées sont Accueil, À venir, En direct, Analyses, Pilotage et IA locale. Aucune page `database.html` ni `archive.html` n'existe dans l'arborescence actuelle ; aucune nouvelle page publique de ce type ne doit être créée.
+- **État de l'architecture :** les données internes existent déjà dans `data/archive/`, `data/archive-research.json`, `data/archive-study.json`, `data/archive-intelligence.json`, `data/match-knowledge.json` et `data/prediction-ledger.json`.
+- **Agent existant :** `scripts/archive-research-agent.mjs` étudie les archives confirmées ; `scripts/archive-study-agent.mjs` produit un rapport de couverture et une mémoire `archive-intelligence.json). Le workflow `.github/workflows/agents.yml` exécute l'étude et la validation avant la simulation.
+- **Amélioration réalisée :** `scripts/simulate-matches.mjs` charge désormais `data/archive-intelligence.json` en priorité lorsque le rapport est récent (36 h maximum), comporte une date d'archive et des scores confirmés. Il utilise les profils d'équipes et confrontations historiques issus de l'agent d'étude. Si cette mémoire n'est pas fraîche, il utilise seulement la recherche d'archives fraîche comme solution de repli. Les contrôles de provenance, de score, d'horodatage et de date antérieure au coup d'envoi restent appliqués.
+- **Workflow :** ajout de `scripts/archive-study-agent.mjs` aux chemins déclenchant le workflow quand le code de l'agent change.
+- **Pilotage :** la page `status.html` présente déjà un résumé interne des archives (rencontres conservées, résultats vérifiés, équipes et confrontations) sans publier les dossiers détaillés.
+- **Limite importante :** les fichiers JSON servis par un dépôt public GitHub Pages sont techniquement téléchargeables. Ils sont internes à l'architecture et masqués de la navigation, mais pas confidentiels. Ne pas prétendre qu'ils sont protégés par authentification.
+- **Prochaine action :** laisser le workflow déclenché par la modification de `scripts/simulate-matches.mjs` terminer ; contrôler sa validation de mémoire, le résultat de la simulation et les rapports Pilotage. Puis étendre progressivement la mémoire étudiée aux autres sports, sans supposer que la couverture football actuelle est déjà multi-sports.
