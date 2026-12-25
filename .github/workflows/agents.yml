@@ -109,8 +109,8 @@ jobs:
         run: node scripts/run-agent-step.mjs "archive-study" "Audit archive quality and build the retrieval index" "scripts/archive-study-agent.mjs"
       - name: Build the reusable sports knowledge base
         run: node scripts/run-agent-step.mjs "knowledge-base" "Build the reusable sports knowledge base" "scripts/build-knowledge-base.mjs"
-       - name: Run independent basketball simulations from verified internal history
-         run: node scripts/run-agent-step.mjs "basketball-simulation" "Run independent basketball simulations from verified internal history" "scripts/simulate-basketball.mjs"
+      - name: Run independent basketball simulations from verified internal history
+        run: node scripts/run-agent-step.mjs "basketball-simulation" "Run independent basketball simulations from verified internal history" "scripts/simulate-basketball.mjs"
       - name: Validate internal archive memory and simulator retrieval data
         run: node scripts/run-agent-step.mjs "archive-memory-validation" "Validate internal archive memory and simulator retrieval data" "scripts/validate-archive-memory.mjs"
       - name: Run independent sports-only match simulations using refreshed archive memory
