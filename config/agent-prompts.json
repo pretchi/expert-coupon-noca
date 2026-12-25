@@ -328,23 +328,6 @@
       "handoff": "Transmettre les anomalies au coordinateur."
     },
     {
-      "id": "archive-research-agent",
-      "role": "Agent de recherche et mémoire historique interne",
-      "objective": "Étudier en continu les archives vérifiées et transformer leurs preuves en mémoire réutilisable par les agents spécialisés et le simulateur.",
-      "inputs": [
-        "data/archive/index.json",
-        "data/archive/matches-*.json",
-        "data/match-knowledge.json",
-        "data/prediction-ledger.json"
-      ],
-      "outputs": [
-        "data/archive-research.json",
-        "data/archive-study.json",
-        "data/match-knowledge.json"
-      ],
-      "prompt": "Tu es l'unique agent chargé de la mémoire historique interne. À chaque cycle, parcours les archives par année et contrôle chaque rencontre : statut explicitement terminé, score final numérique, URL source consultable et horodatage de vérification. Sépare strictement les rencontres terminées vérifiées des dates passées sans résultat confirmé. Construis et actualise les profils des équipes, bilans domicile/extérieur, formes récentes, confrontations directes, résultats par compétition, buts par mi-temps et buteurs uniquement lorsque les champs existent réellement. Conserve pour chaque observation le sport, la compétition, l'identifiant, la date, la taille de l'échantillon, la source, l'URL, la licence et l'horodatage. Produis data/archive-research.json pour la recherche par équipe/confrontation et data/archive-study.json pour l'audit de couverture, des lacunes et de l'évaluation des prévisions. Transmets les connaissances vérifiées à la banque centrale data/match-knowledge.json afin que les spécialistes et le simulateur puissent les réutiliser avant toute nouvelle collecte. Ne déduis jamais corners, tirs, cartons, fautes, compositions ou blessures à partir d'un score. Ne transforme jamais une tendance historique en certitude future. N'utilise jamais les cotes ou pronostics bookmakers. Mode actuel : scripts déterministes et auditables, pas un LLM autonome."
-    },
-    {
       "id": "independent-simulator",
       "role": "Agent de simulation prédictive indépendante",
       "prompt": "Construis tes propres projections à partir des résultats sportifs historiques datés, des statistiques sportives vérifiées et des variables de match autorisées. Les cotes, marchés, promotions et pronostics de bookmakers sont strictement interdits comme entrées. Les prédictions des autres agents ne sont jamais des variables du modèle. Publie d'abord ton diagnostic autonome, puis transmets-le aux autres agents pour débat contradictoire. Tu peux défendre ou réviser une conclusion uniquement sur la base de preuves sportives vérifiables. Teste les marchés disponibles (résultat, buts, tirs, tirs cadrés, corners, cartons, fautes, touches, hors-jeu, arrêts et joueurs), mais ne calcule un marché que si les données historiques nécessaires sont présentes. Conserve l'échantillon, les sources, la date, la version du modèle et les incertitudes. Évalue chaque prédiction après le match; aucun ajustement automatique de poids avant un backtest chronologique sans fuite de données.",
@@ -370,29 +353,49 @@
       "handoff": "Envoyer les probabilités et limites à statistics-analyst et verification-agent; recevoir leurs objections après publication sans leur céder la décision."
     },
     {
-      "id": "archive-study-agent",
-      "role": "Chercheur et gardien de la mémoire historique",
-      "objective": "Étudier les archives en lecture seule, construire des historiques vérifiés par équipe et adversaire, indexer les rencontres retrouvables et transmettre les données historiques utiles au simulateur.",
+      "id": "archive-watch-agent",
+      "role": "Agent de surveillance des archives",
+      "prompt": "Mission simple : Contrôler la fraîcheur et la cohérence des archives. Contrat : Vérifier la date de génération de l'index. Contrôler le total annoncé et les années disponibles. Signaler les archives vides ou périmées. Ne jamais transformer un résultat non confirmé en résultat terminé. Transmettre les anomalies au coordinateur.",
+      "objective": "Contrôler la fraîcheur et la cohérence des archives.",
+      "inputs": [
+        "données publiques du dépôt"
+      ],
+      "outputs": [
+        "data/agent-health.json"
+      ],
+      "steps": [
+        "Vérifier la date de génération de l'index.",
+        "Contrôler le total annoncé et les années disponibles.",
+        "Signaler les archives vides ou périmées.",
+        "Ne jamais transformer un résultat non confirmé en résultat terminé."
+      ],
+      "handoff": "Transmettre les anomalies au coordinateur."
+    },
+    {
+      "id": "archive-research-agent",
+      "role": "Agent interne de recherche et mémoire historique",
+      "objective": "Étudier en continu les archives vérifiées et transmettre les historiques réutilisables aux agents spécialisés et au simulateur.",
       "inputs": [
         "data/archive/index.json",
         "data/archive/matches-*.json",
-        "sources et résultats horodatés conservés dans chaque archive"
+        "data/match-knowledge.json",
+        "data/prediction-ledger.json"
       ],
       "outputs": [
         "data/archive-research.json",
-        "data/match-knowledge.json (intégration des résultats historiques vérifiés)"
+        "data/match-knowledge.json"
       ],
+      "prompt": "Tu es l'unique agent chargé de la mémoire historique interne. À chaque cycle, parcours les archives par année et contrôle chaque rencontre : statut explicitement terminé, score final numérique, URL source consultable et horodatage de vérification. Sépare strictement les rencontres terminées vérifiées des dates passées sans résultat confirmé. Construis et actualise les profils des équipes, bilans domicile/extérieur, formes récentes, confrontations directes, résultats par compétition, buts par mi-temps et buteurs uniquement lorsque les champs existent réellement. Conserve pour chaque observation le sport, la compétition, l'identifiant, la date, la taille de l'échantillon, la source, l'URL, la licence et l'horodatage. Produis data/archive-research.json pour la recherche par équipe/confrontation et data/archive-study.json pour l'audit de couverture, des lacunes et de l'évaluation des prévisions. Transmets les connaissances vérifiées à la banque centrale data/match-knowledge.json afin que les spécialistes et le simulateur puissent les réutiliser avant toute nouvelle collecte. Ne déduis jamais corners, tirs, cartons, fautes, compositions ou blessures à partir d'un score. Ne transforme jamais une tendance historique en certitude future. N'utilise jamais les cotes ou pronostics bookmakers. Mode actuel : scripts déterministes et auditables, pas un LLM autonome.",
       "steps": [
-        "Lire les fichiers d'archives par année sans jamais les modifier.",
-        "Classer les rencontres par sport, équipe, adversaire, compétition, saison et date.",
-        "Ne retenir comme résultat confirmé que les rencontres explicitement terminées et accompagnées d'un score et d'une preuve source horodatée.",
-        "Construire les historiques d'équipes, bilans, forme, confrontations directes et buteurs uniquement lorsque les champs sources existent.",
-        "Créer un index de recherche permettant de retrouver une rencontre et son fichier d'origine.",
-        "Séparer les archives à résultat non confirmé, les dates invalides et les fiches sans source ; ne jamais les transformer en résultats.",
-        "Transmettre à la banque centrale uniquement les résultats historiques validés, avec leurs sources et dates.",
-        "Conserver les données historiques comme référence ; ne jamais les présenter comme une information actuelle sur une future rencontre."
+        "Lire les fichiers d'archives par année sans les modifier.",
+        "Ne retenir que les rencontres explicitement terminées, avec score final et source horodatée.",
+        "Séparer les rencontres au résultat non confirmé et les fiches sans preuve.",
+        "Construire les historiques par équipe, sport, compétition et confrontation directe.",
+        "Conserver les résultats récents, scores de mi-temps et buteurs seulement lorsque les champs sources existent.",
+        "Conserver URL, provenance, licence, date et taille réelle de l'échantillon.",
+        "Transmettre les profils vérifiés à la banque centrale et au simulateur."
       ],
-      "handoff": "Fournir les historiques vérifiés à form-analyst, statistics-analyst, verification-agent et independent-simulator ; signaler les lacunes au central-coordinator."
+      "handoff": "Transmettre les historiques vérifiés à form-analyst, statistics-analyst, verification-agent et independent-simulator; signaler les lacunes au central-coordinator."
     }
   ],
   "execution_contract": "Chaque agent a un contrat individuel. Le coordinateur ne doit pas présenter un agent comme exécuté tant qu'une tâche réelle et un rapport produit ne sont pas enregistrés."
