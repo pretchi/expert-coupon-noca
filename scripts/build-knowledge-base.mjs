@@ -11,6 +11,8 @@ let externalSports = { team_results: [], cricket_match_summaries: [], nfl_refere
 try { externalSports = JSON.parse(await fs.readFile('data/external-sports-knowledge.json', 'utf8')); } catch {}
 let archiveResearch = { generated_at: null, coverage: {}, teams: {} };
 try { archiveResearch = JSON.parse(await fs.readFile("data/archive-research.json", "utf8")); } catch {}
+let archiveIntelligence = { external_team_profiles: {}, external_cricket_matches: [], external_player_statistics: {}, external_reference_catalogue: {} };
+try { archiveIntelligence = JSON.parse(await fs.readFile("data/archive-intelligence.json", "utf8")); } catch {}
 let database = { version: 1, created_at: new Date().toISOString(), updated_at: null, fixtures: {}, teams: {}, results: {}, sources: {}, external_sports: {} };
 try { database = { ...database, ...JSON.parse(await fs.readFile(databasePath, "utf8")) }; } catch {}
 const now = new Date().toISOString();
@@ -205,6 +207,106 @@ for (const team of Object.values(database.teams)) {
     losses: played.slice(0, 10).filter(item => item.result === "L").length
   };
 }
+
+const basketballResults = { ...(database.sport_history?.basketball?.results || {}) };
+let basketballFixturesWithAnalysis = 0;
+for (const match of matches) {
+  if (match.sport !== "basketball" || match.basketball_analysis?.status !== "available") continue;
+  basketballFixturesWithAnalysis++;
+  for (const side of ["home", "away"]) {
+    const teamName = match[side];
+    const teamSection = match.basketball_analysis?.[side];
+    if (!teamName || !Array.isArray(teamSection?.recent_results)) continue;
+    for (const item of teamSection.recent_results) {
+      const resultDate = Date.parse(item.date || "");
+      const fixtureDate = Date.parse(match.date || "");
+      const pointsFor = item.points_for ?? item.score_for;
+      const pointsAgainst = item.points_against ?? item.score_against;
+      if (!Number.isFinite(resultDate) || !Number.isFinite(fixtureDate) || resultDate >= fixtureDate ||
+          !Number.isFinite(Number(pointsFor)) || !Number.isFinite(Number(pointsAgainst)) ||
+          Number(pointsFor) < 0 || Number(pointsAgainst) < 0 ||
+          !["W", "L"].includes(item.result) || !isHttpUrl(item.source_url) ||
+          !Number.isFinite(Date.parse(item.verified_at || ""))) continue;
+      const opponent = item.opponent || (side === "home" ? match.away : match.home);
+      const eventId = String(item.event_id || ["basketball", item.date, normalize(teamName), normalize(opponent)].join("|"));
+      const teamKey = normalize(teamName);
+      const resultKey = [teamKey, eventId, item.date].join("|");
+      const old = basketballResults[resultKey] || {};
+      basketballResults[resultKey] = {
+        ...old, id: resultKey, event_id: eventId, date: item.date, sport: "basketball",
+        competition: item.competition || match.competition || null,
+        team: teamName, opponent, side: item.venue || null,
+        score_for: Number(pointsFor), score_against: Number(pointsAgainst), score_unit: "points",
+        points_for: Number(pointsFor), points_against: Number(pointsAgainst),
+        result: item.result, source: item.source || "ESPN", source_url: item.source_url,
+        verified_at: item.verified_at, retrieved_for_fixture_id: String(match.id || ""),
+        historical_sample_type: "recent_completed_team_schedule"
+      };
+      addSource(item.source_url, { role: "verified_basketball_recent_results", sport: "basketball", competition: item.competition || match.competition, verified_at: item.verified_at });
+    }
+  }
+}
+const basketballTeams = {};
+for (const result of Object.values(basketballResults)) {
+  const key = normalize(result.team);
+  if (!key) continue;
+  const profile = basketballTeams[key] || (basketballTeams[key] = {
+    id: key, name: result.team, sport: "basketball", sports: ["basketball"],
+    competitions: [], source_urls: [], last_results: []
+  });
+  if (result.competition && !profile.competitions.includes(result.competition)) profile.competitions.push(result.competition);
+  if (result.source_url && !profile.source_urls.includes(result.source_url)) profile.source_urls.push(result.source_url);
+  profile.last_results.push(result);
+}
+for (const profile of Object.values(basketballTeams)) {
+  const rows = profile.last_results.sort((a, b) => Date.parse(b.date) - Date.parse(a.date));
+  profile.sample_size = rows.length;
+  profile.wins = rows.filter(row => row.result === "W").length;
+  profile.losses = rows.filter(row => row.result === "L").length;
+  profile.average_points_for = rows.length ? Number((rows.reduce((sum, row) => sum + row.points_for, 0) / rows.length).toFixed(2)) : null;
+  profile.average_points_against = rows.length ? Number((rows.reduce((sum, row) => sum + row.points_against, 0) / rows.length).toFixed(2)) : null;
+  profile.average_total_points = rows.length ? Number((rows.reduce((sum, row) => sum + row.points_for + row.points_against, 0) / rows.length).toFixed(2)) : null;
+  profile.form_last_10 = rows.slice(0, 10).map(row => row.result).join("");
+  profile.source_count = new Set(rows.map(row => row.source_url)).size;
+  profile.last_results = rows.slice(0, 20);
+  profile.home_sample = rows.filter(row => row.side === "home").length;
+  profile.away_sample = rows.filter(row => row.side === "away").length;
+}
+database.sport_history = {
+  ...(database.sport_history || {}),
+  basketball: {
+    generated_at: now,
+    source: "ESPN completed team schedules",
+    source_policy: "Recent verified results only; no bookmaker inputs; club basketball kept separate from national-team profiles.",
+    fixtures_with_available_analysis: basketballFixturesWithAnalysis,
+    teams: basketballTeams,
+    results: basketballResults,
+    coverage: {
+      teams_profiled: Object.keys(basketballTeams).length,
+      verified_team_results: Object.keys(basketballResults).length,
+      source_domains: new Set(Object.values(basketballResults).map(row => {
+        try { return new URL(row.source_url).hostname; } catch { return ""; }
+      }).filter(Boolean)).size
+    }
+  },
+  national_team_references: {
+    source_file: "data/archive-intelligence.json",
+    level: "national_team",
+    profiles: Object.keys(archiveIntelligence.external_team_profiles || {}).length,
+    sports: Object.keys(archiveIntelligence.external_reference_catalogue?.sports || {}),
+    note: "Separate from club histories; use only for explicitly identified national-team fixtures."
+  },
+  cricket_references: {
+    source_file: "data/archive-intelligence.json",
+    matches: (archiveIntelligence.external_cricket_matches || []).length,
+    note: "Cricsheet match summaries; filter by format and sample size before use."
+  },
+  american_football_player_references: {
+    source_file: "data/archive-intelligence.json",
+    rows: Number(archiveIntelligence.external_player_statistics?.rows || 0),
+    note: "Player statistics only; not team match results."
+  }
+};
 database.external_sports = {
   data_file: "data/external-sports-knowledge.json",
   generated_at: externalSports.generated_at || null,
@@ -225,7 +327,9 @@ database.stats = {
   verified_archived_results: Number(archiveResearch.coverage?.verified_finished || 0),
   external_national_team_results: (externalSports.team_results || []).length,
   external_cricket_matches: (externalSports.cricket_match_summaries || []).length,
-  archived_teams_profiled: Object.keys(archiveResearch.teams || {}).length
+  archived_teams_profiled: Object.keys(archiveResearch.teams || {}).length,
+  basketball_historical_results: Object.keys(basketballResults).length,
+  basketball_teams_profiled: Object.keys(basketballTeams).length
 };
 await fs.writeFile(databasePath, JSON.stringify(database, null, 2) + "\n");
 console.log("Sports knowledge base updated:", JSON.stringify(database.stats));
