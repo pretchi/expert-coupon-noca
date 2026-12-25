@@ -4,7 +4,7 @@ const read = async (path, fallback = {}) => {
   try { return JSON.parse(await fs.readFile(path, "utf8")); }
   catch { return fallback; }
 };
-const [matchesData, board, health, registry, calendar, archive, simulation, archiveResearch] = await Promise.all([
+const [matchesData, board, health, registry, calendar, archive, simulation, archiveIntelligence] = await Promise.all([
   read("data/matches.json", { matches: [] }),
   read("data/agent-board.json", { agents: [], messages: [], task_queue: [], priority_queue: [] }),
   read("data/agent-health.json", { summary: {}, agents: [] }),
@@ -12,7 +12,7 @@ const [matchesData, board, health, registry, calendar, archive, simulation, arch
   read("data/calendar.json", {}),
   read("data/archive/index.json", {}),
   read("data/simulation-lab.json", { predictions: [], generated_at: null }),
-  read("data/archive-research.json", { coverage: {}, teams: {}, head_to_head: {}, generated_at: null }),
+  read("data/archive-intelligence.json", { generated_at: null, quality: {}, sports: {}, teams: {}, head_to_head: {} })
 ]);
 const now = new Date();
 const nowIso = now.toISOString();
@@ -111,13 +111,15 @@ add("archive-watch-agent", "check_archive_freshness", "normal",
   "Contrôler la fraîcheur de l'archive et les rencontres terminées.",
   [], "scripts/archive.mjs", freshHours(archiveAt, 36) ? "completed" : "review_required",
   "Index d'archive horodaté et cohérent.");
-const researchFresh = freshHours(archiveResearch.generated_at, 36);
-const verifiedArchiveResults = Number(archiveResearch.coverage?.verified_finished || 0);
-add("archive-research-agent", "study_and_index_verified_history", "high",
-  "Étudier les archives terminées avec score et provenance vérifiés, puis alimenter la mémoire sportive interne réutilisable.",
+const archiveResearchFresh = freshHours(archiveIntelligence.generated_at, 36);
+const archiveRecordsRead = Number(archiveIntelligence.quality?.archive_records_read || 0);
+const verifiedArchiveResults = Number(archiveIntelligence.quality?.confirmed_score_records || 0);
+const archiveResearchReady = archiveResearchFresh && archiveRecordsRead > 0;
+add("archive-research-agent", "study_and_index_verified_historical_archives", "high",
+  "Étudier les archives terminées, vérifier les résultats et préparer une mémoire historique interne réutilisable à la demande.",
   [], "scripts/archive-research-agent.mjs",
-  researchFresh ? "completed" : "review_required",
-  "Profils d'équipes, confrontations, résultats historiques et rapport de couverture, tous traçables. Résultats vérifiés disponibles : " + verifiedArchiveResults + ".");
+  archiveResearchReady ? "completed" : "review_required",
+  "Index interne par équipe, sport, compétition et confrontation; " + verifiedArchiveResults + " résultats avec score confirmé, URL et date de vérification.");
 const counts = Object.fromEntries(["completed", "in_progress", "queued", "review_required"].map(status =>
   [status, orders.filter(order => order.status === status).length]));
 const output = {
