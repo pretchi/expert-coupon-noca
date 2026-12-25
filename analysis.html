@@ -13,7 +13,9 @@
 const $=id=>document.getElementById(id),esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const date=v=>{const d=new Date(v);return Number.isFinite(+d)?new Intl.DateTimeFormat('fr-FR',{dateStyle:'full',timeStyle:'short',timeZone:'Africa/Algiers'}).format(d):'Date non communiquée'};
 const pct=v=>Number.isFinite(Number(v))?Number(v).toFixed(1)+' %':'Non disponible';
-const sourceLinks=m=>[...new Set([...(m.source_urls||[]),...(m.source_records||[]).map(x=>x.source_url).filter(Boolean)])].map(u=>'<p class="source"><a href="'+esc(u)+'" target="_blank" rel="noopener noreferrer">'+esc(u)+'</a></p>').join('')||'<p class="muted">Aucune URL de source publiée avec cette rencontre.</p>';
+const sourceLinks=(m,p)=>{const h2h=p.contextual_evidence?.head_to_head?.matches||[];const urls=[...(m.source_urls||[]),...(m.source_records||[]).map(x=>x.source_url),...(p.evidence?.source_urls||[]),...h2h.map(x=>x.source_url)].filter(u=>typeof u==='string'&&/^https?:\/\//i.test(u));return [...new Set(urls)].map(u=>'<p class="source"><a href="'+esc(u)+'" target="_blank" rel="noopener noreferrer">'+esc(u)+'</a></p>').join('')||'<p class="muted">Aucune URL de source publiée avec cette analyse.</p>';};
+const sampleLabel=p=>{const e=p.evidence||{};if(p.sample)return (p.sample.home??'—')+' / '+(p.sample.away??'—')+' matchs';if(Number.isFinite(Number(e.home_recent_matches))||Number.isFinite(Number(e.away_recent_matches)))return (e.home_recent_matches??'—')+' / '+(e.away_recent_matches??'—')+' matchs · archives '+(e.home_confirmed_archive_sample??0)+' / '+(e.away_confirmed_archive_sample??0);return 'Échantillon non communiqué';};
+const marketSection=(title,body)=>body?'<section class="detail"><h3>'+esc(title)+'</h3>'+body+'</section>':'';
 async function load(){
  try{
   const [mr,sr]=await Promise.all([fetch('./data/matches.json',{cache:'no-store'}),fetch('./data/simulation-lab.json',{cache:'no-store'})]);
@@ -35,14 +37,30 @@ async function load(){
   $('content').innerHTML=[...groups.entries()].map(([day,items])=>'<section class="day"><h2>'+esc(date(day+'T12:00:00Z').split(' à ')[0])+' · '+items.length+' analyse(s)</h2><div class="grid">'+items.map(({m,p,kind})=>{
    const best=(p.markets?.result_1x2||[]).slice().sort((a,b)=>Number(b.probability_percent)-Number(a.probability_percent))[0];
    const signal=best?((best.selection==='1'?m.home:best.selection==='2'?m.away:'Match nul')+' · '+pct(best.probability_percent)):p.projection?.lean||p.statistical_lean?.outcome||'Analyse disponible';
-   const sample=p.sample?((p.sample.home??'—')+' / '+(p.sample.away??'—')+' matchs'):'Échantillon non communiqué';
+   const sample=sampleLabel(p);
    return '<button class="tile" type="button" data-id="'+esc(m.id)+'"><span class="tile-top"><span>'+esc(m.competition||m.sport||kind)+'</span><b>'+esc(new Intl.DateTimeFormat('fr-FR',{hour:'2-digit',minute:'2-digit',timeZone:'Africa/Algiers'}).format(new Date(m.date)))+'</b></span><span class="tile-teams"><span>'+esc(m.home)+'</span><small>VS</small><span>'+esc(m.away)+'</span></span><span class="tile-signal">'+esc(signal)+'</span><span class="tile-bottom"><span>'+esc(kind.toUpperCase())+'</span><small>'+esc(sample)+'</small></span></button>';
   }).join('')+'</div></section>').join('');
   $('content').querySelectorAll('[data-id]').forEach(btn=>btn.addEventListener('click',()=>{const row=rows.get(btn.dataset.id);if(!row)return;const {m,p}=row;
-   const markets=p.markets||{},outcomes=markets.result_1x2||[];
-   const probs=outcomes.map(x=>'<p><b>'+esc(x.selection)+'</b> : '+pct(x.probability_percent??(Number(x.probability)*100))+'</p>').join('');
-   const stats=m.basketball_analysis||{};
-   $('detailContent').innerHTML='<h2>'+esc(m.home)+' — '+esc(m.away)+'</h2><p class="muted">'+esc(m.competition||m.sport)+' · '+esc(date(m.date))+'</p><section class="detail"><h3>Résultat de l’analyse</h3>'+probs+(p.expected_goals?'<p>Buts attendus : '+esc(p.expected_goals.home)+' — '+esc(p.expected_goals.away)+'</p>':'')+(p.projection?'<p>Projection : '+esc(JSON.stringify(p.projection))+'</p>':'')+'<p>Modèle : '+esc(p.model||'non communiqué')+'</p><p>Confiance : '+esc(p.confidence||'non communiquée')+'</p><p>Échantillon : '+esc(JSON.stringify(p.sample||{}))+'</p></section><section class="detail"><h3>Indépendance et limites</h3><p>Utilisation de données bookmaker : '+(p.independence?.bookmaker_data_used===false?'Non':'Non précisée')+'</p><p>Statistiques absentes : non calculées.</p><p class="muted">'+esc(p.note||p.message||'Les projections restent conditionnées à la qualité et à la taille de l’échantillon.')+'</p></section><section class="detail"><h3>Sources de la rencontre</h3>'+sourceLinks(m)+'</section>';
+   const markets=p.markets||{},e=p.evidence||{},h2h=p.contextual_evidence?.head_to_head||{};
+   const rows=(items,render)=>Array.isArray(items)?items.map(render).join(''):'';
+   const outcomes=rows(markets.result_1x2,x=>'<p><b>'+esc(x.selection==='1'?m.home:x.selection==='2'?m.away:x.selection)+'</b> : '+pct(x.probability_percent??(Number(x.probability)*100))+'</p>');
+   const doubleChance=rows(markets.double_chance,x=>'<p><b>'+esc(x.selection)+'</b> : '+pct(x.probability_percent)+'</p>');
+   const totals=rows(markets.total_goals_over,x=>'<p><b>Total '+esc(x.line)+' buts</b> · Plus : '+pct(x.over_percent)+' · Moins : '+pct(x.under_percent)+'</p>');
+   const btts=markets.both_teams_to_score?'<p>Oui : '+pct(markets.both_teams_to_score.yes_percent)+' · Non : '+pct(markets.both_teams_to_score.no_percent)+'</p>':'';
+   const scores=rows(markets.most_likely_scores,x=>'<p><b>'+esc(x.score)+'</b> : '+pct(x.probability_percent)+'</p>');
+   const h2hRows=rows(h2h.matches,x=>'<p>'+esc(date(x.date))+' · '+esc(x.home)+' '+esc(x.home_score)+' — '+esc(x.away_score)+' '+esc(x.away)+'</p>');
+   const archiveText='Historique vérifié utilisé : '+(e.home_confirmed_archive_sample??0)+' résultat(s) pour '+esc(m.home)+' et '+(e.away_confirmed_archive_sample??0)+' pour '+esc(m.away)+'.';
+   const inputText=Array.isArray(p.independence?.inputs)?p.independence.inputs.join(' · '):'Non communiqué';
+   const limits=Array.isArray(p.limitations)?'<ul>'+p.limitations.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul>':'<p class="muted">Les statistiques absentes ne sont pas estimées.</p>';
+   const model=p.model||'non communiqué';
+   $('detailContent').innerHTML='<h2>'+esc(m.home)+' — '+esc(m.away)+'</h2><p class="muted">'+esc(m.competition||m.sport)+' · '+esc(date(m.date))+'</p>'+
+    marketSection('Résultat 1X2',outcomes)+marketSection('Double chance',doubleChance)+marketSection('Total de buts',totals)+marketSection('Les deux équipes marquent',btts)+marketSection('Scores exacts les plus probables',scores)+
+    (p.expected_goals?marketSection('Buts attendus','<p>'+esc(m.home)+' : <b>'+esc(p.expected_goals.home)+'</b> · '+esc(m.away)+' : <b>'+esc(p.expected_goals.away)+'</b></p>'):'')+
+    (p.projection?marketSection('Projection','<p>'+esc(JSON.stringify(p.projection))+'</p>'):'')+
+    marketSection('Échantillon et preuves','<p>Rencontres récentes utilisées : '+esc(e.home_recent_matches??p.sample?.home??'—')+' pour '+esc(m.home)+' · '+esc(e.away_recent_matches??p.sample?.away??'—')+' pour '+esc(m.away)+'.</p><p>'+archiveText+'</p><p>URLs de preuve : '+esc(e.source_count??'—')+' · domaines distincts : '+esc(e.source_domain_count??'—')+'</p><p>Dernier résultat utilisé : '+esc(e.latest_result_date?date(e.latest_result_date):'Non communiqué')+'</p><p>Confiance : <b>'+esc(p.confidence||'non communiquée')+'</b></p><p>Modèle : '+esc(model)+'</p>')+
+    marketSection('Confrontations historiques · contexte séparé','<p>Échantillon : '+esc(h2h.sample_size??0)+' · Influence sur les probabilités : '+(h2h.influence_on_probabilities===false?'Aucune':'Non précisée')+'</p>'+h2hRows)+
+    marketSection('Indépendance et limites','<p>Données bookmaker utilisées : '+(p.independence?.bookmaker_data_used===false?'Non':'Non précisé')+'.</p><p>Entrées du modèle : '+esc(inputText)+'</p>'+limits+'<p class="muted">'+esc(p.note||p.message||'Les projections dépendent de la qualité et de la taille de l’échantillon.')+'</p>')+
+    marketSection('Sources consultables',sourceLinks(m,p));
    $('detail').showModal();
   }));
  }catch(e){$('state').textContent='Erreur de chargement : '+e.message;$('content').innerHTML='<div class="empty">Impossible de charger les analyses publiées.</div>';}
