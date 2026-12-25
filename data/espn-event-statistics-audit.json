@@ -1,138 +1,14 @@
 {
   "schema_version": 1,
-  "audited_at": "2026-12-25T20:45:55.627Z",
+  "audited_at": "2026-12-25T20:47:37.540Z",
   "purpose": "One-sample internal validation only; no odds, no prediction inputs, no public publication.",
   "provider": "ESPN public event summary",
-  "status": "sample_received_with_statistics",
-  "requests_made": 1,
-  "sample": {
-    "sport": "football",
-    "slug": "por.1",
-    "event_id": "401885362",
-    "match_id": "espn-401885352",
-    "upcoming_match": "FC Porto - C.D. Nacional",
-    "historical_team": "FC Porto",
-    "historical_opponent": "FC Famalicao",
-    "historical_competition": "Portuguese Primeira Liga",
-    "historical_date": "2026-12-21T20:45:00.000Z",
-    "source_url": "https://site.api.espn.com/apis/site/v2/sports/soccer/por.1/summary?event=401885362"
-  },
-  "available_team_statistics": [
-    "accurateCrosses",
-    "accurateLongBalls",
-    "accuratePasses",
-    "blockedShots",
-    "crossPct",
-    "effectiveClearance",
-    "effectiveTackles",
-    "foulsCommitted",
-    "interceptions",
-    "longballPct",
-    "offsides",
-    "passPct",
-    "penaltyKickGoals",
-    "penaltyKickShots",
-    "possessionPct",
-    "redCards",
-    "saves",
-    "shotPct",
-    "shotsOnTarget",
-    "tacklePct",
-    "totalClearance",
-    "totalCrosses",
-    "totalLongBalls",
-    "totalPasses",
-    "totalShots",
-    "totalTackles",
-    "wonCorners",
-    "yellowCards"
-  ],
-  "available_player_statistics": [
-    "accuratePasses",
-    "bigChanceCreated",
-    "defensiveInterventions",
-    "duelsWon",
-    "effectiveTackles",
-    "goalsConceded",
-    "saves",
-    "shotsOnGoalAgainst",
-    "shotsOnTarget",
-    "totalGoals",
-    "totalPasses",
-    "totalShots"
-  ],
-  "notes": [],
-  "player_group_shapes": [],
-  "leader_group_count": 2,
-  "leader_player_count": 8,
-  "leader_group_shapes": [
-    {
-      "team": "FC Famalicao",
-      "categories": [
-        {
-          "name": "Total Shots",
-          "leaders": 1
-        },
-        {
-          "name": "Accurate Passes",
-          "leaders": 1
-        },
-        {
-          "name": "Defensive Interventions",
-          "leaders": 1
-        },
-        {
-          "name": "Saves",
-          "leaders": 1
-        }
-      ]
-    },
-    {
-      "team": "FC Porto",
-      "categories": [
-        {
-          "name": "Total Shots",
-          "leaders": 1
-        },
-        {
-          "name": "Accurate Passes",
-          "leaders": 1
-        },
-        {
-          "name": "Defensive Interventions",
-          "leaders": 1
-        },
-        {
-          "name": "Saves",
-          "leaders": 1
-        }
-      ]
-    }
-  ],
-  "payload_sections": [
-    "boxscore",
-    "broadcasts",
-    "commentary",
-    "format",
-    "gameInfo",
-    "hasOdds",
-    "header",
-    "keyEvents",
-    "lastFiveGames",
-    "leaders",
-    "meta",
-    "news",
-    "odds",
-    "pickcenter",
-    "rosters",
-    "seasonseries",
-    "standings",
-    "videos",
-    "wallclockAvailable"
-  ],
-  "boxscore_sections": [
-    "teams"
-  ],
-  "teams_in_boxscore": 2,
-  "player_groups_in_boxscore": 0
+  "status": "no_eligible_event_sample",
+  "requests_made": 0,
+  "sample": null,
+  "available_team_statistics": [],
+  "available_player_statistics": [],
+  "notes": [
+    "Aucun résultat ESPN récent avec identifiant numérique et compétition reconnue dans les dossiers des matchs prioritaires."
+  ]
 }
