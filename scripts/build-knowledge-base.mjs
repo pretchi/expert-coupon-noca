@@ -132,6 +132,7 @@ database.external_sports = {
   generated_at: externalSports.generated_at || null,
   national_team_results: (externalSports.team_results || []).length,
   cricket_match_summaries: (externalSports.cricket_match_summaries || []).length,
+  nfl_player_stats: (externalSports.nfl_player_stats || []).length,
   nfl_reference: externalSports.nfl_reference || { status: "not_loaded" },
   sources: externalSports.sources || {},
   policy: externalSports.policy || "Historical/reference only; verify match identity and date before use."
