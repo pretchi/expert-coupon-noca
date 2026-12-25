@@ -56,12 +56,12 @@ th,td{padding:7px 5px!important;overflow-wrap:anywhere}
  const $=id=>document.getElementById(id);const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
  const fmt=d=>{const x=new Date(d);return Number.isNaN(+x)?"Date inconnue":new Intl.DateTimeFormat("fr-FR",{dateStyle:"medium",timeStyle:"short",timeZone:"Africa/Algiers"}).format(x)};
  try{
-  const index=await (await fetch("./data/archive/index.json",{cache:"no-store"})).json();
+  const index=await (await fetch("./data/archive/index.json",{cache:"default"})).json();
   if(!index.years?.length){$("summary").textContent="Aucune rencontre archivée pour le moment.";$("matches").innerHTML='<div class="empty">Les premières archives apparaîtront après les rencontres terminées.</div>';return;}
   let selected=index.years[0].year;
   async function show(year){
    selected=year;$("years").innerHTML=index.years.map(y=>'<button data-year="'+y.year+'" class="'+(y.year===year?"active":"")+'">'+y.year+' · '+y.count+'</button>').join("");
-   const item=index.years.find(y=>y.year===year);const data=await (await fetch("./"+item.file,{cache:"no-store"})).json();
+   const item=index.years.find(y=>y.year===year);const data=await (await fetch("./"+item.file,{cache:"default"})).json();
    $("summary").textContent=(data.count||0)+" rencontres archivées en "+year+" · Total historique : "+index.total_archived;
    $("matches").innerHTML=(data.matches||[]).map(m=>'<article class="match"><div class="teams">'+(m.home_flag?esc(m.home_flag)+" ":"")+esc(m.home)+' — '+(m.away_flag?esc(m.away_flag)+" ":"")+esc(m.away)+'</div><div class="meta">'+esc(m.competition||m.sport)+' · '+fmt(m.date)+'</div><div class="status">'+(m.archive_status==="finished"?"Rencontre terminée":"Date passée · résultat non confirmé")+'</div></article>').join("")||'<div class="empty">Aucune rencontre dans cette archive.</div>';
    $("years").querySelectorAll("button").forEach(b=>b.addEventListener("click",()=>show(Number(b.dataset.year))));
