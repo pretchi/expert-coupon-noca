@@ -555,3 +555,15 @@ Cette clarification remplace, pour ces deux rubriques, toute exigence antérieur
 - **Publication sélective :** `.github/workflows/pages.yml` construit `_site` avec les six pages publiques et uniquement les fichiers JSON nécessaires à leur affichage. Les dossiers/fichiers internes `data/archive/`, `data/archive-research.json`, `data/archive-study.json`, `data/archive-intelligence.json` et `data/match-knowledge.json` ne sont pas copiés dans l'artefact Pages.
 
 **Limite de confidentialité à ne pas masquer :** le dépôt GitHub est actuellement public. L'exclusion de l'artefact Pages retire ces données du site publié, mais ne les rend pas privées dans GitHub : les fichiers committés restent consultables dans le dépôt public. Une confidentialité réelle exige un dépôt privé ou un stockage/backend privé authentifié. Ne jamais prétendre le contraire.
+
+
+### Mise à jour d'architecture — agent historique unique
+
+La chaîne active est simplifiée et le présent paragraphe remplace les références précédentes à deux scripts d'étude comme étapes autonomes :
+
+- `scripts/archive-research-agent.mjs` est l'unique agent programmé pour étudier les archives. Il lit les années archivées, retient les rencontres explicitement terminées, exige un score final exploitable et une preuve source horodatée, puis construit les profils d'équipes, les résultats récents, les confrontations directes et les comptes de couverture.
+- Sa sortie canonique est `data/archive-research.json`.
+- `scripts/build-knowledge-base.mjs` intègre les résultats vérifiés à la mémoire structurée `data/match-knowledge.json`.
+- `scripts/simulate-matches.mjs` lit le rapport historique avec un contrôle de fraîcheur, de source et de date antérieure au coup d'envoi.
+- `scripts/brain-director.mjs` contrôle la fraîcheur de l'agent historique et ne le marque terminé que lorsqu'un rapport récent existe.
+- Le workflow actif exécute une seule fois l'agent historique après l'archivage, puis construit la mémoire et lance le simulateur. Les anciens scripts d'étude séparés ne sont plus des étapes du workflow actif.
