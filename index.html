@@ -283,6 +283,17 @@ body:before{
 .analysis-shelf-grid.analysis-squares{display:grid!important;grid-template-columns:repeat(auto-fill,minmax(170px,1fr))!important;align-items:stretch!important;gap:10px!important}
 .analysis-shelf-grid.analysis-squares .analysis-tile{display:flex!important;aspect-ratio:1/1!important;min-height:0!important;width:100%!important;height:auto!important;cursor:pointer!important}
 @media(max-width:520px){.analysis-shelf-grid.analysis-squares{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:8px!important}.analysis-shelf-grid.analysis-squares .analysis-tile{padding:9px!important;border-radius:12px!important}}
+
+/* Grille définitive des analyses : carrés tactiles, 2 colonnes sur téléphone */
+.analysis-shelf-grid.analysis-square-grid{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;align-items:stretch!important;gap:10px!important;width:100%!important}
+.analysis-tile{aspect-ratio:1/1!important;min-height:0!important}
+.analysis-quick-verdict{padding:12px;border:1px solid #315b7d;border-radius:12px;background:#0b1b2d;margin-bottom:10px}
+.analysis-quick-verdict p{margin:5px 0;line-height:1.5;font-size:13px}
+.analysis-quick-verdict p:last-child{color:#ffcf70;font-weight:800}
+.analysis-checklist{padding:10px;border-radius:10px;background:#0a192a}
+@media(max-width:900px){.analysis-shelf-grid.analysis-square-grid{grid-template-columns:repeat(3,minmax(0,1fr))!important}}
+@media(max-width:650px){.analysis-shelf-grid.analysis-square-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:8px!important}.analysis-tile{aspect-ratio:1/1!important;padding:9px!important}.analysis-tile-teams strong{font-size:12px!important}.analysis-tile-signal{font-size:9px!important;padding:5px!important}.analysis-tile-bottom small{font-size:8px!important}}
+
 </style><style id="mobile-only-optimization">
 /* Expert Coupon — interface pensée d'abord pour téléphone */
 *{box-sizing:border-box}
@@ -561,6 +572,43 @@ function matchPredictionPreview(m){
  return '<div class="match-prediction-preview"><div><small>PRONOSTIC · '+label+'</small><strong>'+pct(lean.probability)+'</strong></div><div><small>BUTS ATTENDUS</small><strong>'+Number(g.total||0).toFixed(1)+'</strong></div><div><small>+2,5 BUTS</small><strong>'+pct(v.over_2_5)+'</strong></div><div><small>BTTS</small><strong>'+pct(v.both_teams_score)+'</strong></div></div>';
 }
 
+
+function analysisQuickVerdictMarkup(m){
+ const sim=simulationByMatch.get(String(m.id));
+ const p=m.prediction||{};
+ const basket=m.basketball_analysis||{};
+ let main='Pronostic non établi';
+ let confidence='Faible';
+ let argumentsText=[];
+ let risk='Les données vérifiées sont insuffisantes pour confirmer une tendance.';
+ if(sim){
+  const outcomes=(sim.markets?.result_1x2||[]).filter(x=>Number.isFinite(Number(x.probability_percent))).slice().sort((a,b)=>Number(b.probability_percent)-Number(a.probability_percent));
+  const best=outcomes[0];
+  main=best?((best.selection==='1'?'Victoire '+m.home:best.selection==='2'?'Victoire '+m.away:'Match nul')+' · '+Number(best.probability_percent).toFixed(1)+'%'):'Tendance non déterminée';
+  confidence=String(sim.confidence||'limited').toLowerCase()==='high'?'Élevée':String(sim.confidence||'limited').toLowerCase()==='moderate'?'Moyenne':'Faible';
+  const nHome=Number(sim.evidence?.home_recent_matches||0),nAway=Number(sim.evidence?.away_recent_matches||0);
+  if(nHome||nAway)argumentsText.push(nHome+' résultats récents pour '+m.home+' et '+nAway+' pour '+m.away);
+  if(sim.expected_goals)argumentsText.push('Buts attendus : '+Number(sim.expected_goals.home||0).toFixed(2)+' – '+Number(sim.expected_goals.away||0).toFixed(2));
+  risk=(Array.isArray(sim.limitations)&&sim.limitations[0])||'Modèle exploratoire non validé par backtest historique.';
+ }else if(p.status==='available'){
+  const lean=p.statistical_lean||{};
+  main=({home_win:'Victoire '+m.home,draw:'Match nul',away_win:'Victoire '+m.away})[lean.outcome]||'Tendance statistique disponible';
+  if(lean.probability!==undefined)main+=' · '+Number(lean.probability).toFixed(1)+'%';
+  confidence=String(p.confidence||'Faible');
+  if(p.sample)argumentsText.push('Échantillon : '+(p.sample.home??'—')+' / '+(p.sample.away??'—')+' résultats');
+  if(p.expected_goals)argumentsText.push('Buts attendus : '+Number(p.expected_goals.home||0).toFixed(2)+' – '+Number(p.expected_goals.away||0).toFixed(2));
+  risk='Pronostic à confirmer avec des sources indépendantes et un historique de validation.';
+ }else if(basket.status==='available'&&basket.projection){
+  const projection=basket.projection;
+  main=(projection.lean==='avantage_domicile'?'Avantage '+m.home:projection.lean==='avantage_exterieur'?'Avantage '+m.away:'Match serré');
+  confidence=String(basket.confidence||'Faible');
+  argumentsText.push('Points projetés : '+Number(projection.home_points||0).toFixed(1)+' – '+Number(projection.away_points||0).toFixed(1));
+  argumentsText.push('Échantillon : '+(basket.sample?.home??'—')+' / '+(basket.sample?.away??'—')+' matchs');
+  risk='Effectifs, blessures et rotations non intégrés ou non confirmés.';
+ }
+ return '<div class="analysis-quick-verdict"><p><b>Pronostic principal :</b> '+esc(main)+'</p><p><b>Confiance :</b> '+esc(confidence)+'</p><p><b>Arguments :</b> '+(argumentsText.length?argumentsText.slice(0,2).map(esc).join(' · '):'aucun argument statistique suffisant')+'</p><p><b>Risque principal :</b> '+esc(risk)+'</p><p><b>Verdict :</b> À éviter pour le moment — aucune sélection n’est validée par un backtest.</p></div>';
+}
+
 function renderAnalysisShelf(base){
  const shelf=$('analysisCards');
  if(!shelf)return;
@@ -568,7 +616,8 @@ function renderAnalysisShelf(base){
  const analyzed=(base||[]).filter(m=>{
   if(!m||!['upcoming','live'].includes(m.status)||!Number.isFinite(Date.parse(m.date))||Date.parse(m.date)<now)return false;
   const independent=simulationByMatch.get(String(m.id));
-  const footballReady=m.sport==='football'&&(!!independent||m.prediction?.status==='available');
+  const independentReady=!!(independent&&Array.isArray(independent.markets?.result_1x2)&&independent.markets.result_1x2.length&&independent.expected_goals&&independent.evidence);
+  const footballReady=m.sport==='football'&&(independentReady||m.prediction?.status==='available');
   const basketballReady=m.sport==='basketball'&&m.basketball_analysis?.status==='available'&&!!m.basketball_analysis?.projection;
   const otherReady=m.analysis_status==='available'||m.analysis?.status==='available'||m.sport_analysis?.status==='available';
   return footballReady||basketballReady||otherReady;
@@ -810,7 +859,7 @@ function detail(m,inlineCard=null){
  ];
  const missing=checks.filter(x=>!x[1]).map(x=>x[0]);
  $('analysisState').textContent=hasStats||hasForm||hasH2H?'Données à recouper':'Diagnostic limité';
- $('diagnostic').innerHTML='<strong>'+(hasStats||hasForm||hasH2H?'Des éléments sportifs sont disponibles, mais doivent être recoupés.':'Aucune base statistique exploitable n’est jointe à cette rencontre.')+'</strong><p style="margin:8px 0 0">Éléments vérifiés : '+checks.filter(x=>x[1]).map(x=>esc(x[0])).join(' · ')+'</p><p style="margin:6px 0 0">À compléter : '+(missing.length?missing.map(esc).join(' · '):'aucun élément manquant dans cette fiche')+'.</p><p style="margin:8px 0 0;color:var(--amber)"><strong>Décision actuelle : pas de sélection validée.</strong> Les informations disponibles ne suffisent pas à désigner un pari fiable.</p>';
+ $('diagnostic').innerHTML=analysisQuickVerdictMarkup(m)+'<div class="analysis-checklist"><strong>Contrôle des informations</strong><p style="margin:8px 0 0">Éléments vérifiés : '+checks.filter(x=>x[1]).map(x=>esc(x[0])).join(' · ')+'</p><p style="margin:6px 0 0">À compléter : '+(missing.length?missing.map(esc).join(' · '):'aucun élément manquant dans cette fiche')+'.</p></div>';
  const markets=m.sport==='football'?[
   ['Double chance (1X / X2)','À vérifier en premier','Nécessite forme domicile/extérieur et régularité.'],
   ['Plus/Moins de buts','À vérifier ensuite','Nécessite moyennes de buts et occasions récentes.'],
