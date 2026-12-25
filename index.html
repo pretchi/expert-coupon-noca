@@ -657,7 +657,28 @@ dialog#modal .dossier-foot{margin-top:auto}
 </div>
 </dialog><script>
 (()=>{'use strict';
-const API='./data/calendar.json';let all=[],sport='all',status='all',selectedDay='all',searchQuery='',homeWindowSignature='';let simulationByMatch=new Map(),simulationCoverage=null,basketballSimulationByMatch=new Map();
+const API='./data/calendar.json';let all=[],sport='all',status='all',selectedDay='all',searchQuery='',homeWindowSignature='';
+let teamBadgesPromise=null;
+function normalizeBadgeTeam(value){return String(value||'').normalize('NFKD').replace(/[\\u0300-\\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,' ').trim();}
+async function applyTeamBadges(rows){
+ try{
+  if(!teamBadgesPromise)teamBadgesPromise=fetch('./data/team-badges.json',{headers:{accept:'application/json'},cache:'default'}).then(response=>{if(!response.ok)throw Error('Blasons indisponibles');return response.json();}).catch(()=>null);
+  const catalog=await teamBadgesPromise;
+  if(!catalog||!Array.isArray(catalog.teams))return;
+  const byName=new Map(),byId=new Map();
+  for(const team of catalog.teams){
+   if(!team||!team.logo)continue;
+   if(team.team_id)byId.set(String(team.sport)+'|'+String(team.team_id),team.logo);
+   for(const name of team.names||[])byName.set(String(team.sport)+'|'+normalizeBadgeTeam(name),team.logo);
+  }
+  for(const match of rows){
+   const sportKey=String(match.sport||'').toLowerCase();
+   match.home_logo=match.home_logo||byId.get(sportKey+'|'+String(match.home_team_id||''))||byName.get(sportKey+'|'+normalizeBadgeTeam(match.home))||null;
+   match.away_logo=match.away_logo||byId.get(sportKey+'|'+String(match.away_team_id||''))||byName.get(sportKey+'|'+normalizeBadgeTeam(match.away))||null;
+  }
+ }catch(error){}
+}
+let simulationByMatch=new Map(),simulationCoverage=null,basketballSimulationByMatch=new Map();
 let localAiBusy=false;
 const collapsedDays=new Set();
 const MATCHES_PER_BATCH=80;
@@ -1497,6 +1518,7 @@ async function load(){
    if(cached&&Array.isArray(cached.matches)&&cached.matches.length){
     all=cached.matches.filter(valid);
     if(all.length){
+     await applyTeamBadges(all);
      visibleMatchLimit=MATCHES_PER_BATCH;
      $('connection').textContent='● Cache calendrier · actualisation';
      $('connection').style.color='var(--amber)';
@@ -1514,6 +1536,7 @@ async function load(){
    :Array.isArray(data.days)?data.days.flatMap(day=>Array.isArray(day.matches)?day.matches:[]):null;
   if(!Array.isArray(rows))throw Error('Format calendrier invalide');
   all=rows.filter(valid);
+  await applyTeamBadges(all);
   detailCache.clear();
   detailPending.clear();
   visibleMatchLimit=MATCHES_PER_BATCH;
