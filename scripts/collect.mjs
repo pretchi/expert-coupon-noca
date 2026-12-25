@@ -607,7 +607,83 @@ for (const rawIncoming of [...previousMatches, ...all]) {
   unique.delete(existingKey);
   unique.set(identity, merged);
 }
-const matches = [...unique.values()].sort((a, b) => Date.parse(a.date) - Date.parse(b.date));// Country metadata. Domestic leagues identify the club country; international
+const matches = [...unique.values()].sort((a, b) => Date.parse(a.date) - Date.parse(b.date));
+/* Team badge catalogue: ESPN's dedicated teams endpoints expose the official
+   team logos independently of whether a fixture is currently on the scoreboard.
+   Refresh the catalogue once per day; no paid key and no quota retries. */
+const teamBadgeCachePath = "data/team-badges.json";
+const teamBadgeLeagues = [
+  ...espnLeagues.map(([slug]) => ({ sport: "football", slug })),
+  { sport: "basketball", slug: "nba" },
+  { sport: "basketball", slug: "mens-college-basketball" }
+];
+let teamBadgeCache = { schema_version: 1, updated_at: null, teams: [] };
+try {
+  const saved = JSON.parse(await fs.readFile(teamBadgeCachePath, "utf8"));
+  if (Array.isArray(saved.teams)) teamBadgeCache = { ...teamBadgeCache, ...saved };
+} catch {}
+const badgeCacheAge = Date.now() - Date.parse(teamBadgeCache.updated_at || 0);
+if (!teamBadgeCache.teams.length || !Number.isFinite(badgeCacheAge) || badgeCacheAge > 24 * 60 * 60 * 1000) {
+  const collectedBadges = [];
+  const badgeErrors = [];
+  for (const [index, league] of teamBadgeLeagues.entries()) {
+    if (index) await sleep(180);
+    try {
+      const endpoint = `https://site.api.espn.com/apis/site/v2/sports/${league.sport}/${league.slug}/teams?limit=500`;
+      const response = await fetch(endpoint, {
+        headers: { accept: "application/json", "user-agent": "ExpertCoupon-team-badges/1.0" },
+        signal: AbortSignal.timeout(8000)
+      });
+      if (!response.ok) throw new Error(`HTTP ${response.status}`);
+      const payload = await response.json();
+      const entries = payload.sports?.[0]?.leagues?.[0]?.teams;
+      if (!Array.isArray(entries)) throw new Error("No team catalogue in ESPN response");
+      for (const entry of entries) {
+        const team = entry?.team || entry;
+        const logo = team?.logo || team?.logos?.find(item => item?.href)?.href || null;
+        if (!logo || !/^https:\/\/[^\s]+$/i.test(logo) || !/espncdn\.com$/i.test(new URL(logo).hostname)) continue;
+        const names = [...new Set([team.displayName, team.name, team.shortDisplayName]
+          .filter(value => typeof value === "string" && value.trim()))];
+        collectedBadges.push({
+          sport: league.sport,
+          team_id: team.id ? String(team.id) : null,
+          names,
+          logo
+        });
+      }
+    } catch (error) {
+      badgeErrors.push({ sport: league.sport, league: league.slug, error: String(error) });
+      console.warn(`ESPN team badge catalogue skipped ${league.slug}: ${error}`);
+    }
+  }
+  if (collectedBadges.length) {
+    teamBadgeCache = {
+      schema_version: 1,
+      updated_at: new Date().toISOString(),
+      leagues_checked: teamBadgeLeagues.length,
+      teams: [...new Map(collectedBadges.map(item =>
+        [`${item.sport}|${item.team_id || item.names[0]}|${item.logo}`, item]
+      )).values()],
+      errors: badgeErrors
+    };
+    await fs.writeFile(teamBadgeCachePath, JSON.stringify(teamBadgeCache, null, 2) + "\\n");
+  } else if (badgeErrors.length) {
+    console.warn("No new ESPN team badges collected; preserving previous cache.");
+  }
+}
+const teamBadgeById = new Map();
+const teamBadgeByName = new Map();
+for (const team of teamBadgeCache.teams) {
+  if (team.team_id) teamBadgeById.set(`${team.sport}|${team.team_id}`, team.logo);
+  for (const name of team.names || []) teamBadgeByName.set(`${team.sport}|${canonicalTeam(name)}`, team.logo);
+}
+for (const match of unique.values()) {
+  match.home_logo ||= teamBadgeById.get(`${match.sport}|${match.home_team_id}`)
+    || teamBadgeByName.get(`${match.sport}|${canonicalTeam(match.home)}`) || null;
+  match.away_logo ||= teamBadgeById.get(`${match.sport}|${match.away_team_id}`)
+    || teamBadgeByName.get(`${match.sport}|${canonicalTeam(match.away)}`) || null;
+}
+// Country metadata. Domestic leagues identify the club country; international
 // competitions use explicit team mappings. Unknown teams are never guessed.
 const countryInfo = {
   ENG:{name:"Angleterre",flag:String.fromCodePoint(0x1F3F4,0xE0067,0xE0062,0xE0065,0xE006E,0xE0067,0xE007F)}, SCO:{name:"Écosse",flag:String.fromCodePoint(0x1F3F4,0xE0067,0xE0062,0xE0073,0xE0063,0xE0074,0xE007F)}, BEL:{name:"Belgique",flag:"🇧🇪"},
