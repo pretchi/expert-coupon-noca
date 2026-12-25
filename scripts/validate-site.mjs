@@ -4,6 +4,9 @@ import vm from "node:vm";
 let total = 0;
 for (const file of ["index.html", "calendar.html", "live.html", "analysis.html", "status.html", "local-ai.html"]) {
   const html = fs.readFileSync(file, "utf8");
+  if (/data\/(?:archive\/|archive-research\.json|archive-study\.json|archive-intelligence\.json|match-knowledge\.json)/i.test(html)) {
+    throw new Error("Public page references an internal archive or knowledge store: " + file);
+  }
   const scripts = [...html.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script>/gi)];
   let checked = 0;
   for (const [, attributes, source] of scripts) {
