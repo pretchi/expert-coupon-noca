@@ -952,7 +952,7 @@ function renderHeadToHead(m){
 }
 function renderEventStatistics(m){
  const box=$('eventStatsPanel');if(!box)return;
- const roots=[m.event_statistics,m.match_statistics,m.statistics_event,m.statistics].filter(x=>x&&typeof x==='object');
+ const roots=[m.event_statistics,m.match_statistics,m.statistics_event].filter(x=>x&&typeof x==='object');
  const sides={home:['home','home_team','local'],away:['away','away_team','visitor']};
  const numberValue=value=>value!==null&&value!==undefined&&value!==''&&Number.isFinite(Number(value))?Number(value):null;
  const read=(side,keys)=>{
@@ -1033,7 +1033,7 @@ function renderEventStatistics(m){
  box.innerHTML='<div class="analysis-evidence-grid">'+cards+'</div>'+(eventMarkup?'<h5 style="margin:14px 0 7px">Événements enregistrés</h5><div class="analysis-evidence-grid">'+eventMarkup+'</div>':'<p class="analysis-source-note">Buts détaillés, penalties, cartons et remplacements : événements non communiqués par une source vérifiée pour cette rencontre.</p>')+'<p class="hint" style="margin-top:8px">Les valeurs absentes sont affichées comme indisponibles, jamais remplacées par zéro. Les moyennes historiques ne sont pas présentées comme des statistiques de cette rencontre.</p>';
  const playerBox=$('playerStatsPanel');
  if(!playerBox)return;
- const playerSources=[m.player_statistics,m.players,m.lineups,m.player_events].filter(Boolean);
+ const playerSources=[m.player_statistics,m.players,m.lineups].filter(Boolean);
  const players=[];
  const addPlayers=(value,team)=>{
   if(Array.isArray(value)){for(const p of value)if(p&&typeof p==='object')players.push({...p,team:p.team||p.team_name||team||null});return;}
