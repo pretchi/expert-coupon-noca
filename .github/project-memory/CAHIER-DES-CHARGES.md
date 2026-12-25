@@ -504,12 +504,13 @@ Clarification confirmée par le propriétaire le 25 décembre 2026 :
 
 ## 5.5 Avancement — mémoire historique interne et agent d'étude
 
-- Les pages `database.html` et `archive.html` ont été retirées de la navigation principale et renvoient au Pilotage ; elles sont marquées `noindex,nofollow`.
-- Le Pilotage contient une zone « Outils internes · mémoire sportive » avec accès aux deux outils et indicateurs issus du rapport de recherche d'archives.
-- Le workflow exécute `scripts/archive-research-agent.mjs` après l'archivage et avant le simulateur.
-- Le rapport de l'agent est publié dans `data/archive-research.json`, consommé par le coordinateur, le tableau de qualité, l'état système et le simulateur.
-- Les profils historiques contiennent des résultats avec score, date, source et preuve ; le simulateur les filtre avant le coup d'envoi et sur une fenêtre historique limitée. Les confrontations directes sont conservées comme contexte distinct.
-- Ce traitement est automatisé et déterministe ; il ne faut pas le présenter comme un LLM autonome. La qualité dépend des preuves réellement conservées dans les archives.
+- Les anciennes pages séparées `database.html` et `archive.html` ne font pas partie des six pages de navigation publique. Le Pilotage expose un panneau interne de suivi de la mémoire sportive ; les données détaillées restent dans les fichiers de travail des agents.
+- Le panneau du Pilotage affiche les compteurs issus de `data/system-status.json` : volume archivé, résultats vérifiés étudiés, profils d'équipes et confrontations directes.
+- Après l'archivage, `scripts/archive-research-agent.mjs` étudie les rencontres explicitement terminées, exige un score structuré et une preuve de source horodatée, puis produit `data/archive-research.json`.
+- `scripts/archive-study-agent.mjs` audite la couverture et prépare `data/archive-study.json` et `data/archive-intelligence.json`, sans transformer les statistiques absentes en zéros.
+- `scripts/build-knowledge-base.mjs` importe les résultats historiques vérifiés dans `data/match-knowledge.json`. Le simulateur consulte la mémoire historique avant le coup d'envoi, sur une fenêtre limitée, et sépare les confrontations directes du calcul principal.
+- Le workflow conserve les rapports de recherche et d'intelligence dans Git afin que la mémoire puisse être réutilisée entre les cycles ; une validation dédiée contrôle la cohérence des preuves, des index et de la base centrale.
+- Ces agents sont automatisés et déterministes, pas des LLM autonomes. Ils ne peuvent exploiter que les preuves réellement conservées dans les archives.
 
 
 ## 5.4 Banque de données et archives — fonctionnement exclusivement interne
