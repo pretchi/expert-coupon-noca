@@ -279,3 +279,11 @@ Vérification du code réel et corrections apportées :
 - **État honnête :** pipeline déterministe automatisé, pas agent LLM autonome. Il ne doit utiliser que les résultats terminés, scores structurés et preuves sources exigées par les scripts.
 - **Confidentialité :** `noindex` et retrait de la navigation ne rendent pas les données privées. Le dépôt public reste consultable par URL directe ; une confidentialité réelle exige un dépôt ou stockage privé authentifié.
 - **Prochaine action :** auditer le lien entre mémoire historique et simulateur : statistiques réellement consommées, fraîcheur, tailles d'échantillons et absence de fuite de données postérieures au match.
+
+
+### Correction de câblage de l'agent historique — 25 décembre 2026
+
+- Le workflow a été raccordé explicitement au couple actif `scripts/study-archive.mjs` puis `scripts/archive-study-agent.mjs`, dans cet ordre et une seule fois.
+- L'étape d'audit écrit `data/archive-study.json` et `data/archive-intelligence.json`. Ce dernier est consommé par `scripts/build-knowledge-base.mjs`, puis la mémoire est disponible pour les agents et les analyses.
+- Le simulateur lit également `data/archive-research.json` et signale l'âge de la recherche historique ; les données anciennes ne doivent pas être utilisées lorsque la mémoire a dépassé la fenêtre de fraîcheur.
+- Le coordinateur central référence maintenant les deux scripts réellement exécutés.
