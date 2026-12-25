@@ -779,3 +779,27 @@ L'agent historique continue de fonctionner à chaque cycle de collecte (planific
 
 
 **Contrôle complémentaire de rapprochement :** l'archive actuelle contient des profils dont les noms correspondent à des équipes de plusieurs compétitions anglaises et européennes. Un contrôle par nom normalisé a retrouvé 25 équipes communes aux 105 simulations du fichier précédent, et des résultats archivés datés dans la fenêtre de 180 jours pour 39 rencontres candidates. Cette vérification confirme que le potentiel de réutilisation existe ; elle ne remplace pas la preuve issue du prochain fichier de simulation généré après l'index historique.
+
+
+## 5.4 État de référence de la mémoire historique — 25 décembre 2026
+
+Le workflow d'agents `51830280085` a exécuté avec succès l'archivage, l'étude historique, l'audit/indexation interne, la construction de la banque centrale, la validation de la mémoire et la simulation.
+
+Dernier index observé :
+- 3 923 rencontres conservées dans les archives annuelles ;
+- 3 222 rencontres explicitement terminées ;
+- 3 173 résultats avec score final, source et horodatage vérifiés ;
+- 49 rencontres terminées sans score exploitable, exclues des calculs ;
+- 408 profils d'équipes, 2 240 confrontations directes ;
+- 3 028 rencontres avec événements de buts et 2 088 avec buteurs nommés ;
+- couverture de cet index vérifié : football uniquement à ce stade.
+
+Dernière simulation issue de cette mémoire :
+- 112 rencontres candidates, 105 simulées et 7 écartées pour historique insuffisant ;
+- mémoire historique reconnue comme disponible ;
+- 15 confrontations directes historiques présentes en contexte ;
+- compteur de résultats d'équipe provenant de l'archive dans les échantillons finaux : 0 sur cette exécution. Les échantillons récents fournis par les sources courantes semblent suffire pour ces rencontres ; l'utilisation des archives comme complément doit être mesurée sur les cas où les données récentes sont insuffisantes.
+
+**Critère de réussite futur :** ne pas se limiter à la présence d'un index historique. Vérifier que les résultats d'archives effectivement retenus sont traçables et ajoutés aux échantillons du simulateur lorsque cela apporte une information antérieure utile, sans doublons ni dépassement de la fenêtre temporelle. Étendre la couverture aux autres sports seulement lorsque les scores, unités et sources propres à chaque sport sont vérifiés.
+
+Le dépôt GitHub étant public, les fichiers JSON ne sont pas confidentiels même lorsqu'ils sont absents de la navigation et utilisés uniquement par les agents.
