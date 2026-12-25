@@ -785,9 +785,9 @@
         "URL copiée d'une fiche existante; ne constitue pas une validation indépendante."
       ],
       "first_seen": "2026-12-24T14:02:26.084Z",
-      "last_seen": "2026-12-25T20:52:32.266Z",
+      "last_seen": "2026-12-25T20:56:13.992Z",
       "last_verified": "2026-12-25T20:37:45.146Z",
-      "discovery_count": 3623,
+      "discovery_count": 3648,
       "status": "active",
       "registration_note": "Source déjà répertoriée ; points d'accès et usages observés mis à jour automatiquement."
     },
@@ -974,9 +974,9 @@
         "URL copiée d'une fiche existante; ne constitue pas une validation indépendante."
       ],
       "first_seen": "2026-12-24T17:26:04.375Z",
-      "last_seen": "2026-12-25T20:52:32.266Z",
-      "last_verified": "2026-12-25T20:39:10.409Z",
-      "discovery_count": 1093975,
+      "last_seen": "2026-12-25T20:56:13.992Z",
+      "last_verified": "2026-12-25T20:55:23.628Z",
+      "discovery_count": 1105778,
       "status": "active",
       "registration_note": "Source déjà répertoriée ; points d'accès et usages observés mis à jour automatiquement."
     },
@@ -1152,9 +1152,9 @@
         "espn-401875776"
       ],
       "first_seen": "2026-12-24T04:27:23.851Z",
-      "last_seen": "2026-12-25T20:52:32.266Z",
-      "last_verified": "2026-12-25T20:39:10.409Z",
-      "discovery_count": 1194313,
+      "last_seen": "2026-12-25T20:56:13.992Z",
+      "last_verified": "2026-12-25T20:56:06.272Z",
+      "discovery_count": 1204297,
       "status": "active",
       "registration_note": "Source déjà répertoriée ; points d'accès et usages observés mis à jour automatiquement.",
       "discovered_by": [
@@ -1277,9 +1277,9 @@
         "URL copiée d'une fiche existante; ne constitue pas une validation indépendante."
       ],
       "first_seen": "2026-12-24T14:02:26.084Z",
-      "last_seen": "2026-12-25T20:52:32.266Z",
+      "last_seen": "2026-12-25T20:56:13.992Z",
       "last_verified": "2026-12-25T20:37:45.146Z",
-      "discovery_count": 4105,
+      "discovery_count": 4133,
       "status": "active",
       "registration_note": "Source déjà répertoriée ; points d'accès et usages observés mis à jour automatiquement."
     },
@@ -1288,12 +1288,18 @@
       "name": "site.api.espn.com",
       "domain": "site.api.espn.com",
       "roles": [
+        "fixtures",
         "match_or_team_information",
-        "recent_results_and_team_form"
+        "match_status",
+        "recent_results_and_team_form",
+        "team_schedules",
+        "venue"
       ],
       "sports": [
         "basketball",
-        "football"
+        "cricket",
+        "football",
+        "tennis"
       ],
       "competitions": [
         "Algerian League 2",
@@ -1531,11 +1537,11 @@
         "espn-basketball-401905603"
       ],
       "first_seen": "2026-12-24T04:27:23.851Z",
-      "last_seen": "2026-12-25T20:52:32.266Z",
-      "last_verified": "2026-12-25T20:52:11.155Z",
-      "discovery_count": 356364,
-      "status": "discovered_pending_review",
-      "registration_note": "Source découverte automatiquement ; vérifier la couverture, les limites, les conditions et les droits de réutilisation avant activation.",
+      "last_seen": "2026-12-25T20:56:13.992Z",
+      "last_verified": "2026-12-25T20:56:03.125Z",
+      "discovery_count": 359861,
+      "status": "active",
+      "registration_note": "Source déjà répertoriée ; points d'accès et usages observés mis à jour automatiquement.",
       "discovered_by": [],
       "notes": []
     },
@@ -1596,9 +1602,9 @@
         "lfp-alg-2026-12-26-crb-oa"
       ],
       "first_seen": "2026-12-24T04:27:23.851Z",
-      "last_seen": "2026-12-25T20:52:32.266Z",
-      "last_verified": "2026-12-25T20:38:29.874Z",
-      "discovery_count": 10949,
+      "last_seen": "2026-12-25T20:56:13.992Z",
+      "last_verified": "2026-12-25T20:55:26.766Z",
+      "discovery_count": 11034,
       "status": "active",
       "registration_note": "Source déjà répertoriée ; points d'accès et usages observés mis à jour automatiquement.",
       "discovered_by": [
@@ -1609,10 +1615,10 @@
       ]
     }
   ],
-  "updated_at": "2026-12-25T20:52:32.266Z",
+  "updated_at": "2026-12-25T20:56:13.992Z",
   "discovery_summary": {
     "domains_catalogued": 7,
-    "newly_discovered_pending_review": 2,
+    "newly_discovered_pending_review": 1,
     "observed_this_run": 6,
     "source_observations_processed": 12000,
     "match_records_scanned": 3098
