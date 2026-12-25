@@ -740,7 +740,7 @@ function render(){
   card.addEventListener('click',e=>{if(!e.target.closest('button'))open();});
   card.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();open();}});
  });
- requestAnimationFrame(()=>window.scrollTo({top:__savedScrollY,left:0,behavior:'auto'}));
+
 }
 function toggleMatchDetails(m,card){const modal=$('modal');if(!m)return;detail(m);modal.dataset.matchId=String(m.id??(m.home+'-'+m.away+'-'+m.date));}
 function showInstantDiagnostic(match){
