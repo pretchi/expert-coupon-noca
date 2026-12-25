@@ -112,11 +112,14 @@ if (pendingSources.length) issues.push({ severity: "normal", code: "pending_sour
 if (Number(orderCounts.queued || 0)) issues.push({ severity: "normal", code: "queued_missions", title: "Missions en attente", detail: orderCounts.queued + " ordre(s) non exécuté(s) par un agent dédié." });
 const reviewRequiredMissions = Number(orderCounts.review_required || 0);
 const queuedDeepReviewTasks = Number(board.coordinator?.queued_deep_review_tasks || 0);
-if (reviewRequiredMissions || queuedDeepReviewTasks) issues.push({
-  severity: reviewRequiredMissions ? "high" : "normal",
+const reviewRequiredDeepReviewTasks = Number(board.coordinator?.review_required_deep_review_tasks || 0);
+if (reviewRequiredMissions || queuedDeepReviewTasks || reviewRequiredDeepReviewTasks) issues.push({
+  severity: reviewRequiredMissions || reviewRequiredDeepReviewTasks ? "high" : "normal",
   code: "review_backlog",
   title: "Vérifications et analyses encore en attente",
-  detail: reviewRequiredMissions + " mission(s) exigent une revue; " + queuedDeepReviewTasks + " tâche(s) d’analyse approfondie restent en attente d’exécution."
+  detail: reviewRequiredMissions + " mission(s) exigent une revue; " +
+    reviewRequiredDeepReviewTasks + " tâche(s) nécessitent une revue dédiée; " +
+    queuedDeepReviewTasks + " tâche(s) attendent encore des preuves exploitables."
 });
 const sourceConfirmation = calendar.source_confirmation_summary || {};
 const singleSourceFixtures = Number(sourceConfirmation.single_source || 0);
@@ -167,6 +170,7 @@ const report = {
     top_source_share_percent: Number(healthSummary.top_source_share_percent || 0),
     priority_fixtures: (board.priority_queue || []).length,
     queued_deep_review_tasks: Number(board.coordinator?.queued_deep_review_tasks || 0),
+    review_required_deep_review_tasks: Number(board.coordinator?.review_required_deep_review_tasks || 0),
     api_sources_total: apiSources.length,
     api_sources_blocked: blockedApiSources.length,
     api_sources_waiting_for_quota: waitingQuotaSources.length,
