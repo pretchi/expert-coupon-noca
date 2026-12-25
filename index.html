@@ -1084,8 +1084,8 @@ function loadTeamAnalysis(m){
    const venue=summary.venue_split||{};
    const pct=value=>value===null||value===undefined?'—':value+'%';
    const venueText='Domicile : '+(venue.home?.sample_size??0)+' matchs, '+(venue.home?.wins??'—')+' V, '+pct(venue.home?.win_rate)+' · Extérieur : '+(venue.away?.sample_size??0)+' matchs, '+(venue.away?.wins??'—')+' V, '+pct(venue.away?.win_rate);
-   const trends='Buts totaux/match '+(summary.average_total_goals??'—')+' · +1,5 buts '+pct(summary.over_1_5_rate)+' · +2,5 buts '+pct(summary.over_2_5_rate)+' · +3,5 buts '+pct(summary.over_3_5_rate)+' · BTTS '+pct(summary.both_teams_scored_rate);
-   const extra='Moyenne marquée '+(summary.average_goals_for??'—')+' · encaissée '+(summary.average_goals_against??'—')+' · victoire '+pct(summary.win_rate)+' · clean sheets '+(summary.clean_sheets??'—')+' ('+pct(summary.clean_sheet_rate)+') · série '+esc(summary.current_streak||'—');
+   const trends='+1,5 buts '+pct(summary.over_1_5_rate)+' · +2,5 buts '+pct(summary.over_2_5_rate)+' · +3,5 buts '+pct(summary.over_3_5_rate)+' · -2,5 buts '+pct(summary.under_2_5_rate)+' · BTTS '+pct(summary.both_teams_scored_rate)+' · marque au moins 1 but '+pct(summary.scoring_rate);
+   const extra='Moyenne marquée '+(summary.average_goals_for??'—')+' · encaissée '+(summary.average_goals_against??'—')+' · total buts/match '+(summary.average_total_goals??'—')+' · victoire '+pct(summary.win_rate)+' · clean sheets '+(summary.clean_sheets??'—')+' ('+pct(summary.clean_sheet_rate)+') · différence buts '+(summary.goal_difference??'—')+' · points/match '+(summary.points_per_match??'—')+' · série '+esc(summary.current_streak||'—');
    return '<div class="market" style="margin-top:10px"><strong>'+esc(team.team||'Équipe')+'</strong><p class="hint">Forme sur '+(summary.sample_size??0)+' matchs : '+form+' · V/N/D : '+record+' · Buts : '+(summary.goals_for??'—')+' pour, '+(summary.goals_against??'—')+' contre</p><p class="hint">5 derniers : '+esc(last5.form||'—')+' · '+(last5.wins??0)+' V / '+(last5.draws??0)+' N / '+(last5.losses??0)+' D · taux de victoire '+pct(last5.win_rate)+'</p><p class="hint">'+extra+'</p><p class="hint">'+trends+'</p><p class="hint">Répartition selon le lieu : '+venueText+'</p>'+(rows?'<ul style="margin:8px 0 0;padding-left:18px">'+rows+'</ul>':'<p class="hint">Aucun résultat terminé exploitable reçu pour cette équipe.</p>')+'</div>';
   }).join('');
   const homeSummary=collected.find(team=>team.team===m.home)?.summary||m.statistics?.home||{};
@@ -1096,7 +1096,13 @@ function loadTeamAnalysis(m){
    ['Buts encaissés / match',homeSummary.average_goals_against,awaySummary.average_goals_against,''],
    ['Matchs sans encaisser',homeSummary.clean_sheet_rate,awaySummary.clean_sheet_rate,'%'],
    ['Les deux équipes marquent',homeSummary.both_teams_scored_rate,awaySummary.both_teams_scored_rate,'%'],
-   ['Plus de 2,5 buts',homeSummary.over_2_5_rate,awaySummary.over_2_5_rate,'%']
+   ['Total de buts / match',homeSummary.average_total_goals,awaySummary.average_total_goals,''],
+   ['Plus de 1,5 buts',homeSummary.over_1_5_rate,awaySummary.over_1_5_rate,'%'],
+   ['Plus de 2,5 buts',homeSummary.over_2_5_rate,awaySummary.over_2_5_rate,'%'],
+   ['Plus de 3,5 buts',homeSummary.over_3_5_rate,awaySummary.over_3_5_rate,'%'],
+   ['Moins de 2,5 buts',homeSummary.under_2_5_rate,awaySummary.under_2_5_rate,'%'],
+   ['Buts en première mi-temps / match',homeSummary.half_time?.average_goals_for,awaySummary.half_time?.average_goals_for,''],
+   ['Buts encaissés en première mi-temps / match',homeSummary.half_time?.average_goals_against,awaySummary.half_time?.average_goals_against,'']
   ].filter(item=>Number.isFinite(item[1])&&Number.isFinite(item[2]));
   const comparisonHtml=comparisons.length?'<div class="market" style="margin-top:12px"><strong>Comparaison directe des tendances</strong><p class="hint">Même fenêtre de résultats pour les deux équipes ; ces écarts décrivent le passé et ne prédisent pas le score.</p>'+comparisons.map(item=>'<p class="hint" style="display:flex;justify-content:space-between;gap:10px;border-top:1px solid var(--line);padding-top:7px"><span>'+esc(item[0])+'</span><b>'+item[1]+item[3]+' — '+item[2]+item[3]+'</b></p>').join('')+'</div>':'';
   const sourceLinks=collected.map(team=>team.results||[]).flat().map(item=>item.source_url).filter(Boolean);
