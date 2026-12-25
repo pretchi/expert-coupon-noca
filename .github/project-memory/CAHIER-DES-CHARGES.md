@@ -1,7 +1,7 @@
 # Cahier des charges vivant — Expert Coupon
 
 > Document de reprise du projet pour les prochaines sessions ChatGPT et pour toute personne qui intervient sur le dépôt.  
-> **Dernière mise à jour : 25 décembre 2026**  
+> **Dernière mise à jour : 25 décembre 2026 — organisation des rubriques confirmée**  
 > **Dépôt :** `pretchi/expert-coupon-noca` — branche `main`  
 > **Site :** https://pretchi.github.io/expert-coupon-noca/
 
@@ -210,6 +210,44 @@ Ne pas présenter une mission « attribuée » comme « exécutée ».
 - ne demander aucun mot de passe ou `RELAY_SECRET` dans le flux souhaité par le propriétaire ;
 - ne pas annoncer une coopération Qwen/Llama si les deux modèles n'ont pas réellement été testés et confirmés.
 
+## 5.1 Organisation définitive et séparation obligatoire des rubriques
+
+**Décision confirmée par le propriétaire le 25 décembre 2026 : les rubriques doivent être des espaces réellement indépendants.** Il ne suffit pas de présenter des ancres ou des sections différentes dans une seule longue page. Chaque rubrique doit ouvrir sa propre page/contenu, afficher uniquement les informations qui lui appartiennent et conserver une navigation stable. Le défilement vers le haut ou vers le bas ne doit jamais renvoyer automatiquement à Accueil.
+
+| Rubrique | Contenu exclusif attendu | Règle de circulation |
+|---|---|---|
+| **Accueil** | Rencontres dont le coup d'envoi est prévu dans les prochaines 24 heures, et uniquement celles-ci. | Fenêtre glissante renouvelée continuellement. Dès qu'une rencontre commence, elle quitte Accueil. |
+| **À venir** | Toutes les rencontres futures confirmées, au-delà de la fenêtre de 24 heures également. | Une rencontre qui commence quitte À venir et rejoint En direct seulement si son statut live est confirmé par une source. |
+| **En direct** | Uniquement les rencontres dont le statut en cours est confirmé par une source fiable. | Ne jamais déduire « en direct » du seul dépassement de l'heure prévue. |
+| **Analyses** | Uniquement les rencontres disposant d'une analyse réellement produite. | Présentation en cartes/carrés compacts ; un clic ouvre la fiche avec l'analyse complète. Aucune rencontre non analysée dans cette rubrique. |
+| **Banque de données** | Données sportives collectées, statistiques, historiques et provenance. | Ne pas y mélanger les listes de rencontres de l'Accueil ou d'À venir. |
+| **Archives** | Rencontres terminées et historique conservé. | Une rencontre terminée sort des listes actives et rejoint les archives après confirmation fiable de son statut/résultat. |
+| **Pilotage** | État des sources, quotas, agents, tâches, contrôles, erreurs et automatisations. | Afficher les états mesurés, pas des tâches simplement prévues comme si elles étaient terminées. |
+| **IA locale** | Connexion et contrôles Termux/Ollama. | Le contrôle de santé ne déclenche pas de génération ; l'analyse démarre uniquement sur action de l'utilisateur. |
+
+### Cycle de vie obligatoire d'une rencontre
+
+1. Avant le début, la rencontre apparaît dans **À venir** ; elle apparaît aussi dans **Accueil** seulement si son coup d'envoi est dans les prochaines 24 heures.
+2. Quand une source confirme le statut live, elle disparaît d'Accueil et d'À venir et apparaît dans **En direct**.
+3. Quand une source confirme la fin, elle disparaît des listes actives et est conservée dans **Archives**.
+4. Une rencontre dont le statut est incertain ne doit pas être inventée ni faussement classée en direct ou terminée. Elle doit être écartée des rubriques qui exigent un statut confirmé et signalée au Pilotage si nécessaire.
+
+### Exigences de navigation et de présentation
+
+- Chaque rubrique doit être une page/route indépendante, pas une simple section d'une page unique.
+- Les liens de navigation doivent pointer vers la bonne page et rester cohérents depuis toutes les pages.
+- Le défilement dans une rubrique ne doit pas provoquer de retour à Accueil, de changement de rubrique ni de saut inattendu.
+- Les cartes d'analyses doivent être compactes et carrées sur mobile ; le détail complet s'ouvre au clic sans mélanger le contenu des autres rubriques.
+- Les horaires restent en fuseau `Africa/Algiers`.
+- L'Accueil doit se renouveler avec une fenêtre glissante de 24 heures. Le rafraîchissement de l'horloge/du filtrage ne doit pas déclencher des appels inutiles aux API : respecter les quotas gratuits et la fraîcheur réelle des données.
+- La classification live et terminée doit reposer sur un statut de source confirmé, jamais sur le seul passage de l'heure de coup d'envoi.
+
+### État de réalisation de cette organisation
+
+Cette organisation est désormais la référence fonctionnelle approuvée, mais **elle n'est pas déclarée implémentée** tant que chaque page, ses filtres, ses liens et son comportement n'ont pas été inspectés et validés. Le chantier prioritaire est l'audit puis la séparation réelle des rubriques, en commençant par la navigation et les pages Accueil / À venir / En direct / Analyses.
+
+---
+
 ## 6. Relais local Termux / Ollama — état et contraintes
 
 Le propriétaire utilise Android/Termux et Ollama sur le même téléphone. Le relais local est actuellement un projet séparé du dépôt, avec le fichier signalé :
@@ -378,3 +416,15 @@ Ne redemande pas les décisions déjà consignées ici. Ne recommence pas le pro
 ## Continuité entre les sessions
 
 Pour reprendre le travail après une pause, une coupure ou dans une nouvelle conversation, lire en priorité le **[Carnet de reprise](../.github/project-memory/CARNET-DE-REPRISE.md)**. Il indique le dernier point atteint, les tâches validées ou non, les tests réellement effectués, les blocages et la prochaine action exacte. Mettre ce carnet à jour à chaque étape importante. Le présent cahier des charges décrit les objectifs durables ; le carnet de reprise décrit l'avancement opérationnel. En cas de différence, vérifier les derniers commits et le code réel du dépôt.
+
+
+### 25 décembre 2026 — Organisation définitive des rubriques confirmée par le propriétaire
+- Décision enregistrée : huit rubriques indépendantes — Accueil, À venir, En direct, Analyses, Banque de données, Archives, Pilotage et IA locale.
+- Accueil : uniquement les rencontres dont le coup d'envoi est dans les prochaines 24 heures, avec fenêtre glissante.
+- À venir : toutes les rencontres futures confirmées.
+- En direct : uniquement les rencontres déclarées live par une source ; ne jamais déduire le live de l'heure seule.
+- Analyses : uniquement les matchs réellement analysés, en cartes/carrés ; clic pour consulter l'analyse complète.
+- Banque de données, Archives, Pilotage et IA locale : chacune conserve exclusivement son rôle décrit dans le tableau de la section 5.1.
+- Cycle de vie : À venir → En direct → Archives, avec apparition temporaire dans Accueil lorsque le match entre dans la fenêtre de 24 heures.
+- Navigation : chaque rubrique doit être une page indépendante ; aucun retour automatique à Accueil pendant le défilement.
+- **Statut :** exigences enregistrées et approuvées ; implémentation complète non encore vérifiée. Prochaine priorité : auditer les pages et les liens, puis implémenter la séparation réelle et tester les filtres/statuts sans épuiser les quotas.
