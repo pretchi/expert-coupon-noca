@@ -73,7 +73,19 @@ for (const match of matches) {
     if (!previous || playedAt > Date.parse(previous.date)) candidates.set(key, item);
   }
 }
-const queue = [...candidates.values()].sort((a, b) => Date.parse(b.date) - Date.parse(a.date));
+const bySport = {
+  football: [...candidates.values()].filter(item => item.sport === "football").sort((a, b) => Date.parse(b.date) - Date.parse(a.date)),
+  basketball: [...candidates.values()].filter(item => item.sport === "basketball").sort((a, b) => Date.parse(b.date) - Date.parse(a.date))
+};
+const queue = [];
+let sportIndex = 0;
+while (queue.length < maxRequests && (bySport.football.length || bySport.basketball.length)) {
+  const sport = sportIndex % 2 === 0 ? "football" : "basketball";
+  const alternate = sport === "football" ? "basketball" : "football";
+  const item = bySport[sport].shift() || bySport[alternate].shift();
+  if (item) queue.push(item);
+  sportIndex++;
+}
 const teamStatRows = payload => {
   const rows = [];
   for (const team of payload.boxscore?.teams || []) {
@@ -146,6 +158,11 @@ for (const item of queue) {
       cache.events[item.key] = { ...item, status: "blocked_http_429", retrieved_at: now.toISOString(), source_url: url.toString() };
       errors.push({ event_id: item.event_id, status: 429, message: "Quota/rate limit reached; stopped without retry." });
       break;
+    }
+    if (response.status === 404) {
+      cache.events[item.key] = { ...item, status: "not_found", retrieved_at: now.toISOString(), source_url: url.toString() };
+      errors.push({ event_id: item.event_id, status: 404, message: "Event summary not found; cached to avoid repeated requests." });
+      continue;
     }
     if (!response.ok) {
       errors.push({ event_id: item.event_id, status: response.status, message: "HTTP " + response.status });
