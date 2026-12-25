@@ -121,11 +121,11 @@ for (const fixture of candidates) {
     { selection: "2", probability: awayWin }].sort((a, b) => b.probability - a.probability);
   const sourceUrls = [...new Set([...homeRows, ...awayRows].map(row => row.source_url || row.url))];
   const sample = Math.min(homeRows.length, awayRows.length);
-  const sourceDomains = [...new Set(sourceUrls.map(url => { try { return new URL(url).hostname.toLowerCase().replace(/^www\\./, ""); } catch { return null; } }).filter(Boolean))];
+  const sourceDomains = [...new Set(sourceUrls.map(url => { try { return new URL(url).hostname.toLowerCase().replace(/^www\./, ""); } catch { return null; } }).filter(Boolean))];
   const archivedH2H = archivedHeadToHead[archivePairKey(fixture.home, fixture.away)];
   const h2hMatches = (fixture.head_to_head?.matches?.length ? fixture.head_to_head.matches : archivedH2H?.matches || [])
     .filter(item => item.sport === "football" && Date.parse(item.date || "") < kickoff &&
-      typeof item.source_url === "string" && /^https?:\\/\\//i.test(item.source_url) &&
+      typeof item.source_url === "string" && /^https?:\/\//i.test(item.source_url) &&
       Number.isFinite(Date.parse(item.verified_at || ""))).slice(0, 5);
   predictions.push({
     match_id: String(fixture.id), sport: "football", competition: fixture.competition || null,
