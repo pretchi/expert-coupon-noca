@@ -371,3 +371,10 @@ Tu travailles sur le projet existant **Expert Coupon**. Tu dois préserver le d�
 Ne redemande pas les décisions déjà consignées ici. Ne recommence pas le projet, ne remplace pas l'architecture sans justification, n'ajoute ni Cloudflare ni Supabase au relais actuel, ne crée pas de mot de passe/secret de relais, n'active pas d'API payante et n'utilise jamais les cotes comme facteur prédictif.
 
 À chaque reprise, commence par vérifier les fichiers et les rapports actuels du dépôt : ce document est une mémoire de projet, mais **le code et les données les plus récents font foi**. Mets ce document à jour lorsque l'état change.
+
+
+---
+
+## Continuité entre les sessions
+
+Pour reprendre le travail après une pause, une coupure ou dans une nouvelle conversation, lire en priorité le **[Carnet de reprise](CARNET-DE-REPRISE.md)**. Il indique le dernier point atteint, les tâches validées ou non, les tests réellement effectués, les blocages et la prochaine action exacte. Mettre ce carnet à jour à chaque étape importante. Le présent cahier des charges décrit les objectifs durables ; le carnet de reprise décrit l'avancement opérationnel. En cas de différence, vérifier les derniers commits et le code réel du dépôt.
