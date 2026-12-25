@@ -157,6 +157,14 @@ for (const match of matches) {
       ...(match.statistics || match.recent_results || match.prediction || match.basketball_analysis || match.player_statistics || match.match_statistics ? ["donnees_sportives"] : [])
     ],
     analysis_status: (match.statistics || match.recent_results || match.prediction || match.basketball_analysis || match.player_statistics || match.match_statistics) ? "available_or_partial" : "waiting_for_verified_data",
+    ...(match.prediction?.status === "available" ? {
+      prediction: {
+        status: "available",
+        statistical_lean: match.prediction.statistical_lean || null,
+        confidence: match.prediction.confidence || null,
+        sample: match.prediction.sample || null
+      }
+    } : {}),
     kickoff_utc: date.toISOString(),
     kickoff_local: `${time.hour}:${time.minute}`,
     day_key: key
