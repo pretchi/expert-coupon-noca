@@ -89,11 +89,12 @@ const intelligence = {
   agent_id: "archive-research-agent",
   generated_at: now,
   archive_generated_at: archiveIndex.generated_at || null,
+  quality: { archive_records_read: Number(research.coverage?.archive_entries || research.coverage?.archive_records_read || 0), confirmed_score_records: Number(research.coverage?.verified_finished || research.coverage?.confirmed_score_records || 0) },
   policy: "Only explicitly finished archive matches with numeric final score and traceable source URL. Historical reference only.",
   teams: Object.fromEntries(Object.entries(research.teams || {}).map(([key, team]) => [key, {
     name: team.name,
     sport: (team.sports || []).length > 1 ? "multi-sport" : (team.sports || [])[0] || "unknown",
-    verified_matches: Number(team.confirmed_results || 0),
+    verified_matches: Number(team.confirmed_results || team.archive_matches || 0),
     last_matches: (team.last_results || []).filter(row => row.source_url && Number.isFinite(Date.parse(row.date || "")) && Number.isFinite(Number(row.goals_for)) && Number.isFinite(Number(row.goals_against))).map(row => ({
       match_id: row.event_id || "",
       date: row.date,
@@ -108,7 +109,7 @@ const intelligence = {
     }))
   }]))
 };
-await fs.writeFile("data/archive-intelligence.json", JSON.stringify(intelligence, null, 2) + "\\n");
+await fs.writeFile("data/archive-intelligence.json", JSON.stringify(intelligence, null, 2) + "\n");
 console.log("Archive study audit completed:", JSON.stringify({
   verified_finished: report.coverage.verified_finished,
   confirmed_scores: report.coverage.confirmed_score_records,
