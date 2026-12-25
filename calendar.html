@@ -73,7 +73,7 @@ function render(){
 }
 async function init(){
  try{
-  const response=await fetch('./data/calendar.json?updated='+Date.now(),{cache:'no-store'});
+  const response=await fetch('./data/calendar.json',{cache:'default'});
   if(!response.ok)throw new Error('Calendrier non publié ('+response.status+')');
   data=await response.json();
   $('total').textContent=data.total_matches;$('scheduled').textContent=data.scheduled_matches;$('daysCount').textContent=data.days.length;
