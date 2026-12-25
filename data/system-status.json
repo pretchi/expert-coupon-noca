@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-25T18:44:32.292Z",
+  "generated_at": "2026-12-25T18:45:18.364Z",
   "timezone": "Africa/Algiers",
   "overall_status": "attention_required",
   "automation": {
@@ -114,7 +114,7 @@
   },
   "archive_research": {
     "agent_id": "archive-research-agent",
-    "generated_at": "2026-12-25T18:44:25.601Z",
+    "generated_at": "2026-12-25T18:45:09.110Z",
     "execution_mode": "deterministic_archive_research_not_autonomous_llm",
     "coverage": {
       "archive_records_read": 3923,
@@ -127,6 +127,26 @@
       "matches_with_half_time": 3140,
       "matches_with_goal_events": 3028,
       "matches_with_named_scorers": 2088,
+      "sport_coverage": {
+        "cricket": {
+          "archived_records": 6,
+          "explicitly_finished": 0,
+          "verified_finished": 0,
+          "rejected_unconfirmed": 6,
+          "rejected_without_source": 0,
+          "rejected_without_score": 0,
+          "rejected_invalid_date": 0
+        },
+        "football": {
+          "archived_records": 3917,
+          "explicitly_finished": 3222,
+          "verified_finished": 3173,
+          "rejected_unconfirmed": 695,
+          "rejected_without_source": 0,
+          "rejected_without_score": 49,
+          "rejected_invalid_date": 0
+        }
+      },
       "teams_profiled": 408,
       "head_to_head_pairs": 2240,
       "competitions_indexed": 36,
@@ -179,13 +199,13 @@
     }
   ],
   "freshness": {
-    "matches_generated_at": "2026-12-25T18:44:09.755Z",
+    "matches_generated_at": "2026-12-25T18:44:58.798Z",
     "matches_age_hours": 0,
-    "health_generated_at": "2026-12-25T18:44:30.862Z",
+    "health_generated_at": "2026-12-25T18:45:16.494Z",
     "health_age_hours": 0,
-    "calendar_generated_at": "2026-12-25T18:44:31.648Z",
+    "calendar_generated_at": "2026-12-25T18:45:17.467Z",
     "calendar_age_hours": 0,
-    "archive_research_generated_at": "2026-12-25T18:44:25.601Z"
+    "archive_research_generated_at": "2026-12-25T18:45:09.110Z"
   },
   "missions": {
     "total": 17,

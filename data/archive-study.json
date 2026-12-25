@@ -1,11 +1,11 @@
 {
   "schema_version": 1,
   "agent_id": "archive-research-agent",
-  "generated_at": "2026-12-25T18:44:26.003Z",
+  "generated_at": "2026-12-25T18:45:09.673Z",
   "execution_mode": "deterministic_archive_coverage_and_prediction_audit_not_autonomous_llm",
   "archive_consistency": {
-    "index_generated_at": "2026-12-25T18:44:25.463Z",
-    "research_generated_at": "2026-12-25T18:44:25.601Z",
+    "index_generated_at": "2026-12-25T18:45:08.934Z",
+    "research_generated_at": "2026-12-25T18:45:09.110Z",
     "total_in_index": 3923,
     "total_years": 3,
     "years": [
@@ -35,8 +35,24 @@
     "records_with_goal_events": 3028,
     "sports": [
       {
+        "sport": "cricket",
+        "archived_records": 6,
+        "explicitly_finished": 0,
+        "verified_finished": 0,
+        "rejected_unconfirmed": 6,
+        "rejected_without_source": 0,
+        "rejected_without_score": 0,
+        "verified_coverage_percent": 0
+      },
+      {
         "sport": "football",
-        "verified_finished_matches": 3173
+        "archived_records": 3917,
+        "explicitly_finished": 3222,
+        "verified_finished": 3173,
+        "rejected_unconfirmed": 695,
+        "rejected_without_source": 0,
+        "rejected_without_score": 49,
+        "verified_coverage_percent": 81
       }
     ]
   },
@@ -219,12 +235,12 @@
     "accuracy_percent": null,
     "mean_brier_score_1x2": null,
     "mean_log_loss": null,
-    "last_reconciliation_at": "2026-12-25T18:42:30.388Z",
+    "last_reconciliation_at": "2026-12-25T18:44:30.745Z",
     "note": "Aucune prédiction réglée à ce cycle; aucune performance ne peut être revendiquée."
   },
   "findings": [
     "Certaines rencontres terminées ne possèdent pas de score final prouvé; elles sont exclues des bilans.",
-    "Chaque sport présent dans cet index possède des résultats confirmés.",
+    "Au moins un sport ne possède pas encore de résultat final exploitable.",
     "L'évaluation prédictive attend encore des résultats finaux vérifiés."
   ],
   "policy": [

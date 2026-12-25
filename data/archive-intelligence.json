@@ -1,8 +1,8 @@
 {
   "schema_version": 2,
   "agent_id": "archive-research-agent",
-  "generated_at": "2026-12-25T18:44:26.003Z",
-  "archive_generated_at": "2026-12-25T18:44:25.463Z",
+  "generated_at": "2026-12-25T18:45:09.673Z",
+  "archive_generated_at": "2026-12-25T18:45:08.934Z",
   "execution_mode": "deterministic_internal_archive_retrieval_index_not_autonomous_llm",
   "policy": [
     "La mémoire historique est interne au fonctionnement d'Expert Coupon et n'est pas une rubrique de navigation.",
@@ -31,13 +31,46 @@
     "records_with_goal_events": 3028,
     "sports": [
       {
+        "sport": "cricket",
+        "archived_records": 6,
+        "explicitly_finished": 0,
+        "verified_finished": 0,
+        "rejected_unconfirmed": 6,
+        "rejected_without_source": 0,
+        "rejected_without_score": 0,
+        "verified_coverage_percent": 0
+      },
+      {
         "sport": "football",
-        "verified_finished_matches": 3173
+        "archived_records": 3917,
+        "explicitly_finished": 3222,
+        "verified_finished": 3173,
+        "rejected_unconfirmed": 695,
+        "rejected_without_source": 0,
+        "rejected_without_score": 49,
+        "verified_coverage_percent": 81
       }
     ]
   },
   "sports": {
-    "football": 3173
+    "cricket": {
+      "archived_records": 6,
+      "explicitly_finished": 0,
+      "verified_finished": 0,
+      "rejected_unconfirmed": 6,
+      "rejected_without_source": 0,
+      "rejected_without_score": 0,
+      "rejected_invalid_date": 0
+    },
+    "football": {
+      "archived_records": 3917,
+      "explicitly_finished": 3222,
+      "verified_finished": 3173,
+      "rejected_unconfirmed": 695,
+      "rejected_without_source": 0,
+      "rejected_without_score": 49,
+      "rejected_invalid_date": 0
+    }
   },
   "source_counts": {
     "OpenLigaDB": 3173
