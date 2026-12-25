@@ -5,7 +5,7 @@ const read = async (path, fallback = {}) => {
   catch { return fallback; }
 };
 const [matchesData, board, health, registry, calendar, orders, archive, agentExecutions,
-  thesportsdbStatus, openligadbStatus, tavilyStatus, openaiStatus, grokStatus, apiFootballAudit, basketballSimulationLab, prioritySourceVerification] = await Promise.all([
+  thesportsdbStatus, openligadbStatus, tavilyStatus, openaiStatus, grokStatus, groqStatus, apiFootballAudit, basketballSimulationLab, prioritySourceVerification] = await Promise.all([
   read("data/matches.json", { matches: [] }),
   read("data/agent-board.json", { agents: [], task_queue: [], priority_queue: [] }),
   read("data/agent-health.json", { summary: {}, agents: [] }),
@@ -19,6 +19,7 @@ const [matchesData, board, health, registry, calendar, orders, archive, agentExe
   read("data/tavily-discovery-status.json", {}),
   read("data/openai-review-status.json", {}),
   read("data/grok-review-status.json", {}),
+  read("data/groq-review-status.json", {}),
   read("data/api-football-audit.json", {}),
   read("data/basketball-simulation-lab.json", { predictions: [] }),
   read("data/priority-source-verification.json", { generated_at: null, summary: {} })
@@ -74,6 +75,7 @@ const apiSources = [
   apiRecord("tavily", "Tavily", tavilyStatus, tavilyStatus.requests_made, tavilyStatus.last_search_date || tavilyStatus.generated_at),
   apiRecord("openai", "OpenAI", openaiStatus, openaiStatus.last_attempt_date ? 1 : 0, openaiStatus.last_attempt_date || openaiStatus.last_success_date),
   apiRecord("grok", "xAI Grok", grokStatus, grokStatus.last_attempt_date ? 1 : 0, grokStatus.last_attempt_date || grokStatus.last_success_date),
+  apiRecord("groq", "Groq", groqStatus, groqStatus.last_attempt_date ? 1 : 0, groqStatus.last_attempt_date || groqStatus.last_success_date),
   apiRecord("api-football", "API-Football", {
     blocked_until_manual_review: apiFootballAudit.status === "blocked_account_suspended",
     state: apiFootballAudit.status || "not_audited",
@@ -150,7 +152,7 @@ const report = {
   automation: {
     collector: "scheduled_every_4_hours",
     coordinator: "runs_after_successful_collection",
-    publication: "runs_after_successful_coordination",
+    publication: "runs_after_successful_collection_and_successful_coordination",
     sequence: ["Collecte des rencontres", "Contrôle et coordination des agents", "Cerveau central et état général", "Publication GitHub Pages"],
     api_policy: "APIs facultatives uniquement avec quota gratuit confirmé; aucune facturation autorisée."
   },
