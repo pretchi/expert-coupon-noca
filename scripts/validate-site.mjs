@@ -44,4 +44,15 @@ if (status.schema_version !== 1 || !Array.isArray(status.agents) || !Array.isArr
   throw new Error("data/system-status.json has an invalid schema.");
 }
 console.log("Validated general system status:", status.overall_status, "-", status.agents.length, "agents.");
+const ollamaMemory = JSON.parse(fs.readFileSync("data/ollama-agent-memory.json", "utf8"));
+const ollamaMemoryBytes = fs.statSync("data/ollama-agent-memory.json").size;
+if (ollamaMemory.schema_version !== 1 ||
+    !Array.isArray(ollamaMemory.matches) ||
+    ollamaMemory.matches.length > 108 ||
+    !ollamaMemory.agent_summary ||
+    !ollamaMemory.verified_learning ||
+    ollamaMemoryBytes > 131072) {
+  throw new Error("data/ollama-agent-memory.json has an invalid or oversized schema.");
+}
+console.log("Validated compact Ollama agent memory:", ollamaMemory.matches.length, "match reports;", ollamaMemoryBytes, "bytes.");
 console.log("Validated", total, "inline JavaScript block(s) across", publicPages.length, "public pages.");
