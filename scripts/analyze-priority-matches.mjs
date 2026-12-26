@@ -78,7 +78,13 @@ const teamIdsByLeague = new Map();
 const teamSlugById = new Map();
 const errors = [];
 const sleep = ms => new Promise(resolve => setTimeout(resolve, ms));
-const selectedLeagues = [...new Set(selected.map(match => leagueSlugs.get(match.competition)).filter(Boolean))];
+const selectedLeagues = [...new Set(selected.filter(match => {
+  const hasKnownEspnIds = Boolean(match.home_team_id && match.away_team_id && (
+    (match.home_team_id_source === "ESPN" && match.away_team_id_source === "ESPN") ||
+    match.source === "ESPN" || String(match.id || "").startsWith("espn-")
+  ));
+  return !hasKnownEspnIds;
+}).map(match => leagueSlugs.get(match.competition)).filter(Boolean))];
 await Promise.all(selectedLeagues.map(async slug => {
   try {
     const response = await fetch(`https://site.api.espn.com/apis/site/v2/sports/soccer/${slug}/teams?limit=500`, {
