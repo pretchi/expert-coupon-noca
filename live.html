@@ -314,6 +314,23 @@ async function openDetails(m){
   $('analyzeLiveBtn').disabled=false;$('liveAiStatus').textContent='Détails SportScore indisponibles : l’IA pourra utiliser uniquement les informations visibles du match.';
  }
 }
+let liveAgentMemoryPromise=null;
+function normalizeLiveTeam(value){return String(value||'').normalize('NFD').replace(/[\\u0300-\\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,' ').trim();}
+async function liveAgentContext(match){
+ try{
+  if(!liveAgentMemoryPromise)liveAgentMemoryPromise=fetch('./data/ollama-agent-memory.json',{headers:{accept:'application/json'},cache:'no-store'}).then(r=>{if(!r.ok)throw Error('Mémoire agents indisponible');return r.json();});
+  const memory=await liveAgentMemoryPromise,home=normalizeLiveTeam(match.home),away=normalizeLiveTeam(match.away);
+  const report=(memory.matches||[]).find(row=>String(row.match_id)===String(match.id||match.match_id||''))||
+   (memory.matches||[]).find(row=>normalizeLiveTeam(row.home)===home&&normalizeLiveTeam(row.away)===away&&String(row.sport)===String(match.sport||'football'));
+  const summary=memory.agent_summary||{},learning=memory.verified_learning||{};
+  return {
+   bilan_agents:{rencontres_controlees:summary.matches_reviewed||0,multi_sources:summary.multi_source_matches||0,recommandations_publiees:summary.recommendations_published||0},
+   rapport_match:report?{statut:report.status,sources_repertoriees:report.source_count,preuves_disponibles:report.available_evidence,preuves_manquantes:report.missing_evidence,decision:report.decision}:{statut:'aucun rapport agent correspondant'},
+   apprentissage_verifie:{previsions_finales_verifiees:learning.settled_verified_predictions||0,observations:learning.lessons||[]},
+   consignes:"Les indicateurs ne remplacent pas les preuves brutes. N'invente aucun chiffre, résultat, composition ou blessure. Les cotes ne sont pas une preuve sportive."
+  };
+ }catch(error){console.warn('Contexte agents indisponible:',error);return null;}
+}
 async function analyzeCurrentLive(){
  const btn=$('analyzeLiveBtn'),status=$('liveAiStatus'),result=$('liveAiResult');
  if(!currentMatch||btn.disabled)return;
@@ -321,7 +338,8 @@ async function analyzeCurrentLive(){
  const m=currentMatch;
  const payload={sport:text(m.sport||m.sport_name||'football'),competition:text(m.competition||m.league||m.tournament),home:teamName(m,'home'),away:teamName(m,'away'),home_score:scoreValue(m,'home'),away_score:scoreValue(m,'away'),status:text(m.status_text||m.status_label||m.status_detail||m.status||'EN DIRECT'),minute:liveClock(m),round:text(m.round)||null,coverage_mlive:currentDetailData?.coverage_mlive??m.coverage_mlive??null,incidents:Array.isArray(currentDetailData?.incidents)?currentDetailData.incidents:[],stats:currentDetailData?.stats??[],lineups:currentDetailData?.lineups??null};
  try{
-  const res=await fetch('http://127.0.0.1:5000/analyze',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({match:JSON.stringify(payload)})});
+  const agentContext=await liveAgentContext({...payload,id:m.id||m.event_id||m.match_id});
+  const res=await fetch('http://127.0.0.1:5000/analyze',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({match:JSON.stringify({...payload,agent_context:agentContext})})});
   const data=await res.json().catch(()=>({}));
   if(!res.ok||data.success===false)throw Error(data.error||data.message||'Le relais IA a répondu HTTP '+res.status);
   const answer=first(data.analysis,data.result,data.response,data.message);
