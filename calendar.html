@@ -34,6 +34,54 @@
 .matchtop{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:12px}.competition{display:flex;align-items:center;gap:6px;min-width:0;font-size:11px;color:#c5d9f0;font-weight:800}.competition-name{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.status{flex:none;padding:3px 7px;border:1px solid #31536d;border-radius:20px;color:#a9d3ff;font-size:9px;font-weight:850}.teams{display:grid;grid-template-columns:minmax(0,1fr) 34px minmax(0,1fr);align-items:center;gap:7px}.team{display:flex;flex-direction:column;align-items:center;text-align:center;gap:5px;min-width:0}.crest{width:43px;height:43px;object-fit:contain;display:block;flex:none}.crest-fallback{width:43px;height:43px;border-radius:50%;display:grid;place-items:center;background:#1c3552;border:1px solid #35516e;color:#cfe2fa;font-weight:900}.teamname{font-size:13px;font-weight:850;line-height:1.2;overflow-wrap:anywhere}.teamcountry{font-size:10px;color:var(--muted)}.vs{text-align:center;color:#7890ac;font-size:10px;font-weight:900}.card-meta{display:flex;justify-content:center;gap:6px;flex-wrap:wrap;margin:12px 0 9px;color:var(--muted);font-size:11px}.kickoff{font-size:12px;color:var(--green);font-weight:900}.card-bottom{display:flex;justify-content:space-between;align-items:center;gap:8px;border-top:1px solid #243750;padding-top:9px}.proof{font-size:10px;color:#9bb0c9}.actions{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}.action{border:1px solid #34516d;background:#172b43;color:#dcecff;padding:7px 9px;border-radius:9px;font:inherit;font-size:11px;font-weight:800;cursor:pointer}.action.primary{border-color:#247d60;background:#10372d;color:#8ff0c4}.action:disabled{opacity:.55;cursor:wait}.ai-result{display:none;margin-top:10px;padding:10px;border:1px solid #286b5c;border-radius:10px;background:#0b2823;color:#d9f9eb;font-size:12px;white-space:pre-wrap;overflow-wrap:anywhere}.ai-result.visible{display:block}.empty{padding:22px;text-align:center;color:var(--muted)}.warn{border:1px solid #70552b;background:#302514;border-radius:12px;padding:12px;margin-top:16px;color:#ffdda0;font-size:12px}
 dialog{width:min(94vw,490px);max-width:490px;max-height:88dvh;padding:0;border:1px solid #35516e;border-radius:18px;background:#0b1728;color:var(--text);box-shadow:0 24px 80px #000b}dialog::backdrop{background:#020711c9;backdrop-filter:blur(5px)}.dossier{padding:14px;overflow:auto;max-height:88dvh}.dossier-head{display:flex;align-items:center;justify-content:space-between;gap:8px;border-bottom:1px solid var(--line);padding-bottom:10px}.dossier-head strong{font-size:11px;letter-spacing:.08em}.close{border:1px solid var(--line);background:#15263b;color:var(--text);border-radius:9px;padding:7px 10px}.dossier-hero{padding:16px 8px;text-align:center;border-bottom:1px solid var(--line)}.dossier-hero h2{font-size:19px;margin:8px 0}.dossier-teams{display:grid;grid-template-columns:1fr 34px 1fr;align-items:center;gap:7px}.dossier-section{margin-top:13px;padding:12px;border:1px solid var(--line);border-radius:12px;background:#101e31}.dossier-section h3{font-size:13px;margin:0 0 8px}.dossier-section pre{white-space:pre-wrap;overflow-wrap:anywhere;font:12px/1.5 system-ui;color:#d4e2f4;margin:0}.ai-state{font-size:11px;color:var(--muted);margin-top:8px}.dossier-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
 @media(max-width:360px){.wrap{padding-left:8px;padding-right:8px}.match-card{margin:7px;padding:10px}.teamname{font-size:12px}.crest,.crest-fallback{width:38px;height:38px}.action{padding:7px;font-size:10px}}
+
+/* Fiche calendrier harmonisée avec le dossier de rencontre de l'accueil */
+#matchDialog{width:min(720px,calc(100% - 24px));max-width:720px;max-height:min(90dvh,900px);height:auto;margin:auto;padding:0;overflow:hidden;border:1px solid #2a4d72;border-radius:21px;background:#0b1a2e;color:var(--text);box-shadow:0 24px 80px #000b}
+#matchDialog::backdrop{background:#020711d9;backdrop-filter:blur(5px)}
+#matchDialog .dossier{max-height:min(90dvh,900px);overflow-y:auto;overscroll-behavior:contain;padding:16px}
+#matchDialog .dossier-head{position:sticky;top:-16px;z-index:5;display:flex;align-items:center;gap:10px;margin:-16px -16px 12px;padding:12px 14px;background:#071629f2;border-bottom:1px solid #244363;backdrop-filter:blur(12px)}
+#matchDialog .dossier-brand{display:flex;align-items:center;gap:9px;min-width:0;flex:1}
+#matchDialog .dossier-mark{display:grid;place-items:center;width:34px;height:34px;flex:none;border-radius:10px;background:linear-gradient(145deg,#ffe58a,#c58b16);color:#081426;font-weight:1000}
+#matchDialog .dossier-brand strong,#matchDialog .dossier-brand small{display:block}
+#matchDialog .dossier-brand strong{font-size:11px;letter-spacing:.08em}
+#matchDialog .dossier-brand small{font-size:9px;color:#9eb4cf;letter-spacing:.1em}
+#matchDialog #dialogCompetition{margin-left:auto;color:#f4c64f;font-size:10px;font-weight:850;text-align:right}
+#matchDialog .close{flex:none;float:none;border:1px solid #31516e;background:#10243a;color:#eaf2ff;border-radius:9px;padding:8px 10px}
+#matchDialog .dossier-hero{padding:20px 12px 17px;text-align:center;border:1px solid #244363;border-radius:16px;background:radial-gradient(ellipse at 50% 0,#16477d55,transparent 70%),linear-gradient(145deg,#102641,#09172a)}
+#matchDialog .dossier-teams{display:grid;grid-template-columns:minmax(0,1fr) 48px minmax(0,1fr);align-items:center;gap:8px}
+#matchDialog .team-identity{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7px;min-width:0}
+#matchDialog .team-identity .team-crest{width:54px;height:54px;max-width:54px;min-width:54px;object-fit:contain}
+#matchDialog .team-identity .teamname{font-size:clamp(13px,2.5vw,17px);font-weight:900;line-height:1.3;overflow-wrap:anywhere}
+#matchDialog .team-identity .teamcountry{font-size:10px;color:#9eb4cf}
+#matchDialog .versus-center span{display:grid;place-items:center;width:38px;height:38px;margin:auto;border:1px solid #31516e;border-radius:50%;background:#071629;color:#f4c64f;font-size:11px;font-weight:950}
+#matchDialog #dialogTitle{margin:12px 0 5px;font-size:clamp(15px,3vw,19px);line-height:1.35}
+#matchDialog #dialogMeta{font-size:11px;line-height:1.6;color:#9eb4cf}
+#matchDialog .dossier-section{margin-top:12px;padding:14px;border:1px solid #203e60;border-radius:14px;background:linear-gradient(145deg,#0e2036,#09182a)}
+#matchDialog .section-kicker{margin-bottom:5px;color:#f4c64f;font-size:9px;font-weight:900;letter-spacing:.15em}
+#matchDialog .dossier-section h3{margin:0 0 9px;font-size:14px}
+#matchDialog .dossier-section p{font-size:11px;line-height:1.55;color:#a9bdd5}
+#matchDialog .dossier-section pre{max-height:320px;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere;font:12px/1.6 system-ui;color:#d8e6f6;margin:0}
+#matchDialog .dossier-ai{border-color:#286b5c;background:linear-gradient(145deg,#102b2a,#0a1b2b)}
+#matchDialog .dossier-actions{margin-top:12px}
+#matchDialog #dialogAnalyze{min-height:42px;padding:10px 14px;font-size:12px}
+#matchDialog .ai-state{margin-top:9px;font-size:11px;color:#a9bdd5}
+#matchDialog #dialogAiResult{display:none;margin-top:10px;padding:12px;border:1px solid #286b5c;border-radius:10px;background:#071e1b;color:#d9f9eb}
+#matchDialog #dialogAiResult.visible{display:block}
+#matchDialog .dossier-foot{margin:13px 2px 2px;color:#829ab5;font-size:10px;line-height:1.5;text-align:center}
+@media(max-width:520px){
+ #matchDialog{width:calc(100% - 14px);max-height:92dvh;border-radius:17px}
+ #matchDialog .dossier{max-height:92dvh;padding:11px}
+ #matchDialog .dossier-head{top:-11px;margin:-11px -11px 10px;padding:10px}
+ #matchDialog .dossier-brand small{font-size:8px}
+ #matchDialog .close{padding:7px 8px;font-size:11px}
+ #matchDialog .dossier-hero{padding:16px 8px 13px}
+ #matchDialog .dossier-teams{grid-template-columns:minmax(0,1fr) 34px minmax(0,1fr);gap:4px}
+ #matchDialog .team-identity .team-crest{width:43px;height:43px;min-width:43px;max-width:43px}
+ #matchDialog .team-identity .teamname{font-size:12px}
+ #matchDialog .dossier-section{padding:11px}
+ #matchDialog .dossier-section pre{font-size:11px}
+}
+
 </style></head>
 <body><main class="wrap">
 <header class="top"><div class="brand">EXPERT COUPON<small>Calendrier organisé des rencontres</small></div></header>
@@ -43,7 +91,7 @@ dialog{width:min(94vw,490px);max-width:490px;max-height:88dvh;padding:0;border:1
 <div id="calendar"><div class="empty">Chargement des rencontres…</div></div><div id="unscheduled"></div>
 <footer class="muted" style="padding:16px 4px;text-align:center">Les données absentes restent non disponibles. L'IA locale n'invente ni statistiques ni informations.</footer>
 </main>
-<dialog id="matchDialog"><div class="dossier"><header class="dossier-head"><strong>EXPERT COUPON · DOSSIER DE RENCONTRE</strong><button class="close" id="closeDialog" type="button">Fermer ✕</button></header><section class="dossier-hero"><div class="eyebrow" id="dialogCompetition">RENCONTRE</div><div class="dossier-teams"><div class="team" id="dialogHome"></div><div class="vs">VS</div><div class="team" id="dialogAway"></div></div><h2 id="dialogTitle"></h2><div class="muted" id="dialogMeta"></div></section><section class="dossier-section"><h3>Statistiques et informations disponibles</h3><pre id="dialogStats">Chargement des données…</pre></section><section class="dossier-section"><h3>Interprétation par IA locale</h3><p class="muted">L'IA reçoit les statistiques disponibles et porte son propre jugement. Les cotes des bookmakers sont exclues.</p><div class="dossier-actions"><button class="action primary" id="dialogAnalyze" type="button">Analyser avec mon IA locale</button></div><div class="ai-state" id="dialogAiState" aria-live="polite">En attente de votre demande.</div><pre class="ai-result" id="dialogAiResult"></pre></section><section class="dossier-section"><h3>Provenance</h3><pre id="dialogSource"></pre></section></div></dialog>
+<dialog id="matchDialog" aria-labelledby="dialogTitle"><div class="dossier dossier-shell"><header class="dossier-head dossier-toolbar"><div class="dossier-brand"><span class="dossier-mark">EC</span><div><strong>EXPERT COUPON</strong><small>DOSSIER DE RENCONTRE</small></div><span id="dialogCompetition">RENCONTRE</span></div><button class="close" id="closeDialog" type="button" aria-label="Fermer la fiche">✕ Fermer</button></header><section class="dossier-hero match-hero"><div class="dossier-teams match-versus"><div class="team team-identity" id="dialogHome"></div><div class="versus-center"><span>VS</span></div><div class="team team-identity" id="dialogAway"></div></div><h2 id="dialogTitle"></h2><div class="muted" id="dialogMeta"></div></section><section class="dossier-section"><div class="section-kicker">DONNÉES DU MATCH</div><h3>Statistiques et informations disponibles</h3><pre id="dialogStats">Chargement des données…</pre></section><section class="dossier-section dossier-ai"><div class="section-kicker">ANALYSE INDÉPENDANTE</div><h3>Interprétation par IA locale</h3><p class="muted">Ton IA examine les statistiques disponibles et construit son propre jugement. Les cotes des bookmakers sont exclues.</p><div class="dossier-actions"><button class="action primary" id="dialogAnalyze" type="button">Analyser avec mon IA locale</button></div><div class="ai-state" id="dialogAiState" aria-live="polite">En attente de votre demande.</div><pre class="ai-result" id="dialogAiResult"></pre></section><section class="dossier-section"><div class="section-kicker">TRAÇABILITÉ</div><h3>Sources et confirmation</h3><pre id="dialogSource"></pre></section><p class="dossier-foot">Les informations absentes restent indiquées comme non disponibles. Aucun chiffre n'est inventé.</p></div></dialog>
 <script>
 (()=>{'use strict';
 const $=id=>document.getElementById(id);
