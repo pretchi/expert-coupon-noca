@@ -142,24 +142,21 @@ async function load(){
    else if(['available'].includes(m.analysis_status)||m.analysis?.status==='available'||m.sport_analysis?.status==='available')rows.set(String(m.id),{m,p:m.analysis||m.sport_analysis||{},kind:m.sport});
   }
   const normalizeKey=v=>String(v||'').normalize('NFD').replace(/[\\u0300-\\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,' ').trim();
+  // Retire les préfixes/suffixes de club courants pour rapprocher les noms de sources différentes.
+  const normalizeClub=v=>normalizeKey(v).split(' ').filter((part,i,all)=>!((i===0&&['fc','afc','cf','sc','ac','fk','kvc','kv','sv','if','bk','cd','ud','as','us','rc','real','club'].includes(part))||(i===all.length-1&&['fc','afc','cf','sc','ac','fk','sv','if','bk','cd','ud','club'].includes(part)))).join(' ');
+  const sameClub=(a,b)=>{const x=normalizeClub(a),y=normalizeClub(b);if(!x||!y)return false;if(x===y)return true;const shorter=x.length<=y.length?x:y,longer=x.length<=y.length?y:x;return shorter.length>=5&&longer.startsWith(shorter+' ');};
+  const sameTeams=(a,b)=>sameClub(a.m.home,b.m.home)&&sameClub(a.m.away,b.m.away)||sameClub(a.m.home,b.m.away)&&sameClub(a.m.away,b.m.home);
   const rankRow=r=>{const p=r.p||{};return (p.markets?Object.keys(p.markets).length*3:0)+(p.projection?5:0)+(p.evidence?2:0)+(r.m.statistics?2:0)+(p.generated_at?1:0);};
-  // Déduplication inter-sources : ne dépend ni du nom de compétition ni du jour UTC/local.
-  // Deux fiches sont considérées identiques si sport + mêmes équipes (dans n'importe quel ordre)
-  // et coups d'envoi distants de 6 heures maximum.
-  const clusters=new Map();
-  const candidates=[...rows.values()].filter(({m})=>String(m.status||'').toLowerCase()==='upcoming'&&Number.isFinite(Date.parse(m.date))&&Date.parse(m.date)>Date.now()).sort((a,b)=>Date.parse(a.m.date)-Date.parse(b.m.date));
+  // Déduplication entre identifiants et sources différents, même si les noms portent FC/KVC/etc.
+  const clusters=[];
+  const candidates=[...rows.values()].filter(({m})=>Number.isFinite(Date.parse(m.date))&&Date.parse(m.date)>Date.now()).sort((a,b)=>Date.parse(a.m.date)-Date.parse(b.m.date));
   for(const row of candidates){
-   const m=row.m,home=normalizeKey(m.home),away=normalizeKey(m.away);
-   if(!home||!away)continue;
-   const teams=[home,away].sort().join('|'),sport=normalizeKey(m.sport||row.kind),key=sport+'|'+teams;
-   const group=clusters.get(key)||[];
-   const kickoff=Date.parse(m.date);
-   const index=group.findIndex(existing=>Math.abs(Date.parse(existing.m.date)-kickoff)<=6*60*60*1000);
-   if(index<0)group.push(row);
-   else if(rankRow(row)>rankRow(group[index]))group[index]=row;
-   clusters.set(key,group);
+   const sport=normalizeKey(row.m.sport||row.kind),kickoff=Date.parse(row.m.date);
+   const index=clusters.findIndex(existing=>normalizeKey(existing.row.m.sport||existing.row.kind)===sport&&Math.abs(Date.parse(existing.row.m.date)-kickoff)<=6*60*60*1000&&sameTeams(existing.row,row));
+   if(index<0)clusters.push({row});
+   else if(rankRow(row)>rankRow(clusters[index].row))clusters[index]={row};
   }
-  const list=[...clusters.values()].flat().sort((a,b)=>Date.parse(a.m.date)-Date.parse(b.m.date));
+  const list=clusters.map(group=>group.row).sort((a,b)=>Date.parse(a.m.date)-Date.parse(b.m.date));
   const eventCollection=md.event_statistics_collection||{};
   $('state').textContent=list.length+' analyse(s) répertoriée(s) · simulation publiée : '+date(sd.generated_at)+' · '+Number(eventCollection.succeeded||0)+' résumés statistiques reçus · '+Number(eventCollection.attached_result_rows||0)+' résultats historiques enrichis';
   if(!list.length){$('content').innerHTML='<div class="empty"><b>Aucune analyse validée pour le moment</b><p class="muted">Les rencontres sans calcul disponible restent dans leurs rubriques respectives, pas ici.</p></div>';return;}
