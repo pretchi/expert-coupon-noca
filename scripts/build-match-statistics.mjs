@@ -1,6 +1,7 @@
 import fs from "node:fs/promises";
 import { resolve } from "node:path";
 import { pathToFileURL } from "node:url";
+import { buildEventPredictionMarkets } from "./event-prediction-markets.mjs";
 
 const read = async (path, fallback) => {
   try { return JSON.parse(await fs.readFile(path, "utf8")); } catch { return fallback; }
@@ -55,6 +56,7 @@ export function buildMatchStatistics(matchesData, cache, now = Date.now()) {
     output[String(fixture.id)] = {
       match_id: String(fixture.id), sport: fixture.sport,
       home: teamSummary(fixture.home), away: teamSummary(fixture.away),
+      event_prediction_markets: buildEventPredictionMarkets(teamSummary(fixture.home), teamSummary(fixture.away)),
       generated_at: new Date(now).toISOString(),
       policy: "Moyennes descriptives des cinq derniers événements ESPN disponibles avant le coup d'envoi; aucune valeur n'est extrapolée."
     };
