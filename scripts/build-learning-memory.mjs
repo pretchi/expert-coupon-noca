@@ -23,8 +23,8 @@ const validSettled = row => {
     forecastTime <= kickoff && Number.isFinite(evaluatedTime) && scoreSelection === row.outcome.selection &&
     values.every(value => Number.isFinite(value) && value >= 0 && value <= 1) &&
     Math.abs(values.reduce((a,b)=>a+b,0)-1) <= 0.03 &&
-    Number.isFinite(Number(row.brier_score_1x2)) &&
-    Number.isFinite(Number(row.log_loss));
+    typeof row.brier_score_1x2 === "number" && Number.isFinite(row.brier_score_1x2) &&
+    typeof row.log_loss === "number" && Number.isFinite(row.log_loss);
 };
 
 const mean = (rows, key) => rows.length
