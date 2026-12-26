@@ -718,6 +718,7 @@ for (const rawIncoming of [...previousMatches, ...all]) {
   unique.delete(existingKey);
   unique.set(identity, merged);
 }
+// Keep source requests and the final active calendar on the same lightweight 48-hour horizon.
 const COLLECTION_WINDOW_HOURS = 48;
 const FINISHED_RECHECK_DAYS = 14;
 const collectionNow = Date.now();
