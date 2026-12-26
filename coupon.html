@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#071426">
+<title>Coupon — Expert Coupon</title>
+<style>
+:root{color-scheme:dark;--bg:#071426;--panel:#10233a;--line:#203b59;--muted:#9bb0c8;--text:#edf5ff;--green:#67e6ae;--amber:#ffd17c;--red:#ff9c9c}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(circle at 15% 0,#12345a 0,transparent 34%),var(--bg);color:var(--text);font:14px/1.5 system-ui,sans-serif}
+main{max-width:920px;margin:auto;padding:16px 12px 48px}
+header,.panel,.match,.selection,.empty{border:1px solid var(--line);border-radius:15px;background:linear-gradient(145deg,#122941,#0d1c30)}
+header,.panel{padding:16px;margin-bottom:12px}
+.eyebrow{color:var(--green);font-size:10px;font-weight:900;letter-spacing:.15em;text-transform:uppercase}
+h1{font-size:clamp(27px,7vw,38px);line-height:1.1;margin:7px 0}
+h2{font-size:16px;margin:0 0 12px}
+p{margin:6px 0}.muted,small{color:var(--muted)}
+.topline,.between,.match-head,.selection-head{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.status{font-size:11px;color:var(--green);font-weight:800}
+.range-value{font-size:25px;font-weight:900;color:var(--green);font-variant-numeric:tabular-nums}
+input[type=range]{width:100%;accent-color:var(--green);margin:12px 0}
+.range-labels{display:flex;justify-content:space-between;color:var(--muted);font-size:11px}
+button,select{font:inherit}
+button{border:1px solid #315579;border-radius:10px;background:#173b5d;color:#fff;padding:10px 13px;font-weight:800;cursor:pointer}
+button.primary{background:#bfe879;color:#14220e;border-color:#bfe879}
+button:disabled{opacity:.45;cursor:not-allowed}
+.controls{display:flex;flex-wrap:wrap;gap:8px;margin-top:13px}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:13px}
+.stat{padding:10px;border:1px solid var(--line);border-radius:10px;background:#091a2d}
+.stat b{display:block;font-size:20px}
+.list{display:grid;gap:9px}
+.match,.selection{padding:12px}
+.match-head{font-size:11px;color:var(--muted)}
+.teams{font-weight:900;font-size:15px;margin:8px 0 4px;overflow-wrap:anywhere}
+.market{color:var(--green);font-weight:800;font-size:12px}
+.meta{font-size:11px;color:var(--muted)}
+.pill{display:inline-block;border:1px solid #315579;border-radius:20px;padding:3px 8px;font-size:10px;color:#c9d9e9}
+.empty{text-align:center;padding:22px;color:var(--muted)}
+.selection{border-left:3px solid var(--green)}
+.selection-actions{display:flex;gap:7px}
+.selection-actions button{padding:6px 9px;font-size:11px}
+.note{font-size:11px;color:var(--muted);line-height:1.6}
+.warning{color:var(--amber)}
+footer{padding:12px 2px;color:var(--muted);font-size:10px}
+@media(max-width:520px){main{padding:10px 9px 32px}.stats{gap:6px}.stat{padding:8px}.stat b{font-size:17px}.match,.selection{padding:10px}}
+</style>
+</head>
+<body>
+<main>
+<header>
+ <div class="topline"><span class="eyebrow">Expert Coupon · espace indépendant</span><span class="pill">Multisport</span></div>
+ <h1>Coupon</h1>
+ <p class="muted">Construis un coupon à partir des matchs réellement recensés dans Analyses. Aucun match sans analyse n'est ajouté.</p>
+ <p id="connection" class="status">Lecture des analyses…</p>
+</header>
+
+<section class="panel">
+ <div class="between"><h2>Nombre de matchs souhaité</h2><span id="rangeValue" class="range-value">10</span></div>
+ <input id="matchLimit" type="range" min="1" max="50" step="1" value="10" aria-label="Nombre de matchs du coupon">
+ <div class="range-labels"><span>1 match</span><span>Maximum : 50 matchs</span></div>
+ <div class="stats">
+  <div class="stat"><span class="muted">Analyses recensées</span><b id="analysisCount">—</b></div>
+  <div class="stat"><span class="muted">Marchés exploitables</span><b id="marketCount">—</b></div>
+  <div class="stat"><span class="muted">Dans le coupon</span><b id="couponCount">0</b></div>
+ </div>
+ <div class="controls">
+  <button id="build" class="primary" disabled>Construire le coupon</button>
+  <button id="refresh">Actualiser les analyses</button>
+  <button id="clear">Vider le coupon</button>
+ </div>
+ <p class="note">Le curseur règle le nombre maximal de rencontres. Une seule sélection automatique est retenue par match. Le constructeur ne transforme pas une simple statistique ou une projection en pari lorsqu'aucun marché probabilisé n'est publié.</p>
+</section>
+
+<section class="panel">
+ <div class="between"><h2>Coupon en construction</h2><span id="couponState" class="pill">En attente</span></div>
+ <div id="coupon" class="list"><div class="empty">Appuie sur « Construire le coupon » après le chargement des analyses.</div></div>
+</section>
+
+<section class="panel">
+ <div class="between"><h2>Matchs recensés dans Analyses</h2><span id="eligibleLabel" class="pill">—</span></div>
+ <div id="analyses" class="list"><div class="empty">Chargement des analyses…</div></div>
+</section>
+
+<footer>Les probabilités affichées sont celles des modèles publiés dans Analyses, pas des garanties. Les données de bookmakers ne servent pas à produire les sélections. Les fichiers sources sont lus uniquement ; cette page ne les modifie pas.</footer>
+</main>
+<script>
+(() => {
+'use strict';
+const $ = id => document.getElementById(id);
+const state = {rows:[], selections:[], loading:false};
+const esc = value => String(value ?? '').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const formatDate = value => {
+ const d=new Date(value);
+ return Number.isFinite(+d)?new Intl.DateTimeFormat('fr-FR',{day:'2-digit',month:'short',hour:'2-digit',minute:'2-digit',timeZone:'Africa/Algiers'}).format(d):'Date non communiquée';
+};
+const pct = value => Number.isFinite(Number(value)) ? Number(value).toFixed(1)+' %' : 'Non disponible';
+function marketOptions(row) {
+ const p=row.prediction||{}, markets=p.markets||{}, out=[];
+ const add=(market,selection,probability,detail='')=>{
+  const n=Number(probability);
+  if(Number.isFinite(n)&&n>0&&n<=100) out.push({market,selection,probability:n,detail});
+ };
+ for(const x of (markets.result_1x2||[])) {
+  const name=x.selection==='1'?row.match.home:x.selection==='2'?row.match.away:'Match nul';
+  add('Résultat 1X2',name,x.probability_percent??(Number(x.probability)*100));
+ }
+ for(const x of (markets.double_chance||[])) add('Double chance',x.selection,x.probability_percent);
+ for(const x of (markets.total_goals_over||[])) {
+  add('Total de buts · Plus de '+x.line,x.line+'+',x.over_percent);
+  add('Total de buts · Moins de '+x.line,x.line+'−',x.under_percent);
+ }
+ if(markets.both_teams_to_score) {
+  add('Les deux équipes marquent','Oui',markets.both_teams_to_score.yes_percent);
+  add('Les deux équipes marquent','Non',markets.both_teams_to_score.no_percent);
+ }
+ return out.sort((a,b)=>b.probability-a.probability);
+}
+function analysisRows(md,sd,bd) {
+ const matches=Array.isArray(md)?md:(md.matches||[]);
+ const byId=new Map(matches.map(m=>[String(m.id),m]));
+ const predictions=Array.isArray(sd.predictions)?sd.predictions:[];
+ const basketball=Array.isArray(bd.predictions)?bd.predictions:[];
+ const rows=new Map();
+ for(const p of basketball) {
+  const m=byId.get(String(p.match_id));
+  if(m&&m.sport==='basketball'&&p.status==='available'&&p.projection) rows.set(String(m.id),{match:m,prediction:p,kind:'basketball'});
+ }
+ for(const p of predictions) {
+  const m=byId.get(String(p.match_id));
+  if(m) rows.set(String(m.id),{match:m,prediction:p,kind:'football'});
+ }
+ for(const m of matches) {
+  if(rows.has(String(m.id))) continue;
+  if(m.prediction?.status==='available') rows.set(String(m.id),{match:m,prediction:m.prediction,kind:m.sport||'sport'});
+  else if(m.analysis?.status==='available'||m.sport_analysis?.status==='available') rows.set(String(m.id),{match:m,prediction:m.analysis||m.sport_analysis,kind:m.sport||'sport'});
+ }
+ const now=Date.now();
+ return [...rows.values()].filter(r=>String(r.match.status||'').toLowerCase()==='upcoming'&&Number.isFinite(Date.parse(r.match.date))&&Date.parse(r.match.date)>now)
+  .sort((a,b)=>Date.parse(a.match.date)-Date.parse(b.match.date))
+  .map(r=>({...r,options:marketOptions(r)}));
+}
+function renderAnalyses() {
+ $('analysisCount').textContent=state.rows.length;
+ const marketRows=state.rows.filter(r=>r.options.length);
+ $('marketCount').textContent=marketRows.length;
+ $('eligibleLabel').textContent=state.rows.length+' match(s)';
+ $('analyses').innerHTML=state.rows.length?state.rows.map(r=>{
+  const m=r.match, opts=r.options, confidence=r.prediction?.confidence||'non communiquée';
+  return '<article class="match"><div class="match-head"><span>'+esc(m.competition||m.sport||r.kind)+'</span><span>'+formatDate(m.date)+'</span></div><div class="teams">'+esc(m.home)+' — '+esc(m.away)+'</div><div class="between"><span class="pill">'+esc(String(m.sport||r.kind).toUpperCase())+'</span><span class="meta">Confiance publiée : '+esc(confidence)+'</span></div><p class="'+(opts.length?'market':'warning')+'">'+(opts.length?opts.length+' marché(s) probabilisé(s) disponible(s)':'Analyse recensée, mais aucun marché probabilisé exploitable')+'</p></article>';
+ }).join(''):'<div class="empty">Aucun match futur avec analyse disponible n'est actuellement recensé.</div>';
+ $('build').disabled=!marketRows.length;
+}
+function renderCoupon() {
+ $('couponCount').textContent=state.selections.length;
+ $('couponState').textContent=state.selections.length?'Brouillon · '+state.selections.length+' sélection(s)':'En attente';
+ $('coupon').innerHTML=state.selections.length?state.selections.map((s,i)=>{
+  const m=s.match;
+  return '<article class="selection"><div class="selection-head"><span class="pill">'+esc(String(m.sport||s.kind).toUpperCase())+'</span><div class="selection-actions"><button data-remove="'+i+'" aria-label="Retirer cette sélection">Retirer</button></div></div><div class="teams">'+esc(m.home)+' — '+esc(m.away)+'</div><div class="market">'+esc(s.choice.market)+' : '+esc(s.choice.selection)+'</div><div class="between"><span class="meta">'+formatDate(m.date)+'</span><b>'+pct(s.choice.probability)+'</b></div><p class="meta">Confiance du modèle : '+esc(s.prediction?.confidence||'non communiquée')+' · '+esc(m.competition||'')+'</p></article>';
+ }).join(''):'<div class="empty">Aucune sélection dans le coupon pour le moment.</div>';
+ $('coupon').querySelectorAll('[data-remove]').forEach(btn=>btn.addEventListener('click',()=>{state.selections.splice(Number(btn.dataset.remove),1);renderCoupon();}));
+}
+async function load() {
+ if(state.loading)return;
+ state.loading=true;$('connection').textContent='Actualisation des analyses…';$('build').disabled=true;
+ try {
+  const urls=['./data/matches.json','./data/simulation-lab.json','./data/basketball-simulation-lab.json'];
+  const responses=await Promise.all(urls.map(url=>fetch(url,{cache:'no-store'})));
+  if(!responses[0].ok||!responses[1].ok)throw new Error('Fichiers principaux des analyses indisponibles');
+  const md=await responses[0].json(),sd=await responses[1].json(),bd=responses[2].ok?await responses[2].json():{};
+  state.rows=analysisRows(md,sd,bd);
+  $('connection').textContent='Analyses chargées · '+new Date().toLocaleTimeString('fr-FR',{hour:'2-digit',minute:'2-digit'});
+  renderAnalyses();
+ } catch(error) {
+  $('connection').textContent='Lecture impossible : '+error.message;
+  $('analyses').innerHTML='<div class="empty">Impossible de lire les données de la rubrique Analyses. Aucune sélection n’a été créée.</div>';
+ } finally {state.loading=false;}
+}
+$('matchLimit').addEventListener('input',e=>{$('rangeValue').textContent=e.target.value;});
+$('build').addEventListener('click',()=>{
+ const limit=Math.max(1,Math.min(50,Number($('matchLimit').value)||1));
+ const candidates=state.rows.filter(r=>r.options.length).map(r=>({ ...r, choice:r.options[0]}));
+ candidates.sort((a,b)=>b.choice.probability-a.choice.probability);
+ state.selections=candidates.slice(0,limit);
+ renderCoupon();
+});
+$('refresh').addEventListener('click',load);
+$('clear').addEventListener('click',()=>{state.selections=[];renderCoupon();});
+load();
+})();
+</script>
+</body>
+</html>
