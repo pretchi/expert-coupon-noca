@@ -27,6 +27,14 @@ let cache = await read(cachePath, { schema_version: 1, provider: "SportAPI.ai", 
 if (!cache.events || typeof cache.events !== "object") cache.events = {};
 const matchesData = await read(matchesPath, { matches: [] });
 const matches = Array.isArray(matchesData.matches) ? matchesData.matches : [];
+const TEAM_404_COOLDOWN_MS = 30 * 86400000;
+const unavailableTeams = { ...(status.unavailable_teams || {}) };
+for (const error of status.errors || []) {
+  if (error?.stage === "team_history" && Number(error.status) === 404 && error.team_id) {
+    const key = String(error.sport || "football") + "|" + String(error.team_id);
+    unavailableTeams[key] ||= { status: 404, checked_at: status.completed_at || status.started_at || now.toISOString() };
+  }
+}
 
 if (!KEY) {
   status = { ...status, state: "waiting_for_api_key", checked_at: now.toISOString(), requests_made: 0 };
@@ -114,7 +122,12 @@ status = { ...status, last_attempt_date: today, started_at: now.toISOString(), s
   requests_made: 0, team_requests: 0, stats_requests: 0, errors: [] };
 await write(statusPath, status);
 
-const teamCandidates = [...teamMap.values()].sort((a, b) => a.key.localeCompare(b.key));
+const teamCandidates = [...teamMap.values()].filter(team => {
+  const unavailable = unavailableTeams[team.key];
+  if (Number(unavailable?.status) !== 404) return true;
+  const checkedAt = Date.parse(unavailable.checked_at || "");
+  return !Number.isFinite(checkedAt) || now.getTime() - checkedAt >= TEAM_404_COOLDOWN_MS;
+}).sort((a, b) => a.key.localeCompare(b.key));
 const dayNumber = Math.floor(Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate()) / 86400000);
 const teamOffset = teamCandidates.length ? (dayNumber * MAX_TEAM_REQUESTS) % teamCandidates.length : 0;
 const selectedTeams = Array.from(
@@ -142,6 +155,7 @@ for (const team of selectedTeams) {
   } catch (error) {
     errors.push({ stage: "team_history", sport: team.sport, team_id: team.id, status: error.status || null,
       error: String(error).slice(0, 200) });
+    if (error.status === 404) unavailableTeams[team.key] = { status: 404, checked_at: new Date().toISOString() };
     if ([401, 403, 429].includes(error.status)) { stopped = true; break; }
   }
 }
@@ -266,7 +280,7 @@ cache.last_run = { requests_made: requests, team_requests: teamRequests, stats_r
   games_with_statistics: statsAvailable, attached_rows: attachedRows, stopped,
   errors, completed_at: new Date().toISOString() };
 status = { ...status, state: stopped ? "paused_after_access_or_quota_error" : errors.length ? "partial" : "completed",
-  ...cache.last_run, quota: status.quota || null };
+  unavailable_teams: unavailableTeams, ...cache.last_run, quota: status.quota || null };
 await write(cachePath, cache);
 await write(statusPath, status);
 await write(matchesPath, { ...matchesData, matches,
