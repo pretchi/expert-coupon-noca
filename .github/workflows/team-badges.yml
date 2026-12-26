@@ -51,9 +51,28 @@ jobs:
               git fetch origin main
               if ! git rebase origin/main; then
                 conflicts="$(git diff --name-only --diff-filter=U)"
-                if [ "$conflicts" = "data/team-badges.json" ]; then
-                  git checkout --theirs -- data/team-badges.json
-                  git add data/team-badges.json
+                if [ -n "$conflicts" ] && ! grep -Ev '^(data/team-badges.json|data/calendar.json)
+                else
+                  git rebase --abort
+                  echo "Unexpected rebase conflict: $conflicts"
+                  exit 1
+                fi
+              fi
+              if git push origin HEAD:main; then
+                echo "Official team badge catalogue published."
+                exit 0
+              fi
+              echo "Push race on attempt $attempt; retrying."
+              sleep 2
+            done
+            echo "Could not publish team badge catalogue after 8 attempts."
+            exit 1
+          fi
+ <<< "$conflicts"; then
+                  while IFS= read -r file; do
+                    git checkout --theirs -- "$file"
+                    git add "$file"
+                  done <<< "$conflicts"
                   GIT_EDITOR=true git rebase --continue
                 else
                   git rebase --abort
