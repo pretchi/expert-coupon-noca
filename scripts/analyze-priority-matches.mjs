@@ -1,6 +1,7 @@
 import fs from "node:fs/promises";
 import { isHttpUrl, isValidFootballResult, isValidBasketballResult } from "./analysis-validation.mjs";
 import { isBasketballResultFromCompetition } from "./basketball-validation.mjs";
+import { buildFootballPredictionMarkets } from "./prediction-markets.mjs";
 
 const matchesFile = "data/matches.json";
 const boardFile = "data/agent-board.json";
@@ -379,6 +380,7 @@ function buildPrediction(homeResults, awayResults) {
   }
   scores.sort((a,b)=>b.probability-a.probability);
   const pct = n => Number((n * 100).toFixed(1));
+  const expandedMarkets = buildFootballPredictionMarkets(homeLambda, awayLambda);
   const venueSamples = hs.sample_size + aa.sample_size;
   const confidence = homeResults.length >= 9 && awayResults.length >= 9 && venueSamples >= 7 ? "modérée" : (homeResults.length >= 3 && awayResults.length >= 3 ? "limitée" : "très faible");
   const outcomes = [{key:"home_win",name:"Victoire domicile",value:homeWin},{key:"draw",name:"Match nul",value:draw},{key:"away_win",name:"Victoire extérieur",value:awayWin}].sort((x,y)=>y.value-x.value);
@@ -389,7 +391,8 @@ function buildPrediction(homeResults, awayResults) {
     generated_at: retrievedAt,
     sample: { home: homeResults.length, away: awayResults.length, home_at_home: hs.sample_size, away_away: aa.sample_size },
     expected_goals: { home: Number(homeLambda.toFixed(2)), away: Number(awayLambda.toFixed(2)), total: Number((homeLambda + awayLambda).toFixed(2)) },
-    probabilities: {
+    extended_markets: expandedMarkets.extended_markets,
+    probabilities: { ...expandedMarkets.probabilities,
       home_win:pct(homeWin),draw:pct(draw),away_win:pct(awayWin),
       over_1_5:pct(over15),over_2_5:pct(over25),over_3_5:pct(over35),
       under_1_5:pct(under15),under_2_5:pct(under25),under_3_5:pct(under35),
