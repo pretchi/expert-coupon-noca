@@ -84,7 +84,7 @@ async function collectSportingEvents(existingFixtures) {
     if (!validTeam(home) || !validTeam(away) || home.toLowerCase() === away.toLowerCase()
       || !/^\d{4}-\d{2}-\d{2}$/.test(date) || !/^([01]\d|2[0-3]):[0-5]\d$/.test(time)) { rejected++; continue; }
     const kickoff = new Date(date + "T" + time + ":00Z");
-    if (!Number.isFinite(kickoff.getTime()) || kickoff <= now || kickoff.getTime() > now.getTime() + 60 * 24 * HOUR) { rejected++; continue; }
+    if (!Number.isFinite(kickoff.getTime()) || kickoff <= now || kickoff.getTime() > now.getTime() + 48 * HOUR) { rejected++; continue; }
     const sourceUrl = sport === "basketball" ? "https://sporting-events.org/data/nba/" : "https://sporting-events.org/data/";
     const eventUrl = String(event.url || "").startsWith("https://sporting-events.org/event/") ? event.url : sourceUrl;
     const ext = `sporting-events:${sport}:${event.match ?? event.id ?? norm(home)+"-"+norm(away)}:${date}`;
@@ -144,7 +144,7 @@ async function collectSportsEvents24() {
   if(shouldRun){
     const combo=combos[Math.floor((dayNumber-1)/2)%combos.length];
     const sport=combo[0],country=combo[1],sportId=combo[2];
-    const to=new Date(now.getTime()+8*86400000).toISOString().slice(0,10);
+    const to=new Date(now.getTime()+2*86400000).toISOString().slice(0,10);
     const url="https://sportsevents24.com/api/v1/events?country="+country+"&sport_id="+sportId+"&from="+day+"&to="+to+"&limit=25";
     status={...status,month,last_attempt_date:day,last_attempt_at:now.toISOString(),state:"request_started",
       selected_sport:sport,selected_country:country,records_this_month:monthUsed,
@@ -163,7 +163,7 @@ async function collectSportsEvents24() {
         const sportValue=String(event.sport||event.sport_name||sport).toLowerCase();
         const normalizedSport=/basket/.test(sportValue)?"basketball":/football|soccer/.test(sportValue)?"football":sport;
         if(!id||!validTeam(home)||!validTeam(away)||home.toLowerCase()===away.toLowerCase()||!Number.isFinite(date.getTime()))return null;
-        if(date<=now||date.getTime()>now.getTime()+31*86400000)return null;
+        if(date<=now||date.getTime()>now.getTime()+48*HOUR)return null;
         return {id:"sportsevents24:"+normalizedSport+":"+id,sport:normalizedSport,home,away,date:date.toISOString(),
           competition:String(event.tournament_name||event.tournament||event.competition||event.league||"SportsEvents24"),
           status:"upcoming",venue:event.venue||event.city||null,source:"SportsEvents24",
