@@ -17,6 +17,9 @@ test("aggregates only prior verified team events and preserves metric sample siz
  assert.equal(result.home.metrics.totalShots.average,12);
  assert.equal(result.home.metrics.totalShots.sample_size,2);
  assert.equal(result.away.metrics.totalShots.average,8);
+ const corners=result.event_prediction_markets.markets.find(item=>item.key==="wonCorners");
+ assert.equal(corners.expected_total,8);
+ assert.equal(corners.confidence,"very_limited");
 });
 test("does not create fixture data without a matching team or usable source",()=>{
  const now=Date.parse("2026-12-26T12:00:00Z");
