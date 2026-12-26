@@ -328,6 +328,15 @@ for (const match of matches) {
     attach({ results: match.basketball_analysis?.away?.recent_results || [] }, match.away, match.away_team_id);
   }
 }
+// Keep the verified statistical evidence, but remove bulky duplicate ESPN payloads.
+// Player rows are already normalized above; raw leaders, old injuries and venue/weather
+// metadata are not used by the analysis pipeline and otherwise duplicate large records.
+for (const event of Object.values(cache.events || {})) {
+  delete event.leaders;
+  delete event.injuries;
+  delete event.game_info;
+}
+
 cache.updated_at = now.toISOString();
 cache.last_run = {
   requests, succeeded, no_statistics: noStats, not_found: notFound, errors,
