@@ -33,3 +33,15 @@ test("does not invent match records or learning lessons when inputs are empty", 
   assert.equal(memory.verified_learning.automatic_parameter_changes, false);
   assert.equal(memory.verified_learning.bookmaker_data_used, false);
 });
+
+test("keeps Ollama memory below the 128 KiB limit when event statistics are rich",()=>{
+ const metricKeys=["totalShots","shotsOnTarget","wonCorners","foulsCommitted","yellowCards","redCards","offsides","saves","possessionPct","totalTackles","blockedShots","totalPasses","accuratePasses","totalCrosses","accurateCrosses","totalClearance","effectiveTackles","totalLongBalls","accurateLongBalls","penaltyKickShots","penaltyKickGoals","firstHalfGoals","secondHalfGoals"];
+ const metrics=Object.fromEntries(metricKeys.map((key,i)=>[key,{average:i+1,sample_size:5}]));
+ const matches=Array.from({length:108},(_,i)=>({match_id:"m"+i,sport:"football",deep_review_selected:true,home:"Home "+i,away:"Away "+i,source_count:5,available_evidence:{team_statistics:true}}));
+ const fixtures=Object.fromEntries(matches.map(row=>[row.match_id,{sport:"football",home:{sample_size:5,source_count:5,latest_event:"2026-12-26T00:00:00Z",source_urls:Array(5).fill("https://example.com/long-source-url"),metrics},away:{sample_size:5,source_count:5,latest_event:"2026-12-26T00:00:00Z",source_urls:Array(5).fill("https://example.com/long-source-url"),metrics}}]));
+ const memory=buildOllamaAgentMemory({matches},{}, "fixed",{fixtures});
+ const size=new TextEncoder().encode(JSON.stringify(memory)).length;
+ assert.ok(size<=131072,"Ollama memory is "+size+" bytes");
+ assert.equal(memory.matches[0].statistics.home.metrics.totalShots.average,1);
+ assert.equal("source_urls" in memory.matches[0].statistics.home,false);
+});
