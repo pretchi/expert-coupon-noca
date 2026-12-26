@@ -1,23 +1,23 @@
 {
-  "generated_at": "2026-12-25T23:40:30.519Z",
+  "generated_at": "2026-12-26T00:03:16.721Z",
   "execution_mode": "deterministic_lightweight_audits_not_autonomous_llm",
   "summary": {
-    "matches_reviewed": 3410,
-    "source_observations_added": 3743,
+    "matches_reviewed": 3417,
+    "source_observations_added": 3807,
     "source_observations_total": 12000,
     "anomalies_detected": 3,
     "missing_sports": [],
     "top_source": "OpenLigaDB",
-    "top_source_share_percent": 45.8,
+    "top_source_share_percent": 45.7,
     "archive_total": 3923,
-    "archive_generated_at": "2026-12-25T23:40:16.191Z",
+    "archive_generated_at": "2026-12-26T00:03:06.455Z",
     "archive_verified_results": 3173
   },
   "agents": [
     {
       "id": "source-provenance-agent",
       "status": "completed",
-      "items_added": 3743
+      "items_added": 3807
     },
     {
       "id": "fixture-sanity-agent",
@@ -34,14 +34,14 @@
       "id": "archive-watch-agent",
       "status": "completed",
       "archive_total": 3923,
-      "generated_at": "2026-12-25T23:40:16.191Z"
+      "generated_at": "2026-12-26T00:03:06.455Z"
     },
     {
       "id": "archive-research-agent",
       "status": "completed",
       "verified_finished": 3173,
       "rejected_unconfirmed": 701,
-      "generated_at": "2026-12-25T23:40:16.681Z"
+      "generated_at": "2026-12-26T00:03:06.836Z"
     }
   ],
   "source_counts": {
@@ -51,15 +51,16 @@
     "Algerie-foot.com": 5,
     "Sporting Events": 394,
     "OpenLigaDB": 1563,
-    "OpenFootball": 47
+    "OpenFootball": 47,
+    "BALLDONTLIE": 64
   },
   "sport_counts": {
     "football": 2518,
-    "basketball": 892
+    "basketball": 899
   },
   "competition_counts": {
     "Algerian League 2": 2,
-    "NBA": 464,
+    "NBA": 471,
     "Algerian Ligue 1": 5,
     "English Premier League": 70,
     "English Championship": 97,
@@ -97,21 +98,21 @@
       "match_id": "2654286",
       "type": "past_unconfirmed_status",
       "severity": "review",
-      "age_hours": 9.7,
+      "age_hours": 10.1,
       "note": "Le coup d'envoi est passé; le résultat reste non confirmé et la rencontre n'est pas présentée comme à venir."
     },
     {
       "match_id": "espn-basketball-401909097",
       "type": "past_unconfirmed_status",
       "severity": "review",
-      "age_hours": 6.7,
+      "age_hours": 7.1,
       "note": "Le coup d'envoi est passé; le résultat reste non confirmé et la rencontre n'est pas présentée comme à venir."
     },
     {
       "match_id": "2558953",
       "type": "past_unconfirmed_status",
       "severity": "review",
-      "age_hours": 6.7,
+      "age_hours": 7.1,
       "note": "Le coup d'envoi est passé; le résultat reste non confirmé et la rencontre n'est pas présentée comme à venir."
     }
   ]

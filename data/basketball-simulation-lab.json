@@ -1,12 +1,12 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-25T23:40:28.282Z",
+  "generated_at": "2026-12-26T00:03:15.071Z",
   "model": "Expert Coupon Basketball Simulator v1",
   "policy": "No bookmaker inputs; only verified completed ESPN team results stored in the internal basketball history.",
   "coverage": {
-    "fixtures_considered": 40,
-    "simulated": 23,
-    "insufficient_history": 17,
+    "fixtures_considered": 47,
+    "simulated": 27,
+    "insufficient_history": 20,
     "teams_profiled": 336,
     "verified_historical_results": 3349,
     "source_domains": 1
@@ -363,7 +363,7 @@
       "date": "2026-12-26T01:00:00.000Z",
       "competition": "NBA",
       "model": "Expert Coupon Basketball Simulator v1",
-      "generated_at": "2026-12-25T23:40:28.282Z",
+      "generated_at": "2026-12-26T00:03:15.071Z",
       "sample": {
         "home": 10,
         "away": 10,
@@ -765,7 +765,7 @@
       "date": "2026-12-26T03:30:00.000Z",
       "competition": "NBA",
       "model": "Expert Coupon Basketball Simulator v1",
-      "generated_at": "2026-12-25T23:40:28.282Z",
+      "generated_at": "2026-12-26T00:03:15.071Z",
       "sample": {
         "home": 10,
         "away": 10,
@@ -1167,7 +1167,7 @@
       "date": "2026-12-26T18:00:00.000Z",
       "competition": "NBA",
       "model": "Expert Coupon Basketball Simulator v1",
-      "generated_at": "2026-12-25T23:40:28.282Z",
+      "generated_at": "2026-12-26T00:03:15.071Z",
       "sample": {
         "home": 10,
         "away": 10,
@@ -1569,7 +1569,7 @@
       "date": "2026-12-26T20:30:00.000Z",
       "competition": "NBA",
       "model": "Expert Coupon Basketball Simulator v1",
-      "generated_at": "2026-12-25T23:40:28.282Z",
+      "generated_at": "2026-12-26T00:03:15.071Z",
       "sample": {
         "home": 10,
         "away": 10,
@@ -1971,7 +1971,7 @@
       "date": "2026-12-26T22:00:00.000Z",
       "competition": "NBA",
       "model": "Expert Coupon Basketball Simulator v1",
-      "generated_at": "2026-12-25T23:40:28.282Z",
+      "generated_at": "2026-12-26T00:03:15.071Z",
       "sample": {
         "home": 10,
         "away": 10,
@@ -2373,7 +2373,7 @@
       "date": "2026-12-26T23:00:00.000Z",
       "competition": "NBA",
       "model": "Expert Coupon Basketball Simulator v1",
-      "generated_at": "2026-12-25T23:40:28.282Z",
+      "generated_at": "2026-12-26T00:03:15.071Z",
       "sample": {
         "home": 10,
         "away": 10,
@@ -2775,7 +2775,7 @@
       "date": "2026-12-27T00:00:00.000Z",
       "competition": "NBA",
       "model": "Expert Coupon Basketball Simulator v1",
-      "generated_at": "2026-12-25T23:40:28.282Z",
+      "generated_at": "2026-12-26T00:03:15.071Z",
       "sample": {
         "home": 10,
         "away": 10,
@@ -3177,7 +3177,7 @@
       "date": "2026-12-27T01:00:00.000Z",
       "competition": "NBA",
       "model": "Expert Coupon Basketball Simulator v1",
-      "generated_at": "2026-12-25T23:40:28.282Z",
+      "generated_at": "2026-12-26T00:03:15.071Z",
       "sample": {
         "home": 10,
         "away": 10,
@@ -3208,6 +3208,408 @@
         "source_count": 2,
         "source_domain_count": 1,
         "latest_result_date": "2026-12-24T00:30:00.000Z",
+        "data_source": "Historique interne des résultats récents ESPN",
+        "historical_window_days": 180
+      },
+      "independence": {
+        "bookmaker_data_used": false,
+        "inputs": [
+          "Résultats terminés ESPN conservés dans la banque interne",
+          "Points marqués et encaissés",
+          "Forme récente",
+          "Séparation domicile/extérieur"
+        ]
+      },
+      "limitations": [
+        "Modèle indicatif non calibré par backtest suffisant.",
+        "Blessures, rotations, compositions, rythme, fatigue et temps de repos non intégrés.",
+        "Aucune cote ni donnée bookmaker n'entre dans le calcul.",
+        "L'historique utilisé est celui du club et ne doit pas être remplacé par des résultats de sélections nationales."
+      ],
+      "note": "Projection indépendante basée sur les résultats ESPN vérifiés enregistrés dans la banque interne."
+    },
+    {
+      "match_id": "balldontlie-nba-21718362",
+      "sport": "basketball",
+      "status": "available",
+      "home": {
+        "sample_size": 10,
+        "wins": 6,
+        "losses": 4,
+        "win_rate": 0.6,
+        "last5": {
+          "sample_size": 5,
+          "form": "WWWLW",
+          "wins": 4,
+          "losses": 1,
+          "win_rate": 0.8,
+          "average_points_for": 121,
+          "average_points_against": 113
+        },
+        "average_points_for": 117.2,
+        "average_points_against": 112.2,
+        "average_total_points": 229.4,
+        "average_margin": 5,
+        "venue_split": {
+          "home": {
+            "sample_size": 6,
+            "average_points_for": 115.83333333333333,
+            "average_points_against": 110.66666666666667,
+            "win_rate": 0.5
+          },
+          "away": {
+            "sample_size": 4,
+            "average_points_for": 119.25,
+            "average_points_against": 114.5,
+            "win_rate": 0.75
+          }
+        },
+        "total_thresholds": [
+          {
+            "threshold": 160,
+            "over_rate": 1,
+            "sample_size": 10
+          },
+          {
+            "threshold": 180,
+            "over_rate": 1,
+            "sample_size": 10
+          },
+          {
+            "threshold": 200,
+            "over_rate": 0.9,
+            "sample_size": 10
+          },
+          {
+            "threshold": 220,
+            "over_rate": 0.8,
+            "sample_size": 10
+          },
+          {
+            "threshold": 240,
+            "over_rate": 0.3,
+            "sample_size": 10
+          }
+        ],
+        "recent_results": [
+          {
+            "date": "2026-12-24T03:00:00.000Z",
+            "opponent": "Sacramento Kings",
+            "venue": "away",
+            "points_for": 117,
+            "points_against": 111,
+            "result": "W",
+            "source": "ESPN",
+            "source_url": "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/teams/6/schedule",
+            "verified_at": "2026-12-25T19:37:03.290Z"
+          },
+          {
+            "date": "2026-12-23T03:30:00.000Z",
+            "opponent": "Golden State Warriors",
+            "venue": "away",
+            "points_for": 128,
+            "points_against": 118,
+            "result": "W",
+            "source": "ESPN",
+            "source_url": "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/teams/6/schedule",
+            "verified_at": "2026-12-25T19:37:03.290Z"
+          },
+          {
+            "date": "2026-12-20T01:00:00.000Z",
+            "opponent": "Chicago Bulls",
+            "venue": "home",
+            "points_for": 128,
+            "points_against": 107,
+            "result": "W",
+            "source": "ESPN",
+            "source_url": "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/teams/6/schedule",
+            "verified_at": "2026-12-25T19:37:03.290Z"
+          },
+          {
+            "date": "2026-12-18T00:00:00.000Z",
+            "opponent": "Philadelphia 76ers",
+            "venue": "away",
+            "points_for": 108,
+            "points_against": 111,
+            "result": "L",
+            "source": "ESPN",
+            "source_url": "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/teams/6/schedule",
+            "verified_at": "2026-12-25T19:37:03.290Z"
+          },
+          {
+            "date": "2026-12-17T00:30:00.000Z",
+            "opponent": "Brooklyn Nets",
+            "venue": "away",
+            "points_for": 124,
+            "points_against": 118,
+            "result": "W",
+            "source": "ESPN",
+            "source_url": "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/teams/6/schedule",
+            "verified_at": "2026-12-25T19:37:03.290Z"
+          },
+          {
+            "date": "2026-12-15T01:00:00.000Z",
+            "opponent": "Milwaukee Bucks",
+            "venue": "home",
+            "points_for": 119,
+            "points_against": 104,
+            "result": "W",
+            "source": "ESPN",
+            "source_url": "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/teams/6/schedule",
+            "verified_at": "2026-12-25T19:37:03.290Z"
+          },
+          {
+            "date": "2026-12-11T01:00:00.000Z",
+            "opponent": "Portland Trail Blazers",
+            "venue": "home",
+            "points_for": 129,
+            "points_against": 95,
+            "result": "W",
+            "source": "ESPN",
+            "source_url": "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/teams/6/schedule",
+            "verified_at": "2026-12-25T19:37:03.290Z"
+          },
+          {
+            "date": "2026-12-05T02:30:00.000Z",
+            "opponent": "San Antonio Spurs",
+            "venue": "home",
+            "points_for": 122,
+            "points_against": 129,
+            "result": "L",
+            "source": "ESPN",
+            "source_url": "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/teams/6/schedule",
+            "verified_at": "2026-12-25T19:37:03.290Z"
+          },
+          {
+            "date": "2026-12-03T01:00:00.000Z",
+            "opponent": "Orlando Magic",
+            "venue": "home",
+            "points_for": 96,
+            "points_against": 104,
+            "result": "L",
+            "source": "ESPN",
+            "source_url": "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/teams/6/schedule",
+            "verified_at": "2026-12-25T19:37:03.290Z"
+          },
+          {
+            "date": "2026-12-01T01:00:00.000Z",
+            "opponent": "Boston Celtics",
+            "venue": "home",
+            "points_for": 101,
+            "points_against": 125,
+            "result": "L",
+            "source": "ESPN",
+            "source_url": "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/teams/6/schedule",
+            "verified_at": "2026-12-25T19:37:03.290Z"
+          }
+        ]
+      },
+      "away": {
+        "sample_size": 10,
+        "wins": 6,
+        "losses": 4,
+        "win_rate": 0.6,
+        "last5": {
+          "sample_size": 5,
+          "form": "LWWWW",
+          "wins": 4,
+          "losses": 1,
+          "win_rate": 0.8,
+          "average_points_for": 109,
+          "average_points_against": 108.2
+        },
+        "average_points_for": 111.8,
+        "average_points_against": 112.3,
+        "average_total_points": 224.1,
+        "average_margin": -0.5,
+        "venue_split": {
+          "home": {
+            "sample_size": 5,
+            "average_points_for": 109,
+            "average_points_against": 114.4,
+            "win_rate": 0.4
+          },
+          "away": {
+            "sample_size": 5,
+            "average_points_for": 114.6,
+            "average_points_against": 110.2,
+            "win_rate": 0.8
+          }
+        },
+        "total_thresholds": [
+          {
+            "threshold": 160,
+            "over_rate": 1,
+            "sample_size": 10
+          },
+          {
+            "threshold": 180,
+            "over_rate": 1,
+            "sample_size": 10
+          },
+          {
+            "threshold": 200,
+            "over_rate": 0.9,
+            "sample_size": 10
+          },
+          {
+            "threshold": 220,
+            "over_rate": 0.7,
+            "sample_size": 10
+          },
+          {
+            "threshold": 240,
+            "over_rate": 0.1,
+            "sample_size": 10
+          }
+        ],
+        "recent_results": [
+          {
+            "date": "2026-12-24T02:00:00.000Z",
+            "opponent": "Indiana Pacers",
+            "venue": "home",
+            "points_for": 82,
+            "points_against": 111,
+            "result": "L",
+            "source": "ESPN",
+            "source_url": "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/teams/21/schedule",
+            "verified_at": "2026-12-25T19:37:03.290Z"
+          },
+          {
+            "date": "2026-12-22T01:00:00.000Z",
+            "opponent": "Minnesota Timberwolves",
+            "venue": "away",
+            "points_for": 119,
+            "points_against": 113,
+            "result": "W",
+            "source": "ESPN",
+            "source_url": "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/teams/21/schedule",
+            "verified_at": "2026-12-25T19:37:03.290Z"
+          },
+          {
+            "date": "2026-12-20T21:00:00.000Z",
+            "opponent": "Memphis Grizzlies",
+            "venue": "away",
+            "points_for": 105,
+            "points_against": 96,
+            "result": "W",
+            "source": "ESPN",
+            "source_url": "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/teams/21/schedule",
+            "verified_at": "2026-12-25T19:37:03.290Z"
+          },
+          {
+            "date": "2026-12-19T01:00:00.000Z",
+            "opponent": "Milwaukee Bucks",
+            "venue": "away",
+            "points_for": 119,
+            "points_against": 113,
+            "result": "W",
+            "source": "ESPN",
+            "source_url": "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/teams/21/schedule",
+            "verified_at": "2026-12-25T19:37:03.290Z"
+          },
+          {
+            "date": "2026-12-17T00:00:00.000Z",
+            "opponent": "Detroit Pistons",
+            "venue": "away",
+            "points_for": 120,
+            "points_against": 108,
+            "result": "W",
+            "source": "ESPN",
+            "source_url": "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/teams/21/schedule",
+            "verified_at": "2026-12-25T19:37:03.290Z"
+          },
+          {
+            "date": "2026-12-15T02:00:00.000Z",
+            "opponent": "Atlanta Hawks",
+            "venue": "home",
+            "points_for": 124,
+            "points_against": 106,
+            "result": "W",
+            "source": "ESPN",
+            "source_url": "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/teams/21/schedule",
+            "verified_at": "2026-12-25T19:37:03.290Z"
+          },
+          {
+            "date": "2026-12-13T02:00:00.000Z",
+            "opponent": "Minnesota Timberwolves",
+            "venue": "home",
+            "points_for": 119,
+            "points_against": 131,
+            "result": "L",
+            "source": "ESPN",
+            "source_url": "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/teams/21/schedule",
+            "verified_at": "2026-12-25T19:37:03.290Z"
+          },
+          {
+            "date": "2026-12-11T02:00:00.000Z",
+            "opponent": "Oklahoma City Thunder",
+            "venue": "home",
+            "points_for": 104,
+            "points_against": 123,
+            "result": "L",
+            "source": "ESPN",
+            "source_url": "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/teams/21/schedule",
+            "verified_at": "2026-12-25T19:37:03.290Z"
+          },
+          {
+            "date": "2026-12-06T20:30:00.000Z",
+            "opponent": "Houston Rockets",
+            "venue": "away",
+            "points_for": 110,
+            "points_against": 121,
+            "result": "L",
+            "source": "ESPN",
+            "source_url": "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/teams/21/schedule",
+            "verified_at": "2026-12-25T19:37:03.290Z"
+          },
+          {
+            "date": "2026-12-03T02:00:00.000Z",
+            "opponent": "Sacramento Kings",
+            "venue": "home",
+            "points_for": 116,
+            "points_against": 101,
+            "result": "W",
+            "source": "ESPN",
+            "source_url": "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/teams/21/schedule",
+            "verified_at": "2026-12-25T19:37:03.290Z"
+          }
+        ]
+      },
+      "date": "2026-12-27T01:00:00.000Z",
+      "competition": "NBA",
+      "model": "Expert Coupon Basketball Simulator v1",
+      "generated_at": "2026-12-26T00:03:15.071Z",
+      "sample": {
+        "home": 10,
+        "away": 10,
+        "home_at_home": 6,
+        "away_away": 5
+      },
+      "home_team_id": null,
+      "away_team_id": null,
+      "projection": {
+        "home_points": 113.6,
+        "away_points": 112.4,
+        "total_points": 226,
+        "home_margin": 1.2,
+        "lean": "match_serre",
+        "method": "moyenne attaque/défense avec pondération domicile/extérieur (65 % venue, 35 % global si échantillon venue ≥ 3)"
+      },
+      "confidence": "modérée",
+      "evidence": {
+        "home_recent_matches": 10,
+        "away_recent_matches": 10,
+        "home_confirmed_archive_sample": 0,
+        "away_confirmed_archive_sample": 0,
+        "archive_used": false,
+        "source_urls": [
+          "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/teams/6/schedule",
+          "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/teams/21/schedule"
+        ],
+        "source_count": 2,
+        "source_domain_count": 1,
+        "latest_result_date": "2026-12-24T03:00:00.000Z",
         "data_source": "Historique interne des résultats récents ESPN",
         "historical_window_days": 180
       },
@@ -3579,7 +3981,7 @@
       "date": "2026-12-27T03:30:00.000Z",
       "competition": "NBA",
       "model": "Expert Coupon Basketball Simulator v1",
-      "generated_at": "2026-12-25T23:40:28.282Z",
+      "generated_at": "2026-12-26T00:03:15.071Z",
       "sample": {
         "home": 10,
         "away": 10,
@@ -3870,7 +4272,7 @@
       "date": "2026-12-27T19:00:00.000Z",
       "competition": "NCAA Men's Basketball",
       "model": "Expert Coupon Basketball Simulator v1",
-      "generated_at": "2026-12-25T23:40:28.282Z",
+      "generated_at": "2026-12-26T00:03:15.071Z",
       "sample": {
         "home": 10,
         "away": 0,
@@ -4153,7 +4555,7 @@
       "date": "2026-12-27T20:00:00.000Z",
       "competition": "NCAA Men's Basketball",
       "model": "Expert Coupon Basketball Simulator v1",
-      "generated_at": "2026-12-25T23:40:28.282Z",
+      "generated_at": "2026-12-26T00:03:15.071Z",
       "sample": {
         "home": 10,
         "away": 0,
@@ -4547,7 +4949,7 @@
       "date": "2026-12-27T20:30:00.000Z",
       "competition": "NBA",
       "model": "Expert Coupon Basketball Simulator v1",
-      "generated_at": "2026-12-25T23:40:28.282Z",
+      "generated_at": "2026-12-26T00:03:15.071Z",
       "sample": {
         "home": 10,
         "away": 10,
@@ -4838,7 +5240,7 @@
       "date": "2026-12-27T20:30:00.000Z",
       "competition": "NCAA Men's Basketball",
       "model": "Expert Coupon Basketball Simulator v1",
-      "generated_at": "2026-12-25T23:40:28.282Z",
+      "generated_at": "2026-12-26T00:03:15.071Z",
       "sample": {
         "home": 10,
         "away": 0,
@@ -5121,7 +5523,7 @@
       "date": "2026-12-27T21:00:00.000Z",
       "competition": "NCAA Men's Basketball",
       "model": "Expert Coupon Basketball Simulator v1",
-      "generated_at": "2026-12-25T23:40:28.282Z",
+      "generated_at": "2026-12-26T00:03:15.071Z",
       "sample": {
         "home": 10,
         "away": 0,
@@ -5515,7 +5917,7 @@
       "date": "2026-12-27T23:00:00.000Z",
       "competition": "NBA",
       "model": "Expert Coupon Basketball Simulator v1",
-      "generated_at": "2026-12-25T23:40:28.282Z",
+      "generated_at": "2026-12-26T00:03:15.071Z",
       "sample": {
         "home": 10,
         "away": 10,
@@ -5917,7 +6319,7 @@
       "date": "2026-12-27T23:00:00.000Z",
       "competition": "NBA",
       "model": "Expert Coupon Basketball Simulator v1",
-      "generated_at": "2026-12-25T23:40:28.282Z",
+      "generated_at": "2026-12-26T00:03:15.071Z",
       "sample": {
         "home": 10,
         "away": 10,
@@ -6319,7 +6721,7 @@
       "date": "2026-12-27T23:00:00.000Z",
       "competition": "NBA",
       "model": "Expert Coupon Basketball Simulator v1",
-      "generated_at": "2026-12-25T23:40:28.282Z",
+      "generated_at": "2026-12-26T00:03:15.071Z",
       "sample": {
         "home": 10,
         "away": 10,
@@ -6721,7 +7123,7 @@
       "date": "2026-12-27T23:00:00.000Z",
       "competition": "NBA",
       "model": "Expert Coupon Basketball Simulator v1",
-      "generated_at": "2026-12-25T23:40:28.282Z",
+      "generated_at": "2026-12-26T00:03:15.071Z",
       "sample": {
         "home": 10,
         "away": 10,
@@ -6752,6 +7154,408 @@
         "source_count": 2,
         "source_domain_count": 1,
         "latest_result_date": "2026-12-24T03:00:00.000Z",
+        "data_source": "Historique interne des résultats récents ESPN",
+        "historical_window_days": 180
+      },
+      "independence": {
+        "bookmaker_data_used": false,
+        "inputs": [
+          "Résultats terminés ESPN conservés dans la banque interne",
+          "Points marqués et encaissés",
+          "Forme récente",
+          "Séparation domicile/extérieur"
+        ]
+      },
+      "limitations": [
+        "Modèle indicatif non calibré par backtest suffisant.",
+        "Blessures, rotations, compositions, rythme, fatigue et temps de repos non intégrés.",
+        "Aucune cote ni donnée bookmaker n'entre dans le calcul.",
+        "L'historique utilisé est celui du club et ne doit pas être remplacé par des résultats de sélections nationales."
+      ],
+      "note": "Projection indépendante basée sur les résultats ESPN vérifiés enregistrés dans la banque interne."
+    },
+    {
+      "match_id": "balldontlie-nba-21718366",
+      "sport": "basketball",
+      "status": "available",
+      "home": {
+        "sample_size": 10,
+        "wins": 7,
+        "losses": 3,
+        "win_rate": 0.7,
+        "last5": {
+          "sample_size": 5,
+          "form": "LWWWL",
+          "wins": 3,
+          "losses": 2,
+          "win_rate": 0.6,
+          "average_points_for": 116,
+          "average_points_against": 118.2
+        },
+        "average_points_for": 118.3,
+        "average_points_against": 115.7,
+        "average_total_points": 234,
+        "average_margin": 2.6,
+        "venue_split": {
+          "home": {
+            "sample_size": 7,
+            "average_points_for": 120.28571428571429,
+            "average_points_against": 112.28571428571429,
+            "win_rate": 0.8571428571428571
+          },
+          "away": {
+            "sample_size": 3,
+            "average_points_for": 113.66666666666667,
+            "average_points_against": 123.66666666666667,
+            "win_rate": 0.3333333333333333
+          }
+        },
+        "total_thresholds": [
+          {
+            "threshold": 160,
+            "over_rate": 1,
+            "sample_size": 10
+          },
+          {
+            "threshold": 180,
+            "over_rate": 1,
+            "sample_size": 10
+          },
+          {
+            "threshold": 200,
+            "over_rate": 1,
+            "sample_size": 10
+          },
+          {
+            "threshold": 220,
+            "over_rate": 0.8,
+            "sample_size": 10
+          },
+          {
+            "threshold": 240,
+            "over_rate": 0.5,
+            "sample_size": 10
+          }
+        ],
+        "recent_results": [
+          {
+            "date": "2026-12-24T00:30:00.000Z",
+            "opponent": "Chicago Bulls",
+            "venue": "home",
+            "points_for": 110,
+            "points_against": 143,
+            "result": "L",
+            "source": "ESPN",
+            "source_url": "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/teams/14/schedule",
+            "verified_at": "2026-12-25T19:37:03.290Z"
+          },
+          {
+            "date": "2026-12-22T00:30:00.000Z",
+            "opponent": "Chicago Bulls",
+            "venue": "home",
+            "points_for": 128,
+            "points_against": 122,
+            "result": "W",
+            "source": "ESPN",
+            "source_url": "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/teams/14/schedule",
+            "verified_at": "2026-12-25T19:37:03.290Z"
+          },
+          {
+            "date": "2026-12-20T23:00:00.000Z",
+            "opponent": "Sacramento Kings",
+            "venue": "home",
+            "points_for": 119,
+            "points_against": 107,
+            "result": "W",
+            "source": "ESPN",
+            "source_url": "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/teams/14/schedule",
+            "verified_at": "2026-12-25T19:37:03.290Z"
+          },
+          {
+            "date": "2026-12-19T01:00:00.000Z",
+            "opponent": "LA Clippers",
+            "venue": "home",
+            "points_for": 117,
+            "points_against": 106,
+            "result": "W",
+            "source": "ESPN",
+            "source_url": "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/teams/14/schedule",
+            "verified_at": "2026-12-25T19:37:03.290Z"
+          },
+          {
+            "date": "2026-12-17T01:00:00.000Z",
+            "opponent": "Memphis Grizzlies",
+            "venue": "away",
+            "points_for": 106,
+            "points_against": 113,
+            "result": "L",
+            "source": "ESPN",
+            "source_url": "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/teams/14/schedule",
+            "verified_at": "2026-12-25T19:37:03.290Z"
+          },
+          {
+            "date": "2026-12-15T01:00:00.000Z",
+            "opponent": "Chicago Bulls",
+            "venue": "away",
+            "points_for": 125,
+            "points_against": 120,
+            "result": "W",
+            "source": "ESPN",
+            "source_url": "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/teams/14/schedule",
+            "verified_at": "2026-12-25T19:37:03.290Z"
+          },
+          {
+            "date": "2026-12-13T01:30:00.000Z",
+            "opponent": "New York Knicks",
+            "venue": "home",
+            "points_for": 104,
+            "points_against": 98,
+            "result": "W",
+            "source": "ESPN",
+            "source_url": "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/teams/14/schedule",
+            "verified_at": "2026-12-25T19:37:03.290Z"
+          },
+          {
+            "date": "2026-12-11T00:30:00.000Z",
+            "opponent": "Cleveland Cavaliers",
+            "venue": "home",
+            "points_for": 139,
+            "points_against": 89,
+            "result": "W",
+            "source": "ESPN",
+            "source_url": "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/teams/14/schedule",
+            "verified_at": "2026-12-25T19:37:03.290Z"
+          },
+          {
+            "date": "2026-12-08T00:00:00.000Z",
+            "opponent": "Indiana Pacers",
+            "venue": "away",
+            "points_for": 110,
+            "points_against": 138,
+            "result": "L",
+            "source": "ESPN",
+            "source_url": "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/teams/14/schedule",
+            "verified_at": "2026-12-25T19:37:03.290Z"
+          },
+          {
+            "date": "2026-12-04T00:30:00.000Z",
+            "opponent": "Washington Wizards",
+            "venue": "home",
+            "points_for": 125,
+            "points_against": 121,
+            "result": "W",
+            "source": "ESPN",
+            "source_url": "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/teams/14/schedule",
+            "verified_at": "2026-12-25T19:37:03.290Z"
+          }
+        ]
+      },
+      "away": {
+        "sample_size": 10,
+        "wins": 6,
+        "losses": 4,
+        "win_rate": 0.6,
+        "last5": {
+          "sample_size": 5,
+          "form": "WWLWW",
+          "wins": 4,
+          "losses": 1,
+          "win_rate": 0.8,
+          "average_points_for": 114.8,
+          "average_points_against": 104.8
+        },
+        "average_points_for": 109.3,
+        "average_points_against": 104.9,
+        "average_total_points": 214.2,
+        "average_margin": 4.4,
+        "venue_split": {
+          "home": {
+            "sample_size": 6,
+            "average_points_for": 109.66666666666667,
+            "average_points_against": 103.83333333333333,
+            "win_rate": 0.6666666666666666
+          },
+          "away": {
+            "sample_size": 4,
+            "average_points_for": 108.75,
+            "average_points_against": 106.5,
+            "win_rate": 0.5
+          }
+        },
+        "total_thresholds": [
+          {
+            "threshold": 160,
+            "over_rate": 1,
+            "sample_size": 10
+          },
+          {
+            "threshold": 180,
+            "over_rate": 1,
+            "sample_size": 10
+          },
+          {
+            "threshold": 200,
+            "over_rate": 0.8,
+            "sample_size": 10
+          },
+          {
+            "threshold": 220,
+            "over_rate": 0.4,
+            "sample_size": 10
+          },
+          {
+            "threshold": 240,
+            "over_rate": 0.1,
+            "sample_size": 10
+          }
+        ],
+        "recent_results": [
+          {
+            "date": "2026-12-24T00:00:00.000Z",
+            "opponent": "Orlando Magic",
+            "venue": "away",
+            "points_for": 129,
+            "points_against": 114,
+            "result": "W",
+            "source": "ESPN",
+            "source_url": "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/teams/30/schedule",
+            "verified_at": "2026-12-25T19:37:03.290Z"
+          },
+          {
+            "date": "2026-12-22T00:00:00.000Z",
+            "opponent": "Philadelphia 76ers",
+            "venue": "home",
+            "points_for": 107,
+            "points_against": 96,
+            "result": "W",
+            "source": "ESPN",
+            "source_url": "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/teams/30/schedule",
+            "verified_at": "2026-12-25T19:37:03.290Z"
+          },
+          {
+            "date": "2026-12-19T23:00:00.000Z",
+            "opponent": "Portland Trail Blazers",
+            "venue": "home",
+            "points_for": 108,
+            "points_against": 119,
+            "result": "L",
+            "source": "ESPN",
+            "source_url": "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/teams/30/schedule",
+            "verified_at": "2026-12-25T19:37:03.290Z"
+          },
+          {
+            "date": "2026-12-19T00:00:00.000Z",
+            "opponent": "Oklahoma City Thunder",
+            "venue": "home",
+            "points_for": 121,
+            "points_against": 109,
+            "result": "W",
+            "source": "ESPN",
+            "source_url": "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/teams/30/schedule",
+            "verified_at": "2026-12-25T19:37:03.290Z"
+          },
+          {
+            "date": "2026-12-17T00:00:00.000Z",
+            "opponent": "LA Clippers",
+            "venue": "home",
+            "points_for": 109,
+            "points_against": 86,
+            "result": "W",
+            "source": "ESPN",
+            "source_url": "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/teams/30/schedule",
+            "verified_at": "2026-12-25T19:37:03.290Z"
+          },
+          {
+            "date": "2026-12-15T00:00:00.000Z",
+            "opponent": "Toronto Raptors",
+            "venue": "home",
+            "points_for": 110,
+            "points_against": 99,
+            "result": "W",
+            "source": "ESPN",
+            "source_url": "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/teams/30/schedule",
+            "verified_at": "2026-12-25T19:37:03.290Z"
+          },
+          {
+            "date": "2026-12-13T00:00:00.000Z",
+            "opponent": "Washington Wizards",
+            "venue": "away",
+            "points_for": 96,
+            "points_against": 90,
+            "result": "W",
+            "source": "ESPN",
+            "source_url": "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/teams/30/schedule",
+            "verified_at": "2026-12-25T19:37:03.290Z"
+          },
+          {
+            "date": "2026-12-11T00:00:00.000Z",
+            "opponent": "New York Knicks",
+            "venue": "home",
+            "points_for": 103,
+            "points_against": 114,
+            "result": "L",
+            "source": "ESPN",
+            "source_url": "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/teams/30/schedule",
+            "verified_at": "2026-12-25T19:37:03.290Z"
+          },
+          {
+            "date": "2026-12-08T00:30:00.000Z",
+            "opponent": "Toronto Raptors",
+            "venue": "away",
+            "points_for": 111,
+            "points_against": 117,
+            "result": "L",
+            "source": "ESPN",
+            "source_url": "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/teams/30/schedule",
+            "verified_at": "2026-12-25T19:37:03.290Z"
+          },
+          {
+            "date": "2026-12-03T00:30:00.000Z",
+            "opponent": "Boston Celtics",
+            "venue": "away",
+            "points_for": 99,
+            "points_against": 105,
+            "result": "L",
+            "source": "ESPN",
+            "source_url": "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/teams/30/schedule",
+            "verified_at": "2026-12-25T19:37:03.290Z"
+          }
+        ]
+      },
+      "date": "2026-12-27T23:00:00.000Z",
+      "competition": "NBA",
+      "model": "Expert Coupon Basketball Simulator v1",
+      "generated_at": "2026-12-26T00:03:15.071Z",
+      "sample": {
+        "home": 10,
+        "away": 10,
+        "home_at_home": 7,
+        "away_away": 4
+      },
+      "home_team_id": null,
+      "away_team_id": null,
+      "projection": {
+        "home_points": 112.8,
+        "away_points": 111.2,
+        "total_points": 224,
+        "home_margin": 1.6,
+        "lean": "match_serre",
+        "method": "moyenne attaque/défense avec pondération domicile/extérieur (65 % venue, 35 % global si échantillon venue ≥ 3)"
+      },
+      "confidence": "modérée",
+      "evidence": {
+        "home_recent_matches": 10,
+        "away_recent_matches": 10,
+        "home_confirmed_archive_sample": 0,
+        "away_confirmed_archive_sample": 0,
+        "archive_used": false,
+        "source_urls": [
+          "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/teams/14/schedule",
+          "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/teams/30/schedule"
+        ],
+        "source_count": 2,
+        "source_domain_count": 1,
+        "latest_result_date": "2026-12-24T00:30:00.000Z",
         "data_source": "Historique interne des résultats récents ESPN",
         "historical_window_days": 180
       },
@@ -7123,7 +7927,7 @@
       "date": "2026-12-28T00:00:00.000Z",
       "competition": "NBA",
       "model": "Expert Coupon Basketball Simulator v1",
-      "generated_at": "2026-12-25T23:40:28.282Z",
+      "generated_at": "2026-12-26T00:03:15.071Z",
       "sample": {
         "home": 10,
         "away": 10,
@@ -7525,7 +8329,7 @@
       "date": "2026-12-28T00:00:00.000Z",
       "competition": "NBA",
       "model": "Expert Coupon Basketball Simulator v1",
-      "generated_at": "2026-12-25T23:40:28.282Z",
+      "generated_at": "2026-12-26T00:03:15.071Z",
       "sample": {
         "home": 10,
         "away": 10,
@@ -7927,7 +8731,7 @@
       "date": "2026-12-28T01:00:00.000Z",
       "competition": "NBA",
       "model": "Expert Coupon Basketball Simulator v1",
-      "generated_at": "2026-12-25T23:40:28.282Z",
+      "generated_at": "2026-12-26T00:03:15.071Z",
       "sample": {
         "home": 10,
         "away": 10,
@@ -8329,7 +9133,7 @@
       "date": "2026-12-28T01:30:00.000Z",
       "competition": "NBA",
       "model": "Expert Coupon Basketball Simulator v1",
-      "generated_at": "2026-12-25T23:40:28.282Z",
+      "generated_at": "2026-12-26T00:03:15.071Z",
       "sample": {
         "home": 10,
         "away": 10,
@@ -8731,7 +9535,7 @@
       "date": "2026-12-28T02:00:00.000Z",
       "competition": "NBA",
       "model": "Expert Coupon Basketball Simulator v1",
-      "generated_at": "2026-12-25T23:40:28.282Z",
+      "generated_at": "2026-12-26T00:03:15.071Z",
       "sample": {
         "home": 10,
         "away": 10,
@@ -9133,7 +9937,7 @@
       "date": "2026-12-28T02:00:00.000Z",
       "competition": "NBA",
       "model": "Expert Coupon Basketball Simulator v1",
-      "generated_at": "2026-12-25T23:40:28.282Z",
+      "generated_at": "2026-12-26T00:03:15.071Z",
       "sample": {
         "home": 10,
         "away": 10,
@@ -9424,7 +10228,7 @@
       "date": "2026-12-28T17:00:00.000Z",
       "competition": "NCAA Men's Basketball",
       "model": "Expert Coupon Basketball Simulator v1",
-      "generated_at": "2026-12-25T23:40:28.282Z",
+      "generated_at": "2026-12-26T00:03:15.071Z",
       "sample": {
         "home": 10,
         "away": 0,
@@ -9707,7 +10511,7 @@
       "date": "2026-12-28T17:00:00.000Z",
       "competition": "NCAA Men's Basketball",
       "model": "Expert Coupon Basketball Simulator v1",
-      "generated_at": "2026-12-25T23:40:28.282Z",
+      "generated_at": "2026-12-26T00:03:15.071Z",
       "sample": {
         "home": 10,
         "away": 0,
@@ -9990,7 +10794,7 @@
       "date": "2026-12-28T18:00:00.000Z",
       "competition": "NCAA Men's Basketball",
       "model": "Expert Coupon Basketball Simulator v1",
-      "generated_at": "2026-12-25T23:40:28.282Z",
+      "generated_at": "2026-12-26T00:03:15.071Z",
       "sample": {
         "home": 10,
         "away": 0,
@@ -10162,7 +10966,7 @@
       "date": "2026-12-28T19:00:00.000Z",
       "competition": "NCAA Men's Basketball",
       "model": "Expert Coupon Basketball Simulator v1",
-      "generated_at": "2026-12-25T23:40:28.282Z",
+      "generated_at": "2026-12-26T00:03:15.071Z",
       "sample": {
         "home": 0,
         "away": 0,
@@ -10448,7 +11252,7 @@
             "result": "L",
             "source": "ESPN",
             "source_url": "https://site.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/teams/3229/schedule",
-            "verified_at": "2026-12-25T23:40:11.111Z"
+            "verified_at": "2026-12-26T00:02:54.430Z"
           },
           {
             "date": "2026-12-19T00:00:00.000Z",
@@ -10459,7 +11263,7 @@
             "result": "L",
             "source": "ESPN",
             "source_url": "https://site.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/teams/3229/schedule",
-            "verified_at": "2026-12-25T23:40:11.111Z"
+            "verified_at": "2026-12-26T00:02:54.430Z"
           },
           {
             "date": "2026-12-12T18:00:00.000Z",
@@ -10470,7 +11274,7 @@
             "result": "L",
             "source": "ESPN",
             "source_url": "https://site.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/teams/3229/schedule",
-            "verified_at": "2026-12-25T23:40:11.111Z"
+            "verified_at": "2026-12-26T00:02:54.430Z"
           },
           {
             "date": "2026-12-04T00:00:00.000Z",
@@ -10481,7 +11285,7 @@
             "result": "L",
             "source": "ESPN",
             "source_url": "https://site.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/teams/3229/schedule",
-            "verified_at": "2026-12-25T23:40:11.111Z"
+            "verified_at": "2026-12-26T00:02:54.430Z"
           },
           {
             "date": "2026-12-02T00:00:00.000Z",
@@ -10492,7 +11296,7 @@
             "result": "L",
             "source": "ESPN",
             "source_url": "https://site.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/teams/3229/schedule",
-            "verified_at": "2026-12-25T23:40:11.111Z"
+            "verified_at": "2026-12-26T00:02:54.430Z"
           },
           {
             "date": "2026-11-21T19:00:00.000Z",
@@ -10503,7 +11307,7 @@
             "result": "L",
             "source": "ESPN",
             "source_url": "https://site.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/teams/3229/schedule",
-            "verified_at": "2026-12-25T23:40:11.111Z"
+            "verified_at": "2026-12-26T00:02:54.430Z"
           },
           {
             "date": "2026-11-17T00:00:00.000Z",
@@ -10514,7 +11318,7 @@
             "result": "L",
             "source": "ESPN",
             "source_url": "https://site.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/teams/3229/schedule",
-            "verified_at": "2026-12-25T23:40:11.111Z"
+            "verified_at": "2026-12-26T00:02:54.430Z"
           },
           {
             "date": "2026-11-13T00:00:00.000Z",
@@ -10525,7 +11329,7 @@
             "result": "L",
             "source": "ESPN",
             "source_url": "https://site.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/teams/3229/schedule",
-            "verified_at": "2026-12-25T23:40:11.111Z"
+            "verified_at": "2026-12-26T00:02:54.430Z"
           },
           {
             "date": "2026-11-11T23:00:00.000Z",
@@ -10536,7 +11340,7 @@
             "result": "L",
             "source": "ESPN",
             "source_url": "https://site.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/teams/3229/schedule",
-            "verified_at": "2026-12-25T23:40:11.111Z"
+            "verified_at": "2026-12-26T00:02:54.430Z"
           },
           {
             "date": "2026-11-11T00:00:00.000Z",
@@ -10547,14 +11351,14 @@
             "result": "L",
             "source": "ESPN",
             "source_url": "https://site.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/teams/3229/schedule",
-            "verified_at": "2026-12-25T23:40:11.111Z"
+            "verified_at": "2026-12-26T00:02:54.430Z"
           }
         ]
       },
       "date": "2026-12-28T19:00:00.000Z",
       "competition": "NCAA Men's Basketball",
       "model": "Expert Coupon Basketball Simulator v1",
-      "generated_at": "2026-12-25T23:40:28.282Z",
+      "generated_at": "2026-12-26T00:03:15.071Z",
       "sample": {
         "home": 10,
         "away": 10,
@@ -10845,7 +11649,7 @@
       "date": "2026-12-28T19:00:00.000Z",
       "competition": "NCAA Men's Basketball",
       "model": "Expert Coupon Basketball Simulator v1",
-      "generated_at": "2026-12-25T23:40:28.282Z",
+      "generated_at": "2026-12-26T00:03:15.071Z",
       "sample": {
         "home": 10,
         "away": 0,
@@ -11128,7 +11932,7 @@
       "date": "2026-12-28T19:00:00.000Z",
       "competition": "NCAA Men's Basketball",
       "model": "Expert Coupon Basketball Simulator v1",
-      "generated_at": "2026-12-25T23:40:28.282Z",
+      "generated_at": "2026-12-26T00:03:15.071Z",
       "sample": {
         "home": 10,
         "away": 0,
@@ -11411,7 +12215,7 @@
       "date": "2026-12-28T19:00:00.000Z",
       "competition": "NCAA Men's Basketball",
       "model": "Expert Coupon Basketball Simulator v1",
-      "generated_at": "2026-12-25T23:40:28.282Z",
+      "generated_at": "2026-12-26T00:03:15.071Z",
       "sample": {
         "home": 10,
         "away": 0,
@@ -11527,7 +12331,7 @@
             "result": "W",
             "source": "ESPN",
             "source_url": "https://site.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/teams/2755/schedule",
-            "verified_at": "2026-12-25T23:40:11.111Z"
+            "verified_at": "2026-12-26T00:02:54.430Z"
           },
           {
             "date": "2026-12-18T01:00:00.000Z",
@@ -11538,7 +12342,7 @@
             "result": "L",
             "source": "ESPN",
             "source_url": "https://site.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/teams/2755/schedule",
-            "verified_at": "2026-12-25T23:40:11.111Z"
+            "verified_at": "2026-12-26T00:02:54.430Z"
           },
           {
             "date": "2026-12-13T20:00:00.000Z",
@@ -11549,7 +12353,7 @@
             "result": "W",
             "source": "ESPN",
             "source_url": "https://site.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/teams/2755/schedule",
-            "verified_at": "2026-12-25T23:40:11.111Z"
+            "verified_at": "2026-12-26T00:02:54.430Z"
           },
           {
             "date": "2026-12-10T01:00:00.000Z",
@@ -11560,7 +12364,7 @@
             "result": "W",
             "source": "ESPN",
             "source_url": "https://site.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/teams/2755/schedule",
-            "verified_at": "2026-12-25T23:40:11.111Z"
+            "verified_at": "2026-12-26T00:02:54.430Z"
           },
           {
             "date": "2026-12-04T23:00:00.000Z",
@@ -11571,7 +12375,7 @@
             "result": "L",
             "source": "ESPN",
             "source_url": "https://site.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/teams/2755/schedule",
-            "verified_at": "2026-12-25T23:40:11.111Z"
+            "verified_at": "2026-12-26T00:02:54.430Z"
           },
           {
             "date": "2026-12-04T01:00:00.000Z",
@@ -11582,7 +12386,7 @@
             "result": "L",
             "source": "ESPN",
             "source_url": "https://site.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/teams/2755/schedule",
-            "verified_at": "2026-12-25T23:40:11.111Z"
+            "verified_at": "2026-12-26T00:02:54.430Z"
           },
           {
             "date": "2026-11-29T21:00:00.000Z",
@@ -11593,7 +12397,7 @@
             "result": "W",
             "source": "ESPN",
             "source_url": "https://site.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/teams/2755/schedule",
-            "verified_at": "2026-12-25T23:40:11.111Z"
+            "verified_at": "2026-12-26T00:02:54.430Z"
           },
           {
             "date": "2026-11-25T21:00:00.000Z",
@@ -11604,7 +12408,7 @@
             "result": "W",
             "source": "ESPN",
             "source_url": "https://site.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/teams/2755/schedule",
-            "verified_at": "2026-12-25T23:40:11.111Z"
+            "verified_at": "2026-12-26T00:02:54.430Z"
           },
           {
             "date": "2026-11-23T20:00:00.000Z",
@@ -11615,7 +12419,7 @@
             "result": "W",
             "source": "ESPN",
             "source_url": "https://site.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/teams/2755/schedule",
-            "verified_at": "2026-12-25T23:40:11.111Z"
+            "verified_at": "2026-12-26T00:02:54.430Z"
           },
           {
             "date": "2026-11-20T02:00:00.000Z",
@@ -11626,7 +12430,7 @@
             "result": "L",
             "source": "ESPN",
             "source_url": "https://site.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/teams/2755/schedule",
-            "verified_at": "2026-12-25T23:40:11.111Z"
+            "verified_at": "2026-12-26T00:02:54.430Z"
           }
         ]
       },
@@ -11761,7 +12565,7 @@
       "date": "2026-12-28T20:00:00.000Z",
       "competition": "NCAA Men's Basketball",
       "model": "Expert Coupon Basketball Simulator v1",
-      "generated_at": "2026-12-25T23:40:28.282Z",
+      "generated_at": "2026-12-26T00:03:15.071Z",
       "sample": {
         "home": 10,
         "away": 6,
@@ -11941,7 +12745,7 @@
       "date": "2026-12-28T20:00:00.000Z",
       "competition": "NCAA Men's Basketball",
       "model": "Expert Coupon Basketball Simulator v1",
-      "generated_at": "2026-12-25T23:40:28.282Z",
+      "generated_at": "2026-12-26T00:03:15.071Z",
       "sample": {
         "home": 0,
         "away": 0,
@@ -12222,7 +13026,7 @@
       "date": "2026-12-28T20:00:00.000Z",
       "competition": "NCAA Men's Basketball",
       "model": "Expert Coupon Basketball Simulator v1",
-      "generated_at": "2026-12-25T23:40:28.282Z",
+      "generated_at": "2026-12-26T00:03:15.071Z",
       "sample": {
         "home": 10,
         "away": 0,
@@ -12505,7 +13309,7 @@
       "date": "2026-12-28T22:00:00.000Z",
       "competition": "NCAA Men's Basketball",
       "model": "Expert Coupon Basketball Simulator v1",
-      "generated_at": "2026-12-25T23:40:28.282Z",
+      "generated_at": "2026-12-26T00:03:15.071Z",
       "sample": {
         "home": 10,
         "away": 0,
@@ -12677,7 +13481,7 @@
       "date": "2026-12-28T22:00:00.000Z",
       "competition": "NCAA Men's Basketball",
       "model": "Expert Coupon Basketball Simulator v1",
-      "generated_at": "2026-12-25T23:40:28.282Z",
+      "generated_at": "2026-12-26T00:03:15.071Z",
       "sample": {
         "home": 0,
         "away": 0,
@@ -12847,7 +13651,7 @@
       "date": "2026-12-28T22:00:00.000Z",
       "competition": "NCAA Men's Basketball",
       "model": "Expert Coupon Basketball Simulator v1",
-      "generated_at": "2026-12-25T23:40:28.282Z",
+      "generated_at": "2026-12-26T00:03:15.071Z",
       "sample": {
         "home": 0,
         "away": 0,
@@ -13133,7 +13937,7 @@
             "result": "L",
             "source": "ESPN",
             "source_url": "https://site.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/teams/2127/schedule",
-            "verified_at": "2026-12-25T23:40:11.111Z"
+            "verified_at": "2026-12-26T00:02:54.430Z"
           },
           {
             "date": "2026-12-18T19:00:00.000Z",
@@ -13144,7 +13948,7 @@
             "result": "W",
             "source": "ESPN",
             "source_url": "https://site.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/teams/2127/schedule",
-            "verified_at": "2026-12-25T23:40:11.111Z"
+            "verified_at": "2026-12-26T00:02:54.430Z"
           },
           {
             "date": "2026-12-17T00:00:00.000Z",
@@ -13155,7 +13959,7 @@
             "result": "L",
             "source": "ESPN",
             "source_url": "https://site.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/teams/2127/schedule",
-            "verified_at": "2026-12-25T23:40:11.111Z"
+            "verified_at": "2026-12-26T00:02:54.430Z"
           },
           {
             "date": "2026-12-08T00:00:00.000Z",
@@ -13166,7 +13970,7 @@
             "result": "W",
             "source": "ESPN",
             "source_url": "https://site.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/teams/2127/schedule",
-            "verified_at": "2026-12-25T23:40:11.111Z"
+            "verified_at": "2026-12-26T00:02:54.430Z"
           },
           {
             "date": "2026-12-06T00:00:00.000Z",
@@ -13177,7 +13981,7 @@
             "result": "L",
             "source": "ESPN",
             "source_url": "https://site.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/teams/2127/schedule",
-            "verified_at": "2026-12-25T23:40:11.111Z"
+            "verified_at": "2026-12-26T00:02:54.430Z"
           },
           {
             "date": "2026-12-02T00:00:00.000Z",
@@ -13188,7 +13992,7 @@
             "result": "W",
             "source": "ESPN",
             "source_url": "https://site.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/teams/2127/schedule",
-            "verified_at": "2026-12-25T23:40:11.111Z"
+            "verified_at": "2026-12-26T00:02:54.430Z"
           },
           {
             "date": "2026-11-29T00:00:00.000Z",
@@ -13199,7 +14003,7 @@
             "result": "W",
             "source": "ESPN",
             "source_url": "https://site.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/teams/2127/schedule",
-            "verified_at": "2026-12-25T23:40:11.111Z"
+            "verified_at": "2026-12-26T00:02:54.430Z"
           },
           {
             "date": "2026-11-28T00:00:00.000Z",
@@ -13210,7 +14014,7 @@
             "result": "W",
             "source": "ESPN",
             "source_url": "https://site.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/teams/2127/schedule",
-            "verified_at": "2026-12-25T23:40:11.111Z"
+            "verified_at": "2026-12-26T00:02:54.430Z"
           },
           {
             "date": "2026-11-25T00:00:00.000Z",
@@ -13221,7 +14025,7 @@
             "result": "L",
             "source": "ESPN",
             "source_url": "https://site.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/teams/2127/schedule",
-            "verified_at": "2026-12-25T23:40:11.111Z"
+            "verified_at": "2026-12-26T00:02:54.430Z"
           },
           {
             "date": "2026-11-22T00:00:00.000Z",
@@ -13232,14 +14036,14 @@
             "result": "L",
             "source": "ESPN",
             "source_url": "https://site.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/teams/2127/schedule",
-            "verified_at": "2026-12-25T23:40:11.111Z"
+            "verified_at": "2026-12-26T00:02:54.430Z"
           }
         ]
       },
       "date": "2026-12-28T22:00:00.000Z",
       "competition": "NCAA Men's Basketball",
       "model": "Expert Coupon Basketball Simulator v1",
-      "generated_at": "2026-12-25T23:40:28.282Z",
+      "generated_at": "2026-12-26T00:03:15.071Z",
       "sample": {
         "home": 10,
         "away": 10,
@@ -13419,7 +14223,7 @@
       "date": "2026-12-28T23:00:00.000Z",
       "competition": "NCAA Men's Basketball",
       "model": "Expert Coupon Basketball Simulator v1",
-      "generated_at": "2026-12-25T23:40:28.282Z",
+      "generated_at": "2026-12-26T00:03:15.071Z",
       "sample": {
         "home": 0,
         "away": 0,
@@ -13428,6 +14232,1433 @@
       },
       "home_team_id": "119",
       "away_team_id": "118",
+      "projection": null,
+      "confidence": "limitée",
+      "evidence": {
+        "home_recent_matches": 0,
+        "away_recent_matches": 0,
+        "home_confirmed_archive_sample": 0,
+        "away_confirmed_archive_sample": 0,
+        "archive_used": false,
+        "source_urls": [],
+        "source_count": 0,
+        "source_domain_count": 0,
+        "latest_result_date": null,
+        "data_source": "Historique interne des résultats récents ESPN",
+        "historical_window_days": 180
+      },
+      "independence": {
+        "bookmaker_data_used": false,
+        "inputs": [
+          "Résultats terminés ESPN conservés dans la banque interne",
+          "Points marqués et encaissés",
+          "Forme récente",
+          "Séparation domicile/extérieur"
+        ]
+      },
+      "limitations": [
+        "Modèle indicatif non calibré par backtest suffisant.",
+        "Blessures, rotations, compositions, rythme, fatigue et temps de repos non intégrés.",
+        "Aucune cote ni donnée bookmaker n'entre dans le calcul.",
+        "L'historique utilisé est celui du club et ne doit pas être remplacé par des résultats de sélections nationales."
+      ],
+      "note": "Analyse non produite : échantillon récent vérifié insuffisant pour une ou les deux équipes."
+    },
+    {
+      "match_id": "espn-basketball-401921041",
+      "sport": "basketball",
+      "status": "available",
+      "home": {
+        "sample_size": 10,
+        "wins": 9,
+        "losses": 1,
+        "win_rate": 0.9,
+        "last5": {
+          "sample_size": 5,
+          "form": "WWWWW",
+          "wins": 5,
+          "losses": 0,
+          "win_rate": 1,
+          "average_points_for": 88.2,
+          "average_points_against": 63.2
+        },
+        "average_points_for": 81.7,
+        "average_points_against": 63.2,
+        "average_total_points": 144.9,
+        "average_margin": 18.5,
+        "venue_split": {
+          "home": {
+            "sample_size": 6,
+            "average_points_for": 86.16666666666667,
+            "average_points_against": 59.5,
+            "win_rate": 1
+          },
+          "away": {
+            "sample_size": 4,
+            "average_points_for": 75,
+            "average_points_against": 68.75,
+            "win_rate": 0.75
+          }
+        },
+        "total_thresholds": [
+          {
+            "threshold": 160,
+            "over_rate": 0.1,
+            "sample_size": 10
+          },
+          {
+            "threshold": 180,
+            "over_rate": 0,
+            "sample_size": 10
+          },
+          {
+            "threshold": 200,
+            "over_rate": 0,
+            "sample_size": 10
+          },
+          {
+            "threshold": 220,
+            "over_rate": 0,
+            "sample_size": 10
+          },
+          {
+            "threshold": 240,
+            "over_rate": 0,
+            "sample_size": 10
+          }
+        ],
+        "recent_results": [
+          {
+            "date": "2026-12-22T21:00:00.000Z",
+            "opponent": "Southern Miss Golden Eagles",
+            "venue": "home",
+            "points_for": 85,
+            "points_against": 56,
+            "result": "W",
+            "source": "ESPN",
+            "source_url": "https://site.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/teams/145/schedule",
+            "verified_at": "2026-12-26T00:02:54.430Z"
+          },
+          {
+            "date": "2026-12-20T00:00:00.000Z",
+            "opponent": "NC State Wolfpack",
+            "venue": "home",
+            "points_for": 84,
+            "points_against": 66,
+            "result": "W",
+            "source": "ESPN",
+            "source_url": "https://site.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/teams/145/schedule",
+            "verified_at": "2026-12-26T00:02:54.430Z"
+          },
+          {
+            "date": "2026-12-16T00:00:00.000Z",
+            "opponent": "Youngstown State Penguins",
+            "venue": "home",
+            "points_for": 94,
+            "points_against": 64,
+            "result": "W",
+            "source": "ESPN",
+            "source_url": "https://site.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/teams/145/schedule",
+            "verified_at": "2026-12-26T00:02:54.430Z"
+          },
+          {
+            "date": "2026-12-12T19:00:00.000Z",
+            "opponent": "UL Monroe Warhawks",
+            "venue": "home",
+            "points_for": 85,
+            "points_against": 58,
+            "result": "W",
+            "source": "ESPN",
+            "source_url": "https://site.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/teams/145/schedule",
+            "verified_at": "2026-12-26T00:02:54.430Z"
+          },
+          {
+            "date": "2026-12-08T01:00:00.000Z",
+            "opponent": "William & Mary Tribe",
+            "venue": "home",
+            "points_for": 93,
+            "points_against": 72,
+            "result": "W",
+            "source": "ESPN",
+            "source_url": "https://site.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/teams/145/schedule",
+            "verified_at": "2026-12-26T00:02:54.430Z"
+          },
+          {
+            "date": "2026-12-02T02:00:00.000Z",
+            "opponent": "Virginia Tech Hokies",
+            "venue": "away",
+            "points_for": 72,
+            "points_against": 66,
+            "result": "W",
+            "source": "ESPN",
+            "source_url": "https://site.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/teams/145/schedule",
+            "verified_at": "2026-12-26T00:02:54.430Z"
+          },
+          {
+            "date": "2026-11-25T19:30:00.000Z",
+            "opponent": "Arizona Wildcats",
+            "venue": "away",
+            "points_for": 73,
+            "points_against": 84,
+            "result": "L",
+            "source": "ESPN",
+            "source_url": "https://site.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/teams/145/schedule",
+            "verified_at": "2026-12-26T00:02:54.430Z"
+          },
+          {
+            "date": "2026-11-24T19:30:00.000Z",
+            "opponent": "BYU Cougars",
+            "venue": "away",
+            "points_for": 73,
+            "points_against": 63,
+            "result": "W",
+            "source": "ESPN",
+            "source_url": "https://site.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/teams/145/schedule",
+            "verified_at": "2026-12-26T00:02:54.430Z"
+          },
+          {
+            "date": "2026-11-23T19:30:00.000Z",
+            "opponent": "Clemson Tigers",
+            "venue": "away",
+            "points_for": 82,
+            "points_against": 62,
+            "result": "W",
+            "source": "ESPN",
+            "source_url": "https://site.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/teams/145/schedule",
+            "verified_at": "2026-12-26T00:02:54.430Z"
+          },
+          {
+            "date": "2026-11-18T01:30:00.000Z",
+            "opponent": "Nicholls Colonels",
+            "venue": "home",
+            "points_for": 76,
+            "points_against": 41,
+            "result": "W",
+            "source": "ESPN",
+            "source_url": "https://site.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/teams/145/schedule",
+            "verified_at": "2026-12-26T00:02:54.430Z"
+          }
+        ]
+      },
+      "away": {
+        "sample_size": 10,
+        "wins": 1,
+        "losses": 9,
+        "win_rate": 0.1,
+        "last5": {
+          "sample_size": 5,
+          "form": "LLLLL",
+          "wins": 0,
+          "losses": 5,
+          "win_rate": 0,
+          "average_points_for": 56,
+          "average_points_against": 82.6
+        },
+        "average_points_for": 60.6,
+        "average_points_against": 84.9,
+        "average_total_points": 145.5,
+        "average_margin": -24.3,
+        "venue_split": {
+          "home": {
+            "sample_size": 0,
+            "average_points_for": null,
+            "average_points_against": null,
+            "win_rate": null
+          },
+          "away": {
+            "sample_size": 10,
+            "average_points_for": 60.6,
+            "average_points_against": 84.9,
+            "win_rate": 0.1
+          }
+        },
+        "total_thresholds": [
+          {
+            "threshold": 160,
+            "over_rate": 0.1,
+            "sample_size": 10
+          },
+          {
+            "threshold": 180,
+            "over_rate": 0,
+            "sample_size": 10
+          },
+          {
+            "threshold": 200,
+            "over_rate": 0,
+            "sample_size": 10
+          },
+          {
+            "threshold": 220,
+            "over_rate": 0,
+            "sample_size": 10
+          },
+          {
+            "threshold": 240,
+            "over_rate": 0,
+            "sample_size": 10
+          }
+        ],
+        "recent_results": [
+          {
+            "date": "2026-12-22T20:00:00.000Z",
+            "opponent": "Louisiana Tech Bulldogs",
+            "venue": "away",
+            "points_for": 52,
+            "points_against": 65,
+            "result": "L",
+            "source": "ESPN",
+            "source_url": "https://site.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/teams/2296/schedule",
+            "verified_at": "2026-12-26T00:02:54.430Z"
+          },
+          {
+            "date": "2026-12-20T20:00:00.000Z",
+            "opponent": "Saint Louis Billikens",
+            "venue": "away",
+            "points_for": 63,
+            "points_against": 79,
+            "result": "L",
+            "source": "ESPN",
+            "source_url": "https://site.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/teams/2296/schedule",
+            "verified_at": "2026-12-26T00:02:54.430Z"
+          },
+          {
+            "date": "2026-12-18T02:00:00.000Z",
+            "opponent": "Oklahoma Sooners",
+            "venue": "away",
+            "points_for": 58,
+            "points_against": 100,
+            "result": "L",
+            "source": "ESPN",
+            "source_url": "https://site.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/teams/2296/schedule",
+            "verified_at": "2026-12-26T00:02:54.430Z"
+          },
+          {
+            "date": "2026-12-16T01:00:00.000Z",
+            "opponent": "Tulsa Golden Hurricane",
+            "venue": "away",
+            "points_for": 66,
+            "points_against": 86,
+            "result": "L",
+            "source": "ESPN",
+            "source_url": "https://site.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/teams/2296/schedule",
+            "verified_at": "2026-12-26T00:02:54.430Z"
+          },
+          {
+            "date": "2026-12-09T01:00:00.000Z",
+            "opponent": "Texas Longhorns",
+            "venue": "away",
+            "points_for": 41,
+            "points_against": 83,
+            "result": "L",
+            "source": "ESPN",
+            "source_url": "https://site.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/teams/2296/schedule",
+            "verified_at": "2026-12-26T00:02:54.430Z"
+          },
+          {
+            "date": "2026-12-02T17:00:00.000Z",
+            "opponent": "Memphis Tigers",
+            "venue": "away",
+            "points_for": 57,
+            "points_against": 83,
+            "result": "L",
+            "source": "ESPN",
+            "source_url": "https://site.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/teams/2296/schedule",
+            "verified_at": "2026-12-26T00:02:54.430Z"
+          },
+          {
+            "date": "2026-11-25T20:00:00.000Z",
+            "opponent": "Oklahoma State Cowboys",
+            "venue": "away",
+            "points_for": 58,
+            "points_against": 93,
+            "result": "L",
+            "source": "ESPN",
+            "source_url": "https://site.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/teams/2296/schedule",
+            "verified_at": "2026-12-26T00:02:54.430Z"
+          },
+          {
+            "date": "2026-11-18T17:00:00.000Z",
+            "opponent": "Baylor Bears",
+            "venue": "away",
+            "points_for": 55,
+            "points_against": 104,
+            "result": "L",
+            "source": "ESPN",
+            "source_url": "https://site.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/teams/2296/schedule",
+            "verified_at": "2026-12-26T00:02:54.430Z"
+          },
+          {
+            "date": "2026-11-14T19:30:00.000Z",
+            "opponent": "Winthrop Eagles",
+            "venue": "away",
+            "points_for": 76,
+            "points_against": 72,
+            "result": "W",
+            "source": "ESPN",
+            "source_url": "https://site.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/teams/2296/schedule",
+            "verified_at": "2026-12-26T00:02:54.430Z"
+          },
+          {
+            "date": "2026-11-12T01:00:00.000Z",
+            "opponent": "Southern Miss Golden Eagles",
+            "venue": "away",
+            "points_for": 80,
+            "points_against": 84,
+            "result": "L",
+            "source": "ESPN",
+            "source_url": "https://site.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/teams/2296/schedule",
+            "verified_at": "2026-12-26T00:02:54.430Z"
+          }
+        ]
+      },
+      "date": "2026-12-29T00:00:00.000Z",
+      "competition": "NCAA Men's Basketball",
+      "model": "Expert Coupon Basketball Simulator v1",
+      "generated_at": "2026-12-26T00:03:15.071Z",
+      "sample": {
+        "home": 10,
+        "away": 10,
+        "home_at_home": 6,
+        "away_away": 10
+      },
+      "home_team_id": "145",
+      "away_team_id": "2296",
+      "projection": {
+        "home_points": 84.8,
+        "away_points": 60.7,
+        "total_points": 145.4,
+        "home_margin": 24.1,
+        "lean": "avantage_domicile",
+        "method": "moyenne attaque/défense avec pondération domicile/extérieur (65 % venue, 35 % global si échantillon venue ≥ 3)"
+      },
+      "confidence": "modérée",
+      "evidence": {
+        "home_recent_matches": 10,
+        "away_recent_matches": 10,
+        "home_confirmed_archive_sample": 0,
+        "away_confirmed_archive_sample": 0,
+        "archive_used": false,
+        "source_urls": [
+          "https://site.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/teams/145/schedule",
+          "https://site.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/teams/2296/schedule"
+        ],
+        "source_count": 2,
+        "source_domain_count": 1,
+        "latest_result_date": "2026-12-22T21:00:00.000Z",
+        "data_source": "Historique interne des résultats récents ESPN",
+        "historical_window_days": 180
+      },
+      "independence": {
+        "bookmaker_data_used": false,
+        "inputs": [
+          "Résultats terminés ESPN conservés dans la banque interne",
+          "Points marqués et encaissés",
+          "Forme récente",
+          "Séparation domicile/extérieur"
+        ]
+      },
+      "limitations": [
+        "Modèle indicatif non calibré par backtest suffisant.",
+        "Blessures, rotations, compositions, rythme, fatigue et temps de repos non intégrés.",
+        "Aucune cote ni donnée bookmaker n'entre dans le calcul.",
+        "L'historique utilisé est celui du club et ne doit pas être remplacé par des résultats de sélections nationales."
+      ],
+      "note": "Projection indépendante basée sur les résultats ESPN vérifiés enregistrés dans la banque interne."
+    },
+    {
+      "match_id": "espn-basketball-401911400",
+      "sport": "basketball",
+      "status": "available",
+      "home": {
+        "sample_size": 10,
+        "wins": 8,
+        "losses": 2,
+        "win_rate": 0.8,
+        "last5": {
+          "sample_size": 5,
+          "form": "WWWWW",
+          "wins": 5,
+          "losses": 0,
+          "win_rate": 1,
+          "average_points_for": 83,
+          "average_points_against": 62.6
+        },
+        "average_points_for": 80.4,
+        "average_points_against": 68.5,
+        "average_total_points": 148.9,
+        "average_margin": 11.9,
+        "venue_split": {
+          "home": {
+            "sample_size": 7,
+            "average_points_for": 78.14285714285714,
+            "average_points_against": 64,
+            "win_rate": 0.8571428571428571
+          },
+          "away": {
+            "sample_size": 3,
+            "average_points_for": 85.66666666666667,
+            "average_points_against": 79,
+            "win_rate": 0.6666666666666666
+          }
+        },
+        "total_thresholds": [
+          {
+            "threshold": 160,
+            "over_rate": 0.2,
+            "sample_size": 10
+          },
+          {
+            "threshold": 180,
+            "over_rate": 0,
+            "sample_size": 10
+          },
+          {
+            "threshold": 200,
+            "over_rate": 0,
+            "sample_size": 10
+          },
+          {
+            "threshold": 220,
+            "over_rate": 0,
+            "sample_size": 10
+          },
+          {
+            "threshold": 240,
+            "over_rate": 0,
+            "sample_size": 10
+          }
+        ],
+        "recent_results": [
+          {
+            "date": "2026-12-22T18:00:00.000Z",
+            "opponent": "Sacred Heart Pioneers",
+            "venue": "home",
+            "points_for": 91,
+            "points_against": 66,
+            "result": "W",
+            "source": "ESPN",
+            "source_url": "https://site.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/teams/96/schedule",
+            "verified_at": "2026-12-26T00:02:54.430Z"
+          },
+          {
+            "date": "2026-12-19T19:45:00.000Z",
+            "opponent": "North Carolina Tar Heels",
+            "venue": "away",
+            "points_for": 105,
+            "points_against": 74,
+            "result": "W",
+            "source": "ESPN",
+            "source_url": "https://site.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/teams/96/schedule",
+            "verified_at": "2026-12-26T00:02:54.430Z"
+          },
+          {
+            "date": "2026-12-12T21:00:00.000Z",
+            "opponent": "Louisville Cardinals",
+            "venue": "home",
+            "points_for": 68,
+            "points_against": 66,
+            "result": "W",
+            "source": "ESPN",
+            "source_url": "https://site.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/teams/96/schedule",
+            "verified_at": "2026-12-26T00:02:54.430Z"
+          },
+          {
+            "date": "2026-12-09T00:30:00.000Z",
+            "opponent": "Bryant Bulldogs",
+            "venue": "home",
+            "points_for": 75,
+            "points_against": 42,
+            "result": "W",
+            "source": "ESPN",
+            "source_url": "https://site.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/teams/96/schedule",
+            "verified_at": "2026-12-26T00:02:54.430Z"
+          },
+          {
+            "date": "2026-12-05T18:00:00.000Z",
+            "opponent": "App State Mountaineers",
+            "venue": "home",
+            "points_for": 76,
+            "points_against": 65,
+            "result": "W",
+            "source": "ESPN",
+            "source_url": "https://site.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/teams/96/schedule",
+            "verified_at": "2026-12-26T00:02:54.430Z"
+          },
+          {
+            "date": "2026-12-03T00:15:00.000Z",
+            "opponent": "Virginia Cavaliers",
+            "venue": "away",
+            "points_for": 76,
+            "points_against": 73,
+            "result": "W",
+            "source": "ESPN",
+            "source_url": "https://site.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/teams/96/schedule",
+            "verified_at": "2026-12-26T00:02:54.430Z"
+          },
+          {
+            "date": "2026-11-28T02:00:00.000Z",
+            "opponent": "Wichita State Shockers",
+            "venue": "home",
+            "points_for": 71,
+            "points_against": 73,
+            "result": "L",
+            "source": "ESPN",
+            "source_url": "https://site.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/teams/96/schedule",
+            "verified_at": "2026-12-26T00:02:54.430Z"
+          },
+          {
+            "date": "2026-11-21T01:00:00.000Z",
+            "opponent": "Indiana Hoosiers",
+            "venue": "away",
+            "points_for": 76,
+            "points_against": 90,
+            "result": "L",
+            "source": "ESPN",
+            "source_url": "https://site.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/teams/96/schedule",
+            "verified_at": "2026-12-26T00:02:54.430Z"
+          },
+          {
+            "date": "2026-11-17T00:00:00.000Z",
+            "opponent": "Grambling Tigers",
+            "venue": "home",
+            "points_for": 88,
+            "points_against": 59,
+            "result": "W",
+            "source": "ESPN",
+            "source_url": "https://site.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/teams/96/schedule",
+            "verified_at": "2026-12-26T00:02:54.430Z"
+          },
+          {
+            "date": "2026-11-14T00:00:00.000Z",
+            "opponent": "Northern Arizona Lumberjacks",
+            "venue": "home",
+            "points_for": 78,
+            "points_against": 77,
+            "result": "W",
+            "source": "ESPN",
+            "source_url": "https://site.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/teams/96/schedule",
+            "verified_at": "2026-12-26T00:02:54.430Z"
+          }
+        ]
+      },
+      "away": {
+        "sample_size": 10,
+        "wins": 3,
+        "losses": 7,
+        "win_rate": 0.3,
+        "last5": {
+          "sample_size": 5,
+          "form": "LWLLL",
+          "wins": 1,
+          "losses": 4,
+          "win_rate": 0.2,
+          "average_points_for": 71.4,
+          "average_points_against": 79.2
+        },
+        "average_points_for": 74.4,
+        "average_points_against": 77.3,
+        "average_total_points": 151.7,
+        "average_margin": -2.9,
+        "venue_split": {
+          "home": {
+            "sample_size": 6,
+            "average_points_for": 83.33333333333333,
+            "average_points_against": 74,
+            "win_rate": 0.5
+          },
+          "away": {
+            "sample_size": 4,
+            "average_points_for": 61,
+            "average_points_against": 82.25,
+            "win_rate": 0
+          }
+        },
+        "total_thresholds": [
+          {
+            "threshold": 160,
+            "over_rate": 0.3,
+            "sample_size": 10
+          },
+          {
+            "threshold": 180,
+            "over_rate": 0,
+            "sample_size": 10
+          },
+          {
+            "threshold": 200,
+            "over_rate": 0,
+            "sample_size": 10
+          },
+          {
+            "threshold": 220,
+            "over_rate": 0,
+            "sample_size": 10
+          },
+          {
+            "threshold": 240,
+            "over_rate": 0,
+            "sample_size": 10
+          }
+        ],
+        "recent_results": [
+          {
+            "date": "2026-12-20T19:00:00.000Z",
+            "opponent": "Georgia Bulldogs",
+            "venue": "away",
+            "points_for": 50,
+            "points_against": 71,
+            "result": "L",
+            "source": "ESPN",
+            "source_url": "https://site.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/teams/2241/schedule",
+            "verified_at": "2026-12-25T19:37:03.290Z"
+          },
+          {
+            "date": "2026-12-18T23:00:00.000Z",
+            "opponent": "Toccoa Falls Eagles",
+            "venue": "home",
+            "points_for": 100,
+            "points_against": 68,
+            "result": "W",
+            "source": "ESPN",
+            "source_url": "https://site.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/teams/2241/schedule",
+            "verified_at": "2026-12-25T19:37:03.290Z"
+          },
+          {
+            "date": "2026-12-16T02:00:00.000Z",
+            "opponent": "Wake Forest Demon Deacons",
+            "venue": "away",
+            "points_for": 61,
+            "points_against": 96,
+            "result": "L",
+            "source": "ESPN",
+            "source_url": "https://site.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/teams/2241/schedule",
+            "verified_at": "2026-12-25T19:37:03.290Z"
+          },
+          {
+            "date": "2026-12-12T18:00:00.000Z",
+            "opponent": "Campbell Fighting Camels",
+            "venue": "home",
+            "points_for": 71,
+            "points_against": 75,
+            "result": "L",
+            "source": "ESPN",
+            "source_url": "https://site.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/teams/2241/schedule",
+            "verified_at": "2026-12-25T19:37:03.290Z"
+          },
+          {
+            "date": "2026-12-05T18:00:00.000Z",
+            "opponent": "Queens University Royals",
+            "venue": "home",
+            "points_for": 75,
+            "points_against": 86,
+            "result": "L",
+            "source": "ESPN",
+            "source_url": "https://site.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/teams/2241/schedule",
+            "verified_at": "2026-12-25T19:37:03.290Z"
+          },
+          {
+            "date": "2026-12-02T16:00:00.000Z",
+            "opponent": "Bob Jones Bruins",
+            "venue": "home",
+            "points_for": 100,
+            "points_against": 68,
+            "result": "W",
+            "source": "ESPN",
+            "source_url": "https://site.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/teams/2241/schedule",
+            "verified_at": "2026-12-25T19:37:03.290Z"
+          },
+          {
+            "date": "2026-11-28T18:00:00.000Z",
+            "opponent": "North Carolina Central Eagles",
+            "venue": "home",
+            "points_for": 82,
+            "points_against": 69,
+            "result": "W",
+            "source": "ESPN",
+            "source_url": "https://site.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/teams/2241/schedule",
+            "verified_at": "2026-12-25T19:37:03.290Z"
+          },
+          {
+            "date": "2026-11-25T00:00:00.000Z",
+            "opponent": "Bowling Green Falcons",
+            "venue": "away",
+            "points_for": 65,
+            "points_against": 91,
+            "result": "L",
+            "source": "ESPN",
+            "source_url": "https://site.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/teams/2241/schedule",
+            "verified_at": "2026-12-25T19:37:03.290Z"
+          },
+          {
+            "date": "2026-11-22T00:00:00.000Z",
+            "opponent": "VMI Keydets",
+            "venue": "away",
+            "points_for": 68,
+            "points_against": 71,
+            "result": "L",
+            "source": "ESPN",
+            "source_url": "https://site.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/teams/2241/schedule",
+            "verified_at": "2026-12-25T19:37:03.290Z"
+          },
+          {
+            "date": "2026-11-19T01:00:00.000Z",
+            "opponent": "UNC Greensboro Spartans",
+            "venue": "home",
+            "points_for": 72,
+            "points_against": 78,
+            "result": "L",
+            "source": "ESPN",
+            "source_url": "https://site.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/teams/2241/schedule",
+            "verified_at": "2026-12-25T19:37:03.290Z"
+          }
+        ]
+      },
+      "date": "2026-12-29T00:00:00.000Z",
+      "competition": "NCAA Men's Basketball",
+      "model": "Expert Coupon Basketball Simulator v1",
+      "generated_at": "2026-12-26T00:03:15.071Z",
+      "sample": {
+        "home": 10,
+        "away": 10,
+        "home_at_home": 7,
+        "away_away": 4
+      },
+      "home_team_id": "96",
+      "away_team_id": "2241",
+      "projection": {
+        "home_points": 79.7,
+        "away_points": 65.6,
+        "total_points": 145.4,
+        "home_margin": 14.1,
+        "lean": "avantage_domicile",
+        "method": "moyenne attaque/défense avec pondération domicile/extérieur (65 % venue, 35 % global si échantillon venue ≥ 3)"
+      },
+      "confidence": "modérée",
+      "evidence": {
+        "home_recent_matches": 10,
+        "away_recent_matches": 10,
+        "home_confirmed_archive_sample": 0,
+        "away_confirmed_archive_sample": 0,
+        "archive_used": false,
+        "source_urls": [
+          "https://site.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/teams/96/schedule",
+          "https://site.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/teams/2241/schedule"
+        ],
+        "source_count": 2,
+        "source_domain_count": 1,
+        "latest_result_date": "2026-12-22T18:00:00.000Z",
+        "data_source": "Historique interne des résultats récents ESPN",
+        "historical_window_days": 180
+      },
+      "independence": {
+        "bookmaker_data_used": false,
+        "inputs": [
+          "Résultats terminés ESPN conservés dans la banque interne",
+          "Points marqués et encaissés",
+          "Forme récente",
+          "Séparation domicile/extérieur"
+        ]
+      },
+      "limitations": [
+        "Modèle indicatif non calibré par backtest suffisant.",
+        "Blessures, rotations, compositions, rythme, fatigue et temps de repos non intégrés.",
+        "Aucune cote ni donnée bookmaker n'entre dans le calcul.",
+        "L'historique utilisé est celui du club et ne doit pas être remplacé par des résultats de sélections nationales."
+      ],
+      "note": "Projection indépendante basée sur les résultats ESPN vérifiés enregistrés dans la banque interne."
+    },
+    {
+      "match_id": "espn-basketball-401929454",
+      "sport": "basketball",
+      "status": "insufficient_history",
+      "home": {
+        "sample_size": 10,
+        "wins": 8,
+        "losses": 2,
+        "win_rate": 0.8,
+        "last5": {
+          "sample_size": 5,
+          "form": "WWWWL",
+          "wins": 4,
+          "losses": 1,
+          "win_rate": 0.8,
+          "average_points_for": 76.2,
+          "average_points_against": 64.8
+        },
+        "average_points_for": 82.9,
+        "average_points_against": 64.3,
+        "average_total_points": 147.2,
+        "average_margin": 18.6,
+        "venue_split": {
+          "home": {
+            "sample_size": 6,
+            "average_points_for": 88,
+            "average_points_against": 65.5,
+            "win_rate": 0.8333333333333334
+          },
+          "away": {
+            "sample_size": 4,
+            "average_points_for": 75.25,
+            "average_points_against": 62.5,
+            "win_rate": 0.75
+          }
+        },
+        "total_thresholds": [
+          {
+            "threshold": 160,
+            "over_rate": 0.2,
+            "sample_size": 10
+          },
+          {
+            "threshold": 180,
+            "over_rate": 0.1,
+            "sample_size": 10
+          },
+          {
+            "threshold": 200,
+            "over_rate": 0,
+            "sample_size": 10
+          },
+          {
+            "threshold": 220,
+            "over_rate": 0,
+            "sample_size": 10
+          },
+          {
+            "threshold": 240,
+            "over_rate": 0,
+            "sample_size": 10
+          }
+        ],
+        "recent_results": [
+          {
+            "date": "2026-12-22T20:00:00.000Z",
+            "opponent": "Coppin State Eagles",
+            "venue": "home",
+            "points_for": 70,
+            "points_against": 57,
+            "result": "W",
+            "source": "ESPN",
+            "source_url": "https://site.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/teams/256/schedule",
+            "verified_at": "2026-12-25T19:37:03.290Z"
+          },
+          {
+            "date": "2026-12-19T20:00:00.000Z",
+            "opponent": "Southern Miss Golden Eagles",
+            "venue": "away",
+            "points_for": 83,
+            "points_against": 55,
+            "result": "W",
+            "source": "ESPN",
+            "source_url": "https://site.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/teams/256/schedule",
+            "verified_at": "2026-12-25T19:37:03.290Z"
+          },
+          {
+            "date": "2026-12-17T00:00:00.000Z",
+            "opponent": "Georgia State Panthers",
+            "venue": "home",
+            "points_for": 71,
+            "points_against": 66,
+            "result": "W",
+            "source": "ESPN",
+            "source_url": "https://site.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/teams/256/schedule",
+            "verified_at": "2026-12-25T19:37:03.290Z"
+          },
+          {
+            "date": "2026-12-10T00:00:00.000Z",
+            "opponent": "North Carolina A&T Aggies",
+            "venue": "away",
+            "points_for": 78,
+            "points_against": 65,
+            "result": "W",
+            "source": "ESPN",
+            "source_url": "https://site.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/teams/256/schedule",
+            "verified_at": "2026-12-25T19:37:03.290Z"
+          },
+          {
+            "date": "2026-12-06T21:00:00.000Z",
+            "opponent": "Longwood Lancers",
+            "venue": "home",
+            "points_for": 79,
+            "points_against": 81,
+            "result": "L",
+            "source": "ESPN",
+            "source_url": "https://site.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/teams/256/schedule",
+            "verified_at": "2026-12-25T19:37:03.290Z"
+          },
+          {
+            "date": "2026-12-04T00:00:00.000Z",
+            "opponent": "Elon Phoenix",
+            "venue": "away",
+            "points_for": 70,
+            "points_against": 78,
+            "result": "L",
+            "source": "ESPN",
+            "source_url": "https://site.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/teams/256/schedule",
+            "verified_at": "2026-12-25T19:37:03.290Z"
+          },
+          {
+            "date": "2026-11-29T21:00:00.000Z",
+            "opponent": "William & Mary Tribe",
+            "venue": "home",
+            "points_for": 90,
+            "points_against": 86,
+            "result": "W",
+            "source": "ESPN",
+            "source_url": "https://site.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/teams/256/schedule",
+            "verified_at": "2026-12-25T19:37:03.290Z"
+          },
+          {
+            "date": "2026-11-25T00:00:00.000Z",
+            "opponent": "Charleston Southern Buccaneers",
+            "venue": "home",
+            "points_for": 82,
+            "points_against": 58,
+            "result": "W",
+            "source": "ESPN",
+            "source_url": "https://site.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/teams/256/schedule",
+            "verified_at": "2026-12-25T19:37:03.290Z"
+          },
+          {
+            "date": "2026-11-21T19:00:00.000Z",
+            "opponent": "Virginia Lynchburg Dragons",
+            "venue": "home",
+            "points_for": 136,
+            "points_against": 45,
+            "result": "W",
+            "source": "ESPN",
+            "source_url": "https://site.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/teams/256/schedule",
+            "verified_at": "2026-12-25T19:37:03.290Z"
+          },
+          {
+            "date": "2026-11-19T00:00:00.000Z",
+            "opponent": "Towson Tigers",
+            "venue": "away",
+            "points_for": 70,
+            "points_against": 52,
+            "result": "W",
+            "source": "ESPN",
+            "source_url": "https://site.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/teams/256/schedule",
+            "verified_at": "2026-12-25T19:37:03.290Z"
+          }
+        ]
+      },
+      "away": {
+        "sample_size": 0,
+        "wins": 0,
+        "losses": 0,
+        "win_rate": null,
+        "last5": {
+          "sample_size": 0,
+          "form": "",
+          "wins": 0,
+          "losses": 0,
+          "win_rate": null,
+          "average_points_for": null,
+          "average_points_against": null
+        },
+        "average_points_for": null,
+        "average_points_against": null,
+        "average_total_points": null,
+        "average_margin": null,
+        "venue_split": {
+          "home": {
+            "sample_size": 0,
+            "average_points_for": null,
+            "average_points_against": null,
+            "win_rate": null
+          },
+          "away": {
+            "sample_size": 0,
+            "average_points_for": null,
+            "average_points_against": null,
+            "win_rate": null
+          }
+        },
+        "total_thresholds": [
+          {
+            "threshold": 160,
+            "over_rate": null,
+            "sample_size": 0
+          },
+          {
+            "threshold": 180,
+            "over_rate": null,
+            "sample_size": 0
+          },
+          {
+            "threshold": 200,
+            "over_rate": null,
+            "sample_size": 0
+          },
+          {
+            "threshold": 220,
+            "over_rate": null,
+            "sample_size": 0
+          },
+          {
+            "threshold": 240,
+            "over_rate": null,
+            "sample_size": 0
+          }
+        ],
+        "recent_results": []
+      },
+      "date": "2026-12-29T00:00:00.000Z",
+      "competition": "NCAA Men's Basketball",
+      "model": "Expert Coupon Basketball Simulator v1",
+      "generated_at": "2026-12-26T00:03:15.071Z",
+      "sample": {
+        "home": 10,
+        "away": 0,
+        "home_at_home": 6,
+        "away_away": 0
+      },
+      "home_team_id": "256",
+      "away_team_id": "128342",
+      "projection": null,
+      "confidence": "limitée",
+      "evidence": {
+        "home_recent_matches": 10,
+        "away_recent_matches": 0,
+        "home_confirmed_archive_sample": 0,
+        "away_confirmed_archive_sample": 0,
+        "archive_used": false,
+        "source_urls": [
+          "https://site.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/teams/256/schedule"
+        ],
+        "source_count": 1,
+        "source_domain_count": 1,
+        "latest_result_date": "2026-12-22T20:00:00.000Z",
+        "data_source": "Historique interne des résultats récents ESPN",
+        "historical_window_days": 180
+      },
+      "independence": {
+        "bookmaker_data_used": false,
+        "inputs": [
+          "Résultats terminés ESPN conservés dans la banque interne",
+          "Points marqués et encaissés",
+          "Forme récente",
+          "Séparation domicile/extérieur"
+        ]
+      },
+      "limitations": [
+        "Modèle indicatif non calibré par backtest suffisant.",
+        "Blessures, rotations, compositions, rythme, fatigue et temps de repos non intégrés.",
+        "Aucune cote ni donnée bookmaker n'entre dans le calcul.",
+        "L'historique utilisé est celui du club et ne doit pas être remplacé par des résultats de sélections nationales."
+      ],
+      "note": "Analyse non produite : échantillon récent vérifié insuffisant pour une ou les deux équipes."
+    },
+    {
+      "match_id": "espn-basketball-401928350",
+      "sport": "basketball",
+      "status": "insufficient_history",
+      "home": {
+        "sample_size": 0,
+        "wins": 0,
+        "losses": 0,
+        "win_rate": null,
+        "last5": {
+          "sample_size": 0,
+          "form": "",
+          "wins": 0,
+          "losses": 0,
+          "win_rate": null,
+          "average_points_for": null,
+          "average_points_against": null
+        },
+        "average_points_for": null,
+        "average_points_against": null,
+        "average_total_points": null,
+        "average_margin": null,
+        "venue_split": {
+          "home": {
+            "sample_size": 0,
+            "average_points_for": null,
+            "average_points_against": null,
+            "win_rate": null
+          },
+          "away": {
+            "sample_size": 0,
+            "average_points_for": null,
+            "average_points_against": null,
+            "win_rate": null
+          }
+        },
+        "total_thresholds": [
+          {
+            "threshold": 160,
+            "over_rate": null,
+            "sample_size": 0
+          },
+          {
+            "threshold": 180,
+            "over_rate": null,
+            "sample_size": 0
+          },
+          {
+            "threshold": 200,
+            "over_rate": null,
+            "sample_size": 0
+          },
+          {
+            "threshold": 220,
+            "over_rate": null,
+            "sample_size": 0
+          },
+          {
+            "threshold": 240,
+            "over_rate": null,
+            "sample_size": 0
+          }
+        ],
+        "recent_results": []
+      },
+      "away": {
+        "sample_size": 0,
+        "wins": 0,
+        "losses": 0,
+        "win_rate": null,
+        "last5": {
+          "sample_size": 0,
+          "form": "",
+          "wins": 0,
+          "losses": 0,
+          "win_rate": null,
+          "average_points_for": null,
+          "average_points_against": null
+        },
+        "average_points_for": null,
+        "average_points_against": null,
+        "average_total_points": null,
+        "average_margin": null,
+        "venue_split": {
+          "home": {
+            "sample_size": 0,
+            "average_points_for": null,
+            "average_points_against": null,
+            "win_rate": null
+          },
+          "away": {
+            "sample_size": 0,
+            "average_points_for": null,
+            "average_points_against": null,
+            "win_rate": null
+          }
+        },
+        "total_thresholds": [
+          {
+            "threshold": 160,
+            "over_rate": null,
+            "sample_size": 0
+          },
+          {
+            "threshold": 180,
+            "over_rate": null,
+            "sample_size": 0
+          },
+          {
+            "threshold": 200,
+            "over_rate": null,
+            "sample_size": 0
+          },
+          {
+            "threshold": 220,
+            "over_rate": null,
+            "sample_size": 0
+          },
+          {
+            "threshold": 240,
+            "over_rate": null,
+            "sample_size": 0
+          }
+        ],
+        "recent_results": []
+      },
+      "date": "2026-12-29T00:00:00.000Z",
+      "competition": "NCAA Men's Basketball",
+      "model": "Expert Coupon Basketball Simulator v1",
+      "generated_at": "2026-12-26T00:03:15.071Z",
+      "sample": {
+        "home": 0,
+        "away": 0,
+        "home_at_home": 0,
+        "away_away": 0
+      },
+      "home_team_id": "2506",
+      "away_team_id": "3242",
+      "projection": null,
+      "confidence": "limitée",
+      "evidence": {
+        "home_recent_matches": 0,
+        "away_recent_matches": 0,
+        "home_confirmed_archive_sample": 0,
+        "away_confirmed_archive_sample": 0,
+        "archive_used": false,
+        "source_urls": [],
+        "source_count": 0,
+        "source_domain_count": 0,
+        "latest_result_date": null,
+        "data_source": "Historique interne des résultats récents ESPN",
+        "historical_window_days": 180
+      },
+      "independence": {
+        "bookmaker_data_used": false,
+        "inputs": [
+          "Résultats terminés ESPN conservés dans la banque interne",
+          "Points marqués et encaissés",
+          "Forme récente",
+          "Séparation domicile/extérieur"
+        ]
+      },
+      "limitations": [
+        "Modèle indicatif non calibré par backtest suffisant.",
+        "Blessures, rotations, compositions, rythme, fatigue et temps de repos non intégrés.",
+        "Aucune cote ni donnée bookmaker n'entre dans le calcul.",
+        "L'historique utilisé est celui du club et ne doit pas être remplacé par des résultats de sélections nationales."
+      ],
+      "note": "Analyse non produite : échantillon récent vérifié insuffisant pour une ou les deux équipes."
+    },
+    {
+      "match_id": "espn-basketball-401920421",
+      "sport": "basketball",
+      "status": "insufficient_history",
+      "home": {
+        "sample_size": 0,
+        "wins": 0,
+        "losses": 0,
+        "win_rate": null,
+        "last5": {
+          "sample_size": 0,
+          "form": "",
+          "wins": 0,
+          "losses": 0,
+          "win_rate": null,
+          "average_points_for": null,
+          "average_points_against": null
+        },
+        "average_points_for": null,
+        "average_points_against": null,
+        "average_total_points": null,
+        "average_margin": null,
+        "venue_split": {
+          "home": {
+            "sample_size": 0,
+            "average_points_for": null,
+            "average_points_against": null,
+            "win_rate": null
+          },
+          "away": {
+            "sample_size": 0,
+            "average_points_for": null,
+            "average_points_against": null,
+            "win_rate": null
+          }
+        },
+        "total_thresholds": [
+          {
+            "threshold": 160,
+            "over_rate": null,
+            "sample_size": 0
+          },
+          {
+            "threshold": 180,
+            "over_rate": null,
+            "sample_size": 0
+          },
+          {
+            "threshold": 200,
+            "over_rate": null,
+            "sample_size": 0
+          },
+          {
+            "threshold": 220,
+            "over_rate": null,
+            "sample_size": 0
+          },
+          {
+            "threshold": 240,
+            "over_rate": null,
+            "sample_size": 0
+          }
+        ],
+        "recent_results": []
+      },
+      "away": {
+        "sample_size": 0,
+        "wins": 0,
+        "losses": 0,
+        "win_rate": null,
+        "last5": {
+          "sample_size": 0,
+          "form": "",
+          "wins": 0,
+          "losses": 0,
+          "win_rate": null,
+          "average_points_for": null,
+          "average_points_against": null
+        },
+        "average_points_for": null,
+        "average_points_against": null,
+        "average_total_points": null,
+        "average_margin": null,
+        "venue_split": {
+          "home": {
+            "sample_size": 0,
+            "average_points_for": null,
+            "average_points_against": null,
+            "win_rate": null
+          },
+          "away": {
+            "sample_size": 0,
+            "average_points_for": null,
+            "average_points_against": null,
+            "win_rate": null
+          }
+        },
+        "total_thresholds": [
+          {
+            "threshold": 160,
+            "over_rate": null,
+            "sample_size": 0
+          },
+          {
+            "threshold": 180,
+            "over_rate": null,
+            "sample_size": 0
+          },
+          {
+            "threshold": 200,
+            "over_rate": null,
+            "sample_size": 0
+          },
+          {
+            "threshold": 220,
+            "over_rate": null,
+            "sample_size": 0
+          },
+          {
+            "threshold": 240,
+            "over_rate": null,
+            "sample_size": 0
+          }
+        ],
+        "recent_results": []
+      },
+      "date": "2026-12-29T00:00:00.000Z",
+      "competition": "NCAA Men's Basketball",
+      "model": "Expert Coupon Basketball Simulator v1",
+      "generated_at": "2026-12-26T00:03:15.071Z",
+      "sample": {
+        "home": 0,
+        "away": 0,
+        "home_at_home": 0,
+        "away_away": 0
+      },
+      "home_team_id": "2272",
+      "away_team_id": "2945",
       "projection": null,
       "confidence": "limitée",
       "evidence": {
