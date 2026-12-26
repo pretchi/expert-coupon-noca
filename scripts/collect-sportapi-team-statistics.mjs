@@ -9,7 +9,7 @@ const cachePath = "data/sportapi-team-statistics.json";
 const matchesPath = "data/matches.json";
 const MAX_TEAM_REQUESTS = 24;
 const MAX_STATS_REQUESTS = 30;
-const HISTORY_PER_TEAM = 3;
+const HISTORY_PER_TEAM = 5;
 const read = async (path, fallback) => {
   try { return JSON.parse(await fs.readFile(path, "utf8")); } catch { return fallback; }
 };
@@ -59,6 +59,7 @@ const teamMap = new Map();
 for (const match of fixtures) {
   const sport = match.sport;
   const sportApiId = (side) => match["sportapi_" + side + "_team_id"] ||
+    match.source_team_ids?.[side] ||
     (String(match.id || "").startsWith("sportapi-" + sport + ":") ? match[side + "_team_id"] : null);
   for (const side of ["home", "away"]) {
     const id = String(sportApiId(side) || "");
