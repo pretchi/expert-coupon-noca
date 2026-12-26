@@ -189,14 +189,14 @@ function statusValues(m){
  for(const k of keys){const v=m?.[k];if(v===undefined||v===null||v==='')continue;if(typeof v==='object'){const nested=first(v.name,v.label,v.short_name,v.code,v.status,v.description);if(nested!==undefined)values.push(String(nested));}else values.push(String(v));}
  return [...new Set(values.map(v=>v.trim()).filter(Boolean))];
 }
-function statusText(m){return statusValues(m).join(' ').toLowerCase().normalize('NFD').replace(/[\\u0300-\\u036f]/g,'').replace(/[ -]+/g,'_');}
+function statusText(m){return statusValues(m).join(' ').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[ -]+/g,'_');}
 function liveFlag(v){return v===true||v===1||v==='1'||(typeof v==='string'&&/^(true|yes|live|in_progress|inprogress)$/i.test(v.trim()));}
 function liveClock(m){const keys=['live_minute','minute','elapsed_minute','elapsed_minutes','elapsed','elapsed_time','played_time','clock_time','match_time','timer','clock','time_remaining'];let key=null,raw=null;for(const k of keys){if(m?.[k]!==undefined&&m[k]!==null&&m[k]!==''){key=k;raw=m[k];break;}}if(raw===null)return '';if(typeof raw==='object'){const v=raw.minute??raw.minutes??raw.elapsed??raw.time??raw.display??raw.value;if(v===undefined||v===null||v==='')return '';return typeof v==='number'?String(v)+'′':text(v);}if(typeof raw==='number'){if(key==='played_time'||key==='clock_time'){const v=Math.max(0,Math.floor(raw));return Math.floor(v/60)+':'+String(v%60).padStart(2,'0');}return String(raw)+'′';}return text(raw).trim();}
 function isLive(m){
  if(['is_live','live','in_progress','is_in_play','inplay'].some(k=>liveFlag(m?.[k])))return true;
  const s=statusText(m);
  if(!s)return false;
- if(/\\b(full_time|finished|finish|ft|ended|complete|completed|after_extra_time|cancelled|canceled|postponed|abandoned|not_started|scheduled|upcoming|ns)\\b/.test(s))return false;
+ if(/\b(full_time|finished|finish|ft|ended|complete|completed|after_extra_time|cancelled|canceled|postponed|abandoned|not_started|scheduled|upcoming|ns)\b/.test(s))return false;
  return /(^|_)(live|in_play|inplay|playing|in_progress|inprogress|started|1h|2h|3h|4h|ht|half_time|halftime|break|extra_time|overtime|penalties|penalty_shootout|q[1-4]|quarter_[1-4]|[1-4]st_quarter|[1-4]nd_quarter|[1-4]rd_quarter|[1-4]th_quarter|period_[1-4]|first_half|second_half|first_quarter|second_quarter|third_quarter|fourth_quarter)(_|$)/.test(s)||
  /(^|_)(1st_half|2nd_half|1st_period|2nd_period|3rd_period|4th_period|intermission|in_play|live_now)(_|$)/.test(s);
 }
@@ -328,7 +328,7 @@ async function openDetails(m){
  }
 }
 let liveAgentMemoryPromise=null;
-function normalizeLiveTeam(value){return String(value||'').normalize('NFD').replace(/[\\u0300-\\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,' ').trim();}
+function normalizeLiveTeam(value){return String(value||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,' ').trim();}
 async function liveAgentContext(match){
  try{
   if(!liveAgentMemoryPromise)liveAgentMemoryPromise=fetch('./data/ollama-agent-memory.json',{headers:{accept:'application/json'},cache:'no-store'}).then(r=>{if(!r.ok)throw Error('Mémoire agents indisponible');return r.json();});
