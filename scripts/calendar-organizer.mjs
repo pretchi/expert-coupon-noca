@@ -33,7 +33,7 @@ function exactSportApiLogo(item, side) {
   if (!teamName) return null;
   const record = (Array.isArray(item.source_records) ? item.source_records : [])
     .find(row => String(row.source || "").toLowerCase() === "sportapi.ai");
-  const id = item["sportapi_" + side + "_team_id"] || record?.[side + "_team_id"] || null;
+  const id = item["sportapi_" + side + "_team_id"] || item[side + "_team_id"] || record?.[side + "_team_id"] || null;
   if (id) {
     const exact = sportApiLogoRegistry[sport + ":" + String(id)];
     if (exact && normalizeTeam(exact.name) === teamName &&
