@@ -795,7 +795,7 @@ function predictionMarkup(m){
  if(m?.sport==='basketball'){
   const sample=basketball?.sample||{},home=basketball?.home||{},away=basketball?.away||{},projection=basketball?.projection;
   if(!projection||!Number.isFinite(Number(projection.home_points))||!Number.isFinite(Number(projection.away_points))) {
-   return '<section class="prediction-panel"><h5>ANALYSE BASKET · EN ATTENTE</h5><div class="prediction-wait">'+esc(sample.home??0)+' résultats récents pour '+esc(m.home)+' · '+esc(sample.away??0)+' pour '+esc(m.away)+'.</div><p class="prediction-note">La projection exploratoire est publiée dès un résultat terminé et vérifié pour chaque équipe; la confiance reste très faible si l'échantillon est réduit.</p></section>';
+   return '<section class="prediction-panel"><h5>ANALYSE BASKET · EN ATTENTE</h5><div class="prediction-wait">'+esc(sample.home??0)+' résultats récents pour '+esc(m.home)+' · '+esc(sample.away??0)+' pour '+esc(m.away)+'.</div><p class="prediction-note">La projection exploratoire est publiée dès un résultat terminé et vérifié pour chaque équipe; la confiance reste très faible si l’échantillon est réduit.</p></section>';
   }
   const n=x=>x===null||x===undefined||x===''?'—':Number.isFinite(Number(x))?Number(x).toFixed(1):'—';
   const pct=x=>x===null||x===undefined||x===''?'—':Number.isFinite(Number(x))?Number(x).toFixed(1)+'%':'—';
