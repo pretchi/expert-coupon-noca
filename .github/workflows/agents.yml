@@ -68,6 +68,7 @@ jobs:
           node --check scripts/build-match-statistics.mjs
           node --check scripts/archive-research-agent.mjs
           node --check scripts/archive-study-agent.mjs
+          node --check scripts/compact-archive-retention.mjs
           node --check scripts/collect-external-sports-data.mjs
           node --check scripts/build-knowledge-base.mjs
           node --check scripts/validate-archive-memory.mjs
@@ -130,6 +131,8 @@ jobs:
         run: node scripts/run-agent-step.mjs "archive" "Archive finished fixtures and expire stale live labels" "scripts/archive.mjs"
       - name: Study verified archives and build reusable historical memory
         run: node scripts/run-agent-step.mjs "archive-research" "Study verified archives and build reusable historical memory" "scripts/archive-research-agent.mjs"
+      - name: Compact old archives while preserving verified results for agent learning
+        run: node scripts/run-agent-step.mjs "archive-retention" "Apply 14-day detailed and 90-day compact archive retention" "scripts/compact-archive-retention.mjs"
       - name: Refresh free external multi-sport historical references
         continue-on-error: true
         run: node scripts/run-agent-step.mjs "external-sports-collection" "Refresh free external multi-sport historical references" "scripts/collect-external-sports-data.mjs"
