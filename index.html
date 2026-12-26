@@ -1029,16 +1029,23 @@ function render(){
  const more=visibleList.length<list.length?'<div class="load-more-wrap"><button type="button" class="primary" data-load-more>Afficher plus de rencontres · '+visibleList.length+' / '+list.length+'</button></div>':'';
  $('matches').innerHTML=(html||empty)+more;
  renderAnalysisShelf(all);
- $('matches').querySelectorAll('[data-detail]').forEach(b=>b.addEventListener('click',e=>{
-  e.stopPropagation();
-  const card=b.closest('[data-compact-match]');
-  toggleMatchDetails(base[+b.dataset.detail]);
- }));
- $('matches').querySelectorAll('[data-compact-match]').forEach(card=>{
-  const open=()=>toggleMatchDetails(base[+card.dataset.compactMatch]);
-  card.addEventListener('click',e=>{if(!e.target.closest('button'))open();});
-  card.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();open();}});
- });
+ $('matches').onclick=e=>{
+  const detailButton=e.target.closest('[data-detail]');
+  const card=e.target.closest('[data-compact-match]');
+  if(!card)return;
+  e.preventDefault();
+  const index=detailButton?Number(detailButton.dataset.detail):Number(card.dataset.compactMatch);
+  const match=Number.isInteger(index)?base[index]:null;
+  if(match)toggleMatchDetails(match).catch(error=>console.error('Ouverture du dossier impossible',error));
+ };
+ $('matches').onkeydown=e=>{
+  if(e.key!=='Enter'&&e.key!==' ')return;
+  const card=e.target.closest('[data-compact-match]');
+  if(!card)return;
+  e.preventDefault();
+  const index=Number(card.dataset.compactMatch),match=Number.isInteger(index)?base[index]:null;
+  if(match)toggleMatchDetails(match).catch(error=>console.error('Ouverture du dossier impossible',error));
+ };
 
 }
 const detailCache=new Map();
@@ -1068,9 +1075,18 @@ async function toggleMatchDetails(m){
  const request=++matchOpenRequest;
  const modal=$('modal');
  modal.classList.remove('inline-details');
+ modal.style.display='';
  if(!modal.open){
   try{modal.showModal();}
-  catch(error){modal.setAttribute('open','');}
+  catch(error){
+   modal.setAttribute('open','');
+   modal.style.display='block';
+   modal.style.position='fixed';
+   modal.style.inset='0';
+   modal.style.zIndex='99999';
+  }
+ }else{
+  modal.style.display='block';
  }
  if(m.sport==='basketball'&&!m.basketball_analysis){
   const basketball=basketballSimulationByMatch.get(String(m.id));
@@ -1697,7 +1713,7 @@ $('calendarDays').addEventListener('click',e=>{const b=e.target.closest('[data-d
 $('filters').addEventListener('click',e=>{const b=e.target.closest('[data-status]');if(b){status=b.dataset.status;visibleMatchLimit=MATCHES_PER_BATCH;document.querySelectorAll('.filter').forEach(x=>x.classList.toggle('active',x===b));render();}});
 $('instantDiagnostic').addEventListener('click',()=>{const match=all.find(item=>String(item.id??(item.home+'-'+item.away+'-'+item.date))===$('modal').dataset.matchId);showInstantDiagnostic(match);});
 $('askLocalAi').addEventListener('click',()=>{const match=all.find(item=>String(item.id??(item.home+'-'+item.away+'-'+item.date))===$('modal').dataset.matchId);requestLocalAi(match);});
-$('refresh').addEventListener('click',load);$('close').addEventListener('click',()=>{const modal=$('modal');matchOpenRequest++;if(modal.open)modal.close();delete modal.dataset.matchId;});/* Chargements effectués au démarrage : aucune reconstruction différée au passage d'une rubrique pendant le défilement. */load();refreshSimulationData();refreshBasketballSimulationData();refreshDataBank();setInterval(()=>{const signature=filtered().map(m=>String(m.id)).join('|');if(signature!==homeWindowSignature)render();},60000);
+$('refresh').addEventListener('click',load);$('close').addEventListener('click',()=>{const modal=$('modal');matchOpenRequest++;if(modal.open)modal.close();else modal.removeAttribute('open');modal.style.display='';modal.style.position='';modal.style.inset='';modal.style.zIndex='';delete modal.dataset.matchId;});/* Chargements effectués au démarrage : aucune reconstruction différée au passage d'une rubrique pendant le défilement. */load();refreshSimulationData();refreshBasketballSimulationData();refreshDataBank();setInterval(()=>{const signature=filtered().map(m=>String(m.id)).join('|');if(signature!==homeWindowSignature)render();},60000);
 })();
 </script><script src="./sportscore-feed.js" defer></script>
 </body></html>
