@@ -1086,20 +1086,24 @@ function creerPrompt(m) {
  const a = Math.floor(m.butsDom), b = Math.floor(m.butsExt);
  const pScore = (100 * pmf(a, m.butsDom) * pmf(b, m.butsExt)).toFixed(0);
 
- return `Tu es analyste football. Réponds en français, en 4 points courts :
-1. Avis probable : l'issue ayant la plus forte probabilité.
-2. Pourquoi : compare les buts attendus.
-3. Risque : la probabilité que cet avis soit faux.
-4. Décision : recopie la décision du modèle.
-Utilise uniquement ces données, sans rien inventer.
+ return `Tu es le cerveau d'analyse d'Expert Coupon. Les calculs sont déjà faits par le moteur statistique : tu les interprètes, compares les signaux et expliques les limites. Réponds en français, en 5 points très courts :
+1. Signal principal : ce que les probabilités indiquent, sans le présenter comme une certitude.
+2. Comparaison : buts attendus et équilibre entre les deux équipes.
+3. Marchés complémentaires : uniquement les tendances chiffrées fournies.
+4. Fiabilité : taille de l'échantillon, fraîcheur et limites des preuves.
+5. Décision : tendance prudente ou aucune sélection si les signaux sont faibles/contradictoires.
+Ne recalcule pas les probabilités. N'invente aucun fait, chiffre, joueur, blessure ou composition. Les probabilités sont des estimations, pas des garanties. Les cotes bookmakers sont interdites comme preuve.
 
-DONNÉES :
+DONNÉES CALCULÉES :
 ${m.dom} - ${m.ext}
-Victoire ${m.dom} ${m.pDom}% | Nul ${m.pNul}% | Victoire ${m.ext} ${m.pExt}%
+1X2 : ${m.dom} ${m.pDom}% | Nul ${m.pNul}% | ${m.ext} ${m.pExt}%
 Buts attendus : ${m.dom} ${m.butsDom} | ${m.ext} ${m.butsExt}
 Score le plus probable : ${a}-${b} (environ ${pScore}%)
+Autres marchés calculés : ${m.marches||'non disponibles'}
 Échantillon : ${m.nDom} matchs (${m.dom}), ${m.nExt} (${m.ext}). Confiance : ${m.confiance}.
-Décision : ${m.decision}`;
+Provenance : ${m.provenance||'non précisée'}.
+Limites connues : ${m.limites||'non précisées'}.
+Décision du calculateur : ${m.decision}`;
 }
 function buildFootballStatisticalBrief(match,simulation){
  const source=match?.statistics||{},home=source.home||{},away=source.away||{};
@@ -1166,14 +1170,17 @@ async function requestLocalAi(match){
    return (x.date||'date inconnue')+' vs '+(x.opponent||'adversaire inconnu')+' : '+score+' ('+(x.result||'?')+')';
   }).join(' ; '):'non disponibles';
   prompt='Tu es analyste indépendant de basketball. Réponds en français, brièvement et uniquement à partir des données ci-dessous.\n'+
-   '1. Forme récente comparée.\n2. Écart domicile/extérieur et points pour/contre.\n3. Lecture prudente de la projection statistique.\n4. Limites et décision : indique clairement si les données ne permettent pas de conclure.\n'+
-   'N’invente aucune statistique, blessure, composition, probabilité ou cote. La projection est indicative, pas une certitude.\n\n'+
-   'RENCONTRE : '+match.home+' — '+match.away+' ('+(match.competition||'compétition non précisée')+')\n'+
-   'ÉCHANTILLON : '+n+' matchs '+match.home+' ; '+m+' matchs '+match.away+'.\n'+
-   match.home+' : '+home.wins+' victoires, '+home.losses+' défaites ; moyenne '+home.average_points_for+' points marqués et '+home.average_points_against+' encaissés ; forme récente '+(home.last5?.form||'non disponible')+'.\n'+
-   match.away+' : '+away.wins+' victoires, '+away.losses+' défaites ; moyenne '+away.average_points_for+' points marqués et '+away.average_points_against+' encaissés ; forme récente '+(away.last5?.form||'non disponible')+'.\n'+
-   'Projection existante : '+match.home+' '+Number(projection.home_points).toFixed(1)+' — '+match.away+' '+Number(projection.away_points).toFixed(1)+' ; total '+(Number.isFinite(Number(projection.total_points))?Number(projection.total_points).toFixed(1):'non disponible')+' ; tendance '+(projection.lean||'non précisée')+'.\n'+
-   'Derniers résultats domicile : '+recent(home)+'\nDerniers résultats extérieur : '+recent(away);
+   'Tu es le cerveau d’analyse basketball d’Expert Coupon : le calculateur fournit les chiffres, tu les interprètes sans les inventer. Réponds en 5 points courts : forme comparée ; avantage domicile/extérieur ; lecture des points marqués/encaissés et de la projection ; cohérence des tendances de total ; limites et décision prudente.\\n'+
+   'Ne recalcule pas les statistiques. Ne transforme pas un échantillon de 5 ou 10 matchs en certitude. N’invente aucune blessure, composition, probabilité ou cote. Si les signaux se contredisent, explique-le et ne force pas de sélection.\\n\\n'+
+   'RENCONTRE : '+match.home+' — '+match.away+' ('+(match.competition||'compétition non précisée')+')\\n'+
+   'ÉCHANTILLON : '+n+' matchs '+match.home+' ; '+m+' matchs '+match.away+'.\\n'+
+   match.home+' : '+home.wins+' victoires, '+home.losses+' défaites ; moyenne '+home.average_points_for+' marqués / '+home.average_points_against+' encaissés ; forme récente '+(home.last5?.form||'non disponible')+'.\\n'+
+   match.away+' : '+away.wins+' victoires, '+away.losses+' défaites ; moyenne '+away.average_points_for+' marqués / '+away.average_points_against+' encaissés ; forme récente '+(away.last5?.form||'non disponible')+'.\\n'+
+   'Domicile '+match.home+' : '+(home.venue_split?.home?.sample_size??'n/d')+' matchs, '+(home.venue_split?.home?.average_points_for??'n/d')+' marqués / '+(home.venue_split?.home?.average_points_against??'n/d')+' encaissés.\\n'+
+   'Extérieur '+match.away+' : '+(away.venue_split?.away?.sample_size??'n/d')+' matchs, '+(away.venue_split?.away?.average_points_for??'n/d')+' marqués / '+(away.venue_split?.away?.average_points_against??'n/d')+' encaissés.\\n'+
+   'Seuils de total historiques '+match.home+' : '+(home.total_thresholds||[]).slice(0,4).map(x=>x.line+' points dépassés '+x.over_count+'/'+x.sample_size).join(' ; ')+' ; '+match.away+' : '+(away.total_thresholds||[]).slice(0,4).map(x=>x.line+' points dépassés '+x.over_count+'/'+x.sample_size).join(' ; ')+'.\\n'+
+   'Projection calculée : '+match.home+' '+Number(projection.home_points).toFixed(1)+' — '+match.away+' '+Number(projection.away_points).toFixed(1)+' ; total '+(Number.isFinite(Number(projection.total_points))?Number(projection.total_points).toFixed(1):'non disponible')+' ; tendance '+(projection.lean||'non précisée')+'.\\n'+
+   'Derniers résultats domicile : '+recent(home)+'\\nDerniers résultats extérieur : '+recent(away);
  }else if(match.sport==='football'){
   const simulation=simulationByMatch.get(String(match.id));
   if(!simulation){
@@ -1198,7 +1205,14 @@ async function requestLocalAi(match){
    pExt:Number(outcomes.find(x=>x.selection==='2').probability_percent).toFixed(1),
    butsDom:Number(simulation.expected_goals.home),butsExt:Number(simulation.expected_goals.away),
    nDom:Number(simulation.evidence?.home_recent_matches)||0,nExt:Number(simulation.evidence?.away_recent_matches)||0,
-   confiance:confidence,decision
+   confiance:confidence,decision,
+    marches:[
+     ...(simulation.markets?.total_goals_over||[]).slice(0,4).map(item=>'Total '+item.line+': + '+item.over_percent+'% / - '+item.under_percent+'%'),
+     simulation.markets?.both_teams_to_score?('Deux équipes marquent: oui '+simulation.markets.both_teams_to_score.yes_percent+'% / non '+simulation.markets.both_teams_to_score.no_percent+'%'):null,
+     ...(simulation.markets?.double_chance||[]).map(item=>item.selection+' '+item.probability_percent+'%')
+    ].filter(Boolean).join(' ; '),
+    provenance:(simulation.evidence?.home_recent_matches||0)+' matchs récents domicile et '+(simulation.evidence?.away_recent_matches||0)+' extérieur ; '+(simulation.evidence?.source_count||0)+' sources déclarées / '+(simulation.evidence?.source_domain_count||0)+' domaines ; dernier résultat '+(simulation.evidence?.latest_result_date||'date inconnue'),
+    limites:(simulation.limitations||[]).slice(0,3).join(' ; ')||'aucune limite détaillée fournie'
   });
   prompt+=buildFootballStatisticalBrief(match,simulation);
  }else{
