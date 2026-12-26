@@ -206,25 +206,9 @@ jobs:
           for attempt in 1 2 3 4 5 6 7 8 9 10; do
             git fetch origin main
             if ! git rebase origin/main; then
-              conflicts="$(git diff --name-only --diff-filter=U)"
-              if [ -z "$conflicts" ]; then
-                git rebase --abort
-                exit 1
-              fi
-              while IFS= read -r file; do
-                case "$file" in
-                  data/matches.json|data/agent-board.json|data/agent-reports.json|data/calendar.json|data/source-registry.json|data/source-observations.json|data/external-sports-knowledge.json|data/api-football-audit.json|data/espn-event-statistics-audit.json|data/espn-event-statistics.json|data/match-knowledge.json|data/archive/index.json|data/archive/*)
-                    git checkout --theirs -- "$file"
-                    git add "$file"
-                    ;;
-                  *)
-                    echo "Unexpected rebase conflict: $file"
-                    git rebase --abort
-                    exit 1
-                    ;;
-                esac
-              done <<< "$conflicts"
-              GIT_EDITOR=true git rebase --continue
+              echo "::error::Rebase conflict: refusing to overwrite newer published sports data. Abort and rerun from the latest main."
+              git rebase --abort || true
+              exit 1
             fi
             if git push origin HEAD:main; then
               echo "Daily agent reports committed and pushed."
