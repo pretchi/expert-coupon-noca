@@ -5,7 +5,7 @@ import { buildLearningMemory } from "../scripts/build-learning-memory.mjs";
 const row=(id,correct=true,confidence=0.7)=>({
  match_id:id,sport:"football",model:"test-model",correct,
  probabilities:{"1":confidence,X:(1-confidence)/2,"2":(1-confidence)/2},
- outcome:{selection:correct?"1":"2"},brier_score_1x2:0.2,log_loss:0.4
+ outcome:{home_score:correct?1:0,away_score:correct?0:1,selection:correct?"1":"2"},kickoff:"2026-01-02T00:00:00.000Z",forecast_generated_at:"2026-01-01T00:00:00.000Z",evaluated_at:"2026-01-03T00:00:00.000Z",result_source_url:"https://example.com/result",brier_score_1x2:0.2,log_loss:0.4
 });
 
 test("does not produce lessons from a small verified sample",()=>{
