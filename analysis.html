@@ -129,9 +129,9 @@ const sampleLabel=p=>{const e=p.evidence||{};if(p.sample)return (p.sample.home??
 let reportSectionIndex=0;const initials=v=>String(v||'EC').trim().split(/\\s+/).slice(0,2).map(x=>x[0]).join('').toUpperCase()||'EC';const marketSection=(title,body)=>body?'<section class="detail" id="report-section-'+(++reportSectionIndex)+'"><h3><span class="section-index">'+String(reportSectionIndex).padStart(2,'0')+'</span>'+esc(title)+'</h3>'+body+'</section>':'';
 async function load(){
  try{
-  const [mr,sr,br,lr]=await Promise.all([fetch('./data/matches.json',{cache:'no-store'}),fetch('./data/simulation-lab.json',{cache:'no-store'}),fetch('./data/basketball-simulation-lab.json',{cache:'no-store'}),fetch('./data/prediction-ledger.json',{cache:'no-store'})]);
-  if(!mr.ok||!sr.ok)throw Error('Fichiers de données principales indisponibles');
-  const md=await mr.json(),sd=await sr.json(),bd=br.ok?await br.json():{},ld=lr.ok?await lr.json():{},matches=Array.isArray(md)?md:(md.matches||[]);
+  const [cr,sr,br,lr]=await Promise.all([fetch('./data/calendar.json',{cache:'no-store'}),fetch('./data/simulation-lab.json',{cache:'no-store'}),fetch('./data/basketball-simulation-lab.json',{cache:'no-store'}),fetch('./data/prediction-ledger.json',{cache:'no-store'})]);
+  if(!cr.ok||!sr.ok)throw Error('Calendrier ou fichiers de simulation indisponibles');
+  const md=await cr.json(),sd=await sr.json(),bd=br.ok?await br.json():{},ld=lr.ok?await lr.json():{},matches=Array.isArray(md.matches)?md.matches:Array.isArray(md.days)?md.days.flatMap(day=>Array.isArray(day.matches)?day.matches:[]):[];
   const byId=new Map(matches.map(m=>[String(m.id),m])),predictions=Array.isArray(sd.predictions)?sd.predictions:[],basketballPredictions=Array.isArray(bd.predictions)?bd.predictions:[];
   const hasPublishedPrediction=p=>{
    // Le contenu analytique publié fait foi : certains anciens rapports valides n'ont pas de champ status.
@@ -255,8 +255,7 @@ async function load(){
    else if(rankRow(row)>rankRow(clusters[index].row))clusters[index]={row};
   }
   const list=clusters.map(group=>group.row).sort((a,b)=>Date.parse(a.m.date)-Date.parse(b.m.date));
-  const eventCollection=md.event_statistics_collection||{};
-  $('state').textContent=list.length+' analyse(s) répertoriée(s) · simulation publiée : '+date(sd.generated_at)+' · '+Number(eventCollection.succeeded||0)+' résumés statistiques reçus · '+Number(eventCollection.attached_result_rows||0)+' résultats historiques enrichis';
+  $('state').textContent=list.length+' analyse(s) répertoriée(s) · calendrier : '+date(md.generated_at)+' · simulations publiées : '+date(sd.generated_at);
   if(!list.length){$('content').innerHTML='<div class="empty"><b>Aucune analyse validée pour le moment</b><p class="muted">Les rencontres sans calcul disponible restent dans leurs rubriques respectives, pas ici.</p></div>';return;}
   const groups=new Map();for(const row of list){const k=new Intl.DateTimeFormat('en-CA',{timeZone:'Africa/Algiers',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date(row.m.date));if(!groups.has(k))groups.set(k,[]);groups.get(k).push(row);}
   $('content').innerHTML=[...groups.entries()].map(([day,items])=>'<section class="day"><h2>'+esc(date(day+'T12:00:00Z').split(' à ')[0])+' · '+items.length+' analyse(s)</h2><div class="grid">'+items.map(({m,p,kind})=>{
