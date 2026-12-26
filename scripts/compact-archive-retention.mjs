@@ -79,7 +79,9 @@ for (const item of (index.years || [])) {
   if (!Array.isArray(data.matches)) continue;
   let changed = false;
   const matches = data.matches.map(match => {
-    if (match.archive_status !== "finished" && match.status !== "finished" && match.match_is_finished !== true) {
+    const confirmedFinished = match.archive_status === "finished" || match.status === "finished" || match.match_is_finished === true;
+    const safelyArchivedUnconfirmed = match.archive_status === "past_result_unconfirmed";
+    if (!confirmedFinished && !safelyArchivedUnconfirmed) {
       retention.unchanged_live_or_unconfirmed++;
       return match;
     }
