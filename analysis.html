@@ -264,16 +264,26 @@ async function load(){
   };
   const confidenceValue=v=>{const s=String(v||'').toLowerCase();return /high|élevée|elevee/.test(s)?3:/moderate|modérée|moderee/.test(s)?2:/limited|limitée|limitee/.test(s)?1:0;};
   const bestGemPick=row=>{
-   const p=row.p||{},out=[],add=(label,value)=>{const n=Number(value);if(Number.isFinite(n)&&n>=70&&n<=95)out.push({label,probability:n});};
+   const p=row.p||{},mk=p.markets||{},out=[],add=(label,value)=>{const n=Number(value);if(Number.isFinite(n)&&n>=70&&n<=95)out.push({label,probability:n});};
+   const addRows=(items,labeler)=>{for(const x of Array.isArray(items)?items:[])add(labeler(x),x.probability_percent??x.probability);};
    if(row.kind==='basketball'){
-    const r=p.markets?.result||{};
+    const r=mk.result||{};
     add(row.m.home+' gagne',r.home_win_percent);add(row.m.away+' gagne',r.away_win_percent);
-    for(const x of p.markets?.totals||[])if(Number(x.line)>=210&&Number(x.line)<=250){add('Plus de '+x.line+' points',x.over_percent);add('Moins de '+x.line+' points',x.under_percent);}
-    for(const x of p.markets?.spreads||[]){add(row.m.home+' couvre '+x.home_handicap,x.home_cover_percent);add(row.m.away+' couvre le handicap',x.away_cover_percent);}
+    for(const x of mk.totals||[])if(Number(x.line)>=210&&Number(x.line)<=250){add('Plus de '+x.line+' points',x.over_percent);add('Moins de '+x.line+' points',x.under_percent);}
+    for(const x of mk.spreads||[]){add(row.m.home+' couvre '+x.home_handicap,x.home_cover_percent);add(row.m.away+' couvre le handicap',x.away_cover_percent);}
+    for(const side of ['home','away'])for(const x of mk.team_totals?.[side]||[])add((side==='home'?row.m.home:row.m.away)+' · total points '+x.line,x.over_percent);
    }else{
-    for(const x of p.markets?.result_1x2||[])add(x.selection==='1'?row.m.home:x.selection==='2'?row.m.away:'Match nul',x.probability_percent);
-    const b=p.markets?.both_teams_to_score||{};add('Les deux équipes marquent : oui',b.yes_percent);add('Les deux équipes marquent : non',b.no_percent);
-    for(const x of p.markets?.total_goals_over||[])if(Number(x.line)>=1.5&&Number(x.line)<=3.5){add('Plus de '+x.line+' buts',x.over_percent);add('Moins de '+x.line+' buts',x.under_percent);}
+    for(const x of mk.result_1x2||[])add(x.selection==='1'?row.m.home:x.selection==='2'?row.m.away:'Match nul',x.probability_percent);
+    addRows(mk.double_chance,x=>'Double chance '+x.selection);
+    addRows(mk.draw_no_bet,x=>'Remboursé si nul · '+(x.selection==='home'?row.m.home:row.m.away));
+    const b=mk.both_teams_to_score||{};add('Les deux équipes marquent : oui',b.yes_percent);add('Les deux équipes marquent : non',b.no_percent);
+    for(const x of mk.total_goals_over||[])if(Number(x.line)>=1.5&&Number(x.line)<=3.5){add('Plus de '+x.line+' buts',x.over_percent);add('Moins de '+x.line+' buts',x.under_percent);}
+    for(const side of ['home','away'])for(const x of mk.team_total_goals?.[side]||[])add((side==='home'?row.m.home:row.m.away)+' · '+x.line+' buts',x.over_percent);
+    addRows(mk.clean_sheet,x=>'Clean sheet · '+(x.selection==='home'?row.m.home:row.m.away));
+    addRows(mk.win_to_nil,x=>'Victoire sans encaisser · '+(x.selection==='home'?row.m.home:row.m.away));
+    addRows(mk.total_goals_bands,x=>'Buts au total · '+x.range);
+    addRows(mk.winning_margin,x=>'Marge de victoire · '+x.margin);
+    addRows(mk.result_and_btts,x=>'Résultat + les deux équipes marquent · '+x.selection);
    }
    return out.sort((a,b)=>b.probability-a.probability)[0]||null;
   };
