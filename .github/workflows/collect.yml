@@ -111,6 +111,8 @@ jobs:
         run: node scripts/update-source-registry.mjs
       - name: Organize matches by Algerian local day and kickoff time
         run: node scripts/calendar-organizer.mjs
+      - name: Build public match detail shards for calendar analysis
+        run: node scripts/build-public-match-details.mjs
       - name: Validate organized calendar
         run: node -e "const c=require('./data/calendar.json'); if(!Array.isArray(c.days)||c.scheduled_matches+c.unscheduled_count!==c.total_matches) process.exit(1); console.log(c.scheduled_matches,'fixtures organized across',c.days.length,'days')"
       - name: Compact active fixture data for faster downloads
@@ -156,6 +158,7 @@ jobs:
             if [ -f "$file" ]; then git add -f "$file"; fi
           done
           if [ -d data/archive ]; then git add -f data/archive/; fi
+          if [ -d data/match-details ]; then git add -f data/match-details/; fi
           if git diff --cached --quiet; then
             echo "Calendar unchanged."
             exit 0
@@ -173,7 +176,7 @@ jobs:
               fi
               while IFS= read -r file; do
                 case "$file" in
-                  data/matches.json|data/calendar.json|data/match-knowledge.json|data/external-sports-knowledge.json|data/openligadb-data.json|data/openligadb-status.json|data/thesportsdb-status.json|data/espn-status.json|data/tavily-discovery-status.json|data/balldontlie-data.json|data/balldontlie-status.json|data/football-data-org-status.json|data/sportapi-status.json|data/api-quota-status.json|data/sporting-events-cache.json|data/sporting-events-status.json|data/openfootball-cache.json|data/openfootball-status.json|data/football-statistical-priors.json|data/forecast-zone-status.json|data/sportsevents24-cache.json|data/sportsevents24-status.json|data/source-observations.json|data/source-registry.json|data/archive/*)
+                  data/matches.json|data/calendar.json|data/match-knowledge.json|data/external-sports-knowledge.json|data/openligadb-data.json|data/openligadb-status.json|data/thesportsdb-status.json|data/espn-status.json|data/tavily-discovery-status.json|data/balldontlie-data.json|data/balldontlie-status.json|data/football-data-org-status.json|data/sportapi-status.json|data/api-quota-status.json|data/sporting-events-cache.json|data/sporting-events-status.json|data/openfootball-cache.json|data/openfootball-status.json|data/football-statistical-priors.json|data/forecast-zone-status.json|data/sportsevents24-cache.json|data/sportsevents24-status.json|data/source-observations.json|data/source-registry.json|data/archive/*|data/match-details/*)
                     git checkout --theirs -- "$file"
                     git add "$file"
                     ;;
