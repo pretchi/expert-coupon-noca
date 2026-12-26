@@ -22,8 +22,9 @@ for (const original of active) {
     continue;
   }
   const match = original;
-  const explicitlyFinished = String(match.status || "").toLowerCase() === "finished";
-  const explicitlyStarted = String(match.status || "").toLowerCase() === "live";
+  const sourceStatus = String(match.status || "").toLowerCase().replace(/[.\s-]+/g, "_");
+  const explicitlyFinished = /^(finished|final|full_time|ft|completed|ended)$/.test(sourceStatus);
+  const explicitlyStarted = /^(live|in_progress|inprogress|in_play|playing|1h|2h|1st_half|first_half|2nd_half|second_half|ht|half_time|halftime|extra_time|overtime|penalties|q[1-4]|quarter_[1-4]|period_[1-4]|1st_quarter|2nd_quarter|3rd_quarter|4th_quarter)$/.test(sourceStatus);
   // A source-confirmed live match leaves the active calendar immediately.
   // A past kickoff alone is not enough to claim that a match has started.
   const safelyPast = Number.isFinite(kickoff) && kickoff < cutoff && !explicitlyStarted;
