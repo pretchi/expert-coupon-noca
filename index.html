@@ -888,7 +888,7 @@ function matchPredictionPreview(m){
   const pct=x=>Number.isFinite(Number(x))?Number(x).toFixed(0)+'%':'—';
   return '<div class="match-prediction-preview"><div><small>PRONOSTIC · '+label+'</small><strong>'+pct(lean.probability)+'</strong></div><div><small>BUTS ATTENDUS</small><strong>'+n(g.total)+'</strong></div><div><small>+2,5 BUTS</small><strong>'+pct(v.over_2_5)+'</strong></div><div><small>BTTS</small><strong>'+pct(v.both_teams_score)+'</strong></div></div>';
  }function analysisQuickVerdictMarkup(m){
- const sim=simulationByMatch.get(String(m.id));
+ const sim=findFootballSimulation(m);
  const p=m.prediction||{};
  const basket=m.basketball_analysis||{};
  let main='Pronostic non établi';
@@ -956,7 +956,7 @@ function renderAnalysisShelf(base){
  }
  const now=Date.now();
  const hasSimulation=m=>{
-  const sim=simulationByMatch.get(String(m.id));
+  const sim=findFootballSimulation(m);
   if(!sim)return false;
   const outcomes=(sim.markets?.result_1x2||[]).filter(x=>['1','X','2'].includes(String(x.selection))&&x.probability_percent!==null&&x.probability_percent!==undefined&&x.probability_percent!==''&&Number.isFinite(Number(x.probability_percent)));
   const goals=sim.expected_goals||{};
@@ -979,7 +979,7 @@ function renderAnalysisShelf(base){
  const groups=new Map();
  for(const match of visibleAnalyzed){const key=dayKey(match.date);if(!groups.has(key))groups.set(key,[]);groups.get(key).push(match);}
  const card=m=>{
-  const sim=simulationByMatch.get(String(m.id)),p=m.prediction||{},basket=m.basketball_analysis||{};
+  const sim=findFootballSimulation(m),p=m.prediction||{},basket=m.basketball_analysis||{};
   let signal='Analyse disponible',confidence='limitée',sample='Échantillon non communiqué';
   if(sim){
    const choices=(sim.markets?.result_1x2||[]).filter(x=>['1','X','2'].includes(String(x.selection))&&Number.isFinite(Number(x.probability_percent))).sort((a,b)=>Number(b.probability_percent)-Number(a.probability_percent));
@@ -1129,7 +1129,7 @@ async function toggleMatchDetails(m){
 function showInstantDiagnostic(match){
  const output=$('instantResult');
  if(!match)return;
- const sim=simulationByMatch.get(String(match.id));
+ const sim=findFootballSimulation(match);
  if(match.sport==='basketball'){
   const b=match.basketball_analysis||{},p=b.projection||{};
   if(b.status!=='available'||!Number.isFinite(Number(p.home_points))||!Number.isFinite(Number(p.away_points))){
@@ -1278,7 +1278,7 @@ async function requestLocalAi(match){
    'Projection calculée : '+match.home+' '+Number(projection.home_points).toFixed(1)+' — '+match.away+' '+Number(projection.away_points).toFixed(1)+' ; total '+(Number.isFinite(Number(projection.total_points))?Number(projection.total_points).toFixed(1):'non disponible')+' ; tendance '+(projection.lean||'non précisée')+'.\n'+
    'Derniers résultats domicile : '+recent(home)+'\nDerniers résultats extérieur : '+recent(away);
  }else if(match.sport==='football'){
-  const simulation=simulationByMatch.get(String(match.id));
+  const simulation=findFootballSimulation(match);
   if(!simulation){
    state.textContent='Analyse IA non lancée.';
    output.textContent='Aucune simulation football calculée pour cette rencontre. Le moteur IA interprète uniquement les chiffres vérifiés déjà disponibles.';
@@ -1407,7 +1407,7 @@ function detail(m){
   markets.find(x=>x[0].startsWith('Corners'))[1]=(m.statistics?.home?.corners_per_match!==undefined&&m.statistics?.away?.corners_per_match!==undefined)?'Statistiques disponibles — à recouper':'En attente de statistiques vérifiées';
  }
  $('marketChoice').innerHTML='<div class="market featured"><span class="market-kicker">MARCHÉ À PRIVILÉGIER POUR L’ANALYSE</span><strong>'+esc(preferred[0])+'</strong><small>'+esc(preferred[1])+'</small><p class="hint" style="margin:7px 0 0">'+esc(preferred[2])+'</p><p style="margin:9px 0 0;color:var(--amber);font-size:12px"><strong>'+(evidenceReady?'À confirmer avec les statistiques disponibles.':'Aucune statistique de forme dans cette fiche : ne pas transformer ce marché en pari conseillé.')+'</strong></p></div>';
- const independent=simulationByMatch.get(String(m.id));
+ const independent=findFootballSimulation(m);
  let simulationMarketsHtml='';
  if(independent){
   const names={1:'Victoire domicile',X:'Match nul',2:'Victoire extérieure'};
