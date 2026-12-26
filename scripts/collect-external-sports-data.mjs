@@ -45,6 +45,84 @@ const safeFetch = async (url, options = {}) => {
 };
 const norm = value => String(value || "").normalize("NFKD").replace(/\p{M}/gu, "").toLowerCase().replace(/[^a-z0-9]+/g, " ").trim();
 
+
+/**
+ * OpenFootball World: Algerian Ligue 1 2025/26 historical results.
+ * Historical reference only; never create current fixtures from this feed.
+ * The dataset is CC0 and cites RSSSF as its underlying season source.
+ */
+const algeriaWorldStatusPath = "data/openfootball-world-algeria-status.json";
+const algeriaWorldUrl = "https://raw.githubusercontent.com/openfootball/world/master/africa/algeria/2025-26_dz1.txt";
+let algeriaWorldStatus = {};
+try { algeriaWorldStatus = JSON.parse(await fs.readFile(algeriaWorldStatusPath, "utf8")); } catch {}
+if (algeriaWorldStatus.last_attempt_date !== now.slice(0, 10)) {
+  try {
+    const response = await safeFetch(algeriaWorldUrl, { headers: { accept: "text/plain" } });
+    const body = await response.text();
+    const rows = [];
+    let currentYear = 2025;
+    let currentMonth = 0;
+    const months = new Map(["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"].map((m, i) => [m, i]));
+    let currentDate = null;
+    for (const line of body.split(/\r?\n/)) {
+      const dateMatch = line.match(/^\s*(?:Mon|Tue|Wed|Thu|Fri|Sat|Sun)\s+([A-Z][a-z]{2})\s+(\d{1,2})(?:\s+(\d{4}))?\s*$/);
+      if (dateMatch) {
+        const month = months.get(dateMatch[1]);
+        if (dateMatch[3]) currentYear = Number(dateMatch[3]);
+        else if (month < currentMonth - 5) currentYear++;
+        currentMonth = month;
+        const stamp = new Date(Date.UTC(currentYear, month, Number(dateMatch[2])));
+        currentDate = Number.isFinite(stamp.getTime()) ? stamp.toISOString().slice(0, 10) : null;
+        continue;
+      }
+      const match = line.match(/^\s*(.+?)\s+v\s+(.+?)\s+(\d{1,2})\s*-\s*(\d{1,2})\s*$/);
+      if (!match || !currentDate) continue;
+      const home = match[1].trim(), away = match[2].trim();
+      if (!home || !away || home.length > 90 || away.length > 90) continue;
+      rows.push({
+        sport: "football", level: "club", country: "Algeria",
+        competition: "Algerian Ligue Professionnelle 1",
+        date: currentDate, home, away,
+        home_score: Number(match[3]), away_score: Number(match[4]),
+        source: "OpenFootball World", source_url: algeriaWorldUrl,
+        source_record_url: "https://www.rsssf.org/tablesa/alg2026.html",
+        license: "CC0-1.0", retrieved_at: now,
+        result: Number(match[3]) > Number(match[4]) ? "home_win"
+          : Number(match[3]) < Number(match[4]) ? "away_win" : "draw"
+      });
+    }
+    const unique = [...new Map(rows.map(row =>
+      [row.date + "|" + norm(row.home) + "|" + norm(row.away), row])).values()];
+    if (unique.length < 100) throw new Error("OpenFootball World Algeria dataset failed minimum coverage validation: " + unique.length + " rows");
+    out.team_results.push(...unique);
+    out.sources["openfootball-world-algeria"] = {
+      status: "collected", rows: unique.length, url: algeriaWorldUrl,
+      upstream_reference: "https://www.rsssf.org/tablesa/alg2026.html",
+      license: "CC0-1.0", scope: "Algerian Ligue 1 2025/26 historical results only",
+      current_fixtures: false, retrieved_at: now
+    };
+    algeriaWorldStatus = {
+      provider: "OpenFootball World", state: "completed",
+      last_attempt_date: now.slice(0, 10), retrieved_at: now,
+      rows: unique.length, errors: []
+    };
+  } catch (error) {
+    algeriaWorldStatus = {
+      provider: "OpenFootball World", state: "error_no_retry_today",
+      last_attempt_date: now.slice(0, 10), retrieved_at: now,
+      error: String(error).slice(0, 240)
+    };
+    out.errors.push({ source: "OpenFootball World / Algeria", error: String(error) });
+  }
+  await fs.writeFile(algeriaWorldStatusPath, JSON.stringify(algeriaWorldStatus, null, 2) + "\n");
+} else if (algeriaWorldStatus.state === "completed") {
+  // Reuse the already committed historical snapshot without another network request.
+  try {
+    const existingRows = JSON.parse(await fs.readFile("data/external-sports-knowledge.json", "utf8")).team_results || [];
+    out.team_results.push(...existingRows.filter(row => row.source === "OpenFootball World"));
+  } catch {}
+}
+
 // EloCross: international national-team results and Elo ratings. Only ingest the openly licensed CSV results.
 const eloSports = [
   ["football", "soccer", "CC0-1.0"],
