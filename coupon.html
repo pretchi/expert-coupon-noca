@@ -100,10 +100,9 @@ function optionsFor(row){
  for(const x of markets.double_chance||[])add('Double chance',x.selection,x.probability_percent,'Probabilité publiée dans l’analyse.');
  for(const x of markets.total_goals_over||[]){add('Total buts', 'Plus de '+x.line,x.over_percent,'Estimation publiée dans l’analyse.');add('Total buts','Moins de '+x.line,x.under_percent,'Estimation publiée dans l’analyse.');}
  if(markets.both_teams_to_score){add('Les deux équipes marquent','Oui',markets.both_teams_to_score.yes_percent);add('Les deux équipes marquent','Non',markets.both_teams_to_score.no_percent);}
- if(row.kind==='basketball'){
-  const h=p.home||{},a=p.away||{},ht=h.total_thresholds||[],at=a.total_thresholds||[];
-  for(const x of ht){const line=x.threshold??x.line,y=at.find(z=>Number(z.threshold??z.line)===Number(line));if(!y)continue;const r1=rate(x.over_rate),r2=rate(y.over_rate);if(r1===null||r2===null)continue;const avg=(r1+r2)/2;if(avg>=.65)add('Total points','Plus de '+line,avg*100,'Fréquence historique moyenne publiée pour les deux équipes.');if(avg<=.35)add('Total points','Moins de '+line,(1-avg)*100,'Fréquence historique moyenne publiée pour les deux équipes.');}
- }
+ // Les fréquences de points propres à chaque équipe ne constituent pas
+ // une probabilité de total combiné du match. Aucun pari basketball
+ // n'est proposé tant qu'Analyses ne publie pas ce marché explicitement.
  return out.sort((a,b)=>b.probability-a.probability);
 }
 function analysisRows(md,sd,bd){
