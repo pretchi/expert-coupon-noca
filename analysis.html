@@ -241,7 +241,8 @@ async function load(){
   // Déduplication multi-source : identifiants d'événement communs, puis sport + équipes + compétition + horaire.
   // La compétition évite de fusionner deux affiches distinctes entre les mêmes clubs.
   const clusters=[];
-  const candidates=[...rows.values()].filter(({m})=>Number.isFinite(Date.parse(m.date))&&Date.parse(m.date)>=Date.now()).sort((a,b)=>Date.parse(a.m.date)-Date.parse(b.m.date));
+  const analysisNow=Date.now(),analysisWindowEnd=analysisNow+48*60*60*1000;
+  const candidates=[...rows.values()].filter(({m})=>{const kickoff=Date.parse(m.date);return Number.isFinite(kickoff)&&kickoff>=analysisNow&&kickoff<=analysisWindowEnd;}).sort((a,b)=>Date.parse(a.m.date)-Date.parse(b.m.date));
   for(const row of candidates){
    const sport=normalizeSport(row.m.sport||row.kind),kickoff=Date.parse(row.m.date);
    const index=clusters.findIndex(existing=>{
@@ -256,7 +257,7 @@ async function load(){
   }
   const list=clusters.map(group=>group.row).sort((a,b)=>Date.parse(a.m.date)-Date.parse(b.m.date));
   $('state').textContent=list.length+' analyse(s) répertoriée(s) · calendrier : '+date(md.generated_at)+' · simulations publiées : '+date(sd.generated_at);
-  if(!list.length){$('content').innerHTML='<div class="empty"><b>Aucune analyse validée pour le moment</b><p class="muted">Les rencontres sans calcul disponible restent dans leurs rubriques respectives, pas ici.</p></div>';return;}
+  if(!list.length){$('content').innerHTML='<div class="empty"><b>Aucune analyse validée dans les prochaines 48 heures</b><p class="muted">Seules les rencontres des prochaines 48 heures sont affichées ici. Les autres restent dans leurs rubriques respectives.</p></div>';return;}
   const groups=new Map();for(const row of list){const k=new Intl.DateTimeFormat('en-CA',{timeZone:'Africa/Algiers',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date(row.m.date));if(!groups.has(k))groups.set(k,[]);groups.get(k).push(row);}
   $('content').innerHTML=[...groups.entries()].map(([day,items])=>'<section class="day"><h2>'+esc(date(day+'T12:00:00Z').split(' à ')[0])+' · '+items.length+' analyse(s)</h2><div class="grid">'+items.map(({m,p,kind})=>{
    const best=(p.markets?.result_1x2||[]).slice().sort((a,b)=>Number(b.probability_percent)-Number(a.probability_percent))[0];
