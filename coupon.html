@@ -87,102 +87,80 @@ footer{padding:12px 2px;color:var(--muted);font-size:10px}
 <script>
 (() => {
 'use strict';
-const $ = id => document.getElementById(id);
-const state = {rows:[], selections:[], loading:false};
-const esc = value => String(value ?? '').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const formatDate = value => {
- const d=new Date(value);
- return Number.isFinite(+d)?new Intl.DateTimeFormat('fr-FR',{day:'2-digit',month:'short',hour:'2-digit',minute:'2-digit',timeZone:'Africa/Algiers'}).format(d):'Date non communiquée';
-};
-const pct = value => Number.isFinite(Number(value)) ? Number(value).toFixed(1)+' %' : 'Non disponible';
-function marketOptions(row) {
- const p=row.prediction||{}, markets=p.markets||{}, out=[];
- const add=(market,selection,probability,detail='')=>{
-  const n=Number(probability);
-  if(Number.isFinite(n)&&n>0&&n<=100) out.push({market,selection,probability:n,detail});
- };
- for(const x of (markets.result_1x2||[])) {
-  const name=x.selection==='1'?row.match.home:x.selection==='2'?row.match.away:'Match nul';
-  add('Résultat 1X2',name,x.probability_percent??(Number(x.probability)*100));
- }
- for(const x of (markets.double_chance||[])) add('Double chance',x.selection,x.probability_percent);
- for(const x of (markets.total_goals_over||[])) {
-  add('Total de buts · Plus de '+x.line,x.line+'+',x.over_percent);
-  add('Total de buts · Moins de '+x.line,x.line+'−',x.under_percent);
- }
- if(markets.both_teams_to_score) {
-  add('Les deux équipes marquent','Oui',markets.both_teams_to_score.yes_percent);
-  add('Les deux équipes marquent','Non',markets.both_teams_to_score.no_percent);
+const $=id=>document.getElementById(id);
+const state={rows:[],selections:[],loading:false};
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fmtDate=v=>{const d=new Date(v);return Number.isFinite(+d)?new Intl.DateTimeFormat('fr-FR',{day:'2-digit',month:'short',hour:'2-digit',minute:'2-digit',timeZone:'Africa/Algiers'}).format(d):'Date indisponible'};
+const pct=v=>Number.isFinite(Number(v))?Number(v).toFixed(1)+' %':'Non disponible';
+const rate=v=>{const n=Number(v);return Number.isFinite(n)?(n>1?n/100:n):null};
+function optionsFor(row){
+ const p=row.prediction||{},m=row.match,markets=p.markets||{},out=[];
+ const add=(market,selection,probability,detail='')=>{const n=Number(probability);if(Number.isFinite(n)&&n>=55&&n<=100)out.push({market,selection,probability:n,detail});};
+ for(const x of markets.result_1x2||[])add('Résultat 1X2',x.selection==='1'?m.home:x.selection==='2'?m.away:'Match nul',x.probability_percent??(Number(x.probability)*100),'Probabilité publiée dans l’analyse.');
+ for(const x of markets.double_chance||[])add('Double chance',x.selection,x.probability_percent,'Probabilité publiée dans l’analyse.');
+ for(const x of markets.total_goals_over||[]){add('Total buts', 'Plus de '+x.line,x.over_percent,'Estimation publiée dans l’analyse.');add('Total buts','Moins de '+x.line,x.under_percent,'Estimation publiée dans l’analyse.');}
+ if(markets.both_teams_to_score){add('Les deux équipes marquent','Oui',markets.both_teams_to_score.yes_percent);add('Les deux équipes marquent','Non',markets.both_teams_to_score.no_percent);}
+ if(row.kind==='basketball'){
+  const h=p.home||{},a=p.away||{},ht=h.total_thresholds||[],at=a.total_thresholds||[];
+  for(const x of ht){const line=x.threshold??x.line,y=at.find(z=>Number(z.threshold??z.line)===Number(line));if(!y)continue;const r1=rate(x.over_rate),r2=rate(y.over_rate);if(r1===null||r2===null)continue;const avg=(r1+r2)/2;if(avg>=.65)add('Total points','Plus de '+line,avg*100,'Fréquence historique moyenne publiée pour les deux équipes.');if(avg<=.35)add('Total points','Moins de '+line,(1-avg)*100,'Fréquence historique moyenne publiée pour les deux équipes.');}
  }
  return out.sort((a,b)=>b.probability-a.probability);
 }
-function analysisRows(md,sd,bd) {
- const matches=Array.isArray(md)?md:(md.matches||[]);
- const byId=new Map(matches.map(m=>[String(m.id),m]));
- const predictions=Array.isArray(sd.predictions)?sd.predictions:[];
+function analysisRows(md,sd,bd){
+ const matches=Array.isArray(md)?md:(md.matches||[]),byId=new Map(matches.map(m=>[String(m.id),m]));
  const basketball=Array.isArray(bd.predictions)?bd.predictions:[];
- const rows=new Map();
- for(const p of basketball) {
-  const m=byId.get(String(p.match_id));
-  if(m&&m.sport==='basketball'&&p.status==='available'&&p.projection) rows.set(String(m.id),{match:m,prediction:p,kind:'basketball'});
- }
- for(const p of predictions) {
-  const m=byId.get(String(p.match_id));
-  if(m) rows.set(String(m.id),{match:m,prediction:p,kind:'football'});
- }
- for(const m of matches) {
-  if(rows.has(String(m.id))) continue;
-  if(m.prediction?.status==='available') rows.set(String(m.id),{match:m,prediction:m.prediction,kind:m.sport||'sport'});
-  else if(m.analysis?.status==='available'||m.sport_analysis?.status==='available') rows.set(String(m.id),{match:m,prediction:m.analysis||m.sport_analysis,kind:m.sport||'sport'});
+ for(const p of basketball){const m=byId.get(String(p.match_id));if(m&&m.sport==='basketball'&&p.status==='available'&&p.projection)m.basketball_analysis=p;}
+ const rows=new Map(),predictions=Array.isArray(sd.predictions)?sd.predictions:[];
+ for(const p of predictions){const m=byId.get(String(p.match_id));if(m)rows.set(String(m.id),{match:m,prediction:p,kind:'football'});}
+ for(const m of matches){
+  const b=m.basketball_analysis||{};
+  if(b.status==='available'&&b.projection)rows.set(String(m.id),{match:m,prediction:b,kind:'basketball'});
+  else if(m.prediction?.status==='available'){const old=rows.get(String(m.id));if(old)old.matchPrediction=m.prediction;else rows.set(String(m.id),{match:m,prediction:m.prediction,kind:'football'});}
+  else if(m.analysis_status==='available'||m.analysis?.status==='available'||m.sport_analysis?.status==='available')rows.set(String(m.id),{match:m,prediction:m.analysis||m.sport_analysis||{},kind:m.sport||'sport'});
  }
  const now=Date.now();
  return [...rows.values()].filter(r=>String(r.match.status||'').toLowerCase()==='upcoming'&&Number.isFinite(Date.parse(r.match.date))&&Date.parse(r.match.date)>now)
-  .sort((a,b)=>Date.parse(a.match.date)-Date.parse(b.match.date))
-  .map(r=>({...r,options:marketOptions(r)}));
+  .sort((a,b)=>Date.parse(a.match.date)-Date.parse(b.match.date)).map(r=>({...r,options:optionsFor(r)}));
 }
-function renderAnalyses() {
+function sources(r){const a=[...(r.prediction?.evidence?.source_urls||[]),...(r.match.source_urls||[])];return [...new Set(a.filter(Boolean))].slice(0,2);}
+function renderAnalyses(){
  $('analysisCount').textContent=state.rows.length;
- const marketRows=state.rows.filter(r=>r.options.length);
- $('marketCount').textContent=marketRows.length;
+ const usable=state.rows.filter(r=>r.options.length);
+ $('marketCount').textContent=usable.length;
  $('eligibleLabel').textContent=state.rows.length+' match(s)';
  $('analyses').innerHTML=state.rows.length?state.rows.map(r=>{
-  const m=r.match, opts=r.options, confidence=r.prediction?.confidence||'non communiquée';
-  return '<article class="match"><div class="match-head"><span>'+esc(m.competition||m.sport||r.kind)+'</span><span>'+formatDate(m.date)+'</span></div><div class="teams">'+esc(m.home)+' — '+esc(m.away)+'</div><div class="between"><span class="pill">'+esc(String(m.sport||r.kind).toUpperCase())+'</span><span class="meta">Confiance publiée : '+esc(confidence)+'</span></div><p class="'+(opts.length?'market':'warning')+'">'+(opts.length?opts.length+' marché(s) probabilisé(s) disponible(s)':'Analyse recensée, mais aucun marché probabilisé exploitable')+'</p></article>';
- }).join(''):'<div class="empty">Aucun match futur avec analyse disponible n'est actuellement recensé.</div>';
- $('build').disabled=!marketRows.length;
+  const m=r.match,opts=r.options;
+  return '<article class="match"><div class="match-head"><span>'+esc(m.competition||m.sport||r.kind)+'</span><span>'+fmtDate(m.date)+'</span></div><div class="teams">'+esc(m.home)+' — '+esc(m.away)+'</div><div class="between"><span class="pill">'+esc(String(m.sport||r.kind).toUpperCase())+'</span><span class="meta">Confiance : '+esc(r.prediction?.confidence||'non précisée')+'</span></div><p class="'+(opts.length?'market':'warning')+'">'+(opts.length?opts.length+' marché(s) exploitable(s)':'Analyse recensée, aucun marché chiffré exploitable')+'</p></article>';
+ }).join(''):'<div class="empty">Aucun match futur avec analyse disponible n’est recensé.</div>';
+ $('build').disabled=!usable.length;
 }
-function renderCoupon() {
+function renderCoupon(){
  $('couponCount').textContent=state.selections.length;
  $('couponState').textContent=state.selections.length?'Brouillon · '+state.selections.length+' sélection(s)':'En attente';
  $('coupon').innerHTML=state.selections.length?state.selections.map((s,i)=>{
-  const m=s.match;
-  return '<article class="selection"><div class="selection-head"><span class="pill">'+esc(String(m.sport||s.kind).toUpperCase())+'</span><div class="selection-actions"><button data-remove="'+i+'" aria-label="Retirer cette sélection">Retirer</button></div></div><div class="teams">'+esc(m.home)+' — '+esc(m.away)+'</div><div class="market">'+esc(s.choice.market)+' : '+esc(s.choice.selection)+'</div><div class="between"><span class="meta">'+formatDate(m.date)+'</span><b>'+pct(s.choice.probability)+'</b></div><p class="meta">Confiance du modèle : '+esc(s.prediction?.confidence||'non communiquée')+' · '+esc(m.competition||'')+'</p></article>';
+  const m=s.match,src=sources(s);
+  return '<article class="selection"><div class="selection-head"><span class="pill">'+esc(String(m.sport||s.kind).toUpperCase())+'</span><div class="selection-actions"><button data-remove="'+i+'" aria-label="Retirer cette sélection">Retirer</button></div></div><div class="teams">'+esc(m.home)+' — '+esc(m.away)+'</div><div class="market">'+esc(s.choice.market)+' : '+esc(s.choice.selection)+'</div><div class="between"><span class="meta">'+fmtDate(m.date)+'</span><b>'+pct(s.choice.probability)+'</b></div><p class="meta">Confiance du modèle : '+esc(s.prediction?.confidence||'non précisée')+' · '+esc(m.competition||'')+'</p><p class="note">'+esc(s.choice.detail||'Marché issu de l’analyse publiée.')+(src.length?' · Sources : '+src.map(esc).join(' · '):'')+'</p></article>';
  }).join(''):'<div class="empty">Aucune sélection dans le coupon pour le moment.</div>';
- $('coupon').querySelectorAll('[data-remove]').forEach(btn=>btn.addEventListener('click',()=>{state.selections.splice(Number(btn.dataset.remove),1);renderCoupon();}));
+ $('coupon').querySelectorAll('[data-remove]').forEach(b=>b.addEventListener('click',()=>{state.selections.splice(Number(b.dataset.remove),1);renderCoupon();}));
 }
-async function load() {
- if(state.loading)return;
- state.loading=true;$('connection').textContent='Actualisation des analyses…';$('build').disabled=true;
- try {
-  const urls=['./data/matches.json','./data/simulation-lab.json','./data/basketball-simulation-lab.json'];
-  const responses=await Promise.all(urls.map(url=>fetch(url,{cache:'no-store'})));
-  if(!responses[0].ok||!responses[1].ok)throw new Error('Fichiers principaux des analyses indisponibles');
-  const md=await responses[0].json(),sd=await responses[1].json(),bd=responses[2].ok?await responses[2].json():{};
+async function load(){
+ if(state.loading)return;state.loading=true;$('connection').textContent='Actualisation des analyses…';$('build').disabled=true;
+ try{
+  const urls=['./data/matches.json','./data/simulation-lab.json','./data/basketball-simulation-lab.json'],res=await Promise.all(urls.map(u=>fetch(u,{cache:'no-store'})));
+  if(!res[0].ok||!res[1].ok)throw new Error('Fichiers principaux des analyses indisponibles');
+  const md=await res[0].json(),sd=await res[1].json(),bd=res[2].ok?await res[2].json():{};
   state.rows=analysisRows(md,sd,bd);
-  $('connection').textContent='Analyses chargées · '+new Date().toLocaleTimeString('fr-FR',{hour:'2-digit',minute:'2-digit'});
+  $('connection').textContent='Analyses actualisées · '+new Date().toLocaleTimeString('fr-FR',{hour:'2-digit',minute:'2-digit'});
   renderAnalyses();
- } catch(error) {
-  $('connection').textContent='Lecture impossible : '+error.message;
-  $('analyses').innerHTML='<div class="empty">Impossible de lire les données de la rubrique Analyses. Aucune sélection n’a été créée.</div>';
- } finally {state.loading=false;}
+ }catch(e){$('connection').textContent='Lecture impossible : '+e.message;$('analyses').innerHTML='<div class="empty">Impossible de lire les données d’Analyses. Aucune sélection n’a été créée.</div>';}
+ finally{state.loading=false;}
 }
-$('matchLimit').addEventListener('input',e=>{$('rangeValue').textContent=e.target.value;});
+$('matchLimit').addEventListener('input',e=>$('rangeValue').textContent=e.target.value);
 $('build').addEventListener('click',()=>{
- const limit=Math.max(1,Math.min(50,Number($('matchLimit').value)||1));
- const candidates=state.rows.filter(r=>r.options.length).map(r=>({ ...r, choice:r.options[0]}));
- candidates.sort((a,b)=>b.choice.probability-a.choice.probability);
- state.selections=candidates.slice(0,limit);
- renderCoupon();
+ const limit=Math.min(50,Math.max(1,Number($('matchLimit').value)||1));
+ const candidates=state.rows.filter(r=>r.options.length).map(r=>({...r,choice:r.options[0]}));
+ candidates.sort((a,b)=>b.choice.probability-a.choice.probability||Date.parse(a.match.date)-Date.parse(b.match.date));
+ state.selections=candidates.slice(0,limit);renderCoupon();
 });
 $('refresh').addEventListener('click',load);
 $('clear').addEventListener('click',()=>{state.selections=[];renderCoupon();});
