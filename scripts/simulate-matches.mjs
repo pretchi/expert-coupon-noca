@@ -23,7 +23,7 @@ const archiveMemoryH2H = archiveMemoryFresh ? archiveMemory.head_to_head || {} :
 const archiveConfirmedScores = Number(archiveMemory.coverage?.verified_finished || 0);
 const now = new Date();
 const nowIso = now.toISOString();
-const detailHistoryVerifiedAt = matchesData.historical_results_enrichment?.generated_at || matchesData.generated_at || null;
+const detailHistoryVerifiedAt = matchesData.historical_results_enrichment?.generated_at || null;
 const validHttpUrl = value => { try { const url = new URL(String(value || "")); return url.protocol === "http:" || url.protocol === "https:"; } catch { return false; } };
 const normalize = value => String(value || "").normalize("NFKD").toLowerCase()
   .replace(/[\u0300-\u036f]/g, "").replace(/[^a-z0-9]+/g, " ").trim();
