@@ -1242,7 +1242,7 @@ function detail(m){
  $('homeName').textContent=m.home||'Équipe domicile';
  $('awayName').textContent=m.away||'Équipe extérieure';
  const initials=name=>String(name||'?').trim().split(/\s+/).filter(Boolean).slice(0,2).map(part=>part.slice(0,1)).join('').toUpperCase();
- const modalCrest=(url,name)=>{const markup=teamCrestMarkup(url,name);return markup?markup.replace('onerror="this.remove()"','onerror="this.parentElement.textContent=\\''+initials(name)+'\\'"').replace('class="team-crest"','class="team-crest" style="width:100%;height:100%;object-fit:contain;padding:8px"'):initials(name);};
+ const modalCrest=(url,name)=>{const markup=teamCrestMarkup(url,name);return markup?markup.replace('alt=""','alt="'+initials(name)+'"').replace('onerror="this.remove()"','onerror="this.parentElement.textContent=this.alt"').replace('class="team-crest"','class="team-crest" style="width:100%;height:100%;object-fit:contain;padding:8px"'):initials(name);};
  $('homeBadge').innerHTML=modalCrest(m.home_logo||m.home_sportapi_logo||m.home_badge_url,m.home);
  $('awayBadge').innerHTML=modalCrest(m.away_logo||m.away_sportapi_logo||m.away_badge_url,m.away);
  $('matchKickoff').textContent=fmt(m.date);
