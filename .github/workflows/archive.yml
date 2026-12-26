@@ -1,6 +1,11 @@
-name: Archive finished fixtures
+name: Archive started and finished fixtures
 
 on:
+  push:
+    branches: [main]
+    paths:
+      - "scripts/archive.mjs"
+      - ".github/workflows/archive.yml"
   schedule:
     - cron: "*/15 * * * *"
   workflow_dispatch:
@@ -25,7 +30,7 @@ jobs:
         uses: actions/setup-node@v4
         with:
           node-version: 22
-      - name: Archive completed fixtures
+      - name: Archive source-confirmed started and completed fixtures
         run: node scripts/archive.mjs
       - name: Refresh calendar only when active fixtures changed
         shell: bash
