@@ -206,6 +206,31 @@ const now = new Date();
 const dateStart = now.toISOString().slice(0, 10).replaceAll("-", "");
 const future = new Date(now.getTime() + 365 * 24 * 60 * 60 * 1000);
 const dateEnd = future.toISOString().slice(0, 10).replaceAll("-", "");
+const espnStatusPath = "data/espn-status.json";
+const ESPN_COOLDOWN_MS = 4 * 60 * 60 * 1000;
+let espnStatus = { provider: "ESPN", state: "ready", auto_reactivate_at: null, requests_made: 0 };
+try { espnStatus = { ...espnStatus, ...JSON.parse(await fs.readFile(espnStatusPath, "utf8")) }; } catch {}
+let espnPaused = Boolean(espnStatus.auto_reactivate_at && Date.parse(espnStatus.auto_reactivate_at) > Date.now());
+if (espnPaused) {
+  console.log(`ESPN temporarily paused until ${espnStatus.auto_reactivate_at}; cached fixtures remain available.`);
+} else {
+  espnStatus = { ...espnStatus, state: "collecting", auto_reactivate_at: null, last_attempt_at: new Date().toISOString(), requests_made: 0 };
+}
+async function pauseEspn(reason, httpStatus = null) {
+  if (espnPaused) return;
+  espnPaused = true;
+  const until = new Date(Date.now() + ESPN_COOLDOWN_MS).toISOString();
+  espnStatus = { ...espnStatus, state: "temporarily_paused", reason: String(reason).slice(0, 240),
+    http_status: httpStatus, auto_reactivate_at: until, paused_at: new Date().toISOString() };
+  await fs.mkdir("data", { recursive: true });
+  await fs.writeFile(espnStatusPath, JSON.stringify(espnStatus, null, 2) + "\n");
+  console.warn(`ESPN circuit breaker: source paused for four hours after ${reason}.`);
+}
+function isEspnServiceFailure(error) {
+  const message = String(error);
+  const status = Number(message.match(/HTTP (\d{3})/)?.[1] || 0);
+  return status === 429 || status >= 500 || /fetch failed|network|timeout|timed out|aborterror|unexpected .*payload/i.test(message);
+}
 async function appendEspnEvents(events, label, slug) {
   for (const event of events || []) {
     const competition = event.competitions?.[0];
@@ -247,9 +272,11 @@ async function appendEspnEvents(events, label, slug) {
   }
 }
 for (const [index, [slug, label]] of espnLeagues.entries()) {
+  if (espnPaused) break;
   if (index > 0) await sleep(1500);
   try {
     const baseUrl = `${espnBase}/${slug}/scoreboard?limit=500`;
+    espnStatus.requests_made = Number(espnStatus.requests_made || 0) + 1;
     const response = await fetch(baseUrl, {
       headers: { accept: "application/json", "user-agent": "ExpertCoupon-free-fixture-collector/1.0" },
       signal: AbortSignal.timeout(8000)
@@ -274,6 +301,7 @@ for (const [index, [slug, label]] of espnLeagues.entries()) {
       for (const day of upcomingDays) {
         await sleep(1500);
         try {
+          espnStatus.requests_made = Number(espnStatus.requests_made || 0) + 1;
           const dayResponse = await fetch(`${espnBase}/${slug}/scoreboard?dates=${day}&limit=500`, {
             headers: { accept: "application/json", "user-agent": "ExpertCoupon-free-fixture-collector/1.0" },
             signal: AbortSignal.timeout(8000)
@@ -283,12 +311,15 @@ for (const [index, [slug, label]] of espnLeagues.entries()) {
           if (Array.isArray(dayPayload.events)) await appendEspnEvents(dayPayload.events, label, slug);
         } catch (dayError) {
           console.warn(`ESPN calendar day error ${slug} ${day}: ${dayError}`);
+          if (isEspnServiceFailure(dayError)) await pauseEspn(dayError, Number(String(dayError).match(/HTTP (\d{3})/)?.[1] || 0) || null);
+          if (espnPaused) break;
         }
       }
     }
   } catch (error) {
     errors.push({ league: label, source: "ESPN", leagueId: slug, message: String(error) });
     console.warn(`ESPN source error ${slug} (${label}): ${error}`);
+    if (isEspnServiceFailure(error)) await pauseEspn(error, Number(String(error).match(/HTTP (\d{3})/)?.[1] || 0) || null);
   }
 }
 
@@ -386,9 +417,11 @@ async function appendAdditionalSportEvents(events, league) {
   }
 }
 for (const league of additionalEspnLeagues) {
+  if (espnPaused) break;
   try {
     const groupsParam = league.slug === "mens-college-basketball" ? "&groups=50" : "";
     const endpoint = `https://site.api.espn.com/apis/site/v2/sports/${league.sport}/${league.slug}/scoreboard?limit=500${groupsParam}`;
+    espnStatus.requests_made = Number(espnStatus.requests_made || 0) + 1;
     const response = await fetch(endpoint, {
       headers: { accept: "application/json", "user-agent": "ExpertCoupon-free-fixture-collector/1.0" },
       signal: AbortSignal.timeout(8000)
@@ -410,6 +443,7 @@ for (const league of additionalEspnLeagues) {
       for (const day of days) {
         await sleep(1500);
         try {
+          espnStatus.requests_made = Number(espnStatus.requests_made || 0) + 1;
           const dayResponse = await fetch(`https://site.api.espn.com/apis/site/v2/sports/${league.sport}/${league.slug}/scoreboard?dates=${day}&limit=500${groupsParam}`, {
             headers: { accept: "application/json", "user-agent": "ExpertCoupon-free-fixture-collector/1.0" },
             signal: AbortSignal.timeout(8000)
@@ -419,15 +453,29 @@ for (const league of additionalEspnLeagues) {
           if (Array.isArray(dayPayload.events)) await appendAdditionalSportEvents(dayPayload.events, league);
         } catch (dayError) {
           console.warn(`ESPN ${league.sport} calendar day error ${league.slug} ${day}: ${dayError}`);
+          if (isEspnServiceFailure(dayError)) await pauseEspn(dayError, Number(String(dayError).match(/HTTP (\d{3})/)?.[1] || 0) || null);
+          if (espnPaused) break;
         }
       }
     }
   } catch (error) {
     errors.push({ league: league.label, source: "ESPN", sport: league.sport, leagueId: league.slug, message: String(error) });
     console.warn(`ESPN additional sport error ${league.slug} (${league.label}): ${error}`);
+    if (isEspnServiceFailure(error)) await pauseEspn(error, Number(String(error).match(/HTTP (\d{3})/)?.[1] || 0) || null);
   }
 }
 
+ 
+if (!espnPaused) {
+  espnStatus.state = "completed";
+  espnStatus.last_success_at = new Date().toISOString();
+  espnStatus.auto_reactivate_at = null;
+} else if (espnStatus.state !== "temporarily_paused") {
+  espnStatus.state = "temporarily_paused";
+}
+espnStatus.completed_at = new Date().toISOString();
+await fs.mkdir("data", { recursive: true });
+await fs.writeFile(espnStatusPath, JSON.stringify(espnStatus, null, 2) + "\n");
 
  // Cricket is paused: no active fixture requests are made for this sport.
 let cricketSeriesChecked = 0;
