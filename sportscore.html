@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Pronostics vérifiés · Football</title>
+<style>body{font-family:system-ui,sans-serif;background:#050a08;color:#e8f0eb;margin:0 auto;max-width:600px;padding:14px}a{color:#34d399}button{background:#22c55e;color:#022c12;border:0;border-radius:8px;padding:10px 14px;font-weight:700;margin-top:6px}.c{background:#0e1713;border:1px solid #22362c;border-radius:10px;padding:10px;margin:8px 0}small{color:#9bb3a7}</style></head><body>
+<h2>Pronostics football</h2>
+<button id="load">↻ Matchs à venir</button> <button id="check">✓ Vérifier mes résultats</button>
+<div id="score" class="c" hidden></div><div id="list"></div>
+<p><small>Estimation statistique, sans garantie. <a href="https://sportscore.com/" rel="dofollow" target="_blank">Powered by SportScore</a></small></p>
+<script>
+const API='https://sportscore.com/api/',KEY='pronos_v1',$=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const low=s=>String(s||'').trim().toLowerCase();
+const done=m=>(m.status==='finished'||m.status==='ended')&&m.home_score!=null&&m.away_score!=null&&m.home_score!==''&&m.away_score!=='';
+let saved={};try{saved=JSON.parse(localStorage.getItem(KEY))||{}}catch(e){}
+const store=()=>{try{localStorage.setItem(KEY,JSON.stringify(saved))}catch(e){}};
+async function get(u){const r=await fetch(API+u);if(!r.ok)throw Error('Erreur '+r.status);return (await r.json()).matches||[]}
+const team=slug=>get('widget/team/?sport=football&limit=20&slug='+encodeURIComponent(slug));
+const id=m=>[m.home,m.away,m.time].join('|');
+let matches=[];
+async function load(){
+ $('list').textContent='Chargement…';
+ try{
+  let all=[];
+  for(let i=0;i<3;i++){const d=new Date(Date.now()+i*864e5).toISOString().slice(0,10);all=all.concat(await get('v1/fixtures/?sport=football&status=upcoming&limit=40&date='+d))}
+  matches=all.filter(m=>Date.parse(m.time)>Date.now());
+  $('list').innerHTML=matches.map((m,i)=>`<div class="c"><small>${esc(m.competition)} · ${esc(new Date(m.time).toLocaleString('fr-FR'))}</small><br><b>${esc(m.home)} – ${esc(m.away)}</b><br><button data-i="${i}">Analyser</button><div></div></div>`).join('')||'Aucun match trouvé.';
+ }catch(e){$('list').textContent='Chargement impossible : '+e.message}
+}
+// Moyenne des 10 derniers matchs terminés avant le coup d'envoi
+function stats(list,name,before){
+ const l=list.filter(m=>done(m)&&Date.parse(m.time)<before&&[low(m.home),low(m.away)].includes(low(name)))
+  .sort((a,b)=>Date.parse(b.time)-Date.parse(a.time)).slice(0,10);
+ let f=0,a=0;for(const m of l){const h=low(m.home)===low(name);f+=+(h?m.home_score:m.away_score);a+=+(h?m.away_score:m.home_score)}
+ return{n:l.length,f,a}
+}
+const pois=(l,k)=>{let p=Math.exp(-l);for(let i=1;i<=k;i++)p*=l/i;return p};
+function predict(h,a){
+ // on ramène les petits échantillons vers la moyenne (1,3 but, poids 5 matchs)
+ const r=(g,n)=>(g+1.3*5)/(n+5);
+ const xh=r(h.f,h.n)*r(a.a,a.n)/1.3*1.1, xa=r(a.f,a.n)*r(h.a,h.n)/1.3*.9;
+ let p=[0,0,0],over=0,t=0;
+ for(let i=0;i<=10;i++)for(let j=0;j<=10;j++){const q=pois(xh,i)*pois(xa,j);t+=q;p[i>j?0:i<j?2:1]+=q;if(i+j>2)over+=q}
+ return{p:p.map(x=>x/t),over:over/t}
+}
+async function analyse(i,btn){
+ const m=matches[i],out=btn.nextElementSibling;
+ if(Date.parse(m.time)<=Date.now()){out.textContent='Match déjà commencé.';return}
+ btn.disabled=true;out.textContent='Vérification des résultats…';
+ try{
+  const[th,ta]=await Promise.all([team(m.home_slug),team(m.away_slug)]);
+  const h=stats(th,m.home,Date.parse(m.time)),a=stats(ta,m.away,Date.parse(m.time));
+  if(h.n<6||a.n<6){out.textContent=`Données insuffisantes (${h.n} et ${a.n} matchs, minimum 6). Pas de pronostic.`;return}
+  const{p,over}=predict(h,a),pct=x=>Math.round(x*100)+' %';
+  const best=p.indexOf(Math.max(...p)),label=['Victoire '+m.home,'Match nul','Victoire '+m.away][best];
+  const clear=p[best]>=.45;
+  out.innerHTML=`<p><b>${clear?esc(label):'Match trop indécis : pas de pronostic'}</b><br>1 : ${pct(p[0])} · N : ${pct(p[1])} · 2 : ${pct(p[2])}<br>Plus de 2,5 buts : ${pct(over)}<br><small>Calculé sur ${h.n} et ${a.n} matchs.</small></p>`;
+  if(clear&&!saved[id(m)]){saved[id(m)]={home:m.home,away:m.away,time:m.time,slug:m.home_slug,pick:best};store()}
+ }catch(e){out.textContent='Analyse impossible : '+e.message}
+ finally{btn.disabled=false}
+}
+async function check(){
+ const box=$('score');box.hidden=false;box.textContent='Vérification…';
+ let fail=0;
+ for(const s of Object.values(saved)){
+  if(s.ok!=null||Date.parse(s.time)>Date.now())continue;
+  try{
+   const r=(await team(s.slug)).find(m=>done(m)&&low(m.home)===low(s.home)&&low(m.away)===low(s.away)&&Math.abs(Date.parse(m.time)-Date.parse(s.time))<864e5);
+   if(r){const d=r.home_score-r.away_score;s.ok=s.pick===(d>0?0:d<0?2:1)}
+  }catch(e){fail++}
+ }
+ store();
+ const v=Object.values(saved),c=v.filter(s=>s.ok!=null),w=c.filter(s=>s.ok).length;
+ box.textContent=(c.length?`${w} réussis sur ${c.length} vérifiés (${Math.round(w/c.length*100)} %).`:'Aucun résultat vérifié pour l’instant.')+` En attente : ${v.length-c.length}.`+(fail?` ${fail} vérification(s) en échec.`:'');
+}
+$('load').onclick=load;$('check').onclick=check;
+$('list').onclick=e=>{const b=e.target.closest('button[data-i]');if(b)analyse(+b.dataset.i,b)};
+load();
+</script></body></html>
