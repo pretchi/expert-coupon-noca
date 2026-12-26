@@ -1148,7 +1148,7 @@ async function appendAgentContext(prompt,match){
    apprentissage_verifie:{previsions_finales_verifiees:learning.settled_verified_predictions||0,observations:learning.lessons||[],modification_automatique_parametres:false}
   };
   return prompt+'\\n\\nCONTEXTE AGENTS EXPERT COUPON (résumé contrôlé, ne constitue pas des statistiques brutes) :\\n'+JSON.stringify(compact)+
-   '\\nRÈGLES : les indicateurs de présence ne donnent pas le contenu des preuves. N’invente pas les résultats, chiffres, compositions ou blessures. Si une preuve manque, dis-le. Les statistiques historiques fournies sont des moyennes descriptives, avec leur taille d'échantillon. Ne les présente pas comme des garanties ni comme des données en direct. Les cotes ne sont jamais une preuve sportive.';
+   '\\nRÈGLES : les indicateurs de présence ne donnent pas le contenu des preuves. N’invente pas les résultats, chiffres, compositions ou blessures. Si une preuve manque, dis-le. Les statistiques historiques fournies sont des moyennes descriptives, avec leur taille d’échantillon. Ne les présente pas comme des garanties ni comme des données en direct. Les cotes ne sont jamais une preuve sportive.';
  }catch(error){console.warn('Mémoire agents non transmise à Ollama:',error);return prompt;}
 }
 async function requestLocalAi(match){
