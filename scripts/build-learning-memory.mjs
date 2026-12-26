@@ -11,7 +11,17 @@ const validSettled = row => {
   if (!row || row.sport !== "football" || !row.match_id || !row.outcome ||
       !OUTCOMES.includes(row.outcome.selection) || !row.probabilities) return false;
   const values = OUTCOMES.map(key => Number(row.probabilities[key]));
-  return values.every(value => Number.isFinite(value) && value >= 0 && value <= 1) &&
+  const sourceIsValid = typeof row.result_source_url === "string" &&
+    /^https?:\/\//i.test(row.result_source_url);
+  const kickoff = Date.parse(row.kickoff || "");
+  const forecastTime = Date.parse(row.forecast_generated_at || "");
+  const evaluatedTime = Date.parse(row.evaluated_at || "");
+  const home = Number(row.outcome.home_score), away = Number(row.outcome.away_score);
+  const scoreSelection = Number.isInteger(home) && Number.isInteger(away) && home >= 0 && away >= 0
+    ? (home > away ? "1" : home < away ? "2" : "X") : null;
+  return sourceIsValid && Number.isFinite(kickoff) && Number.isFinite(forecastTime) &&
+    forecastTime <= kickoff && Number.isFinite(evaluatedTime) && scoreSelection === row.outcome.selection &&
+    values.every(value => Number.isFinite(value) && value >= 0 && value <= 1) &&
     Math.abs(values.reduce((a,b)=>a+b,0)-1) <= 0.03 &&
     Number.isFinite(Number(row.brier_score_1x2)) &&
     Number.isFinite(Number(row.log_loss));
