@@ -873,6 +873,31 @@ function analysisQuickVerdictMarkup(m){
  return '<div class="analysis-quick-verdict"><p><b>Pronostic principal :</b> '+esc(main)+'</p><p><b>Confiance :</b> '+esc(confidence)+'</p><p><b>Arguments :</b> '+(argumentsText.length?argumentsText.slice(0,2).map(esc).join(' · '):'aucun argument statistique suffisant')+'</p><p><b>Risque principal :</b> '+esc(risk)+'</p><p><b>Verdict :</b> À éviter pour le moment — aucune sélection n’est validée par un backtest.</p></div>';
 }
 
+function analysisEvidenceMarkup(m){
+ const analysis=m.analysis||{},comparison=analysis.comparison||{};
+ const rows=[
+  ['Taux de victoire',comparison.home_win_rate,comparison.away_win_rate,'%'],
+  ['Buts marqués par match',comparison.home_average_goals,comparison.away_average_goals,''],
+  ['Buts encaissés par match',comparison.home_average_conceded,comparison.away_average_conceded,''],
+  ['Matchs sans encaisser',comparison.home_clean_sheets,comparison.away_clean_sheets,'']
+ ].filter(row=>[row[1],row[2]].some(value=>value!==null&&value!==undefined&&value!==''));
+ const display=value=>value===null||value===undefined||value===''?'—':(Number.isFinite(Number(value))?Number(value).toLocaleString('fr-FR',{maximumFractionDigits:2})+'':'—');
+ const table=rows.length?'<div class="market" style="margin-top:10px"><strong>Comparaison détaillée des équipes</strong><p class="hint">'+esc(m.home)+' · '+esc(m.away)+'</p>'+rows.map(row=>'<p class="hint" style="display:flex;justify-content:space-between;gap:10px;border-top:1px solid var(--line);padding-top:8px"><span>'+esc(row[0])+'</span><b>'+display(row[1])+row[3]+' — '+display(row[2])+row[3]+'</b></p>').join('')+'</div>':'';
+ const recent=Array.isArray(m.recent_results)?m.recent_results:[];
+ const recentHtml=recent.map(team=>{
+  const results=Array.isArray(team.results)?team.results:[];
+  if(!results.length)return '';
+  return '<div class="market" style="margin-top:8px"><strong>'+esc(team.team||'Équipe')+' · derniers résultats disponibles</strong><ul style="margin:7px 0 0;padding-left:18px">'+results.slice(0,5).map(item=>{
+   const score=item.goals_for!==undefined&&item.goals_against!==undefined?item.goals_for+' – '+item.goals_against:'score indisponible';
+   return '<li>'+esc(item.date?new Date(item.date).toLocaleDateString('fr-FR',{timeZone:'Africa/Algiers'}):'Date non communiquée')+' · '+esc(item.opponent||'Adversaire non communiqué')+' · '+esc(score)+' · '+esc(item.result||'résultat non classé')+'</li>';
+  }).join('')+'</ul></div>';
+ }).join('');
+ const note=analysis.note?'<p class="hint" style="margin-top:9px">'+esc(analysis.note)+'</p>':'';
+ const stamp=analysis.generated_at?'<p class="hint">Données d’analyse actualisées : '+esc(fmt(analysis.generated_at))+' · couverture : '+esc(analysis.coverage||'non précisée')+'</p>':'';
+ if(!table&&!recentHtml&&!note)return '<div class="market" style="margin-top:10px"><strong>Détails statistiques non encore disponibles pour cette rencontre.</strong><p class="hint">La fiche affiche uniquement les informations vérifiées reçues. Les éléments absents seront complétés lorsqu’une source les fournira.</p></div>';
+ return '<div class="analysis-evidence-detail"><h5 style="margin:12px 0 6px">Détails disponibles pour cette rencontre</h5>'+stamp+table+recentHtml+note+'</div>';
+}
+
 function renderAnalysisShelf(base){
  const shelf=$('analysisCards');if(!shelf)return;
  for(const match of (base||[])){
@@ -1264,7 +1289,7 @@ function detail(m){
  ];
  const missing=checks.filter(x=>!x[1]).map(x=>x[0]);
  $('analysisState').textContent=hasStats||hasForm||hasH2H?'Données à recouper':'Diagnostic limité';
- $('diagnostic').innerHTML=analysisQuickVerdictMarkup(m)+'<div class="analysis-checklist"><strong>Contrôle des informations</strong><p style="margin:8px 0 0">Éléments vérifiés : '+checks.filter(x=>x[1]).map(x=>esc(x[0])).join(' · ')+'</p><p style="margin:6px 0 0">À compléter : '+(missing.length?missing.map(esc).join(' · '):'aucun élément manquant dans cette fiche')+'.</p></div>';
+ $('diagnostic').innerHTML=analysisQuickVerdictMarkup(m)+analysisEvidenceMarkup(m)+'<div class="analysis-checklist"><strong>Contrôle des informations</strong><p style="margin:8px 0 0">Éléments vérifiés : '+checks.filter(x=>x[1]).map(x=>esc(x[0])).join(' · ')+'</p><p style="margin:6px 0 0">À compléter : '+(missing.length?missing.map(esc).join(' · '):'aucun élément manquant dans cette fiche')+'.</p></div>';
  const markets=m.sport==='football'?[
   ['Double chance (1X / X2)','À vérifier en premier','Nécessite forme domicile/extérieur et régularité.'],
   ['Plus/Moins de buts','À vérifier ensuite','Nécessite moyennes de buts et occasions récentes.'],
