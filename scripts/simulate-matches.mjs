@@ -125,7 +125,7 @@ for (const fixture of candidates) {
 }
 candidates.splice(0, candidates.length, ...uniqueFixtures.values());
 const predictions = [];
-const coverage = { football_fixtures_considered: candidates.length, simulated: 0, insufficient_history: 0,
+const coverage = { football_fixtures_considered: candidates.length, simulated: 0, insufficient_history: 0, partial_history: 0, insufficient_history_details: [],
   archive_research_used: archiveMemoryFresh,
   archive_memory_file: archiveMemoryLabel,
   archive_confirmed_score_records: archiveConfirmedScores, archive_research_generated_at: archiveMemoryFresh ? archiveMemory.generated_at : null,
@@ -139,10 +139,16 @@ for (const fixture of candidates) {
   const kickoff = Date.parse(fixture.date);
   const homeRows = recentFor(fixture, fixture.home, kickoff);
   const awayRows = recentFor(fixture, fixture.away, kickoff);
-  if (homeRows.length < 3 || awayRows.length < 3) {
+  if (homeRows.length === 0 || awayRows.length === 0) {
     coverage.insufficient_history++;
+    (coverage.insufficient_history_details ||= []).push({
+      match_id: String(fixture.id), home: fixture.home, away: fixture.away,
+      home_verified_matches: homeRows.length, away_verified_matches: awayRows.length,
+      missing_for: [homeRows.length === 0 ? "home_team_history" : null, awayRows.length === 0 ? "away_team_history" : null].filter(Boolean)
+    });
     continue;
   }
+  if (homeRows.length < 3 || awayRows.length < 3) coverage.partial_history = (coverage.partial_history || 0) + 1;
   const homeArchived = homeRows.filter(row => row.dataset === "confirmed_archive" || row.archived === true).length;
   const awayArchived = awayRows.filter(row => row.dataset === "confirmed_archive" || row.archived === true).length;
   if (homeArchived || awayArchived) coverage.fixtures_with_archived_history++;
@@ -210,9 +216,20 @@ for (const fixture of candidates) {
       home_confirmed_archive_sample: homeArchived, away_confirmed_archive_sample: awayArchived,
       archive_research_generated_at: archiveResearchFresh ? archiveResearch.generated_at : null,
       latest_result_date: [...homeRows, ...awayRows].map(row => row.date).sort().at(-1) || null },
-    confidence: sample >= 8 && sourceDomains.length >= 2 ? "moderate" : "limited",
-    limitations: ["Probabilités exploratoires, non garanties et non encore validées par backtest walk-forward.",
-      "Aucun marché de tirs, corners, cartons ou touches n'est estimé sans données historiques vérifiées."]
+    confidence: sample >= 8 && sourceDomains.length >= 2 ? "moderate" :
+      sample >= 3 && sourceDomains.length >= 1 ? "limited" : "very_limited",
+    diagnostic_status: sample < 3 ? "partial_data" : "calculated",
+    evidence_quality: {
+      home_sample: homeRows.length, away_sample: awayRows.length,
+      weakest_team_sample: sample,
+      label: sample < 3 ? "Échantillon très réduit : probabilités exploratoires à faible confiance." :
+        sample < 5 ? "Échantillon limité : interprétation prudente." : "Échantillon exploitable, sous réserve des limites du modèle."
+    },
+    limitations: [
+      "Probabilités exploratoires, non garanties et non encore validées par backtest walk-forward.",
+      ...(sample < 3 ? ["Historique vérifié très réduit pour au moins une équipe : les probabilités sont affichées avec une confiance très faible."] : []),
+      "Aucun marché de tirs, corners, cartons ou touches n'est estimé sans données historiques vérifiées."
+    ]
   });
   coverage.simulated++;
 }
