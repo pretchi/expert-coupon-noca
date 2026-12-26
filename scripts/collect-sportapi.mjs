@@ -1,0 +1,215 @@
+import fs from "node:fs/promises";
+
+const API = "https://sportapi.ai/api";
+const KEY = process.env.SPORTAPI_API_KEY || "";
+const now = new Date();
+const today = now.toISOString().slice(0, 10);
+const statusPath = "data/sportapi-status.json";
+const matchesPath = "data/matches.json";
+const registryPath = "data/source-registry.json";
+const read = async (file, fallback) => {
+  try { return JSON.parse(await fs.readFile(file, "utf8")); } catch { return fallback; }
+};
+const write = async (file, value) => {
+  await fs.mkdir("data", { recursive: true });
+  await fs.writeFile(file, JSON.stringify(value, null, 2) + "\n");
+};
+const norm = value => String(value || "").normalize("NFKD").replace(/\p{M}/gu, "")
+  .toLowerCase().replace(/\b(fc|afc|cf|sc|ac|club)\b/g, " ")
+  .replace(/[^a-z0-9]+/g, " ").replace(/\s+/g, " ").trim();
+let status = await read(statusPath, {
+  provider: "SportAPI.ai", schema_version: 1, requests_made: 0,
+  blocked_until_manual_review: false
+});
+
+if (!KEY) {
+  status = { ...status, state: "waiting_for_api_key", last_checked: now.toISOString(),
+    requests_made: 0, note: "No API request made; configure SPORTAPI_API_KEY in GitHub Actions secrets." };
+  await write(statusPath, status);
+  console.log("SportAPI.ai skipped: key missing; zero requests.");
+  process.exit(0);
+}
+if (status.blocked_until_manual_review) {
+  console.log("SportAPI.ai blocked until manual review; zero requests.");
+  process.exit(0);
+}
+if (status.last_attempt_date === today) {
+  console.log("SportAPI.ai skipped: daily request budget already used.");
+  process.exit(0);
+}
+
+// Seven calendar days, one request per sport and date (14 requests maximum/day).
+// No retries: every provider request counts against the free quota.
+status = { ...status, last_attempt_date: today, last_attempt_at: now.toISOString(),
+  state: "request_started", requests_made: 0, blocked_until_manual_review: false };
+await write(statusPath, status);
+
+const request = async (url) => {
+  status.requests_made++;
+  await write(statusPath, status);
+  const response = await fetch(url, {
+    headers: { "X-Api-Key": KEY, accept: "application/json",
+      "user-agent": "ExpertCoupon-free-sports-collector/1.0" },
+    signal: AbortSignal.timeout(15000)
+  });
+  if (!response.ok) {
+    const error = new Error("SportAPI.ai HTTP " + response.status);
+    error.status = response.status;
+    throw error;
+  }
+  const payload = await response.json();
+  if (payload?.success !== true) throw new Error("SportAPI.ai response success flag missing/false");
+  return payload;
+};
+
+const toState = (raw, live) => {
+  const value = String(raw || "").toUpperCase();
+  if (live || ["LIVE", "IN_PLAY", "Q1", "Q2", "Q3", "Q4", "H1", "H2", "HT", "OT"].includes(value)) return "live";
+  if (["FT", "AET", "PENS", "FINISHED", "FINAL"].includes(value)) return "finished";
+  if (["POST", "POSTPONED", "CANC", "CANCELLED", "SUSPENDED"].includes(value)) return "unknown";
+  if (["NS", "SCHEDULED", "TIMED"].includes(value)) return "upcoming";
+  return "unknown";
+};
+const incoming = [];
+const errors = [];
+let footballRows = 0, basketballRows = 0;
+try {
+  for (let offset = 0; offset < 7; offset++) {
+    const day = new Date(Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate() + offset))
+      .toISOString().slice(0, 10);
+
+    try {
+      const payload = await request(`${API}/fixtures/date/${day}`);
+      if (!Array.isArray(payload.data)) throw new Error("Football fixtures data[] missing");
+      for (const item of payload.data) {
+        const home = String(item.home_team || "").trim();
+        const away = String(item.away_team || "").trim();
+        const kickoff = new Date(item.kickoff_utc || "");
+        if (!item.id || !home || !away || !Number.isFinite(kickoff.getTime())) continue;
+        const matchStatus = toState(item.status, item.status === "LIVE");
+        if (!["upcoming", "live", "finished"].includes(matchStatus)) continue;
+        const externalId = String(item.id);
+        incoming.push({
+          id: "sportapi-football:" + externalId, external_id: externalId, sport: "football",
+          home, away, date: kickoff.toISOString(),
+          competition: String(item.league_name || "Football"),
+          status: matchStatus, source: "SportAPI.ai", source_url: "https://sportapi.ai/",
+          sources: ["SportAPI.ai"],
+          source_records: [{ source: "SportAPI.ai", source_url: "https://sportapi.ai/",
+            external_id: externalId, verified_at: now.toISOString(), role: "free_tier_fixture_result_source" }],
+          verified_at: now.toISOString(),
+          ...(Number.isFinite(Number(item.home_score)) && item.home_score !== null &&
+             Number.isFinite(Number(item.away_score)) && item.away_score !== null
+            ? { score: { full_time: { home: Number(item.home_score), away: Number(item.away_score) } } } : {})
+        });
+        footballRows++;
+      }
+    } catch (error) {
+      errors.push({ sport: "football", date: day, error: String(error).slice(0, 220) });
+      if ([401, 403, 429].includes(error.status)) throw error;
+      throw error; // Stop the cycle after any failed request; never retry.
+    }
+
+    try {
+      const payload = await request(`${API}/basketball/games/date/${day}?tz=UTC`);
+      if (!Array.isArray(payload.data)) throw new Error("Basketball games data[] missing");
+      for (const item of payload.data) {
+        const home = String(item.home?.name || "").trim();
+        const away = String(item.away?.name || "").trim();
+        const kickoff = new Date(item.start || "");
+        if (!item.id || !home || !away || !Number.isFinite(kickoff.getTime())) continue;
+        const matchStatus = toState(item.status, item.live);
+        if (!["upcoming", "live", "finished"].includes(matchStatus)) continue;
+        const externalId = String(item.id);
+        incoming.push({
+          id: "sportapi-basketball:" + externalId, external_id: externalId, sport: "basketball",
+          home, away, date: kickoff.toISOString(),
+          competition: String(item.league?.name || "Basketball"),
+          status: matchStatus, venue: item.venue || null,
+          ...(item.home?.logo_url ? { home_badge_url: item.home.logo_url } : {}),
+          ...(item.away?.logo_url ? { away_badge_url: item.away.logo_url } : {}),
+          source: "SportAPI.ai", source_url: "https://sportapi.ai/",
+          sources: ["SportAPI.ai"],
+          source_records: [{ source: "SportAPI.ai", source_url: "https://sportapi.ai/",
+            external_id: externalId, verified_at: now.toISOString(), role: "free_tier_fixture_result_source" }],
+          verified_at: now.toISOString(),
+          ...(Number.isFinite(Number(item.home?.score)) && item.home?.score !== null &&
+             Number.isFinite(Number(item.away?.score)) && item.away?.score !== null
+            ? { score: { full_time: { home: Number(item.home.score), away: Number(item.away.score) } } } : {})
+        });
+        basketballRows++;
+      }
+    } catch (error) {
+      errors.push({ sport: "basketball", date: day, error: String(error).slice(0, 220) });
+      throw error;
+    }
+  }
+} catch (error) {
+  const blocked = [401, 403, 429].includes(error.status);
+  status = { ...status, state: blocked ? "blocked_until_manual_review" : "error_no_retry_today",
+    blocked_until_manual_review: blocked, http_status: error.status || null,
+    error: String(error).slice(0, 240), errors, completed_at: new Date().toISOString() };
+  await write(statusPath, status);
+  console.warn("SportAPI.ai stopped; no retry:", status.error);
+  process.exit(0);
+}
+
+const data = await read(matchesPath, { matches: [] });
+const matches = Array.isArray(data.matches) ? data.matches : [];
+let added = 0, enriched = 0;
+for (const item of incoming) {
+  const matchTime = Date.parse(item.date);
+  const existing = matches.find(old => {
+    if (String(old.sport || "") !== item.sport) return false;
+    const sameId = String(old.id || "") === item.id ||
+      (old.source_records || []).some(record => record.source === "SportAPI.ai" &&
+        String(record.external_id) === item.external_id);
+    if (sameId) return true;
+    const sameTeams = norm(old.home) === norm(item.home) && norm(old.away) === norm(item.away);
+    const oldTime = Date.parse(old.date || "");
+    return sameTeams && norm(old.competition) === norm(item.competition) &&
+      Number.isFinite(oldTime) && Math.abs(oldTime - matchTime) <= 6 * 60 * 60 * 1000;
+  });
+  if (!existing) {
+    if (item.status === "upcoming" && matchTime > now.getTime()) { matches.push(item); added++; }
+    continue;
+  }
+  const records = [...(existing.source_records || []), ...item.source_records];
+  existing.source_records = [...new Map(records.map(record =>
+    [record.source + "|" + record.external_id, record])).values()];
+  existing.sources = [...new Set([...(existing.sources || (existing.source ? [existing.source] : [])), "SportAPI.ai"])];
+  existing.source_urls = [...new Set([...(existing.source_urls || []), item.source_url])];
+  if (!existing.venue && item.venue) existing.venue = item.venue;
+  if (!existing.score && item.score) existing.score = item.score;
+  if (!existing.home_badge_url && item.home_badge_url) existing.home_badge_url = item.home_badge_url;
+  if (!existing.away_badge_url && item.away_badge_url) existing.away_badge_url = item.away_badge_url;
+  existing.verified_at = [existing.verified_at, item.verified_at].filter(Boolean).sort().at(-1);
+  enriched++;
+}
+matches.sort((a, b) => Date.parse(a.date || 0) - Date.parse(b.date || 0));
+data.matches = matches;
+data.count = matches.length;
+data.generated_at = now.toISOString();
+data.sources = [...new Set([...(data.sources || []), "SportAPI.ai"])];
+data.sportapi_summary = { football_received: footballRows, basketball_received: basketballRows,
+  accepted: incoming.length, added, enriched, requests_made: status.requests_made, free_tier: true };
+await write(matchesPath, data);
+
+const registry = await read(registryPath, null);
+if (registry && Array.isArray(registry.sources)) {
+  const source = registry.sources.find(item => item.id === "sportapi-free-football-basketball");
+  if (source) {
+    source.status = "active";
+    source.integration_decision = "integrated_free_tier_validated";
+    source.integration_reason = "Free-tier football and basketball fixture responses validated by the scheduled collector.";
+    source.last_verified = now.toISOString();
+  }
+  await write(registryPath, registry);
+}
+status = { ...status, state: "completed", football_fixtures_received: footballRows,
+  basketball_games_received: basketballRows, accepted: incoming.length, fixtures_added: added,
+  existing_fixtures_enriched: enriched, requests_made: status.requests_made,
+  daily_request_budget_max: 14, monthly_free_tier_limit: 7000,
+  free_tier: true, no_odds_requested: true, completed_at: new Date().toISOString(), errors: [] };
+await write(statusPath, status);
+console.log("SportAPI.ai:", JSON.stringify(data.sportapi_summary));
