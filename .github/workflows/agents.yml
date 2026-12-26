@@ -14,6 +14,7 @@ on:
       - "scripts/build-match-statistics.mjs"
       - "scripts/simulate-matches.mjs"
       - "scripts/prediction-markets.mjs"
+      - "scripts/basketball-prediction-markets.mjs"
       - "scripts/simulate-basketball.mjs"
       - "config/agent-prompts.json"
       - "analysis.html"
@@ -57,6 +58,7 @@ jobs:
           node --check scripts/audit-api-football.mjs
           node --check scripts/simulate-matches.mjs
           node --check scripts/prediction-markets.mjs
+          node --check scripts/basketball-prediction-markets.mjs
           node --check scripts/simulate-basketball.mjs
           node --check scripts/basketball-validation.mjs
           node --check scripts/analyze-priority-matches.mjs
