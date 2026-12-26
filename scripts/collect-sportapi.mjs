@@ -50,6 +50,9 @@ if (status.last_attempt_date === today && status.state !== "quota_reset_ready" &
 }
 
 // Resume pending logos from the saved match list, without repeating fixture requests.
+const incoming = [];
+const errors = [];
+let footballRows = 0, basketballRows = 0;
 const resumeLogoOnly = status.last_attempt_date === today && !status.team_logo_collection_completed;
 if (!resumeLogoOnly) {
   status = { ...status, last_attempt_date: today, last_attempt_at: now.toISOString(),
@@ -112,9 +115,6 @@ const toState = (raw, live) => {
   if (["NS", "SCHEDULED", "TIMED"].includes(value)) return "upcoming";
   return "unknown";
 };
-const incoming = [];
-const errors = [];
-let footballRows = 0, basketballRows = 0;
 try {
   for (let offset = 0; offset < 7; offset++) {
     const day = new Date(Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate() + offset))
