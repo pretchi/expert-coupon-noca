@@ -1114,11 +1114,11 @@ async function appendAgentContext(prompt,match){
   const summary=memory.agent_summary||{},learning=memory.verified_learning||{};
   const compact={
    bilan_agents:{rencontres_controlees:summary.matches_reviewed||0,multi_sources:summary.multi_source_matches||0,recommandations_publiees:summary.recommendations_published||0,football:summary.football||{},basketball:summary.basketball||{}},
-   match_agent:report?{statut:report.status,sources_repertoriees:report.source_count,preuves_disponibles:report.available_evidence,preuves_manquantes:report.missing_evidence,decision:report.decision}:{statut:'aucun rapport agent correspondant dans la sélection prioritaire'},
+   match_agent:report?{statut:report.status,sources_repertoriees:report.source_count,preuves_disponibles:report.available_evidence,preuves_manquantes:report.missing_evidence,decision:report.decision,statistiques_sportives:report.statistics||null}:{statut:'aucun rapport agent correspondant dans la sélection prioritaire'},
    apprentissage_verifie:{previsions_finales_verifiees:learning.settled_verified_predictions||0,observations:learning.lessons||[],modification_automatique_parametres:false}
   };
   return prompt+'\\n\\nCONTEXTE AGENTS EXPERT COUPON (résumé contrôlé, ne constitue pas des statistiques brutes) :\\n'+JSON.stringify(compact)+
-   '\\nRÈGLES : les indicateurs de présence ne donnent pas le contenu des preuves. N’invente pas les résultats, chiffres, compositions ou blessures. Si une preuve manque, dis-le. Les cotes ne sont jamais une preuve sportive.';
+   '\\nRÈGLES : les indicateurs de présence ne donnent pas le contenu des preuves. N’invente pas les résultats, chiffres, compositions ou blessures. Si une preuve manque, dis-le. Les statistiques historiques fournies sont des moyennes descriptives, avec leur taille d'échantillon. Ne les présente pas comme des garanties ni comme des données en direct. Les cotes ne sont jamais une preuve sportive.';
  }catch(error){console.warn('Mémoire agents non transmise à Ollama:',error);return prompt;}
 }
 async function requestLocalAi(match){
