@@ -5,6 +5,7 @@ on:
     branches: [main]
     paths:
       - "*.html"
+      - "sportscore-feed.js"
       - "scripts/validate-site.mjs"
       - "scripts/build-public-match-details.mjs"
       - "scripts/calendar-organizer.mjs"
@@ -54,7 +55,7 @@ jobs:
           set -euo pipefail
           rm -rf _site
           mkdir -p _site/data
-          cp index.html calendar.html live.html analysis.html status.html local-ai.html _site/
+          cp index.html calendar.html live.html analysis.html status.html local-ai.html sportscore-feed.js _site/
           cp data/matches.json data/calendar.json data/simulation-lab.json data/system-status.json _site/data/
           if [ -f data/team-badges.json ]; then cp data/team-badges.json _site/data/; fi
           # Publish only aggregate, secret-free diagnostics consumed by the public status dashboard.
