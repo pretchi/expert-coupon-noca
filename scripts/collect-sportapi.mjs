@@ -361,7 +361,7 @@ for (const item of incoming) {
     const cached = logoCache.teams[sport + ":" + teamId];
     if (cached?.url && (!cached.name || norm(cached.name) === norm(item[side]))) {
       item[side + "_sportapi_logo"] = cached.url;
-      item[side + "_logo"] = item[side + "_badge_url"] || item["espn_" + side + "_logo"] || cached.url;
+      item[side + "_logo"] = cached.url || item[side + "_badge_url"] || item["espn_" + side + "_logo"] || null;
     }
   }
 }
@@ -373,7 +373,7 @@ for (const match of matches) {
     const cached = logoCache.teams[sport + ":" + teamId];
     if (cached?.url && (!cached.name || norm(cached.name) === norm(match[side]))) {
       match[side + "_sportapi_logo"] = cached.url;
-      match[side + "_logo"] = match[side + "_badge_url"] || match["espn_" + side + "_logo"] || cached.url;
+      match[side + "_logo"] = cached.url || match[side + "_badge_url"] || match["espn_" + side + "_logo"] || null;
     }
   }
 }
