@@ -119,6 +119,8 @@ dialog#detail.dialog>.report-toolbar>#close:focus-visible{outline:3px solid #b8e
 /* Le bouton ne doit jamais flotter au-dessus des pronostics */
 #detailContent #local-ai-pick #run-local-ai{float:none;display:block;clear:both;width:100%;min-height:44px;margin:12px 0 10px;padding:11px 14px;border:1px solid #286b5c;border-radius:11px;background:#0b2b27;color:#8ff0c4;font-size:12px;font-weight:900;text-align:center;cursor:pointer}
 #detailContent #local-ai-pick #run-local-ai:disabled{opacity:.7;cursor:wait}
+.tile.match-card .tile-signal{color:#b8e957;font-weight:950;letter-spacing:.01em}
+.analysis-gem-note{font-size:10px;color:#8da4bd}
 #detailContent #local-ai-pick #local-ai-result{display:block;clear:both;position:relative;width:100%;min-height:44px;margin:10px 0 0;padding:13px 14px;border:1px solid #cbd9ce;border-radius:11px;background:#f1f7f2;color:#183326;font-size:13px;font-weight:800;line-height:1.7;white-space:pre-wrap;overflow-wrap:anywhere;visibility:visible;opacity:1}
 </style>
 <style id="analysis-detail-black-text">
@@ -260,7 +262,34 @@ async function load(){
    if(!x||!y)return !x&&!y;
    return x===y||x.includes(y)||y.includes(x);
   };
-  const rankRow=r=>{const p=r.p||{};return (p.markets?Object.keys(p.markets).length*3:0)+(p.projection?5:0)+(p.evidence?2:0)+(r.m.statistics?2:0)+(p.generated_at?1:0);};
+  const confidenceValue=v=>{const s=String(v||'').toLowerCase();return /high|élevée|elevee/.test(s)?3:/moderate|modérée|moderee/.test(s)?2:/limited|limitée|limitee/.test(s)?1:0;};
+  const bestGemPick=row=>{
+   const p=row.p||{},out=[],add=(label,value)=>{const n=Number(value);if(Number.isFinite(n)&&n>=70&&n<=88)out.push({label,probability:n});};
+   if(row.kind==='basketball'){
+    const r=p.markets?.result||{};
+    add(row.m.home+' gagne',r.home_win_percent);add(row.m.away+' gagne',r.away_win_percent);
+    for(const x of p.markets?.totals||[])if(Number(x.line)>=210&&Number(x.line)<=250){add('Plus de '+x.line+' points',x.over_percent);add('Moins de '+x.line+' points',x.under_percent);}
+    for(const x of p.markets?.spreads||[]){add(row.m.home+' couvre '+x.home_handicap,x.home_cover_percent);add(row.m.away+' couvre le handicap',x.away_cover_percent);}
+   }else{
+    for(const x of p.markets?.result_1x2||[])add(x.selection==='1'?row.m.home:x.selection==='2'?row.m.away:'Match nul',x.probability_percent);
+    const b=p.markets?.both_teams_to_score||{};add('Les deux équipes marquent : oui',b.yes_percent);add('Les deux équipes marquent : non',b.no_percent);
+    for(const x of p.markets?.total_goals_over||[])if(Number(x.line)>=1.5&&Number(x.line)<=3.5){add('Plus de '+x.line+' buts',x.over_percent);add('Moins de '+x.line+' buts',x.under_percent);}
+   }
+   return out.sort((a,b)=>b.probability-a.probability)[0]||null;
+  };
+  const isGemCandidate=row=>{
+   const p=row.p||{},pick=bestGemPick(row),level=confidenceValue(p.confidence);
+   if(!pick||level<2)return false;
+   if(row.kind==='basketball'){
+    const sample=Math.min(Number(p.home?.sample_size||0),Number(p.away?.sample_size||0));
+    return sample>=8&&Number(row.m.independent_source_count||0)>=2;
+   }
+   const e=p.evidence||{},q=p.evidence_quality||{};
+   const sample=Math.min(Number(q.home_sample??e.home_recent_matches??0),Number(q.away_sample??e.away_recent_matches??0));
+   return p.agent==='independent-match-simulator-v1'&&p.diagnostic_status==='calculated'&&p.agent_opinion?.status==='published'&&sample>=8&&Number(e.source_count||0)>=3&&Number(e.source_domain_count||0)>=2;
+  };
+  const gemScore=row=>{const p=row.p||{},e=p.evidence||{},sample=row.kind==='basketball'?Math.min(Number(p.home?.sample_size||0),Number(p.away?.sample_size||0)):Math.min(Number(p.evidence_quality?.home_sample??e.home_recent_matches??0),Number(p.evidence_quality?.away_sample??e.away_recent_matches??0));return (confidenceValue(p.confidence)*100)+(sample*3)+(Number(e.source_count||row.m.independent_source_count||0)*2)+(bestGemPick(row)?.probability||0);};
+  const rankRow=r=>gemScore(r)+(r.p?.markets?Object.keys(r.p.markets).length:0);
   // Déduplication multi-source : identifiants d'événement communs, puis sport + équipes + compétition + horaire.
   // La compétition évite de fusionner deux affiches distinctes entre les mêmes clubs.
   const clusters=[];
@@ -278,18 +307,17 @@ async function load(){
    if(index<0)clusters.push({row});
    else if(rankRow(row)>rankRow(clusters[index].row))clusters[index]={row};
   }
-  const list=clusters.map(group=>group.row).sort((a,b)=>Date.parse(a.m.date)-Date.parse(b.m.date));
-  $('state').textContent=list.length+' analyse(s) répertoriée(s) · calendrier : '+date(md.generated_at)+' · simulations publiées : '+date(sd.generated_at);
-  if(!list.length){$('content').innerHTML='<div class="empty"><b>Aucune analyse validée dans les prochaines 48 heures</b><p class="muted">Seules les rencontres des prochaines 48 heures sont affichées ici. Les autres restent dans leurs rubriques respectives.</p></div>';return;}
+  const list=clusters.map(group=>group.row).filter(isGemCandidate).map(row=>({...row,pick:bestGemPick(row)})).sort((a,b)=>gemScore(b)-gemScore(a));
+  $('state').textContent=list.length+' pépite(s) retenue(s) · '+rows.size+' prédiction(s) publiées examinées · critères : confiance au moins modérée, échantillon et preuves suffisants.';
+  if(!list.length){$('content').innerHTML='<div class="empty"><b>Aucune pépite suffisamment solide pour le moment</b><p class="muted">Les rencontres sont examinées, mais seules les prédictions avec confiance au moins modérée, échantillons suffisants, sources vérifiées et un marché calculé entre 70 % et 88 % sont affichées. Aucune sélection n’est forcée.</p></div>';return;}
   const groups=new Map();for(const row of list){const k=new Intl.DateTimeFormat('en-CA',{timeZone:'Africa/Algiers',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date(row.m.date));if(!groups.has(k))groups.set(k,[]);groups.get(k).push(row);}
-  $('content').innerHTML=[...groups.entries()].map(([day,items])=>'<section class="day"><h2>'+esc(date(day+'T12:00:00Z').split(' à ')[0])+' · '+items.length+' analyse(s)</h2><div class="grid">'+items.map(({m,p,kind})=>{
-   const best=(p.markets?.result_1x2||[]).slice().sort((a,b)=>Number(b.probability_percent)-Number(a.probability_percent))[0];
-   const signal=best?((best.selection==='1'?m.home:best.selection==='2'?m.away:'Match nul')+' · '+pct(best.probability_percent)):p.projection?.lean||p.statistical_lean?.outcome||'Analyse disponible';
+  $('content').innerHTML=[...groups.entries()].map(([day,items])=>'<section class="day"><h2>'+esc(date(day+'T12:00:00Z').split(' à ')[0])+' · '+items.length+' pépite(s) classées</h2><div class="grid">'+items.map(({m,p,kind,pick})=>{
+   const signal=pick.label+' · '+pct(pick.probability);
    const sample=sampleLabel(p);
    const homeLogo=m.home_logo||m.home_badge_url||m.home_team?.logo||m.home_team?.logo_url||'';
    const awayLogo=m.away_logo||m.away_badge_url||m.away_team?.logo||m.away_team?.logo_url||'';
    const logoHtml=(url,name)=>url?'<img class="team-crest" src="'+esc(url)+'" alt="" loading="lazy" referrerpolicy="no-referrer">':'<span class="team-crest crest-fallback">'+esc(initials(name))+'</span>';
-   return '<button class="match-card compact-match tile" type="button" data-id="'+esc(m.id)+'"><span class="match-open"><span class="matchtop"><span class="competition"><span class="competition-name">'+esc(m.competition||m.sport||kind)+'</span></span><span class="status">'+esc(kind.toUpperCase())+'</span></span><span class="teams"><span class="team">'+logoHtml(homeLogo,m.home)+'<span class="teamname">'+esc(m.home)+'</span></span><b class="vs">VS</b><span class="team">'+logoHtml(awayLogo,m.away)+'<span class="teamname">'+esc(m.away)+'</span></span></span><span class="card-meta"><b class="kickoff">'+esc(new Intl.DateTimeFormat('fr-FR',{hour:'2-digit',minute:'2-digit',timeZone:'Africa/Algiers'}).format(new Date(m.date)))+'</b><span>· '+esc(sample)+'</span></span><span class="tile-signal">'+esc(signal)+'</span></span><span class="compact-footer"><span class="compact-date">Analyse publiée · '+esc(kind.toUpperCase())+'</span><span class="action primary">Ouvrir l’analyse ↗</span></span></button>';
+   return '<button class="match-card compact-match tile" type="button" data-id="'+esc(m.id)+'"><span class="match-open"><span class="matchtop"><span class="competition"><span class="competition-name">'+esc(m.competition||m.sport||kind)+'</span></span><span class="status">'+esc(kind.toUpperCase())+'</span></span><span class="teams"><span class="team">'+logoHtml(homeLogo,m.home)+'<span class="teamname">'+esc(m.home)+'</span></span><b class="vs">VS</b><span class="team">'+logoHtml(awayLogo,m.away)+'<span class="teamname">'+esc(m.away)+'</span></span></span><span class="card-meta"><b class="kickoff">'+esc(new Intl.DateTimeFormat('fr-FR',{hour:'2-digit',minute:'2-digit',timeZone:'Africa/Algiers'}).format(new Date(m.date)))+'</b><span>· '+esc(sample)+'</span></span><span class="tile-signal">★ PÉPITE · '+esc(signal)+'</span></span><span class="compact-footer"><span class="compact-date">Analyse publiée · '+esc(kind.toUpperCase())+'</span><span class="action primary">Ouvrir l’analyse ↗</span></span></button>';
   }).join('')+'</div></section>').join('');
   $('content').querySelectorAll('[data-id]').forEach(btn=>btn.addEventListener('click',()=>{const row=rows.get(btn.dataset.id);if(!row)return;const {m,p}=row,modelPrediction=row.matchPrediction||m.prediction||null;
    const markets=p.markets||{},probabilities=p.probabilities||modelPrediction?.probabilities||{},e=p.evidence||{},h2h=p.contextual_evidence?.head_to_head||{};
