@@ -15,6 +15,29 @@ function normalizeTeam(value) {
     .toLowerCase().replace(/\b(fc|cf|sc|afc|club)\b/g, " ").replace(/[^a-z0-9]+/g, " ").trim();
 }
 
+function isDirectSportApiLogo(value) {
+  try {
+    const url = new URL(String(value || ""));
+    return /(^|\.)sportapi\.ai$/i.test(url.hostname) &&
+      /\/api\/(?:basketball\/)?teams\/[^/]+\/logo\/?$/i.test(url.pathname);
+  } catch {
+    return false;
+  }
+}
+
+function resolvedTeamLogo(item, side) {
+  // Keep an already resolved ESPN/local logo; never let a direct SportAPI
+  // endpoint override the cached image downloaded into data/team-logos/.
+  const candidates = [
+    item["espn_" + side + "_logo"],
+    item[side + "_logo"],
+    item[side + "_badge_url"],
+    item[side + "_sportapi_logo"]
+  ].filter(value => typeof value === "string" && value.trim());
+  return candidates.find(value => !isDirectSportApiLogo(value)) ||
+    candidates.find(Boolean) || null;
+}
+
 // Fusionne les mêmes rencontres issues de plusieurs fournisseurs.
 // Les preuves restent toutes attachées à une seule fiche publique.
 function deduplicateMatches(items) {
@@ -66,8 +89,8 @@ function deduplicateMatches(items) {
     merged.push({
       ...primary,
       // Only pass through logos already resolved against their own provider IDs.
-      home_badge_url: ranked.map(item => item.home_logo || item.home_badge_url || item.home_sportapi_logo || item.espn_home_logo).find(Boolean) || null,
-      away_badge_url: ranked.map(item => item.away_logo || item.away_badge_url || item.away_sportapi_logo || item.espn_away_logo).find(Boolean) || null,
+      home_badge_url: ranked.map(item => resolvedTeamLogo(item, "home")).find(Boolean) || null,
+      away_badge_url: ranked.map(item => resolvedTeamLogo(item, "away")).find(Boolean) || null,
       sources,
       source_records: sourceRecords,
       source_urls: sourceUrls,
