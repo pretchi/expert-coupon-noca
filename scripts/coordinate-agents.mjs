@@ -47,8 +47,8 @@ const simulationFor = match => match?.sport === "basketball"
   : (simulationFresh ? simulationByMatch.get(String(match.id)) : null);
 const messages = [];
 const reports = [];
-const DEEP_REVIEW_WINDOW_HOURS = 72;
-// Seules les rencontres des 72 prochaines heures entrent dans l'analyse approfondie.
+const DEEP_REVIEW_WINDOW_HOURS = 48;
+// Seules les rencontres des 48 prochaines heures entrent dans l'analyse approfondie.
 // Le calendrier général reste indépendant et conserve toutes les rencontres à venir.
 const priorityQueue = canonicalMatches
   .map(match => ({ match, kickoff: Date.parse(match.kickoff_utc || match.date) }))
@@ -164,6 +164,12 @@ const externalSummary = {
   nflverse_status: externalSports.nfl_reference?.status || "not_loaded",
   sources: externalSports.sources || {}
 };
+const recentVerifiedResults = (archiveResearch.retrieval_index || [])
+  .filter(item => item?.verified_result === true && Number.isFinite(Date.parse(item.date || "")))
+  .sort((a, b) => Date.parse(b.date) - Date.parse(a.date))
+  .slice(0, 12)
+  .map(item => String(item.date).slice(0, 10) + " " + item.sport + ": " + item.home + " " + item.home_score + "–" + item.away_score + " " + item.away + " [" + (item.source || "source vérifiée") + "]")
+  .join("; ");
 const archiveSummary = {
   generated_at: archiveResearch.generated_at || null,
   verified_finished: Number(archiveResearch.coverage?.verified_finished || 0),
@@ -186,7 +192,7 @@ for (const agent of (promptCatalog.agents || [])) {
   );
   addMessage("archive-research-agent", agent.id, "shared_verified_archive_knowledge", null,
     "Mémoire historique interne : data/archive-research.json pour les résultats canoniques de clubs; data/archive-intelligence.json pour les profils nationaux séparés par sport/niveau, les références cricket et les statistiques NFL. Couverture : " + JSON.stringify(archiveSummary) +
-    " Filtrer par sport, niveau, équipe, compétition et date; conserver source, URL, licence et taille d’échantillon. Ne jamais mélanger une sélection nationale avec un club ni assimiler l’historique à une composition actuelle.");
+    " Résultats vérifiés récents pour comparaison et apprentissage : " + (recentVerifiedResults || "aucun résultat récent validé") + ". Filtrer par sport, niveau, équipe, compétition et date; conserver source, URL, licence et taille d’échantillon. Ne jamais mélanger une sélection nationale avec un club ni assimiler l’historique à une composition actuelle.");
 }
 
 for (const item of priorityQueue) {
@@ -263,10 +269,10 @@ for (const sport of sports) {
     };
     reports.push(finding);
     addMessage(agent, "verification-agent", "light_screening", match.id,
-      `Pré-contrôle structurel uniquement (pas une analyse sportive approfondie). État : ${state}. Éléments à documenter : ${missingEvidence.length ? missingEvidence.join("; ") : "aucun champ critique détecté"}. ${priorityById.has(String(match.id)) ? "Une mission approfondie est affectée dans la file du coordinateur." : "Hors fenêtre d'analyse approfondie de 72 heures."}`);
+      `Pré-contrôle structurel uniquement (pas une analyse sportive approfondie). État : ${state}. Éléments à documenter : ${missingEvidence.length ? missingEvidence.join("; ") : "aucun champ critique détecté"}. ${priorityById.has(String(match.id)) ? "Une mission approfondie est affectée dans la file du coordinateur." : "Hors fenêtre d'analyse approfondie de 48 heures."}`);
   }
   addMessage(agent, "central-coordinator", "sport_summary", null,
-    `Contrôle léger : ${reviewed} rencontres. Fiches nécessitant des données sportives supplémentaires : ${needsData}. Les ${priorityQueue.length} rencontres de la fenêtre d'analyse de 72 heures sont traitées par ordre de coup d'envoi.`);
+    `Contrôle léger : ${reviewed} rencontres. Fiches nécessitant des données sportives supplémentaires : ${needsData}. Les ${priorityQueue.length} rencontres de la fenêtre d'analyse de 48 heures sont traitées par ordre de coup d'envoi.`);
 }
 
 const duplicateGroups = new Map();
@@ -316,7 +322,7 @@ const decisions = {
   rule: "Le coordinateur ne bloque jamais un diagnostic indépendant déjà calculé. Il est transmis immédiatement avec son niveau de confiance et ses limites; les vérifications des autres agents continuent séparément. Aucune sélection de pari automatique n'est publiée sans preuves sportives suffisantes."
 };
 addMessage("central-coordinator", "expert-coupon-site", "daily_digest", null,
-  `Bilan quotidien : ${matches.length} pré-contrôles structurels (pas des analyses approfondies). ${invalidFixtures} fiches avec anomalies de métadonnées. ${reports.filter(report => report.status === "insufficient_sports_data" || report.status === "partial_evidence").length} fiches nécessitent des preuves sportives supplémentaires. ${priorityQueue.length} rencontres prioritaires sur 72 heures, ${taskQueue.filter(task => task.status === "completed").length} missions de collecte/comparaison terminées avec preuves et ${taskQueue.filter(task => task.status === "queued").length} missions encore en attente. Les diagnostics indépendants disponibles sont transmis sans attendre la vérification finale; aucune sélection de pari automatique n'est publiée.`);
+  `Bilan quotidien : ${matches.length} pré-contrôles structurels (pas des analyses approfondies). ${invalidFixtures} fiches avec anomalies de métadonnées. ${reports.filter(report => report.status === "insufficient_sports_data" || report.status === "partial_evidence").length} fiches nécessitent des preuves sportives supplémentaires. ${priorityQueue.length} rencontres prioritaires sur 48 heures, ${taskQueue.filter(task => task.status === "completed").length} missions de collecte/comparaison terminées avec preuves et ${taskQueue.filter(task => task.status === "queued").length} missions encore en attente. Les diagnostics indépendants disponibles sont transmis sans attendre la vérification finale; aucune sélection de pari automatique n'est publiée.`);
 
 const board = {
   schema_version: 1,
@@ -330,7 +336,7 @@ const board = {
   task_queue: taskQueue,
   orchestration: {
     brain: "central-coordinator",
-    policy: "Rencontres des 72 prochaines heures uniquement, classées par prochain coup d'envoi.",
+    policy: "Rencontres des 48 prochaines heures uniquement, classées par prochain coup d'envoi.",
     pipeline: ["spécialiste du sport : collecte", "form-analyst : forme récente", "statistics-analyst : comparaison statistique", "independent-simulator : simulation autonome publiée avant débat", "contrôle humain facultatif des compositions sur le site", "verification-agent : contrôle des preuves et confrontation", "central-coordinator : décision finale"],
     queued_tasks: taskQueue.filter(task => task.status === "queued").length,
     completed_tasks: taskQueue.filter(task => task.status === "completed").length,
