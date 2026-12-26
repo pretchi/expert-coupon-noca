@@ -41,6 +41,8 @@ button:disabled{opacity:.45;cursor:not-allowed}
 .selection-actions{display:flex;gap:7px}
 .selection-actions button{padding:6px 9px;font-size:11px}
 .note{font-size:11px;color:var(--muted);line-height:1.6}
+.edit-choice{display:grid;gap:5px;margin:10px 0;color:var(--muted);font-size:11px;font-weight:700}.edit-choice select{width:100%;min-width:0;border:1px solid #315579;border-radius:9px;background:#091a2d;color:var(--text);padding:9px;font-size:12px}.selection-actions button:disabled{opacity:.45}.controls button:disabled{opacity:.45}
+
 .warning{color:var(--amber)}
 footer{padding:12px 2px;color:var(--muted);font-size:10px}
 @media(max-width:520px){main{padding:10px 9px 32px}.stats{gap:6px}.stat{padding:8px}.stat b{font-size:17px}.match,.selection{padding:10px}}
@@ -68,6 +70,7 @@ footer{padding:12px 2px;color:var(--muted);font-size:10px}
   <button id="build" class="primary" disabled>Construire le coupon</button>
   <button id="refresh">Actualiser les analyses</button>
   <button id="clear">Vider le coupon</button>
+  <button id="validate" class="primary" disabled>Valider le coupon</button>
  </div>
  <p class="note">Le curseur règle le nombre maximal de rencontres. Une seule sélection automatique est retenue par match. Le constructeur ne transforme pas une simple statistique ou une projection en pari lorsqu'aucun marché probabilisé n'est publié.</p>
 </section>
@@ -88,10 +91,11 @@ footer{padding:12px 2px;color:var(--muted);font-size:10px}
 (() => {
 'use strict';
 const $=id=>document.getElementById(id);
-const state={rows:[],selections:[],loading:false};
+const state={rows:[],selections:[],loading:false,validated:false};
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const fmtDate=v=>{const d=new Date(v);return Number.isFinite(+d)?new Intl.DateTimeFormat('fr-FR',{day:'2-digit',month:'short',hour:'2-digit',minute:'2-digit',timeZone:'Africa/Algiers'}).format(d):'Date indisponible'};
-const pct=v=>Number.isFinite(Number(v))?Number(v).toFixed(1)+' %':'Non disponible';
+const pct=v=>v===null||v===undefined||v===''?'—':Number.isFinite(Number(v))?Number(v).toFixed(1)+' %':'Non disponible';
+const choiceMetric=c=>c.probability!==null&&c.probability!==undefined?pct(c.probability):'Écart projeté : '+Math.abs(Number(c.projectionMargin)||0).toFixed(1)+' pts';
 const rate=v=>{const n=Number(v);return Number.isFinite(n)?(n>1?n/100:n):null};
 function optionsFor(row){
  const p=row.prediction||{},m=row.match,markets=p.markets||{},out=[];
@@ -100,10 +104,16 @@ function optionsFor(row){
  for(const x of markets.double_chance||[])add('Double chance',x.selection,x.probability_percent,'Probabilité publiée dans l’analyse.');
  for(const x of markets.total_goals_over||[]){add('Total buts', 'Plus de '+x.line,x.over_percent,'Estimation publiée dans l’analyse.');add('Total buts','Moins de '+x.line,x.under_percent,'Estimation publiée dans l’analyse.');}
  if(markets.both_teams_to_score){add('Les deux équipes marquent','Oui',markets.both_teams_to_score.yes_percent);add('Les deux équipes marquent','Non',markets.both_teams_to_score.no_percent);}
- // Les fréquences de points propres à chaque équipe ne constituent pas
- // une probabilité de total combiné du match. Aucun pari basketball
- // n'est proposé tant qu'Analyses ne publie pas ce marché explicitement.
- return out.sort((a,b)=>b.probability-a.probability);
+ // Basketball : ne pas convertir les projections en pourcentages.
+ // Seule l'orientation explicite du modèle est retenue, avec confiance modérée.
+ if(row.kind==='basketball'){
+  const projection=p.projection||{},lean=projection.lean,margin=Number(projection.home_margin);
+  const confidence=String(p.confidence||'').toLowerCase();
+  if((lean==='avantage_domicile'||lean==='avantage_exterieur')&&Number.isFinite(margin)&&/modérée|moderate/.test(confidence)){
+   out.push({market:'Vainqueur · orientation du modèle',selection:lean==='avantage_domicile'?m.home:m.away,probability:null,projectionMargin:margin,detail:'Orientation publiée par le modèle basketball. Projection de points : '+Number(projection.home_points).toFixed(1)+' – '+Number(projection.away_points).toFixed(1)+'. Aucune probabilité de victoire publiée.'});
+  }
+ }
+ return out.sort((a,b)=>(Number(b.probability)||0)-(Number(a.probability)||0));
 }
 function analysisRows(md,sd,bd){
  const matches=Array.isArray(md)?md:(md.matches||[]),byId=new Map(matches.map(m=>[String(m.id),m]));
@@ -135,12 +145,16 @@ function renderAnalyses(){
 }
 function renderCoupon(){
  $('couponCount').textContent=state.selections.length;
- $('couponState').textContent=state.selections.length?'Brouillon · '+state.selections.length+' sélection(s)':'En attente';
+ $('couponState').textContent=state.validated?'Validé localement':state.selections.length?'Brouillon · '+state.selections.length+' sélection(s)':'En attente';
+ $('validate').disabled=!state.selections.length||state.validated;
+ $('build').disabled=!state.rows.some(r=>r.options.length)||state.validated;
+ $('clear').disabled=state.validated;
  $('coupon').innerHTML=state.selections.length?state.selections.map((s,i)=>{
   const m=s.match,src=sources(s);
-  return '<article class="selection"><div class="selection-head"><span class="pill">'+esc(String(m.sport||s.kind).toUpperCase())+'</span><div class="selection-actions"><button data-remove="'+i+'" aria-label="Retirer cette sélection">Retirer</button></div></div><div class="teams">'+esc(m.home)+' — '+esc(m.away)+'</div><div class="market">'+esc(s.choice.market)+' : '+esc(s.choice.selection)+'</div><div class="between"><span class="meta">'+fmtDate(m.date)+'</span><b>'+pct(s.choice.probability)+'</b></div><p class="meta">Confiance du modèle : '+esc(s.prediction?.confidence||'non précisée')+' · '+esc(m.competition||'')+'</p><p class="note">'+esc(s.choice.detail||'Marché issu de l’analyse publiée.')+(src.length?' · Sources : '+src.map(esc).join(' · '):'')+'</p></article>';
+  return '<article class="selection"><div class="selection-head"><span class="pill">'+esc(String(m.sport||s.kind).toUpperCase())+'</span><div class="selection-actions"><button data-remove="'+i+'" '+(state.validated?'disabled':'')+' aria-label="Retirer cette sélection">Retirer</button></div></div><div class="teams">'+esc(m.home)+' — '+esc(m.away)+'</div><div class="market">'+esc(s.choice.market)+' : '+esc(s.choice.selection)+'</div><div class="between"><span class="meta">'+fmtDate(m.date)+'</span><b>'+choiceMetric(s.choice)+'</b></div><label class="edit-choice">Modifier la sélection <select data-choice="'+i+'" '+(state.validated?'disabled':'')+'>'+s.options.map((o,j)=>'<option value="'+j+'" '+(o===s.choice?'selected':'')+'>'+esc(o.market+' · '+o.selection+(o.probability!=null?' · '+pct(o.probability):' · projection '+Math.abs(Number(o.projectionMargin)||0).toFixed(1)+' pts'))+'</option>').join('')+'</select></label><p class="meta">Confiance du modèle : '+esc(s.prediction?.confidence||'non précisée')+' · '+esc(m.competition||'')+'</p><p class="note">'+esc(s.choice.detail||'Marché issu de l’analyse publiée.')+(src.length?' · Sources : '+src.map(esc).join(' · '):'')+'</p></article>';
  }).join(''):'<div class="empty">Aucune sélection dans le coupon pour le moment.</div>';
- $('coupon').querySelectorAll('[data-remove]').forEach(b=>b.addEventListener('click',()=>{state.selections.splice(Number(b.dataset.remove),1);renderCoupon();}));
+ $('coupon').querySelectorAll('[data-remove]').forEach(b=>b.addEventListener('click',()=>{if(state.validated)return;state.selections.splice(Number(b.dataset.remove),1);renderCoupon();}));
+ $('coupon').querySelectorAll('[data-choice]').forEach(sel=>sel.addEventListener('change',()=>{if(state.validated)return;const item=state.selections[Number(sel.dataset.choice)];if(item)item.choice=item.options[Number(sel.value)];renderCoupon();}));
 }
 async function load(){
  if(state.loading)return;state.loading=true;$('connection').textContent='Actualisation des analyses…';$('build').disabled=true;
@@ -159,10 +173,11 @@ $('build').addEventListener('click',()=>{
  const limit=Math.min(50,Math.max(1,Number($('matchLimit').value)||1));
  const candidates=state.rows.filter(r=>r.options.length).map(r=>({...r,choice:r.options[0]}));
  candidates.sort((a,b)=>b.choice.probability-a.choice.probability||Date.parse(a.match.date)-Date.parse(b.match.date));
- state.selections=candidates.slice(0,limit);renderCoupon();
+ state.validated=false;state.selections=candidates.slice(0,limit);renderCoupon();
 });
 $('refresh').addEventListener('click',load);
-$('clear').addEventListener('click',()=>{state.selections=[];renderCoupon();});
+$('clear').addEventListener('click',()=>{if(state.validated)return;state.selections=[];renderCoupon();});
+$('validate').addEventListener('click',()=>{if(!state.selections.length||state.validated)return;state.validated=true;renderCoupon();$('coupon').insertAdjacentHTML('afterbegin','<div class="empty">Coupon validé localement. Aucune mise ni aucun pari n’est transmis à un bookmaker.</div>');});
 load();
 })();
 </script>
