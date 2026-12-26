@@ -9,7 +9,7 @@ const normalize = value => String(value || "").normalize("NFKD").toLowerCase()
   .replace(/[\\u0300-\\u036f]/g, "").replace(/[^a-z0-9]+/g, " ").trim();
 const validUrl = value => { try { return ["http:", "https:"].includes(new URL(String(value)).protocol); } catch { return false; } };
 const METRICS = {
-  football: ["totalShots","shotsOnTarget","wonCorners","foulsCommitted","yellowCards","redCards","offsides","saves","possessionPct","totalTackles","interceptions"],
+  football: ["totalShots","shotsOnTarget","wonCorners","foulsCommitted","yellowCards","redCards","offsides","saves","possessionPct","totalTackles","interceptions","blockedShots","totalPasses","accuratePasses","passPct","totalCrosses","accurateCrosses","totalClearance","effectiveTackles","totalLongBalls","accurateLongBalls","longballPct","penaltyKickShots","penaltyKickGoals","firstHalfGoals","secondHalfGoals"],
   basketball: ["fieldGoalPct","threePointFieldGoalPct","freeThrowPct","totalRebounds","offensiveRebounds","defensiveRebounds","assists","steals","blocks","turnovers","pointsInPaint","fastBreakPoints","fouls"]
 };
 export function buildMatchStatistics(matchesData, cache, now = Date.now()) {
