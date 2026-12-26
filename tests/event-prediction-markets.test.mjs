@@ -33,3 +33,16 @@ test("does not publish event markets without verified metric samples",()=>{
  assert.equal(result.markets.length,0);
  assert.ok(result.missing_metrics.includes("wonCorners"));
 });
+
+test("handles high-volume count statistics without invalid probabilities",()=>{
+ const result=buildEventPredictionMarkets(
+  {metrics:{totalPasses:{average:480,sample_size:5}}},
+  {metrics:{totalPasses:{average:510,sample_size:5}}}
+ );
+ const passes=result.markets.find(x=>x.key==="totalPasses");
+ assert.equal(passes.expected_total,990);
+ for(const row of passes.total.lines){
+  assert.ok(Number.isFinite(row.over_percent));
+  assert.ok(Math.abs(row.over_percent+row.under_percent-100)<0.11);
+ }
+});
