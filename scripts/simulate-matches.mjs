@@ -1,5 +1,6 @@
 import fs from "node:fs/promises";
 import { readKnowledgeDatabase } from "./knowledge-store.mjs";
+import { buildEventPredictionMarkets } from "./event-prediction-markets.mjs";
 
 // Independent football simulator. Deliberately reads only verified sports results;
 // bookmaker odds, bookmaker predictions and other agents' conclusions are not inputs.
@@ -7,10 +8,11 @@ const readJson = async (path, fallback) => {
   try { return JSON.parse(await fs.readFile(path, "utf8")); }
   catch { return fallback; }
 };
-const [matchesData, knowledge, archiveResearch] = await Promise.all([
+const [matchesData, knowledge, archiveResearch, matchStatistics] = await Promise.all([
   readJson("data/matches.json", { matches: [] }),
   readKnowledgeDatabase(),
-  readJson("data/archive-research.json", { generated_at: null, coverage: {}, teams: {}, head_to_head: {} })
+  readJson("data/archive-research.json", { generated_at: null, coverage: {}, teams: {}, head_to_head: {} }),
+  readJson("data/match-statistics.json", { fixtures: {} })
 ]);
 const archiveResearchAge = Date.now() - Date.parse(archiveResearch.generated_at || "");
 const archiveResearchFresh = Number.isFinite(archiveResearchAge) && archiveResearchAge >= 0 &&
@@ -195,12 +197,15 @@ for (const fixture of candidates) {
     .filter(item => item.sport === "football" && Date.parse(item.date || "") < kickoff &&
       validHttpUrl(item.source_url) &&
       Number.isFinite(Date.parse(item.verified_at || ""))).slice(0, 5);
+  const eventStatistics = matchStatistics.fixtures?.[String(fixture.id)] || null;
+  const eventMarketResult = buildEventPredictionMarkets(eventStatistics?.home, eventStatistics?.away);
   predictions.push({
     match_id: String(fixture.id), sport: "football", competition: fixture.competition || null,
     kickoff: fixture.date, home: fixture.home, away: fixture.away,
     generated_at: nowIso, agent: "independent-match-simulator-v1",
     independence: { bookmaker_data_used: false, other_agent_predictions_used: false,
-      inputs: ["recent_verified_team_results", "home_away_split", "recency_weighting"],
+      inputs: ["recent_verified_team_results", "home_away_split", "recency_weighting",
+        ...(eventMarketResult.markets.length ? ["verified_recent_event_statistics_for_event_markets"] : [])],
       contextual_evidence_not_used_for_probabilities: ["verified_head_to_head"] },
     contextual_evidence: {
       head_to_head: {
@@ -241,7 +246,8 @@ for (const fixture of candidates) {
         { selection: "1+BTTS", probability_percent: round(scores.filter(x=>{const [h,a]=x.score.split("-").map(Number);return h>a&&h>0&&a>0;}).reduce((sum,x)=>sum+x.probability,0)) },
         { selection: "X+BTTS", probability_percent: round(scores.filter(x=>x.score.split("-").every(v=>Number(v)>0) && x.score.split("-")[0]===x.score.split("-")[1]).reduce((sum,x)=>sum+x.probability,0)) },
         { selection: "2+BTTS", probability_percent: round(scores.filter(x=>{const [h,a]=x.score.split("-").map(Number);return a>h&&h>0;}).reduce((sum,x)=>sum+x.probability,0)) }
-      ]
+      ],
+      event_statistics: eventMarketResult.markets
     },
     evidence: { home_recent_matches: homeRows.length, away_recent_matches: awayRows.length,
       minimum_sample: sample, source_urls: sourceUrls, source_count: sourceUrls.length, source_domain_count: sourceDomains.length,
@@ -266,11 +272,30 @@ for (const fixture of candidates) {
     limitations: [
       "Probabilités exploratoires, non garanties et non encore validées par backtest walk-forward.",
       ...(sample < 3 ? ["Historique vérifié très réduit pour au moins une équipe : les probabilités sont affichées avec une confiance très faible."] : []),
-      "Aucun marché de tirs, corners, cartons ou touches n'est estimé sans données historiques vérifiées."
+      ...(eventMarketResult.markets.length
+        ? ["Marchés événementiels exploratoires calculés à partir des moyennes ESPN vérifiées; chaque marché conserve son échantillon et sa confiance."]
+        : ["Aucun marché événementiel n'est estimé faute de moyennes statistiques ESPN vérifiées suffisantes."])
     ]
   });
   coverage.simulated++;
 }
+const eventCoverageMap = {
+  totalShots:"shots", shotsOnTarget:"shots_on_target", wonCorners:"corners",
+  yellowCards:"yellow_cards", redCards:"red_cards", foulsCommitted:"fouls",
+  offsides:"offsides", saves:"goalkeeper_saves", totalTackles:"tackles",
+  interceptions:"interceptions", blockedShots:"blocked_shots", totalPasses:"total_passes",
+  accuratePasses:"completed_passes", totalCrosses:"crosses", accurateCrosses:"accurate_crosses",
+  totalClearance:"clearances", effectiveTackles:"effective_tackles",
+  totalLongBalls:"long_balls", accurateLongBalls:"accurate_long_balls",
+  penaltyKickShots:"penalties", penaltyKickGoals:"penalty_goals",
+  firstHalfGoals:"first_half_goals", secondHalfGoals:"second_half_goals"
+};
+const generatedEventKeys = new Set(predictions.flatMap(item => (item.markets?.event_statistics || []).map(market => market.key)));
+coverage.fixtures_with_event_markets = predictions.filter(item => (item.markets?.event_statistics || []).length > 0).length;
+coverage.event_markets_generated = predictions.reduce((sum,item) => sum + (item.markets?.event_statistics || []).length,0);
+coverage.markets_predicted = [...new Set([...coverage.markets_predicted,...[...generatedEventKeys].map(key=>eventCoverageMap[key]||key)])];
+coverage.markets_waiting_for_event_data = Object.entries(eventCoverageMap)
+  .filter(([key]) => !generatedEventKeys.has(key)).map(([,label]) => label);
 const output = {
   schema_version: 1, generated_at: nowIso, agent: "independent-match-simulator-v1",
   policy: ["Décider à partir des seules données sportives datées et vérifiables.",
