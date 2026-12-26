@@ -146,7 +146,7 @@ const date=v=>{const d=new Date(v);return Number.isFinite(+d)?new Intl.DateTimeF
 const pct=v=>Number.isFinite(Number(v))?Number(v).toFixed(1)+' %':'Non disponible';
 const sourceLinks=(m,p)=>{const h2h=p.contextual_evidence?.head_to_head?.matches||[];const urls=[...(m.source_urls||[]),...(m.source_records||[]).map(x=>x.source_url),...(m.statistics?.source_url?[m.statistics.source_url]:[]),...(p.evidence?.source_urls||[]),...h2h.map(x=>x.source_url),...(p.home?.recent_results||[]).map(x=>x.source_url),...(p.away?.recent_results||[]).map(x=>x.source_url)].filter(u=>typeof u==='string'&&/^https?:\/\//i.test(u));return [...new Set(urls)].map(u=>'<p class="source"><a href="'+esc(u)+'" target="_blank" rel="noopener noreferrer">'+esc(u)+'</a></p>').join('')||'<p class="muted">Aucune URL de source publiée avec cette analyse.</p>';};
 const sampleLabel=p=>{const e=p.evidence||{};if(p.sample)return (p.sample.home??'—')+' / '+(p.sample.away??'—')+' matchs';if(Number.isFinite(Number(e.home_recent_matches))||Number.isFinite(Number(e.away_recent_matches)))return (e.home_recent_matches??'—')+' / '+(e.away_recent_matches??'—')+' matchs · archives '+(e.home_confirmed_archive_sample??0)+' / '+(e.away_confirmed_archive_sample??0);return 'Échantillon non communiqué';};
-let reportSectionIndex=0;const initials=v=>String(v||'EC').trim().split(/\s+/).slice(0,2).map(x=>x[0]).join('').toUpperCase()||'EC';const marketSection=(title,body)=>body?'<section class="detail" id="report-section-'+(++reportSectionIndex)+'"><h3><span class="section-index">'+String(reportSectionIndex).padStart(2,'0')+'</span>'+esc(title)+'</h3>'+body+'</section>':'';
+let reportSectionIndex=0;const initials=v=>String(v||'EC').trim().split(/\s+/).slice(0,2).map(x=>x[0]).join('').toUpperCase()||'EC';const marketSection=(title,body)=>body?'<section class="detail'+(/statistiques|événementielles/i.test(title)?' statistics-section':'')+'" id="report-section-'+(++reportSectionIndex)+'"><h3><span class="section-index">'+String(reportSectionIndex).padStart(2,'0')+'</span>'+esc(title)+'</h3>'+body+'</section>':'';
 async function load(){
  try{
   const [cr,sr,br]=await Promise.all([fetch('./data/calendar.json',{cache:'no-store'}),fetch('./data/simulation-lab.json',{cache:'no-store'}),fetch('./data/basketball-simulation-lab.json',{cache:'no-store'}).catch(()=>null)]);
@@ -409,5 +409,16 @@ dialog#detail.dialog #detailContent small,
 dialog#detail.dialog #detailContent .muted{font-weight:600!important}
 dialog#detail.dialog #detailContent strong,
 dialog#detail.dialog #detailContent b{font-weight:800!important}
+</style>
+
+<style id="analysis-statistics-text-bolder">
+/* Renforcer légèrement le poids du texte dans les rubriques statistiques uniquement */
+dialog#detail.dialog #detailContent .statistics-section p,
+dialog#detail.dialog #detailContent .statistics-section li,
+dialog#detail.dialog #detailContent .statistics-section span,
+dialog#detail.dialog #detailContent .statistics-section summary,
+dialog#detail.dialog #detailContent .statistics-section small{font-weight:700!important}
+dialog#detail.dialog #detailContent .statistics-section b,
+dialog#detail.dialog #detailContent .statistics-section strong{font-weight:900!important}
 </style>
 </body></html>
