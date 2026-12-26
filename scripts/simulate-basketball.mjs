@@ -123,7 +123,7 @@ for (const match of fixtures) {
   const away = summarize(awayRows);
   const homeVenue = home.venue_split.home;
   const awayVenue = away.venue_split.away;
-  const enough = homeRows.length >= 5 && awayRows.length >= 5;
+  const enough = homeRows.length >= 3 && awayRows.length >= 3;
   let projection = null;
   let confidence = "limitée";
   let status = "insufficient_history";
@@ -144,7 +144,8 @@ for (const match of fixtures) {
       method: "moyenne attaque/défense avec pondération domicile/extérieur (65 % venue, 35 % global si échantillon venue ≥ 3)"
     };
     confidence = homeRows.length >= 8 && awayRows.length >= 8 &&
-      homeVenue.sample_size >= 3 && awayVenue.sample_size >= 3 ? "modérée" : "limitée";
+      homeVenue.sample_size >= 3 && awayVenue.sample_size >= 3 ? "modérée" :
+      homeRows.length >= 5 && awayRows.length >= 5 ? "limitée" : "très limitée";
     status = "available";
   }
   const usedRows = [...homeRows, ...awayRows];
