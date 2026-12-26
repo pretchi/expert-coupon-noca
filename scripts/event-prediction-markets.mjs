@@ -23,7 +23,17 @@ const METRICS = [
   ["penaltyKickShots","Penalties tentés"],
   ["penaltyKickGoals","Buts sur penalty"],
   ["firstHalfGoals","Buts en première mi-temps"],
-  ["secondHalfGoals","Buts en deuxième mi-temps"]
+  ["secondHalfGoals","Buts en deuxième mi-temps"],
+  ["totalRebounds","Rebonds totaux"],
+  ["offensiveRebounds","Rebonds offensifs"],
+  ["defensiveRebounds","Rebonds défensifs"],
+  ["assists","Passes décisives"],
+  ["steals","Interceptions"],
+  ["blocks","Contres"],
+  ["turnovers","Pertes de balle"],
+  ["pointsInPaint","Points dans la raquette"],
+  ["fastBreakPoints","Points en contre-attaque"],
+  ["fouls","Fautes basket"]
 ];
 const poisson = lambda => {
   if (lambda === 0) return [1];
