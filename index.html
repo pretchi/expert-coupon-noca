@@ -722,13 +722,27 @@ function searchableText(m){
  searchIndexCache.set(m,cached);
  return cached;
 }
+function matchEndTimestamp(m){
+ const candidates=[m.end_datetime,m.end_time,m.actual_end_time,m.finished_at,m.completed_at,m.match_end,m.end_timestamp,m.endDateTime];
+ for(const value of candidates){
+  if(value===null||value===undefined||value==='')continue;
+  const timestamp=typeof value==='number'?(value<1e12?value*1000:value):Date.parse(String(value));
+  if(Number.isFinite(timestamp))return timestamp;
+ }
+ return null;
+}
 function effectiveStatus(m){
  const providerStatus=String(m.status||'unknown').toLowerCase();
- const kickoff=Date.parse(m.date);
- if(providerStatus==='finished'||providerStatus==='live')return providerStatus;
- if(providerStatus==='upcoming'&&Number.isFinite(kickoff)&&kickoff>Date.now())return 'upcoming';
- // Une heure de coup d'envoi dépassée ne prouve pas que le match a commencé.
- // Sans confirmation de la source, on le retire des rencontres à venir.
+ const now=Date.now(),kickoff=Date.parse(m.date),endTime=matchEndTimestamp(m);
+ if(['finished','complete','completed','ended','after','ft'].includes(providerStatus))return 'finished';
+ if(['live','in_progress','playing','1h','2h','ht','extra_time','penalties'].includes(providerStatus))return 'live';
+ if(Number.isFinite(endTime)&&endTime<=now)return 'finished';
+ if(providerStatus==='upcoming'&&Number.isFinite(kickoff)){
+  if(kickoff>now)return 'upcoming';
+  // Après le coup d'envoi, conserver la rencontre uniquement si sa fin prévue/réelle est fournie et encore future.
+  if(Number.isFinite(endTime)&&endTime>now)return 'upcoming';
+ }
+ // Ne jamais déclarer un match terminé sur la seule base de sa date ou de son coup d'envoi.
  return 'unconfirmed';
 }
 function filtered(){const now=Date.now(),limit=now+24*60*60*1000;return all.filter(m=>{const currentStatus=effectiveStatus(m),kickoff=Date.parse(m.date);const matchesSport=sport==='all'||m.sport===sport;if(currentStatus!=='upcoming'||!Number.isFinite(kickoff)||kickoff<=now||kickoff>limit||!matchesSport)return false;return !searchQuery||searchableText(m).includes(searchQuery);}).sort((a,b)=>Date.parse(a.date)-Date.parse(b.date));}
