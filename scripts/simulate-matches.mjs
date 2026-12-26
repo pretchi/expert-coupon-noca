@@ -23,6 +23,7 @@ const archiveMemoryH2H = archiveMemoryFresh ? archiveMemory.head_to_head || {} :
 const archiveConfirmedScores = Number(archiveMemory.coverage?.verified_finished || 0);
 const now = new Date();
 const nowIso = now.toISOString();
+const detailHistoryVerifiedAt = matchesData.historical_results_enrichment?.generated_at || matchesData.generated_at || null;
 const validHttpUrl = value => { try { const url = new URL(String(value || "")); return url.protocol === "http:" || url.protocol === "https:"; } catch { return false; } };
 const normalize = value => String(value || "").normalize("NFKD").toLowerCase()
   .replace(/[\u0300-\u036f]/g, "").replace(/[^a-z0-9]+/g, " ").trim();
@@ -67,7 +68,8 @@ const recentFor = (fixture, team, kickoff) => {
       dataset: "confirmed_archive"
     }))
     .filter(row => row.sport === "football");
-  const combined = [...(section?.results || []), ...(detailSection?.results || []), ...archived, ...studied];
+  const combined = [...(section?.results || []), ...(detailSection?.results || []), ...archived, ...studied]
+    .map(row => ({ ...row, verified_at: row.verified_at || detailHistoryVerifiedAt }));
   const unique = new Map();
   for (const row of combined) {
     if (!validResult(row)) continue;
