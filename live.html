@@ -238,7 +238,7 @@ function detailBlocks(obj){
  });
  else if(match?.stats&&typeof match.stats==='object')Object.entries(match.stats).forEach(([k,v])=>addStat(labelize(k),v));
  if(statRows.length)sections.push('<section class="detail-section" id="liveStats"><h3>Statistiques</h3><div class="detail-grid">'+statRows.join('')+'</div></section>');
- else if(Array.isArray(match?.stats))sections.push('<section class="detail-section"><h3>Statistiques</h3><p class="detail-empty">SportScore ne fournit pas de statistiques détaillées pour cette rencontre.</p></section>');
+ else sections.push('<section class="detail-section" id="liveStats"><h3>Statistiques</h3><p class="detail-empty">SportScore ne fournit pas de statistiques détaillées pour cette rencontre.</p></section>');
  const lineups=match?.lineups;
  if(lineups&&typeof lineups==='object'){
   const groups=[];
