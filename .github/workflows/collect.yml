@@ -10,6 +10,7 @@ on:
       - "scripts/collect-external-sports-data.mjs"
       - "scripts/collect-balldontlie.mjs"
       - "scripts/collect-sportapi.mjs"
+      - "scripts/collect-sportapi-team-statistics.mjs"
       - "scripts/collect-espn-event-statistics.mjs"
       - "scripts/monitor-api-quotas.mjs"
       - "config/api-keys.json"
@@ -63,6 +64,7 @@ jobs:
           node --check scripts/collect.mjs
           node --check scripts/collect-diversified-sources.mjs
           node --check scripts/collect-sportapi.mjs
+          node --check scripts/collect-sportapi-team-statistics.mjs
           node --check scripts/collect-espn-event-statistics.mjs
       # Run independent quota-limited providers first; the main collector
       # merges their matches.json records instead of overwriting them.
@@ -96,6 +98,11 @@ jobs:
         run: node scripts/collect-sportapi.mjs
       - name: Collect public fixtures
         run: node scripts/collect.mjs
+      - name: Collect verified SportAPI recent team statistics (free quota guarded)
+        continue-on-error: true
+        env:
+          SPORTAPI_API_KEY: ${{ secrets.SPORTAPI_API_KEY }}
+        run: node scripts/collect-sportapi-team-statistics.mjs
       # Attach verified box-score statistics from recent completed games to upcoming fixtures.
       - name: Collect recent ESPN event statistics
         continue-on-error: true
@@ -165,6 +172,8 @@ jobs:
             data/football-data-org-data.json \
             data/football-data-org-status.json \
             data/sportapi-status.json \
+            data/sportapi-team-statistics.json \
+            data/sportapi-team-statistics-status.json \
             data/sportapi-team-logos.json \
             data/api-quota-status.json \
             data/source-observations.json \
