@@ -196,7 +196,125 @@ dialog#matchDialog{position:fixed;inset:0;margin:auto;width:calc(100vw - 8px);ma
 dialog#matchDialog[open]{display:block}
 dialog#matchDialog::backdrop{background:rgba(5,13,24,.78);backdrop-filter:blur(5px)}
 @media(max-width:680px){dialog#matchDialog{width:calc(100vw - 8px);height:auto;max-height:96dvh;border-radius:17px}}
-</style></head>
+<style id="calendar-dossier-exact">
+/* EXPERT COUPON — modern match dossier */
+dialog#matchDialog{
+ width:min(1040px,calc(100vw - 24px));max-width:1040px;max-height:95dvh;
+ margin:auto;padding:0;overflow:auto;overscroll-behavior:contain;scrollbar-width:thin;
+ color:#17212b;background:#f3f5f7;border:1px solid #dce2e8;border-radius:22px;
+ box-shadow:0 32px 100px #02081770
+}
+dialog#matchDialog::backdrop{background:#07111dcc;backdrop-filter:blur(9px)}
+dialog#matchDialog .dossier-shell{min-width:0;background:#f3f5f7}
+dialog#matchDialog .dossier-toolbar{position:sticky;top:0;z-index:30;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 18px;background:#fff;border-bottom:1px solid #e6eaf0}
+dialog#matchDialog .dossier-brand{display:flex;align-items:center;gap:10px;min-width:0}
+dialog#matchDialog .dossier-mark{display:grid;place-items:center;width:32px;height:32px;border-radius:10px;background:#c8f36a;color:#14210c;font-size:16px;font-weight:1000}
+dialog#matchDialog .dossier-brand strong{display:block;color:#111827;font-size:11px;letter-spacing:.12em}
+dialog#matchDialog .dossier-brand small{display:block;margin-top:2px;color:#7b8794;font-size:10px}
+dialog#matchDialog #dialogState{display:inline-flex;align-items:center;gap:6px;margin-left:4px;padding:6px 9px;border:1px solid #d8e8b6;border-radius:30px;background:#f4f9e9;color:#48651c;font-size:10px;font-weight:800}
+dialog#matchDialog .close{flex:none;padding:8px 12px;border:1px solid #e1e6ec;border-radius:10px;background:#fff;color:#263241;font-size:12px;font-weight:800}
+.visually-hidden{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+dialog#matchDialog .match-hero{position:relative;overflow:hidden;padding:24px 25px 21px;background:radial-gradient(ellipse at 50% -20%,#315348 0%,transparent 48%),linear-gradient(120deg,#101d2b,#142d2c 70%,#1e382b);color:#fff}
+dialog#matchDialog .match-hero:after{content:"";position:absolute;right:-65px;bottom:-150px;width:310px;height:310px;border:1px solid #d4f77b24;border-radius:50%;box-shadow:0 0 0 28px #d4f77b0b,0 0 0 58px #d4f77b08;pointer-events:none}
+dialog#matchDialog .match-hero-top{position:relative;z-index:1;display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:22px}
+dialog#matchDialog .match-hero-top span{padding:6px 9px;border:1px solid #ffffff25;border-radius:7px;background:#ffffff0d;color:#d7e4df;font-size:10px;font-weight:800;letter-spacing:.07em;text-transform:uppercase}
+dialog#matchDialog .match-hero-top span:first-child{border-color:#c8f36a55;background:#c8f36a18;color:#d8f89b}
+dialog#matchDialog .match-versus{position:relative;z-index:1;display:grid;grid-template-columns:minmax(0,1fr) 112px minmax(0,1fr);align-items:center;gap:14px}
+dialog#matchDialog .team-identity{display:flex;flex-direction:column;align-items:center;gap:9px;min-width:0;text-align:center}
+dialog#matchDialog .team-badge{display:grid;place-items:center;width:70px;height:70px;border:1px solid #ffffff2b;border-radius:22px;background:linear-gradient(145deg,#ffffff24,#ffffff0b);box-shadow:inset 0 1px #ffffff20;color:#e2f5ad;font-size:22px;font-weight:950;letter-spacing:-.04em}
+dialog#matchDialog .team-identity strong{max-width:100%;color:#fff;font-size:clamp(15px,2.4vw,21px);line-height:1.18;overflow-wrap:anywhere}
+dialog#matchDialog .team-identity small{color:#a8b9b4;font-size:9px;font-weight:850;letter-spacing:.15em}
+dialog#matchDialog .versus-center{display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center}
+dialog#matchDialog .versus-center span{display:grid;place-items:center;width:42px;height:42px;border:1px solid #d6f58c55;border-radius:50%;background:#c8f36a;color:#182411;font-size:12px;font-weight:1000;box-shadow:0 0 28px #c8f36a25}
+dialog#matchDialog .versus-center strong{color:#e7f0e8;font-size:11px;line-height:1.35}
+dialog#matchDialog #dialogSub{position:relative;z-index:1;margin:20px 0 0;color:#b9c8c2;font-size:11px;text-align:center}
+dialog#matchDialog .match-info{margin:0;padding:15px 20px;background:#fff;border-bottom:1px solid #e7ebef}
+dialog#matchDialog .match-info summary{display:flex;align-items:center;justify-content:space-between;gap:10px;cursor:pointer;list-style:none;color:#263241;font-size:12px;font-weight:850}
+dialog#matchDialog .match-info summary::-webkit-details-marker{display:none}
+dialog#matchDialog .match-info summary:after{content:"＋";display:grid;place-items:center;width:25px;height:25px;border-radius:8px;background:#f0f3f5;color:#42505d;font-size:16px}
+dialog#matchDialog .match-info[open] summary:after{content:"−"}
+dialog#matchDialog .detailgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:13px}
+dialog#matchDialog .detailgrid>div{min-width:0;padding:10px 11px;border:1px solid #e8edf0;border-radius:10px;background:#f8fafb}
+dialog#matchDialog .detailgrid small{display:block;margin-bottom:5px;color:#7b8794;font-size:9px;font-weight:800;letter-spacing:.07em;text-transform:uppercase}
+dialog#matchDialog .detailgrid strong{display:block;color:#263241;font-size:12px;line-height:1.35;overflow-wrap:anywhere}
+dialog#matchDialog .prediction-feature{margin:16px 18px 0;padding:17px;border:1px solid #dce5d0;border-radius:16px;background:#fff;box-shadow:0 5px 18px #14202b08}
+dialog#matchDialog .prediction-feature>h4{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0 0 13px;color:#17212b;font-size:14px;font-weight:950}
+dialog#matchDialog .prediction-feature>h4:after{content:"MODÈLE INDÉPENDANT";padding:5px 8px;border-radius:6px;background:#f1f8e5;color:#5a7429;font-size:8px;letter-spacing:.08em}
+dialog#matchDialog .dossier-nav{position:sticky;top:57px;z-index:15;display:flex;gap:7px;overflow:auto;padding:11px 18px;background:#f3f5f7eF;border-bottom:1px solid #e2e7ec;scrollbar-width:none}
+dialog#matchDialog .dossier-nav a{flex:none;padding:8px 11px;border:1px solid #dfe5e9;border-radius:9px;background:#fff;color:#536171;font-size:10px;font-weight:800;text-decoration:none;white-space:nowrap}
+dialog#matchDialog .dossier-nav a:active{background:#eaf5d5;border-color:#b7d86a;color:#314b12}
+dialog#matchDialog .dossier-body{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px;padding:3px 18px 20px}
+dialog#matchDialog .predictionbox{min-width:0;margin:0;padding:16px;border:1px solid #e2e7eb;border-radius:15px;background:#fff;box-shadow:0 4px 16px #15202b08}
+dialog#matchDialog .predictionbox h4{display:flex;align-items:center;gap:9px;margin:0 0 12px;padding:0 0 10px;border-bottom:1px solid #edf0f2;color:#1a2632;font-size:13px;font-weight:900;line-height:1.35}
+dialog#matchDialog .predictionbox h4:before{content:"";width:5px;height:17px;flex:none;border-radius:8px;background:#b8e957}
+dialog#matchDialog .dossier-body>.predictionbox:nth-child(5),dialog#matchDialog .dossier-body>#dialogLocalAiBox,dialog#matchDialog .dossier-body>.sources-section{grid-column:1/-1}
+dialog#matchDialog .hint,dialog#matchDialog .prediction-note,dialog#matchDialog .prediction-wait{color:#6b7785;font-size:11px;line-height:1.6}
+dialog#matchDialog .prediction-panel{color:#24303b}
+dialog#matchDialog .prediction-headline{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px}
+dialog#matchDialog .prediction-headline h5{margin:0;color:#25313c;font-size:10px;font-weight:950;letter-spacing:.1em}
+dialog#matchDialog .prediction-confidence{padding:5px 8px;border-radius:6px;background:#f1f7e7;color:#526d22;font-size:9px;font-weight:900}
+dialog#matchDialog .prediction-lead{display:flex;flex-direction:column;gap:5px;margin:0 0 12px;padding:13px;border-radius:11px;background:#f4f8ed}
+dialog#matchDialog .prediction-lead span,dialog#matchDialog .prediction-lead small{color:#66734f;font-size:10px}
+dialog#matchDialog .prediction-lead strong{color:#23351a;font-size:17px}
+dialog#matchDialog .prediction-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:10px 0}
+dialog#matchDialog .prediction-grid>div{padding:12px;border:1px solid #e7ecef;border-radius:11px;background:#f8fafb}
+dialog#matchDialog .prediction-grid small{display:block;color:#778391;font-size:9px}
+dialog#matchDialog .prediction-grid b{display:block;margin-top:4px;color:#18232e;font-size:22px;font-weight:950}
+dialog#matchDialog .prediction-bar-row{display:grid;grid-template-columns:1fr auto;gap:5px 10px;margin:11px 0;color:#4d5a67;font-size:11px}
+dialog#matchDialog .prediction-bar-row i{grid-column:1/-1;height:7px;border-radius:20px;background:#e9edf0;overflow:hidden}
+dialog#matchDialog .prediction-bar-row em{display:block;height:100%;border-radius:20px;background:linear-gradient(90deg,#a9dc43,#d1f37a)}
+dialog#matchDialog .prediction-form-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+dialog#matchDialog .prediction-form-row{min-width:0;padding:12px;border:1px solid #e6ebee;border-radius:11px;background:#f9fafb}
+dialog#matchDialog .prediction-form-row>strong{display:block;color:#1e2b36;font-size:12px}
+dialog#matchDialog .prediction-form-row small{display:block;margin-top:5px;color:#6b7785;font-size:10px;line-height:1.5}
+dialog#matchDialog .prediction-score-list{display:flex;flex-wrap:wrap;gap:5px;margin-top:7px}
+dialog#matchDialog .prediction-score-chip{display:inline-flex;padding:5px 7px;border:1px solid #e4e9ed;border-radius:7px;background:#fff;color:#536170;font-size:9px}
+dialog#matchDialog .analysisnote,dialog#matchDialog .analysis-checklist{padding:12px;border:1px solid #e6ebee;border-radius:11px;background:#f8fafb;color:#354251;font-size:11px;line-height:1.65}
+dialog#matchDialog .market{margin:8px 0;padding:12px;border:1px solid #e6ebee;border-radius:11px;background:#fafbfc}
+dialog#matchDialog .market strong{display:block;color:#25313c;font-size:12px}
+dialog#matchDialog .market small{display:block;margin-top:4px;color:#778391;font-size:10px}
+dialog#matchDialog .market.featured{border-color:#d7e8b5;background:#f5faeb}
+dialog#matchDialog .market-kicker{display:block;margin-bottom:6px;color:#6c853b;font-size:9px;font-weight:900;letter-spacing:.08em}
+dialog#matchDialog .sourcegroup{margin:9px 0;padding:13px;border:1px solid #e6ebee;border-radius:11px;background:#fafbfc}
+dialog#matchDialog .sourcegroup h4{margin:0 0 9px;color:#273441;font-size:11px}
+dialog#matchDialog .predictionlinks{display:flex;flex-wrap:wrap;gap:7px}
+dialog#matchDialog .predictionlinks a{padding:8px 10px;border:1px solid #e3e9ed;border-radius:8px;background:#fff;color:#3f6274;font-size:10px;text-decoration:none}
+dialog#matchDialog .analysis-evidence-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+dialog#matchDialog .analysis-evidence-item{padding:10px;border:1px solid #e6ebee;border-radius:9px;background:#fff}
+dialog#matchDialog .analysis-evidence-item strong{display:block;color:#293541;font-size:11px}
+dialog#matchDialog .analysis-evidence-item small{display:block;margin-top:4px;color:#7b8794;font-size:9px}
+dialog#matchDialog .primary{border:0;border-radius:9px;background:#c8f36a;color:#1b2a0c;font-weight:900}
+dialog#matchDialog .secondary{border:1px solid #dce4e9;border-radius:9px;background:#f7f9fa;color:#344252;font-weight:800}
+dialog#matchDialog pre{white-space:pre-wrap;overflow-wrap:anywhere;color:#334155;font-size:11px;line-height:1.65}
+dialog#matchDialog .dossier-foot{padding:12px 18px 18px;color:#7b8794;font-size:10px;line-height:1.5}
+dialog#matchDialog.inline-details{display:block;position:relative;inset:auto;width:100%;max-width:none;max-height:none;margin:12px 0;padding:0;border-radius:15px;box-shadow:none}
+dialog#matchDialog.inline-details .dossier-nav{position:static}
+@media(max-width:680px){
+ dialog#matchDialog{width:calc(100vw - 8px);max-height:96dvh;border-radius:17px}
+ dialog#matchDialog .dossier-toolbar{padding:10px 12px}
+ dialog#matchDialog .dossier-brand small{display:none}
+ dialog#matchDialog .match-hero{padding:18px 12px 16px}
+ dialog#matchDialog .match-hero-top{margin-bottom:18px}
+ dialog#matchDialog .match-versus{grid-template-columns:minmax(0,1fr) 54px minmax(0,1fr);gap:5px}
+ dialog#matchDialog .team-badge{width:54px;height:54px;border-radius:17px;font-size:17px}
+ dialog#matchDialog .team-identity strong{font-size:14px}
+ dialog#matchDialog .versus-center span{width:34px;height:34px}
+ dialog#matchDialog .versus-center strong{font-size:9px}
+ dialog#matchDialog #dialogSub{margin-top:15px}
+ dialog#matchDialog .match-info{padding:12px}
+ dialog#matchDialog .detailgrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+ dialog#matchDialog .detailgrid>div{padding:8px}
+ dialog#matchDialog .prediction-feature{margin:10px 10px 0;padding:13px}
+ dialog#matchDialog .dossier-nav{top:52px;padding:9px 10px}
+ dialog#matchDialog .dossier-body{display:block;padding:2px 10px 14px}
+ dialog#matchDialog .dossier-body>.predictionbox{margin:9px 0;padding:13px}
+ dialog#matchDialog .prediction-form-grid{grid-template-columns:1fr}
+ dialog#matchDialog .analysis-evidence-grid{grid-template-columns:1fr}
+ dialog#matchDialog .dossier-foot{padding:10px 12px 14px}
+}
+@media(prefers-reduced-motion:no-preference){dialog#matchDialog[open]:not(.inline-details){animation:ecDossierEnter .22s cubic-bezier(.2,.8,.2,1)}@keyframes ecDossierEnter{from{opacity:0;transform:translateY(14px) scale(.985)}to{opacity:1;transform:translateY(0) scale(1)}}}
+</style>
+</head>
 <body><main class="wrap">
 <header class="top"><div class="brand">EXPERT COUPON<small>Calendrier organisé des rencontres</small></div></header>
 <nav class="site-nav" aria-label="Navigation principale"><a href="./index.html">⌂ Accueil</a><a href="./calendar.html">▦ Calendrier</a><a href="./live.html">● En direct</a><a href="./analysis.html">▥ Analyses</a><a href="./status.html">◉ Pilotage</a><a href="./local-ai.html">✦ IA locale</a></nav>
@@ -205,7 +323,7 @@ dialog#matchDialog::backdrop{background:rgba(5,13,24,.78);backdrop-filter:blur(5
 <div id="calendar"><div class="empty">Chargement des rencontres…</div></div><div id="unscheduled"></div>
 <footer class="muted" style="padding:16px 4px;text-align:center">Les données absentes restent non disponibles. L'IA locale n'invente ni statistiques ni informations.</footer>
 </main>
-<dialog id="matchDialog" aria-labelledby="modalTitle">
+<dialog id="matchDialog" aria-labelledby="dialogTitle">
 <div class="dossier-shell">
  <header class="dossier-toolbar">
   <div class="dossier-brand"><span class="dossier-mark">EC</span><div><strong>EXPERT COUPON</strong><small>DOSSIER D’ANALYSE SPORTIVE</small></div><span id="dialogState">Données à vérifier</span></div>
