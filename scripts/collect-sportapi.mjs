@@ -49,12 +49,20 @@ if (status.last_attempt_date === today && status.state !== "quota_reset_ready" &
   process.exit(0);
 }
 
-// Seven calendar days, one request per sport and date (14 requests maximum/day).
-// No retries: every provider request counts against the free quota.
-status = { ...status, last_attempt_date: today, last_attempt_at: now.toISOString(),
-  state: "request_started", requests_made: 0, blocked_until_manual_review: false };
+// Resume pending logos from the saved match list, without repeating fixture requests.
+const resumeLogoOnly = status.last_attempt_date === today && !status.team_logo_collection_completed;
+if (!resumeLogoOnly) {
+  status = { ...status, last_attempt_date: today, last_attempt_at: now.toISOString(),
+    state: "request_started", requests_made: 0, blocked_until_manual_review: false };
+} else {
+  status = { ...status, last_attempt_at: now.toISOString(), state: "logo_resume_started",
+    logo_resume_only: true };
+}
 await write(statusPath, status);
 
+if (!resumeLogoOnly) {
+// Seven calendar days, one request per sport and date (14 requests maximum/day).
+// No retries: every provider request counts against the free quota.
 const request = async (url) => {
   status.requests_made++;
   await write(statusPath, status);
@@ -194,6 +202,7 @@ try {
   console.warn("SportAPI.ai stopped; no retry:", status.error);
   process.exit(0);
 }
+} // Logo-only resume skips the fixture API calls.
 
 const data = await read(matchesPath, { matches: [] });
 const matches = Array.isArray(data.matches) ? data.matches : [];
@@ -375,13 +384,16 @@ if (registry && Array.isArray(registry.sources)) {
 status = { ...status,
   state: status.blocked_until_manual_review ? "blocked_until_manual_review"
     : status.auto_reactivate_at ? "quota_wait" : "completed",
-  football_fixtures_received: footballRows,
-  basketball_games_received: basketballRows, accepted: incoming.length, fixtures_added: added,
-  existing_fixtures_enriched: enriched, requests_made: status.requests_made,
+  football_fixtures_received: resumeLogoOnly ? (status.football_fixtures_received || 0) : footballRows,
+  basketball_games_received: resumeLogoOnly ? (status.basketball_games_received || 0) : basketballRows,
+  accepted: resumeLogoOnly ? (status.accepted || 0) : incoming.length,
+  fixtures_added: resumeLogoOnly ? (status.fixtures_added || 0) : added,
+  existing_fixtures_enriched: resumeLogoOnly ? (status.existing_fixtures_enriched || 0) : enriched,
+  requests_made: status.requests_made,
   daily_request_budget_max: 94, logo_requests_made: logoRequests,
   team_logos_downloaded: logosDownloaded, team_logos_cached: Object.keys(logoCache.teams).length,
   team_logos_pending: logoPending, logo_errors: logoErrors,
-  team_logo_collection_completed: logoPending === 0, monthly_free_tier_limit: 7000,
+  team_logo_collection_completed: logoPending === 0, logo_resume_only: false, monthly_free_tier_limit: 7000,
   free_tier: true, no_odds_requested: true, completed_at: new Date().toISOString(), errors };
 await write(statusPath, status);
 console.log("SportAPI.ai:", JSON.stringify(data.sportapi_summary));
