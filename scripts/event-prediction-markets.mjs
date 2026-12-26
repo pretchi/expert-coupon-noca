@@ -33,7 +33,13 @@ const poisson = lambda => {
   const sum=values.reduce((a,b)=>a+b,0);
   return values.map(value=>value/sum);
 };
+const normalCdf = z => {
+  const sign=z<0?-1:1,x=Math.abs(z)/Math.sqrt(2),t=1/(1+0.3275911*x);
+  const erf=1-(((((1.061405429*t-1.453152027)*t)+1.421413741)*t-0.284496736)*t+0.254829592)*t*Math.exp(-x*x);
+  return 0.5*(1+sign*erf);
+};
 const overProbability = (lambda,line) => {
+  if(lambda>=100) return Number(((1-normalCdf((line-lambda)/Math.sqrt(lambda)))*100).toFixed(1));
   const values=poisson(lambda);
   return Number((values.reduce((sum,p,count)=>sum+(count>line?p:0),0)*100).toFixed(1));
 };
