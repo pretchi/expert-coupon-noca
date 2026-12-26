@@ -1,12 +1,12 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-26T21:45:10.918Z",
+  "generated_at": "2026-12-26T21:51:07.355Z",
   "model": "Expert Coupon Basketball Simulator v1",
   "policy": "No bookmaker inputs; only verified completed ESPN team results stored in the internal basketball history.",
   "coverage": {
     "fixtures_considered": 53,
-    "simulated": 19,
-    "insufficient_history": 34,
+    "simulated": 27,
+    "insufficient_history": 26,
     "fixtures_with_detail_history": 0,
     "teams_profiled": 345,
     "verified_historical_results": 3366,
@@ -364,7 +364,7 @@
       "date": "2026-12-26T22:00:00.000Z",
       "competition": "NBA",
       "model": "Expert Coupon Basketball Simulator v1",
-      "generated_at": "2026-12-26T21:45:10.918Z",
+      "generated_at": "2026-12-26T21:51:07.355Z",
       "sample": {
         "home": 10,
         "away": 10,
@@ -382,6 +382,12 @@
         "method": "moyenne attaque/défense avec pondération domicile/extérieur (65 % venue, 35 % global si échantillon venue ≥ 3)"
       },
       "confidence": "modérée",
+      "agent_opinion": {
+        "status": "published",
+        "likely_direction": "avantage_exterieur",
+        "expected_margin": -5,
+        "rationale": "Avis autonome du simulateur, fondé sur les résultats vérifiés disponibles; confiance adaptée à la taille réelle de l'échantillon."
+      },
       "evidence": {
         "home_recent_matches": 10,
         "away_recent_matches": 10,
@@ -766,7 +772,7 @@
       "date": "2026-12-26T23:00:00.000Z",
       "competition": "NBA",
       "model": "Expert Coupon Basketball Simulator v1",
-      "generated_at": "2026-12-26T21:45:10.918Z",
+      "generated_at": "2026-12-26T21:51:07.355Z",
       "sample": {
         "home": 10,
         "away": 10,
@@ -784,6 +790,12 @@
         "method": "moyenne attaque/défense avec pondération domicile/extérieur (65 % venue, 35 % global si échantillon venue ≥ 3)"
       },
       "confidence": "modérée",
+      "agent_opinion": {
+        "status": "published",
+        "likely_direction": "match_serre",
+        "expected_margin": 1.8,
+        "rationale": "Avis autonome du simulateur, fondé sur les résultats vérifiés disponibles; confiance adaptée à la taille réelle de l'échantillon."
+      },
       "evidence": {
         "home_recent_matches": 10,
         "away_recent_matches": 10,
@@ -1168,7 +1180,7 @@
       "date": "2026-12-27T00:00:00.000Z",
       "competition": "NBA",
       "model": "Expert Coupon Basketball Simulator v1",
-      "generated_at": "2026-12-26T21:45:10.918Z",
+      "generated_at": "2026-12-26T21:51:07.355Z",
       "sample": {
         "home": 10,
         "away": 10,
@@ -1186,6 +1198,12 @@
         "method": "moyenne attaque/défense avec pondération domicile/extérieur (65 % venue, 35 % global si échantillon venue ≥ 3)"
       },
       "confidence": "modérée",
+      "agent_opinion": {
+        "status": "published",
+        "likely_direction": "avantage_domicile",
+        "expected_margin": 7.2,
+        "rationale": "Avis autonome du simulateur, fondé sur les résultats vérifiés disponibles; confiance adaptée à la taille réelle de l'échantillon."
+      },
       "evidence": {
         "home_recent_matches": 10,
         "away_recent_matches": 10,
@@ -1570,7 +1588,7 @@
       "date": "2026-12-27T01:00:00.000Z",
       "competition": "NBA",
       "model": "Expert Coupon Basketball Simulator v1",
-      "generated_at": "2026-12-26T21:45:10.918Z",
+      "generated_at": "2026-12-26T21:51:07.355Z",
       "sample": {
         "home": 10,
         "away": 10,
@@ -1588,6 +1606,12 @@
         "method": "moyenne attaque/défense avec pondération domicile/extérieur (65 % venue, 35 % global si échantillon venue ≥ 3)"
       },
       "confidence": "modérée",
+      "agent_opinion": {
+        "status": "published",
+        "likely_direction": "match_serre",
+        "expected_margin": 1.8,
+        "rationale": "Avis autonome du simulateur, fondé sur les résultats vérifiés disponibles; confiance adaptée à la taille réelle de l'échantillon."
+      },
       "evidence": {
         "home_recent_matches": 10,
         "away_recent_matches": 10,
@@ -1972,7 +1996,7 @@
       "date": "2026-12-27T01:00:00.000Z",
       "competition": "NBA",
       "model": "Expert Coupon Basketball Simulator v1",
-      "generated_at": "2026-12-26T21:45:10.918Z",
+      "generated_at": "2026-12-26T21:51:07.355Z",
       "sample": {
         "home": 10,
         "away": 10,
@@ -1990,6 +2014,12 @@
         "method": "moyenne attaque/défense avec pondération domicile/extérieur (65 % venue, 35 % global si échantillon venue ≥ 3)"
       },
       "confidence": "modérée",
+      "agent_opinion": {
+        "status": "published",
+        "likely_direction": "match_serre",
+        "expected_margin": 1.2,
+        "rationale": "Avis autonome du simulateur, fondé sur les résultats vérifiés disponibles; confiance adaptée à la taille réelle de l'échantillon."
+      },
       "evidence": {
         "home_recent_matches": 10,
         "away_recent_matches": 10,
@@ -2374,7 +2404,7 @@
       "date": "2026-12-27T03:30:00.000Z",
       "competition": "NBA",
       "model": "Expert Coupon Basketball Simulator v1",
-      "generated_at": "2026-12-26T21:45:10.918Z",
+      "generated_at": "2026-12-26T21:51:07.355Z",
       "sample": {
         "home": 10,
         "away": 10,
@@ -2392,6 +2422,12 @@
         "method": "moyenne attaque/défense avec pondération domicile/extérieur (65 % venue, 35 % global si échantillon venue ≥ 3)"
       },
       "confidence": "modérée",
+      "agent_opinion": {
+        "status": "published",
+        "likely_direction": "avantage_exterieur",
+        "expected_margin": -8,
+        "rationale": "Avis autonome du simulateur, fondé sur les résultats vérifiés disponibles; confiance adaptée à la taille réelle de l'échantillon."
+      },
       "evidence": {
         "home_recent_matches": 10,
         "away_recent_matches": 10,
@@ -2554,7 +2590,7 @@
       "date": "2026-12-27T04:00:00.000Z",
       "competition": "NBL",
       "model": "Expert Coupon Basketball Simulator v1",
-      "generated_at": "2026-12-26T21:45:10.918Z",
+      "generated_at": "2026-12-26T21:51:07.355Z",
       "sample": {
         "home": 0,
         "away": 0,
@@ -2565,6 +2601,10 @@
       "away_team_id": "1779",
       "projection": null,
       "confidence": "limitée",
+      "agent_opinion": {
+        "status": "waiting_for_evidence",
+        "rationale": "Le simulateur ne dispose pas encore d'au moins un résultat vérifié pour chacune des deux équipes."
+      },
       "evidence": {
         "home_recent_matches": 0,
         "away_recent_matches": 0,
@@ -2593,7 +2633,7 @@
         "Aucune cote ni donnée bookmaker n'entre dans le calcul.",
         "L'historique utilisé est celui du club et ne doit pas être remplacé par des résultats de sélections nationales."
       ],
-      "note": "Analyse non produite : échantillon récent vérifié insuffisant pour une ou les deux équipes."
+      "note": "Projection exploratoire publiée dès un résultat vérifié par équipe; si une équipe n'a aucun résultat exploitable, avis en attente de preuves."
     },
     {
       "match_id": "sportapi-basketball:29466",
@@ -2724,7 +2764,7 @@
       "date": "2026-12-27T06:00:00.000Z",
       "competition": "NBL",
       "model": "Expert Coupon Basketball Simulator v1",
-      "generated_at": "2026-12-26T21:45:10.918Z",
+      "generated_at": "2026-12-26T21:51:07.355Z",
       "sample": {
         "home": 0,
         "away": 0,
@@ -2735,6 +2775,10 @@
       "away_team_id": "1781",
       "projection": null,
       "confidence": "limitée",
+      "agent_opinion": {
+        "status": "waiting_for_evidence",
+        "rationale": "Le simulateur ne dispose pas encore d'au moins un résultat vérifié pour chacune des deux équipes."
+      },
       "evidence": {
         "home_recent_matches": 0,
         "away_recent_matches": 0,
@@ -2763,7 +2807,7 @@
         "Aucune cote ni donnée bookmaker n'entre dans le calcul.",
         "L'historique utilisé est celui du club et ne doit pas être remplacé par des résultats de sélections nationales."
       ],
-      "note": "Analyse non produite : échantillon récent vérifié insuffisant pour une ou les deux équipes."
+      "note": "Projection exploratoire publiée dès un résultat vérifié par équipe; si une équipe n'a aucun résultat exploitable, avis en attente de preuves."
     },
     {
       "match_id": "sportapi-basketball:28636",
@@ -2894,7 +2938,7 @@
       "date": "2026-12-27T18:00:00.000Z",
       "competition": "NBA G League",
       "model": "Expert Coupon Basketball Simulator v1",
-      "generated_at": "2026-12-26T21:45:10.918Z",
+      "generated_at": "2026-12-26T21:51:07.355Z",
       "sample": {
         "home": 0,
         "away": 0,
@@ -2905,6 +2949,10 @@
       "away_team_id": "1746",
       "projection": null,
       "confidence": "limitée",
+      "agent_opinion": {
+        "status": "waiting_for_evidence",
+        "rationale": "Le simulateur ne dispose pas encore d'au moins un résultat vérifié pour chacune des deux équipes."
+      },
       "evidence": {
         "home_recent_matches": 0,
         "away_recent_matches": 0,
@@ -2933,12 +2981,12 @@
         "Aucune cote ni donnée bookmaker n'entre dans le calcul.",
         "L'historique utilisé est celui du club et ne doit pas être remplacé par des résultats de sélections nationales."
       ],
-      "note": "Analyse non produite : échantillon récent vérifié insuffisant pour une ou les deux équipes."
+      "note": "Projection exploratoire publiée dès un résultat vérifié par équipe; si une équipe n'a aucun résultat exploitable, avis en attente de preuves."
     },
     {
       "match_id": "espn-basketball-401925784",
       "sport": "basketball",
-      "status": "insufficient_history",
+      "status": "available",
       "home": {
         "sample_size": 10,
         "wins": 5,
@@ -3187,7 +3235,7 @@
       "date": "2026-12-27T19:00:00.000Z",
       "competition": "NCAA Men's Basketball",
       "model": "Expert Coupon Basketball Simulator v1",
-      "generated_at": "2026-12-26T21:45:10.918Z",
+      "generated_at": "2026-12-26T21:51:07.355Z",
       "sample": {
         "home": 10,
         "away": 1,
@@ -3196,8 +3244,21 @@
       },
       "home_team_id": "2184",
       "away_team_id": "128438",
-      "projection": null,
-      "confidence": "limitée",
+      "projection": {
+        "home_points": 81.1,
+        "away_points": 66.2,
+        "total_points": 147.3,
+        "home_margin": 15,
+        "lean": "avantage_domicile",
+        "method": "moyenne attaque/défense avec pondération domicile/extérieur (65 % venue, 35 % global si échantillon venue ≥ 3)"
+      },
+      "confidence": "très limitée",
+      "agent_opinion": {
+        "status": "published",
+        "likely_direction": "avantage_domicile",
+        "expected_margin": 15,
+        "rationale": "Avis autonome du simulateur, fondé sur les résultats vérifiés disponibles; confiance adaptée à la taille réelle de l'échantillon."
+      },
       "evidence": {
         "home_recent_matches": 10,
         "away_recent_matches": 1,
@@ -3229,7 +3290,7 @@
         "Aucune cote ni donnée bookmaker n'entre dans le calcul.",
         "L'historique utilisé est celui du club et ne doit pas être remplacé par des résultats de sélections nationales."
       ],
-      "note": "Analyse non produite : échantillon récent vérifié insuffisant pour une ou les deux équipes."
+      "note": "Projection indépendante basée sur les résultats ESPN vérifiés enregistrés dans la banque interne."
     },
     {
       "match_id": "sportapi-basketball:24438",
@@ -3360,7 +3421,7 @@
       "date": "2026-12-27T20:00:00.000Z",
       "competition": "NCAA Division I Women's Basketball",
       "model": "Expert Coupon Basketball Simulator v1",
-      "generated_at": "2026-12-26T21:45:10.918Z",
+      "generated_at": "2026-12-26T21:51:07.355Z",
       "sample": {
         "home": 0,
         "away": 0,
@@ -3371,6 +3432,10 @@
       "away_team_id": "1114",
       "projection": null,
       "confidence": "limitée",
+      "agent_opinion": {
+        "status": "waiting_for_evidence",
+        "rationale": "Le simulateur ne dispose pas encore d'au moins un résultat vérifié pour chacune des deux équipes."
+      },
       "evidence": {
         "home_recent_matches": 0,
         "away_recent_matches": 0,
@@ -3399,7 +3464,7 @@
         "Aucune cote ni donnée bookmaker n'entre dans le calcul.",
         "L'historique utilisé est celui du club et ne doit pas être remplacé par des résultats de sélections nationales."
       ],
-      "note": "Analyse non produite : échantillon récent vérifié insuffisant pour une ou les deux équipes."
+      "note": "Projection exploratoire publiée dès un résultat vérifié par équipe; si une équipe n'a aucun résultat exploitable, avis en attente de preuves."
     },
     {
       "match_id": "sportapi-basketball:24439",
@@ -3530,7 +3595,7 @@
       "date": "2026-12-27T20:00:00.000Z",
       "competition": "NCAA Division I Women's Basketball",
       "model": "Expert Coupon Basketball Simulator v1",
-      "generated_at": "2026-12-26T21:45:10.918Z",
+      "generated_at": "2026-12-26T21:51:07.355Z",
       "sample": {
         "home": 0,
         "away": 0,
@@ -3541,6 +3606,10 @@
       "away_team_id": "1354",
       "projection": null,
       "confidence": "limitée",
+      "agent_opinion": {
+        "status": "waiting_for_evidence",
+        "rationale": "Le simulateur ne dispose pas encore d'au moins un résultat vérifié pour chacune des deux équipes."
+      },
       "evidence": {
         "home_recent_matches": 0,
         "away_recent_matches": 0,
@@ -3569,7 +3638,7 @@
         "Aucune cote ni donnée bookmaker n'entre dans le calcul.",
         "L'historique utilisé est celui du club et ne doit pas être remplacé par des résultats de sélections nationales."
       ],
-      "note": "Analyse non produite : échantillon récent vérifié insuffisant pour une ou les deux équipes."
+      "note": "Projection exploratoire publiée dès un résultat vérifié par équipe; si une équipe n'a aucun résultat exploitable, avis en attente de preuves."
     },
     {
       "match_id": "sportapi-basketball:28638",
@@ -3700,7 +3769,7 @@
       "date": "2026-12-27T20:00:00.000Z",
       "competition": "NBA G League",
       "model": "Expert Coupon Basketball Simulator v1",
-      "generated_at": "2026-12-26T21:45:10.918Z",
+      "generated_at": "2026-12-26T21:51:07.355Z",
       "sample": {
         "home": 0,
         "away": 0,
@@ -3711,6 +3780,10 @@
       "away_team_id": "1741",
       "projection": null,
       "confidence": "limitée",
+      "agent_opinion": {
+        "status": "waiting_for_evidence",
+        "rationale": "Le simulateur ne dispose pas encore d'au moins un résultat vérifié pour chacune des deux équipes."
+      },
       "evidence": {
         "home_recent_matches": 0,
         "away_recent_matches": 0,
@@ -3739,12 +3812,12 @@
         "Aucune cote ni donnée bookmaker n'entre dans le calcul.",
         "L'historique utilisé est celui du club et ne doit pas être remplacé par des résultats de sélections nationales."
       ],
-      "note": "Analyse non produite : échantillon récent vérifié insuffisant pour une ou les deux équipes."
+      "note": "Projection exploratoire publiée dès un résultat vérifié par équipe; si une équipe n'a aucun résultat exploitable, avis en attente de preuves."
     },
     {
       "match_id": "espn-basketball-401911260",
       "sport": "basketball",
-      "status": "insufficient_history",
+      "status": "available",
       "home": {
         "sample_size": 10,
         "wins": 6,
@@ -3993,7 +4066,7 @@
       "date": "2026-12-27T20:00:00.000Z",
       "competition": "NCAA Men's Basketball",
       "model": "Expert Coupon Basketball Simulator v1",
-      "generated_at": "2026-12-26T21:45:10.918Z",
+      "generated_at": "2026-12-26T21:51:07.355Z",
       "sample": {
         "home": 10,
         "away": 1,
@@ -4002,8 +4075,21 @@
       },
       "home_team_id": "139",
       "away_team_id": "2880",
-      "projection": null,
-      "confidence": "limitée",
+      "projection": {
+        "home_points": 96.6,
+        "away_points": 54.5,
+        "total_points": 151.1,
+        "home_margin": 42.1,
+        "lean": "avantage_domicile",
+        "method": "moyenne attaque/défense avec pondération domicile/extérieur (65 % venue, 35 % global si échantillon venue ≥ 3)"
+      },
+      "confidence": "très limitée",
+      "agent_opinion": {
+        "status": "published",
+        "likely_direction": "avantage_domicile",
+        "expected_margin": 42.1,
+        "rationale": "Avis autonome du simulateur, fondé sur les résultats vérifiés disponibles; confiance adaptée à la taille réelle de l'échantillon."
+      },
       "evidence": {
         "home_recent_matches": 10,
         "away_recent_matches": 1,
@@ -4035,7 +4121,7 @@
         "Aucune cote ni donnée bookmaker n'entre dans le calcul.",
         "L'historique utilisé est celui du club et ne doit pas être remplacé par des résultats de sélections nationales."
       ],
-      "note": "Analyse non produite : échantillon récent vérifié insuffisant pour une ou les deux équipes."
+      "note": "Projection indépendante basée sur les résultats ESPN vérifiés enregistrés dans la banque interne."
     },
     {
       "match_id": "espn-basketball-401910195",
@@ -4388,7 +4474,7 @@
       "date": "2026-12-27T20:30:00.000Z",
       "competition": "NBA",
       "model": "Expert Coupon Basketball Simulator v1",
-      "generated_at": "2026-12-26T21:45:10.918Z",
+      "generated_at": "2026-12-26T21:51:07.355Z",
       "sample": {
         "home": 10,
         "away": 10,
@@ -4406,6 +4492,12 @@
         "method": "moyenne attaque/défense avec pondération domicile/extérieur (65 % venue, 35 % global si échantillon venue ≥ 3)"
       },
       "confidence": "modérée",
+      "agent_opinion": {
+        "status": "published",
+        "likely_direction": "match_serre",
+        "expected_margin": 0.4,
+        "rationale": "Avis autonome du simulateur, fondé sur les résultats vérifiés disponibles; confiance adaptée à la taille réelle de l'échantillon."
+      },
       "evidence": {
         "home_recent_matches": 10,
         "away_recent_matches": 10,
@@ -4442,7 +4534,7 @@
     {
       "match_id": "espn-basketball-401928799",
       "sport": "basketball",
-      "status": "insufficient_history",
+      "status": "available",
       "home": {
         "sample_size": 10,
         "wins": 5,
@@ -4691,7 +4783,7 @@
       "date": "2026-12-27T20:30:00.000Z",
       "competition": "NCAA Men's Basketball",
       "model": "Expert Coupon Basketball Simulator v1",
-      "generated_at": "2026-12-26T21:45:10.918Z",
+      "generated_at": "2026-12-26T21:51:07.355Z",
       "sample": {
         "home": 10,
         "away": 1,
@@ -4700,8 +4792,21 @@
       },
       "home_team_id": "2534",
       "away_team_id": "3158",
-      "projection": null,
-      "confidence": "limitée",
+      "projection": {
+        "home_points": 80.3,
+        "away_points": 65.3,
+        "total_points": 145.6,
+        "home_margin": 15,
+        "lean": "avantage_domicile",
+        "method": "moyenne attaque/défense avec pondération domicile/extérieur (65 % venue, 35 % global si échantillon venue ≥ 3)"
+      },
+      "confidence": "très limitée",
+      "agent_opinion": {
+        "status": "published",
+        "likely_direction": "avantage_domicile",
+        "expected_margin": 15,
+        "rationale": "Avis autonome du simulateur, fondé sur les résultats vérifiés disponibles; confiance adaptée à la taille réelle de l'échantillon."
+      },
       "evidence": {
         "home_recent_matches": 10,
         "away_recent_matches": 1,
@@ -4733,7 +4838,7 @@
         "Aucune cote ni donnée bookmaker n'entre dans le calcul.",
         "L'historique utilisé est celui du club et ne doit pas être remplacé par des résultats de sélections nationales."
       ],
-      "note": "Analyse non produite : échantillon récent vérifié insuffisant pour une ou les deux équipes."
+      "note": "Projection indépendante basée sur les résultats ESPN vérifiés enregistrés dans la banque interne."
     },
     {
       "match_id": "sportapi-basketball:28641",
@@ -4864,7 +4969,7 @@
       "date": "2026-12-27T21:00:00.000Z",
       "competition": "NBA G League",
       "model": "Expert Coupon Basketball Simulator v1",
-      "generated_at": "2026-12-26T21:45:10.918Z",
+      "generated_at": "2026-12-26T21:51:07.355Z",
       "sample": {
         "home": 0,
         "away": 0,
@@ -4875,6 +4980,10 @@
       "away_team_id": "1763",
       "projection": null,
       "confidence": "limitée",
+      "agent_opinion": {
+        "status": "waiting_for_evidence",
+        "rationale": "Le simulateur ne dispose pas encore d'au moins un résultat vérifié pour chacune des deux équipes."
+      },
       "evidence": {
         "home_recent_matches": 0,
         "away_recent_matches": 0,
@@ -4903,12 +5012,12 @@
         "Aucune cote ni donnée bookmaker n'entre dans le calcul.",
         "L'historique utilisé est celui du club et ne doit pas être remplacé par des résultats de sélections nationales."
       ],
-      "note": "Analyse non produite : échantillon récent vérifié insuffisant pour une ou les deux équipes."
+      "note": "Projection exploratoire publiée dès un résultat vérifié par équipe; si une équipe n'a aucun résultat exploitable, avis en attente de preuves."
     },
     {
       "match_id": "espn-basketball-401920083",
       "sport": "basketball",
-      "status": "insufficient_history",
+      "status": "available",
       "home": {
         "sample_size": 10,
         "wins": 8,
@@ -5157,7 +5266,7 @@
       "date": "2026-12-27T21:00:00.000Z",
       "competition": "NCAA Men's Basketball",
       "model": "Expert Coupon Basketball Simulator v1",
-      "generated_at": "2026-12-26T21:45:10.918Z",
+      "generated_at": "2026-12-26T21:51:07.355Z",
       "sample": {
         "home": 10,
         "away": 1,
@@ -5166,8 +5275,21 @@
       },
       "home_team_id": "2244",
       "away_team_id": "14632",
-      "projection": null,
-      "confidence": "limitée",
+      "projection": {
+        "home_points": 85.2,
+        "away_points": 60.6,
+        "total_points": 145.8,
+        "home_margin": 24.6,
+        "lean": "avantage_domicile",
+        "method": "moyenne attaque/défense avec pondération domicile/extérieur (65 % venue, 35 % global si échantillon venue ≥ 3)"
+      },
+      "confidence": "très limitée",
+      "agent_opinion": {
+        "status": "published",
+        "likely_direction": "avantage_domicile",
+        "expected_margin": 24.6,
+        "rationale": "Avis autonome du simulateur, fondé sur les résultats vérifiés disponibles; confiance adaptée à la taille réelle de l'échantillon."
+      },
       "evidence": {
         "home_recent_matches": 10,
         "away_recent_matches": 1,
@@ -5199,7 +5321,7 @@
         "Aucune cote ni donnée bookmaker n'entre dans le calcul.",
         "L'historique utilisé est celui du club et ne doit pas être remplacé par des résultats de sélections nationales."
       ],
-      "note": "Analyse non produite : échantillon récent vérifié insuffisant pour une ou les deux équipes."
+      "note": "Projection indépendante basée sur les résultats ESPN vérifiés enregistrés dans la banque interne."
     },
     {
       "match_id": "espn-basketball-401910196",
@@ -5552,7 +5674,7 @@
       "date": "2026-12-27T23:00:00.000Z",
       "competition": "NBA",
       "model": "Expert Coupon Basketball Simulator v1",
-      "generated_at": "2026-12-26T21:45:10.918Z",
+      "generated_at": "2026-12-26T21:51:07.355Z",
       "sample": {
         "home": 10,
         "away": 10,
@@ -5570,6 +5692,12 @@
         "method": "moyenne attaque/défense avec pondération domicile/extérieur (65 % venue, 35 % global si échantillon venue ≥ 3)"
       },
       "confidence": "modérée",
+      "agent_opinion": {
+        "status": "published",
+        "likely_direction": "match_serre",
+        "expected_margin": 1.9,
+        "rationale": "Avis autonome du simulateur, fondé sur les résultats vérifiés disponibles; confiance adaptée à la taille réelle de l'échantillon."
+      },
       "evidence": {
         "home_recent_matches": 10,
         "away_recent_matches": 10,
@@ -5954,7 +6082,7 @@
       "date": "2026-12-27T23:00:00.000Z",
       "competition": "NBA",
       "model": "Expert Coupon Basketball Simulator v1",
-      "generated_at": "2026-12-26T21:45:10.918Z",
+      "generated_at": "2026-12-26T21:51:07.355Z",
       "sample": {
         "home": 10,
         "away": 10,
@@ -5972,6 +6100,12 @@
         "method": "moyenne attaque/défense avec pondération domicile/extérieur (65 % venue, 35 % global si échantillon venue ≥ 3)"
       },
       "confidence": "modérée",
+      "agent_opinion": {
+        "status": "published",
+        "likely_direction": "avantage_exterieur",
+        "expected_margin": -7.1,
+        "rationale": "Avis autonome du simulateur, fondé sur les résultats vérifiés disponibles; confiance adaptée à la taille réelle de l'échantillon."
+      },
       "evidence": {
         "home_recent_matches": 10,
         "away_recent_matches": 10,
@@ -6356,7 +6490,7 @@
       "date": "2026-12-27T23:00:00.000Z",
       "competition": "NBA",
       "model": "Expert Coupon Basketball Simulator v1",
-      "generated_at": "2026-12-26T21:45:10.918Z",
+      "generated_at": "2026-12-26T21:51:07.355Z",
       "sample": {
         "home": 10,
         "away": 10,
@@ -6374,6 +6508,12 @@
         "method": "moyenne attaque/défense avec pondération domicile/extérieur (65 % venue, 35 % global si échantillon venue ≥ 3)"
       },
       "confidence": "modérée",
+      "agent_opinion": {
+        "status": "published",
+        "likely_direction": "avantage_domicile",
+        "expected_margin": 11.7,
+        "rationale": "Avis autonome du simulateur, fondé sur les résultats vérifiés disponibles; confiance adaptée à la taille réelle de l'échantillon."
+      },
       "evidence": {
         "home_recent_matches": 10,
         "away_recent_matches": 10,
@@ -6758,7 +6898,7 @@
       "date": "2026-12-27T23:00:00.000Z",
       "competition": "NBA",
       "model": "Expert Coupon Basketball Simulator v1",
-      "generated_at": "2026-12-26T21:45:10.918Z",
+      "generated_at": "2026-12-26T21:51:07.355Z",
       "sample": {
         "home": 10,
         "away": 10,
@@ -6776,6 +6916,12 @@
         "method": "moyenne attaque/défense avec pondération domicile/extérieur (65 % venue, 35 % global si échantillon venue ≥ 3)"
       },
       "confidence": "modérée",
+      "agent_opinion": {
+        "status": "published",
+        "likely_direction": "match_serre",
+        "expected_margin": -0.8,
+        "rationale": "Avis autonome du simulateur, fondé sur les résultats vérifiés disponibles; confiance adaptée à la taille réelle de l'échantillon."
+      },
       "evidence": {
         "home_recent_matches": 10,
         "away_recent_matches": 10,
@@ -6938,7 +7084,7 @@
       "date": "2026-12-27T23:00:00.000Z",
       "competition": "NBA G League",
       "model": "Expert Coupon Basketball Simulator v1",
-      "generated_at": "2026-12-26T21:45:10.918Z",
+      "generated_at": "2026-12-26T21:51:07.355Z",
       "sample": {
         "home": 0,
         "away": 0,
@@ -6949,6 +7095,10 @@
       "away_team_id": "1757",
       "projection": null,
       "confidence": "limitée",
+      "agent_opinion": {
+        "status": "waiting_for_evidence",
+        "rationale": "Le simulateur ne dispose pas encore d'au moins un résultat vérifié pour chacune des deux équipes."
+      },
       "evidence": {
         "home_recent_matches": 0,
         "away_recent_matches": 0,
@@ -6977,7 +7127,7 @@
         "Aucune cote ni donnée bookmaker n'entre dans le calcul.",
         "L'historique utilisé est celui du club et ne doit pas être remplacé par des résultats de sélections nationales."
       ],
-      "note": "Analyse non produite : échantillon récent vérifié insuffisant pour une ou les deux équipes."
+      "note": "Projection exploratoire publiée dès un résultat vérifié par équipe; si une équipe n'a aucun résultat exploitable, avis en attente de preuves."
     },
     {
       "match_id": "espn-basketball-401910201",
@@ -7330,7 +7480,7 @@
       "date": "2026-12-28T00:00:00.000Z",
       "competition": "NBA",
       "model": "Expert Coupon Basketball Simulator v1",
-      "generated_at": "2026-12-26T21:45:10.918Z",
+      "generated_at": "2026-12-26T21:51:07.355Z",
       "sample": {
         "home": 10,
         "away": 10,
@@ -7348,6 +7498,12 @@
         "method": "moyenne attaque/défense avec pondération domicile/extérieur (65 % venue, 35 % global si échantillon venue ≥ 3)"
       },
       "confidence": "modérée",
+      "agent_opinion": {
+        "status": "published",
+        "likely_direction": "match_serre",
+        "expected_margin": 2.4,
+        "rationale": "Avis autonome du simulateur, fondé sur les résultats vérifiés disponibles; confiance adaptée à la taille réelle de l'échantillon."
+      },
       "evidence": {
         "home_recent_matches": 10,
         "away_recent_matches": 10,
@@ -7732,7 +7888,7 @@
       "date": "2026-12-28T00:00:00.000Z",
       "competition": "NBA",
       "model": "Expert Coupon Basketball Simulator v1",
-      "generated_at": "2026-12-26T21:45:10.918Z",
+      "generated_at": "2026-12-26T21:51:07.355Z",
       "sample": {
         "home": 10,
         "away": 10,
@@ -7750,6 +7906,12 @@
         "method": "moyenne attaque/défense avec pondération domicile/extérieur (65 % venue, 35 % global si échantillon venue ≥ 3)"
       },
       "confidence": "modérée",
+      "agent_opinion": {
+        "status": "published",
+        "likely_direction": "avantage_domicile",
+        "expected_margin": 3.5,
+        "rationale": "Avis autonome du simulateur, fondé sur les résultats vérifiés disponibles; confiance adaptée à la taille réelle de l'échantillon."
+      },
       "evidence": {
         "home_recent_matches": 10,
         "away_recent_matches": 10,
@@ -7912,7 +8074,7 @@
       "date": "2026-12-28T00:30:00.000Z",
       "competition": "NBA G League",
       "model": "Expert Coupon Basketball Simulator v1",
-      "generated_at": "2026-12-26T21:45:10.918Z",
+      "generated_at": "2026-12-26T21:51:07.355Z",
       "sample": {
         "home": 0,
         "away": 0,
@@ -7923,6 +8085,10 @@
       "away_team_id": "1752",
       "projection": null,
       "confidence": "limitée",
+      "agent_opinion": {
+        "status": "waiting_for_evidence",
+        "rationale": "Le simulateur ne dispose pas encore d'au moins un résultat vérifié pour chacune des deux équipes."
+      },
       "evidence": {
         "home_recent_matches": 0,
         "away_recent_matches": 0,
@@ -7951,7 +8117,7 @@
         "Aucune cote ni donnée bookmaker n'entre dans le calcul.",
         "L'historique utilisé est celui du club et ne doit pas être remplacé par des résultats de sélections nationales."
       ],
-      "note": "Analyse non produite : échantillon récent vérifié insuffisant pour une ou les deux équipes."
+      "note": "Projection exploratoire publiée dès un résultat vérifié par équipe; si une équipe n'a aucun résultat exploitable, avis en attente de preuves."
     },
     {
       "match_id": "espn-basketball-401910203",
@@ -8304,7 +8470,7 @@
       "date": "2026-12-28T01:00:00.000Z",
       "competition": "NBA",
       "model": "Expert Coupon Basketball Simulator v1",
-      "generated_at": "2026-12-26T21:45:10.918Z",
+      "generated_at": "2026-12-26T21:51:07.355Z",
       "sample": {
         "home": 10,
         "away": 10,
@@ -8322,6 +8488,12 @@
         "method": "moyenne attaque/défense avec pondération domicile/extérieur (65 % venue, 35 % global si échantillon venue ≥ 3)"
       },
       "confidence": "modérée",
+      "agent_opinion": {
+        "status": "published",
+        "likely_direction": "avantage_exterieur",
+        "expected_margin": -4.7,
+        "rationale": "Avis autonome du simulateur, fondé sur les résultats vérifiés disponibles; confiance adaptée à la taille réelle de l'échantillon."
+      },
       "evidence": {
         "home_recent_matches": 10,
         "away_recent_matches": 10,
@@ -8706,7 +8878,7 @@
       "date": "2026-12-28T01:30:00.000Z",
       "competition": "NBA",
       "model": "Expert Coupon Basketball Simulator v1",
-      "generated_at": "2026-12-26T21:45:10.918Z",
+      "generated_at": "2026-12-26T21:51:07.355Z",
       "sample": {
         "home": 10,
         "away": 10,
@@ -8724,6 +8896,12 @@
         "method": "moyenne attaque/défense avec pondération domicile/extérieur (65 % venue, 35 % global si échantillon venue ≥ 3)"
       },
       "confidence": "modérée",
+      "agent_opinion": {
+        "status": "published",
+        "likely_direction": "match_serre",
+        "expected_margin": -0.7,
+        "rationale": "Avis autonome du simulateur, fondé sur les résultats vérifiés disponibles; confiance adaptée à la taille réelle de l'échantillon."
+      },
       "evidence": {
         "home_recent_matches": 10,
         "away_recent_matches": 10,
@@ -9108,7 +9286,7 @@
       "date": "2026-12-28T02:00:00.000Z",
       "competition": "NBA",
       "model": "Expert Coupon Basketball Simulator v1",
-      "generated_at": "2026-12-26T21:45:10.918Z",
+      "generated_at": "2026-12-26T21:51:07.355Z",
       "sample": {
         "home": 10,
         "away": 10,
@@ -9126,6 +9304,12 @@
         "method": "moyenne attaque/défense avec pondération domicile/extérieur (65 % venue, 35 % global si échantillon venue ≥ 3)"
       },
       "confidence": "modérée",
+      "agent_opinion": {
+        "status": "published",
+        "likely_direction": "match_serre",
+        "expected_margin": -1.6,
+        "rationale": "Avis autonome du simulateur, fondé sur les résultats vérifiés disponibles; confiance adaptée à la taille réelle de l'échantillon."
+      },
       "evidence": {
         "home_recent_matches": 10,
         "away_recent_matches": 10,
@@ -9510,7 +9694,7 @@
       "date": "2026-12-28T02:00:00.000Z",
       "competition": "NBA",
       "model": "Expert Coupon Basketball Simulator v1",
-      "generated_at": "2026-12-26T21:45:10.918Z",
+      "generated_at": "2026-12-26T21:51:07.355Z",
       "sample": {
         "home": 10,
         "away": 10,
@@ -9528,6 +9712,12 @@
         "method": "moyenne attaque/défense avec pondération domicile/extérieur (65 % venue, 35 % global si échantillon venue ≥ 3)"
       },
       "confidence": "modérée",
+      "agent_opinion": {
+        "status": "published",
+        "likely_direction": "avantage_exterieur",
+        "expected_margin": -5.1,
+        "rationale": "Avis autonome du simulateur, fondé sur les résultats vérifiés disponibles; confiance adaptée à la taille réelle de l'échantillon."
+      },
       "evidence": {
         "home_recent_matches": 10,
         "away_recent_matches": 10,
@@ -9690,7 +9880,7 @@
       "date": "2026-12-28T17:00:00.000Z",
       "competition": "NCAA Division I Women's Basketball",
       "model": "Expert Coupon Basketball Simulator v1",
-      "generated_at": "2026-12-26T21:45:10.918Z",
+      "generated_at": "2026-12-26T21:51:07.355Z",
       "sample": {
         "home": 0,
         "away": 0,
@@ -9701,6 +9891,10 @@
       "away_team_id": "1506",
       "projection": null,
       "confidence": "limitée",
+      "agent_opinion": {
+        "status": "waiting_for_evidence",
+        "rationale": "Le simulateur ne dispose pas encore d'au moins un résultat vérifié pour chacune des deux équipes."
+      },
       "evidence": {
         "home_recent_matches": 0,
         "away_recent_matches": 0,
@@ -9729,7 +9923,7 @@
         "Aucune cote ni donnée bookmaker n'entre dans le calcul.",
         "L'historique utilisé est celui du club et ne doit pas être remplacé par des résultats de sélections nationales."
       ],
-      "note": "Analyse non produite : échantillon récent vérifié insuffisant pour une ou les deux équipes."
+      "note": "Projection exploratoire publiée dès un résultat vérifié par équipe; si une équipe n'a aucun résultat exploitable, avis en attente de preuves."
     },
     {
       "match_id": "espn-basketball-401926823",
@@ -9971,7 +10165,7 @@
       "date": "2026-12-28T17:00:00.000Z",
       "competition": "NCAA Men's Basketball",
       "model": "Expert Coupon Basketball Simulator v1",
-      "generated_at": "2026-12-26T21:45:10.918Z",
+      "generated_at": "2026-12-26T21:51:07.355Z",
       "sample": {
         "home": 10,
         "away": 0,
@@ -9982,6 +10176,10 @@
       "away_team_id": "429",
       "projection": null,
       "confidence": "limitée",
+      "agent_opinion": {
+        "status": "waiting_for_evidence",
+        "rationale": "Le simulateur ne dispose pas encore d'au moins un résultat vérifié pour chacune des deux équipes."
+      },
       "evidence": {
         "home_recent_matches": 10,
         "away_recent_matches": 0,
@@ -10012,7 +10210,7 @@
         "Aucune cote ni donnée bookmaker n'entre dans le calcul.",
         "L'historique utilisé est celui du club et ne doit pas être remplacé par des résultats de sélections nationales."
       ],
-      "note": "Analyse non produite : échantillon récent vérifié insuffisant pour une ou les deux équipes."
+      "note": "Projection exploratoire publiée dès un résultat vérifié par équipe; si une équipe n'a aucun résultat exploitable, avis en attente de preuves."
     },
     {
       "match_id": "espn-basketball-401919767",
@@ -10254,7 +10452,7 @@
       "date": "2026-12-28T17:00:00.000Z",
       "competition": "NCAA Men's Basketball",
       "model": "Expert Coupon Basketball Simulator v1",
-      "generated_at": "2026-12-26T21:45:10.918Z",
+      "generated_at": "2026-12-26T21:51:07.355Z",
       "sample": {
         "home": 10,
         "away": 0,
@@ -10265,6 +10463,10 @@
       "away_team_id": "2879",
       "projection": null,
       "confidence": "limitée",
+      "agent_opinion": {
+        "status": "waiting_for_evidence",
+        "rationale": "Le simulateur ne dispose pas encore d'au moins un résultat vérifié pour chacune des deux équipes."
+      },
       "evidence": {
         "home_recent_matches": 10,
         "away_recent_matches": 0,
@@ -10295,7 +10497,7 @@
         "Aucune cote ni donnée bookmaker n'entre dans le calcul.",
         "L'historique utilisé est celui du club et ne doit pas être remplacé par des résultats de sélections nationales."
       ],
-      "note": "Analyse non produite : échantillon récent vérifié insuffisant pour une ou les deux équipes."
+      "note": "Projection exploratoire publiée dès un résultat vérifié par équipe; si une équipe n'a aucun résultat exploitable, avis en attente de preuves."
     },
     {
       "match_id": "sportapi-basketball:24452",
@@ -10426,7 +10628,7 @@
       "date": "2026-12-28T18:00:00.000Z",
       "competition": "NCAA Division I Women's Basketball",
       "model": "Expert Coupon Basketball Simulator v1",
-      "generated_at": "2026-12-26T21:45:10.918Z",
+      "generated_at": "2026-12-26T21:51:07.355Z",
       "sample": {
         "home": 0,
         "away": 0,
@@ -10437,6 +10639,10 @@
       "away_team_id": "1182",
       "projection": null,
       "confidence": "limitée",
+      "agent_opinion": {
+        "status": "waiting_for_evidence",
+        "rationale": "Le simulateur ne dispose pas encore d'au moins un résultat vérifié pour chacune des deux équipes."
+      },
       "evidence": {
         "home_recent_matches": 0,
         "away_recent_matches": 0,
@@ -10465,7 +10671,7 @@
         "Aucune cote ni donnée bookmaker n'entre dans le calcul.",
         "L'historique utilisé est celui du club et ne doit pas être remplacé par des résultats de sélections nationales."
       ],
-      "note": "Analyse non produite : échantillon récent vérifié insuffisant pour une ou les deux équipes."
+      "note": "Projection exploratoire publiée dès un résultat vérifié par équipe; si une équipe n'a aucun résultat exploitable, avis en attente de preuves."
     },
     {
       "match_id": "espn-basketball-401923267",
@@ -10707,7 +10913,7 @@
       "date": "2026-12-28T18:00:00.000Z",
       "competition": "NCAA Men's Basketball",
       "model": "Expert Coupon Basketball Simulator v1",
-      "generated_at": "2026-12-26T21:45:10.918Z",
+      "generated_at": "2026-12-26T21:51:07.355Z",
       "sample": {
         "home": 10,
         "away": 0,
@@ -10718,6 +10924,10 @@
       "away_team_id": "606",
       "projection": null,
       "confidence": "limitée",
+      "agent_opinion": {
+        "status": "waiting_for_evidence",
+        "rationale": "Le simulateur ne dispose pas encore d'au moins un résultat vérifié pour chacune des deux équipes."
+      },
       "evidence": {
         "home_recent_matches": 10,
         "away_recent_matches": 0,
@@ -10748,7 +10958,7 @@
         "Aucune cote ni donnée bookmaker n'entre dans le calcul.",
         "L'historique utilisé est celui du club et ne doit pas être remplacé par des résultats de sélections nationales."
       ],
-      "note": "Analyse non produite : échantillon récent vérifié insuffisant pour une ou les deux équipes."
+      "note": "Projection exploratoire publiée dès un résultat vérifié par équipe; si une équipe n'a aucun résultat exploitable, avis en attente de preuves."
     },
     {
       "match_id": "sportapi-basketball:24445",
@@ -10879,7 +11089,7 @@
       "date": "2026-12-28T19:00:00.000Z",
       "competition": "NCAA Division I Women's Basketball",
       "model": "Expert Coupon Basketball Simulator v1",
-      "generated_at": "2026-12-26T21:45:10.918Z",
+      "generated_at": "2026-12-26T21:51:07.355Z",
       "sample": {
         "home": 0,
         "away": 0,
@@ -10890,6 +11100,10 @@
       "away_team_id": "1727",
       "projection": null,
       "confidence": "limitée",
+      "agent_opinion": {
+        "status": "waiting_for_evidence",
+        "rationale": "Le simulateur ne dispose pas encore d'au moins un résultat vérifié pour chacune des deux équipes."
+      },
       "evidence": {
         "home_recent_matches": 0,
         "away_recent_matches": 0,
@@ -10918,7 +11132,7 @@
         "Aucune cote ni donnée bookmaker n'entre dans le calcul.",
         "L'historique utilisé est celui du club et ne doit pas être remplacé par des résultats de sélections nationales."
       ],
-      "note": "Analyse non produite : échantillon récent vérifié insuffisant pour une ou les deux équipes."
+      "note": "Projection exploratoire publiée dès un résultat vérifié par équipe; si une équipe n'a aucun résultat exploitable, avis en attente de preuves."
     },
     {
       "match_id": "sportapi-basketball:24453",
@@ -11049,7 +11263,7 @@
       "date": "2026-12-28T19:00:00.000Z",
       "competition": "NCAA Division I Women's Basketball",
       "model": "Expert Coupon Basketball Simulator v1",
-      "generated_at": "2026-12-26T21:45:10.918Z",
+      "generated_at": "2026-12-26T21:51:07.355Z",
       "sample": {
         "home": 0,
         "away": 0,
@@ -11060,6 +11274,10 @@
       "away_team_id": "1281",
       "projection": null,
       "confidence": "limitée",
+      "agent_opinion": {
+        "status": "waiting_for_evidence",
+        "rationale": "Le simulateur ne dispose pas encore d'au moins un résultat vérifié pour chacune des deux équipes."
+      },
       "evidence": {
         "home_recent_matches": 0,
         "away_recent_matches": 0,
@@ -11088,7 +11306,7 @@
         "Aucune cote ni donnée bookmaker n'entre dans le calcul.",
         "L'historique utilisé est celui du club et ne doit pas être remplacé par des résultats de sélections nationales."
       ],
-      "note": "Analyse non produite : échantillon récent vérifié insuffisant pour une ou les deux équipes."
+      "note": "Projection exploratoire publiée dès un résultat vérifié par équipe; si une équipe n'a aucun résultat exploitable, avis en attente de preuves."
     },
     {
       "match_id": "sportapi-basketball:24454",
@@ -11219,7 +11437,7 @@
       "date": "2026-12-28T19:00:00.000Z",
       "competition": "NCAA Division I Women's Basketball",
       "model": "Expert Coupon Basketball Simulator v1",
-      "generated_at": "2026-12-26T21:45:10.918Z",
+      "generated_at": "2026-12-26T21:51:07.355Z",
       "sample": {
         "home": 0,
         "away": 0,
@@ -11230,6 +11448,10 @@
       "away_team_id": "1688",
       "projection": null,
       "confidence": "limitée",
+      "agent_opinion": {
+        "status": "waiting_for_evidence",
+        "rationale": "Le simulateur ne dispose pas encore d'au moins un résultat vérifié pour chacune des deux équipes."
+      },
       "evidence": {
         "home_recent_matches": 0,
         "away_recent_matches": 0,
@@ -11258,7 +11480,7 @@
         "Aucune cote ni donnée bookmaker n'entre dans le calcul.",
         "L'historique utilisé est celui du club et ne doit pas être remplacé par des résultats de sélections nationales."
       ],
-      "note": "Analyse non produite : échantillon récent vérifié insuffisant pour une ou les deux équipes."
+      "note": "Projection exploratoire publiée dès un résultat vérifié par équipe; si une équipe n'a aucun résultat exploitable, avis en attente de preuves."
     },
     {
       "match_id": "sportapi-basketball:24455",
@@ -11389,7 +11611,7 @@
       "date": "2026-12-28T19:00:00.000Z",
       "competition": "NCAA Division I Women's Basketball",
       "model": "Expert Coupon Basketball Simulator v1",
-      "generated_at": "2026-12-26T21:45:10.918Z",
+      "generated_at": "2026-12-26T21:51:07.355Z",
       "sample": {
         "home": 0,
         "away": 0,
@@ -11400,6 +11622,10 @@
       "away_team_id": "987",
       "projection": null,
       "confidence": "limitée",
+      "agent_opinion": {
+        "status": "waiting_for_evidence",
+        "rationale": "Le simulateur ne dispose pas encore d'au moins un résultat vérifié pour chacune des deux équipes."
+      },
       "evidence": {
         "home_recent_matches": 0,
         "away_recent_matches": 0,
@@ -11428,7 +11654,7 @@
         "Aucune cote ni donnée bookmaker n'entre dans le calcul.",
         "L'historique utilisé est celui du club et ne doit pas être remplacé par des résultats de sélections nationales."
       ],
-      "note": "Analyse non produite : échantillon récent vérifié insuffisant pour une ou les deux équipes."
+      "note": "Projection exploratoire publiée dès un résultat vérifié par équipe; si une équipe n'a aucun résultat exploitable, avis en attente de preuves."
     },
     {
       "match_id": "sportapi-basketball:24456",
@@ -11559,7 +11785,7 @@
       "date": "2026-12-28T19:00:00.000Z",
       "competition": "NCAA Division I Women's Basketball",
       "model": "Expert Coupon Basketball Simulator v1",
-      "generated_at": "2026-12-26T21:45:10.918Z",
+      "generated_at": "2026-12-26T21:51:07.355Z",
       "sample": {
         "home": 0,
         "away": 0,
@@ -11570,6 +11796,10 @@
       "away_team_id": "1016",
       "projection": null,
       "confidence": "limitée",
+      "agent_opinion": {
+        "status": "waiting_for_evidence",
+        "rationale": "Le simulateur ne dispose pas encore d'au moins un résultat vérifié pour chacune des deux équipes."
+      },
       "evidence": {
         "home_recent_matches": 0,
         "away_recent_matches": 0,
@@ -11598,7 +11828,7 @@
         "Aucune cote ni donnée bookmaker n'entre dans le calcul.",
         "L'historique utilisé est celui du club et ne doit pas être remplacé par des résultats de sélections nationales."
       ],
-      "note": "Analyse non produite : échantillon récent vérifié insuffisant pour une ou les deux équipes."
+      "note": "Projection exploratoire publiée dès un résultat vérifié par équipe; si une équipe n'a aucun résultat exploitable, avis en attente de preuves."
     },
     {
       "match_id": "espn-basketball-401927356",
@@ -11729,7 +11959,7 @@
       "date": "2026-12-28T19:00:00.000Z",
       "competition": "NCAA Men's Basketball",
       "model": "Expert Coupon Basketball Simulator v1",
-      "generated_at": "2026-12-26T21:45:10.918Z",
+      "generated_at": "2026-12-26T21:51:07.355Z",
       "sample": {
         "home": 0,
         "away": 0,
@@ -11740,6 +11970,10 @@
       "away_team_id": "3245",
       "projection": null,
       "confidence": "limitée",
+      "agent_opinion": {
+        "status": "waiting_for_evidence",
+        "rationale": "Le simulateur ne dispose pas encore d'au moins un résultat vérifié pour chacune des deux équipes."
+      },
       "evidence": {
         "home_recent_matches": 0,
         "away_recent_matches": 0,
@@ -11768,7 +12002,7 @@
         "Aucune cote ni donnée bookmaker n'entre dans le calcul.",
         "L'historique utilisé est celui du club et ne doit pas être remplacé par des résultats de sélections nationales."
       ],
-      "note": "Analyse non produite : échantillon récent vérifié insuffisant pour une ou les deux équipes."
+      "note": "Projection exploratoire publiée dès un résultat vérifié par équipe; si une équipe n'a aucun résultat exploitable, avis en attente de preuves."
     },
     {
       "match_id": "espn-basketball-401922289",
@@ -12121,7 +12355,7 @@
       "date": "2026-12-28T19:00:00.000Z",
       "competition": "NCAA Men's Basketball",
       "model": "Expert Coupon Basketball Simulator v1",
-      "generated_at": "2026-12-26T21:45:10.918Z",
+      "generated_at": "2026-12-26T21:51:07.355Z",
       "sample": {
         "home": 10,
         "away": 10,
@@ -12139,6 +12373,12 @@
         "method": "moyenne attaque/défense avec pondération domicile/extérieur (65 % venue, 35 % global si échantillon venue ≥ 3)"
       },
       "confidence": "modérée",
+      "agent_opinion": {
+        "status": "published",
+        "likely_direction": "avantage_domicile",
+        "expected_margin": 29.9,
+        "rationale": "Avis autonome du simulateur, fondé sur les résultats vérifiés disponibles; confiance adaptée à la taille réelle de l'échantillon."
+      },
       "evidence": {
         "home_recent_matches": 10,
         "away_recent_matches": 10,
@@ -12412,7 +12652,7 @@
       "date": "2026-12-28T19:00:00.000Z",
       "competition": "NCAA Men's Basketball",
       "model": "Expert Coupon Basketball Simulator v1",
-      "generated_at": "2026-12-26T21:45:10.918Z",
+      "generated_at": "2026-12-26T21:51:07.355Z",
       "sample": {
         "home": 10,
         "away": 0,
@@ -12423,6 +12663,10 @@
       "away_team_id": "53",
       "projection": null,
       "confidence": "limitée",
+      "agent_opinion": {
+        "status": "waiting_for_evidence",
+        "rationale": "Le simulateur ne dispose pas encore d'au moins un résultat vérifié pour chacune des deux équipes."
+      },
       "evidence": {
         "home_recent_matches": 10,
         "away_recent_matches": 0,
@@ -12453,12 +12697,12 @@
         "Aucune cote ni donnée bookmaker n'entre dans le calcul.",
         "L'historique utilisé est celui du club et ne doit pas être remplacé par des résultats de sélections nationales."
       ],
-      "note": "Analyse non produite : échantillon récent vérifié insuffisant pour une ou les deux équipes."
+      "note": "Projection exploratoire publiée dès un résultat vérifié par équipe; si une équipe n'a aucun résultat exploitable, avis en attente de preuves."
     },
     {
       "match_id": "espn-basketball-401920884",
       "sport": "basketball",
-      "status": "insufficient_history",
+      "status": "available",
       "home": {
         "sample_size": 10,
         "wins": 2,
@@ -12707,7 +12951,7 @@
       "date": "2026-12-28T19:00:00.000Z",
       "competition": "NCAA Men's Basketball",
       "model": "Expert Coupon Basketball Simulator v1",
-      "generated_at": "2026-12-26T21:45:10.918Z",
+      "generated_at": "2026-12-26T21:51:07.355Z",
       "sample": {
         "home": 10,
         "away": 1,
@@ -12716,8 +12960,21 @@
       },
       "home_team_id": "294",
       "away_team_id": "123362",
-      "projection": null,
-      "confidence": "limitée",
+      "projection": {
+        "home_points": 89.3,
+        "away_points": 65.5,
+        "total_points": 154.8,
+        "home_margin": 23.8,
+        "lean": "avantage_domicile",
+        "method": "moyenne attaque/défense avec pondération domicile/extérieur (65 % venue, 35 % global si échantillon venue ≥ 3)"
+      },
+      "confidence": "très limitée",
+      "agent_opinion": {
+        "status": "published",
+        "likely_direction": "avantage_domicile",
+        "expected_margin": 23.8,
+        "rationale": "Avis autonome du simulateur, fondé sur les résultats vérifiés disponibles; confiance adaptée à la taille réelle de l'échantillon."
+      },
       "evidence": {
         "home_recent_matches": 10,
         "away_recent_matches": 1,
@@ -12749,12 +13006,12 @@
         "Aucune cote ni donnée bookmaker n'entre dans le calcul.",
         "L'historique utilisé est celui du club et ne doit pas être remplacé par des résultats de sélections nationales."
       ],
-      "note": "Analyse non produite : échantillon récent vérifié insuffisant pour une ou les deux équipes."
+      "note": "Projection indépendante basée sur les résultats ESPN vérifiés enregistrés dans la banque interne."
     },
     {
       "match_id": "espn-basketball-401911269",
       "sport": "basketball",
-      "status": "insufficient_history",
+      "status": "available",
       "home": {
         "sample_size": 10,
         "wins": 7,
@@ -13003,7 +13260,7 @@
       "date": "2026-12-28T19:00:00.000Z",
       "competition": "NCAA Men's Basketball",
       "model": "Expert Coupon Basketball Simulator v1",
-      "generated_at": "2026-12-26T21:45:10.918Z",
+      "generated_at": "2026-12-26T21:51:07.355Z",
       "sample": {
         "home": 10,
         "away": 1,
@@ -13012,8 +13269,21 @@
       },
       "home_team_id": "179",
       "away_team_id": "128531",
-      "projection": null,
-      "confidence": "limitée",
+      "projection": {
+        "home_points": 88.4,
+        "away_points": 58.6,
+        "total_points": 147,
+        "home_margin": 29.9,
+        "lean": "avantage_domicile",
+        "method": "moyenne attaque/défense avec pondération domicile/extérieur (65 % venue, 35 % global si échantillon venue ≥ 3)"
+      },
+      "confidence": "très limitée",
+      "agent_opinion": {
+        "status": "published",
+        "likely_direction": "avantage_domicile",
+        "expected_margin": 29.9,
+        "rationale": "Avis autonome du simulateur, fondé sur les résultats vérifiés disponibles; confiance adaptée à la taille réelle de l'échantillon."
+      },
       "evidence": {
         "home_recent_matches": 10,
         "away_recent_matches": 1,
@@ -13045,7 +13315,7 @@
         "Aucune cote ni donnée bookmaker n'entre dans le calcul.",
         "L'historique utilisé est celui du club et ne doit pas être remplacé par des résultats de sélections nationales."
       ],
-      "note": "Analyse non produite : échantillon récent vérifié insuffisant pour une ou les deux équipes."
+      "note": "Projection indépendante basée sur les résultats ESPN vérifiés enregistrés dans la banque interne."
     },
     {
       "match_id": "sportapi-basketball:24457",
@@ -13176,7 +13446,7 @@
       "date": "2026-12-28T19:30:00.000Z",
       "competition": "NCAA Division I Women's Basketball",
       "model": "Expert Coupon Basketball Simulator v1",
-      "generated_at": "2026-12-26T21:45:10.918Z",
+      "generated_at": "2026-12-26T21:51:07.355Z",
       "sample": {
         "home": 0,
         "away": 0,
@@ -13187,6 +13457,10 @@
       "away_team_id": "1151",
       "projection": null,
       "confidence": "limitée",
+      "agent_opinion": {
+        "status": "waiting_for_evidence",
+        "rationale": "Le simulateur ne dispose pas encore d'au moins un résultat vérifié pour chacune des deux équipes."
+      },
       "evidence": {
         "home_recent_matches": 0,
         "away_recent_matches": 0,
@@ -13215,7 +13489,7 @@
         "Aucune cote ni donnée bookmaker n'entre dans le calcul.",
         "L'historique utilisé est celui du club et ne doit pas être remplacé par des résultats de sélections nationales."
       ],
-      "note": "Analyse non produite : échantillon récent vérifié insuffisant pour une ou les deux équipes."
+      "note": "Projection exploratoire publiée dès un résultat vérifié par équipe; si une équipe n'a aucun résultat exploitable, avis en attente de preuves."
     },
     {
       "match_id": "sportapi-basketball:24443",
@@ -13346,7 +13620,7 @@
       "date": "2026-12-28T20:00:00.000Z",
       "competition": "NCAA Division I Women's Basketball",
       "model": "Expert Coupon Basketball Simulator v1",
-      "generated_at": "2026-12-26T21:45:10.918Z",
+      "generated_at": "2026-12-26T21:51:07.355Z",
       "sample": {
         "home": 0,
         "away": 0,
@@ -13357,6 +13631,10 @@
       "away_team_id": "1053",
       "projection": null,
       "confidence": "limitée",
+      "agent_opinion": {
+        "status": "waiting_for_evidence",
+        "rationale": "Le simulateur ne dispose pas encore d'au moins un résultat vérifié pour chacune des deux équipes."
+      },
       "evidence": {
         "home_recent_matches": 0,
         "away_recent_matches": 0,
@@ -13385,7 +13663,7 @@
         "Aucune cote ni donnée bookmaker n'entre dans le calcul.",
         "L'historique utilisé est celui du club et ne doit pas être remplacé par des résultats de sélections nationales."
       ],
-      "note": "Analyse non produite : échantillon récent vérifié insuffisant pour une ou les deux équipes."
+      "note": "Projection exploratoire publiée dès un résultat vérifié par équipe; si une équipe n'a aucun résultat exploitable, avis en attente de preuves."
     },
     {
       "match_id": "sportapi-basketball:24451",
@@ -13516,7 +13794,7 @@
       "date": "2026-12-28T20:00:00.000Z",
       "competition": "NCAA Division I Women's Basketball",
       "model": "Expert Coupon Basketball Simulator v1",
-      "generated_at": "2026-12-26T21:45:10.918Z",
+      "generated_at": "2026-12-26T21:51:07.355Z",
       "sample": {
         "home": 0,
         "away": 0,
@@ -13527,6 +13805,10 @@
       "away_team_id": "1062",
       "projection": null,
       "confidence": "limitée",
+      "agent_opinion": {
+        "status": "waiting_for_evidence",
+        "rationale": "Le simulateur ne dispose pas encore d'au moins un résultat vérifié pour chacune des deux équipes."
+      },
       "evidence": {
         "home_recent_matches": 0,
         "away_recent_matches": 0,
@@ -13555,7 +13837,7 @@
         "Aucune cote ni donnée bookmaker n'entre dans le calcul.",
         "L'historique utilisé est celui du club et ne doit pas être remplacé par des résultats de sélections nationales."
       ],
-      "note": "Analyse non produite : échantillon récent vérifié insuffisant pour une ou les deux équipes."
+      "note": "Projection exploratoire publiée dès un résultat vérifié par équipe; si une équipe n'a aucun résultat exploitable, avis en attente de preuves."
     },
     {
       "match_id": "espn-basketball-401928393",
@@ -13864,7 +14146,7 @@
       "date": "2026-12-28T20:00:00.000Z",
       "competition": "NCAA Men's Basketball",
       "model": "Expert Coupon Basketball Simulator v1",
-      "generated_at": "2026-12-26T21:45:10.918Z",
+      "generated_at": "2026-12-26T21:51:07.355Z",
       "sample": {
         "home": 10,
         "away": 6,
@@ -13882,6 +14164,12 @@
         "method": "moyenne attaque/défense avec pondération domicile/extérieur (65 % venue, 35 % global si échantillon venue ≥ 3)"
       },
       "confidence": "limitée",
+      "agent_opinion": {
+        "status": "published",
+        "likely_direction": "avantage_domicile",
+        "expected_margin": 23.9,
+        "rationale": "Avis autonome du simulateur, fondé sur les résultats vérifiés disponibles; confiance adaptée à la taille réelle de l'échantillon."
+      },
       "evidence": {
         "home_recent_matches": 10,
         "away_recent_matches": 6,
@@ -13918,7 +14206,7 @@
     {
       "match_id": "espn-basketball-401928363",
       "sport": "basketball",
-      "status": "insufficient_history",
+      "status": "available",
       "home": {
         "sample_size": 10,
         "wins": 2,
@@ -14178,7 +14466,7 @@
       "date": "2026-12-28T20:00:00.000Z",
       "competition": "NCAA Men's Basketball",
       "model": "Expert Coupon Basketball Simulator v1",
-      "generated_at": "2026-12-26T21:45:10.918Z",
+      "generated_at": "2026-12-26T21:51:07.355Z",
       "sample": {
         "home": 10,
         "away": 2,
@@ -14187,8 +14475,21 @@
       },
       "home_team_id": "2582",
       "away_team_id": "2573",
-      "projection": null,
-      "confidence": "limitée",
+      "projection": {
+        "home_points": 75.4,
+        "away_points": 74.2,
+        "total_points": 149.6,
+        "home_margin": 1.3,
+        "lean": "match_serre",
+        "method": "moyenne attaque/défense avec pondération domicile/extérieur (65 % venue, 35 % global si échantillon venue ≥ 3)"
+      },
+      "confidence": "très limitée",
+      "agent_opinion": {
+        "status": "published",
+        "likely_direction": "match_serre",
+        "expected_margin": 1.3,
+        "rationale": "Avis autonome du simulateur, fondé sur les résultats vérifiés disponibles; confiance adaptée à la taille réelle de l'échantillon."
+      },
       "evidence": {
         "home_recent_matches": 10,
         "away_recent_matches": 2,
@@ -14220,12 +14521,12 @@
         "Aucune cote ni donnée bookmaker n'entre dans le calcul.",
         "L'historique utilisé est celui du club et ne doit pas être remplacé par des résultats de sélections nationales."
       ],
-      "note": "Analyse non produite : échantillon récent vérifié insuffisant pour une ou les deux équipes."
+      "note": "Projection indépendante basée sur les résultats ESPN vérifiés enregistrés dans la banque interne."
     },
     {
       "match_id": "espn-basketball-401925716",
       "sport": "basketball",
-      "status": "insufficient_history",
+      "status": "available",
       "home": {
         "sample_size": 10,
         "wins": 4,
@@ -14474,7 +14775,7 @@
       "date": "2026-12-28T20:00:00.000Z",
       "competition": "NCAA Men's Basketball",
       "model": "Expert Coupon Basketball Simulator v1",
-      "generated_at": "2026-12-26T21:45:10.918Z",
+      "generated_at": "2026-12-26T21:51:07.355Z",
       "sample": {
         "home": 10,
         "away": 1,
@@ -14483,8 +14784,21 @@
       },
       "home_team_id": "2737",
       "away_team_id": "571",
-      "projection": null,
-      "confidence": "limitée",
+      "projection": {
+        "home_points": 98.1,
+        "away_points": 63.6,
+        "total_points": 161.7,
+        "home_margin": 34.5,
+        "lean": "avantage_domicile",
+        "method": "moyenne attaque/défense avec pondération domicile/extérieur (65 % venue, 35 % global si échantillon venue ≥ 3)"
+      },
+      "confidence": "très limitée",
+      "agent_opinion": {
+        "status": "published",
+        "likely_direction": "avantage_domicile",
+        "expected_margin": 34.5,
+        "rationale": "Avis autonome du simulateur, fondé sur les résultats vérifiés disponibles; confiance adaptée à la taille réelle de l'échantillon."
+      },
       "evidence": {
         "home_recent_matches": 10,
         "away_recent_matches": 1,
@@ -14516,7 +14830,7 @@
         "Aucune cote ni donnée bookmaker n'entre dans le calcul.",
         "L'historique utilisé est celui du club et ne doit pas être remplacé par des résultats de sélections nationales."
       ],
-      "note": "Analyse non produite : échantillon récent vérifié insuffisant pour une ou les deux équipes."
+      "note": "Projection indépendante basée sur les résultats ESPN vérifiés enregistrés dans la banque interne."
     },
     {
       "match_id": "sportapi-basketball:24450",
@@ -14647,7 +14961,7 @@
       "date": "2026-12-28T21:00:00.000Z",
       "competition": "NCAA Division I Women's Basketball",
       "model": "Expert Coupon Basketball Simulator v1",
-      "generated_at": "2026-12-26T21:45:10.918Z",
+      "generated_at": "2026-12-26T21:51:07.355Z",
       "sample": {
         "home": 0,
         "away": 0,
@@ -14658,6 +14972,10 @@
       "away_team_id": "1162",
       "projection": null,
       "confidence": "limitée",
+      "agent_opinion": {
+        "status": "waiting_for_evidence",
+        "rationale": "Le simulateur ne dispose pas encore d'au moins un résultat vérifié pour chacune des deux équipes."
+      },
       "evidence": {
         "home_recent_matches": 0,
         "away_recent_matches": 0,
@@ -14686,7 +15004,7 @@
         "Aucune cote ni donnée bookmaker n'entre dans le calcul.",
         "L'historique utilisé est celui du club et ne doit pas être remplacé par des résultats de sélections nationales."
       ],
-      "note": "Analyse non produite : échantillon récent vérifié insuffisant pour une ou les deux équipes."
+      "note": "Projection exploratoire publiée dès un résultat vérifié par équipe; si une équipe n'a aucun résultat exploitable, avis en attente de preuves."
     },
     {
       "match_id": "sportapi-basketball:24458",
@@ -14817,7 +15135,7 @@
       "date": "2026-12-28T21:00:00.000Z",
       "competition": "NCAA Division I Women's Basketball",
       "model": "Expert Coupon Basketball Simulator v1",
-      "generated_at": "2026-12-26T21:45:10.918Z",
+      "generated_at": "2026-12-26T21:51:07.355Z",
       "sample": {
         "home": 0,
         "away": 0,
@@ -14828,6 +15146,10 @@
       "away_team_id": "1134",
       "projection": null,
       "confidence": "limitée",
+      "agent_opinion": {
+        "status": "waiting_for_evidence",
+        "rationale": "Le simulateur ne dispose pas encore d'au moins un résultat vérifié pour chacune des deux équipes."
+      },
       "evidence": {
         "home_recent_matches": 0,
         "away_recent_matches": 0,
@@ -14856,7 +15178,7 @@
         "Aucune cote ni donnée bookmaker n'entre dans le calcul.",
         "L'historique utilisé est celui du club et ne doit pas être remplacé par des résultats de sélections nationales."
       ],
-      "note": "Analyse non produite : échantillon récent vérifié insuffisant pour une ou les deux équipes."
+      "note": "Projection exploratoire publiée dès un résultat vérifié par équipe; si une équipe n'a aucun résultat exploitable, avis en attente de preuves."
     }
   ]
 }
