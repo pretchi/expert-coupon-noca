@@ -552,7 +552,7 @@ function findExisting(match) {
 // A confirmed start/final status must not be downgraded by a newer but weaker
 // provider response (for example, "unknown" from a fixture-only source).
 function fixtureStatusRank(value) {
-  const status = String(value || "").toLowerCase().replace(/[.\\s-]+/g, "_");
+  const status = String(value || "").toLowerCase().replace(/[.\s-]+/g, "_");
   if (/^(finished|final|full_time|ft|completed|ended|post|after_extra_time)$/.test(status)) return 4;
   if (/^(live|live_now|started|match_started|in|in_progress|inprogress|in_play|playing|playing_now|1h|2h|3h|4h|ht|half_time|halftime|break|1st_half|first_half|2nd_half|second_half|extra_time|overtime|penalties|q[1-4]|quarter_[1-4]|period_[1-4]|1st_period|2nd_period|3rd_period|4th_period|1st_quarter|2nd_quarter|3rd_quarter|4th_quarter)$/.test(status)) return 3;
   if (/^(unknown|tbd|tbc|unconfirmed|not_confirmed)$/.test(status)) return 2;
