@@ -366,14 +366,14 @@ dialog#matchDialog.inline-details .dossier-nav{position:static}
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const normalize=s=>String(s||'').normalize('NFKD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,' ').trim();
-let data=null,selected='all',sportSelected='all',searchQuery='',badgeMap=new Map(),activeMatch=null,activeDetails=null,basketballLab=new Map();
+let data=null,selected='all',sportSelected='all',searchQuery='',activeMatch=null,activeDetails=null,basketballLab=new Map();
 const collapsedDays=new Set(),detailCache=new Map(),detailPending=new Map();
 const dateFmt=new Intl.DateTimeFormat('fr-FR',{weekday:'long',day:'numeric',month:'long',year:'numeric',timeZone:'Africa/Algiers'});
 function initials(name){return String(name||'?').trim().split(/\s+/).filter(Boolean).slice(0,2).map(x=>x[0]).join('').toUpperCase();}
-function logoFor(m,side){const direct=m[side+'_badge_url']||m[side+'_logo'];if(direct)return direct;return badgeMap.get(normalize(m[side]))||'';}
+function logoFor(m,side){return m[side+'_badge_url']||m[side+'_logo']||'';}
 function teamHtml(m,side){const name=m[side],logo=logoFor(m,side),flag=m[side+'_flag'];const image=logo?'<img class="team-crest" src="'+esc(logo)+'" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.remove()">':'<span class="crest-fallback">'+esc(initials(name))+'</span>';return '<span class="teamhead">'+image+'<span class="teamname">'+esc(name)+'</span></span><span class="teamcountry">'+(flag?esc(flag)+' ':'')+esc(m[side+'_country']||'Pays à confirmer')+'</span>';}
 function competitionFlag(m){return m.home_flag&&m.away_flag&&m.home_country===m.away_country?m.home_flag:'';}
-async function loadBadges(){try{const r=await fetch('./data/team-badges.json',{cache:'default'});if(!r.ok)return;const d=await r.json();for(const t of d.teams||[])if(t.name&&t.url)badgeMap.set(normalize(t.name),t.url);}catch{}}
+async function loadBadges(){return;}
 function dayTitle(day){return day.title||dateFmt.format(new Date(day.date+'T12:00:00Z'));}
 function matchId(m){return String(m.id??(m.home+'-'+m.away+'-'+m.kickoff_utc));}
 function matchCard(m){const id=matchId(m),source=m.source_confirmation_level==='multi_source'?(m.independent_source_count||2)+' sources vérifiées':(m.source||'Source à vérifier');return '<article class="match compact-match match-card" data-match-card="'+esc(id)+'"><button class="match-open" data-open-match="'+esc(id)+'" type="button" aria-label="Ouvrir le match '+esc(m.home)+' contre '+esc(m.away)+'"><div class="matchtop"><div class="competition"><span>'+esc(competitionFlag(m))+'</span><span class="competition-name">'+esc(m.competition||m.sport||'Sport')+'</span></div><span class="status">À VENIR</span></div><div class="teams"><div class="team">'+teamHtml(m,'home')+'</div><div class="vs">VS</div><div class="team">'+teamHtml(m,'away')+'</div></div><div class="card-meta"><span class="kickoff">◷ '+esc(m.kickoff_local||'Heure à confirmer')+'</span><span>·</span><span>'+esc(m.venue||'Lieu non communiqué')+'</span></div></button><div class="compact-footer"><span class="compact-date">'+esc(source)+'</span><div class="actions"><button class="action primary" data-analyze="'+esc(id)+'" type="button">Analyser avec IA</button></div></div><pre class="ai-result" data-card-result="'+esc(id)+'"></pre></article>';}
