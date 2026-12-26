@@ -1101,6 +1101,32 @@ Score le plus probable : ${a}-${b} (environ ${pScore}%)
 Échantillon : ${m.nDom} matchs (${m.dom}), ${m.nExt} (${m.ext}). Confiance : ${m.confiance}.
 Décision : ${m.decision}`;
 }
+function buildFootballStatisticalBrief(match,simulation){
+ const source=match?.statistics||{},home=source.home||{},away=source.away||{};
+ const number=(value,digits=2)=>typeof value==='number'&&Number.isFinite(value)?Number(value.toFixed(digits)):undefined;
+ const percent=value=>typeof value==='number'&&Number.isFinite(value)?Number((value*100).toFixed(1)):undefined;
+ const team=row=>({
+  sample_size:number(row.sample_size,0),wins:number(row.wins,0),draws:number(row.draws,0),losses:number(row.losses,0),
+  win_rate_percent:percent(row.win_rate),average_goals_for:number(row.average_goals_for),average_goals_against:number(row.average_goals_against),
+  scoring_rate_percent:percent(row.scoring_rate),clean_sheet_rate_percent:percent(row.clean_sheet_rate),
+  both_teams_scored_percent:percent(row.both_teams_scored_rate),over_2_5_percent:percent(row.over_2_5_rate),
+  last5:row.last5?.sample_size>0?{sample_size:number(row.last5.sample_size,0),form:row.last5.form||null,wins:number(row.last5.wins,0),draws:number(row.last5.draws,0),losses:number(row.last5.losses,0)}:undefined,
+  venue_split:{
+   home:row.venue_split?.home?.sample_size>0?{sample_size:number(row.venue_split.home.sample_size,0),win_rate_percent:percent(row.venue_split.home.win_rate),average_goals_for:number(row.venue_split.home.average_goals_for),average_goals_against:number(row.venue_split.home.average_goals_against)}:undefined,
+   away:row.venue_split?.away?.sample_size>0?{sample_size:number(row.venue_split.away.sample_size,0),win_rate_percent:percent(row.venue_split.away.win_rate),average_goals_for:number(row.venue_split.away.average_goals_for),average_goals_against:number(row.venue_split.away.average_goals_against)}:undefined
+  }
+ });
+ const clean=value=>Object.fromEntries(Object.entries(value).filter(([key,item])=>item!==undefined&&item!==null&&!(typeof item==='object'&&!Array.isArray(item)&&Object.keys(item).length===0)));
+ if(!source.home&&!source.away)return '';
+ const compact={
+  source:source.source||null,verified_at:source.verified_at||null,scope:source.scope||null,comparison_status:source.comparison_status||null,
+  home:clean(team(home)),away:clean(team(away)),model:simulation?.model||null,
+  model_sample:{home:simulation?.evidence?.home_recent_matches??null,away:simulation?.evidence?.away_recent_matches??null},
+  model_sources:simulation?.evidence?.source_count??null,model_confidence:simulation?.confidence||null
+ };
+ return '\n\nSYNTHÈSE STATISTIQUE VÉRIFIÉE (calculée avant l’analyse, ne pas compléter les champs absents) :\n'+JSON.stringify(compact)+
+  '\nInterprète les écarts entre les deux équipes, la taille des échantillons et la séparation domicile/extérieur. Distingue les statistiques observées des probabilités du modèle. Une valeur absente ou un échantillon nul ne constitue pas une preuve.';
+}
 let ollamaAgentMemoryPromise=null;
 function normalizeAgentTeam(value){return String(value||'').normalize('NFD').replace(/[\\u0300-\\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,' ').trim();}
 async function appendAgentContext(prompt,match){
@@ -1174,6 +1200,7 @@ async function requestLocalAi(match){
    nDom:Number(simulation.evidence?.home_recent_matches)||0,nExt:Number(simulation.evidence?.away_recent_matches)||0,
    confiance:confidence,decision
   });
+  prompt+=buildFootballStatisticalBrief(match,simulation);
  }else{
   state.textContent='Analyse IA non lancée.';
   output.textContent='Interprétation locale disponible uniquement pour le football et le basketball.';
