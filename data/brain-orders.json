@@ -1,6 +1,6 @@
 {
   "schema_version": 2,
-  "generated_at": "2026-12-26T00:03:19.102Z",
+  "generated_at": "2026-12-26T04:26:08.923Z",
   "brain": "expert-coupon-central-director-v2",
   "execution_policy": "Orchestrateur déterministe : les statuts reflètent les sorties réellement disponibles. Les rôles sans exécuteur dédié restent en attente; aucune autonomie LLM n'est simulée.",
   "decision_policy": [
@@ -18,23 +18,21 @@
     "in_progress": 5,
     "queued": 0,
     "review_required": 0,
-    "upcoming_fixtures_considered": 91,
+    "upcoming_fixtures_considered": 108,
     "missing_sports": [],
-    "anomalies_detected": 3,
+    "anomalies_detected": 5,
     "dominant_source_share_percent": 45.7,
     "active_registered_sources": 8
   },
   "orders": [
     {
       "order_id": "brain-001",
-      "issued_at": "2026-12-26T00:03:19.102Z",
+      "issued_at": "2026-12-26T04:26:08.923Z",
       "assigned_agent": "central-coordinator",
       "task": "prioritize_and_dispatch",
       "priority": "critical",
       "reason": "Construire la file selon les coups d'envoi, les lacunes de couverture et les risques.",
       "target_match_ids": [
-        "espn-basketball-401909100",
-        "espn-basketball-401909101",
         "espn-401878737",
         "espn-401880075",
         "2501517",
@@ -44,7 +42,9 @@
         "espn-401878734",
         "openligadb-86695",
         "espn-401878731",
-        "espn-401879196"
+        "espn-401879196",
+        "espn-401880076",
+        "espn-401880074"
       ],
       "executor": "scripts/coordinate-agents.mjs",
       "status": "completed",
@@ -53,7 +53,7 @@
     },
     {
       "order_id": "brain-002",
-      "issued_at": "2026-12-26T00:03:19.102Z",
+      "issued_at": "2026-12-26T04:26:08.923Z",
       "assigned_agent": "calendar-organizer",
       "task": "publish_local_kickoff_calendar",
       "priority": "high",
@@ -66,14 +66,12 @@
     },
     {
       "order_id": "brain-003",
-      "issued_at": "2026-12-26T00:03:19.102Z",
+      "issued_at": "2026-12-26T04:26:08.923Z",
       "assigned_agent": "fixture-auditor",
       "task": "audit_fixture_integrity",
       "priority": "high",
       "reason": "Contrôler les anomalies de fiches sans corriger par supposition.",
       "target_match_ids": [
-        "espn-basketball-401909100",
-        "espn-basketball-401909101",
         "espn-401878737",
         "espn-401880075",
         "2501517",
@@ -83,7 +81,9 @@
         "espn-401878734",
         "openligadb-86695",
         "espn-401878731",
-        "espn-401879196"
+        "espn-401879196",
+        "espn-401880076",
+        "espn-401880074"
       ],
       "executor": "scripts/quality-agents.mjs",
       "status": "completed",
@@ -92,7 +92,7 @@
     },
     {
       "order_id": "brain-004",
-      "issued_at": "2026-12-26T00:03:19.102Z",
+      "issued_at": "2026-12-26T04:26:08.923Z",
       "assigned_agent": "football-specialist",
       "task": "prepare_priority_match_dossiers",
       "priority": "high",
@@ -114,20 +114,20 @@
     },
     {
       "order_id": "brain-005",
-      "issued_at": "2026-12-26T00:03:19.102Z",
+      "issued_at": "2026-12-26T04:26:08.923Z",
       "assigned_agent": "basketball-specialist",
       "task": "prepare_priority_match_dossiers",
       "priority": "high",
       "reason": "Préparer un dossier sportif sourcé; les preuves existantes restent à vérifier.",
       "target_match_ids": [
-        "espn-basketball-401909100",
-        "espn-basketball-401909101",
         "espn-basketball-401910187",
         "espn-basketball-401910188",
         "espn-basketball-401910189",
         "espn-basketball-401910190",
         "espn-basketball-401910191",
-        "espn-basketball-401910192"
+        "espn-basketball-401910192",
+        "balldontlie-nba-21718362",
+        "espn-basketball-401910194"
       ],
       "executor": "scripts/analyze-priority-matches.mjs",
       "status": "in_progress",
@@ -136,14 +136,12 @@
     },
     {
       "order_id": "brain-006",
-      "issued_at": "2026-12-26T00:03:19.102Z",
+      "issued_at": "2026-12-26T04:26:08.923Z",
       "assigned_agent": "form-analyst",
       "task": "compare_recent_form",
       "priority": "high",
       "reason": "Comparer des périodes récentes et des échantillons comparables.",
       "target_match_ids": [
-        "espn-basketball-401909100",
-        "espn-basketball-401909101",
         "espn-401878737",
         "espn-401880075",
         "2501517",
@@ -153,7 +151,9 @@
         "espn-401878734",
         "openligadb-86695",
         "espn-401878731",
-        "espn-401879196"
+        "espn-401879196",
+        "espn-401880076",
+        "espn-401880074"
       ],
       "executor": "scripts/analyze-priority-matches.mjs",
       "status": "in_progress",
@@ -162,14 +162,12 @@
     },
     {
       "order_id": "brain-007",
-      "issued_at": "2026-12-26T00:03:19.102Z",
+      "issued_at": "2026-12-26T04:26:08.923Z",
       "assigned_agent": "statistics-analyst",
       "task": "build_statistical_comparison",
       "priority": "high",
       "reason": "Comparer uniquement des statistiques sourcées.",
       "target_match_ids": [
-        "espn-basketball-401909100",
-        "espn-basketball-401909101",
         "espn-401878737",
         "espn-401880075",
         "2501517",
@@ -179,7 +177,9 @@
         "espn-401878734",
         "openligadb-86695",
         "espn-401878731",
-        "espn-401879196"
+        "espn-401879196",
+        "espn-401880076",
+        "espn-401880074"
       ],
       "executor": "scripts/analyze-priority-matches.mjs",
       "status": "in_progress",
@@ -188,14 +188,12 @@
     },
     {
       "order_id": "brain-008",
-      "issued_at": "2026-12-26T00:03:19.102Z",
+      "issued_at": "2026-12-26T04:26:08.923Z",
       "assigned_agent": "verification-agent",
       "task": "verify_sources_and_facts",
       "priority": "high",
       "reason": "Contrôler les URL, identifiants, horodatages et fournisseurs indépendants.",
       "target_match_ids": [
-        "espn-basketball-401909100",
-        "espn-basketball-401909101",
         "espn-401878737",
         "espn-401880075",
         "2501517",
@@ -205,7 +203,9 @@
         "espn-401878734",
         "openligadb-86695",
         "espn-401878731",
-        "espn-401879196"
+        "espn-401879196",
+        "espn-401880076",
+        "espn-401880074"
       ],
       "executor": "scripts/verify-priority-sources.mjs",
       "status": "in_progress",
@@ -214,7 +214,7 @@
     },
     {
       "order_id": "brain-009",
-      "issued_at": "2026-12-26T00:03:19.102Z",
+      "issued_at": "2026-12-26T04:26:08.923Z",
       "assigned_agent": "coverage-agent",
       "task": "monitor_sport_coverage",
       "priority": "normal",
@@ -227,7 +227,7 @@
     },
     {
       "order_id": "brain-010",
-      "issued_at": "2026-12-26T00:03:19.102Z",
+      "issued_at": "2026-12-26T04:26:08.923Z",
       "assigned_agent": "source-provenance-agent",
       "task": "catalogue_source_observations",
       "priority": "high",
@@ -240,14 +240,12 @@
     },
     {
       "order_id": "brain-011",
-      "issued_at": "2026-12-26T00:03:19.102Z",
+      "issued_at": "2026-12-26T04:26:08.923Z",
       "assigned_agent": "fixture-sanity-agent",
       "task": "detect_stale_and_invalid_fixtures",
       "priority": "high",
       "reason": "Détecter statuts périmés, équipes génériques et incohérences.",
       "target_match_ids": [
-        "espn-basketball-401909100",
-        "espn-basketball-401909101",
         "espn-401878737",
         "espn-401880075",
         "2501517",
@@ -257,7 +255,9 @@
         "espn-401878734",
         "openligadb-86695",
         "espn-401878731",
-        "espn-401879196"
+        "espn-401879196",
+        "espn-401880076",
+        "espn-401880074"
       ],
       "executor": "scripts/quality-agents.mjs",
       "status": "completed",
@@ -266,14 +266,12 @@
     },
     {
       "order_id": "brain-012",
-      "issued_at": "2026-12-26T00:03:19.102Z",
+      "issued_at": "2026-12-26T04:26:08.923Z",
       "assigned_agent": "independent-simulator",
       "task": "simulate_independent_match_outcomes",
       "priority": "critical",
       "reason": "Produire des simulations autonomes football et basketball à partir des seules données sportives antérieures au coup d'envoi; transmettre ensuite les diagnostics aux autres agents pour vérification.",
       "target_match_ids": [
-        "espn-basketball-401909100",
-        "espn-basketball-401909101",
         "espn-401878737",
         "espn-401880075",
         "2501517",
@@ -283,7 +281,9 @@
         "espn-401878734",
         "openligadb-86695",
         "espn-401878731",
-        "espn-401879196"
+        "espn-401879196",
+        "espn-401880076",
+        "espn-401880074"
       ],
       "executor": "scripts/simulate-matches.mjs + scripts/simulate-basketball.mjs",
       "status": "completed",
@@ -292,7 +292,7 @@
     },
     {
       "order_id": "brain-013",
-      "issued_at": "2026-12-26T00:03:19.102Z",
+      "issued_at": "2026-12-26T04:26:08.923Z",
       "assigned_agent": "archive-watch-agent",
       "task": "check_archive_freshness",
       "priority": "normal",
@@ -305,7 +305,7 @@
     },
     {
       "order_id": "brain-014",
-      "issued_at": "2026-12-26T00:03:19.102Z",
+      "issued_at": "2026-12-26T04:26:08.923Z",
       "assigned_agent": "archive-research-agent",
       "task": "study_and_index_verified_historical_archives",
       "priority": "high",

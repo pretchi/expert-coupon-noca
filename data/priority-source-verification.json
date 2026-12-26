@@ -1,89 +1,17 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-26T00:03:17.705Z",
+  "generated_at": "2026-12-26T04:26:06.764Z",
   "window_hours": 72,
   "execution_mode": "deterministic_source_provenance_audit_no_page_content_claims",
   "limitations": "Contrôle des URL, identifiants externes, horodatages et domaines fournisseurs. Les références secondaires dont la filiation amont n’est pas établie sont exclues du décompte indépendant. Ce rapport ne prétend pas vérifier le contenu des pages, les compositions ou les blessures.",
   "summary": {
-    "priority_matches_checked": 91,
+    "priority_matches_checked": 108,
     "provenance_multi_source": 5,
-    "single_source_review": 84,
+    "single_source_review": 101,
     "insufficient_provenance": 2,
-    "invalid_source_records": 59
+    "invalid_source_records": 65
   },
   "matches": [
-    {
-      "match_id": "espn-basketball-401909100",
-      "sport": "basketball",
-      "home": "Minnesota Timberwolves",
-      "away": "Oklahoma City Thunder",
-      "kickoff_utc": "2026-12-26T01:00:00.000Z",
-      "status": "single_source_review",
-      "independent_source_count": 1,
-      "providers": [
-        "espn.com"
-      ],
-      "valid_source_records": 1,
-      "invalid_source_records": 1,
-      "latest_verified_at": "2026-12-25T21:13:24.281Z",
-      "evidence": [
-        {
-          "source": "ESPN",
-          "provider": "espn.com",
-          "source_url": "https://www.espn.com/basketball/scoreboard/_/league/nba",
-          "external_id": "espn-basketball-401909100",
-          "verified_at": "2026-12-25T21:13:24.281Z"
-        }
-      ],
-      "invalid_records": [
-        {
-          "source": "Sporting Events",
-          "provider": "sporting-events.org",
-          "source_url": "https://sporting-events.org/data/nba/",
-          "external_id": "sporting-events:basketball:58:2026-12-26",
-          "verified_at": "2026-12-25T21:46:11.339Z",
-          "reasons": [
-            "upstream_independence_not_verified"
-          ]
-        }
-      ]
-    },
-    {
-      "match_id": "espn-basketball-401909101",
-      "sport": "basketball",
-      "home": "Golden State Warriors",
-      "away": "Denver Nuggets",
-      "kickoff_utc": "2026-12-26T03:30:00.000Z",
-      "status": "single_source_review",
-      "independent_source_count": 1,
-      "providers": [
-        "espn.com"
-      ],
-      "valid_source_records": 1,
-      "invalid_source_records": 1,
-      "latest_verified_at": "2026-12-25T21:13:24.281Z",
-      "evidence": [
-        {
-          "source": "ESPN",
-          "provider": "espn.com",
-          "source_url": "https://www.espn.com/basketball/scoreboard/_/league/nba",
-          "external_id": "espn-basketball-401909101",
-          "verified_at": "2026-12-25T21:13:24.281Z"
-        }
-      ],
-      "invalid_records": [
-        {
-          "source": "Sporting Events",
-          "provider": "sporting-events.org",
-          "source_url": "https://sporting-events.org/data/nba/",
-          "external_id": "sporting-events:basketball:59:2026-12-26",
-          "verified_at": "2026-12-25T21:46:11.339Z",
-          "reasons": [
-            "upstream_independence_not_verified"
-          ]
-        }
-      ]
-    },
     {
       "match_id": "espn-401878737",
       "sport": "football",
@@ -2967,6 +2895,565 @@
         }
       ],
       "invalid_records": []
+    },
+    {
+      "match_id": "espn-basketball-401921138",
+      "sport": "basketball",
+      "home": "Texas Tech Red Raiders",
+      "away": "Mississippi Valley State Delta Devils",
+      "kickoff_utc": "2026-12-29T00:30:00.000Z",
+      "status": "single_source_review",
+      "independent_source_count": 1,
+      "providers": [
+        "espn.com"
+      ],
+      "valid_source_records": 1,
+      "invalid_source_records": 0,
+      "latest_verified_at": "2026-12-24T17:24:37.110Z",
+      "evidence": [
+        {
+          "source": "ESPN",
+          "provider": "espn.com",
+          "source_url": "https://www.espn.com/basketball/scoreboard/_/league/mens-college-basketball",
+          "external_id": "espn-basketball-401921138",
+          "verified_at": "2026-12-24T17:24:37.110Z"
+        }
+      ],
+      "invalid_records": []
+    },
+    {
+      "match_id": "espn-basketball-401928803",
+      "sport": "basketball",
+      "home": "Western Kentucky Hilltoppers",
+      "away": "Bethel (TN) Wildcats",
+      "kickoff_utc": "2026-12-29T00:30:00.000Z",
+      "status": "single_source_review",
+      "independent_source_count": 1,
+      "providers": [
+        "espn.com"
+      ],
+      "valid_source_records": 1,
+      "invalid_source_records": 0,
+      "latest_verified_at": "2026-12-24T17:24:37.110Z",
+      "evidence": [
+        {
+          "source": "ESPN",
+          "provider": "espn.com",
+          "source_url": "https://www.espn.com/basketball/scoreboard/_/league/mens-college-basketball",
+          "external_id": "espn-basketball-401928803",
+          "verified_at": "2026-12-24T17:24:37.110Z"
+        }
+      ],
+      "invalid_records": []
+    },
+    {
+      "match_id": "espn-basketball-401917946",
+      "sport": "basketball",
+      "home": "Central Arkansas Bears",
+      "away": "Stetson Hatters",
+      "kickoff_utc": "2026-12-29T00:30:00.000Z",
+      "status": "single_source_review",
+      "independent_source_count": 1,
+      "providers": [
+        "espn.com"
+      ],
+      "valid_source_records": 1,
+      "invalid_source_records": 0,
+      "latest_verified_at": "2026-12-24T17:24:37.110Z",
+      "evidence": [
+        {
+          "source": "ESPN",
+          "provider": "espn.com",
+          "source_url": "https://www.espn.com/basketball/scoreboard/_/league/mens-college-basketball",
+          "external_id": "espn-basketball-401917946",
+          "verified_at": "2026-12-24T17:24:37.110Z"
+        }
+      ],
+      "invalid_records": []
+    },
+    {
+      "match_id": "espn-basketball-401906799",
+      "sport": "basketball",
+      "home": "Mississippi State Bulldogs",
+      "away": "Campbell Fighting Camels",
+      "kickoff_utc": "2026-12-29T00:30:00.000Z",
+      "status": "single_source_review",
+      "independent_source_count": 1,
+      "providers": [
+        "espn.com"
+      ],
+      "valid_source_records": 1,
+      "invalid_source_records": 0,
+      "latest_verified_at": "2026-12-24T17:24:37.110Z",
+      "evidence": [
+        {
+          "source": "ESPN",
+          "provider": "espn.com",
+          "source_url": "https://www.espn.com/basketball/scoreboard/_/league/mens-college-basketball",
+          "external_id": "espn-basketball-401906799",
+          "verified_at": "2026-12-24T17:24:37.110Z"
+        }
+      ],
+      "invalid_records": []
+    },
+    {
+      "match_id": "espn-basketball-401910207",
+      "sport": "basketball",
+      "home": "Toronto Raptors",
+      "away": "New Orleans Pelicans",
+      "kickoff_utc": "2026-12-29T00:30:00.000Z",
+      "status": "single_source_review",
+      "independent_source_count": 1,
+      "providers": [
+        "espn.com"
+      ],
+      "valid_source_records": 1,
+      "invalid_source_records": 2,
+      "latest_verified_at": "2026-12-24T17:24:27.352Z",
+      "evidence": [
+        {
+          "source": "ESPN",
+          "provider": "espn.com",
+          "source_url": "https://www.espn.com/basketball/scoreboard/_/league/nba",
+          "external_id": "espn-basketball-401910207",
+          "verified_at": "2026-12-24T17:24:27.352Z"
+        }
+      ],
+      "invalid_records": [
+        {
+          "source": "Sporting Events",
+          "provider": "sporting-events.org",
+          "source_url": "https://sporting-events.org/data/nba/",
+          "external_id": "sporting-events:basketball:80:2026-12-29",
+          "verified_at": "2026-12-25T21:46:11.339Z",
+          "reasons": [
+            "upstream_independence_not_verified"
+          ]
+        },
+        {
+          "source": "BALLDONTLIE",
+          "provider": "balldontlie.io",
+          "source_url": "https://api.balldontlie.io/v1/games",
+          "external_id": "21718376",
+          "verified_at": "2026-12-26T00:00:54.219Z",
+          "reasons": [
+            "upstream_independence_not_verified"
+          ]
+        }
+      ]
+    },
+    {
+      "match_id": "espn-basketball-401921814",
+      "sport": "basketball",
+      "home": "LSU Tigers",
+      "away": "Washington State Cougars",
+      "kickoff_utc": "2026-12-29T01:00:00.000Z",
+      "status": "single_source_review",
+      "independent_source_count": 1,
+      "providers": [
+        "espn.com"
+      ],
+      "valid_source_records": 1,
+      "invalid_source_records": 0,
+      "latest_verified_at": "2026-12-24T17:24:37.110Z",
+      "evidence": [
+        {
+          "source": "ESPN",
+          "provider": "espn.com",
+          "source_url": "https://www.espn.com/basketball/scoreboard/_/league/mens-college-basketball",
+          "external_id": "espn-basketball-401921814",
+          "verified_at": "2026-12-24T17:24:37.110Z"
+        }
+      ],
+      "invalid_records": []
+    },
+    {
+      "match_id": "espn-basketball-401930569",
+      "sport": "basketball",
+      "home": "South Alabama Jaguars",
+      "away": "Mobile Rams",
+      "kickoff_utc": "2026-12-29T01:00:00.000Z",
+      "status": "single_source_review",
+      "independent_source_count": 1,
+      "providers": [
+        "espn.com"
+      ],
+      "valid_source_records": 1,
+      "invalid_source_records": 0,
+      "latest_verified_at": "2026-12-24T17:24:37.110Z",
+      "evidence": [
+        {
+          "source": "ESPN",
+          "provider": "espn.com",
+          "source_url": "https://www.espn.com/basketball/scoreboard/_/league/mens-college-basketball",
+          "external_id": "espn-basketball-401930569",
+          "verified_at": "2026-12-24T17:24:37.110Z"
+        }
+      ],
+      "invalid_records": []
+    },
+    {
+      "match_id": "espn-basketball-401927870",
+      "sport": "basketball",
+      "home": "Northern Arizona Lumberjacks",
+      "away": "Benedictine Mesa Redhawks",
+      "kickoff_utc": "2026-12-29T01:00:00.000Z",
+      "status": "single_source_review",
+      "independent_source_count": 1,
+      "providers": [
+        "espn.com"
+      ],
+      "valid_source_records": 1,
+      "invalid_source_records": 0,
+      "latest_verified_at": "2026-12-24T17:24:37.110Z",
+      "evidence": [
+        {
+          "source": "ESPN",
+          "provider": "espn.com",
+          "source_url": "https://www.espn.com/basketball/scoreboard/_/league/mens-college-basketball",
+          "external_id": "espn-basketball-401927870",
+          "verified_at": "2026-12-24T17:24:37.110Z"
+        }
+      ],
+      "invalid_records": []
+    },
+    {
+      "match_id": "espn-basketball-401923398",
+      "sport": "basketball",
+      "home": "Southern Indiana Screaming Eagles",
+      "away": "Brescia Bearcats",
+      "kickoff_utc": "2026-12-29T01:00:00.000Z",
+      "status": "single_source_review",
+      "independent_source_count": 1,
+      "providers": [
+        "espn.com"
+      ],
+      "valid_source_records": 1,
+      "invalid_source_records": 0,
+      "latest_verified_at": "2026-12-24T17:24:37.110Z",
+      "evidence": [
+        {
+          "source": "ESPN",
+          "provider": "espn.com",
+          "source_url": "https://www.espn.com/basketball/scoreboard/_/league/mens-college-basketball",
+          "external_id": "espn-basketball-401923398",
+          "verified_at": "2026-12-24T17:24:37.110Z"
+        }
+      ],
+      "invalid_records": []
+    },
+    {
+      "match_id": "espn-basketball-401922258",
+      "sport": "basketball",
+      "home": "Tarleton State Texans",
+      "away": "West Florida Argonauts",
+      "kickoff_utc": "2026-12-29T01:00:00.000Z",
+      "status": "single_source_review",
+      "independent_source_count": 1,
+      "providers": [
+        "espn.com"
+      ],
+      "valid_source_records": 1,
+      "invalid_source_records": 0,
+      "latest_verified_at": "2026-12-24T17:24:37.110Z",
+      "evidence": [
+        {
+          "source": "ESPN",
+          "provider": "espn.com",
+          "source_url": "https://www.espn.com/basketball/scoreboard/_/league/mens-college-basketball",
+          "external_id": "espn-basketball-401922258",
+          "verified_at": "2026-12-24T17:24:37.110Z"
+        }
+      ],
+      "invalid_records": []
+    },
+    {
+      "match_id": "espn-basketball-401917959",
+      "sport": "basketball",
+      "home": "Austin Peay Governors",
+      "away": "UT Southern Firehawks",
+      "kickoff_utc": "2026-12-29T01:00:00.000Z",
+      "status": "single_source_review",
+      "independent_source_count": 1,
+      "providers": [
+        "espn.com"
+      ],
+      "valid_source_records": 1,
+      "invalid_source_records": 0,
+      "latest_verified_at": "2026-12-24T17:24:37.110Z",
+      "evidence": [
+        {
+          "source": "ESPN",
+          "provider": "espn.com",
+          "source_url": "https://www.espn.com/basketball/scoreboard/_/league/mens-college-basketball",
+          "external_id": "espn-basketball-401917959",
+          "verified_at": "2026-12-24T17:24:37.110Z"
+        }
+      ],
+      "invalid_records": []
+    },
+    {
+      "match_id": "espn-basketball-401906814",
+      "sport": "basketball",
+      "home": "Oklahoma Sooners",
+      "away": "UL Monroe Warhawks",
+      "kickoff_utc": "2026-12-29T01:00:00.000Z",
+      "status": "single_source_review",
+      "independent_source_count": 1,
+      "providers": [
+        "espn.com"
+      ],
+      "valid_source_records": 1,
+      "invalid_source_records": 0,
+      "latest_verified_at": "2026-12-24T17:24:37.110Z",
+      "evidence": [
+        {
+          "source": "ESPN",
+          "provider": "espn.com",
+          "source_url": "https://www.espn.com/basketball/scoreboard/_/league/mens-college-basketball",
+          "external_id": "espn-basketball-401906814",
+          "verified_at": "2026-12-24T17:24:37.110Z"
+        }
+      ],
+      "invalid_records": []
+    },
+    {
+      "match_id": "espn-basketball-401910208",
+      "sport": "basketball",
+      "home": "Boston Celtics",
+      "away": "Cleveland Cavaliers",
+      "kickoff_utc": "2026-12-29T01:00:00.000Z",
+      "status": "single_source_review",
+      "independent_source_count": 1,
+      "providers": [
+        "espn.com"
+      ],
+      "valid_source_records": 1,
+      "invalid_source_records": 2,
+      "latest_verified_at": "2026-12-24T17:24:27.352Z",
+      "evidence": [
+        {
+          "source": "ESPN",
+          "provider": "espn.com",
+          "source_url": "https://www.espn.com/basketball/scoreboard/_/league/nba",
+          "external_id": "espn-basketball-401910208",
+          "verified_at": "2026-12-24T17:24:27.352Z"
+        }
+      ],
+      "invalid_records": [
+        {
+          "source": "Sporting Events",
+          "provider": "sporting-events.org",
+          "source_url": "https://sporting-events.org/data/nba/",
+          "external_id": "sporting-events:basketball:81:2026-12-29",
+          "verified_at": "2026-12-25T21:46:11.339Z",
+          "reasons": [
+            "upstream_independence_not_verified"
+          ]
+        },
+        {
+          "source": "BALLDONTLIE",
+          "provider": "balldontlie.io",
+          "source_url": "https://api.balldontlie.io/v1/games",
+          "external_id": "21718377",
+          "verified_at": "2026-12-26T00:00:54.219Z",
+          "reasons": [
+            "upstream_independence_not_verified"
+          ]
+        }
+      ]
+    },
+    {
+      "match_id": "espn-basketball-401909749",
+      "sport": "basketball",
+      "home": "Arizona Wildcats",
+      "away": "Incarnate Word Cardinals",
+      "kickoff_utc": "2026-12-29T02:00:00.000Z",
+      "status": "single_source_review",
+      "independent_source_count": 1,
+      "providers": [
+        "espn.com"
+      ],
+      "valid_source_records": 1,
+      "invalid_source_records": 0,
+      "latest_verified_at": "2026-12-24T17:24:37.110Z",
+      "evidence": [
+        {
+          "source": "ESPN",
+          "provider": "espn.com",
+          "source_url": "https://www.espn.com/basketball/scoreboard/_/league/mens-college-basketball",
+          "external_id": "espn-basketball-401909749",
+          "verified_at": "2026-12-24T17:24:37.110Z"
+        }
+      ],
+      "invalid_records": []
+    },
+    {
+      "match_id": "espn-basketball-401922027",
+      "sport": "basketball",
+      "home": "Idaho State Bengals",
+      "away": "Northwest Indian RedHawks",
+      "kickoff_utc": "2026-12-29T02:00:00.000Z",
+      "status": "single_source_review",
+      "independent_source_count": 1,
+      "providers": [
+        "espn.com"
+      ],
+      "valid_source_records": 1,
+      "invalid_source_records": 0,
+      "latest_verified_at": "2026-12-24T17:24:37.110Z",
+      "evidence": [
+        {
+          "source": "ESPN",
+          "provider": "espn.com",
+          "source_url": "https://www.espn.com/basketball/scoreboard/_/league/mens-college-basketball",
+          "external_id": "espn-basketball-401922027",
+          "verified_at": "2026-12-24T17:24:37.110Z"
+        }
+      ],
+      "invalid_records": []
+    },
+    {
+      "match_id": "espn-basketball-401911530",
+      "sport": "basketball",
+      "home": "UC Davis Aggies",
+      "away": "Pacific Union Pioneers",
+      "kickoff_utc": "2026-12-29T02:00:00.000Z",
+      "status": "single_source_review",
+      "independent_source_count": 1,
+      "providers": [
+        "espn.com"
+      ],
+      "valid_source_records": 1,
+      "invalid_source_records": 0,
+      "latest_verified_at": "2026-12-24T17:24:37.110Z",
+      "evidence": [
+        {
+          "source": "ESPN",
+          "provider": "espn.com",
+          "source_url": "https://www.espn.com/basketball/scoreboard/_/league/mens-college-basketball",
+          "external_id": "espn-basketball-401911530",
+          "verified_at": "2026-12-24T17:24:37.110Z"
+        }
+      ],
+      "invalid_records": []
+    },
+    {
+      "match_id": "espn-basketball-401910209",
+      "sport": "basketball",
+      "home": "Phoenix Suns",
+      "away": "Golden State Warriors",
+      "kickoff_utc": "2026-12-29T02:00:00.000Z",
+      "status": "single_source_review",
+      "independent_source_count": 1,
+      "providers": [
+        "espn.com"
+      ],
+      "valid_source_records": 1,
+      "invalid_source_records": 2,
+      "latest_verified_at": "2026-12-24T17:24:27.352Z",
+      "evidence": [
+        {
+          "source": "ESPN",
+          "provider": "espn.com",
+          "source_url": "https://www.espn.com/basketball/scoreboard/_/league/nba",
+          "external_id": "espn-basketball-401910209",
+          "verified_at": "2026-12-24T17:24:27.352Z"
+        }
+      ],
+      "invalid_records": [
+        {
+          "source": "Sporting Events",
+          "provider": "sporting-events.org",
+          "source_url": "https://sporting-events.org/data/nba/",
+          "external_id": "sporting-events:basketball:82:2026-12-29",
+          "verified_at": "2026-12-25T21:46:11.339Z",
+          "reasons": [
+            "upstream_independence_not_verified"
+          ]
+        },
+        {
+          "source": "BALLDONTLIE",
+          "provider": "balldontlie.io",
+          "source_url": "https://api.balldontlie.io/v1/games",
+          "external_id": "21718378",
+          "verified_at": "2026-12-26T00:00:54.219Z",
+          "reasons": [
+            "upstream_independence_not_verified"
+          ]
+        }
+      ]
+    },
+    {
+      "match_id": "espn-basketball-401924726",
+      "sport": "basketball",
+      "home": "Washington Huskies",
+      "away": "Cornell Big Red",
+      "kickoff_utc": "2026-12-29T03:00:00.000Z",
+      "status": "single_source_review",
+      "independent_source_count": 1,
+      "providers": [
+        "espn.com"
+      ],
+      "valid_source_records": 1,
+      "invalid_source_records": 0,
+      "latest_verified_at": "2026-12-24T17:24:37.110Z",
+      "evidence": [
+        {
+          "source": "ESPN",
+          "provider": "espn.com",
+          "source_url": "https://www.espn.com/basketball/scoreboard/_/league/mens-college-basketball",
+          "external_id": "espn-basketball-401924726",
+          "verified_at": "2026-12-24T17:24:37.110Z"
+        }
+      ],
+      "invalid_records": []
+    },
+    {
+      "match_id": "espn-basketball-401910210",
+      "sport": "basketball",
+      "home": "Denver Nuggets",
+      "away": "Minnesota Timberwolves",
+      "kickoff_utc": "2026-12-29T03:30:00.000Z",
+      "status": "single_source_review",
+      "independent_source_count": 1,
+      "providers": [
+        "espn.com"
+      ],
+      "valid_source_records": 1,
+      "invalid_source_records": 2,
+      "latest_verified_at": "2026-12-24T17:24:27.352Z",
+      "evidence": [
+        {
+          "source": "ESPN",
+          "provider": "espn.com",
+          "source_url": "https://www.espn.com/basketball/scoreboard/_/league/nba",
+          "external_id": "espn-basketball-401910210",
+          "verified_at": "2026-12-24T17:24:27.352Z"
+        }
+      ],
+      "invalid_records": [
+        {
+          "source": "Sporting Events",
+          "provider": "sporting-events.org",
+          "source_url": "https://sporting-events.org/data/nba/",
+          "external_id": "sporting-events:basketball:83:2026-12-29",
+          "verified_at": "2026-12-25T21:46:11.339Z",
+          "reasons": [
+            "upstream_independence_not_verified"
+          ]
+        },
+        {
+          "source": "BALLDONTLIE",
+          "provider": "balldontlie.io",
+          "source_url": "https://api.balldontlie.io/v1/games",
+          "external_id": "21718379",
+          "verified_at": "2026-12-26T00:00:54.219Z",
+          "reasons": [
+            "upstream_independence_not_verified"
+          ]
+        }
+      ]
     }
   ]
 }

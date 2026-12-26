@@ -1,21 +1,21 @@
 {
   "schema_version": 1,
-  "audited_at": "2026-12-26T00:03:01.246Z",
+  "audited_at": "2026-12-26T04:25:45.347Z",
   "purpose": "One-sample internal validation only; no odds, no prediction inputs, no public publication.",
   "provider": "ESPN public event summary",
   "status": "sample_received_with_statistics",
   "requests_made": 1,
   "sample": {
     "sport": "basketball",
-    "slug": "mens-college-basketball",
-    "event_id": "401929376",
-    "match_id": "espn-basketball-401921041",
-    "upcoming_match": "Ole Miss Rebels - Jackson State Tigers",
-    "historical_team": "Ole Miss Rebels",
-    "historical_opponent": "Southern Miss Golden Eagles",
-    "historical_competition": "NCAA Men's Basketball",
-    "historical_date": "2026-12-22T21:00:00.000Z",
-    "source_url": "https://site.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/summary?event=401929376"
+    "slug": "nba",
+    "event_id": "401909100",
+    "match_id": "espn-basketball-401910210",
+    "upcoming_match": "Denver Nuggets - Minnesota Timberwolves",
+    "historical_team": "Minnesota Timberwolves",
+    "historical_opponent": "Oklahoma City Thunder",
+    "historical_competition": "NBA",
+    "historical_date": "2026-12-26T01:00:00.000Z",
+    "source_url": "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/summary?event=401909100"
   },
   "available_team_statistics": [
     "assists",
@@ -45,6 +45,7 @@
     "turnovers"
   ],
   "available_player_statistics": [
+    "+/-",
     "3PT",
     "AST",
     "BLK",
@@ -72,7 +73,7 @@
   "notes": [],
   "player_group_shapes": [
     {
-      "team": "Southern Miss Golden Eagles",
+      "team": "Oklahoma City Thunder",
       "keys": [
         "displayOrder",
         "statistics",
@@ -90,13 +91,13 @@
             "names",
             "totals"
           ],
-          "athletes_count": 17,
+          "athletes_count": 12,
           "statistics_count": 0
         }
       ]
     },
     {
-      "team": "Ole Miss Rebels",
+      "team": "Minnesota Timberwolves",
       "keys": [
         "displayOrder",
         "statistics",
@@ -114,7 +115,7 @@
             "names",
             "totals"
           ],
-          "athletes_count": 15,
+          "athletes_count": 12,
           "statistics_count": 0
         }
       ]
@@ -124,7 +125,7 @@
   "leader_player_count": 6,
   "leader_group_shapes": [
     {
-      "team": "Ole Miss Rebels",
+      "team": "Minnesota Timberwolves",
       "categories": [
         {
           "name": "Points",
@@ -141,7 +142,7 @@
       ]
     },
     {
-      "team": "Southern Miss Golden Eagles",
+      "team": "Oklahoma City Thunder",
       "categories": [
         {
           "name": "Points",
@@ -166,12 +167,14 @@
     "format",
     "gameInfo",
     "header",
+    "injuries",
     "leaders",
     "meta",
     "news",
     "odds",
     "pickcenter",
     "plays",
+    "seasonseries",
     "standings",
     "videos",
     "wallclockAvailable",
