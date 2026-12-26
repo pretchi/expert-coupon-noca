@@ -8,6 +8,7 @@ on:
       - "scripts/coordinate-agents.mjs"
       - "scripts/brain-director.mjs"
       - "scripts/agent-order-status.mjs"
+      - "scripts/build-learning-memory.mjs"
       - "tests/**"
   workflow_run:
     workflows: ["Collect sports fixtures"]
@@ -60,6 +61,7 @@ jobs:
           node --check scripts/agent-order-status.mjs
           node --check scripts/coordinate-agents.mjs
           node --check scripts/track-prediction-outcomes.mjs
+          node --check scripts/build-learning-memory.mjs
           node --check scripts/archive-research-agent.mjs
           node --check scripts/archive-study-agent.mjs
           node --check scripts/collect-external-sports-data.mjs
@@ -137,6 +139,8 @@ jobs:
         run: node scripts/run-agent-step.mjs "match-simulation" "Run independent sports-only match simulations using refreshed archive memory" "scripts/simulate-matches.mjs"
       - name: Reconcile predictions with verified final scores
         run: node scripts/run-agent-step.mjs "prediction-outcomes" "Reconcile predictions with verified final scores" "scripts/track-prediction-outcomes.mjs"
+      - name: Build durable learning memory from verified prediction outcomes
+        run: node scripts/run-agent-step.mjs "learning-memory" "Build descriptive learning memory from verified prediction outcomes" "scripts/build-learning-memory.mjs"
       - name: Run lightweight independent quality agents
         run: node scripts/run-agent-step.mjs "quality-agents" "Run lightweight independent quality agents" "scripts/quality-agents.mjs"
       - name: Update the central source catalogue
@@ -160,7 +164,7 @@ jobs:
           set -euo pipefail
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add -f data/api-football-audit.json data/espn-event-statistics-audit.json data/espn-event-statistics.json data/espn-event-statistics-summary.json data/matches.json data/agent-board.json data/agent-reports.json data/calendar.json data/source-registry.json data/match-knowledge.json data/archive-research.json data/archive-study.json data/archive-intelligence.json data/external-sports-knowledge.json data/source-observations.json data/agent-health.json data/agent-execution-errors.json data/brain-orders.json data/system-status.json data/priority-source-verification.json data/simulation-lab.json data/basketball-simulation-lab.json data/prediction-ledger.json data/archive/
+          git add -f data/api-football-audit.json data/espn-event-statistics-audit.json data/espn-event-statistics.json data/espn-event-statistics-summary.json data/matches.json data/agent-board.json data/agent-reports.json data/calendar.json data/source-registry.json data/match-knowledge.json data/archive-research.json data/archive-study.json data/archive-intelligence.json data/external-sports-knowledge.json data/source-observations.json data/agent-health.json data/agent-execution-errors.json data/brain-orders.json data/system-status.json data/priority-source-verification.json data/simulation-lab.json data/basketball-simulation-lab.json data/prediction-ledger.json data/learning-memory.json data/archive/
           for file in data/openai-review.json data/openai-review-status.json data/grok-review.json data/grok-review-status.json data/groq-review.json data/groq-review-status.json data/sambanova-review.json data/sambanova-review-status.json; do
             if [ -f "$file" ]; then git add -f "$file"; fi
           done
