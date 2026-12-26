@@ -538,6 +538,12 @@ function analysisQuickVerdictMarkup(m){
   if(p.sample)argumentsText.push('Échantillon : '+(p.sample.home??'—')+' / '+(p.sample.away??'—')+' résultats');
   if(p.expected_goals)argumentsText.push('Buts attendus : '+Number(p.expected_goals.home||0).toFixed(2)+' – '+Number(p.expected_goals.away||0).toFixed(2));
   risk='Pronostic à confirmer avec des sources indépendantes et un historique de validation.';
+ }else if((basket.markets?.event_statistics||[]).length&&!basket.projection){
+  const eventMarkets=basket.markets.event_statistics;
+  main='Pronostics statistiques basket disponibles · '+eventMarkets.length+' marchés';
+  confidence=String(basket.confidence||'très limitée');
+  argumentsText.push('Statistiques ESPN vérifiées : '+eventMarkets.slice(0,3).map(x=>x.label+' '+(x.expected_total==null?'partiel':x.expected_total)).join(' · '));
+  risk='Historique de scores insuffisant pour calculer le vainqueur et le total de points.';
  }else if(basket.status==='available'&&basket.projection){
   const projection=basket.projection;
   main=(projection.lean==='avantage_domicile'?'Avantage '+m.home:projection.lean==='avantage_exterieur'?'Avantage '+m.away:'Match serré');
@@ -556,7 +562,9 @@ function showInstantDiagnostic(match){
  if(match.sport==='basketball'){
   const b=match.basketball_analysis||{},p=b.projection||{};
   if(b.status!=='available'||!Number.isFinite(Number(p.home_points))||!Number.isFinite(Number(p.away_points))){
-   output.textContent='Projection basket non disponible : les données vérifiées ne suffisent pas. Aucun score ne sera inventé.';
+   const eventMarkets=b.markets?.event_statistics||[];
+   if(eventMarkets.length)output.textContent='Pronostics statistiques disponibles : '+eventMarkets.map(x=>x.label+' '+(x.expected_total==null?'(partiel)':'total attendu '+x.expected_total)).join(' · ')+'. Projection du vainqueur et des points en attente d’un historique de scores suffisant.';
+   else output.textContent='Projection basket non disponible : les données vérifiées ne suffisent pas. Aucun score ne sera inventé.';
    return;
   }
   const lean=p.lean==='avantage_domicile'?'Avantage '+match.home:p.lean==='avantage_exterieur'?'Avantage '+match.away:'Match serré';
