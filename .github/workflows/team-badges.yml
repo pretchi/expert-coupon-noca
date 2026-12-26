@@ -5,6 +5,7 @@ on:
     branches: [main]
     paths:
       - "scripts/collect-team-badges.mjs"
+      - "scripts/calendar-organizer.mjs"
       - ".github/workflows/team-badges.yml"
   schedule:
     - cron: "37 3 * * *"
@@ -34,16 +35,18 @@ jobs:
       - name: Validate and collect official team badges
         run: |
           node --check scripts/collect-team-badges.mjs
+          node --check scripts/calendar-organizer.mjs
           node scripts/collect-team-badges.mjs
-      - name: Commit badge catalogue
+          node scripts/calendar-organizer.mjs
+      - name: Commit badge catalogue and refreshed calendar
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/team-badges.json
+          git add data/team-badges.json data/calendar.json
           if git diff --cached --quiet; then
-            echo "Badge catalogue unchanged."
+            echo "Badge catalogue and calendar unchanged."
           else
-            git commit -m "Refresh official team badge catalogue"
+            git commit -m "Refresh team badges and calendar logos"
             for attempt in 1 2 3 4 5 6 7 8; do
               git fetch origin main
               if ! git rebase origin/main; then
