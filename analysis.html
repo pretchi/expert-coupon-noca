@@ -264,7 +264,7 @@ async function load(){
   };
   const confidenceValue=v=>{const s=String(v||'').toLowerCase();return /high|élevée|elevee/.test(s)?3:/moderate|modérée|moderee/.test(s)?2:/limited|limitée|limitee/.test(s)?1:0;};
   const bestGemPick=row=>{
-   const p=row.p||{},mk=p.markets||{},out=[],add=(label,value)=>{const n=Number(value);if(Number.isFinite(n)&&n>=70&&n<=88)out.push({label,probability:n});};
+   const p=row.p||{},mk=p.markets||{},out=[],add=(label,value)=>{const n=Number(value);if(Number.isFinite(n)&&n>=70&&n<=95)out.push({label,probability:n});};
    const addRows=(items,labeler)=>{for(const x of Array.isArray(items)?items:[])add(labeler(x),x.probability_percent??x.probability);};
    if(row.kind==='basketball'){
     const r=mk.result||{};
@@ -322,8 +322,8 @@ async function load(){
    else if(rankRow(row)>rankRow(clusters[index].row))clusters[index]={row};
   }
   const list=clusters.map(group=>group.row).filter(isGemCandidate).map(row=>({...row,pick:bestGemPick(row)})).sort((a,b)=>gemScore(b)-gemScore(a));
-  $('state').textContent=list.length+' pépite(s) retenue(s) · '+rows.size+' prédiction(s) publiées examinées · critères : confiance modérée ou élevée, au moins 8 matchs vérifiés par équipe, 2 sources indépendantes et une sélection calculée entre 70 % et 88 %.';
-  if(!list.length){$('content').innerHTML='<div class="empty"><b>Aucune pépite suffisamment solide pour le moment</b><p class="muted">Les rencontres sont examinées, mais seules celles avec confiance modérée ou élevée, au moins 8 matchs vérifiés par équipe, 2 sources indépendantes et un marché calculé entre 70 % et 88 % sont affichées. Aucune sélection n’est forcée.</p></div>';return;}
+  $('state').textContent=list.length+' pépite(s) retenue(s) · '+rows.size+' prédiction(s) publiées examinées · critères : confiance modérée ou élevée, au moins 8 matchs vérifiés par équipe, 2 sources indépendantes et une sélection calculée entre 70 % et 95 %.';
+  if(!list.length){$('content').innerHTML='<div class="empty"><b>Aucune pépite suffisamment solide pour le moment</b><p class="muted">Les rencontres sont examinées, mais seules celles avec confiance modérée ou élevée, au moins 8 matchs vérifiés par équipe, 2 sources indépendantes et un marché calculé entre 70 % et 95 % sont affichées. Aucune sélection n’est forcée.</p></div>';return;}
   const groups=new Map();for(const row of list){const k=new Intl.DateTimeFormat('en-CA',{timeZone:'Africa/Algiers',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date(row.m.date));if(!groups.has(k))groups.set(k,[]);groups.get(k).push(row);}
   $('content').innerHTML=[...groups.entries()].map(([day,items])=>'<section class="day"><h2>'+esc(date(day+'T12:00:00Z').split(' à ')[0])+' · '+items.length+' pépite(s) classées</h2><div class="grid">'+items.map(({m,p,kind,pick})=>{
    const signal=pick.label+' · '+pct(pick.probability);
