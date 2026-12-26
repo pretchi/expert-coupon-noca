@@ -834,8 +834,31 @@ function renderEventStatistics(m){
  const source=sourceNames.join(' · ')||m.event_statistics?.source||m.statistics?.source||firstRecentEvent?.source||null;
  const sourceUrl=roots.map(root=>root.source_url||root.url).find(url=>typeof url==='string'&&(url.startsWith('https://')||url.startsWith('http://')))||sportApiRows.find(row=>row.source_url)?.source_url||m.event_statistics?.source_url||m.statistics?.source_url||firstRecentEvent?.source_url||null;
  const sourceLink=sourceUrl?' · <a href="'+esc(sourceUrl)+'" target="_blank" rel="noopener noreferrer" style="color:var(--green)">Ouvrir la source statistique ↗</a>':'';
+ const statPredictionDefs=m.sport==='basketball'
+  ?[['Rebonds totaux','total_rebounds'],['Rebonds offensifs','offensive_rebounds'],['Rebonds défensifs','defensive_rebounds'],['Passes décisives','assists'],['Interceptions','steals'],['Contres','blocks'],['Pertes de balle','turnovers'],['Points dans la raquette','points_in_paint'],['Points en contre-attaque','fast_break_points'],['Fautes','fouls']]
+  :[['Tirs totaux','shots'],['Tirs cadrés','shots_on_target'],['Tirs non cadrés','shots_off_target'],['Tirs bloqués','blocked_shots'],['Corners','corners'],['Cartons jaunes','yellow_cards'],['Cartons rouges','red_cards'],['Fautes','fouls'],['Hors-jeu','offsides'],['Arrêts du gardien','saves'],['Touches','throw_ins'],['Coups francs','free_kicks'],['Centres','crosses'],['Tacles','tackles'],['Interceptions','interceptions'],['Dégagements','clearances']];
+ const poissonOverPct=(lambda,line)=>{
+  if(!Number.isFinite(lambda)||lambda<0)return null;
+  let probability=Math.exp(-lambda),cumulative=probability;
+  for(let k=1;k<=Math.floor(line);k++){probability*=lambda/k;cumulative+=probability;}
+  return Number(((1-cumulative)*100).toFixed(1));
+ };
+ const statPredictionCards=statPredictionDefs.map(([label,key])=>{
+  const homeValue=apiValue('home',key),awayValue=apiValue('away',key);
+  if(homeValue===null&&awayValue===null)return '';
+  const homeN=apiSamples.home[key]||0,awayN=apiSamples.away[key]||0;
+  const partial='<small>'+esc(m.home)+': '+(homeValue===null?'indisponible':Number(homeValue).toFixed(1)+'/match')+' · '+esc(m.away)+': '+(awayValue===null?'indisponible':Number(awayValue).toFixed(1)+'/match')+'</small>';
+  if(homeValue===null||awayValue===null)return '<div class="analysis-evidence-item"><strong>'+esc(label)+' · projection partielle</strong>'+partial+'<small>Le total du match n’est pas calculé : une équipe n’a pas de moyenne vérifiée.</small></div>';
+  const expected=homeValue+awayValue;
+  const lines=[...new Set([Math.max(0,Math.floor(expected)-1)+0.5,Math.floor(expected)+0.5,Math.ceil(expected)+0.5])];
+  const lineHtml=lines.map(line=>'<span class="prediction-score-chip">Plus de '+line+' · <b>'+poissonOverPct(expected,line)+'%</b></span>').join('');
+  const evidence=Math.min(homeN,awayN);
+  const sampleLabel=evidence>=5?'échantillon fourni':evidence>=3?'échantillon limité':'échantillon réduit';
+  return '<div class="analysis-evidence-item"><strong>'+esc(label)+' · total attendu '+expected.toFixed(1)+'</strong>'+partial+'<small>'+sampleLabel+' · '+homeN+' / '+awayN+' observation(s) vérifiées</small><div class="prediction-score-list">'+lineHtml+'</div></div>';
+ }).filter(Boolean).join('');
+ const statMarketBlock=statPredictionCards?'<section class="prediction-panel"><div class="prediction-headline"><h5>PRÉDICTIONS DES STATISTIQUES DE MATCH</h5><span class="prediction-confidence">Données disponibles</span></div><p class="hint">Estimations calculées à partir des moyennes historiques réellement observées pour chaque équipe. Les seuils utilisent une approximation de Poisson ; la fiabilité dépend du nombre d’observations et ces estimations ne sont pas des garanties.</p><div class="analysis-evidence-grid">'+statPredictionCards+'</div></section>':'';
  const eventBlock=cards?'<div class="analysis-evidence-grid">'+cards+'</div>':'<div class="analysisnote"><strong>Aucune statistique collective vérifiée reçue pour cette rencontre.</strong><p class="hint">Tirs, tirs cadrés, corners, cartons, fautes, hors-jeu, arrêts, touches, coups francs, penalties et buts par mi-temps restent en attente d’une source gratuite et exploitable. Aucune valeur ne sera estimée ni remplacée par zéro.</p></div>';
- box.innerHTML='<p class="hint"><strong>Statistiques événementielles vérifiées.</strong> Données issues des historiques disponibles auprès des sources intégrées (dont SportAPI.ai et ESPN). Les valeurs sont calculées ou reprises uniquement lorsqu’elles sont réellement fournies ; l’échantillon varie selon l’indicateur. Une donnée absente reste indisponible et n’est jamais remplacée par zéro. Ces valeurs décrivent les matchs précédents, pas la rencontre à venir.</p>'+eventBlock+'<p class="analysis-source-note">Sources statistiques exploitées : '+esc(source||'aucune source événementielle confirmée')+sourceLink+'. Les indicateurs non couverts attendent une source exploitable.</p>';
+ box.innerHTML='<p class="hint"><strong>Statistiques événementielles vérifiées.</strong> Données issues des historiques disponibles auprès des sources intégrées (dont SportAPI.ai et ESPN). Les valeurs sont calculées ou reprises uniquement lorsqu’elles sont réellement fournies ; l’échantillon varie selon l’indicateur. Une donnée absente reste indisponible et n’est jamais remplacée par zéro. Ces valeurs décrivent les matchs précédents, pas la rencontre à venir.</p>'+eventBlock+statMarketBlock+'<p class="analysis-source-note">Sources statistiques exploitées : '+esc(source||'aucune source événementielle confirmée')+sourceLink+'. Les indicateurs non couverts attendent une source exploitable.</p>';
  const playerBox=$('dialogPlayerStatsPanel');
  if(playerBox)playerBox.innerHTML=players;
 }
