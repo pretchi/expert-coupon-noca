@@ -141,7 +141,24 @@ dialog{width:min(94vw,490px);max-width:490px;max-height:88dvh;margin:auto;paddin
 #matchDialog .detail-section[id]{scroll-margin-top:112px}
 @media(max-width:680px){#matchDialog .detail-grid{grid-template-columns:1fr}#matchDialog .dossier-nav{top:51px}}
 
-</style></head><body><main class="wrap">
+</style><style id="all-rubrics-analysis-style-live">
+/* Même fiche lisible que la rubrique Analyses */
+dialog#matchDialog .detail-section{background:#e5e5e5!important;border-color:#c9c9c9!important}
+dialog#matchDialog .detail-section .detail-item{background:#dcdcdc!important;border:1px solid #c5c5c5!important}
+dialog#matchDialog .detail-section,
+dialog#matchDialog .detail-section p,
+dialog#matchDialog .detail-section li,
+dialog#matchDialog .detail-section span,
+dialog#matchDialog .detail-section small,
+dialog#matchDialog .detail-section td,
+dialog#matchDialog .detail-section th,
+dialog#matchDialog .detail-section pre,
+dialog#matchDialog .detail-section .detail-empty{font-family:Arial,Roboto,"Helvetica Neue",sans-serif!important;font-size:14px!important;font-weight:750!important;line-height:1.7!important;color:#000!important}
+dialog#matchDialog .detail-section h3{font-family:Arial,Roboto,"Helvetica Neue",sans-serif!important;font-size:16px!important;font-weight:900!important;color:#000!important}
+dialog#matchDialog .detail-section b,dialog#matchDialog .detail-section strong{font-weight:900!important;color:#000!important}
+@media(max-width:650px){dialog#matchDialog .detail-section p,dialog#matchDialog .detail-section li,dialog#matchDialog .detail-section span{font-size:14px!important}}
+</style>
+</head><body><main class="wrap">
 <header class="top"><div class="brand"><span class="brand-mark">EC</span><div>EXPERT COUPON<small>SUIVI DES RENCONTRES</small></div></div></header>
 <nav class="site-nav" aria-label="Navigation principale"><a href="./index.html">⌂ Accueil</a><a href="./calendar.html">▦ À venir</a><a href="./live.html">● En direct</a><a href="./analysis.html">▥ Analyses</a><a href="./status.html">◉ Pilotage</a><a href="./local-ai.html">✦ IA locale</a></nav>
 <section class="hero"><div class="eyebrow">SOURCE LIVE INDÉPENDANTE · SPORT SCORE</div><h1>Rencontres en direct</h1><p class="muted">Football et basketball · uniquement les rencontres signalées en cours par SportScore.</p><p class="state" id="state">Connexion à SportScore…</p></section>
