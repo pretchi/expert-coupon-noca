@@ -26,7 +26,7 @@ permissions:
 
 concurrency:
   group: expert-coupon-data-writers
-  cancel-in-progress: true
+  cancel-in-progress: false
 
 jobs:
   collect:
