@@ -61,7 +61,25 @@ for (const [year, additions] of moved) {
   for (const match of [...existing, ...additions]) {
     const key = archiveKey(match);
     const old = merged.get(key);
-    merged.set(key, old ? { ...old, ...match, archived_at: old.archived_at || match.archived_at } : match);
+    if (!old) {
+      merged.set(key, match);
+      continue;
+    }
+    const oldIsFinished = old.archive_status === "finished" || /^(finished|final|full_time|ft|completed|ended|post|after_extra_time)$/.test(String(old.status || "").toLowerCase().replace(/[.\\s-]+/g, "_"));
+    const incomingIsFinished = match.archive_status === "finished" || /^(finished|final|full_time|ft|completed|ended|post|after_extra_time)$/.test(String(match.status || "").toLowerCase().replace(/[.\\s-]+/g, "_"));
+    // A later stale LIVE snapshot must never overwrite a result already confirmed final.
+    const keepFinal = oldIsFinished && !incomingIsFinished;
+    merged.set(key, {
+      ...old,
+      ...match,
+      ...(keepFinal ? {
+        status: old.status,
+        archive_status: "finished",
+        home_score: old.home_score ?? match.home_score ?? null,
+        away_score: old.away_score ?? match.away_score ?? null
+      } : {}),
+      archived_at: old.archived_at || match.archived_at
+    });
   }
   const matches = [...merged.values()].sort((a, b) => Date.parse(b.date) - Date.parse(a.date));
   await fs.writeFile(file, JSON.stringify({ year, count: matches.length, updated_at: now.toISOString(), matches }, null, 2) + "\n");
