@@ -257,7 +257,7 @@ const findTeam = (event, teamId, teamName) => {
   const teams = event?.teams || [];
   const byName = teams.find(team => team.name && normalize(team.name) === normalize(teamName));
   if (byName) return byName;
-  return teams.find(teamId && team => team.team_id && String(team.team_id) === String(teamId)) || null;
+  return teams.find(team => teamId && team.team_id && String(team.team_id) === String(teamId)) || null;
 };
 
 for (const match of fixtures) {
