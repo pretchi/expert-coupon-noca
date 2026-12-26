@@ -85,7 +85,9 @@ for (const item of priorityQueue) {
     { agent: specialist, task: "collect_team_form", depends_on: [] },
     { agent: "form-analyst", task: "compare_recent_form", depends_on: ["collect_team_form"] },
     { agent: "statistics-analyst", task: "build_statistical_comparison", depends_on: ["collect_team_form"] },
-    { agent: "independent-simulator", task: "simulate_independent_match_outcomes", depends_on: ["collect_team_form", "build_statistical_comparison"] },
+    // Le simulateur indépendant ne dépend d'aucune conclusion ni validation des autres agents.
+    // Sa propre sortie vérifiée suffit pour marquer sa mission comme terminée.
+    { agent: "independent-simulator", task: "simulate_independent_match_outcomes", depends_on: [] },
     { agent: "verification-agent", task: "verify_sources_and_facts", depends_on: ["compare_recent_form", "build_statistical_comparison", "simulate_independent_match_outcomes"] }
   ];
   for (let stageIndex = 0; stageIndex < stages.length; stageIndex++) {
@@ -311,10 +313,10 @@ const decisions = {
   deep_review_queue_size: priorityQueue.length,
   deep_review_limit: priorityQueue.length,
   deep_review_window_hours: DEEP_REVIEW_WINDOW_HOURS,
-  rule: "Aucune recommandation de pari n'est publiée par le coordinateur sans statistiques sportives vérifiées, comparables et suffisamment récentes."
+  rule: "Le coordinateur ne bloque jamais un diagnostic indépendant déjà calculé. Il est transmis immédiatement avec son niveau de confiance et ses limites; les vérifications des autres agents continuent séparément. Aucune sélection de pari automatique n'est publiée sans preuves sportives suffisantes."
 };
 addMessage("central-coordinator", "expert-coupon-site", "daily_digest", null,
-  `Bilan quotidien : ${matches.length} pré-contrôles structurels (pas des analyses approfondies). ${invalidFixtures} fiches avec anomalies de métadonnées. ${reports.filter(report => report.status === "insufficient_sports_data" || report.status === "partial_evidence").length} fiches nécessitent des preuves sportives supplémentaires. ${priorityQueue.length} rencontres prioritaires sur 72 heures, ${taskQueue.filter(task => task.status === "completed").length} missions de collecte/comparaison terminées avec preuves et ${taskQueue.filter(task => task.status === "queued").length} missions encore en attente. Aucune sélection automatique publiée.`);
+  `Bilan quotidien : ${matches.length} pré-contrôles structurels (pas des analyses approfondies). ${invalidFixtures} fiches avec anomalies de métadonnées. ${reports.filter(report => report.status === "insufficient_sports_data" || report.status === "partial_evidence").length} fiches nécessitent des preuves sportives supplémentaires. ${priorityQueue.length} rencontres prioritaires sur 72 heures, ${taskQueue.filter(task => task.status === "completed").length} missions de collecte/comparaison terminées avec preuves et ${taskQueue.filter(task => task.status === "queued").length} missions encore en attente. Les diagnostics indépendants disponibles sont transmis sans attendre la vérification finale; aucune sélection de pari automatique n'est publiée.`);
 
 const board = {
   schema_version: 1,
