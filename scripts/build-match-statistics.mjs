@@ -53,10 +53,12 @@ export function buildMatchStatistics(matchesData, cache, now = Date.now()) {
         source_urls: [...new Set(selected.map(row=>row.event.source_url))].slice(0,5)
       };
     };
+    const home = teamSummary(fixture.home);
+    const away = teamSummary(fixture.away);
     output[String(fixture.id)] = {
       match_id: String(fixture.id), sport: fixture.sport,
-      home: teamSummary(fixture.home), away: teamSummary(fixture.away),
-      event_prediction_markets: buildEventPredictionMarkets(teamSummary(fixture.home), teamSummary(fixture.away)),
+      home, away,
+      event_prediction_markets: buildEventPredictionMarkets(home, away),
       generated_at: new Date(now).toISOString(),
       policy: "Moyennes descriptives des cinq derniers événements ESPN disponibles avant le coup d'envoi; aucune valeur n'est extrapolée."
     };
