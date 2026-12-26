@@ -660,8 +660,8 @@ const API='./data/calendar.json';let all=[],sport='all',status='all',selectedDay
 async function applyTeamBadges(rows){
  // Logos are resolved during collection using provider-specific IDs. Never remap a badge by a generic numeric ID in the browser.
  for(const match of rows){
-  match.home_logo=match.home_badge_url||match.home_logo||null;
-  match.away_logo=match.away_badge_url||match.away_logo||null;
+  match.home_logo=match.home_sportapi_logo||match.home_badge_url||match.home_logo||null;
+  match.away_logo=match.away_sportapi_logo||match.away_badge_url||match.away_logo||null;
  }
 }
 let simulationByMatch=new Map(),simulationCoverage=null,basketballSimulationByMatch=new Map();
