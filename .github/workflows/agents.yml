@@ -11,6 +11,9 @@ on:
       - "scripts/build-learning-memory.mjs"
       - "scripts/build-ollama-agent-memory.mjs"
       - "scripts/build-match-statistics.mjs"
+      - "scripts/enrich-match-historical-results.mjs"
+      - "scripts/simulate-matches.mjs"
+      - "scripts/simulate-basketball.mjs"
       - "tests/**"
   workflow_run:
     workflows: ["Collect sports fixtures"]
