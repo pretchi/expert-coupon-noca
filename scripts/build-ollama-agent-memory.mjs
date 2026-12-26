@@ -57,6 +57,8 @@ export function buildOllamaAgentMemory(reports, learning, generatedAt = new Date
       home_score: Number.isFinite(Number(row.home_score)) ? Number(row.home_score) : null,
       away_score: Number.isFinite(Number(row.away_score)) ? Number(row.away_score) : null,
       source: row.source || null,
+      source_url: row.source_url || row.source_urls?.[0] || null,
+      verified_at: row.verified_at || null,
       verified_result: true
     }));
   const selectedIds = new Set(matches.map(row => row.match_id));
