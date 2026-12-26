@@ -370,6 +370,32 @@ database.external_sports = {
   sources: externalSports.sources || {},
   policy: externalSports.policy || "Historical/reference only; verify match identity and date before use."
 };
+// Keep only the ten newest verified rows per team in the redundant global result indexes.
+// Full source archives and compact team profiles remain available to the simulators.
+const retainRecentPerTeam = (rows, limit = 10) => {
+  const grouped = new Map();
+  for (const row of Object.values(rows || {})) {
+    const teamKey = [row.sport || "unknown", normalize(row.team), row.league_slug || ""].join("|");
+    if (!teamKey || teamKey.endsWith("||")) continue;
+    if (!grouped.has(teamKey)) grouped.set(teamKey, []);
+    grouped.get(teamKey).push(row);
+  }
+  const kept = {};
+  for (const group of grouped.values()) {
+    group.sort((a, b) => Date.parse(b.date || "") - Date.parse(a.date || ""));
+    for (const row of group.slice(0, limit)) kept[row.id || [row.sport, row.team, row.event_id, row.date].join("|")] = row;
+  }
+  return kept;
+};
+database.results = retainRecentPerTeam(database.results, 10);
+if (database.sport_history?.basketball) {
+  database.sport_history.basketball.results = retainRecentPerTeam(database.sport_history.basketball.results, 10);
+  database.sport_history.basketball.coverage = {
+    ...(database.sport_history.basketball.coverage || {}),
+    retained_recent_team_results: Object.keys(database.sport_history.basketball.results).length,
+    retention_per_team: 10
+  };
+}
 database.updated_at = now;
 database.stats = {
   fixtures: Object.keys(database.fixtures).length,
