@@ -217,11 +217,25 @@ for (const source of (sourceRegistry.discovered_sources || [])) {
     record.last_seen = source.last_seen || record.last_seen;
   }
 }
+// Index results once instead of rescanning the entire history for every team.
+const resultsByTeam = new Map();
+const resultsByName = new Map();
+for (const item of Object.values(database.results)) {
+  const nameKey = normalize(item.team);
+  if (!nameKey) continue;
+  const sportKey = `${item.sport || "unknown"}|${nameKey}`;
+  if (!resultsByTeam.has(sportKey)) resultsByTeam.set(sportKey, []);
+  if (!resultsByName.has(nameKey)) resultsByName.set(nameKey, []);
+  resultsByTeam.get(sportKey).push(item);
+  resultsByName.get(nameKey).push(item);
+}
+for (const rows of resultsByTeam.values()) rows.sort((a, b) => Date.parse(b.date) - Date.parse(a.date));
+for (const rows of resultsByName.values()) rows.sort((a, b) => Date.parse(b.date) - Date.parse(a.date));
+
 for (const team of Object.values(database.teams)) {
   const teamNameKey = String(team.id).includes(":") ? String(team.id).slice(String(team.id).indexOf(":") + 1) : String(team.id);
   const teamSport = team.sport || null;
-  const results = Object.values(database.results).filter(item => normalize(item.team) === teamNameKey && (!teamSport || item.sport === teamSport))
-    .sort((a, b) => Date.parse(b.date) - Date.parse(a.date));
+  const results = (teamSport ? resultsByTeam.get(`${teamSport}|${teamNameKey}`) : resultsByName.get(teamNameKey)) || [];
   team.results_count = results.length;
   team.last_results = results.slice(0, 20);
   const played = results.filter(item => ["W", "D", "L"].includes(item.result));
