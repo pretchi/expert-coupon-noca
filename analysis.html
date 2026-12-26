@@ -129,9 +129,9 @@ const sampleLabel=p=>{const e=p.evidence||{};if(p.sample)return (p.sample.home??
 let reportSectionIndex=0;const initials=v=>String(v||'EC').trim().split(/\\s+/).slice(0,2).map(x=>x[0]).join('').toUpperCase()||'EC';const marketSection=(title,body)=>body?'<section class="detail" id="report-section-'+(++reportSectionIndex)+'"><h3><span class="section-index">'+String(reportSectionIndex).padStart(2,'0')+'</span>'+esc(title)+'</h3>'+body+'</section>':'';
 async function load(){
  try{
-  const [mr,sr,br,ar]=await Promise.all([fetch('./data/matches.json',{cache:'no-store'}),fetch('./data/simulation-lab.json',{cache:'no-store'}),fetch('./data/basketball-simulation-lab.json',{cache:'no-store'}),fetch('./data/agent-board.json',{cache:'no-store'})]);
+  const [mr,sr,br]=await Promise.all([fetch('./data/matches.json',{cache:'no-store'}),fetch('./data/simulation-lab.json',{cache:'no-store'}),fetch('./data/basketball-simulation-lab.json',{cache:'no-store'})]);
   if(!mr.ok||!sr.ok)throw Error('Fichiers de données principales indisponibles');
-  const md=await mr.json(),sd=await sr.json(),bd=br.ok?await br.json():{},agentBoard=ar.ok?await ar.json():{},matches=Array.isArray(md)?md:(md.matches||[]);
+  const md=await mr.json(),sd=await sr.json(),bd=br.ok?await br.json():{},matches=Array.isArray(md)?md:(md.matches||[]);
   const byId=new Map(matches.map(m=>[String(m.id),m])),predictions=Array.isArray(sd.predictions)?sd.predictions:[],basketballPredictions=Array.isArray(bd.predictions)?bd.predictions:[];
   const hasPublishedPrediction=p=>{
    if(!p||(p.status!=='available'&&p.diagnostic_status!=='calculated'))return false;
@@ -148,20 +148,7 @@ async function load(){
    if(hasPublishedPrediction(b))rows.set(String(m.id),{m,p:b,kind:'basketball'});
    else if(hasPublishedPrediction(m.prediction)){const existing=rows.get(String(m.id));if(existing)existing.matchPrediction=m.prediction;else rows.set(String(m.id),{m,p:m.prediction,kind:'football'});}
   }
-  // Une fiche n'est publiée ici que si les cinq missions approfondies du coordinateur sont terminées.
-  // Les simples fiches calendrier, simulations isolées et pré-contrôles ne suffisent pas.
-  const requiredAgentTasks=['collect_team_form','compare_recent_form','build_statistical_comparison','simulate_independent_match_outcomes','verify_sources_and_facts'];
-  const completedTasksByMatch=new Map();
-  for(const task of (Array.isArray(agentBoard.task_queue)?agentBoard.task_queue:[])){
-   if(task.status!=='completed'||!task.match_id)continue;
-   const id=String(task.match_id);
-   if(!completedTasksByMatch.has(id))completedTasksByMatch.set(id,new Set());
-   completedTasksByMatch.get(id).add(task.task);
-  }
-  for(const [id] of rows){
-   const completed=completedTasksByMatch.get(id);
-   if(!completed||!requiredAgentTasks.every(task=>completed.has(task)))rows.delete(id);
-  }
+  // Toute rencontre disposant déjà d'une prédiction publiée et calculée est répertoriée ici.
   const normalizeKey=v=>String(v||'').normalize('NFD').replace(/[\\u0300-\\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,' ').trim();
   const normalizeSport=v=>{const s=normalizeKey(v);return ['soccer','association football','football soccer'].includes(s)?'football':['basket','hoops'].includes(s)?'basketball':s;};
   const clubAliases=new Map([
