@@ -219,6 +219,12 @@ for (const fixture of candidates) {
       latest_result_date: [...homeRows, ...awayRows].map(row => row.date).sort().at(-1) || null },
     confidence: sample >= 8 && sourceDomains.length >= 2 ? "moderate" :
       sample >= 3 && sourceDomains.length >= 1 ? "limited" : "very_limited",
+    agent_opinion: {
+      status: "published",
+      most_likely_outcome: outcomes[0].selection,
+      probability_percent: round(outcomes[0].probability),
+      rationale: "Avis autonome du simulateur fondé sur le modèle de buts indépendant et les résultats vérifiés disponibles; niveau de confiance ajusté à l'échantillon."
+    },
     diagnostic_status: sample < 3 ? "partial_data" : "calculated",
     evidence_quality: {
       home_sample: homeRows.length, away_sample: awayRows.length,
