@@ -747,7 +747,7 @@ function sourceConfirmationMarkup(m){
  const label=count>=2?count+' sources distinctes':count===1?'1 source · à recouper':'Source non confirmée';
  return '<div class="matchmeta"><span>'+esc(label)+'</span></div>';
 }
-function matchCard(m,i){return '<article class="match compact-match '+(priorityScore(m)>=4?'priority':'')+'" data-compact-match="'+i+'" tabindex="0" role="button" aria-label="Ouvrir les détails de '+esc(m.home)+' contre '+esc(m.away)+'"><div class="matchtop"><div class="compact-competition">'+competitionMarkup(m)+'</div><span class="compact-status '+esc(m.status||'unknown')+'">'+esc(({upcoming:'À venir',live:'En direct',finished:'Terminée'})[m.status]||'Statut inconnu')+'</span></div><div class="teams">'+teamMarkup(m.home,m.home_country,m.home_flag,'home',m.home_logo||m.home_badge_url)+'<div class="vs">VS</div>'+teamMarkup(m.away,m.away_country,m.away_flag,'away',m.away_logo||m.away_badge_url)+'</div>'+sourceConfirmationMarkup(m)+'<div class="compact-footer"><span class="compact-date">'+esc(matchDateFormatter.format(new Date(m.date)))+' · '+esc(timeLabel(m.date))+'</span><button type="button" class="details" data-detail="'+i+'">Détails du match <span aria-hidden="true">↗</span></button></div></article>';}
+function matchCard(m,i){return '<article class="match compact-match '+(priorityScore(m)>=4?'priority':'')+'" data-compact-match="'+i+'" tabindex="0" role="button" aria-label="Ouvrir les détails de '+esc(m.home)+' contre '+esc(m.away)+'"><div class="matchtop"><div class="compact-competition">'+competitionMarkup(m)+'</div><span class="compact-status '+esc(m.status||'unknown')+'">'+esc(({upcoming:'À venir',live:'En direct',finished:'Terminée'})[m.status]||'Statut inconnu')+'</span></div><div class="teams">'+teamMarkup(m.home,m.home_country,m.home_flag,'home',m.home_logo||m.home_badge_url)+'<div class="vs">VS</div>'+teamMarkup(m.away,m.away_country,m.away_flag,'away',m.away_logo||m.away_badge_url)+'</div>'+sourceConfirmationMarkup(m)+(m.sport==='football'||m.sport==='basketball'?matchPredictionPreview(m):'')+'<div class="compact-footer"><span class="compact-date">'+esc(matchDateFormatter.format(new Date(m.date)))+' · '+esc(timeLabel(m.date))+'</span><button type="button" class="details" data-detail="'+i+'">Détails du match <span aria-hidden="true">↗</span></button></div></article>';}
 
 function footballEvidenceMarkup(m){
  const h=m?.statistics?.home||{},a=m?.statistics?.away||{},h2h=m?.head_to_head||{};
@@ -816,10 +816,41 @@ function simulationMarkup(m){
  return '<section class="prediction-panel"><div class="prediction-headline"><h5>SIMULATION INDÉPENDANTE · MODÈLE EXPÉRIMENTAL</h5><span class="prediction-confidence">'+esc(s.confidence||'limitée').toUpperCase()+'</span></div><div class="prediction-lead"><span>Deuxième diagnostic calculé séparément</span><strong>'+esc(s.model||'Simulateur indépendant')+'</strong><small>Sans cotes, données bookmakers ni pronostics des autres agents.</small></div><div class="prediction-grid prediction-grid-main"><div><small>'+esc(m.home)+' · buts attendus</small><b>'+Number(s.expected_goals?.home||0).toFixed(2)+'</b></div><div><small>'+esc(m.away)+' · buts attendus</small><b>'+Number(s.expected_goals?.away||0).toFixed(2)+'</b></div></div><div class="prediction-subtitle">Probabilités du résultat</div><div class="prediction-grid">'+outcomeHtml+'</div><div class="prediction-subtitle">Autres marchés de buts</div><div class="prediction-grid">'+totalHtml+'<div><small>Les deux équipes marquent · oui</small><b>'+Number(btts.yes_percent||0).toFixed(1)+'%</b></div></div><div class="prediction-subtitle">Scores simulés</div><div class="prediction-score-list">'+scores+'</div><p class="prediction-note">Échantillon : '+esc(s.evidence?.home_recent_matches||0)+' matchs domicile · '+esc(s.evidence?.away_recent_matches||0)+' matchs extérieur. Simulation exploratoire non encore validée par backtest historique.</p></section>';
 }
 function matchPredictionPreview(m){
- if(m?.sport==='cricket'){
-  const state=m.status==='live'?'SIGNALÉ EN DIRECT':'À VENIR';
-  const score=m.home_score||m.away_score?(m.home_score||'—')+' · '+(m.away_score||'—'):'Score en attente';
-  return '<div class="match-prediction-preview"><div><small>CRICKET · '+state+'</small><strong>'+esc(score)+'</strong></div><div><small>FORMAT</small><strong>'+esc(m.cricket_event_type||'Non communiqué')+'</strong></div></div>';
+  if(m?.sport==='cricket'){
+   const state=m.status==='live'?'SIGNALÉ EN DIRECT':'À VENIR';
+   const score=m.home_score||m.away_score?(m.home_score||'—')+' · '+(m.away_score||'—'):'Score en attente';
+   return '<div class="match-prediction-preview"><div><small>CRICKET · '+state+'</small><strong>'+esc(score)+'</strong></div><div><small>FORMAT</small><strong>'+esc(m.cricket_event_type||'Non communiqué')+'</strong></div></div>';
+  }
+  if(m?.sport==='tennis')return '';
+  const n=x=>x===null||x===undefined||x===''?'—':Number.isFinite(Number(x))?Number(x).toFixed(1):'—';
+  if(m?.sport==='basketball'){
+   const basketball=m.basketball_analysis||basketballSimulationByMatch.get(String(m.id));
+   if(basketball?.status!=='available'||!basketball.projection)return '';
+   const p=basketball.projection;
+   const label=p.lean==='avantage_domicile'?'Avantage domicile':p.lean==='avantage_exterieur'?'Avantage extérieur':'Match serré';
+   return '<div class="match-prediction-preview"><div><small>BASKET · '+label.toUpperCase()+'</small><strong>'+n(p.home_points)+' – '+n(p.away_points)+'</strong></div><div><small>TOTAL PROJETÉ</small><strong>'+n(p.total_points)+'</strong></div><div><small>ÉCART</small><strong>'+n(p.home_margin)+'</strong></div><div><small>ÉCHANTILLON</small><strong>'+esc(basketball.sample?.home??0)+' / '+esc(basketball.sample?.away??0)+'</strong></div></div>';
+  }
+  if(m?.sport==='football'){
+   const sim=simulationByMatch.get(String(m.id));
+   if(sim){
+    const outcomes=(sim.markets?.result_1x2||[]).filter(x=>['1','X','2'].includes(String(x.selection))&&x.probability_percent!==null&&x.probability_percent!==undefined&&x.probability_percent!==''&&Number.isFinite(Number(x.probability_percent))).sort((a,b)=>Number(b.probability_percent)-Number(a.probability_percent));
+    const best=outcomes[0],expected=sim.expected_goals||{},totals=sim.markets?.total_goals_over||[],over25=totals.find(x=>Number(x.line)===2.5),btts=sim.markets?.both_teams_to_score||{};
+    const pct=x=>x===null||x===undefined||x===''||!Number.isFinite(Number(x))?'—':Number(x).toFixed(1)+'%';
+    if(best){
+     const label=best.selection==='1'?'Tendance '+m.home:best.selection==='2'?'Tendance '+m.away:'Tendance match nul';
+     const total=Number.isFinite(Number(expected.home))&&Number.isFinite(Number(expected.away))?(Number(expected.home)+Number(expected.away)).toFixed(1):'—';
+     return '<div class="match-prediction-preview"><div><small>SIMULATION INDÉPENDANTE · '+esc(label)+'</small><strong>'+pct(best.probability_percent)+'</strong></div><div><small>BUTS ATTENDUS</small><strong>'+total+'</strong></div><div><small>+2,5 BUTS</small><strong>'+pct(over25?.over_percent)+'</strong></div><div><small>BTTS · OUI</small><strong>'+pct(btts.yes_percent)+'</strong></div></div>';
+    }
+    if(Number.isFinite(Number(expected.home))&&Number.isFinite(Number(expected.away))){
+     return '<div class="match-prediction-preview"><div><small>SIMULATION INDÉPENDANTE</small><strong>Diagnostic partiel</strong></div><div><small>'+esc(m.home)+' · BUTS ATTENDUS</small><strong>'+n(expected.home)+'</strong></div><div><small>'+esc(m.away)+' · BUTS ATTENDUS</small><strong>'+n(expected.away)+'</strong></div><div><small>CONFIANCE</small><strong>'+esc(sim.confidence||'limitée')+'</strong></div></div>';
+    }
+   }
+  }
+  const p=m?.prediction||{};if(p.status!=='available')return '';
+  const v=p.probabilities||{},g=p.expected_goals||{},lean=p.statistical_lean||{};
+  const label=({home_win:'Tendance domicile',draw:'Tendance nul',away_win:'Tendance extérieur'})[lean.outcome]||'Tendance statistique';
+  const pct=x=>Number.isFinite(Number(x))?Number(x).toFixed(0)+'%':'—';
+  return '<div class="match-prediction-preview"><div><small>PRONOSTIC · '+label+'</small><strong>'+pct(lean.probability)+'</strong></div><div><small>BUTS ATTENDUS</small><strong>'+n(g.total)+'</strong></div><div><small>+2,5 BUTS</small><strong>'+pct(v.over_2_5)+'</strong></div><div><small>BTTS</small><strong>'+pct(v.both_teams_score)+'</strong></div></div>';
  }
  if(m?.sport==='tennis')return '<div class="match-prediction-preview"><div><small>TENNIS</small><strong>Analyse en attente</strong></div></div>';
  const basketball=m?.basketball_analysis;
@@ -907,7 +938,10 @@ function renderAnalysisShelf(base){
  const now=Date.now();
  const hasSimulation=m=>{
   const sim=simulationByMatch.get(String(m.id));
-  return !!(sim&&Array.isArray(sim.markets?.result_1x2)&&sim.markets.result_1x2.filter(x=>['1','X','2'].includes(String(x.selection))&&Number.isFinite(Number(x.probability_percent))).length===3);
+  if(!sim)return false;
+  const outcomes=(sim.markets?.result_1x2||[]).filter(x=>['1','X','2'].includes(String(x.selection))&&x.probability_percent!==null&&x.probability_percent!==undefined&&x.probability_percent!==''&&Number.isFinite(Number(x.probability_percent)));
+  const goals=sim.expected_goals||{};
+  return outcomes.length>0||(Number.isFinite(Number(goals.home))&&Number.isFinite(Number(goals.away)));
  };
  const analyzed=(base||[]).filter(m=>{
   if(!m||String(m.status||'').toLowerCase()!=='upcoming'||!Number.isFinite(Date.parse(m.date))||Date.parse(m.date)<=now)return false;
@@ -1028,6 +1062,10 @@ async function toggleMatchDetails(m){
  if(!m)return;
  const request=++matchOpenRequest;
  const modal=$('modal');
+ if(m.sport==='basketball'&&!m.basketball_analysis){
+  const basketball=basketballSimulationByMatch.get(String(m.id));
+  if(basketball)m.basketball_analysis=basketball;
+ }
  if(modal.open)modal.close();
  modal.dataset.matchId=String(m.id??(m.home+'-'+m.away+'-'+m.date));
  $('analysisState').textContent='Dossier de rencontre';
