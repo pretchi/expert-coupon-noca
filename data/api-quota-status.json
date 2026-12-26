@@ -1,23 +1,23 @@
 {
   "schema_version": 1,
-  "checked_at": "2026-12-26T07:48:54.912Z",
+  "checked_at": "2026-12-26T08:12:34.440Z",
   "policy": "Quota telemetry is read from normal API responses; only Tavily /usage is polled because it does not consume search credits. No blind quota probes and no paid-overage calls.",
   "providers": {
     "sportapi": {
       "name": "SportAPI.ai",
       "state": "completed",
-      "checked_at": "2026-12-26T07:46:16.066Z",
-      "last_request_at": "2026-12-26T07:46:00.198Z",
-      "requests_made": 334,
+      "checked_at": "2026-12-26T07:49:10.601Z",
+      "last_request_at": "2026-12-26T07:48:55.215Z",
+      "requests_made": 414,
       "http_status": null,
       "quota": {
         "daily_limit": 1000,
-        "daily_remaining": 682,
+        "daily_remaining": 621,
         "daily_reset_at": 1798329600,
         "monthly_limit": 7000,
-        "monthly_remaining": 6682,
+        "monthly_remaining": 6621,
         "monthly_reset_at": 1798761600,
-        "observed_at": "2026-12-26T07:46:15.477Z"
+        "observed_at": "2026-12-26T07:49:09.890Z"
       },
       "auto_reactivate_at": null,
       "blocked_until_manual_review": false,
@@ -75,12 +75,12 @@
       "blocked_until_manual_review": false,
       "note": "No Tavily search will be sent until free-only quota and no-overage mode are confirmed.",
       "allow_search": false,
-      "observed_at": "2026-12-26T07:48:54.912Z"
+      "observed_at": "2026-12-26T08:12:34.440Z"
     },
     "api_sports": {
       "name": "API-Sports",
       "state": "blocked_account_suspended",
-      "checked_at": "2026-12-26T07:04:43.890Z",
+      "checked_at": "2026-12-26T08:08:23.673Z",
       "last_request_at": null,
       "requests_made": 0,
       "http_status": null,
@@ -92,8 +92,8 @@
     "espn": {
       "name": "ESPN",
       "state": "completed",
-      "checked_at": "2026-12-26T07:46:33.192Z",
-      "last_request_at": "2026-12-26T07:46:16.117Z",
+      "checked_at": "2026-12-26T07:49:26.643Z",
+      "last_request_at": "2026-12-26T07:49:10.666Z",
       "requests_made": 13,
       "http_status": null,
       "quota": null,

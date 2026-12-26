@@ -1,96 +1,462 @@
 {
   "provider": "SportAPI.ai team statistics",
   "last_attempt_date": "2026-12-26",
-  "started_at": "2026-12-26T07:39:33.960Z",
+  "started_at": "2026-12-26T08:14:34.887Z",
   "state": "partial",
-  "requests_made": 54,
-  "team_requests": 14,
-  "stats_requests": 30,
+  "requests_made": 76,
+  "team_requests": 12,
+  "stats_requests": 28,
   "errors": [
     {
       "stage": "team_history",
-      "sport": "football",
-      "team_id": "3610",
+      "sport": "basketball",
+      "team_id": "2181",
       "status": 404,
+      "resolution_method": "basketball_team_games",
       "error": "Error: SportAPI.ai HTTP 404"
     },
     {
       "stage": "team_history",
-      "sport": "football",
-      "team_id": "5579",
+      "sport": "basketball",
+      "team_id": "2182",
       "status": 404,
+      "resolution_method": "basketball_team_games",
       "error": "Error: SportAPI.ai HTTP 404"
     },
     {
       "stage": "team_history",
-      "sport": "football",
-      "team_id": "606",
+      "sport": "basketball",
+      "team_id": "2184",
       "status": 404,
+      "resolution_method": "basketball_team_games",
       "error": "Error: SportAPI.ai HTTP 404"
     },
     {
       "stage": "team_history",
-      "sport": "football",
-      "team_id": "131235",
+      "sport": "basketball",
+      "team_id": "2193",
       "status": 404,
+      "resolution_method": "basketball_team_games",
       "error": "Error: SportAPI.ai HTTP 404"
     },
     {
       "stage": "team_history",
-      "sport": "football",
-      "team_id": "559",
+      "sport": "basketball",
+      "team_id": "2197",
       "status": 404,
+      "resolution_method": "basketball_team_games",
       "error": "Error: SportAPI.ai HTTP 404"
     },
     {
       "stage": "team_history",
-      "sport": "football",
-      "team_id": "441",
+      "sport": "basketball",
+      "team_id": "2198",
       "status": 404,
+      "resolution_method": "basketball_team_games",
       "error": "Error: SportAPI.ai HTTP 404"
     },
     {
       "stage": "team_history",
-      "sport": "football",
-      "team_id": "938",
+      "sport": "basketball",
+      "team_id": "2210",
       "status": 404,
+      "resolution_method": "basketball_team_games",
       "error": "Error: SportAPI.ai HTTP 404"
     },
     {
       "stage": "team_history",
-      "sport": "football",
-      "team_id": "3611",
+      "sport": "basketball",
+      "team_id": "2217",
       "status": 404,
+      "resolution_method": "basketball_team_games",
       "error": "Error: SportAPI.ai HTTP 404"
     },
     {
       "stage": "team_history",
-      "sport": "football",
-      "team_id": "17544",
+      "sport": "basketball",
+      "team_id": "2226",
       "status": 404,
+      "resolution_method": "basketball_team_games",
       "error": "Error: SportAPI.ai HTTP 404"
     },
     {
       "stage": "team_history",
-      "sport": "football",
-      "team_id": "4691",
+      "sport": "basketball",
+      "team_id": "2229",
       "status": 404,
+      "resolution_method": "basketball_team_games",
+      "error": "Error: SportAPI.ai HTTP 404"
+    },
+    {
+      "stage": "team_history",
+      "sport": "basketball",
+      "team_id": "2230",
+      "status": 404,
+      "resolution_method": "basketball_team_games",
+      "error": "Error: SportAPI.ai HTTP 404"
+    },
+    {
+      "stage": "team_history",
+      "sport": "basketball",
+      "team_id": "2239",
+      "status": 404,
+      "resolution_method": "basketball_team_games",
+      "error": "Error: SportAPI.ai HTTP 404"
+    },
+    {
+      "stage": "team_history",
+      "sport": "basketball",
+      "team_id": "2241",
+      "status": 404,
+      "resolution_method": "basketball_team_games",
+      "error": "Error: SportAPI.ai HTTP 404"
+    },
+    {
+      "stage": "team_history",
+      "sport": "basketball",
+      "team_id": "2244",
+      "status": 404,
+      "resolution_method": "basketball_team_games",
+      "error": "Error: SportAPI.ai HTTP 404"
+    },
+    {
+      "stage": "team_history",
+      "sport": "basketball",
+      "team_id": "2247",
+      "status": 404,
+      "resolution_method": "basketball_team_games",
+      "error": "Error: SportAPI.ai HTTP 404"
+    },
+    {
+      "stage": "team_history",
+      "sport": "basketball",
+      "team_id": "2250",
+      "status": 404,
+      "resolution_method": "basketball_team_games",
+      "error": "Error: SportAPI.ai HTTP 404"
+    },
+    {
+      "stage": "team_history",
+      "sport": "basketball",
+      "team_id": "2253",
+      "status": 404,
+      "resolution_method": "basketball_team_games",
+      "error": "Error: SportAPI.ai HTTP 404"
+    },
+    {
+      "stage": "team_history",
+      "sport": "basketball",
+      "team_id": "2261",
+      "status": 404,
+      "resolution_method": "basketball_team_games",
+      "error": "Error: SportAPI.ai HTTP 404"
+    },
+    {
+      "stage": "team_history",
+      "sport": "basketball",
+      "team_id": "2272",
+      "status": 404,
+      "resolution_method": "basketball_team_games",
+      "error": "Error: SportAPI.ai HTTP 404"
+    },
+    {
+      "stage": "team_history",
+      "sport": "basketball",
+      "team_id": "2275",
+      "status": 404,
+      "resolution_method": "basketball_team_games",
+      "error": "Error: SportAPI.ai HTTP 404"
+    },
+    {
+      "stage": "team_history",
+      "sport": "basketball",
+      "team_id": "2277",
+      "status": 404,
+      "resolution_method": "basketball_team_games",
+      "error": "Error: SportAPI.ai HTTP 404"
+    },
+    {
+      "stage": "team_history",
+      "sport": "basketball",
+      "team_id": "2287",
+      "status": 404,
+      "resolution_method": "basketball_team_games",
+      "error": "Error: SportAPI.ai HTTP 404"
+    },
+    {
+      "stage": "team_history",
+      "sport": "basketball",
+      "team_id": "2294",
+      "status": 404,
+      "resolution_method": "basketball_team_games",
+      "error": "Error: SportAPI.ai HTTP 404"
+    },
+    {
+      "stage": "team_history",
+      "sport": "basketball",
+      "team_id": "2296",
+      "status": 404,
+      "resolution_method": "basketball_team_games",
+      "error": "Error: SportAPI.ai HTTP 404"
+    },
+    {
+      "stage": "team_history",
+      "sport": "basketball",
+      "team_id": "2305",
+      "status": 404,
+      "resolution_method": "basketball_team_games",
+      "error": "Error: SportAPI.ai HTTP 404"
+    },
+    {
+      "stage": "team_history",
+      "sport": "basketball",
+      "team_id": "2306",
+      "status": 404,
+      "resolution_method": "basketball_team_games",
+      "error": "Error: SportAPI.ai HTTP 404"
+    },
+    {
+      "stage": "team_history",
+      "sport": "basketball",
+      "team_id": "2320",
+      "status": 404,
+      "resolution_method": "basketball_team_games",
+      "error": "Error: SportAPI.ai HTTP 404"
+    },
+    {
+      "stage": "team_history",
+      "sport": "basketball",
+      "team_id": "2325",
+      "status": 404,
+      "resolution_method": "basketball_team_games",
+      "error": "Error: SportAPI.ai HTTP 404"
+    },
+    {
+      "stage": "team_history",
+      "sport": "basketball",
+      "team_id": "2329",
+      "status": 404,
+      "resolution_method": "basketball_team_games",
+      "error": "Error: SportAPI.ai HTTP 404"
+    },
+    {
+      "stage": "team_history",
+      "sport": "basketball",
+      "team_id": "2330",
+      "status": 404,
+      "resolution_method": "basketball_team_games",
+      "error": "Error: SportAPI.ai HTTP 404"
+    },
+    {
+      "stage": "team_history",
+      "sport": "basketball",
+      "team_id": "2344",
+      "status": 404,
+      "resolution_method": "basketball_team_games",
+      "error": "Error: SportAPI.ai HTTP 404"
+    },
+    {
+      "stage": "team_history",
+      "sport": "basketball",
+      "team_id": "2348",
+      "status": 404,
+      "resolution_method": "basketball_team_games",
+      "error": "Error: SportAPI.ai HTTP 404"
+    },
+    {
+      "stage": "team_history",
+      "sport": "basketball",
+      "team_id": "2349",
+      "status": 404,
+      "resolution_method": "basketball_team_games",
+      "error": "Error: SportAPI.ai HTTP 404"
+    },
+    {
+      "stage": "team_history",
+      "sport": "basketball",
+      "team_id": "2350",
+      "status": 404,
+      "resolution_method": "basketball_team_games",
+      "error": "Error: SportAPI.ai HTTP 404"
+    },
+    {
+      "stage": "team_history",
+      "sport": "basketball",
+      "team_id": "2351",
+      "status": 404,
+      "resolution_method": "basketball_team_games",
+      "error": "Error: SportAPI.ai HTTP 404"
+    },
+    {
+      "stage": "team_history",
+      "sport": "basketball",
+      "team_id": "2352",
+      "status": 404,
+      "resolution_method": "basketball_team_games",
       "error": "Error: SportAPI.ai HTTP 404"
     }
   ],
-  "last_request_at": "2026-12-26T07:39:41.031Z",
+  "last_request_at": "2026-12-26T08:14:49.793Z",
   "quota": {
     "daily_limit": 1000,
-    "daily_remaining": 628,
+    "daily_remaining": 214,
     "monthly_limit": 7000,
-    "monthly_remaining": 6628,
-    "observed_at": "2026-12-26T07:39:41.031Z"
+    "monthly_remaining": 6214,
+    "observed_at": "2026-12-26T08:14:49.793Z"
   },
-  "team_candidates": 592,
-  "teams_checked": 14,
-  "games_queued": 39,
-  "games_with_statistics": 29,
-  "attached_rows": 43,
+  "team_candidates": 1153,
+  "teams_checked": 12,
+  "games_queued": 28,
+  "games_with_statistics": 28,
+  "attached_rows": 250,
   "stopped": false,
-  "completed_at": "2026-12-26T07:39:41.034Z"
+  "completed_at": "2026-12-26T08:14:50.018Z",
+  "same_day_attempts": 2,
+  "skip_api_requests_reason": null,
+  "unavailable_teams": {
+    "basketball|2181": {
+      "status": 404,
+      "checked_at": "2026-12-26T08:14:36.090Z"
+    },
+    "basketball|2182": {
+      "status": 404,
+      "checked_at": "2026-12-26T08:14:36.267Z"
+    },
+    "basketball|2184": {
+      "status": 404,
+      "checked_at": "2026-12-26T08:14:36.450Z"
+    },
+    "basketball|2193": {
+      "status": 404,
+      "checked_at": "2026-12-26T08:14:36.825Z"
+    },
+    "basketball|2197": {
+      "status": 404,
+      "checked_at": "2026-12-26T08:14:37.000Z"
+    },
+    "basketball|2198": {
+      "status": 404,
+      "checked_at": "2026-12-26T08:14:37.181Z"
+    },
+    "basketball|2210": {
+      "status": 404,
+      "checked_at": "2026-12-26T08:14:37.356Z"
+    },
+    "basketball|2217": {
+      "status": 404,
+      "checked_at": "2026-12-26T08:14:37.531Z"
+    },
+    "basketball|2226": {
+      "status": 404,
+      "checked_at": "2026-12-26T08:14:37.903Z"
+    },
+    "basketball|2229": {
+      "status": 404,
+      "checked_at": "2026-12-26T08:14:38.082Z"
+    },
+    "basketball|2230": {
+      "status": 404,
+      "checked_at": "2026-12-26T08:14:38.256Z"
+    },
+    "basketball|2239": {
+      "status": 404,
+      "checked_at": "2026-12-26T08:14:38.430Z"
+    },
+    "basketball|2241": {
+      "status": 404,
+      "checked_at": "2026-12-26T08:14:38.789Z"
+    },
+    "basketball|2244": {
+      "status": 404,
+      "checked_at": "2026-12-26T08:14:38.965Z"
+    },
+    "basketball|2247": {
+      "status": 404,
+      "checked_at": "2026-12-26T08:14:39.142Z"
+    },
+    "basketball|2250": {
+      "status": 404,
+      "checked_at": "2026-12-26T08:14:39.503Z"
+    },
+    "basketball|2253": {
+      "status": 404,
+      "checked_at": "2026-12-26T08:14:39.677Z"
+    },
+    "basketball|2261": {
+      "status": 404,
+      "checked_at": "2026-12-26T08:14:39.851Z"
+    },
+    "basketball|2272": {
+      "status": 404,
+      "checked_at": "2026-12-26T08:14:40.206Z"
+    },
+    "basketball|2275": {
+      "status": 404,
+      "checked_at": "2026-12-26T08:14:40.379Z"
+    },
+    "basketball|2277": {
+      "status": 404,
+      "checked_at": "2026-12-26T08:14:40.553Z"
+    },
+    "basketball|2287": {
+      "status": 404,
+      "checked_at": "2026-12-26T08:14:40.906Z"
+    },
+    "basketball|2294": {
+      "status": 404,
+      "checked_at": "2026-12-26T08:14:41.080Z"
+    },
+    "basketball|2296": {
+      "status": 404,
+      "checked_at": "2026-12-26T08:14:41.254Z"
+    },
+    "basketball|2305": {
+      "status": 404,
+      "checked_at": "2026-12-26T08:14:41.604Z"
+    },
+    "basketball|2306": {
+      "status": 404,
+      "checked_at": "2026-12-26T08:14:41.783Z"
+    },
+    "basketball|2320": {
+      "status": 404,
+      "checked_at": "2026-12-26T08:14:42.314Z"
+    },
+    "basketball|2325": {
+      "status": 404,
+      "checked_at": "2026-12-26T08:14:42.488Z"
+    },
+    "basketball|2329": {
+      "status": 404,
+      "checked_at": "2026-12-26T08:14:42.661Z"
+    },
+    "basketball|2330": {
+      "status": 404,
+      "checked_at": "2026-12-26T08:14:43.016Z"
+    },
+    "basketball|2344": {
+      "status": 404,
+      "checked_at": "2026-12-26T08:14:43.191Z"
+    },
+    "basketball|2348": {
+      "status": 404,
+      "checked_at": "2026-12-26T08:14:43.364Z"
+    },
+    "basketball|2349": {
+      "status": 404,
+      "checked_at": "2026-12-26T08:14:43.539Z"
+    },
+    "basketball|2350": {
+      "status": 404,
+      "checked_at": "2026-12-26T08:14:44.261Z"
+    },
+    "basketball|2351": {
+      "status": 404,
+      "checked_at": "2026-12-26T08:14:44.434Z"
+    },
+    "basketball|2352": {
+      "status": 404,
+      "checked_at": "2026-12-26T08:14:44.608Z"
+    }
+  }
 }
