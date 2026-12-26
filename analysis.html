@@ -140,9 +140,26 @@ async function load(){
    const projection=p.projection&&Object.values(p.projection).some(v=>v!==null&&v!==undefined&&String(v).trim()!=='');
    return !!(markets||probabilities||projection);
   };
-  for(const p of basketballPredictions){const m=byId.get(String(p.match_id));if(m&&m.sport==='basketball'&&hasPublishedPrediction(p))m.basketball_analysis=p;}
+  // Les simulations peuvent provenir d'un identifiant fournisseur différent de celui
+  // conservé dans matches.json. Dans ce cas, leurs propres métadonnées suffisent
+  // à répertorier l'analyse sans relancer de calcul ni inventer de rencontre.
+  const matchForPrediction=p=>{
+   if(!p)return null;
+   const existing=byId.get(String(p.match_id));
+   if(existing)return existing;
+   const kickoff=p.kickoff||p.date;
+   if(!p.match_id||!p.home||!p.away||!Number.isFinite(Date.parse(kickoff)))return null;
+   return {id:String(p.match_id),sport:p.sport||'football',competition:p.competition||'',date:kickoff,home:p.home,away:p.away,prediction:p};
+  };
+  for(const p of basketballPredictions){
+   const m=matchForPrediction(p);
+   if(m&&String(m.sport||p.sport).toLowerCase()==='basketball'&&hasPublishedPrediction(p))m.basketball_analysis=p;
+  }
   const rows=new Map();
-  for(const p of predictions){const m=byId.get(String(p.match_id));if(m&&hasPublishedPrediction(p))rows.set(String(m.id),{m,p,kind:'football'});}
+  for(const p of predictions){
+   const m=matchForPrediction(p);
+   if(m&&hasPublishedPrediction(p))rows.set(String(m.id),{m,p,kind:'football'});
+  }
   for(const m of matches){
    const b=m.basketball_analysis||{};
    if(hasPublishedPrediction(b))rows.set(String(m.id),{m,p:b,kind:'basketball'});
