@@ -142,6 +142,8 @@ for (const fixture of candidates) {
   const kickoff = Date.parse(fixture.date);
   const homeRows = recentFor(fixture, fixture.home, kickoff);
   const awayRows = recentFor(fixture, fixture.away, kickoff);
+  const eventStatistics = matchStatistics.fixtures?.[String(fixture.id)] || null;
+  const eventMarketResult = buildEventPredictionMarkets(eventStatistics?.home, eventStatistics?.away);
   if (homeRows.length === 0 || awayRows.length === 0) {
     coverage.insufficient_history++;
     (coverage.insufficient_history_details ||= []).push({
@@ -215,8 +217,6 @@ for (const fixture of candidates) {
     .filter(item => item.sport === "football" && Date.parse(item.date || "") < kickoff &&
       validHttpUrl(item.source_url) &&
       Number.isFinite(Date.parse(item.verified_at || ""))).slice(0, 5);
-  const eventStatistics = matchStatistics.fixtures?.[String(fixture.id)] || null;
-  const eventMarketResult = buildEventPredictionMarkets(eventStatistics?.home, eventStatistics?.away);
   predictions.push({
     match_id: String(fixture.id), sport: "football", competition: fixture.competition || null,
     kickoff: fixture.date, home: fixture.home, away: fixture.away,
