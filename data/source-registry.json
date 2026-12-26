@@ -738,6 +738,84 @@
       "integration_order": 15,
       "integration_decision": "paused_sport_scope",
       "integration_reason": "Cricket outside active scope; terms and key not approved."
+    },
+    {
+      "id": "sportapi-free-football-basketball",
+      "name": "SportAPI.ai",
+      "domain": "sportapi.ai",
+      "url": "https://sportapi.ai/",
+      "documentation": "https://sportapi.ai/football-api/",
+      "terms": "https://sportapi.ai/terms",
+      "api": "https://sportapi.ai/api",
+      "role": [
+        "fixtures",
+        "results",
+        "live_scores",
+        "standings",
+        "match_events",
+        "lineups",
+        "team_match_statistics",
+        "head_to_head",
+        "player_statistics"
+      ],
+      "sports": [
+        "football",
+        "basketball"
+      ],
+      "status": "candidate_free_key_pending_validation",
+      "mode": "guarded_scheduled_collector",
+      "api_key_required": true,
+      "api_key_secret": "SPORTAPI_API_KEY",
+      "free_tier": {
+        "price": 0,
+        "requests_per_day": 1000,
+        "requests_per_month": 7000,
+        "keys": 1,
+        "reset": "00:00 UTC"
+      },
+      "attribution": "No separate attribution requirement stated for API use; confirm current terms before public deployment.",
+      "publication_review": "Provider terms allow use in own websites/apps/analysis but prohibit resale, sublicensing or redistribution of raw data as a competing feed/API. Keep key server-side in GitHub Actions secrets, never in browser HTML or public repository. Coverage depth varies by competition. Validate one football and one basketball response, data freshness, attribution and publication flow before activation.",
+      "request_policy": "Cache responses; budget one fixture collection call per sport/cycle and only fetch match details for selected fixtures. Stop on 401/403/429; no retries after quota errors; never request odds.",
+      "priority_order": 1,
+      "integration_decision": "awaiting_free_key_and_schema_test",
+      "integration_reason": "Promising independent football + basketball source with 1,000 requests/day and 7,000/month; not yet activated because no API key or real response test is available."
+    },
+    {
+      "id": "sportstatsapi-free-multisport",
+      "name": "SportStatsAPI Free",
+      "domain": "sportstatsapi.com",
+      "url": "https://sportstatsapi.com/free-sports-api/",
+      "documentation": "https://sportstatsapi.com/",
+      "role": [
+        "fixtures",
+        "results",
+        "standings",
+        "top_scorers",
+        "basic_match_details"
+      ],
+      "sports": [
+        "football",
+        "basketball"
+      ],
+      "status": "candidate_noncommercial_narrow_window",
+      "mode": "guarded_daily_free_tier",
+      "api_key_required": true,
+      "api_key_secret": "SPORTSTATSAPI_API_KEY",
+      "free_tier": {
+        "price": 0,
+        "requests_per_day": 30,
+        "requests_per_minute": 5,
+        "match_window_days_before": 3,
+        "match_window_days_after": 3,
+        "live_scores": false,
+        "from": "2027-01-01"
+      },
+      "attribution": "Visible credit link required: Data: SportStatsAPI → https://sportstatsapi.com",
+      "publication_review": "Free plan is explicitly non-commercial. From 2027-01-01 it drops to 30 requests/day, only matches 3 days before/after today, and no live scores. Basic match stats, lineups and player stats are not included. Activate only if the project use is non-commercial and the restricted window is useful.",
+      "request_policy": "One cached daily request budgeted conservatively; stop on 401/403/429; no retries.",
+      "priority_order": 2,
+      "integration_decision": "defer_noncommercial_and_coverage_review",
+      "integration_reason": "Potential multi-sport backup, but the 2027 free-tier window is narrow and no detailed match statistics are included."
     }
   ],
   "policies": {
@@ -2459,7 +2537,7 @@
       ]
     }
   ],
-  "updated_at": "2026-12-26T00:03:17.193Z",
+  "updated_at": "2026-12-26T01:50:53.139Z",
   "discovery_summary": {
     "domains_catalogued": 10,
     "newly_discovered_pending_review": 3,
