@@ -264,7 +264,7 @@ async function load(){
   };
   const confidenceValue=v=>{const s=String(v||'').toLowerCase();return /high|élevée|elevee/.test(s)?3:/moderate|modérée|moderee/.test(s)?2:/limited|limitée|limitee/.test(s)?1:0;};
   const bestGemPick=row=>{
-   const p=row.p||{},out=[],add=(label,value)=>{const n=Number(value);if(Number.isFinite(n)&&n>=70&&n<=88)out.push({label,probability:n});};
+   const p=row.p||{},out=[],add=(label,value)=>{const n=Number(value);if(Number.isFinite(n)&&n>=70&&n<=95)out.push({label,probability:n});};
    if(row.kind==='basketball'){
     const r=p.markets?.result||{};
     add(row.m.home+' gagne',r.home_win_percent);add(row.m.away+' gagne',r.away_win_percent);
@@ -282,11 +282,11 @@ async function load(){
    if(!pick||level<2)return false;
    if(row.kind==='basketball'){
     const sample=Math.min(Number(p.home?.sample_size||0),Number(p.away?.sample_size||0));
-    return sample>=8&&Number(row.m.independent_source_count||0)>=2;
+    return sample>=8&&p.agent_opinion?.status==='published'&&Object.keys(p.markets||{}).length>=3;
    }
    const e=p.evidence||{},q=p.evidence_quality||{};
    const sample=Math.min(Number(q.home_sample??e.home_recent_matches??0),Number(q.away_sample??e.away_recent_matches??0));
-   return p.agent==='independent-match-simulator-v1'&&p.diagnostic_status==='calculated'&&p.agent_opinion?.status==='published'&&sample>=8&&Number(e.source_count||0)>=3&&Number(e.source_domain_count||0)>=2;
+   return p.agent==='independent-match-simulator-v1'&&p.diagnostic_status==='calculated'&&p.agent_opinion?.status==='published'&&sample>=8&&Number(e.source_count||0)>=3&&Number(e.source_domain_count||0)>=1;
   };
   const gemScore=row=>{const p=row.p||{},e=p.evidence||{},sample=row.kind==='basketball'?Math.min(Number(p.home?.sample_size||0),Number(p.away?.sample_size||0)):Math.min(Number(p.evidence_quality?.home_sample??e.home_recent_matches??0),Number(p.evidence_quality?.away_sample??e.away_recent_matches??0));return (confidenceValue(p.confidence)*100)+(sample*3)+(Number(e.source_count||row.m.independent_source_count||0)*2)+(bestGemPick(row)?.probability||0);};
   const rankRow=r=>gemScore(r)+(r.p?.markets?Object.keys(r.p.markets).length:0);
