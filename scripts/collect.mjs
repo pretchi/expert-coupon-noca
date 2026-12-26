@@ -689,7 +689,16 @@ for (const rawIncoming of [...previousMatches, ...all]) {
     home_logo: preferred.home_logo || current.home_logo || incoming.home_logo || null,
     away_logo: preferred.away_logo || current.away_logo || incoming.away_logo || null,
     competition: [current.competition, incoming.competition].find(value => value && !/^(football|basketball)$/i.test(String(value).trim()))
-      || current.competition || incoming.competition
+      || current.competition || incoming.competition,
+    // Preserve SportAPI team IDs across cross-provider fixture merges. The
+    // historical-statistics collector needs these IDs even when ESPN owns
+    // the canonical fixture ID or is selected as the preferred record.
+    sportapi_home_team_id: current.sportapi_home_team_id || incoming.sportapi_home_team_id ||
+      current.source_records?.find(record => record.source === "SportAPI.ai")?.home_team_id ||
+      incoming.source_records?.find(record => record.source === "SportAPI.ai")?.home_team_id || null,
+    sportapi_away_team_id: current.sportapi_away_team_id || incoming.sportapi_away_team_id ||
+      current.source_records?.find(record => record.source === "SportAPI.ai")?.away_team_id ||
+      incoming.source_records?.find(record => record.source === "SportAPI.ai")?.away_team_id || null
   };
   unique.delete(existingKey);
   unique.set(identity, merged);
