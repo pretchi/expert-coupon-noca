@@ -1169,8 +1169,7 @@ async function requestLocalAi(match){
    const score=Number.isFinite(Number(x.points_for))&&Number.isFinite(Number(x.points_against))?x.points_for+'-'+x.points_against:'score indisponible';
    return (x.date||'date inconnue')+' vs '+(x.opponent||'adversaire inconnu')+' : '+score+' ('+(x.result||'?')+')';
   }).join(' ; '):'non disponibles';
-  prompt='Tu es analyste indépendant de basketball. Réponds en français, brièvement et uniquement à partir des données ci-dessous.\n'+
-   'Réponds en 5 points courts : forme comparée ; avantage domicile/extérieur ; lecture des points marqués/encaissés et de la projection ; cohérence des tendances de total ; limites et décision prudente.\n'+
+  prompt='Réponds en 5 points courts : forme comparée ; avantage domicile/extérieur ; lecture des points marqués/encaissés et de la projection ; cohérence des tendances de total ; limites et décision prudente.\n'+
    'Ne recalcule pas les statistiques. Ne transforme pas un échantillon de 5 ou 10 matchs en certitude. N’invente aucune blessure, composition, probabilité ou cote. Si les signaux se contredisent, explique-le et ne force pas de sélection.\n\n'+
    'RENCONTRE : '+match.home+' — '+match.away+' ('+(match.competition||'compétition non précisée')+')\n'+
    'ÉCHANTILLON : '+n+' matchs '+match.home+' ; '+m+' matchs '+match.away+'.\n'+
@@ -1178,7 +1177,7 @@ async function requestLocalAi(match){
    match.away+' : '+away.wins+' victoires, '+away.losses+' défaites ; moyenne '+away.average_points_for+' marqués / '+away.average_points_against+' encaissés ; forme récente '+(away.last5?.form||'non disponible')+'.\n'+
    'Domicile '+match.home+' : '+(home.venue_split?.home?.sample_size??'n/d')+' matchs, '+(home.venue_split?.home?.average_points_for??'n/d')+' marqués / '+(home.venue_split?.home?.average_points_against??'n/d')+' encaissés.\n'+
    'Extérieur '+match.away+' : '+(away.venue_split?.away?.sample_size??'n/d')+' matchs, '+(away.venue_split?.away?.average_points_for??'n/d')+' marqués / '+(away.venue_split?.away?.average_points_against??'n/d')+' encaissés.\n'+
-   'Seuils de total historiques '+match.home+' : '+(home.total_thresholds||[]).slice(0,4).map(x=>x.line+' points dépassés '+x.over_count+'/'+x.sample_size).join(' ; ')+' ; '+match.away+' : '+(away.total_thresholds||[]).slice(0,4).map(x=>x.line+' points dépassés '+x.over_count+'/'+x.sample_size).join(' ; ')+'.\n'+
+   'Seuils de total historiques '+match.home+' : '+(home.total_thresholds||[]).slice(0,4).map(x=>x.line+' points dépassés '+x.over_count+'/'+(x.sample_size||n)).join(' ; ')+' ; '+match.away+' : '+(away.total_thresholds||[]).slice(0,4).map(x=>x.line+' points dépassés '+x.over_count+'/'+(x.sample_size||m)).join(' ; ')+'.\n'+
    'Projection calculée : '+match.home+' '+Number(projection.home_points).toFixed(1)+' — '+match.away+' '+Number(projection.away_points).toFixed(1)+' ; total '+(Number.isFinite(Number(projection.total_points))?Number(projection.total_points).toFixed(1):'non disponible')+' ; tendance '+(projection.lean||'non précisée')+'.\n'+
    'Derniers résultats domicile : '+recent(home)+'\nDerniers résultats extérieur : '+recent(away);
  }else if(match.sport==='football'){
