@@ -149,6 +149,26 @@
       "publication_review": "National teams only; eight-year history window in collector. Apply the exact per-sport licence, attribution and share-alike terms. Results may lag and source errors/duplicates are possible. La branche ice-hockey a été retirée après HTTP 404 confirmé le 25/12/2026; ne pas réessayer sans nouvel endpoint vérifié."
     },
     {
+      "id": "openfootball-world-algeria",
+      "name": "OpenFootball World — Algeria Ligue 1 historical",
+      "domain": "github.com",
+      "url": "https://github.com/openfootball/world/tree/master/africa/algeria",
+      "role": [
+        "historical_results",
+        "recent_team_form_reference"
+      ],
+      "sports": [
+        "football"
+      ],
+      "mode": "daily_historical_reference",
+      "status": "active",
+      "schedule": "One season file per UTC day; cached locally after success",
+      "api_key_required": false,
+      "data_license": "CC0-1.0",
+      "attribution": "OpenFootball World; underlying season source cited in dataset: RSSSF",
+      "publication_review": "Historical 2025/26 Algerian Ligue 1 scores only. Never use as current fixtures, live scores, lineups or detailed match statistics. Preserve the per-season source URL and retrieval time. Same OpenFootball project family as football.json: do not count as an independent provider confirmation."
+    },
+    {
       "id": "nflverse-weekly-player-stats",
       "name": "nflverse",
       "domain": "github.com/nflverse/nflverse-data",
@@ -2537,7 +2557,7 @@
       ]
     }
   ],
-  "updated_at": "2026-12-26T04:41:06.552Z",
+  "updated_at": "2026-12-26T04:44:02.595Z",
   "discovery_summary": {
     "domains_catalogued": 10,
     "newly_discovered_pending_review": 3,
@@ -2657,6 +2677,13 @@
       "name": "API-Sports / API-Football",
       "decision": "blocked_until_manual_review",
       "reason": "Provider reports account suspended; no retry until manual review."
+    },
+    {
+      "order": 19,
+      "id": "openfootball-world-algeria",
+      "name": "OpenFootball World — Algeria Ligue 1",
+      "decision": "integrated_historical_only",
+      "reason": "Adds CC0 2025/26 Algerian club results as historical team-form context; not a live fixture provider and not independent of OpenFootball football.json."
     }
   ],
   "continuous_integration_policy": {
