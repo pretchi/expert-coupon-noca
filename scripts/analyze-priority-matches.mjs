@@ -737,9 +737,9 @@ for (const match of basketballSelected) {
   const awayResults = mergeBasketballResults(awayLive, awayHistory, kickoff);
   const home = summarizeBasketball(homeResults, slug);
   const away = summarizeBasketball(awayResults, slug);
-  const enough = homeResults.length >= 5 && awayResults.length >= 5;
+  const enough = homeResults.length >= 1 && awayResults.length >= 1;
   let projection = null;
-  let confidence = "limitée";
+  let confidence = "très faible";
   if (enough) {
     const homeAttack = blendedBasketballRate(home.venue_split.home.average_points_for, home.venue_split.home.sample_size, home.average_points_for);
     const homeDefence = blendedBasketballRate(home.venue_split.home.average_points_against, home.venue_split.home.sample_size, home.average_points_against);
@@ -757,7 +757,7 @@ for (const match of basketballSelected) {
     };
     confidence = homeResults.length >= 8 && awayResults.length >= 8 &&
       home.venue_split.home.sample_size >= 3 && away.venue_split.away.sample_size >= 3
-      ? "modérée" : "limitée";
+      ? "modérée" : (homeResults.length >= 3 && awayResults.length >= 3 ? "limitée" : "très faible");
   }
   const basketballSourceUrls = [...new Set([...homeResults, ...awayResults].map(item => item.source_url).filter(url => isHttpUrl(url)))];
   const basketballLatestResult = [...homeResults, ...awayResults]
