@@ -726,7 +726,7 @@ const finishedCutoff = collectionNow - FINISHED_RECHECK_DAYS * 24 * 60 * 60 * 10
 const matches = [...unique.values()].filter(match => {
   const kickoff = Date.parse(match.date || "");
   if (!Number.isFinite(kickoff)) return false;
-  const state = String(match.status || "").toLowerCase().replace(/[.\\s-]+/g, "_");
+  const state = String(match.status || "").toLowerCase().replace(/[.\s-]+/g, "_");
   if (/^(live|live_now|started|match_started|in|in_progress|inprogress|in_play|playing|playing_now|1h|2h|ht|half_time|halftime|q[1-4]|quarter_[1-4]|period_[1-4])$/.test(state)) return true;
   if (/^(finished|final|full_time|ft|completed|ended|post|after_extra_time)$/.test(state)) return kickoff >= finishedCutoff;
   return kickoff >= collectionNow && kickoff <= collectionEnd;
