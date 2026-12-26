@@ -953,7 +953,7 @@ function matchPredictionPreview(m){
   if(p.sample)argumentsText.push('Échantillon : '+(p.sample.home??'—')+' / '+(p.sample.away??'—')+' résultats');
   if(p.expected_goals)argumentsText.push('Buts attendus : '+Number(p.expected_goals.home||0).toFixed(2)+' – '+Number(p.expected_goals.away||0).toFixed(2));
   risk='Pronostic à confirmer avec des sources indépendantes et un historique de validation.';
- }else if((basket.markets?.event_statistics||[]).length){
+ }else if((basket.markets?.event_statistics||[]).length&&!basket.projection){
   const eventMarkets=basket.markets.event_statistics;
   main='Pronostics statistiques basket disponibles · '+eventMarkets.length+' marchés';
   confidence=String(basket.confidence||'très limitée');
