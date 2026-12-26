@@ -776,10 +776,10 @@ function predictionMarkup(m){
  if(m?.sport==='tennis'){
   return '<section class="prediction-panel"><h5>ANALYSE TENNIS · EN ATTENTE</h5><p class="prediction-note">Le match est recensé. L’analyse attend des données vérifiées sur la surface, le classement et la forme récente des joueurs avant toute projection.</p></section>';
  }
- const basketball=m?.basketball_analysis;
+ const basketball=m?.basketball_analysis||basketballSimulationByMatch.get(String(m.id));
  if(m?.sport==='basketball'){
   const sample=basketball?.sample||{},home=basketball?.home||{},away=basketball?.away||{},projection=basketball?.projection;
-  if(basketball?.status!=='available'||!projection){
+  if(!projection||!Number.isFinite(Number(projection.home_points))||!Number.isFinite(Number(projection.away_points))) {
    return '<section class="prediction-panel"><h5>ANALYSE BASKET · EN ATTENTE</h5><div class="prediction-wait">'+esc(sample.home??0)+' résultats récents pour '+esc(m.home)+' · '+esc(sample.away??0)+' pour '+esc(m.away)+'.</div><p class="prediction-note">La projection sera affichée lorsque cinq résultats terminés et vérifiés au minimum seront disponibles pour chaque équipe.</p></section>';
   }
   const n=x=>x===null||x===undefined||x===''?'—':Number.isFinite(Number(x))?Number(x).toFixed(1):'—';
@@ -825,7 +825,7 @@ function matchPredictionPreview(m){
   const n=x=>x===null||x===undefined||x===''?'—':Number.isFinite(Number(x))?Number(x).toFixed(1):'—';
   if(m?.sport==='basketball'){
    const basketball=m.basketball_analysis||basketballSimulationByMatch.get(String(m.id));
-   if(basketball?.status!=='available'||!basketball.projection)return '';
+   if(!basketball?.projection||!Number.isFinite(Number(basketball.projection.home_points))||!Number.isFinite(Number(basketball.projection.away_points)))return '';
    const p=basketball.projection;
    const label=p.lean==='avantage_domicile'?'Avantage domicile':p.lean==='avantage_exterieur'?'Avantage extérieur':'Match serré';
    return '<div class="match-prediction-preview"><div><small>BASKET · '+label.toUpperCase()+'</small><strong>'+n(p.home_points)+' – '+n(p.away_points)+'</strong></div><div><small>TOTAL PROJETÉ</small><strong>'+n(p.total_points)+'</strong></div><div><small>ÉCART</small><strong>'+n(p.home_margin)+'</strong></div><div><small>ÉCHANTILLON</small><strong>'+esc(basketball.sample?.home??0)+' / '+esc(basketball.sample?.away??0)+'</strong></div></div>';
@@ -933,7 +933,7 @@ function renderAnalysisShelf(base){
  const shelf=$('analysisCards');if(!shelf)return;
  for(const match of (base||[])){
   const basketball=basketballSimulationByMatch.get(String(match.id));
-  if(match.sport==='basketball'&&basketball?.status==='available'&&basketball.projection)match.basketball_analysis=basketball;
+  if(match.sport==='basketball'&&basketball?.projection&&Number.isFinite(Number(basketball.projection.home_points))&&Number.isFinite(Number(basketball.projection.away_points)))match.basketball_analysis=basketball;
  }
  const now=Date.now();
  const hasSimulation=m=>{
