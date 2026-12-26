@@ -76,6 +76,7 @@ jobs:
       # Run independent quota-limited providers first; the main collector
       # merges their matches.json records instead of overwriting them.
       - name: Check and collect optional Football-Data.org Free fixtures
+        timeout-minutes: 3
         if: env.SPORTAPI_ONLY != 'true'
         continue-on-error: true
         env:
@@ -84,6 +85,7 @@ jobs:
           node --check scripts/collect-football-data-org.mjs
           node scripts/collect-football-data-org.mjs
       - name: Check and collect optional BALLDONTLIE free NBA fixtures
+        timeout-minutes: 3
         if: env.SPORTAPI_ONLY != 'true'
         continue-on-error: true
         env:
@@ -95,26 +97,32 @@ jobs:
         if: env.SPORTAPI_ONLY != 'true'
         run: node --check scripts/collect-openligadb.mjs
       - name: Collect OpenLigaDB fixtures, results and supported competitions
+        timeout-minutes: 3
         if: env.SPORTAPI_ONLY != 'true'
         continue-on-error: true
         run: node scripts/collect-openligadb.mjs
       - name: Collect SportAPI.ai free football and basketball fixtures
+        timeout-minutes: 3
         continue-on-error: true
         env:
           SPORTAPI_API_KEY: ${{ secrets.SPORTAPI_API_KEY }}
         run: node scripts/collect-sportapi.mjs
       - name: Collect public fixtures
+        timeout-minutes: 8
         run: node scripts/collect.mjs
       - name: Collect verified SportAPI recent team statistics (free quota guarded)
+        timeout-minutes: 3
         continue-on-error: true
         env:
           SPORTAPI_API_KEY: ${{ secrets.SPORTAPI_API_KEY }}
         run: node scripts/collect-sportapi-team-statistics.mjs
       # Attach verified box-score statistics from recent completed games to upcoming fixtures.
       - name: Collect recent ESPN event statistics
+        timeout-minutes: 3
         continue-on-error: true
         run: node scripts/collect-espn-event-statistics.mjs
       - name: Discover distant fixture calendars with Tavily (optional, quota-limited)
+        timeout-minutes: 3
         if: env.SPORTAPI_ONLY != 'true'
         continue-on-error: true
         env:
@@ -124,6 +132,7 @@ jobs:
       - name: Check external sports collector syntax
         run: node --check scripts/collect-external-sports-data.mjs
       - name: Collect licensed historical and detailed sports datasets
+        timeout-minutes: 3
         continue-on-error: true
         run: node scripts/collect-external-sports-data.mjs
       - name: Attach free archived results to upcoming team histories
