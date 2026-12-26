@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "audited_at": "2026-12-26T17:13:13.003Z",
+  "audited_at": "2026-12-26T17:20:18.823Z",
   "purpose": "One-sample internal validation only; no odds, no prediction inputs, no public publication.",
   "provider": "ESPN public event summary",
   "status": "sample_received_with_statistics",
@@ -8,14 +8,14 @@
   "sample": {
     "sport": "basketball",
     "slug": "mens-college-basketball",
-    "event_id": "401920429",
+    "event_id": "401918077",
     "match_id": "espn-basketball-401918095",
     "upcoming_match": "Clemson Tigers - Virginia Cavaliers",
-    "historical_team": "Virginia Cavaliers",
-    "historical_opponent": "Xavier Musketeers",
+    "historical_team": "Clemson Tigers",
+    "historical_opponent": "Auburn Tigers",
     "historical_competition": "NCAA Men's Basketball",
-    "historical_date": "2026-11-27T16:00:00.000Z",
-    "source_url": "https://site.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/summary?event=401920429"
+    "historical_date": "2026-12-02T00:00:00.000Z",
+    "source_url": "https://site.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/summary?event=401918077"
   },
   "available_team_statistics": [
     "assists",
@@ -72,31 +72,7 @@
   "notes": [],
   "player_group_shapes": [
     {
-      "team": "Virginia Cavaliers",
-      "keys": [
-        "displayOrder",
-        "statistics",
-        "team"
-      ],
-      "statistics_count": 1,
-      "category_shapes": [
-        {
-          "name": null,
-          "keys": [
-            "athletes",
-            "descriptions",
-            "keys",
-            "labels",
-            "names",
-            "totals"
-          ],
-          "athletes_count": 18,
-          "statistics_count": 0
-        }
-      ]
-    },
-    {
-      "team": "Xavier Musketeers",
+      "team": "Auburn Tigers",
       "keys": [
         "displayOrder",
         "statistics",
@@ -118,13 +94,37 @@
           "statistics_count": 0
         }
       ]
+    },
+    {
+      "team": "Clemson Tigers",
+      "keys": [
+        "displayOrder",
+        "statistics",
+        "team"
+      ],
+      "statistics_count": 1,
+      "category_shapes": [
+        {
+          "name": null,
+          "keys": [
+            "athletes",
+            "descriptions",
+            "keys",
+            "labels",
+            "names",
+            "totals"
+          ],
+          "athletes_count": 15,
+          "statistics_count": 0
+        }
+      ]
     }
   ],
   "leader_group_count": 2,
   "leader_player_count": 6,
   "leader_group_shapes": [
     {
-      "team": "Xavier Musketeers",
+      "team": "Clemson Tigers",
       "categories": [
         {
           "name": "Points",
@@ -141,7 +141,7 @@
       ]
     },
     {
-      "team": "Virginia Cavaliers",
+      "team": "Auburn Tigers",
       "categories": [
         {
           "name": "Points",
