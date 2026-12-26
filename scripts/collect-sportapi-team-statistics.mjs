@@ -31,9 +31,11 @@ const matches = Array.isArray(matchesData.matches) ? matchesData.matches : [];
 const TEAM_404_COOLDOWN_MS = 30 * 86400000;
 const unavailableTeams = { ...(status.unavailable_teams || {}) };
 for (const error of status.errors || []) {
-  if (error?.stage === "team_history" && Number(error.status) === 404 && error.team_id) {
+  if (error?.stage === "team_history" && Number(error.status) === 404 && error.team_id &&
+      ["slug_then_numeric", "basketball_team_games"].includes(error.resolution_method)) {
     const key = String(error.sport || "football") + "|" + String(error.team_id);
-    unavailableTeams[key] ||= { status: 404, checked_at: status.completed_at || status.started_at || now.toISOString() };
+    unavailableTeams[key] ||= { status: 404, resolution_method: error.resolution_method,
+      checked_at: status.completed_at || status.started_at || now.toISOString() };
   }
 }
 
@@ -169,6 +171,7 @@ for (const team of (skipApiRequests ? [] : selectedTeams)) {
     teamGames.set(team.key, { team, games });
   } catch (error) {
     errors.push({ stage: "team_history", sport: team.sport, team_id: team.id, status: error.status || null,
+      resolution_method: team.sport === "football" ? "slug_then_numeric" : "basketball_team_games",
       error: String(error).slice(0, 200) });
     if (error.status === 404) unavailableTeams[team.key] = { status: 404, checked_at: new Date().toISOString() };
     if ([401, 403, 429].includes(error.status)) { stopped = true; break; }
