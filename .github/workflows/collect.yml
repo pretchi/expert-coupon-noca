@@ -30,8 +30,6 @@ jobs:
   collect:
     runs-on: ubuntu-latest
     timeout-minutes: 25
-    env:
-      SPORTAPI_ONLY: "true"
     steps:
       - name: Checkout latest main
         uses: actions/checkout@v4
