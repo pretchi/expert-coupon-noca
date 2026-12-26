@@ -51,6 +51,7 @@ const validResult = item => (!item?.sport || item.sport === "football") && item.
   Number.isFinite(Date.parse(item.verified_at || ""));
 const recentFor = (fixture, team, kickoff) => {
   const section = (fixture.recent_results || []).find(row => normalizeTeam(row.team) === normalizeTeam(team));
+  const detailSection = (fixture.historical_team_results || []).find(row => normalizeTeam(row.team) === normalizeTeam(team));
   const archived = (knowledge.teams?.[normalize(team)]?.last_results || []).filter(row => row.sport === "football")
     .map(row => ({ ...row, dataset: row.archived === true ? "confirmed_archive" : "knowledge_base" }));
   const archiveProfile = getArchiveProfile(team);
@@ -66,7 +67,7 @@ const recentFor = (fixture, team, kickoff) => {
       dataset: "confirmed_archive"
     }))
     .filter(row => row.sport === "football");
-  const combined = [...(section?.results || []), ...archived, ...studied];
+  const combined = [...(section?.results || []), ...(detailSection?.results || []), ...archived, ...studied];
   const unique = new Map();
   for (const row of combined) {
     if (!validResult(row)) continue;
@@ -98,11 +99,19 @@ const poisson = (lambda, limit = 9) => {
   return values.map(value => value / total);
 };
 const round = value => Math.round(value * 1000) / 10;
-const fixtures = Object.values(knowledge.fixtures || {});
-const active = new Map((matchesData.matches || []).map(match => [String(match.id), match]));
-const candidates = fixtures.map(fixture => ({ ...fixture, ...(active.get(String(fixture.id)) || {}) }))
+const activeMatches = Array.isArray(matchesData.matches) ? matchesData.matches : [];
+const fixtureById = new Map();
+for (const fixture of Object.values(knowledge.fixtures || {})) {
+  if (fixture?.id !== undefined && fixture?.id !== null) fixtureById.set(String(fixture.id), fixture);
+}
+for (const match of activeMatches) {
+  if (match?.id === undefined || match?.id === null) continue;
+  const id = String(match.id);
+  fixtureById.set(id, { ...(fixtureById.get(id) || {}), ...match });
+}
+const candidates = [...fixtureById.values()]
   .filter(match => match.sport === "football" && match.home && match.away &&
-    Date.parse(match.date) > now.getTime() && Date.parse(match.date) <= now.getTime() + 72 * 60 * 60 * 1000)
+    Number.isFinite(Date.parse(match.date)) && Date.parse(match.date) > now.getTime())
   .sort((a, b) => Date.parse(a.date) - Date.parse(b.date));
 const uniqueFixtures = new Map();
 for (const fixture of candidates) {
