@@ -85,7 +85,7 @@ for (const row of historicalRows) {
 for (const rows of historyByTeam.values()) {
   rows.sort((a, b) => Date.parse(b.date) - Date.parse(a.date));
 }
-const toTeamResult = (row, teamName) => {
+function toTeamResult(row, teamName) {
   const isHome = normalize(row.home) === normalize(teamName);
   const isAway = normalize(row.away) === normalize(teamName);
   if (!isHome && !isAway) return null;
@@ -101,7 +101,7 @@ const toTeamResult = (row, teamName) => {
     competition: row.competition, source: row.source, source_url: row.source_url,
     verified_at: row.verified_at || now.toISOString()
   };
-};
+}
 const rate = (count, total) => total ? Math.round(count / total * 1000) / 10 : null;
 const summarize = rows => {
   const valid = rows.filter(row => Number.isFinite(Number(row.goals_for)) && Number.isFinite(Number(row.goals_against)));
