@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-26T22:58:40.865Z",
+  "generated_at": "2026-12-26T23:02:39.681Z",
   "timezone": "Africa/Algiers",
   "overall_status": "attention_required",
   "automation": {
@@ -16,7 +16,7 @@
     "api_policy": "APIs facultatives uniquement avec quota gratuit confirmé; aucune facturation autorisée."
   },
   "metrics": {
-    "matches_active": 133,
+    "matches_active": 132,
     "matches_reviewed": 140,
     "archived_matches": 4447,
     "verified_archived_results": 3491,
@@ -27,7 +27,7 @@
     "anomalies_detected": 0,
     "missing_sports": [],
     "sport_counts": {
-      "basketball": 53,
+      "basketball": 52,
       "football": 80
     },
     "sport_collection_diagnostics": {
@@ -75,10 +75,10 @@
     "discovered_sources_pending_review": 3,
     "top_source": "SportAPI.ai",
     "top_source_share_percent": 87.1,
-    "priority_fixtures": 132,
+    "priority_fixtures": 131,
     "queued_deep_review_tasks": 421,
     "review_required_deep_review_tasks": 0,
-    "priority_matches_multi_source_verified": 33,
+    "priority_matches_multi_source_verified": 32,
     "priority_matches_single_source_review": 98,
     "priority_matches_insufficient_provenance": 1,
     "api_sources_total": 7,
@@ -89,7 +89,7 @@
   },
   "archive_research": {
     "agent_id": "archive-research-agent",
-    "generated_at": "2026-12-26T22:58:32.055Z",
+    "generated_at": "2026-12-26T23:02:26.632Z",
     "execution_mode": "deterministic_archive_research_not_autonomous_llm",
     "coverage": {
       "archive_records_read": 4447,
@@ -142,8 +142,8 @@
       "external_reference_records": 24995,
       "basketball_historical_results": 3366,
       "basketball_teams_profiled": 345,
-      "basketball_analyses_available": 26,
-      "archive_intelligence_generated_at": "2026-12-26T22:58:33.634Z"
+      "basketball_analyses_available": 25,
+      "archive_intelligence_generated_at": "2026-12-26T23:02:28.807Z"
     },
     "teams_profiled": 458,
     "policy": "Only source-verified finished results feed historical analysis."
@@ -202,12 +202,12 @@
       "name": "API-Football",
       "state": "blocked_until_manual_review",
       "requests_made": 0,
-      "last_activity": "2026-12-26T22:58:26.741Z",
+      "last_activity": "2026-12-26T23:02:19.375Z",
       "blocked_until_manual_review": true
     }
   ],
   "agent_execution": {
-    "generated_at": "2026-12-26T22:58:40.338Z",
+    "generated_at": "2026-12-26T23:02:38.978Z",
     "total": 28,
     "failed": 0,
     "executions": [
@@ -219,9 +219,9 @@
         "exit_code": 0,
         "timed_out": false,
         "timeout_ms": 240000,
-        "started_at": "2026-12-26T22:58:26.666Z",
-        "completed_at": "2026-12-26T22:58:26.690Z",
-        "duration_ms": 24,
+        "started_at": "2026-12-26T23:02:19.267Z",
+        "completed_at": "2026-12-26T23:02:19.302Z",
+        "duration_ms": 35,
         "error": null
       },
       {
@@ -232,9 +232,9 @@
         "exit_code": 0,
         "timed_out": false,
         "timeout_ms": 240000,
-        "started_at": "2026-12-26T22:58:26.722Z",
-        "completed_at": "2026-12-26T22:58:26.748Z",
-        "duration_ms": 26,
+        "started_at": "2026-12-26T23:02:19.350Z",
+        "completed_at": "2026-12-26T23:02:19.387Z",
+        "duration_ms": 37,
         "error": null
       },
       {
@@ -245,9 +245,9 @@
         "exit_code": 0,
         "timed_out": false,
         "timeout_ms": 240000,
-        "started_at": "2026-12-26T22:58:26.781Z",
-        "completed_at": "2026-12-26T22:58:27.609Z",
-        "duration_ms": 828,
+        "started_at": "2026-12-26T23:02:19.434Z",
+        "completed_at": "2026-12-26T23:02:20.079Z",
+        "duration_ms": 645,
         "error": null
       },
       {
@@ -258,9 +258,9 @@
         "exit_code": 0,
         "timed_out": false,
         "timeout_ms": 240000,
-        "started_at": "2026-12-26T22:58:27.645Z",
-        "completed_at": "2026-12-26T22:58:28.097Z",
-        "duration_ms": 451,
+        "started_at": "2026-12-26T23:02:20.126Z",
+        "completed_at": "2026-12-26T23:02:20.854Z",
+        "duration_ms": 728,
         "error": null
       },
       {
@@ -271,9 +271,9 @@
         "exit_code": 0,
         "timed_out": false,
         "timeout_ms": 240000,
-        "started_at": "2026-12-26T22:58:28.136Z",
-        "completed_at": "2026-12-26T22:58:28.913Z",
-        "duration_ms": 777,
+        "started_at": "2026-12-26T23:02:20.906Z",
+        "completed_at": "2026-12-26T23:02:22.142Z",
+        "duration_ms": 1236,
         "error": null
       },
       {
@@ -284,9 +284,9 @@
         "exit_code": 0,
         "timed_out": false,
         "timeout_ms": 240000,
-        "started_at": "2026-12-26T22:58:28.949Z",
-        "completed_at": "2026-12-26T22:58:29.316Z",
-        "duration_ms": 367,
+        "started_at": "2026-12-26T23:02:22.192Z",
+        "completed_at": "2026-12-26T23:02:22.746Z",
+        "duration_ms": 554,
         "error": null
       },
       {
@@ -297,9 +297,9 @@
         "exit_code": 0,
         "timed_out": false,
         "timeout_ms": 240000,
-        "started_at": "2026-12-26T22:58:29.350Z",
-        "completed_at": "2026-12-26T22:58:30.534Z",
-        "duration_ms": 1184,
+        "started_at": "2026-12-26T23:02:22.798Z",
+        "completed_at": "2026-12-26T23:02:24.491Z",
+        "duration_ms": 1693,
         "error": null
       },
       {
@@ -310,9 +310,9 @@
         "exit_code": 0,
         "timed_out": false,
         "timeout_ms": 240000,
-        "started_at": "2026-12-26T22:58:30.570Z",
-        "completed_at": "2026-12-26T22:58:31.516Z",
-        "duration_ms": 946,
+        "started_at": "2026-12-26T23:02:24.538Z",
+        "completed_at": "2026-12-26T23:02:25.832Z",
+        "duration_ms": 1294,
         "error": null
       },
       {
@@ -323,9 +323,9 @@
         "exit_code": 0,
         "timed_out": false,
         "timeout_ms": 240000,
-        "started_at": "2026-12-26T22:58:31.551Z",
-        "completed_at": "2026-12-26T22:58:31.574Z",
-        "duration_ms": 23,
+        "started_at": "2026-12-26T23:02:25.880Z",
+        "completed_at": "2026-12-26T23:02:25.916Z",
+        "duration_ms": 36,
         "error": null
       },
       {
@@ -336,9 +336,9 @@
         "exit_code": 0,
         "timed_out": false,
         "timeout_ms": 240000,
-        "started_at": "2026-12-26T22:58:31.606Z",
-        "completed_at": "2026-12-26T22:58:31.630Z",
-        "duration_ms": 24,
+        "started_at": "2026-12-26T23:02:25.969Z",
+        "completed_at": "2026-12-26T23:02:26.010Z",
+        "duration_ms": 41,
         "error": null
       },
       {
@@ -349,9 +349,9 @@
         "exit_code": 0,
         "timed_out": false,
         "timeout_ms": 240000,
-        "started_at": "2026-12-26T22:58:31.662Z",
-        "completed_at": "2026-12-26T22:58:31.685Z",
-        "duration_ms": 23,
+        "started_at": "2026-12-26T23:02:26.062Z",
+        "completed_at": "2026-12-26T23:02:26.102Z",
+        "duration_ms": 40,
         "error": null
       },
       {
@@ -362,9 +362,9 @@
         "exit_code": 0,
         "timed_out": false,
         "timeout_ms": 240000,
-        "started_at": "2026-12-26T22:58:31.729Z",
-        "completed_at": "2026-12-26T22:58:31.752Z",
-        "duration_ms": 23,
+        "started_at": "2026-12-26T23:02:26.151Z",
+        "completed_at": "2026-12-26T23:02:26.189Z",
+        "duration_ms": 38,
         "error": null
       },
       {
@@ -375,9 +375,9 @@
         "exit_code": 0,
         "timed_out": false,
         "timeout_ms": 240000,
-        "started_at": "2026-12-26T22:58:31.781Z",
-        "completed_at": "2026-12-26T22:58:31.999Z",
-        "duration_ms": 218,
+        "started_at": "2026-12-26T23:02:26.237Z",
+        "completed_at": "2026-12-26T23:02:26.558Z",
+        "duration_ms": 321,
         "error": null
       },
       {
@@ -388,9 +388,9 @@
         "exit_code": 0,
         "timed_out": false,
         "timeout_ms": 240000,
-        "started_at": "2026-12-26T22:58:32.036Z",
-        "completed_at": "2026-12-26T22:58:32.356Z",
-        "duration_ms": 320,
+        "started_at": "2026-12-26T23:02:26.605Z",
+        "completed_at": "2026-12-26T23:02:27.090Z",
+        "duration_ms": 484,
         "error": null
       },
       {
@@ -401,9 +401,9 @@
         "exit_code": 0,
         "timed_out": false,
         "timeout_ms": 240000,
-        "started_at": "2026-12-26T22:58:32.390Z",
-        "completed_at": "2026-12-26T22:58:32.485Z",
-        "duration_ms": 95,
+        "started_at": "2026-12-26T23:02:27.137Z",
+        "completed_at": "2026-12-26T23:02:27.281Z",
+        "duration_ms": 144,
         "error": null
       },
       {
@@ -414,9 +414,9 @@
         "exit_code": 0,
         "timed_out": false,
         "timeout_ms": 240000,
-        "started_at": "2026-12-26T22:58:32.518Z",
-        "completed_at": "2026-12-26T22:58:33.413Z",
-        "duration_ms": 895,
+        "started_at": "2026-12-26T23:02:27.330Z",
+        "completed_at": "2026-12-26T23:02:28.481Z",
+        "duration_ms": 1151,
         "error": null
       },
       {
@@ -427,9 +427,9 @@
         "exit_code": 0,
         "timed_out": false,
         "timeout_ms": 240000,
-        "started_at": "2026-12-26T22:58:33.448Z",
-        "completed_at": "2026-12-26T22:58:34.014Z",
-        "duration_ms": 566,
+        "started_at": "2026-12-26T23:02:28.531Z",
+        "completed_at": "2026-12-26T23:02:29.380Z",
+        "duration_ms": 849,
         "error": null
       },
       {
@@ -440,9 +440,9 @@
         "exit_code": 0,
         "timed_out": false,
         "timeout_ms": 240000,
-        "started_at": "2026-12-26T22:58:34.049Z",
-        "completed_at": "2026-12-26T22:58:35.802Z",
-        "duration_ms": 1753,
+        "started_at": "2026-12-26T23:02:29.427Z",
+        "completed_at": "2026-12-26T23:02:32.026Z",
+        "duration_ms": 2599,
         "error": null
       },
       {
@@ -453,9 +453,9 @@
         "exit_code": 0,
         "timed_out": false,
         "timeout_ms": 240000,
-        "started_at": "2026-12-26T22:58:35.835Z",
-        "completed_at": "2026-12-26T22:58:36.112Z",
-        "duration_ms": 277,
+        "started_at": "2026-12-26T23:02:32.076Z",
+        "completed_at": "2026-12-26T23:02:32.485Z",
+        "duration_ms": 409,
         "error": null
       },
       {
@@ -466,9 +466,9 @@
         "exit_code": 0,
         "timed_out": false,
         "timeout_ms": 240000,
-        "started_at": "2026-12-26T22:58:36.145Z",
-        "completed_at": "2026-12-26T22:58:36.539Z",
-        "duration_ms": 394,
+        "started_at": "2026-12-26T23:02:32.548Z",
+        "completed_at": "2026-12-26T23:02:33.190Z",
+        "duration_ms": 642,
         "error": null
       },
       {
@@ -479,9 +479,9 @@
         "exit_code": 0,
         "timed_out": false,
         "timeout_ms": 240000,
-        "started_at": "2026-12-26T22:58:36.572Z",
-        "completed_at": "2026-12-26T22:58:38.216Z",
-        "duration_ms": 1644,
+        "started_at": "2026-12-26T23:02:33.237Z",
+        "completed_at": "2026-12-26T23:02:35.926Z",
+        "duration_ms": 2688,
         "error": null
       },
       {
@@ -492,9 +492,9 @@
         "exit_code": 0,
         "timed_out": false,
         "timeout_ms": 240000,
-        "started_at": "2026-12-26T22:58:38.250Z",
-        "completed_at": "2026-12-26T22:58:38.526Z",
-        "duration_ms": 276,
+        "started_at": "2026-12-26T23:02:35.971Z",
+        "completed_at": "2026-12-26T23:02:36.380Z",
+        "duration_ms": 408,
         "error": null
       },
       {
@@ -505,9 +505,9 @@
         "exit_code": 0,
         "timed_out": false,
         "timeout_ms": 240000,
-        "started_at": "2026-12-26T22:58:38.560Z",
-        "completed_at": "2026-12-26T22:58:38.598Z",
-        "duration_ms": 38,
+        "started_at": "2026-12-26T23:02:36.428Z",
+        "completed_at": "2026-12-26T23:02:36.480Z",
+        "duration_ms": 51,
         "error": null
       },
       {
@@ -518,9 +518,9 @@
         "exit_code": 0,
         "timed_out": false,
         "timeout_ms": 240000,
-        "started_at": "2026-12-26T22:58:38.631Z",
-        "completed_at": "2026-12-26T22:58:38.902Z",
-        "duration_ms": 271,
+        "started_at": "2026-12-26T23:02:36.530Z",
+        "completed_at": "2026-12-26T23:02:36.907Z",
+        "duration_ms": 377,
         "error": null
       },
       {
@@ -531,9 +531,9 @@
         "exit_code": 0,
         "timed_out": false,
         "timeout_ms": 240000,
-        "started_at": "2026-12-26T22:58:38.934Z",
-        "completed_at": "2026-12-26T22:58:39.200Z",
-        "duration_ms": 266,
+        "started_at": "2026-12-26T23:02:36.951Z",
+        "completed_at": "2026-12-26T23:02:37.336Z",
+        "duration_ms": 385,
         "error": null
       },
       {
@@ -544,9 +544,9 @@
         "exit_code": 0,
         "timed_out": false,
         "timeout_ms": 240000,
-        "started_at": "2026-12-26T22:58:39.232Z",
-        "completed_at": "2026-12-26T22:58:39.393Z",
-        "duration_ms": 161,
+        "started_at": "2026-12-26T23:02:37.385Z",
+        "completed_at": "2026-12-26T23:02:37.610Z",
+        "duration_ms": 225,
         "error": null
       },
       {
@@ -557,9 +557,9 @@
         "exit_code": 0,
         "timed_out": false,
         "timeout_ms": 240000,
-        "started_at": "2026-12-26T22:58:39.430Z",
-        "completed_at": "2026-12-26T22:58:39.992Z",
-        "duration_ms": 562,
+        "started_at": "2026-12-26T23:02:37.661Z",
+        "completed_at": "2026-12-26T23:02:38.469Z",
+        "duration_ms": 808,
         "error": null
       },
       {
@@ -570,21 +570,21 @@
         "exit_code": 0,
         "timed_out": false,
         "timeout_ms": 240000,
-        "started_at": "2026-12-26T22:58:40.028Z",
-        "completed_at": "2026-12-26T22:58:40.338Z",
-        "duration_ms": 310,
+        "started_at": "2026-12-26T23:02:38.516Z",
+        "completed_at": "2026-12-26T23:02:38.977Z",
+        "duration_ms": 461,
         "error": null
       }
     ]
   },
   "freshness": {
-    "matches_generated_at": "2026-12-26T22:58:28.543Z",
+    "matches_generated_at": "2026-12-26T23:02:21.621Z",
     "matches_age_hours": 0,
-    "health_generated_at": "2026-12-26T22:58:38.651Z",
+    "health_generated_at": "2026-12-26T23:02:36.554Z",
     "health_age_hours": 0,
-    "calendar_generated_at": "2026-12-26T22:58:26.871Z",
+    "calendar_generated_at": "2026-12-26T23:02:19.574Z",
     "calendar_age_hours": 0,
-    "archive_research_generated_at": "2026-12-26T22:58:32.055Z"
+    "archive_research_generated_at": "2026-12-26T23:02:26.632Z"
   },
   "missions": {
     "total": 14,
