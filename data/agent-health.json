@@ -1,16 +1,16 @@
 {
-  "generated_at": "2026-12-26T14:39:45.521Z",
+  "generated_at": "2026-12-26T14:47:22.255Z",
   "execution_mode": "deterministic_lightweight_audits_not_autonomous_llm",
   "summary": {
     "matches_reviewed": 4203,
     "source_observations_added": 4969,
     "source_observations_total": 12000,
-    "anomalies_detected": 2,
+    "anomalies_detected": 3,
     "missing_sports": [],
     "top_source": "ESPN",
     "top_source_share_percent": 41.8,
     "archive_total": 4408,
-    "archive_generated_at": "2026-12-26T14:37:01.790Z",
+    "archive_generated_at": "2026-12-26T14:44:49.791Z",
     "archive_verified_results": 3491
   },
   "agents": [
@@ -22,7 +22,7 @@
     {
       "id": "fixture-sanity-agent",
       "status": "completed",
-      "anomalies": 2
+      "anomalies": 3
     },
     {
       "id": "coverage-agent",
@@ -34,14 +34,14 @@
       "id": "archive-watch-agent",
       "status": "completed",
       "archive_total": 4408,
-      "generated_at": "2026-12-26T14:37:01.790Z"
+      "generated_at": "2026-12-26T14:44:49.791Z"
     },
     {
       "id": "archive-research-agent",
       "status": "completed",
       "verified_finished": 3491,
       "rejected_unconfirmed": 788,
-      "generated_at": "2026-12-26T14:39:25.369Z"
+      "generated_at": "2026-12-26T14:47:01.872Z"
     }
   ],
   "source_counts": {
@@ -125,14 +125,21 @@
       "match_id": "2558953",
       "type": "past_unconfirmed_status",
       "severity": "review",
-      "age_hours": 21.7,
+      "age_hours": 21.8,
       "note": "Le coup d'envoi est passé; le résultat reste non confirmé et la rencontre n'est pas présentée comme à venir."
     },
     {
       "match_id": "sportapi-basketball:29464",
       "type": "past_unconfirmed_status",
       "severity": "review",
-      "age_hours": 6.2,
+      "age_hours": 6.3,
+      "note": "Le coup d'envoi est passé; le résultat reste non confirmé et la rencontre n'est pas présentée comme à venir."
+    },
+    {
+      "match_id": "sportapi-football:19416174",
+      "type": "past_unconfirmed_status",
+      "severity": "review",
+      "age_hours": 6.1,
       "note": "Le coup d'envoi est passé; le résultat reste non confirmé et la rencontre n'est pas présentée comme à venir."
     }
   ]
