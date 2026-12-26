@@ -1,23 +1,23 @@
 {
-  "generated_at": "2026-12-26T15:09:24.795Z",
+  "generated_at": "2026-12-26T16:37:41.260Z",
   "execution_mode": "deterministic_lightweight_audits_not_autonomous_llm",
   "summary": {
-    "matches_reviewed": 4203,
-    "source_observations_added": 4969,
+    "matches_reviewed": 4232,
+    "source_observations_added": 4998,
     "source_observations_total": 12000,
     "anomalies_detected": 3,
     "missing_sports": [],
     "top_source": "ESPN",
-    "top_source_share_percent": 41.8,
-    "archive_total": 4408,
-    "archive_generated_at": "2026-12-26T15:06:06.684Z",
+    "top_source_share_percent": 42.2,
+    "archive_total": 4418,
+    "archive_generated_at": "2026-12-26T16:31:57.050Z",
     "archive_verified_results": 3491
   },
   "agents": [
     {
       "id": "source-provenance-agent",
       "status": "completed",
-      "items_added": 4969
+      "items_added": 4998
     },
     {
       "id": "fixture-sanity-agent",
@@ -33,15 +33,15 @@
     {
       "id": "archive-watch-agent",
       "status": "completed",
-      "archive_total": 4408,
-      "generated_at": "2026-12-26T15:06:06.684Z"
+      "archive_total": 4418,
+      "generated_at": "2026-12-26T16:31:57.050Z"
     },
     {
       "id": "archive-research-agent",
       "status": "completed",
       "verified_finished": 3491,
       "rejected_unconfirmed": 788,
-      "generated_at": "2026-12-26T15:08:57.300Z"
+      "generated_at": "2026-12-26T16:37:07.503Z"
     }
   ],
   "source_counts": {
@@ -50,15 +50,15 @@
     "Algerie-foot.com": 5,
     "SportAPI.ai": 871,
     "football-data.org": 64,
-    "ESPN": 1757,
+    "ESPN": 1787,
     "OpenLigaDB": 1571,
     "OpenFootball": 58,
     "Sporting Events": 391,
     "BALLDONTLIE": 57
   },
   "sport_counts": {
-    "football": 2852,
-    "basketball": 1351
+    "football": 2856,
+    "basketball": 1376
   },
   "competition_counts": {
     "Algerian Ligue 1": 5,
@@ -89,7 +89,7 @@
     "Portuguese Primeira Liga": 64,
     "AFC Champions League Elite": 1,
     "NBA G League": 26,
-    "NCAA Men's Basketball": 606,
+    "NCAA Men's Basketball": 631,
     "NCAA Division I Women's Basketball": 226,
     "Nigerian Premier League": 10,
     "EuroCup": 16,
@@ -103,7 +103,7 @@
     "Eredivisie 2026/2027": 139,
     "1. Fußball-Bundesliga 2026/2027": 170,
     "German Bundesliga": 57,
-    "Liga MX": 46,
+    "Liga MX": 50,
     "Turkish Süper Lig": 63,
     "1. Frauen Fußballbundesliga 2026/2027": 91,
     "3. Liga 2026/2027": 200,
@@ -125,21 +125,21 @@
       "match_id": "2558953",
       "type": "past_unconfirmed_status",
       "severity": "review",
-      "age_hours": 22.2,
+      "age_hours": 23.6,
       "note": "Le coup d'envoi est passé; le résultat reste non confirmé et la rencontre n'est pas présentée comme à venir."
     },
     {
       "match_id": "sportapi-basketball:29464",
       "type": "past_unconfirmed_status",
       "severity": "review",
-      "age_hours": 6.7,
+      "age_hours": 8.1,
       "note": "Le coup d'envoi est passé; le résultat reste non confirmé et la rencontre n'est pas présentée comme à venir."
     },
     {
       "match_id": "sportapi-football:19416174",
       "type": "past_unconfirmed_status",
       "severity": "review",
-      "age_hours": 6.5,
+      "age_hours": 8,
       "note": "Le coup d'envoi est passé; le résultat reste non confirmé et la rencontre n'est pas présentée comme à venir."
     }
   ]

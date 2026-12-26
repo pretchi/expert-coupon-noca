@@ -1,42 +1,17 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-26T15:09:27.349Z",
+  "generated_at": "2026-12-26T16:37:44.631Z",
   "window_hours": 72,
   "execution_mode": "deterministic_source_provenance_audit_no_page_content_claims",
   "limitations": "Contrôle des URL, identifiants externes, horodatages et domaines fournisseurs. Les références secondaires dont la filiation amont n’est pas établie sont exclues du décompte indépendant. Ce rapport ne prétend pas vérifier le contenu des pages, les compositions ou les blessures.",
   "summary": {
-    "priority_matches_checked": 200,
+    "priority_matches_checked": 201,
     "provenance_multi_source": 69,
     "single_source_review": 131,
-    "insufficient_provenance": 0,
-    "invalid_source_records": 46
+    "insufficient_provenance": 1,
+    "invalid_source_records": 54
   },
   "matches": [
-    {
-      "match_id": "sportapi-football:19429409",
-      "sport": "football",
-      "home": "Avellino",
-      "away": "Juve Stabia",
-      "kickoff_utc": "2026-12-26T16:15:00.000Z",
-      "status": "single_source_review",
-      "independent_source_count": 1,
-      "providers": [
-        "sportapi.ai"
-      ],
-      "valid_source_records": 1,
-      "invalid_source_records": 0,
-      "latest_verified_at": "2026-12-26T06:43:23.414Z",
-      "evidence": [
-        {
-          "source": "SportAPI.ai",
-          "provider": "sportapi.ai",
-          "source_url": "https://sportapi.ai/",
-          "external_id": "19429409",
-          "verified_at": "2026-12-26T06:43:23.414Z"
-        }
-      ],
-      "invalid_records": []
-    },
     {
       "match_id": "lfp-alg-2026-12-26-crb-oa",
       "sport": "football",
@@ -210,7 +185,7 @@
         "sportapi.ai"
       ],
       "valid_source_records": 2,
-      "invalid_source_records": 2,
+      "invalid_source_records": 3,
       "latest_verified_at": "2026-12-26T06:43:23.414Z",
       "evidence": [
         {
@@ -245,6 +220,16 @@
           "source_url": "https://api.balldontlie.io/v1/games",
           "external_id": "21718355",
           "verified_at": "2026-12-26T00:00:54.219Z",
+          "reasons": [
+            "upstream_independence_not_verified"
+          ]
+        },
+        {
+          "source": "Sporting Events",
+          "provider": "sporting-events.org",
+          "source_url": "https://sporting-events.org/data/nba/",
+          "external_id": "sporting-events:basketball:48:2026-12-26",
+          "verified_at": "2026-12-26T16:28:21.766Z",
           "reasons": [
             "upstream_independence_not_verified"
           ]
@@ -400,7 +385,7 @@
         "sportapi.ai"
       ],
       "valid_source_records": 2,
-      "invalid_source_records": 2,
+      "invalid_source_records": 3,
       "latest_verified_at": "2026-12-26T06:43:23.414Z",
       "evidence": [
         {
@@ -438,6 +423,16 @@
           "reasons": [
             "upstream_independence_not_verified"
           ]
+        },
+        {
+          "source": "Sporting Events",
+          "provider": "sporting-events.org",
+          "source_url": "https://sporting-events.org/data/nba/",
+          "external_id": "sporting-events:basketball:49:2026-12-26",
+          "verified_at": "2026-12-26T16:28:21.766Z",
+          "reasons": [
+            "upstream_independence_not_verified"
+          ]
         }
       ]
     },
@@ -454,7 +449,7 @@
         "sportapi.ai"
       ],
       "valid_source_records": 2,
-      "invalid_source_records": 2,
+      "invalid_source_records": 3,
       "latest_verified_at": "2026-12-26T06:43:23.414Z",
       "evidence": [
         {
@@ -492,6 +487,16 @@
           "reasons": [
             "upstream_independence_not_verified"
           ]
+        },
+        {
+          "source": "Sporting Events",
+          "provider": "sporting-events.org",
+          "source_url": "https://sporting-events.org/data/nba/",
+          "external_id": "sporting-events:basketball:50:2026-12-26",
+          "verified_at": "2026-12-26T16:28:21.766Z",
+          "reasons": [
+            "upstream_independence_not_verified"
+          ]
         }
       ]
     },
@@ -508,7 +513,7 @@
         "sportapi.ai"
       ],
       "valid_source_records": 2,
-      "invalid_source_records": 2,
+      "invalid_source_records": 3,
       "latest_verified_at": "2026-12-26T06:43:23.414Z",
       "evidence": [
         {
@@ -546,6 +551,16 @@
           "reasons": [
             "upstream_independence_not_verified"
           ]
+        },
+        {
+          "source": "Sporting Events",
+          "provider": "sporting-events.org",
+          "source_url": "https://sporting-events.org/data/nba/",
+          "external_id": "sporting-events:basketball:51:2026-12-26",
+          "verified_at": "2026-12-26T16:28:21.766Z",
+          "reasons": [
+            "upstream_independence_not_verified"
+          ]
         }
       ]
     },
@@ -562,7 +577,7 @@
         "sportapi.ai"
       ],
       "valid_source_records": 2,
-      "invalid_source_records": 2,
+      "invalid_source_records": 3,
       "latest_verified_at": "2026-12-26T06:43:23.414Z",
       "evidence": [
         {
@@ -600,6 +615,42 @@
           "reasons": [
             "upstream_independence_not_verified"
           ]
+        },
+        {
+          "source": "Sporting Events",
+          "provider": "sporting-events.org",
+          "source_url": "https://sporting-events.org/data/nba/",
+          "external_id": "sporting-events:basketball:52:2026-12-27",
+          "verified_at": "2026-12-26T16:28:21.766Z",
+          "reasons": [
+            "upstream_independence_not_verified"
+          ]
+        }
+      ]
+    },
+    {
+      "match_id": "espn-basketball-401910193",
+      "sport": "basketball",
+      "home": "Dallas Mavericks",
+      "away": "Phoenix Suns",
+      "kickoff_utc": "2026-12-27T01:00:00.000Z",
+      "status": "insufficient_provenance",
+      "independent_source_count": 0,
+      "providers": [],
+      "valid_source_records": 0,
+      "invalid_source_records": 1,
+      "latest_verified_at": null,
+      "evidence": [],
+      "invalid_records": [
+        {
+          "source": "Sporting Events",
+          "provider": "sporting-events.org",
+          "source_url": "https://sporting-events.org/data/nba/",
+          "external_id": "sporting-events:basketball:54:2026-12-27",
+          "verified_at": "2026-12-26T16:28:21.766Z",
+          "reasons": [
+            "upstream_independence_not_verified"
+          ]
         }
       ]
     },
@@ -616,7 +667,7 @@
         "sportapi.ai"
       ],
       "valid_source_records": 2,
-      "invalid_source_records": 2,
+      "invalid_source_records": 3,
       "latest_verified_at": "2026-12-26T06:43:23.414Z",
       "evidence": [
         {
@@ -651,6 +702,16 @@
           "source_url": "https://api.balldontlie.io/v1/games",
           "external_id": "21718361",
           "verified_at": "2026-12-26T00:00:54.219Z",
+          "reasons": [
+            "upstream_independence_not_verified"
+          ]
+        },
+        {
+          "source": "Sporting Events",
+          "provider": "sporting-events.org",
+          "source_url": "https://sporting-events.org/data/nba/",
+          "external_id": "sporting-events:basketball:53:2026-12-27",
+          "verified_at": "2026-12-26T16:28:21.766Z",
           "reasons": [
             "upstream_independence_not_verified"
           ]
@@ -695,7 +756,7 @@
         "sportapi.ai"
       ],
       "valid_source_records": 2,
-      "invalid_source_records": 2,
+      "invalid_source_records": 3,
       "latest_verified_at": "2026-12-26T06:43:23.414Z",
       "evidence": [
         {
@@ -730,6 +791,16 @@
           "source_url": "https://api.balldontlie.io/v1/games",
           "external_id": "21718363",
           "verified_at": "2026-12-26T00:00:54.219Z",
+          "reasons": [
+            "upstream_independence_not_verified"
+          ]
+        },
+        {
+          "source": "Sporting Events",
+          "provider": "sporting-events.org",
+          "source_url": "https://sporting-events.org/data/nba/",
+          "external_id": "sporting-events:basketball:55:2026-12-27",
+          "verified_at": "2026-12-26T16:28:21.766Z",
           "reasons": [
             "upstream_independence_not_verified"
           ]
@@ -1258,14 +1329,14 @@
       ],
       "valid_source_records": 2,
       "invalid_source_records": 0,
-      "latest_verified_at": "2026-12-26T07:49:12.530Z",
+      "latest_verified_at": "2026-12-26T16:28:48.381Z",
       "evidence": [
         {
           "source": "ESPN",
           "provider": "espn.com",
           "source_url": "https://www.espn.com/soccer/scoreboard/_/league/por.1",
           "external_id": "espn-401885351",
-          "verified_at": "2026-12-26T07:49:12.530Z"
+          "verified_at": "2026-12-26T16:28:48.381Z"
         },
         {
           "source": "SportAPI.ai",
@@ -1557,14 +1628,14 @@
       ],
       "valid_source_records": 2,
       "invalid_source_records": 0,
-      "latest_verified_at": "2026-12-26T15:03:40.741Z",
+      "latest_verified_at": "2026-12-26T16:28:57.732Z",
       "evidence": [
         {
           "source": "ESPN",
           "provider": "espn.com",
           "source_url": "https://www.espn.com/basketball/scoreboard/_/league/mens-college-basketball",
           "external_id": "espn-basketball-401925784",
-          "verified_at": "2026-12-26T15:03:40.741Z"
+          "verified_at": "2026-12-26T16:28:57.732Z"
         },
         {
           "source": "SportAPI.ai",
@@ -1665,14 +1736,14 @@
       ],
       "valid_source_records": 2,
       "invalid_source_records": 0,
-      "latest_verified_at": "2026-12-26T15:03:40.741Z",
+      "latest_verified_at": "2026-12-26T16:28:57.732Z",
       "evidence": [
         {
           "source": "ESPN",
           "provider": "espn.com",
           "source_url": "https://www.espn.com/basketball/scoreboard/_/league/mens-college-basketball",
           "external_id": "espn-basketball-401911260",
-          "verified_at": "2026-12-26T15:03:40.741Z"
+          "verified_at": "2026-12-26T16:28:57.732Z"
         },
         {
           "source": "SportAPI.ai",
@@ -1752,14 +1823,14 @@
       ],
       "valid_source_records": 2,
       "invalid_source_records": 0,
-      "latest_verified_at": "2026-12-26T15:03:40.741Z",
+      "latest_verified_at": "2026-12-26T16:28:57.732Z",
       "evidence": [
         {
           "source": "ESPN",
           "provider": "espn.com",
           "source_url": "https://www.espn.com/basketball/scoreboard/_/league/mens-college-basketball",
           "external_id": "espn-basketball-401928799",
-          "verified_at": "2026-12-26T15:03:40.741Z"
+          "verified_at": "2026-12-26T16:28:57.732Z"
         },
         {
           "source": "SportAPI.ai",
@@ -1810,14 +1881,14 @@
       ],
       "valid_source_records": 2,
       "invalid_source_records": 0,
-      "latest_verified_at": "2026-12-26T15:03:40.741Z",
+      "latest_verified_at": "2026-12-26T16:28:57.732Z",
       "evidence": [
         {
           "source": "ESPN",
           "provider": "espn.com",
           "source_url": "https://www.espn.com/basketball/scoreboard/_/league/mens-college-basketball",
           "external_id": "espn-basketball-401920083",
-          "verified_at": "2026-12-26T15:03:40.741Z"
+          "verified_at": "2026-12-26T16:28:57.732Z"
         },
         {
           "source": "SportAPI.ai",
@@ -6059,6 +6130,31 @@
           "source_url": "https://www.thesportsdb.com/",
           "external_id": "2654302",
           "verified_at": "2026-12-26T14:34:01.783Z"
+        }
+      ],
+      "invalid_records": []
+    },
+    {
+      "match_id": "sportapi-basketball:30947",
+      "sport": "basketball",
+      "home": "Turk Telekom Ankara",
+      "away": "London Lions",
+      "kickoff_utc": "2026-12-29T16:30:00.000Z",
+      "status": "single_source_review",
+      "independent_source_count": 1,
+      "providers": [
+        "sportapi.ai"
+      ],
+      "valid_source_records": 1,
+      "invalid_source_records": 0,
+      "latest_verified_at": "2026-12-26T06:43:23.414Z",
+      "evidence": [
+        {
+          "source": "SportAPI.ai",
+          "provider": "sportapi.ai",
+          "source_url": "https://sportapi.ai/",
+          "external_id": "30947",
+          "verified_at": "2026-12-26T06:43:23.414Z"
         }
       ],
       "invalid_records": []
