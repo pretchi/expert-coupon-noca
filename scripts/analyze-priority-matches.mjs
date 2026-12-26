@@ -145,6 +145,7 @@ for (const match of selected) {
   }
 }
 const cache = new Map();
+const teamRetrievedAt = new Map();
 const retrievedAt = new Date().toISOString();
 // Réutiliser les calendriers ESPN déjà collectés pendant 6 h : une nouvelle
 // coordination ne doit pas retélécharger les mêmes résultats pour chaque équipe.
@@ -156,11 +157,12 @@ const isRecentCollection = value => {
 };
 for (const match of matches) {
   if (match.sport !== "football" || match.analysis_evidence?.provider !== "ESPN" ||
-      !isRecentCollection(match.analysis_evidence?.retrieved_at)) continue;
+      !isRecentCollection(match.analysis_evidence?.source_retrieved_at || match.analysis_evidence?.retrieved_at)) continue;
   for (const side of ["home", "away"]) {
     const section = (match.recent_results || []).find(row => row.team === match[side] && row.team_id);
     if (section && Array.isArray(section.results) && !cache.has(String(section.team_id))) {
       cache.set(String(section.team_id), section.results);
+      teamRetrievedAt.set(String(section.team_id), match.analysis_evidence.source_retrieved_at || match.analysis_evidence.retrieved_at);
     }
   }
 }
@@ -216,6 +218,7 @@ for (let offset = 0; offset < teamsNeedingRefresh.length; offset += 8) {
       if (!response.ok) throw new Error(`HTTP ${response.status}`);
       const payload = await response.json();
       cache.set(teamId, parseTeamResults(payload, teamId, scheduleUrl));
+      teamRetrievedAt.set(String(teamId), retrievedAt);
     } catch (error) {
       errors.push({ team_id: teamId, team: teamName, message: String(error) });
       cache.set(teamId, []);
@@ -457,6 +460,9 @@ for (const match of matches) {
     source: "ESPN team schedules",
     note: "Confrontations vérifiées par identifiant d'événement commun aux deux calendriers. Contexte descriptif uniquement : non utilisé pour calculer les probabilités."
   };
+  const sourceTimes = [homeId && teamRetrievedAt.get(String(homeId)), awayId && teamRetrievedAt.get(String(awayId))]
+    .filter(Boolean).map(Date.parse).filter(Number.isFinite);
+  const sourceRetrievedAt = sourceTimes.length ? new Date(Math.min(...sourceTimes)).toISOString() : retrievedAt;
   match.statistics = {
     scope: "10 derniers matchs terminés disponibles par équipe, toutes compétitions ESPN",
     home: summarize(homeResults),
@@ -467,11 +473,13 @@ for (const match of matches) {
       ? `${scheduleBase}/${teamSlugById.get(String(homeId))}/teams/${homeId}/schedule`
       : (awayId && teamSlugById.get(String(awayId)))
         ? `${scheduleBase}/${teamSlugById.get(String(awayId))}/teams/${awayId}/schedule` : null,
-    verified_at: retrievedAt
+    verified_at: sourceRetrievedAt
   };
   match.analysis_evidence = {
     provider: "ESPN",
-    retrieved_at: retrievedAt,
+    retrieved_at: sourceRetrievedAt,
+    source_retrieved_at: sourceRetrievedAt,
+    processed_at: retrievedAt,
     home_schedule_url: homeId && teamSlugById.get(String(homeId))
       ? `${scheduleBase}/${teamSlugById.get(String(homeId))}/teams/${homeId}/schedule` : null,
     away_schedule_url: awayId && teamSlugById.get(String(awayId))
@@ -525,18 +533,22 @@ for (const match of basketballSelected) {
   }
 }
 const basketballCache = new Map();
+const basketballTeamRetrievedAt = new Map();
 // Même cache pour les calendriers basket : les résultats déjà vérifiés restent
 // réutilisables tant que leur collecte ESPN est récente.
 for (const match of matches) {
   const analysis = match.basketball_analysis;
   const slug = basketballLeagueSlugs.get(match.competition);
-  if (match.sport !== "basketball" || !slug || !isRecentCollection(analysis?.generated_at)) continue;
+  if (match.sport !== "basketball" || !slug || !isRecentCollection(analysis?.evidence?.source_retrieved_at || analysis?.generated_at)) continue;
   for (const side of ["home", "away"]) {
     const teamId = match[side + "_team_id"];
     const rows = analysis?.[side]?.recent_results;
     if (teamId && Array.isArray(rows)) {
       const key = slug + "|" + String(teamId);
-      if (!basketballCache.has(key)) basketballCache.set(key, rows);
+      if (!basketballCache.has(key)) {
+        basketballCache.set(key, rows);
+        basketballTeamRetrievedAt.set(key, analysis.evidence?.source_retrieved_at || analysis.generated_at);
+      }
     }
   }
 }
@@ -592,6 +604,7 @@ for (let offset = 0; offset < basketballTeamsNeedingRefresh.length; offset += 8)
       if (!response.ok) throw new Error(`HTTP ${response.status}`);
       const payload = await response.json();
       basketballCache.set(key, parseBasketballSchedule(payload, team.team_id, team.team, team.slug));
+      basketballTeamRetrievedAt.set(key, retrievedAt);
     } catch (error) {
       basketballErrors.push({ team: team.team, team_id: team.team_id, league: team.slug, message: String(error) });
       basketballCache.set(key, []);
@@ -739,6 +752,10 @@ for (const match of basketballSelected) {
     .map(item => Date.parse(item.date || ""))
     .filter(Number.isFinite)
     .sort((a, b) => b - a)[0];
+  const basketballSourceTimes = [homeKey && basketballTeamRetrievedAt.get(homeKey), awayKey && basketballTeamRetrievedAt.get(awayKey)]
+    .filter(Boolean).map(Date.parse).filter(Number.isFinite);
+  const basketballSourceRetrievedAt = basketballSourceTimes.length
+    ? new Date(Math.min(...basketballSourceTimes)).toISOString() : retrievedAt;
   match.basketball_analysis = {
     status: enough ? "available" : "insufficient_data",
     model: "Expert Coupon Basket v1",
@@ -757,7 +774,8 @@ for (const match of basketballSelected) {
       source_urls: basketballSourceUrls,
       source_count: basketballSourceUrls.length,
       source_domain_count: new Set(basketballSourceUrls.map(url => new URL(url).hostname)).size,
-      latest_result_date: basketballLatestResult ? new Date(basketballLatestResult).toISOString() : null
+      latest_result_date: basketballLatestResult ? new Date(basketballLatestResult).toISOString() : null,
+      source_retrieved_at: basketballSourceRetrievedAt
     },
     independence: {
       bookmaker_data_used: false,
@@ -775,7 +793,8 @@ for (const match of basketballSelected) {
   match.analysis_evidence = {
     ...(match.analysis_evidence || {}),
     basketball_provider: "ESPN",
-    basketball_retrieved_at: retrievedAt,
+    basketball_retrieved_at: basketballSourceRetrievedAt,
+    basketball_processed_at: retrievedAt,
     basketball_home_schedule_url: homeKey ? `${basketballBase}/${slug}/teams/${match.home_team_id}/schedule` : null,
     basketball_away_schedule_url: awayKey ? `${basketballBase}/${slug}/teams/${match.away_team_id}/schedule` : null
   };
