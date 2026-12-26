@@ -11,7 +11,6 @@ const history = knowledge.sport_history?.basketball || { teams: {}, results: {} 
 const teams = history.teams || {};
 const now = new Date();
 const nowMs = now.getTime();
-const horizonMs = nowMs + 72 * 60 * 60 * 1000;
 const maxHistoryMs = 180 * 24 * 60 * 60 * 1000;
 const generatedAt = now.toISOString();
 const normalize = value => String(value || "").normalize("NFKD").toLowerCase()
@@ -86,9 +85,30 @@ function summarize(rows) {
 const matches = Array.isArray(matchesData.matches) ? matchesData.matches : [];
 const fixtures = matches.filter(match => match.sport === "basketball" &&
   String(match.status || "").toLowerCase() === "upcoming" &&
-  Number.isFinite(Date.parse(match.date)) &&
-  Date.parse(match.date) > nowMs && Date.parse(match.date) <= horizonMs)
+  Number.isFinite(Date.parse(match.date)) && Date.parse(match.date) > nowMs)
   .sort((a, b) => Date.parse(a.date) - Date.parse(b.date));
+const detailResultsFor = (match, team) => {
+  const section = (match.historical_team_results || []).find(item => normalize(item.team) === normalize(team));
+  return (section?.results || []).map(row => ({
+    ...row, sport: "basketball", team,
+    points_for: row.points_for ?? row.goals_for ?? row.score_for,
+    points_against: row.points_against ?? row.goals_against ?? row.score_against,
+    side: row.side || row.venue || null,
+    competition: row.competition || match.competition || null
+  })).filter(row => normalize(row.competition) === normalize(match.competition));
+};
+const mergeRecent = (profileRows, detailRows, competition, kickoff) => {
+  const unique = new Map();
+  const valid = [
+    ...(profileRows || []).filter(row => validResult(row, kickoff) && isBasketballResultFromCompetition(row, competition)),
+    ...(detailRows || []).filter(row => validResult(row, kickoff))
+  ];
+  for (const row of valid) {
+    const key = [row.event_id || row.id || "", row.date, normalize(row.opponent)].join("|");
+    if (!unique.has(key)) unique.set(key, row);
+  }
+  return [...unique.values()].sort((a, b) => Date.parse(b.date) - Date.parse(a.date)).slice(0, 10);
+};
 const predictions = [];
 for (const match of fixtures) {
   const kickoff = Date.parse(match.date);
@@ -96,10 +116,8 @@ for (const match of fixtures) {
     : match.competition === "NCAA Men's Basketball" ? "mens-college-basketball" : null;
   const homeProfile = leagueSlug ? teams[`${leagueSlug}|${normalize(match.home)}`] : null;
   const awayProfile = leagueSlug ? teams[`${leagueSlug}|${normalize(match.away)}`] : null;
-  const homeRows = (homeProfile?.last_results || []).filter(row => validResult(row, kickoff) && isBasketballResultFromCompetition(row, match.competition))
-    .sort((a, b) => Date.parse(b.date) - Date.parse(a.date)).slice(0, 10);
-  const awayRows = (awayProfile?.last_results || []).filter(row => validResult(row, kickoff) && isBasketballResultFromCompetition(row, match.competition))
-    .sort((a, b) => Date.parse(b.date) - Date.parse(a.date)).slice(0, 10);
+  const homeRows = mergeRecent(homeProfile?.last_results, detailResultsFor(match, match.home), match.competition, kickoff);
+  const awayRows = mergeRecent(awayProfile?.last_results, detailResultsFor(match, match.away), match.competition, kickoff);
   const home = summarize(homeRows);
   const away = summarize(awayRows);
   const homeVenue = home.venue_split.home;
@@ -129,6 +147,7 @@ for (const match of fixtures) {
     status = "available";
   }
   const usedRows = [...homeRows, ...awayRows];
+  const detailHistoryRows = usedRows.filter(row => row.sport === "basketball" && !isBasketballResultFromCompetition(row, match.competition));
   const sourceUrls = [...new Set(usedRows.map(row => row.source_url).filter(validUrl))];
   const dates = usedRows.map(row => Date.parse(row.date)).filter(Number.isFinite);
   predictions.push({
@@ -145,12 +164,13 @@ for (const match of fixtures) {
     home, away, projection, confidence,
     evidence: {
       home_recent_matches: homeRows.length, away_recent_matches: awayRows.length,
-      home_confirmed_archive_sample: 0, away_confirmed_archive_sample: 0,
-      archive_used: false, source_urls: sourceUrls,
+      home_confirmed_archive_sample: detailResultsFor(match, match.home).filter(row => validResult(row, kickoff)).length,
+      away_confirmed_archive_sample: detailResultsFor(match, match.away).filter(row => validResult(row, kickoff)).length,
+      archive_used: detailHistoryRows.length > 0, source_urls: sourceUrls,
       source_count: sourceUrls.length,
       source_domain_count: new Set(sourceUrls.map(url => new URL(url).hostname)).size,
       latest_result_date: dates.length ? new Date(Math.max(...dates)).toISOString() : null,
-      data_source: "Historique interne des résultats récents ESPN",
+      data_source: detailHistoryRows.length ? "Historiques vérifiés des fiches et résultats ESPN" : "Historique interne des résultats ESPN",
       historical_window_days: 180
     },
     independence: {
@@ -178,6 +198,7 @@ const output = {
     fixtures_considered: fixtures.length,
     simulated: available.length,
     insufficient_history: predictions.length - available.length,
+    fixtures_with_detail_history: predictions.filter(item => item.evidence.archive_used).length,
     teams_profiled: Object.keys(teams).length,
     verified_historical_results: Object.keys(history.results || {}).length,
     source_domains: new Set(available.flatMap(item => item.evidence.source_urls).map(url => new URL(url).hostname)).size
