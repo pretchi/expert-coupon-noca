@@ -157,6 +157,9 @@ jobs:
         run: node scripts/run-agent-step.mjs "system-status" "Build the general system status report" "scripts/system-status.mjs"
       - name: Build compact agent knowledge for local Ollama
         run: node scripts/run-agent-step.mjs "ollama-agent-memory" "Prepare verified agent context for local Ollama analysis" "scripts/build-ollama-agent-memory.mjs"
+      - name: Validate published Ollama context
+        run: |
+          node --input-type=module -e "import fs from 'node:fs'; const p='data/ollama-agent-memory.json'; if(!fs.existsSync(p)) throw Error('Ollama agent memory was not generated'); const m=JSON.parse(fs.readFileSync(p,'utf8')); const size=fs.statSync(p).size; if(m.schema_version!==1||!Array.isArray(m.matches)||!m.agent_summary||!m.verified_learning||m.matches.length>108||size>131072) throw Error('Ollama agent memory failed schema/size validation'); console.log('Ollama context validated:',m.matches.length,'match reports;',size,'bytes; learning evidence:',m.verified_learning.settled_verified_predictions);"
       - name: Validate generated communication board, brain orders and system status
         run: |
           node -e "const b=require('./data/agent-board.json'); const o=require('./data/brain-orders.json'); const s=require('./data/system-status.json'); if(!Array.isArray(b.messages)||!Array.isArray(b.agents)||!b.coordinator||!Array.isArray(o.orders)||!b.brain_director||s.schema_version!==1||!Array.isArray(s.issues)) process.exit(1); console.log(b.agents.length,'agents,',b.messages.length,'messages,',o.orders.length,'brain orders,',s.issues.length,'system issues')"
