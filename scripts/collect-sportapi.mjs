@@ -165,8 +165,6 @@ try {
           date: kickoff.toISOString(),
           competition: String(item.league?.name || "Basketball"),
           status: matchStatus, venue: item.venue || null,
-          ...(item.home?.logo_url ? { home_badge_url: item.home.logo_url } : {}),
-          ...(item.away?.logo_url ? { away_badge_url: item.away.logo_url } : {}),
           source: "SportAPI.ai", source_url: "https://sportapi.ai/",
           sources: ["SportAPI.ai"],
           source_records: [{ source: "SportAPI.ai", source_url: "https://sportapi.ai/",
@@ -242,7 +240,7 @@ const logoDir = "data/team-logos";
 await fs.mkdir(logoDir, { recursive: true });
 const logoBase = "https://pretchi.github.io/expert-coupon-noca/data/team-logos/";
 const logoTasks = new Map();
-for (const item of incoming) {
+const addLogoTasks = item => {
   for (const side of ["home", "away"]) {
     const teamId = item[side + "_team_id"];
     if (!teamId) continue;
@@ -250,11 +248,20 @@ for (const item of incoming) {
     const key = sport + ":" + teamId;
     if (!logoCache.teams[key]) logoTasks.set(key, { sport, teamId, name: item[side] });
   }
+};
+for (const item of incoming) addLogoTasks(item);
+for (const item of matches) {
+  if (item.source === "SportAPI.ai" || (item.sources || []).includes("SportAPI.ai") ||
+      (item.source_records || []).some(record => record.source === "SportAPI.ai")) addLogoTasks(item);
 }
+const dailyRemaining = Number(status.quota?.daily_remaining);
+const monthlyRemaining = Number(status.quota?.monthly_remaining);
+const logoBudget = Number.isFinite(dailyRemaining) && Number.isFinite(monthlyRemaining)
+  ? Math.max(0, Math.min(80, dailyRemaining - 20, monthlyRemaining - 50)) : 0;
 let logosDownloaded = 0, logoRequests = 0;
 const logoErrors = [];
 for (const [key, team] of logoTasks) {
-  if (logoRequests >= 80) break;
+  if (logoRequests >= logoBudget) break;
   try {
     status.requests_made++;
     logoRequests++;
@@ -277,7 +284,22 @@ for (const [key, team] of logoTasks) {
       observed_at: new Date().toISOString()
     };
     await write(statusPath, status);
-    if (!response.ok) { const error = new Error("Logo HTTP " + response.status); error.status = response.status; throw error; }
+    if (!response.ok) {
+      const error = new Error("Logo HTTP " + response.status);
+      error.status = response.status;
+      if (response.status === 429) {
+        const retry = Number(response.headers.get("retry-after"));
+        const dailyReset = status.quota.daily_reset_at;
+        const monthlyReset = status.quota.monthly_reset_at;
+        const monthlyExhausted = status.quota.monthly_remaining === 0;
+        const resetAt = monthlyExhausted && monthlyReset ? monthlyReset * 1000
+          : retry ? Date.now() + retry * 1000
+          : dailyReset ? dailyReset * 1000
+          : Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate() + 1);
+        error.autoReactivateAt = new Date(resetAt + 5000).toISOString();
+      }
+      throw error;
+    }
     const contentType = String(response.headers.get("content-type") || "").toLowerCase();
     const extension = contentType.includes("svg") ? "svg" : contentType.includes("webp") ? "webp" : contentType.includes("jpeg") ? "jpg" : "png";
     const bytes = Buffer.from(await response.arrayBuffer());
@@ -290,7 +312,21 @@ for (const [key, team] of logoTasks) {
   } catch (error) {
     logoErrors.push({ team: key, error: String(error).slice(0, 180) });
     console.warn("SportAPI.ai team logo skipped:", key, String(error));
-    if (error.status === 429) break;
+    if (error.status === 429) {
+      status.state = "quota_wait";
+      status.block_reason = "logo_quota_or_rate_limit";
+      status.auto_reactivate_at = error.autoReactivateAt ||
+        new Date(Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate() + 1) + 5000).toISOString();
+      await write(statusPath, status);
+      break;
+    }
+    if ([401, 403].includes(error.status)) {
+      status.state = "blocked_until_manual_review";
+      status.blocked_until_manual_review = true;
+      status.block_reason = "logo_authentication_or_access_error";
+      await write(statusPath, status);
+      break;
+    }
   }
 }
 for (const item of incoming) {
@@ -313,6 +349,7 @@ for (const match of matches) {
 }
 logoCache.generated_at = new Date().toISOString();
 logoCache.teams_count = Object.keys(logoCache.teams).length;
+const logoPending = [...logoTasks.keys()].filter(key => !logoCache.teams[key]).length;
 await write(logoCachePath, logoCache);
 
 matches.sort((a, b) => Date.parse(a.date || 0) - Date.parse(b.date || 0));
@@ -335,12 +372,16 @@ if (registry && Array.isArray(registry.sources)) {
   }
   await write(registryPath, registry);
 }
-status = { ...status, state: "completed", football_fixtures_received: footballRows,
+status = { ...status,
+  state: status.blocked_until_manual_review ? "blocked_until_manual_review"
+    : status.auto_reactivate_at ? "quota_wait" : "completed",
+  football_fixtures_received: footballRows,
   basketball_games_received: basketballRows, accepted: incoming.length, fixtures_added: added,
   existing_fixtures_enriched: enriched, requests_made: status.requests_made,
   daily_request_budget_max: 94, logo_requests_made: logoRequests,
   team_logos_downloaded: logosDownloaded, team_logos_cached: Object.keys(logoCache.teams).length,
-  logo_errors: logoErrors, team_logo_collection_completed: true, monthly_free_tier_limit: 7000,
+  team_logos_pending: logoPending, logo_errors: logoErrors,
+  team_logo_collection_completed: logoPending === 0, monthly_free_tier_limit: 7000,
   free_tier: true, no_odds_requested: true, completed_at: new Date().toISOString(), errors };
 await write(statusPath, status);
 console.log("SportAPI.ai:", JSON.stringify(data.sportapi_summary));
