@@ -13,11 +13,12 @@ test("keeps only selected match reports and strips non-evidence fields", () => {
       { match_id: "m2", sport: "football", home: "C", away: "D", deep_review_selected: false }
     ]
   };
-  const memory = buildOllamaAgentMemory(reports, { evidence: { settled_verified_predictions: 0 } }, "fixed");
+  const memory = buildOllamaAgentMemory(reports, { evidence: { settled_verified_predictions: 0 } }, "fixed", {fixtures:{m1:{sport:"football",home:{sample_size:5,metrics:{totalShots:{average:12,sample_size:5}}}}}});
   assert.equal(memory.matches.length, 1);
   assert.equal(memory.matches[0].match_id, "m1");
   assert.equal(memory.matches[0].home, "A");
   assert.equal(memory.matches[0].away, "B");
+  assert.equal(memory.matches[0].statistics.home.metrics.totalShots.average, 12);
   assert.equal(memory.matches[0].kickoff_utc, "2026-12-26T12:30:00Z");
   assert.equal(memory.matches[0].available_evidence.recent_results, true);
   assert.equal("raw_private_field" in memory.matches[0], false);
