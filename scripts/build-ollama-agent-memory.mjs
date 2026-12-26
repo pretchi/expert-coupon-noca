@@ -37,7 +37,7 @@ export function buildOllamaAgentMemory(reports, learning, generatedAt = new Date
   const priorityById = new Map((Array.isArray(reports?.priority_queue) ? reports.priority_queue : [])
     .filter(item => item?.match_id != null)
     .map(item => [String(item.match_id), item]));
-  const selected = all.filter(row => row?.deep_review_selected === true).slice(0, 108);
+  const selected = all.filter(row => row?.deep_review_selected === true).slice(0, 90);
   const matches = selected.map(row => {
     const priority = priorityById.get(String(row.match_id || "")) || {};
     return ({
