@@ -241,7 +241,9 @@ for (const item of [...gameQueue.values()].slice(0, MAX_STATS_REQUESTS)) {
     for (const side of ["home", "away"]) {
       const stats = data[side] || {};
       const teamId = String(stats.team_id || item.game?.[side]?.id || "");
-      const name = item.game?.[side]?.name || item.game?.[side + "_team"] || null;
+      const knownTeam = [...teamMap.values()].find(team => team.sport === item.sport && team.id === teamId);
+      const rawName = item.game?.[side]?.name || item.game?.[side + "_team"] || null;
+      const name = typeof rawName === "string" ? rawName : rawName?.name || rawName?.displayName || knownTeam?.name || null;
       event.teams.push({ side, team_id: teamId, name, statistics: toStats(stats) });
     }
     if (!event.teams.some(team => team.statistics.length)) event.status = "no_statistics";
@@ -268,20 +270,25 @@ for (const match of fixtures) {
       String(match.source || "").toLowerCase() === "sportapi.ai";
     const teamId = String(match["sportapi_" + side + "_team_id"] ||
       (isSportApiFixture ? (match.source_team_ids?.[side] || match[side + "_team_id"]) : "") || "");
-    const teamHistory = teamGames.get(match.sport + "|" + teamId);
-    if (!teamHistory) continue;
+    const matchingHistories = [...teamGames.values()].filter(history =>
+      history.team.sport === match.sport &&
+      ((teamId && history.team.id === teamId) || normalize(history.team.name) === normalize(match[side])));
     const rows = [];
-    for (const game of teamHistory.games) {
-      const id = String(game.id || game.game_id || "");
-      const event = cache.events[match.sport + "|" + id];
-      if (!event || event.status !== "available") continue;
-      const team = findTeam(event, teamId, match[side]);
-      if (!team?.statistics?.length) continue;
-      rows.push({ team: { name: match[side] }, team_name: match[side],
-        statistics: team.statistics, event_id: event.event_id, date: event.date,
-        source: "SportAPI.ai", source_url: event.source_url });
+    for (const teamHistory of matchingHistories) {
+      for (const game of teamHistory.games) {
+        const id = String(game.id || game.game_id || "");
+        const event = cache.events[match.sport + "|" + id];
+        if (!event || event.status !== "available") continue;
+        const team = findTeam(event, teamHistory.team.id, match[side]) ||
+          findTeam(event, "", teamHistory.team.name);
+        if (!team?.statistics?.length) continue;
+        rows.push({ team: { name: match[side] }, team_name: match[side],
+          statistics: team.statistics, event_id: event.event_id, date: event.date,
+          source: "SportAPI.ai", source_url: event.source_url });
+      }
     }
-    histories.push(...rows);
+    const uniqueRows = [...new Map(rows.map(row => [String(row.event_id), row])).values()];
+    histories.push(...uniqueRows);
   }
   if (histories.length) {
     match.sportapi_recent_statistics = histories;
