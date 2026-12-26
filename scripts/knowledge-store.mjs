@@ -2,7 +2,7 @@ import fs from "node:fs/promises";
 import path from "node:path";
 
 const DEFAULT_SHARD_COUNT = 32;
-const SHARD_PATTERN = /^fixtures-\\d{2}\\.json$/;
+const SHARD_PATTERN = /^fixtures-\d{2}\.json$/;
 
 function hashKey(value) {
   let hash = 2166136261;
@@ -67,7 +67,7 @@ export async function writeKnowledgeDatabase(database, {
     const name = "fixtures-" + String(index).padStart(2, "0") + ".json";
     const target = path.join(shardDir, name);
     const temporary = target + ".tmp";
-    await fs.writeFile(temporary, JSON.stringify(buckets[index]) + "\\n");
+    await fs.writeFile(temporary, JSON.stringify(buckets[index]) + "\n");
     await fs.rename(temporary, target);
     written.push(name);
   }
@@ -90,7 +90,7 @@ export async function writeKnowledgeDatabase(database, {
     shards: written
   };
   await fs.mkdir(dataDir, { recursive: true });
-  await fs.writeFile(path.join(dataDir, "match-knowledge.json"), JSON.stringify(output, null, 2) + "\\n");
+  await fs.writeFile(path.join(dataDir, "match-knowledge.json"), JSON.stringify(output, null, 2) + "\n");
 
   const bytes = await Promise.all(written.map(async name =>
     (await fs.stat(path.join(shardDir, name))).size
