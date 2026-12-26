@@ -1,31 +1,31 @@
 {
   "schema_version": 1,
   "provider": "ESPN public event summaries",
-  "generated_at": "2026-12-26T14:39:10.917Z",
-  "updated_at": "2026-12-26T14:39:10.917Z",
+  "generated_at": "2026-12-26T14:43:26.981Z",
+  "updated_at": "2026-12-26T14:43:26.981Z",
   "blocked": false,
-  "total_events": 1384,
+  "total_events": 1420,
   "by_sport": {
     "basketball": {
-      "events": 857,
-      "players": 17720,
-      "team_stat_rows": 44060,
-      "events_with_player_stats": 813,
-      "events_with_team_stats": 813
+      "events": 879,
+      "players": 18212,
+      "team_stat_rows": 45254,
+      "events_with_player_stats": 835,
+      "events_with_team_stats": 835
     },
     "football": {
-      "events": 527,
-      "players": 4037,
-      "team_stat_rows": 29260,
-      "events_with_player_stats": 513,
-      "events_with_team_stats": 527
+      "events": 541,
+      "players": 4139,
+      "team_stat_rows": 30090,
+      "events_with_player_stats": 526,
+      "events_with_team_stats": 541
     }
   },
   "totals": {
-    "players": 21757,
-    "team_stat_rows": 73320,
-    "events_with_player_stats": 1326,
-    "events_with_team_stats": 1340
+    "players": 22351,
+    "team_stat_rows": 75344,
+    "events_with_player_stats": 1361,
+    "events_with_team_stats": 1376
   },
   "last_run": {
     "requests": 36,
@@ -34,40 +34,40 @@
     "not_found": 0,
     "errors": [],
     "candidate_counts_by_sport": {
-      "football": 32,
-      "basketball": 1404
+      "football": 14,
+      "basketball": 1386
     },
     "requested_by_sport": {
-      "football": 18,
-      "basketball": 18
+      "football": 14,
+      "basketball": 22
     },
     "succeeded_by_sport": {
-      "football": 18,
-      "basketball": 18
+      "football": 14,
+      "basketball": 22
     },
     "not_found_by_sport": {
       "football": 0,
       "basketball": 0
     },
     "attached_by_sport": {
-      "football": 1727,
-      "basketball": 2281
+      "football": 1743,
+      "basketball": 2320
     },
     "queue_counts_by_sport": {
-      "football": 18,
-      "basketball": 18
+      "football": 14,
+      "basketball": 22
     },
     "candidate_remaining_by_sport": {
-      "football": 14,
-      "basketball": 1386
+      "football": 0,
+      "basketball": 1364
     },
-    "queued_remaining": 1400,
+    "queued_remaining": 1364,
     "max_requests_per_run": 36,
-    "attached_result_rows": 4008,
+    "attached_result_rows": 4063,
     "horizon_hours": 336
   },
   "notes": {
-    "football_player_stats": "ESPN : 4037 fiches joueurs sur 513 événements avec statistiques joueurs; historique uniquement, pas de compositions en direct.",
-    "basketball_player_stats": "ESPN : 17720 fiches joueurs sur 813 événements avec statistiques joueurs; historique uniquement, pas de blessures/compositions en direct."
+    "football_player_stats": "ESPN : 4139 fiches joueurs sur 526 événements avec statistiques joueurs; historique uniquement, pas de compositions en direct.",
+    "basketball_player_stats": "ESPN : 18212 fiches joueurs sur 835 événements avec statistiques joueurs; historique uniquement, pas de blessures/compositions en direct."
   }
 }
