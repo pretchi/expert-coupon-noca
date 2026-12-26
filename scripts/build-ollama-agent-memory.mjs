@@ -12,12 +12,19 @@ const normalize = value => String(value || "")
 
 export function buildOllamaAgentMemory(reports, learning, generatedAt = new Date().toISOString()) {
   const all = Array.isArray(reports?.matches) ? reports.matches : [];
+  const priorityById = new Map((Array.isArray(reports?.priority_queue) ? reports.priority_queue : [])
+    .filter(item => item?.match_id != null)
+    .map(item => [String(item.match_id), item]));
   const selected = all.filter(row => row?.deep_review_selected === true).slice(0, 108);
-  const matches = selected.map(row => ({
+  const matches = selected.map(row => {
+    const priority = priorityById.get(String(row.match_id || "")) || {};
+    return ({
     match_id: String(row.match_id || ""),
-    sport: String(row.sport || ""),
-    home: String(row.home || ""),
-    away: String(row.away || ""),
+    sport: String(row.sport || priority.sport || ""),
+    home: String(row.home || priority.home || ""),
+    away: String(row.away || priority.away || ""),
+    kickoff_utc: priority.kickoff_utc || priority.date || null,
+    priority_rank: Number.isFinite(Number(priority.rank)) ? Number(priority.rank) : null,
     status: String(row.status || "unknown"),
     source_count: Number.isFinite(Number(row.source_count)) ? Number(row.source_count) : 0,
     available_evidence: {
@@ -29,7 +36,8 @@ export function buildOllamaAgentMemory(reports, learning, generatedAt = new Date
     },
     missing_evidence: Array.isArray(row.missing_evidence) ? row.missing_evidence.slice(0, 6).map(String) : [],
     decision: String(row.betting_decision || "no_recommendation_without_verified_evidence")
-  })).filter(row => row.match_id && row.home && row.away);
+  });
+  }).filter(row => row.match_id);
 
   const summary = reports?.summary || {};
   const sports = reports?.sports || {};
