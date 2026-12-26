@@ -21,39 +21,73 @@ try {
   teamBadgeCatalog = Array.isArray(catalog.teams) ? catalog.teams : [];
 } catch {}
 
+let sportApiLogoRegistry = {};
+try {
+  const registry = JSON.parse(await fs.readFile("data/sportapi-team-logos.json", "utf8"));
+  sportApiLogoRegistry = registry.teams && typeof registry.teams === "object" ? registry.teams : {};
+} catch {}
+
+function exactSportApiLogo(item, side) {
+  const sport = String(item.sport || "").toLowerCase() === "basketball" ? "basketball" : "football";
+  const teamName = normalizeTeam(item[side]);
+  if (!teamName) return null;
+  const record = (Array.isArray(item.source_records) ? item.source_records : [])
+    .find(row => String(row.source || "").toLowerCase() === "sportapi.ai");
+  const id = item["sportapi_" + side + "_team_id"] || record?.[side + "_team_id"] || null;
+  if (id) {
+    const exact = sportApiLogoRegistry[sport + ":" + String(id)];
+    if (exact && normalizeTeam(exact.name) === teamName &&
+        exact.source === "SportAPI.ai" && typeof exact.url === "string") return exact.url;
+  }
+  const matches = Object.values(sportApiLogoRegistry).filter(team =>
+    team.sport === sport && normalizeTeam(team.name) === teamName &&
+    team.source === "SportAPI.ai" && typeof team.url === "string"
+  );
+  return matches.length === 1 ? matches[0].url : null;
+}
+
 function exactCatalogBadge(item, side) {
   const teamName = normalizeTeam(item[side]);
   if (!teamName) return null;
   const sport = String(item.sport || "").toLowerCase();
   const matches = teamBadgeCatalog.filter(team =>
     String(team.sport || "").toLowerCase() === sport &&
-    normalizeTeam(team.name) === teamName &&
-    typeof team.url === "string" && team.url.startsWith("https://")
+    (Array.isArray(team.names) ? team.names : [team.name]).some(name => normalizeTeam(name) === teamName) &&
+    typeof (team.logo || team.url) === "string" &&
+    (team.logo || team.url).startsWith("https://")
   );
-  return matches.length === 1 ? matches[0].url : null;
+  return matches.length === 1 ? (matches[0].logo || matches[0].url) : null;
 }
 
 function isDirectSportApiLogo(value) {
   try {
     const url = new URL(String(value || ""));
-    return /(^|\.)sportapi\.ai$/i.test(url.hostname) &&
-      /\/api\/(?:basketball\/)?teams\/[^/]+\/logo\/?$/i.test(url.pathname);
+    return /(^|\\.)sportapi\\.ai$/i.test(url.hostname) &&
+      /\\/api\\/(?:basketball\\/)?teams\\/[^/]+\\/logo\\/?$/i.test(url.pathname);
   } catch {
     return false;
   }
 }
 
+function isUnverifiedLocalTeamLogo(value) {
+  try {
+    return new URL(String(value || "")).pathname.includes("/data/team-logos/");
+  } catch {
+    return String(value || "").includes("/data/team-logos/");
+  }
+}
+
 function resolvedTeamLogo(item, side) {
-  // Priorité au logo SportAPI.ai mis en cache et lié à l’identifiant SportAPI.
-  // Ne jamais publier un endpoint API direct comme image.
+  const sportApiLogo = exactSportApiLogo(item, side);
+  if (sportApiLogo) return sportApiLogo;
   const candidates = [
     item[side + "_sportapi_logo"],
     item[side + "_logo"],
     item[side + "_badge_url"],
     item["espn_" + side + "_logo"]
-  ].filter(value => typeof value === "string" && value.trim());
-  return candidates.find(value => !isDirectSportApiLogo(value)) ||
-    candidates.find(Boolean) || exactCatalogBadge(item, side) || null;
+  ].filter(value => typeof value === "string" && value.trim() &&
+    !isDirectSportApiLogo(value) && !isUnverifiedLocalTeamLogo(value));
+  return candidates[0] || exactCatalogBadge(item, side) || null;
 }
 
 // Fusionne les mêmes rencontres issues de plusieurs fournisseurs.
