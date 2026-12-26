@@ -13,10 +13,6 @@ on:
       - "scripts/simulate-matches.mjs"
       - "scripts/simulate-basketball.mjs"
       - "tests/**"
-  workflow_run:
-    workflows: ["Collect sports fixtures"]
-    types: [completed]
-    branches: [main]
   workflow_dispatch:
 
 permissions:
