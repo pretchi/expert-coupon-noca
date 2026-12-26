@@ -199,6 +199,9 @@ function parts(date, options) {
   return Object.fromEntries(values.map(part => [part.type, part.value]));
 }
 
+const todayParts = parts(new Date(), { year: "numeric", month: "2-digit", day: "2-digit" });
+const currentLocalDateKey = `${todayParts.year}-${todayParts.month}-${todayParts.day}`;
+
 for (const match of matches) {
   // À venir exige un statut futur et une preuve de source consultable.
   if (String(match.status || "").toLowerCase() !== "upcoming") continue;
@@ -219,11 +222,12 @@ for (const match of matches) {
     continue;
   }
 
-  if (timestamp <= Date.now()) continue;
-
   const date = new Date(timestamp);
   const p = parts(date, { year: "numeric", month: "2-digit", day: "2-digit" });
   const key = `${p.year}-${p.month}-${p.day}`;
+  // Keep every match of the current Algerian day until its source marks it finished.
+  // A kickoff time passing is not proof that the match has ended.
+  if (key < currentLocalDateKey) continue;
   const time = parts(date, { hour: "2-digit", minute: "2-digit", hourCycle: "h23" });
   if (!dayMap.has(key)) dayMap.set(key, []);
   dayMap.get(key).push({
