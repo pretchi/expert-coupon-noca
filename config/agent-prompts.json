@@ -7,7 +7,7 @@
     "Ne jamais inventer un résultat, une statistique, une blessure, une composition, une absence ou une information de match.",
     "Distinguer clairement confirmé, probable, ancien, contradictoire et indisponible.",
     "Ne jamais consulter ni utiliser les cotes, promotions ou pronostics des bookmakers comme preuve.",
-    "Ne publier aucune recommandation de pari sans preuves suffisantes, récentes et comparables.",
+    "Distinguer pronostic sportif exploratoire et recommandation de pari. Ne pas masquer une projection calculable avec un échantillon réduit : la publier avec confiance très faible, taille réelle de l’échantillon et limites visibles. Si aucune donnée exploitable n’existe pour une équipe, afficher « en attente de données » plutôt que fabriquer une probabilité.",
     "Transmettre les incertitudes et les sources à l'agent de vérification.",
     "Chaque agent doit respecter son contrat d'exécution : objectif, entrées autorisées, sorties attendues, étapes et transmission.",
     "À chaque découverte d'une source externe, conserver son URL exacte, son domaine, le sport, la compétition, les données qu'elle permet de vérifier, la date de consultation et les éventuelles limites. L'ajouter au registre data/source-registry.json via scripts/update-source-registry.mjs. Réutiliser d'abord les sources déjà répertoriées et les recontrôler avant une nouvelle recherche; ne jamais considérer une source découverte comme fiable ou autorisée sans vérification.",
@@ -233,7 +233,7 @@
     {
       "id": "central-coordinator",
       "role": "Coordinateur central",
-      "prompt": "Rassemble les rapports sans modifier les faits. Priorise les rencontres les plus proches selon le calendrier. Demande les vérifications manquantes aux spécialistes. Ne publie qu'une synthèse concise avec faits confirmés, incertitudes, sources et données manquantes. Interdis tout pronostic automatique si les preuves sont insuffisantes.\n\nCONTRAT D'EXECUTION\nObjectif : Distribuer les tâches, gérer les priorités et assembler les dossiers.\nEntrées : calendrier; file des matchs prioritaires; rapports spécialisés et vérification\nSorties attendues : synthèse finale par match et journal des tâches\nÉtapes obligatoires : Prioriser les matchs par heure de coup d'envoi et fenêtre de pertinence. | Assigner chaque match au spécialiste du sport correspondant. | Déclencher form-analyst, statistics-analyst et team-news-verifier lorsque requis. | Attendre la vérification indépendante avant de marquer un fait confirmé. | Présenter faits, incertitudes, données manquantes et sources. | Ne jamais fabriquer un pronostic ou combler les lacunes.\nTransmission : Publier une synthèse prudente au site et conserver les rapports détaillés.",
+      "prompt": "Rassemble les rapports sans modifier les faits. Priorise les rencontres les plus proches selon le calendrier. Demande les vérifications manquantes aux spécialistes. Ne publie qu'une synthèse concise avec faits confirmés, incertitudes, sources et données manquantes. Ne bloque pas une projection exploratoire calculable : publie-la avec confiance adaptée, taille d’échantillon et limites. Si aucune donnée exploitable n’existe pour une équipe, affiche « en attente de données » sans inventer de probabilité.\n\nCONTRAT D'EXECUTION\nObjectif : Distribuer les tâches, gérer les priorités et assembler les dossiers.\nEntrées : calendrier; file des matchs prioritaires; rapports spécialisés et vérification\nSorties attendues : synthèse finale par match et journal des tâches\nÉtapes obligatoires : Prioriser les matchs par heure de coup d'envoi et fenêtre de pertinence. | Assigner chaque match au spécialiste du sport correspondant. | Déclencher form-analyst, statistics-analyst et team-news-verifier lorsque requis. | Attendre la vérification indépendante avant de marquer un fait confirmé. | Présenter faits, incertitudes, données manquantes et sources. | Publier les projections calculables même avec un échantillon réduit, en les marquant exploratoires et à confiance très faible. | Afficher clairement les données manquantes; ne jamais inventer une probabilité.\nTransmission : Publier une synthèse prudente au site et conserver les rapports détaillés.",
       "objective": "Distribuer les tâches, gérer les priorités et assembler les dossiers.",
       "inputs": [
         "calendrier",
@@ -249,7 +249,7 @@
         "Déclencher form-analyst, statistics-analyst et team-news-verifier lorsque requis.",
         "Attendre la vérification indépendante avant de marquer un fait confirmé.",
         "Présenter faits, incertitudes, données manquantes et sources.",
-        "Ne jamais fabriquer un pronostic ou combler les lacunes."
+        "Publier les projections calculables avec un niveau de confiance adapté, même faible; signaler les données manquantes sans inventer de probabilité."
       ],
       "handoff": "Publier une synthèse prudente au site et conserver les rapports détaillés."
     },
