@@ -12,6 +12,7 @@ on:
       - "scripts/collect-sportapi.mjs"
       - "scripts/collect-sportapi-team-statistics.mjs"
       - "scripts/collect-espn-event-statistics.mjs"
+      - "scripts/enrich-match-historical-results.mjs"
       - "scripts/monitor-api-quotas.mjs"
       - "config/api-keys.json"
       - "scripts/update-source-registry.mjs"
@@ -66,6 +67,7 @@ jobs:
           node --check scripts/collect-sportapi.mjs
           node --check scripts/collect-sportapi-team-statistics.mjs
           node --check scripts/collect-espn-event-statistics.mjs
+          node --check scripts/enrich-match-historical-results.mjs
       # Run independent quota-limited providers first; the main collector
       # merges their matches.json records instead of overwriting them.
       - name: Check and collect optional Football-Data.org Free fixtures
@@ -119,6 +121,8 @@ jobs:
       - name: Collect licensed historical and detailed sports datasets
         continue-on-error: true
         run: node scripts/collect-external-sports-data.mjs
+      - name: Attach free archived results to upcoming team histories
+        run: node scripts/enrich-match-historical-results.mjs
       - name: Validate merged sports data
         run: node scripts/validate-data.mjs
       - name: Archive finished fixtures and expire stale live labels
