@@ -1256,7 +1256,7 @@ async function requestLocalAi(match){
   const labels={'1':'Victoire de '+match.home,'X':'Match nul','2':'Victoire de '+match.away};
   const ranked=[...outcomes].sort((a,b)=>Number(b.probability_percent)-Number(a.probability_percent)),best=ranked[0];
   const confidence=String(simulation.confidence||'limitée');
-  const decision=confidence.toLowerCase()==='moderate'?labels[best.selection]+' — tendance exploratoire, non garantie.':'Aucune sélection fiable à retenir (confiance limitée).';
+  const decision=labels[best.selection]+' — scénario statistique prioritaire, confiance '+confidence+', non garanti.';
   prompt=creerPrompt({
    dom:String(match.home||'Équipe domicile').slice(0,60),ext:String(match.away||'Équipe extérieure').slice(0,60),
    pDom:Number(outcomes.find(x=>x.selection==='1').probability_percent).toFixed(1),
