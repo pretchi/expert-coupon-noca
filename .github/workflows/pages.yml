@@ -13,6 +13,7 @@ on:
       - "data/calendar.json"
       - "data/matches.json"
       - "data/basketball-simulation-lab.json"
+      - "data/match-statistics.json"
       - "data/prediction-ledger.json"
       - "data/espn-event-statistics-summary.json"
       - "data/agent-execution-errors.json"
@@ -74,6 +75,7 @@ jobs:
             data/espn-event-statistics-summary.json
             data/agent-execution-errors.json
             data/basketball-simulation-lab.json
+            data/match-statistics.json
             data/ollama-agent-memory.json
       - name: Configure Pages
         uses: actions/configure-pages@v5
