@@ -19,6 +19,7 @@ const write = async (path, value) => {
 };
 const normalize = value => String(value || "").normalize("NFKD").replace(/[\u0300-\u036f]/g, "")
   .toLowerCase().replace(/[^a-z0-9]+/g, " ").replace(/\s+/g, " ").trim();
+const teamSlug = value => normalize(value).replace(/\s+/g, "-");
 const validNumber = value => value !== null && value !== undefined && value !== "" && Number.isFinite(Number(value));
 const isFinished = value => ["FT", "AET", "PENS", "FINISHED", "FINAL", "AOT"].includes(String(value || "").toUpperCase());
 
@@ -136,15 +137,32 @@ const selectedTeams = Array.from(
 );
 for (const team of selectedTeams) {
   if (stopped) break;
-  const endpoint = team.sport === "football"
-    ? "/teams/" + team.id
-    : "/basketball/teams/" + team.id + "/games?limit=20";
   try {
-    const payload = await requestJson(API + endpoint);
-    teamRequests++;
+    let payload = null;
+    if (team.sport === "football") {
+      // The documented slug endpoint exposes the team's recent results.
+      // Resolve by slug first, but verify its numeric ID before accepting it.
+      try {
+        const candidate = await requestJson(API + "/teams/slug/" + encodeURIComponent(teamSlug(team.name)));
+        teamRequests++;
+        const resolvedId = String(candidate.team?.id || candidate.id || "");
+        if (resolvedId === team.id) payload = candidate;
+      } catch (error) {
+        if (![404].includes(error.status)) throw error;
+      }
+      // Some provider names do not map 1:1 to URL slugs; fall back to the
+      // stable numeric team endpoint rather than guessing another club.
+      if (!payload) {
+        payload = await requestJson(API + "/teams/" + team.id);
+        teamRequests++;
+      }
+    } else {
+      payload = await requestJson(API + "/basketball/teams/" + team.id + "/games?limit=20");
+      teamRequests++;
+    }
     const body = team.sport === "football" ? (payload.team || payload) : (payload.data || payload);
     const rawGames = team.sport === "football"
-      ? (body.matches || body.results || payload.matches || payload.results || [])
+      ? (payload.results || body.results || body.matches || payload.matches || body.recent_matches || [])
       : (Array.isArray(payload.data) ? payload.data : body.games || body.last_games || []);
     const games = (Array.isArray(rawGames) ? rawGames : []).filter(game => {
       const date = Date.parse(game.kickoff_utc || game.start || game.date || game.datetime || "");
