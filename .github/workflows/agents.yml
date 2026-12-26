@@ -64,6 +64,7 @@ jobs:
           node --check scripts/track-prediction-outcomes.mjs
           node --check scripts/build-learning-memory.mjs
           node --check scripts/build-ollama-agent-memory.mjs
+          node --check scripts/build-match-statistics.mjs
           node --check scripts/archive-research-agent.mjs
           node --check scripts/archive-study-agent.mjs
           node --check scripts/collect-external-sports-data.mjs
@@ -92,6 +93,8 @@ jobs:
         run: node scripts/run-agent-step.mjs "calendar-priority" "Build priority queue from earliest kickoffs" "scripts/coordinate-agents.mjs"
       - name: Collect recent team results for priority fixtures
         run: node scripts/run-agent-step.mjs "recent-form-analysis" "Collect recent team results for priority fixtures" "scripts/analyze-priority-matches.mjs"
+      - name: Build compact verified statistics for upcoming matches
+        run: node scripts/run-agent-step.mjs "match-statistics" "Aggregate recent verified ESPN team statistics for upcoming fixtures" "scripts/build-match-statistics.mjs"
       - name: Audit one recent ESPN event for detailed team and player statistics
         continue-on-error: true
         run: node scripts/run-agent-step.mjs "espn-event-statistics-audit" "Audit one recent ESPN event for detailed team and player statistics" "scripts/audit-espn-event-statistics.mjs"
@@ -171,7 +174,7 @@ jobs:
           set -euo pipefail
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add -f data/api-football-audit.json data/espn-event-statistics-audit.json data/espn-event-statistics.json data/espn-event-statistics-summary.json data/matches.json data/agent-board.json data/agent-reports.json data/calendar.json data/source-registry.json data/match-knowledge.json data/archive-research.json data/archive-study.json data/archive-intelligence.json data/external-sports-knowledge.json data/source-observations.json data/agent-health.json data/agent-execution-errors.json data/brain-orders.json data/system-status.json data/priority-source-verification.json data/simulation-lab.json data/basketball-simulation-lab.json data/prediction-ledger.json data/learning-memory.json data/ollama-agent-memory.json data/archive/
+          git add -f data/api-football-audit.json data/espn-event-statistics-audit.json data/espn-event-statistics.json data/espn-event-statistics-summary.json data/matches.json data/agent-board.json data/agent-reports.json data/calendar.json data/source-registry.json data/match-knowledge.json data/archive-research.json data/archive-study.json data/archive-intelligence.json data/external-sports-knowledge.json data/source-observations.json data/agent-health.json data/agent-execution-errors.json data/brain-orders.json data/system-status.json data/priority-source-verification.json data/simulation-lab.json data/basketball-simulation-lab.json data/prediction-ledger.json data/learning-memory.json data/ollama-agent-memory.json data/match-statistics.json data/archive/
           for file in data/openai-review.json data/openai-review-status.json data/grok-review.json data/grok-review-status.json data/groq-review.json data/groq-review-status.json data/sambanova-review.json data/sambanova-review-status.json; do
             if [ -f "$file" ]; then git add -f "$file"; fi
           done
