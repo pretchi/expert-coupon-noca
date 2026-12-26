@@ -141,6 +141,8 @@ jobs:
         run: node -e "const c=require('./data/calendar.json'); if(!Array.isArray(c.days)||c.scheduled_matches+c.unscheduled_count!==c.total_matches) process.exit(1); console.log(c.scheduled_matches,'fixtures organized across',c.days.length,'days')"
       - name: Compact active fixture data for faster downloads
         run: node scripts/compact-matches.mjs
+      - name: Compact generated JSON and enforce the 90 MiB safety ceiling
+        run: node scripts/compact-generated-data.mjs
       - name: Commit collected sports data and calendar safely
         shell: bash
         run: |
@@ -188,6 +190,16 @@ jobs:
           if [ -d data/archive ]; then git add -f data/archive/; fi
           if [ -d data/team-logos ]; then git add -f data/team-logos/; fi
           if [ -d data/match-details ]; then git add -f data/match-details/; fi
+          # Refuse any staged file at or above the internal 90 MiB ceiling.
+          max_file_bytes=$((90 * 1024 * 1024))
+          while IFS= read -r file; do
+            [ -f "$file" ] || continue
+            bytes="$(wc -c < "$file" | tr -d ' ')"
+            if [ "$bytes" -ge "$max_file_bytes" ]; then
+              echo "::error file=$file::File is $bytes bytes; maximum allowed is $max_file_bytes bytes (90 MiB internal safety limit)."
+              exit 1
+            fi
+          done < <(git diff --cached --name-only --diff-filter=ACMR)
           if git diff --cached --quiet; then
             echo "Calendar unchanged."
             exit 0
