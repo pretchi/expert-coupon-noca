@@ -129,9 +129,9 @@ const sampleLabel=p=>{const e=p.evidence||{};if(p.sample)return (p.sample.home??
 let reportSectionIndex=0;const initials=v=>String(v||'EC').trim().split(/\\s+/).slice(0,2).map(x=>x[0]).join('').toUpperCase()||'EC';const marketSection=(title,body)=>body?'<section class="detail" id="report-section-'+(++reportSectionIndex)+'"><h3><span class="section-index">'+String(reportSectionIndex).padStart(2,'0')+'</span>'+esc(title)+'</h3>'+body+'</section>':'';
 async function load(){
  try{
-  const [mr,sr,br]=await Promise.all([fetch('./data/matches.json',{cache:'no-store'}),fetch('./data/simulation-lab.json',{cache:'no-store'}),fetch('./data/basketball-simulation-lab.json',{cache:'no-store'})]);
+  const [mr,sr,br,lr]=await Promise.all([fetch('./data/matches.json',{cache:'no-store'}),fetch('./data/simulation-lab.json',{cache:'no-store'}),fetch('./data/basketball-simulation-lab.json',{cache:'no-store'}),fetch('./data/prediction-ledger.json',{cache:'no-store'})]);
   if(!mr.ok||!sr.ok)throw Error('Fichiers de données principales indisponibles');
-  const md=await mr.json(),sd=await sr.json(),bd=br.ok?await br.json():{},matches=Array.isArray(md)?md:(md.matches||[]);
+  const md=await mr.json(),sd=await sr.json(),bd=br.ok?await br.json():{},ld=lr.ok?await lr.json():{},matches=Array.isArray(md)?md:(md.matches||[]);
   const byId=new Map(matches.map(m=>[String(m.id),m])),predictions=Array.isArray(sd.predictions)?sd.predictions:[],basketballPredictions=Array.isArray(bd.predictions)?bd.predictions:[];
   const hasPublishedPrediction=p=>{
    if(!p||(p.status!=='available'&&p.diagnostic_status!=='calculated'))return false;
@@ -170,6 +170,18 @@ async function load(){
    const b=m.basketball_analysis||{};
    if(hasPublishedPrediction(b))rows.set(String(m.id),{m,p:b,kind:'basketball'});
    else if(hasPublishedPrediction(m.prediction)){const existing=rows.get(String(m.id));if(existing)existing.matchPrediction=m.prediction;else rows.set(String(m.id),{m,p:m.prediction,kind:'football'});}
+  }
+  // Ajouter les diagnostics indépendants déjà enregistrés dans le registre, sans les recalculer.
+  // Une simulation plus détaillée déjà publiée garde la priorité pour le même identifiant.
+  for(const saved of Object.values(ld.pending||{})){
+   const raw=saved?.probabilities||{};
+   const home=Number(raw['1']),draw=Number(raw.X),away=Number(raw['2']);
+   if(!saved?.match_id||![home,draw,away].every(Number.isFinite))continue;
+   const m=matchForPrediction(saved);
+   if(!m||String(m.sport||saved.sport||'football').toLowerCase()==='basketball')continue;
+   if(rows.has(String(m.id)))continue;
+   const p={...saved,status:'available',diagnostic_status:'calculated',probabilities:{home_win:home*100,draw:draw*100,away_win:away*100},markets:{result_1x2:[{selection:'1',probability_percent:home*100},{selection:'X',probability_percent:draw*100},{selection:'2',probability_percent:away*100}]}};
+   rows.set(String(m.id),{m,p,kind:'football'});
   }
   // Toute rencontre disposant déjà d'une prédiction publiée et calculée est répertoriée ici.
   const normalizeKey=v=>String(v||'').normalize('NFD').replace(/[\\u0300-\\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,' ').trim();
