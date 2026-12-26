@@ -15,6 +15,18 @@ function archiveKey(match) {
 }
 
 for (const original of active) {
+  // SportScore is an isolated, page-only live source. Never move its records
+  // into the central historical archive, even if one is accidentally copied
+  // into data/matches.json by another process.
+  const sourceNames = [
+    original.source,
+    ...(Array.isArray(original.sources) ? original.sources : []),
+    ...(Array.isArray(original.source_records) ? original.source_records.map(item => item?.source) : [])
+  ].filter(Boolean).map(value => String(value).trim().toLowerCase());
+  if (sourceNames.some(value => value === "sportscore" || value.includes("sportscore.com"))) {
+    keep.push(original);
+    continue;
+  }
   const kickoff = Date.parse(original.date || "");
   // Ne jamais archiver une fiche sans date fiable ni la date sentinelle Unix 1970.
   if (!Number.isFinite(kickoff) || kickoff <= 0 || String(original.date || "").startsWith("1970-01-01")) {
