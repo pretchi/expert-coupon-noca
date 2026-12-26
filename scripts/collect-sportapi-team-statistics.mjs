@@ -7,8 +7,8 @@ const today = now.toISOString().slice(0, 10);
 const statusPath = "data/sportapi-team-statistics-status.json";
 const cachePath = "data/sportapi-team-statistics.json";
 const matchesPath = "data/matches.json";
-const MAX_TEAM_REQUESTS = 24;
-const MAX_STATS_REQUESTS = 30;
+const MAX_TEAM_REQUESTS = 48;
+const MAX_STATS_REQUESTS = 60;
 const HISTORY_PER_TEAM = 5;
 const read = async (path, fallback) => {
   try { return JSON.parse(await fs.readFile(path, "utf8")); } catch { return fallback; }
@@ -122,14 +122,16 @@ const selectedTeams = Array.from(
 );
 for (const team of selectedTeams) {
   if (stopped) break;
-  const endpoint = team.sport === "football" ? "/teams/" : "/basketball/teams/";
+  const endpoint = team.sport === "football"
+    ? "/teams/" + team.id
+    : "/basketball/teams/" + team.id + "/games?limit=20";
   try {
-    const payload = await requestJson(API + endpoint + team.id);
+    const payload = await requestJson(API + endpoint);
     teamRequests++;
     const body = team.sport === "football" ? (payload.team || payload) : (payload.data || payload);
     const rawGames = team.sport === "football"
       ? (body.matches || body.results || payload.matches || payload.results || [])
-      : (body.last_games || body.games || []);
+      : (Array.isArray(payload.data) ? payload.data : body.games || body.last_games || []);
     const games = (Array.isArray(rawGames) ? rawGames : []).filter(game => {
       const date = Date.parse(game.kickoff_utc || game.start || game.date || game.datetime || "");
       return isFinished(game.status) && Number.isFinite(date) && date < now.getTime();
@@ -158,10 +160,35 @@ for (const { team, games } of teamGames.values()) {
   }
 }
 
-const toStats = raw => Object.entries(raw || {}).filter(([key, value]) =>
-  key !== "team_id" && validNumber(value)).map(([key, value]) => ({
-    name: key, label: key.replace(/_/g, " "), value: Number(value), display_value: String(value)
-  }));
+const statNames = {
+  tackle_success: "tackle_accuracy", fgm: "field_goals_made", fga: "field_goals_attempted",
+  tpm: "three_point_field_goals_made", tpa: "three_point_field_goals_attempted",
+  ftm: "free_throws_made", fta: "free_throws_attempted", fg_pct: "field_goal_pct",
+  tp_pct: "three_point_field_goal_pct", ft_pct: "free_throw_pct",
+  oreb: "offensive_rebounds", dreb: "defensive_rebounds", reb: "total_rebounds",
+  ast: "assists", stl: "steals", blk: "blocks", tov: "turnovers", pf: "fouls",
+  pts_paint: "points_in_paint", pts_fastbreak: "fast_break_points",
+  pts_off_tov: "turnover_points"
+};
+const toStats = raw => {
+  const stats = [];
+  for (const [key, value] of Object.entries(raw || {})) {
+    if (key === "team_id" || !validNumber(value)) continue;
+    const name = statNames[key] || key;
+    stats.push({ name, label: name.replace(/_/g, " "), value: Number(value), display_value: String(value) });
+  }
+  for (const [made, attempted, name] of [
+    ["fgm", "fga", "field_goals_made_attempted"],
+    ["tpm", "tpa", "three_point_field_goals_made_attempted"],
+    ["ftm", "fta", "free_throws_made_attempted"]
+  ]) {
+    if (validNumber(raw?.[made]) && validNumber(raw?.[attempted])) {
+      stats.push({ name, label: name.replace(/_/g, " "), value: Number(raw[made]),
+        display_value: String(raw[made]) + "/" + String(raw[attempted]) });
+    }
+  }
+  return stats;
+};
 for (const item of [...gameQueue.values()].slice(0, MAX_STATS_REQUESTS)) {
   if (stopped) break;
   const endpoint = item.sport === "football"
