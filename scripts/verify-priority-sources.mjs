@@ -15,7 +15,7 @@ function canonicalProvider(sourceUrl) {
   } catch {
     return null;
   }
-  if (host === "github.com" && url.pathname.startsWith("/openfootball/football.json/")) return "openfootball.org";
+  if (host === "github.com" && (url.pathname.startsWith("/openfootball/football.json/") || url.pathname.startsWith("/openfootball/world/"))) return "openfootball.org";
   if (host === "espn.com" || host.endsWith(".espn.com")) return "espn.com";
   if (host === "thesportsdb.com" || host.endsWith(".thesportsdb.com")) return "thesportsdb.com";
   if (host === "openligadb.de" || host.endsWith(".openligadb.de")) return "openligadb.de";
