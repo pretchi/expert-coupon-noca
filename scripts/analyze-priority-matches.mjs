@@ -2,6 +2,7 @@ import fs from "node:fs/promises";
 import { isHttpUrl, isValidFootballResult, isValidBasketballResult } from "./analysis-validation.mjs";
 import { isBasketballResultFromCompetition } from "./basketball-validation.mjs";
 import { buildFootballPredictionMarkets } from "./prediction-markets.mjs";
+import { buildBasketballPredictionMarkets } from "./basketball-prediction-markets.mjs";
 
 const matchesFile = "data/matches.json";
 const boardFile = "data/agent-board.json";
@@ -762,6 +763,7 @@ for (const match of basketballSelected) {
       home.venue_split.home.sample_size >= 3 && away.venue_split.away.sample_size >= 3
       ? "modérée" : (homeResults.length >= 3 && awayResults.length >= 3 ? "limitée" : "très faible");
   }
+  const basketballMarkets = projection ? buildBasketballPredictionMarkets(homeResults, awayResults, projection.home_points, projection.away_points, match.competition) : null;
   const basketballSourceUrls = [...new Set([...homeResults, ...awayResults].map(item => item.source_url).filter(url => isHttpUrl(url)))];
   const basketballLatestResult = [...homeResults, ...awayResults]
     .map(item => Date.parse(item.date || ""))
@@ -806,7 +808,7 @@ for (const match of basketballSelected) {
       "Projection indicative non calibrée sur un historique de backtests suffisant.",
       "Aucune cote ni donnée bookmaker n'entre dans le calcul."
     ],
-    home, away, projection, confidence,
+    home, away, projection, confidence, markets: basketballMarkets,
     note: "Modèle basket distinct du football : résultats récents ESPN, points marqués/encaissés et correction domicile/extérieur. Projection indicative non calibrée ; blessures, rotations, rythme de jeu et temps de repos ne sont pas intégrés."
   };
   match.analysis_evidence = {
