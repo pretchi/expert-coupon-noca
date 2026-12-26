@@ -50,7 +50,7 @@ if (skipApiRequests) {
     "); cached statistics will still be attached to match details.");
 }
 
-const horizon = now.getTime() + 7 * 86400000;
+const horizon = now.getTime() + 30 * 86400000;
 const fixtures = matches.filter(match => {
   const kickoff = Date.parse(match.date || "");
   return match && ["football", "basketball"].includes(match.sport) &&
