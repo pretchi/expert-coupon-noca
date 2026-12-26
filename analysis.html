@@ -122,20 +122,12 @@ dialog#detail.dialog>.report-toolbar>#close:focus-visible{outline:3px solid #b8e
 #detailContent #local-ai-pick #local-ai-result{display:block;clear:both;position:relative;width:100%;min-height:44px;margin:10px 0 0;padding:13px 14px;border:1px solid #cbd9ce;border-radius:11px;background:#f1f7f2;color:#183326;font-size:13px;font-weight:800;line-height:1.7;white-space:pre-wrap;overflow-wrap:anywhere;visibility:visible;opacity:1}
 </style>
 <style id="analysis-detail-black-text">
-/* Contraste du texte uniquement dans les fenêtres de chaque fiche */
+/* Texte noir sur tous les éléments des panneaux de fiche */
 #detailContent .detail,
-#detailContent .detail p,
-#detailContent .detail h3,
-#detailContent .detail b,
-#detailContent .detail strong,
-#detailContent .detail small,
-#detailContent .detail .muted,
-#detailContent .detail li,
-#detailContent .detail span,
-#detailContent .detail a,
-#detailContent .detail summary,
-#detailContent .detail th,
-#detailContent .detail td{color:#000!important}
+#detailContent .detail *{color:#000!important}
+/* Conserver la couleur prévue du bouton d'analyse locale */
+#detailContent #local-ai-pick #run-local-ai,
+#detailContent #local-ai-pick #run-local-ai *{color:#8ff0c4!important}
 </style>
 <style id="analysis-detail-gray-background">
 /* Fond gris uniquement pour les panneaux à l'intérieur des fiches */
