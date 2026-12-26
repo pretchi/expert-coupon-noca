@@ -12,6 +12,25 @@ const BOARD_PATH = "data/agent-board.json";
 const normalize = value => String(value || "")
   .normalize("NFD").replace(/[\u0300-\u036f]/g, "")
   .toLowerCase().replace(/[^a-z0-9]+/g, " ").trim();
+const STAT_METRICS = {
+  football:["totalShots","shotsOnTarget","wonCorners","foulsCommitted","yellowCards","redCards","offsides","saves","possessionPct","totalTackles"],
+  basketball:["fieldGoalPct","threePointFieldGoalPct","freeThrowPct","totalRebounds","offensiveRebounds","defensiveRebounds","assists","steals","blocks","turnovers"]
+};
+const compactStatistics = (fixture,sport) => {
+  if(!fixture||typeof fixture!=="object")return null;
+  const compactTeam = side => {
+    if(!side||typeof side!=="object")return null;
+    const allowed=STAT_METRICS[sport]||[];
+    const metrics={};
+    for(const key of allowed){
+      const value=side.metrics?.[key];
+      if(value&&Number.isFinite(Number(value.average))&&Number(value.sample_size)>0)
+        metrics[key]={average:Number(value.average),sample_size:Number(value.sample_size)};
+    }
+    return {sample_size:Number(side.sample_size||0),metrics,latest_event:side.latest_event||null,source_count:Number(side.source_count||0)};
+  };
+  return {sport:fixture.sport||sport,generated_at:fixture.generated_at||null,home:compactTeam(fixture.home),away:compactTeam(fixture.away)};
+};
 
 export function buildOllamaAgentMemory(reports, learning, generatedAt = new Date().toISOString(), statistics = {}, archive = {}, board = {}) {
   const all = Array.isArray(reports?.matches) ? reports.matches : [];
@@ -39,7 +58,7 @@ export function buildOllamaAgentMemory(reports, learning, generatedAt = new Date
     },
     missing_evidence: Array.isArray(row.missing_evidence) ? row.missing_evidence.slice(0, 6).map(String) : [],
     decision: String(row.betting_decision || "no_recommendation_without_verified_evidence"),
-    statistics: statistics?.fixtures?.[String(row.match_id)] || null
+    statistics: compactStatistics(statistics?.fixtures?.[String(row.match_id)],String(row.sport||priority.sport||""))
   });
   }).filter(row => row.match_id);
 
