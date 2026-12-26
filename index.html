@@ -1564,7 +1564,7 @@ async function refreshDataBank(){
 }
 async function refreshSimulationData(){
  try{
-  const response=await fetch('./data/simulation-lab.json',{headers:{accept:'application/json'},cache:'default'});
+  const response=await fetch('./data/simulation-lab.json',{headers:{accept:'application/json'},cache:'no-store'});
   if(!response.ok)throw Error('Simulation indisponible');
   const data=await response.json();
   simulationByMatch=new Map((Array.isArray(data.predictions)?data.predictions:[]).map(item=>[String(item.match_id),item]));
@@ -1574,7 +1574,7 @@ async function refreshSimulationData(){
 }
 async function refreshBasketballSimulationData(){
  try{
-  const response=await fetch('./data/basketball-simulation-lab.json',{headers:{accept:'application/json'},cache:'default'});
+  const response=await fetch('./data/basketball-simulation-lab.json',{headers:{accept:'application/json'},cache:'no-store'});
   if(!response.ok)throw Error('Simulation basket indisponible');
   const data=await response.json();
   basketballSimulationByMatch=new Map((Array.isArray(data.predictions)?data.predictions:[]).map(item=>[String(item.match_id),item]));
