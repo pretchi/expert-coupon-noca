@@ -33,8 +33,8 @@ export function buildBasketballPredictionMarkets(homeRows,awayRows,homeExpected,
     totals:totalLines.map(line=>({line,over_percent:over(expectedTotal,totalSd,line),under_percent:pct(cdf((line-expectedTotal)/totalSd))})),
     spreads:spreadLines.map(line=>({home_handicap:line,home_cover_percent:over(expectedMargin,marginSd,-line),away_cover_percent:pct(cdf((-line-expectedMargin)/marginSd))})),
     team_totals:{
-      home:teamLines(homeExpected).map(line=>({line,over_percent:over(homeExpected,marginSd/Math.sqrt(2),line),under_percent:pct(cdf((line-homeExpected)/(marginSd/Math.sqrt(2)))})),
-      away:teamLines(awayExpected).map(line=>({line,over_percent:over(awayExpected,marginSd/Math.sqrt(2),line),under_percent:pct(cdf((line-awayExpected)/(marginSd/Math.sqrt(2)))}))
+      home:teamLines(homeExpected).map(line=>({line,over_percent:over(homeExpected,marginSd/Math.sqrt(2),line),under_percent:pct(cdf((line-homeExpected)/(marginSd/Math.sqrt(2))))})),
+      away:teamLines(awayExpected).map(line=>({line,over_percent:over(awayExpected,marginSd/Math.sqrt(2),line),under_percent:pct(cdf((line-awayExpected)/(marginSd/Math.sqrt(2))))}))
     },
     expected:{home:homeExpected,away:awayExpected,total:expectedTotal,margin:expectedMargin},
     evidence:{home_sample:homeRows.length,away_sample:awayRows.length,total_score_observations:totals.length,margin_observations:margins.length},
