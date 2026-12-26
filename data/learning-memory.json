@@ -1,0 +1,27 @@
+{
+  "schema_version": 1,
+  "generated_at": "2026-12-26T00:03:16.584Z",
+  "purpose": "Mémoire d'apprentissage fondée uniquement sur les prévisions football enregistrées avant le coup d'envoi et les résultats finaux vérifiés.",
+  "evidence": {
+    "settled_verified_predictions": 0,
+    "pending_predictions": 108,
+    "minimum_sample_for_lesson": 30
+  },
+  "overall": {
+    "sample_size": 0,
+    "accuracy_percent": null,
+    "mean_brier_score_1x2": null,
+    "mean_log_loss": null
+  },
+  "by_predicted_outcome": {},
+  "confidence_calibration": [],
+  "by_model": {},
+  "lessons": [],
+  "learning_policy": {
+    "current_stage": "observe_and_measure",
+    "automatic_parameter_changes": false,
+    "bookmaker_data_used": false,
+    "minimum_sample_for_descriptive_lesson": 30,
+    "next_step": "Accumuler des résultats vérifiés, contrôler la calibration et comparer les périodes avant toute proposition d'ajustement."
+  }
+}
