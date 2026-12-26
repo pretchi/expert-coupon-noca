@@ -167,24 +167,27 @@ async function load(){
   };
   for(const p of basketballPredictions){
    const m=matchForPrediction(p);
-   if(m&&String(m.sport||p.sport).toLowerCase()==='basketball'&&p.agent&&hasPublishedPrediction(p))m.basketball_analysis=p;
+   if(m&&String(m.sport||p.sport).toLowerCase()==='basketball'&&(p.agent||p.model)&&hasPublishedPrediction(p))m.basketball_analysis=p;
   }
   const rows=new Map();
   // Inclure aussi les analyses basket publiées dont l'identifiant n'existe plus dans matches.json.
   // Cela ne déclenche aucun calcul : on ne fait que répertorier les prédictions déjà disponibles.
   for(const p of basketballPredictions){
    const m=matchForPrediction(p);
-   if(m&&String(m.sport||p.sport).toLowerCase()==='basketball'&&p.agent&&hasPublishedPrediction(p))rows.set(String(m.id),{m,p,kind:'basketball'});
+   if(m&&String(m.sport||p.sport).toLowerCase()==='basketball'&&(p.agent||p.model)&&hasPublishedPrediction(p))rows.set(String(m.id),{m,p,kind:'basketball'});
   }
   for(const p of predictions){
    const m=matchForPrediction(p);
-   if(m&&p.agent&&hasPublishedPrediction(p))rows.set(String(m.id),{m,p,kind:'football'});
+   if(m&&(p.agent||p.model)&&hasPublishedPrediction(p))rows.set(String(m.id),{m,p,kind:'football'});
   }
   for(const m of matches){
    const b=m.basketball_analysis||{};
-   if(b.agent&&hasPublishedPrediction(b))rows.set(String(m.id),{m,p:b,kind:'basketball'});
-   else if((m.prediction?.agent)&&hasPublishedPrediction(m.prediction)){const existing=rows.get(String(m.id));if(existing)existing.matchPrediction=m.lity_percent:away*100}]}};
-   rows.set(String(m.id),{m,p,kind:'football'});
+   if((b.agent||b.model)&&hasPublishedPrediction(b))rows.set(String(m.id),{m,p:b,kind:'basketball'});
+   else if((m.prediction?.agent||m.prediction?.model)&&hasPublishedPrediction(m.prediction)){
+    const existing=rows.get(String(m.id));
+    if(existing)existing.matchPrediction=m.prediction;
+    else rows.set(String(m.id),{m,p:m.prediction,kind:normalizeSport(m.sport)==='basketball'?'basketball':'football'});
+   }
   }
   // Toute rencontre disposant déjà d'une prédiction publiée et calculée est répertoriée ici.
   const normalizeKey=v=>String(v||'').normalize('NFD').replace(/[\\u0300-\\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,' ').trim();
