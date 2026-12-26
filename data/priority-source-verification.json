@@ -1,13 +1,13 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-26T08:09:09.404Z",
+  "generated_at": "2026-12-26T08:21:27.069Z",
   "window_hours": 72,
   "execution_mode": "deterministic_source_provenance_audit_no_page_content_claims",
   "limitations": "Contrôle des URL, identifiants externes, horodatages et domaines fournisseurs. Les références secondaires dont la filiation amont n’est pas établie sont exclues du décompte indépendant. Ce rapport ne prétend pas vérifier le contenu des pages, les compositions ou les blessures.",
   "summary": {
     "priority_matches_checked": 321,
-    "provenance_multi_source": 74,
-    "single_source_review": 247,
+    "provenance_multi_source": 77,
+    "single_source_review": 244,
     "insufficient_provenance": 0,
     "invalid_source_records": 62
   },
@@ -132,43 +132,7 @@
           "provider": "openfootball.org",
           "source_url": "https://github.com/openfootball/football.json/blob/master/2026-27/en.1.json",
           "external_id": "openfootball:2026-27:en.1.json:2026-12-26:aston villa:leeds united",
-          "verified_at": "2026-12-25T21:46:11.339Z",
-          "reasons": [
-            "upstream_independence_not_verified"
-          ]
-        }
-      ]
-    },
-    {
-      "match_id": "espn-401880075",
-      "sport": "football",
-      "home": "Bolton Wanderers",
-      "away": "Burnley",
-      "kickoff_utc": "2026-12-26T12:30:00.000Z",
-      "status": "single_source_review",
-      "independent_source_count": 1,
-      "providers": [
-        "espn.com"
-      ],
-      "valid_source_records": 1,
-      "invalid_source_records": 1,
-      "latest_verified_at": "2026-12-25T21:12:12.689Z",
-      "evidence": [
-        {
-          "source": "ESPN",
-          "provider": "espn.com",
-          "source_url": "https://www.espn.com/soccer/scoreboard/_/league/eng.2",
-          "external_id": "espn-401880075",
-          "verified_at": "2026-12-25T21:12:12.689Z"
-        }
-      ],
-      "invalid_records": [
-        {
-          "source": "OpenFootball",
-          "provider": "openfootball.org",
-          "source_url": "https://github.com/openfootball/football.json/blob/master/2026-27/en.2.json",
-          "external_id": "openfootball:2026-27:en.2.json:2026-12-26:bolton wanderers:burnley",
-          "verified_at": "2026-12-25T21:46:11.339Z",
+          "verified_at": "2026-12-26T06:20:02.952Z",
           "reasons": [
             "upstream_independence_not_verified"
           ]
@@ -219,7 +183,7 @@
           "provider": "openfootball.org",
           "source_url": "https://github.com/openfootball/football.json/blob/master/2026-27/en.2.json",
           "external_id": "openfootball:2026-27:en.2.json:2026-12-26:sheffield united:middlesbrough",
-          "verified_at": "2026-12-25T21:46:11.339Z",
+          "verified_at": "2026-12-26T06:20:02.952Z",
           "reasons": [
             "upstream_independence_not_verified"
           ]
@@ -227,45 +191,40 @@
       ]
     },
     {
-      "match_id": "espn-401878906",
+      "match_id": "espn-401880075",
       "sport": "football",
-      "home": "Club Brugge",
-      "away": "Sporting Charleroi",
+      "home": "Bolton Wanderers",
+      "away": "Burnley",
       "kickoff_utc": "2026-12-26T12:30:00.000Z",
-      "status": "provenance_multi_source",
-      "independent_source_count": 3,
+      "status": "single_source_review",
+      "independent_source_count": 1,
       "providers": [
-        "espn.com",
-        "sportapi.ai",
-        "thesportsdb.com"
+        "espn.com"
       ],
-      "valid_source_records": 3,
-      "invalid_source_records": 0,
-      "latest_verified_at": "2026-12-26T06:43:23.414Z",
+      "valid_source_records": 1,
+      "invalid_source_records": 1,
+      "latest_verified_at": "2026-12-25T21:12:12.689Z",
       "evidence": [
         {
           "source": "ESPN",
           "provider": "espn.com",
-          "source_url": "https://www.espn.com/soccer/scoreboard/_/league/bel.1",
-          "external_id": "espn-401878906",
-          "verified_at": "2026-12-25T23:59:41.408Z"
-        },
-        {
-          "source": "TheSportsDB",
-          "provider": "thesportsdb.com",
-          "source_url": "https://www.thesportsdb.com/",
-          "external_id": "2496828",
-          "verified_at": "2026-12-25T16:12:52.768Z"
-        },
-        {
-          "source": "SportAPI.ai",
-          "provider": "sportapi.ai",
-          "source_url": "https://sportapi.ai/",
-          "external_id": "19415963",
-          "verified_at": "2026-12-26T06:43:23.414Z"
+          "source_url": "https://www.espn.com/soccer/scoreboard/_/league/eng.2",
+          "external_id": "espn-401880075",
+          "verified_at": "2026-12-25T21:12:12.689Z"
         }
       ],
-      "invalid_records": []
+      "invalid_records": [
+        {
+          "source": "OpenFootball",
+          "provider": "openfootball.org",
+          "source_url": "https://github.com/openfootball/football.json/blob/master/2026-27/en.2.json",
+          "external_id": "openfootball:2026-27:en.2.json:2026-12-26:bolton wanderers:burnley",
+          "verified_at": "2026-12-26T06:20:02.952Z",
+          "reasons": [
+            "upstream_independence_not_verified"
+          ]
+        }
+      ]
     },
     {
       "match_id": "sportapi-football:19416011",
@@ -337,6 +296,47 @@
           "provider": "sportapi.ai",
           "source_url": "https://sportapi.ai/",
           "external_id": "19416023",
+          "verified_at": "2026-12-26T06:43:23.414Z"
+        }
+      ],
+      "invalid_records": []
+    },
+    {
+      "match_id": "espn-401878906",
+      "sport": "football",
+      "home": "Club Brugge",
+      "away": "Charleroi",
+      "kickoff_utc": "2026-12-26T12:30:00.000Z",
+      "status": "provenance_multi_source",
+      "independent_source_count": 3,
+      "providers": [
+        "espn.com",
+        "sportapi.ai",
+        "thesportsdb.com"
+      ],
+      "valid_source_records": 3,
+      "invalid_source_records": 0,
+      "latest_verified_at": "2026-12-26T08:15:20.001Z",
+      "evidence": [
+        {
+          "source": "ESPN",
+          "provider": "espn.com",
+          "source_url": "https://www.espn.com/soccer/scoreboard/_/league/bel.1",
+          "external_id": "espn-401878906",
+          "verified_at": "2026-12-25T23:59:41.408Z"
+        },
+        {
+          "source": "TheSportsDB",
+          "provider": "thesportsdb.com",
+          "source_url": "https://www.thesportsdb.com/",
+          "external_id": "2496828",
+          "verified_at": "2026-12-26T08:15:20.001Z"
+        },
+        {
+          "source": "SportAPI.ai",
+          "provider": "sportapi.ai",
+          "source_url": "https://sportapi.ai/",
+          "external_id": "19415963",
           "verified_at": "2026-12-26T06:43:23.414Z"
         }
       ],
@@ -696,7 +696,7 @@
           "provider": "openfootball.org",
           "source_url": "https://github.com/openfootball/football.json/blob/master/2026-27/en.1.json",
           "external_id": "openfootball:2026-27:en.1.json:2026-12-26:everton:sunderland",
-          "verified_at": "2026-12-25T21:46:11.339Z",
+          "verified_at": "2026-12-26T06:20:02.952Z",
           "reasons": [
             "upstream_independence_not_verified"
           ]
@@ -732,7 +732,7 @@
           "provider": "openfootball.org",
           "source_url": "https://github.com/openfootball/football.json/blob/master/2026-27/en.1.json",
           "external_id": "openfootball:2026-27:en.1.json:2026-12-26:fulham:brighton hove albion",
-          "verified_at": "2026-12-25T21:46:11.339Z",
+          "verified_at": "2026-12-26T06:20:02.952Z",
           "reasons": [
             "upstream_independence_not_verified"
           ]
@@ -765,6 +765,283 @@
       "invalid_records": []
     },
     {
+      "match_id": "espn-401878903",
+      "sport": "football",
+      "home": "KV Kortrijk",
+      "away": "Cercle Brugge KSV",
+      "kickoff_utc": "2026-12-26T15:00:00.000Z",
+      "status": "single_source_review",
+      "independent_source_count": 1,
+      "providers": [
+        "espn.com"
+      ],
+      "valid_source_records": 1,
+      "invalid_source_records": 0,
+      "latest_verified_at": "2026-12-25T23:59:41.408Z",
+      "evidence": [
+        {
+          "source": "ESPN",
+          "provider": "espn.com",
+          "source_url": "https://www.espn.com/soccer/scoreboard/_/league/bel.1",
+          "external_id": "espn-401878903",
+          "verified_at": "2026-12-25T23:59:41.408Z"
+        }
+      ],
+      "invalid_records": []
+    },
+    {
+      "match_id": "espn-401879680",
+      "sport": "football",
+      "home": "Stoke City",
+      "away": "Wrexham",
+      "kickoff_utc": "2026-12-26T15:00:00.000Z",
+      "status": "single_source_review",
+      "independent_source_count": 1,
+      "providers": [
+        "espn.com"
+      ],
+      "valid_source_records": 1,
+      "invalid_source_records": 1,
+      "latest_verified_at": "2026-12-25T21:12:12.689Z",
+      "evidence": [
+        {
+          "source": "ESPN",
+          "provider": "espn.com",
+          "source_url": "https://www.espn.com/soccer/scoreboard/_/league/eng.2",
+          "external_id": "espn-401879680",
+          "verified_at": "2026-12-25T21:12:12.689Z"
+        }
+      ],
+      "invalid_records": [
+        {
+          "source": "OpenFootball",
+          "provider": "openfootball.org",
+          "source_url": "https://github.com/openfootball/football.json/blob/master/2026-27/en.2.json",
+          "external_id": "openfootball:2026-27:en.2.json:2026-12-26:stoke city:wrexham",
+          "verified_at": "2026-12-26T06:20:02.952Z",
+          "reasons": [
+            "upstream_independence_not_verified"
+          ]
+        }
+      ]
+    },
+    {
+      "match_id": "espn-401880076",
+      "sport": "football",
+      "home": "Blackburn Rovers",
+      "away": "Birmingham City",
+      "kickoff_utc": "2026-12-26T15:00:00.000Z",
+      "status": "single_source_review",
+      "independent_source_count": 1,
+      "providers": [
+        "espn.com"
+      ],
+      "valid_source_records": 1,
+      "invalid_source_records": 1,
+      "latest_verified_at": "2026-12-25T21:12:12.689Z",
+      "evidence": [
+        {
+          "source": "ESPN",
+          "provider": "espn.com",
+          "source_url": "https://www.espn.com/soccer/scoreboard/_/league/eng.2",
+          "external_id": "espn-401880076",
+          "verified_at": "2026-12-25T21:12:12.689Z"
+        }
+      ],
+      "invalid_records": [
+        {
+          "source": "OpenFootball",
+          "provider": "openfootball.org",
+          "source_url": "https://github.com/openfootball/football.json/blob/master/2026-27/en.2.json",
+          "external_id": "openfootball:2026-27:en.2.json:2026-12-26:blackburn rovers:birmingham city",
+          "verified_at": "2026-12-26T06:20:02.952Z",
+          "reasons": [
+            "upstream_independence_not_verified"
+          ]
+        }
+      ]
+    },
+    {
+      "match_id": "espn-401880072",
+      "sport": "football",
+      "home": "Lincoln City",
+      "away": "West Bromwich Albion",
+      "kickoff_utc": "2026-12-26T15:00:00.000Z",
+      "status": "single_source_review",
+      "independent_source_count": 1,
+      "providers": [
+        "espn.com"
+      ],
+      "valid_source_records": 1,
+      "invalid_source_records": 1,
+      "latest_verified_at": "2026-12-25T21:12:12.689Z",
+      "evidence": [
+        {
+          "source": "ESPN",
+          "provider": "espn.com",
+          "source_url": "https://www.espn.com/soccer/scoreboard/_/league/eng.2",
+          "external_id": "espn-401880072",
+          "verified_at": "2026-12-25T21:12:12.689Z"
+        }
+      ],
+      "invalid_records": [
+        {
+          "source": "OpenFootball",
+          "provider": "openfootball.org",
+          "source_url": "https://github.com/openfootball/football.json/blob/master/2026-27/en.2.json",
+          "external_id": "openfootball:2026-27:en.2.json:2026-12-26:lincoln city:west bromwich albion",
+          "verified_at": "2026-12-26T06:20:02.952Z",
+          "reasons": [
+            "upstream_independence_not_verified"
+          ]
+        }
+      ]
+    },
+    {
+      "match_id": "espn-401879678",
+      "sport": "football",
+      "home": "Wolverhampton Wanderers",
+      "away": "Swansea City",
+      "kickoff_utc": "2026-12-26T15:00:00.000Z",
+      "status": "single_source_review",
+      "independent_source_count": 1,
+      "providers": [
+        "espn.com"
+      ],
+      "valid_source_records": 1,
+      "invalid_source_records": 1,
+      "latest_verified_at": "2026-12-25T21:12:12.689Z",
+      "evidence": [
+        {
+          "source": "ESPN",
+          "provider": "espn.com",
+          "source_url": "https://www.espn.com/soccer/scoreboard/_/league/eng.2",
+          "external_id": "espn-401879678",
+          "verified_at": "2026-12-25T21:12:12.689Z"
+        }
+      ],
+      "invalid_records": [
+        {
+          "source": "OpenFootball",
+          "provider": "openfootball.org",
+          "source_url": "https://github.com/openfootball/football.json/blob/master/2026-27/en.2.json",
+          "external_id": "openfootball:2026-27:en.2.json:2026-12-26:wolverhampton wanderers:swansea city",
+          "verified_at": "2026-12-26T06:20:02.952Z",
+          "reasons": [
+            "upstream_independence_not_verified"
+          ]
+        }
+      ]
+    },
+    {
+      "match_id": "espn-401880073",
+      "sport": "football",
+      "home": "Charlton Athletic",
+      "away": "Southampton",
+      "kickoff_utc": "2026-12-26T15:00:00.000Z",
+      "status": "single_source_review",
+      "independent_source_count": 1,
+      "providers": [
+        "espn.com"
+      ],
+      "valid_source_records": 1,
+      "invalid_source_records": 1,
+      "latest_verified_at": "2026-12-25T21:12:12.689Z",
+      "evidence": [
+        {
+          "source": "ESPN",
+          "provider": "espn.com",
+          "source_url": "https://www.espn.com/soccer/scoreboard/_/league/eng.2",
+          "external_id": "espn-401880073",
+          "verified_at": "2026-12-25T21:12:12.689Z"
+        }
+      ],
+      "invalid_records": [
+        {
+          "source": "OpenFootball",
+          "provider": "openfootball.org",
+          "source_url": "https://github.com/openfootball/football.json/blob/master/2026-27/en.2.json",
+          "external_id": "openfootball:2026-27:en.2.json:2026-12-26:charlton athletic:southampton",
+          "verified_at": "2026-12-26T06:20:02.952Z",
+          "reasons": [
+            "upstream_independence_not_verified"
+          ]
+        }
+      ]
+    },
+    {
+      "match_id": "espn-401880071",
+      "sport": "football",
+      "home": "Portsmouth",
+      "away": "Watford",
+      "kickoff_utc": "2026-12-26T15:00:00.000Z",
+      "status": "single_source_review",
+      "independent_source_count": 1,
+      "providers": [
+        "espn.com"
+      ],
+      "valid_source_records": 1,
+      "invalid_source_records": 1,
+      "latest_verified_at": "2026-12-25T21:12:12.689Z",
+      "evidence": [
+        {
+          "source": "ESPN",
+          "provider": "espn.com",
+          "source_url": "https://www.espn.com/soccer/scoreboard/_/league/eng.2",
+          "external_id": "espn-401880071",
+          "verified_at": "2026-12-25T21:12:12.689Z"
+        }
+      ],
+      "invalid_records": [
+        {
+          "source": "OpenFootball",
+          "provider": "openfootball.org",
+          "source_url": "https://github.com/openfootball/football.json/blob/master/2026-27/en.2.json",
+          "external_id": "openfootball:2026-27:en.2.json:2026-12-26:portsmouth:watford",
+          "verified_at": "2026-12-26T06:20:02.952Z",
+          "reasons": [
+            "upstream_independence_not_verified"
+          ]
+        }
+      ]
+    },
+    {
+      "match_id": "espn-401880074",
+      "sport": "football",
+      "home": "Cardiff City",
+      "away": "Millwall",
+      "kickoff_utc": "2026-12-26T15:00:00.000Z",
+      "status": "single_source_review",
+      "independent_source_count": 1,
+      "providers": [
+        "espn.com"
+      ],
+      "valid_source_records": 1,
+      "invalid_source_records": 1,
+      "latest_verified_at": "2026-12-25T21:12:12.689Z",
+      "evidence": [
+        {
+          "source": "ESPN",
+          "provider": "espn.com",
+          "source_url": "https://www.espn.com/soccer/scoreboard/_/league/eng.2",
+          "external_id": "espn-401880074",
+          "verified_at": "2026-12-25T21:12:12.689Z"
+        }
+      ],
+      "invalid_records": [
+        {
+          "source": "OpenFootball",
+          "provider": "openfootball.org",
+          "source_url": "https://github.com/openfootball/football.json/blob/master/2026-27/en.2.json",
+          "external_id": "openfootball:2026-27:en.2.json:2026-12-26:cardiff city:millwall",
+          "verified_at": "2026-12-26T06:20:02.952Z",
+          "reasons": [
+            "upstream_independence_not_verified"
+          ]
+        }
+      ]
+    },
+    {
       "match_id": "espn-401879196",
       "sport": "football",
       "home": "Ipswich Town",
@@ -793,7 +1070,115 @@
           "provider": "openfootball.org",
           "source_url": "https://github.com/openfootball/football.json/blob/master/2026-27/en.1.json",
           "external_id": "openfootball:2026-27:en.1.json:2026-12-26:ipswich town:brentford",
-          "verified_at": "2026-12-25T21:46:11.339Z",
+          "verified_at": "2026-12-26T06:20:02.952Z",
+          "reasons": [
+            "upstream_independence_not_verified"
+          ]
+        }
+      ]
+    },
+    {
+      "match_id": "espn-401879679",
+      "sport": "football",
+      "home": "West Ham United",
+      "away": "Norwich City",
+      "kickoff_utc": "2026-12-26T15:00:00.000Z",
+      "status": "single_source_review",
+      "independent_source_count": 1,
+      "providers": [
+        "espn.com"
+      ],
+      "valid_source_records": 1,
+      "invalid_source_records": 1,
+      "latest_verified_at": "2026-12-25T21:12:12.689Z",
+      "evidence": [
+        {
+          "source": "ESPN",
+          "provider": "espn.com",
+          "source_url": "https://www.espn.com/soccer/scoreboard/_/league/eng.2",
+          "external_id": "espn-401879679",
+          "verified_at": "2026-12-25T21:12:12.689Z"
+        }
+      ],
+      "invalid_records": [
+        {
+          "source": "OpenFootball",
+          "provider": "openfootball.org",
+          "source_url": "https://github.com/openfootball/football.json/blob/master/2026-27/en.2.json",
+          "external_id": "openfootball:2026-27:en.2.json:2026-12-26:west ham united:norwich city",
+          "verified_at": "2026-12-26T06:20:02.952Z",
+          "reasons": [
+            "upstream_independence_not_verified"
+          ]
+        }
+      ]
+    },
+    {
+      "match_id": "espn-401880070",
+      "sport": "football",
+      "home": "Preston North End",
+      "away": "Derby County",
+      "kickoff_utc": "2026-12-26T15:00:00.000Z",
+      "status": "single_source_review",
+      "independent_source_count": 1,
+      "providers": [
+        "espn.com"
+      ],
+      "valid_source_records": 1,
+      "invalid_source_records": 1,
+      "latest_verified_at": "2026-12-25T21:12:12.689Z",
+      "evidence": [
+        {
+          "source": "ESPN",
+          "provider": "espn.com",
+          "source_url": "https://www.espn.com/soccer/scoreboard/_/league/eng.2",
+          "external_id": "espn-401880070",
+          "verified_at": "2026-12-25T21:12:12.689Z"
+        }
+      ],
+      "invalid_records": [
+        {
+          "source": "OpenFootball",
+          "provider": "openfootball.org",
+          "source_url": "https://github.com/openfootball/football.json/blob/master/2026-27/en.2.json",
+          "external_id": "openfootball:2026-27:en.2.json:2026-12-26:preston north end:derby county",
+          "verified_at": "2026-12-26T06:20:02.952Z",
+          "reasons": [
+            "upstream_independence_not_verified"
+          ]
+        }
+      ]
+    },
+    {
+      "match_id": "espn-401880069",
+      "sport": "football",
+      "home": "Queens Park Rangers",
+      "away": "Bristol City",
+      "kickoff_utc": "2026-12-26T15:00:00.000Z",
+      "status": "single_source_review",
+      "independent_source_count": 1,
+      "providers": [
+        "espn.com"
+      ],
+      "valid_source_records": 1,
+      "invalid_source_records": 1,
+      "latest_verified_at": "2026-12-25T21:12:12.689Z",
+      "evidence": [
+        {
+          "source": "ESPN",
+          "provider": "espn.com",
+          "source_url": "https://www.espn.com/soccer/scoreboard/_/league/eng.2",
+          "external_id": "espn-401880069",
+          "verified_at": "2026-12-25T21:12:12.689Z"
+        }
+      ],
+      "invalid_records": [
+        {
+          "source": "OpenFootball",
+          "provider": "openfootball.org",
+          "source_url": "https://github.com/openfootball/football.json/blob/master/2026-27/en.2.json",
+          "external_id": "openfootball:2026-27:en.2.json:2026-12-26:queens park rangers:bristol city",
+          "verified_at": "2026-12-26T06:20:02.952Z",
           "reasons": [
             "upstream_independence_not_verified"
           ]
@@ -837,538 +1222,6 @@
           "source_url": "https://sportapi.ai/",
           "external_id": "19415972",
           "verified_at": "2026-12-26T06:43:23.414Z"
-        }
-      ],
-      "invalid_records": []
-    },
-    {
-      "match_id": "espn-401880076",
-      "sport": "football",
-      "home": "Blackburn Rovers",
-      "away": "Birmingham City",
-      "kickoff_utc": "2026-12-26T15:00:00.000Z",
-      "status": "single_source_review",
-      "independent_source_count": 1,
-      "providers": [
-        "espn.com"
-      ],
-      "valid_source_records": 1,
-      "invalid_source_records": 1,
-      "latest_verified_at": "2026-12-25T21:12:12.689Z",
-      "evidence": [
-        {
-          "source": "ESPN",
-          "provider": "espn.com",
-          "source_url": "https://www.espn.com/soccer/scoreboard/_/league/eng.2",
-          "external_id": "espn-401880076",
-          "verified_at": "2026-12-25T21:12:12.689Z"
-        }
-      ],
-      "invalid_records": [
-        {
-          "source": "OpenFootball",
-          "provider": "openfootball.org",
-          "source_url": "https://github.com/openfootball/football.json/blob/master/2026-27/en.2.json",
-          "external_id": "openfootball:2026-27:en.2.json:2026-12-26:blackburn rovers:birmingham city",
-          "verified_at": "2026-12-25T21:46:11.339Z",
-          "reasons": [
-            "upstream_independence_not_verified"
-          ]
-        }
-      ]
-    },
-    {
-      "match_id": "espn-401880074",
-      "sport": "football",
-      "home": "Cardiff City",
-      "away": "Millwall",
-      "kickoff_utc": "2026-12-26T15:00:00.000Z",
-      "status": "single_source_review",
-      "independent_source_count": 1,
-      "providers": [
-        "espn.com"
-      ],
-      "valid_source_records": 1,
-      "invalid_source_records": 1,
-      "latest_verified_at": "2026-12-25T21:12:12.689Z",
-      "evidence": [
-        {
-          "source": "ESPN",
-          "provider": "espn.com",
-          "source_url": "https://www.espn.com/soccer/scoreboard/_/league/eng.2",
-          "external_id": "espn-401880074",
-          "verified_at": "2026-12-25T21:12:12.689Z"
-        }
-      ],
-      "invalid_records": [
-        {
-          "source": "OpenFootball",
-          "provider": "openfootball.org",
-          "source_url": "https://github.com/openfootball/football.json/blob/master/2026-27/en.2.json",
-          "external_id": "openfootball:2026-27:en.2.json:2026-12-26:cardiff city:millwall",
-          "verified_at": "2026-12-25T21:46:11.339Z",
-          "reasons": [
-            "upstream_independence_not_verified"
-          ]
-        }
-      ]
-    },
-    {
-      "match_id": "espn-401880073",
-      "sport": "football",
-      "home": "Charlton Athletic",
-      "away": "Southampton",
-      "kickoff_utc": "2026-12-26T15:00:00.000Z",
-      "status": "single_source_review",
-      "independent_source_count": 1,
-      "providers": [
-        "espn.com"
-      ],
-      "valid_source_records": 1,
-      "invalid_source_records": 1,
-      "latest_verified_at": "2026-12-25T21:12:12.689Z",
-      "evidence": [
-        {
-          "source": "ESPN",
-          "provider": "espn.com",
-          "source_url": "https://www.espn.com/soccer/scoreboard/_/league/eng.2",
-          "external_id": "espn-401880073",
-          "verified_at": "2026-12-25T21:12:12.689Z"
-        }
-      ],
-      "invalid_records": [
-        {
-          "source": "OpenFootball",
-          "provider": "openfootball.org",
-          "source_url": "https://github.com/openfootball/football.json/blob/master/2026-27/en.2.json",
-          "external_id": "openfootball:2026-27:en.2.json:2026-12-26:charlton athletic:southampton",
-          "verified_at": "2026-12-25T21:46:11.339Z",
-          "reasons": [
-            "upstream_independence_not_verified"
-          ]
-        }
-      ]
-    },
-    {
-      "match_id": "espn-401880072",
-      "sport": "football",
-      "home": "Lincoln City",
-      "away": "West Bromwich Albion",
-      "kickoff_utc": "2026-12-26T15:00:00.000Z",
-      "status": "single_source_review",
-      "independent_source_count": 1,
-      "providers": [
-        "espn.com"
-      ],
-      "valid_source_records": 1,
-      "invalid_source_records": 1,
-      "latest_verified_at": "2026-12-25T21:12:12.689Z",
-      "evidence": [
-        {
-          "source": "ESPN",
-          "provider": "espn.com",
-          "source_url": "https://www.espn.com/soccer/scoreboard/_/league/eng.2",
-          "external_id": "espn-401880072",
-          "verified_at": "2026-12-25T21:12:12.689Z"
-        }
-      ],
-      "invalid_records": [
-        {
-          "source": "OpenFootball",
-          "provider": "openfootball.org",
-          "source_url": "https://github.com/openfootball/football.json/blob/master/2026-27/en.2.json",
-          "external_id": "openfootball:2026-27:en.2.json:2026-12-26:lincoln city:west bromwich albion",
-          "verified_at": "2026-12-25T21:46:11.339Z",
-          "reasons": [
-            "upstream_independence_not_verified"
-          ]
-        }
-      ]
-    },
-    {
-      "match_id": "espn-401880071",
-      "sport": "football",
-      "home": "Portsmouth",
-      "away": "Watford",
-      "kickoff_utc": "2026-12-26T15:00:00.000Z",
-      "status": "single_source_review",
-      "independent_source_count": 1,
-      "providers": [
-        "espn.com"
-      ],
-      "valid_source_records": 1,
-      "invalid_source_records": 1,
-      "latest_verified_at": "2026-12-25T21:12:12.689Z",
-      "evidence": [
-        {
-          "source": "ESPN",
-          "provider": "espn.com",
-          "source_url": "https://www.espn.com/soccer/scoreboard/_/league/eng.2",
-          "external_id": "espn-401880071",
-          "verified_at": "2026-12-25T21:12:12.689Z"
-        }
-      ],
-      "invalid_records": [
-        {
-          "source": "OpenFootball",
-          "provider": "openfootball.org",
-          "source_url": "https://github.com/openfootball/football.json/blob/master/2026-27/en.2.json",
-          "external_id": "openfootball:2026-27:en.2.json:2026-12-26:portsmouth:watford",
-          "verified_at": "2026-12-25T21:46:11.339Z",
-          "reasons": [
-            "upstream_independence_not_verified"
-          ]
-        }
-      ]
-    },
-    {
-      "match_id": "espn-401880070",
-      "sport": "football",
-      "home": "Preston North End",
-      "away": "Derby County",
-      "kickoff_utc": "2026-12-26T15:00:00.000Z",
-      "status": "single_source_review",
-      "independent_source_count": 1,
-      "providers": [
-        "espn.com"
-      ],
-      "valid_source_records": 1,
-      "invalid_source_records": 1,
-      "latest_verified_at": "2026-12-25T21:12:12.689Z",
-      "evidence": [
-        {
-          "source": "ESPN",
-          "provider": "espn.com",
-          "source_url": "https://www.espn.com/soccer/scoreboard/_/league/eng.2",
-          "external_id": "espn-401880070",
-          "verified_at": "2026-12-25T21:12:12.689Z"
-        }
-      ],
-      "invalid_records": [
-        {
-          "source": "OpenFootball",
-          "provider": "openfootball.org",
-          "source_url": "https://github.com/openfootball/football.json/blob/master/2026-27/en.2.json",
-          "external_id": "openfootball:2026-27:en.2.json:2026-12-26:preston north end:derby county",
-          "verified_at": "2026-12-25T21:46:11.339Z",
-          "reasons": [
-            "upstream_independence_not_verified"
-          ]
-        }
-      ]
-    },
-    {
-      "match_id": "espn-401880069",
-      "sport": "football",
-      "home": "Queens Park Rangers",
-      "away": "Bristol City",
-      "kickoff_utc": "2026-12-26T15:00:00.000Z",
-      "status": "single_source_review",
-      "independent_source_count": 1,
-      "providers": [
-        "espn.com"
-      ],
-      "valid_source_records": 1,
-      "invalid_source_records": 1,
-      "latest_verified_at": "2026-12-25T21:12:12.689Z",
-      "evidence": [
-        {
-          "source": "ESPN",
-          "provider": "espn.com",
-          "source_url": "https://www.espn.com/soccer/scoreboard/_/league/eng.2",
-          "external_id": "espn-401880069",
-          "verified_at": "2026-12-25T21:12:12.689Z"
-        }
-      ],
-      "invalid_records": [
-        {
-          "source": "OpenFootball",
-          "provider": "openfootball.org",
-          "source_url": "https://github.com/openfootball/football.json/blob/master/2026-27/en.2.json",
-          "external_id": "openfootball:2026-27:en.2.json:2026-12-26:queens park rangers:bristol city",
-          "verified_at": "2026-12-25T21:46:11.339Z",
-          "reasons": [
-            "upstream_independence_not_verified"
-          ]
-        }
-      ]
-    },
-    {
-      "match_id": "espn-401879680",
-      "sport": "football",
-      "home": "Stoke City",
-      "away": "Wrexham",
-      "kickoff_utc": "2026-12-26T15:00:00.000Z",
-      "status": "single_source_review",
-      "independent_source_count": 1,
-      "providers": [
-        "espn.com"
-      ],
-      "valid_source_records": 1,
-      "invalid_source_records": 1,
-      "latest_verified_at": "2026-12-25T21:12:12.689Z",
-      "evidence": [
-        {
-          "source": "ESPN",
-          "provider": "espn.com",
-          "source_url": "https://www.espn.com/soccer/scoreboard/_/league/eng.2",
-          "external_id": "espn-401879680",
-          "verified_at": "2026-12-25T21:12:12.689Z"
-        }
-      ],
-      "invalid_records": [
-        {
-          "source": "OpenFootball",
-          "provider": "openfootball.org",
-          "source_url": "https://github.com/openfootball/football.json/blob/master/2026-27/en.2.json",
-          "external_id": "openfootball:2026-27:en.2.json:2026-12-26:stoke city:wrexham",
-          "verified_at": "2026-12-25T21:46:11.339Z",
-          "reasons": [
-            "upstream_independence_not_verified"
-          ]
-        }
-      ]
-    },
-    {
-      "match_id": "espn-401879679",
-      "sport": "football",
-      "home": "West Ham United",
-      "away": "Norwich City",
-      "kickoff_utc": "2026-12-26T15:00:00.000Z",
-      "status": "single_source_review",
-      "independent_source_count": 1,
-      "providers": [
-        "espn.com"
-      ],
-      "valid_source_records": 1,
-      "invalid_source_records": 1,
-      "latest_verified_at": "2026-12-25T21:12:12.689Z",
-      "evidence": [
-        {
-          "source": "ESPN",
-          "provider": "espn.com",
-          "source_url": "https://www.espn.com/soccer/scoreboard/_/league/eng.2",
-          "external_id": "espn-401879679",
-          "verified_at": "2026-12-25T21:12:12.689Z"
-        }
-      ],
-      "invalid_records": [
-        {
-          "source": "OpenFootball",
-          "provider": "openfootball.org",
-          "source_url": "https://github.com/openfootball/football.json/blob/master/2026-27/en.2.json",
-          "external_id": "openfootball:2026-27:en.2.json:2026-12-26:west ham united:norwich city",
-          "verified_at": "2026-12-25T21:46:11.339Z",
-          "reasons": [
-            "upstream_independence_not_verified"
-          ]
-        }
-      ]
-    },
-    {
-      "match_id": "espn-401879678",
-      "sport": "football",
-      "home": "Wolverhampton Wanderers",
-      "away": "Swansea City",
-      "kickoff_utc": "2026-12-26T15:00:00.000Z",
-      "status": "single_source_review",
-      "independent_source_count": 1,
-      "providers": [
-        "espn.com"
-      ],
-      "valid_source_records": 1,
-      "invalid_source_records": 1,
-      "latest_verified_at": "2026-12-25T21:12:12.689Z",
-      "evidence": [
-        {
-          "source": "ESPN",
-          "provider": "espn.com",
-          "source_url": "https://www.espn.com/soccer/scoreboard/_/league/eng.2",
-          "external_id": "espn-401879678",
-          "verified_at": "2026-12-25T21:12:12.689Z"
-        }
-      ],
-      "invalid_records": [
-        {
-          "source": "OpenFootball",
-          "provider": "openfootball.org",
-          "source_url": "https://github.com/openfootball/football.json/blob/master/2026-27/en.2.json",
-          "external_id": "openfootball:2026-27:en.2.json:2026-12-26:wolverhampton wanderers:swansea city",
-          "verified_at": "2026-12-25T21:46:11.339Z",
-          "reasons": [
-            "upstream_independence_not_verified"
-          ]
-        }
-      ]
-    },
-    {
-      "match_id": "2494524",
-      "sport": "football",
-      "home": "Celtic",
-      "away": "Motherwell",
-      "kickoff_utc": "2026-12-26T15:00:00.000Z",
-      "status": "provenance_multi_source",
-      "independent_source_count": 3,
-      "providers": [
-        "espn.com",
-        "sportapi.ai",
-        "thesportsdb.com"
-      ],
-      "valid_source_records": 4,
-      "invalid_source_records": 0,
-      "latest_verified_at": "2026-12-26T06:43:23.414Z",
-      "evidence": [
-        {
-          "source": "ESPN",
-          "provider": "espn.com",
-          "source_url": "https://www.espn.com/soccer/scoreboard/_/league/sco.1",
-          "external_id": "2494524",
-          "verified_at": "2026-12-24T13:44:12.856Z"
-        },
-        {
-          "source": "TheSportsDB",
-          "provider": "thesportsdb.com",
-          "source_url": "https://www.thesportsdb.com/",
-          "external_id": "2494524",
-          "verified_at": "2026-12-25T15:47:18.222Z"
-        },
-        {
-          "source": "ESPN",
-          "provider": "espn.com",
-          "source_url": "https://www.espn.com/soccer/scoreboard/_/league/sco.1",
-          "external_id": "espn-401878302",
-          "verified_at": "2026-12-25T23:59:13.214Z"
-        },
-        {
-          "source": "SportAPI.ai",
-          "provider": "sportapi.ai",
-          "source_url": "https://sportapi.ai/",
-          "external_id": "19416054",
-          "verified_at": "2026-12-26T06:43:23.414Z"
-        }
-      ],
-      "invalid_records": []
-    },
-    {
-      "match_id": "espn-401878301",
-      "sport": "football",
-      "home": "Dundee",
-      "away": "St Mirren",
-      "kickoff_utc": "2026-12-26T15:00:00.000Z",
-      "status": "provenance_multi_source",
-      "independent_source_count": 2,
-      "providers": [
-        "espn.com",
-        "sportapi.ai"
-      ],
-      "valid_source_records": 2,
-      "invalid_source_records": 0,
-      "latest_verified_at": "2026-12-26T06:43:23.414Z",
-      "evidence": [
-        {
-          "source": "ESPN",
-          "provider": "espn.com",
-          "source_url": "https://www.espn.com/soccer/scoreboard/_/league/sco.1",
-          "external_id": "espn-401878301",
-          "verified_at": "2026-12-25T23:59:13.214Z"
-        },
-        {
-          "source": "SportAPI.ai",
-          "provider": "sportapi.ai",
-          "source_url": "https://sportapi.ai/",
-          "external_id": "19416055",
-          "verified_at": "2026-12-26T06:43:23.414Z"
-        }
-      ],
-      "invalid_records": []
-    },
-    {
-      "match_id": "espn-401878300",
-      "sport": "football",
-      "home": "Falkirk",
-      "away": "Dundee United",
-      "kickoff_utc": "2026-12-26T15:00:00.000Z",
-      "status": "provenance_multi_source",
-      "independent_source_count": 2,
-      "providers": [
-        "espn.com",
-        "sportapi.ai"
-      ],
-      "valid_source_records": 2,
-      "invalid_source_records": 0,
-      "latest_verified_at": "2026-12-26T06:43:23.414Z",
-      "evidence": [
-        {
-          "source": "ESPN",
-          "provider": "espn.com",
-          "source_url": "https://www.espn.com/soccer/scoreboard/_/league/sco.1",
-          "external_id": "espn-401878300",
-          "verified_at": "2026-12-25T23:59:13.214Z"
-        },
-        {
-          "source": "SportAPI.ai",
-          "provider": "sportapi.ai",
-          "source_url": "https://sportapi.ai/",
-          "external_id": "19416056",
-          "verified_at": "2026-12-26T06:43:23.414Z"
-        }
-      ],
-      "invalid_records": []
-    },
-    {
-      "match_id": "espn-401878297",
-      "sport": "football",
-      "home": "St Johnstone",
-      "away": "Aberdeen",
-      "kickoff_utc": "2026-12-26T15:00:00.000Z",
-      "status": "provenance_multi_source",
-      "independent_source_count": 2,
-      "providers": [
-        "espn.com",
-        "sportapi.ai"
-      ],
-      "valid_source_records": 2,
-      "invalid_source_records": 0,
-      "latest_verified_at": "2026-12-26T06:43:23.414Z",
-      "evidence": [
-        {
-          "source": "ESPN",
-          "provider": "espn.com",
-          "source_url": "https://www.espn.com/soccer/scoreboard/_/league/sco.1",
-          "external_id": "espn-401878297",
-          "verified_at": "2026-12-25T23:59:13.214Z"
-        },
-        {
-          "source": "SportAPI.ai",
-          "provider": "sportapi.ai",
-          "source_url": "https://sportapi.ai/",
-          "external_id": "19416057",
-          "verified_at": "2026-12-26T06:43:23.414Z"
-        }
-      ],
-      "invalid_records": []
-    },
-    {
-      "match_id": "espn-401878903",
-      "sport": "football",
-      "home": "KV Kortrijk",
-      "away": "Cercle Brugge KSV",
-      "kickoff_utc": "2026-12-26T15:00:00.000Z",
-      "status": "single_source_review",
-      "independent_source_count": 1,
-      "providers": [
-        "espn.com"
-      ],
-      "valid_source_records": 1,
-      "invalid_source_records": 0,
-      "latest_verified_at": "2026-12-25T23:59:41.408Z",
-      "evidence": [
-        {
-          "source": "ESPN",
-          "provider": "espn.com",
-          "source_url": "https://www.espn.com/soccer/scoreboard/_/league/bel.1",
-          "external_id": "espn-401878903",
-          "verified_at": "2026-12-25T23:59:41.408Z"
         }
       ],
       "invalid_records": []
@@ -3399,6 +3252,153 @@
       "invalid_records": []
     },
     {
+      "match_id": "2494524",
+      "sport": "football",
+      "home": "Celtic",
+      "away": "Motherwell",
+      "kickoff_utc": "2026-12-26T15:00:00.000Z",
+      "status": "provenance_multi_source",
+      "independent_source_count": 3,
+      "providers": [
+        "espn.com",
+        "sportapi.ai",
+        "thesportsdb.com"
+      ],
+      "valid_source_records": 4,
+      "invalid_source_records": 0,
+      "latest_verified_at": "2026-12-26T08:15:46.524Z",
+      "evidence": [
+        {
+          "source": "ESPN",
+          "provider": "espn.com",
+          "source_url": "https://www.espn.com/soccer/scoreboard/_/league/sco.1",
+          "external_id": "2494524",
+          "verified_at": "2026-12-24T13:44:12.856Z"
+        },
+        {
+          "source": "TheSportsDB",
+          "provider": "thesportsdb.com",
+          "source_url": "https://www.thesportsdb.com/",
+          "external_id": "2494524",
+          "verified_at": "2026-12-25T15:47:18.222Z"
+        },
+        {
+          "source": "ESPN",
+          "provider": "espn.com",
+          "source_url": "https://www.espn.com/soccer/scoreboard/_/league/sco.1",
+          "external_id": "espn-401878302",
+          "verified_at": "2026-12-26T08:15:46.524Z"
+        },
+        {
+          "source": "SportAPI.ai",
+          "provider": "sportapi.ai",
+          "source_url": "https://sportapi.ai/",
+          "external_id": "19416054",
+          "verified_at": "2026-12-26T06:43:23.414Z"
+        }
+      ],
+      "invalid_records": []
+    },
+    {
+      "match_id": "espn-401878301",
+      "sport": "football",
+      "home": "Dundee",
+      "away": "St Mirren",
+      "kickoff_utc": "2026-12-26T15:00:00.000Z",
+      "status": "provenance_multi_source",
+      "independent_source_count": 2,
+      "providers": [
+        "espn.com",
+        "sportapi.ai"
+      ],
+      "valid_source_records": 2,
+      "invalid_source_records": 0,
+      "latest_verified_at": "2026-12-26T08:15:46.524Z",
+      "evidence": [
+        {
+          "source": "ESPN",
+          "provider": "espn.com",
+          "source_url": "https://www.espn.com/soccer/scoreboard/_/league/sco.1",
+          "external_id": "espn-401878301",
+          "verified_at": "2026-12-26T08:15:46.524Z"
+        },
+        {
+          "source": "SportAPI.ai",
+          "provider": "sportapi.ai",
+          "source_url": "https://sportapi.ai/",
+          "external_id": "19416055",
+          "verified_at": "2026-12-26T06:43:23.414Z"
+        }
+      ],
+      "invalid_records": []
+    },
+    {
+      "match_id": "espn-401878300",
+      "sport": "football",
+      "home": "Falkirk",
+      "away": "Dundee United",
+      "kickoff_utc": "2026-12-26T15:00:00.000Z",
+      "status": "provenance_multi_source",
+      "independent_source_count": 2,
+      "providers": [
+        "espn.com",
+        "sportapi.ai"
+      ],
+      "valid_source_records": 2,
+      "invalid_source_records": 0,
+      "latest_verified_at": "2026-12-26T08:15:46.524Z",
+      "evidence": [
+        {
+          "source": "ESPN",
+          "provider": "espn.com",
+          "source_url": "https://www.espn.com/soccer/scoreboard/_/league/sco.1",
+          "external_id": "espn-401878300",
+          "verified_at": "2026-12-26T08:15:46.524Z"
+        },
+        {
+          "source": "SportAPI.ai",
+          "provider": "sportapi.ai",
+          "source_url": "https://sportapi.ai/",
+          "external_id": "19416056",
+          "verified_at": "2026-12-26T06:43:23.414Z"
+        }
+      ],
+      "invalid_records": []
+    },
+    {
+      "match_id": "espn-401878297",
+      "sport": "football",
+      "home": "St Johnstone",
+      "away": "Aberdeen",
+      "kickoff_utc": "2026-12-26T15:00:00.000Z",
+      "status": "provenance_multi_source",
+      "independent_source_count": 2,
+      "providers": [
+        "espn.com",
+        "sportapi.ai"
+      ],
+      "valid_source_records": 2,
+      "invalid_source_records": 0,
+      "latest_verified_at": "2026-12-26T08:15:46.524Z",
+      "evidence": [
+        {
+          "source": "ESPN",
+          "provider": "espn.com",
+          "source_url": "https://www.espn.com/soccer/scoreboard/_/league/sco.1",
+          "external_id": "espn-401878297",
+          "verified_at": "2026-12-26T08:15:46.524Z"
+        },
+        {
+          "source": "SportAPI.ai",
+          "provider": "sportapi.ai",
+          "source_url": "https://sportapi.ai/",
+          "external_id": "19416057",
+          "verified_at": "2026-12-26T06:43:23.414Z"
+        }
+      ],
+      "invalid_records": []
+    },
+    {
       "match_id": "sportapi-football:19429409",
       "sport": "football",
       "home": "Avellino",
@@ -3438,7 +3438,7 @@
       ],
       "valid_source_records": 3,
       "invalid_source_records": 0,
-      "latest_verified_at": "2026-12-25T20:37:45.146Z",
+      "latest_verified_at": "2026-12-26T08:15:39.972Z",
       "evidence": [
         {
           "source": "MediaFootDZ",
@@ -3459,7 +3459,7 @@
           "provider": "thesportsdb.com",
           "source_url": "https://www.thesportsdb.com/",
           "external_id": "2558911",
-          "verified_at": "2026-12-25T20:37:45.146Z"
+          "verified_at": "2026-12-26T08:15:39.972Z"
         }
       ],
       "invalid_records": []
@@ -3543,7 +3543,7 @@
           "provider": "openfootball.org",
           "source_url": "https://github.com/openfootball/football.json/blob/master/2026-27/en.1.json",
           "external_id": "openfootball:2026-27:en.1.json:2026-12-26:hull city:liverpool",
-          "verified_at": "2026-12-25T21:46:11.339Z",
+          "verified_at": "2026-12-26T06:20:02.952Z",
           "reasons": [
             "upstream_independence_not_verified"
           ]
@@ -3564,14 +3564,14 @@
       ],
       "valid_source_records": 2,
       "invalid_source_records": 0,
-      "latest_verified_at": "2026-12-26T06:43:23.414Z",
+      "latest_verified_at": "2026-12-26T08:15:46.524Z",
       "evidence": [
         {
           "source": "ESPN",
           "provider": "espn.com",
           "source_url": "https://www.espn.com/soccer/scoreboard/_/league/sco.1",
           "external_id": "espn-401878298",
-          "verified_at": "2026-12-25T23:59:13.214Z"
+          "verified_at": "2026-12-26T08:15:46.524Z"
         },
         {
           "source": "SportAPI.ai",
@@ -3766,7 +3766,7 @@
           "provider": "openfootball.org",
           "source_url": "https://github.com/openfootball/football.json/blob/master/2026-27/en.1.json",
           "external_id": "openfootball:2026-27:en.1.json:2026-12-26:newcastle united:manchester city",
-          "verified_at": "2026-12-25T21:46:11.339Z",
+          "verified_at": "2026-12-26T06:20:02.952Z",
           "reasons": [
             "upstream_independence_not_verified"
           ]
@@ -4348,26 +4348,34 @@
       "invalid_records": []
     },
     {
-      "match_id": "espn-401878736",
+      "match_id": "football-data-org:560706",
       "sport": "football",
-      "home": "Coventry City",
-      "away": "Chelsea",
+      "home": "Coventry City FC",
+      "away": "Chelsea FC",
       "kickoff_utc": "2026-12-27T14:00:00.000Z",
-      "status": "single_source_review",
-      "independent_source_count": 1,
+      "status": "provenance_multi_source",
+      "independent_source_count": 2,
       "providers": [
-        "espn.com"
+        "football-data.org",
+        "sportapi.ai"
       ],
-      "valid_source_records": 1,
+      "valid_source_records": 2,
       "invalid_source_records": 0,
-      "latest_verified_at": "2026-12-24T17:19:49.740Z",
+      "latest_verified_at": "2026-12-26T06:43:23.414Z",
       "evidence": [
         {
-          "source": "ESPN",
-          "provider": "espn.com",
-          "source_url": "https://www.espn.com/soccer/scoreboard/_/league/eng.1",
-          "external_id": "espn-401878736",
-          "verified_at": "2026-12-24T17:19:49.740Z"
+          "source": "football-data.org",
+          "provider": "football-data.org",
+          "source_url": "https://www.football-data.org/",
+          "external_id": "560706",
+          "verified_at": "2026-12-26T06:19:27.950Z"
+        },
+        {
+          "source": "SportAPI.ai",
+          "provider": "sportapi.ai",
+          "source_url": "https://sportapi.ai/",
+          "external_id": "19444061",
+          "verified_at": "2026-12-26T06:43:23.414Z"
         }
       ],
       "invalid_records": []
@@ -4706,26 +4714,34 @@
       "invalid_records": []
     },
     {
-      "match_id": "espn-401879195",
+      "match_id": "football-data-org:560703",
       "sport": "football",
-      "home": "Manchester United",
-      "away": "Nottingham Forest",
+      "home": "Manchester United FC",
+      "away": "Nottingham Forest FC",
       "kickoff_utc": "2026-12-27T16:30:00.000Z",
-      "status": "single_source_review",
-      "independent_source_count": 1,
+      "status": "provenance_multi_source",
+      "independent_source_count": 2,
       "providers": [
-        "espn.com"
+        "football-data.org",
+        "sportapi.ai"
       ],
-      "valid_source_records": 1,
+      "valid_source_records": 2,
       "invalid_source_records": 0,
-      "latest_verified_at": "2026-12-24T17:19:49.740Z",
+      "latest_verified_at": "2026-12-26T06:43:23.414Z",
       "evidence": [
         {
-          "source": "ESPN",
-          "provider": "espn.com",
-          "source_url": "https://www.espn.com/soccer/scoreboard/_/league/eng.1",
-          "external_id": "espn-401879195",
-          "verified_at": "2026-12-24T17:19:49.740Z"
+          "source": "football-data.org",
+          "provider": "football-data.org",
+          "source_url": "https://www.football-data.org/",
+          "external_id": "560703",
+          "verified_at": "2026-12-26T06:19:27.950Z"
+        },
+        {
+          "source": "SportAPI.ai",
+          "provider": "sportapi.ai",
+          "source_url": "https://sportapi.ai/",
+          "external_id": "19444062",
+          "verified_at": "2026-12-26T06:43:23.414Z"
         }
       ],
       "invalid_records": []
@@ -4881,26 +4897,34 @@
       "invalid_records": []
     },
     {
-      "match_id": "espn-401878735",
+      "match_id": "football-data-org:560704",
       "sport": "football",
-      "home": "Crystal Palace",
-      "away": "Arsenal",
+      "home": "Crystal Palace FC",
+      "away": "Arsenal FC",
       "kickoff_utc": "2026-12-27T19:00:00.000Z",
-      "status": "single_source_review",
-      "independent_source_count": 1,
+      "status": "provenance_multi_source",
+      "independent_source_count": 2,
       "providers": [
-        "espn.com"
+        "football-data.org",
+        "sportapi.ai"
       ],
-      "valid_source_records": 1,
+      "valid_source_records": 2,
       "invalid_source_records": 0,
-      "latest_verified_at": "2026-12-24T17:19:49.740Z",
+      "latest_verified_at": "2026-12-26T06:43:23.414Z",
       "evidence": [
         {
-          "source": "ESPN",
-          "provider": "espn.com",
-          "source_url": "https://www.espn.com/soccer/scoreboard/_/league/eng.1",
-          "external_id": "espn-401878735",
-          "verified_at": "2026-12-24T17:19:49.740Z"
+          "source": "football-data.org",
+          "provider": "football-data.org",
+          "source_url": "https://www.football-data.org/",
+          "external_id": "560704",
+          "verified_at": "2026-12-26T06:19:27.950Z"
+        },
+        {
+          "source": "SportAPI.ai",
+          "provider": "sportapi.ai",
+          "source_url": "https://sportapi.ai/",
+          "external_id": "19444063",
+          "verified_at": "2026-12-26T06:43:23.414Z"
         }
       ],
       "invalid_records": []
@@ -4919,14 +4943,14 @@
       ],
       "valid_source_records": 2,
       "invalid_source_records": 0,
-      "latest_verified_at": "2026-12-26T07:49:25.083Z",
+      "latest_verified_at": "2026-12-26T08:15:59.088Z",
       "evidence": [
         {
           "source": "ESPN",
           "provider": "espn.com",
           "source_url": "https://www.espn.com/basketball/scoreboard/_/league/mens-college-basketball",
           "external_id": "espn-basketball-401925784",
-          "verified_at": "2026-12-26T07:49:25.083Z"
+          "verified_at": "2026-12-26T08:15:59.088Z"
         },
         {
           "source": "SportAPI.ai",
@@ -5027,14 +5051,14 @@
       ],
       "valid_source_records": 2,
       "invalid_source_records": 0,
-      "latest_verified_at": "2026-12-26T07:49:25.083Z",
+      "latest_verified_at": "2026-12-26T08:15:59.088Z",
       "evidence": [
         {
           "source": "ESPN",
           "provider": "espn.com",
           "source_url": "https://www.espn.com/basketball/scoreboard/_/league/mens-college-basketball",
           "external_id": "espn-basketball-401911260",
-          "verified_at": "2026-12-26T07:49:25.083Z"
+          "verified_at": "2026-12-26T08:15:59.088Z"
         },
         {
           "source": "SportAPI.ai",
@@ -5114,14 +5138,14 @@
       ],
       "valid_source_records": 2,
       "invalid_source_records": 0,
-      "latest_verified_at": "2026-12-26T07:49:25.083Z",
+      "latest_verified_at": "2026-12-26T08:15:59.088Z",
       "evidence": [
         {
           "source": "ESPN",
           "provider": "espn.com",
           "source_url": "https://www.espn.com/basketball/scoreboard/_/league/mens-college-basketball",
           "external_id": "espn-basketball-401928799",
-          "verified_at": "2026-12-26T07:49:25.083Z"
+          "verified_at": "2026-12-26T08:15:59.088Z"
         },
         {
           "source": "SportAPI.ai",
@@ -5172,14 +5196,14 @@
       ],
       "valid_source_records": 2,
       "invalid_source_records": 0,
-      "latest_verified_at": "2026-12-26T07:49:25.083Z",
+      "latest_verified_at": "2026-12-26T08:15:59.088Z",
       "evidence": [
         {
           "source": "ESPN",
           "provider": "espn.com",
           "source_url": "https://www.espn.com/basketball/scoreboard/_/league/mens-college-basketball",
           "external_id": "espn-basketball-401920083",
-          "verified_at": "2026-12-26T07:49:25.083Z"
+          "verified_at": "2026-12-26T08:15:59.088Z"
         },
         {
           "source": "SportAPI.ai",
