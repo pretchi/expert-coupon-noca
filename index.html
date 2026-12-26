@@ -1101,6 +1101,26 @@ Score le plus probable : ${a}-${b} (environ ${pScore}%)
 Échantillon : ${m.nDom} matchs (${m.dom}), ${m.nExt} (${m.ext}). Confiance : ${m.confiance}.
 Décision : ${m.decision}`;
 }
+let ollamaAgentMemoryPromise=null;
+function normalizeAgentTeam(value){return String(value||'').normalize('NFD').replace(/[\\u0300-\\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,' ').trim();}
+async function appendAgentContext(prompt,match){
+ try{
+  if(!ollamaAgentMemoryPromise)ollamaAgentMemoryPromise=fetch('./data/ollama-agent-memory.json',{headers:{accept:'application/json'},cache:'no-store'}).then(r=>{if(!r.ok)throw Error('Mémoire agents indisponible');return r.json();});
+  const memory=await ollamaAgentMemoryPromise;
+  const id=String(match?.id??match?.match_id??'');
+  const home=normalizeAgentTeam(match?.home),away=normalizeAgentTeam(match?.away);
+  const report=(memory.matches||[]).find(row=>id&&String(row.match_id)===id)||
+   (memory.matches||[]).find(row=>normalizeAgentTeam(row.home)===home&&normalizeAgentTeam(row.away)===away&&String(row.sport)===String(match?.sport||'football'));
+  const summary=memory.agent_summary||{},learning=memory.verified_learning||{};
+  const compact={
+   bilan_agents:{rencontres_controlees:summary.matches_reviewed||0,multi_sources:summary.multi_source_matches||0,recommandations_publiees:summary.recommendations_published||0,football:summary.football||{},basketball:summary.basketball||{}},
+   match_agent:report?{statut:report.status,sources_repertoriees:report.source_count,preuves_disponibles:report.available_evidence,preuves_manquantes:report.missing_evidence,decision:report.decision}:{statut:'aucun rapport agent correspondant dans la sélection prioritaire'},
+   apprentissage_verifie:{previsions_finales_verifiees:learning.settled_verified_predictions||0,observations:learning.lessons||[],modification_automatique_parametres:false}
+  };
+  return prompt+'\\n\\nCONTEXTE AGENTS EXPERT COUPON (résumé contrôlé, ne constitue pas des statistiques brutes) :\\n'+JSON.stringify(compact)+
+   '\\nRÈGLES : les indicateurs de présence ne donnent pas le contenu des preuves. N’invente pas les résultats, chiffres, compositions ou blessures. Si une preuve manque, dis-le. Les cotes ne sont jamais une preuve sportive.';
+ }catch(error){console.warn('Mémoire agents non transmise à Ollama:',error);return prompt;}
+}
 async function requestLocalAi(match){
  const button=$('askLocalAi'),state=$('localAiStatus'),output=$('localAiResult');
  if(localAiBusy||!match)return;
@@ -1159,8 +1179,9 @@ async function requestLocalAi(match){
   output.textContent='Interprétation locale disponible uniquement pour le football et le basketball.';
   return;
  }
+ prompt=await appendAgentContext(prompt,match);
  localAiBusy=true;button.disabled=true;output.textContent='';
- state.textContent='Interprétation des données vérifiées…';
+ state.textContent='Interprétation des données vérifiées + contexte des agents…';
  const controller=new AbortController();
  const timeout=setTimeout(()=>controller.abort(),60000);
  try{
