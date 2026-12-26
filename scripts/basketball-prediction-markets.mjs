@@ -19,12 +19,12 @@ export function buildBasketballPredictionMarkets(homeRows,awayRows,homeExpected,
     throw new TypeError("Verified team rows and finite point projections are required.");
   const totals=[...homeRows,...awayRows].map(row=>Number(row.total_points??(Number(row.points_for)+Number(row.points_against)))).filter(Number.isFinite);
   const margins=[...homeRows.map(row=>Number(row.points_for)-Number(row.points_against)),...awayRows.map(row=>Number(row.points_against)-Number(row.points_for))].filter(Number.isFinite);
-  const totalSd=deviation(totals)??(competition==="NBA"?22:18);
-  const marginSd=deviation(margins)??(competition==="NBA"?15:13);
+  const totalSd=Math.max(1,deviation(totals)??(competition==="NBA"?22:18));
+  const marginSd=Math.max(1,deviation(margins)??(competition==="NBA"?15:13));
   const expectedTotal=homeExpected+awayExpected, expectedMargin=homeExpected-awayExpected;
   const totalLines=competition==="NBA"?[200,210,220,230,240,250,260]:[120,130,140,150,160,170,180];
   const spreadLines=[-15.5,-10.5,-7.5,-5.5,-3.5,3.5,5.5,7.5,10.5,15.5];
-  const teamLines=(expected)=>[5,10,15,20,25,30,35,40,45,50].filter(line=>line<expected+12&&line>expected-18);
+  const teamLines=(expected)=>{const center=Math.round(expected/5)*5;return [center-15,center-10,center-5,center,center+5,center+10,center+15].filter(line=>line>0);};
   return {
     result:{
       home_win_percent:pct(cdf(expectedMargin/marginSd)),
