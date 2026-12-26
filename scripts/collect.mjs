@@ -215,7 +215,7 @@ const espnLeagueOffset = (rotationSlot * ESPN_FOOTBALL_LEAGUES_PER_CYCLE) % espn
 const espnLeaguesThisCycle = espnLeagues.slice(espnLeagueOffset).concat(espnLeagues.slice(0, espnLeagueOffset)).slice(0, ESPN_FOOTBALL_LEAGUES_PER_CYCLE);
 const now = new Date();
 const dateStart = now.toISOString().slice(0, 10).replaceAll("-", "");
-const future = new Date(now.getTime() + 365 * 24 * 60 * 60 * 1000);
+const future = new Date(now.getTime() + 48 * 60 * 60 * 1000);
 const dateEnd = future.toISOString().slice(0, 10).replaceAll("-", "");
 const espnStatusPath = "data/espn-status.json";
 const ESPN_COOLDOWN_MS = 4 * 60 * 60 * 1000;
@@ -718,7 +718,19 @@ for (const rawIncoming of [...previousMatches, ...all]) {
   unique.delete(existingKey);
   unique.set(identity, merged);
 }
-const matches = [...unique.values()].sort((a, b) => Date.parse(a.date) - Date.parse(b.date));
+const COLLECTION_WINDOW_HOURS = 48;
+const FINISHED_RECHECK_DAYS = 14;
+const collectionNow = Date.now();
+const collectionEnd = collectionNow + COLLECTION_WINDOW_HOURS * 60 * 60 * 1000;
+const finishedCutoff = collectionNow - FINISHED_RECHECK_DAYS * 24 * 60 * 60 * 1000;
+const matches = [...unique.values()].filter(match => {
+  const kickoff = Date.parse(match.date || "");
+  if (!Number.isFinite(kickoff)) return false;
+  const state = String(match.status || "").toLowerCase().replace(/[.\\s-]+/g, "_");
+  if (/^(live|live_now|started|match_started|in|in_progress|inprogress|in_play|playing|playing_now|1h|2h|ht|half_time|halftime|q[1-4]|quarter_[1-4]|period_[1-4])$/.test(state)) return true;
+  if (/^(finished|final|full_time|ft|completed|ended|post|after_extra_time)$/.test(state)) return kickoff >= finishedCutoff;
+  return kickoff >= collectionNow && kickoff <= collectionEnd;
+}).sort((a, b) => Date.parse(a.date) - Date.parse(b.date));
 // Country metadata. Domestic leagues identify the club country; international
 // competitions use explicit team mappings. Unknown teams are never guessed.
 const countryInfo = {
@@ -898,6 +910,6 @@ await fs.writeFile("data/matches.json", JSON.stringify({
   generated_at: new Date().toISOString(),
   errors,
   skipped_events: skipped,
-  coverage_note: "Chaque rencontre doit avoir un sport source reconnu et correspondre au sport attendu de sa compétition. Les événements incohérents ou incomplets sont exclus."
+  coverage_note: "Collecte active limitée aux 48 prochaines heures; les matchs en direct restent suivis et les résultats terminés des 14 derniers jours sont conservés pour archivage. Chaque rencontre doit avoir un sport source reconnu et correspondre au sport attendu de sa compétition."
 }, null, 2) + "\n");
 console.log(`Wrote ${matches.length} verified fixtures across ${[...new Set(matches.map(match => match.sport))].join(", ")} from TheSportsDB + ESPN; source errors: ${errors.length}; skipped: ${skipped.length}`);
