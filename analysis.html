@@ -90,6 +90,30 @@ dialog#detail.dialog>.report-toolbar>#close:focus-visible{outline:3px solid #b8e
  #detailContent{padding-top:0}
 }
 </style>
+<style id="analysis-match-cards">
+/* Cartes d'analyse alignées sur le style compact du calendrier */
+.grid{display:grid;grid-template-columns:1fr;gap:9px}
+.tile.match-card.compact-match{aspect-ratio:auto;min-height:0;padding:0;border-radius:16px;display:flex;flex-direction:column;gap:0;overflow:hidden;background:linear-gradient(145deg,#12233a,#0d1929);border:1px solid #263d59;box-shadow:0 8px 24px #0003}
+.tile.match-card.compact-match:hover{border-color:#3985d0;background:linear-gradient(145deg,#142f4d,#0a192d)}
+.tile.match-card .match-open{display:block;width:100%;padding:13px 14px 11px;border:0;background:transparent;color:inherit;text-align:inherit;font:inherit}
+.tile.match-card .matchtop{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:5px}
+.tile.match-card .competition{min-width:0;font-size:11px;color:#c5d9f0;font-weight:800}
+.tile.match-card .competition-name{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.tile.match-card .status{flex:none;padding:3px 7px;border:1px solid #31536d;border-radius:20px;color:#a9d3ff;font-size:9px;font-weight:850}
+.tile.match-card .teams{display:grid;grid-template-columns:minmax(0,1fr) 28px minmax(0,1fr);align-items:center;gap:7px;margin:13px 0 10px}
+.tile.match-card .team{display:flex;flex-direction:column;align-items:center;text-align:center;gap:5px;min-width:0}
+.tile.match-card .team-crest{width:36px;height:36px;object-fit:contain;flex:none}
+.tile.match-card .crest-fallback{display:grid;place-items:center;border-radius:50%;background:#1c3552;border:1px solid #35516e;color:#cfe2fa;font-weight:900}
+.tile.match-card .teamname{font-size:12px;font-weight:850;line-height:1.2;overflow-wrap:anywhere}
+.tile.match-card .vs{text-align:center;color:#7890ac;font-size:10px;font-weight:900}
+.tile.match-card .card-meta{display:flex;justify-content:center;gap:6px;flex-wrap:wrap;margin:12px 0 9px;color:var(--muted);font-size:11px}
+.tile.match-card .kickoff{font-size:12px;color:var(--green);font-weight:900}
+.tile.match-card .tile-signal{font-size:11px;color:var(--green);font-weight:800;text-align:center;padding:6px 0 2px}
+.tile.match-card .compact-footer{display:flex;align-items:center;justify-content:space-between;gap:8px;border-top:1px solid #203b59;padding:9px 12px;background:#09182a}
+.tile.match-card .compact-date{font-size:10px;color:#a9bdd5;font-weight:700}
+.tile.match-card .action{font-size:10px;padding:7px 9px;border:1px solid #286b5c;border-radius:9px;background:#0b2b27;color:#8ff0c4}
+@media(max-width:390px){.tile.match-card .team-crest{width:29px;height:29px}.tile.match-card .teamname{font-size:11px}.tile.match-card .compact-footer{align-items:flex-start;flex-direction:column}}
+</style>
 </head><body><main class="wrap"><header class="top"><b>EXPERT COUPON · DOSSIERS ANALYTIQUES</b></header><nav class="site-nav" aria-label="Navigation principale"><a href="./index.html">⌂ Accueil</a><a href="./calendar.html">▦ À venir</a><a href="./live.html">● En direct</a><a href="./analysis.html">▥ Analyses</a><a href="./status.html">◉ Pilotage</a><a href="./local-ai.html">✦ IA locale</a></nav>
 <section class="hero"><small>RUBRIQUE INDÉPENDANTE</small><h1>Analyses vérifiées</h1><p class="muted">Cette page ne montre que les rencontres pour lesquelles un calcul ou une analyse réellement disponible a été publié. Une fiche s’ouvre au toucher. Les informations absentes restent absentes : aucune statistique n’est complétée artificiellement.</p><p class="muted" id="state">Chargement des analyses et simulations…</p></section>
 <div id="content"><div class="empty">Chargement…</div></div>
@@ -117,7 +141,15 @@ async function load(){
    else if(m.prediction?.status==='available'){const existing=rows.get(String(m.id));if(existing)existing.matchPrediction=m.prediction;else rows.set(String(m.id),{m,p:m.prediction,kind:'football'});}
    else if(['available'].includes(m.analysis_status)||m.analysis?.status==='available'||m.sport_analysis?.status==='available')rows.set(String(m.id),{m,p:m.analysis||m.sport_analysis||{},kind:m.sport});
   }
-  const list=[...rows.values()].filter(({m})=>String(m.status||'').toLowerCase()==='upcoming'&&Number.isFinite(Date.parse(m.date))&&Date.parse(m.date)>Date.now()).sort((a,b)=>Date.parse(a.m.date)-Date.parse(b.m.date));
+  const normalizeKey=v=>String(v||'').normalize('NFD').replace(/[\\u0300-\\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,' ').trim();
+  const localDay=v=>new Intl.DateTimeFormat('en-CA',{timeZone:'Africa/Algiers',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date(v));
+  const rankRow=r=>{const p=r.p||{};return (p.markets?Object.keys(p.markets).length*3:0)+(p.projection?5:0)+(p.evidence?2:0)+(r.m.statistics?2:0)+(p.generated_at?1:0);};
+  const uniqueRows=new Map();
+  for(const row of [...rows.values()].filter(({m})=>String(m.status||'').toLowerCase()==='upcoming'&&Number.isFinite(Date.parse(m.date))&&Date.parse(m.date)>Date.now()).sort((a,b)=>Date.parse(a.m.date)-Date.parse(b.m.date))){
+   const m=row.m,key=[normalizeKey(m.sport||row.kind),normalizeKey(m.competition||m.league||m.tournament),localDay(m.date),normalizeKey(m.home),normalizeKey(m.away)].join('|');
+   const previous=uniqueRows.get(key);if(!previous||rankRow(row)>rankRow(previous))uniqueRows.set(key,row);
+  }
+  const list=[...uniqueRows.values()].sort((a,b)=>Date.parse(a.m.date)-Date.parse(b.m.date));
   const eventCollection=md.event_statistics_collection||{};
   $('state').textContent=list.length+' analyse(s) répertoriée(s) · simulation publiée : '+date(sd.generated_at)+' · '+Number(eventCollection.succeeded||0)+' résumés statistiques reçus · '+Number(eventCollection.attached_result_rows||0)+' résultats historiques enrichis';
   if(!list.length){$('content').innerHTML='<div class="empty"><b>Aucune analyse validée pour le moment</b><p class="muted">Les rencontres sans calcul disponible restent dans leurs rubriques respectives, pas ici.</p></div>';return;}
@@ -126,7 +158,10 @@ async function load(){
    const best=(p.markets?.result_1x2||[]).slice().sort((a,b)=>Number(b.probability_percent)-Number(a.probability_percent))[0];
    const signal=best?((best.selection==='1'?m.home:best.selection==='2'?m.away:'Match nul')+' · '+pct(best.probability_percent)):p.projection?.lean||p.statistical_lean?.outcome||'Analyse disponible';
    const sample=sampleLabel(p);
-   return '<button class="tile" type="button" data-id="'+esc(m.id)+'"><span class="tile-top"><span>'+esc(m.competition||m.sport||kind)+'</span><b>'+esc(new Intl.DateTimeFormat('fr-FR',{hour:'2-digit',minute:'2-digit',timeZone:'Africa/Algiers'}).format(new Date(m.date)))+'</b></span><span class="tile-teams"><span>'+esc(m.home)+'</span><small>VS</small><span>'+esc(m.away)+'</span></span><span class="tile-signal">'+esc(signal)+'</span><span class="tile-bottom"><span>'+esc(kind.toUpperCase())+'</span><small>'+esc(sample)+'</small></span></button>';
+   const homeLogo=m.home_logo||m.home_badge_url||m.home_team?.logo||m.home_team?.logo_url||'';
+   const awayLogo=m.away_logo||m.away_badge_url||m.away_team?.logo||m.away_team?.logo_url||'';
+   const logoHtml=(url,name)=>url?'<img class="team-crest" src="'+esc(url)+'" alt="" loading="lazy" referrerpolicy="no-referrer">':'<span class="team-crest crest-fallback">'+esc(initials(name))+'</span>';
+   return '<button class="match-card compact-match tile" type="button" data-id="'+esc(m.id)+'"><span class="match-open"><span class="matchtop"><span class="competition"><span class="competition-name">'+esc(m.competition||m.sport||kind)+'</span></span><span class="status">'+esc(kind.toUpperCase())+'</span></span><span class="teams"><span class="team">'+logoHtml(homeLogo,m.home)+'<span class="teamname">'+esc(m.home)+'</span></span><b class="vs">VS</b><span class="team">'+logoHtml(awayLogo,m.away)+'<span class="teamname">'+esc(m.away)+'</span></span></span><span class="card-meta"><b class="kickoff">'+esc(new Intl.DateTimeFormat('fr-FR',{hour:'2-digit',minute:'2-digit',timeZone:'Africa/Algiers'}).format(new Date(m.date)))+'</b><span>· '+esc(sample)+'</span></span><span class="tile-signal">'+esc(signal)+'</span></span><span class="compact-footer"><span class="compact-date">Analyse publiée · '+esc(kind.toUpperCase())+'</span><span class="action primary">Ouvrir l’analyse ↗</span></span></button>';
   }).join('')+'</div></section>').join('');
   $('content').querySelectorAll('[data-id]').forEach(btn=>btn.addEventListener('click',()=>{const row=rows.get(btn.dataset.id);if(!row)return;const {m,p}=row,modelPrediction=row.matchPrediction||m.prediction||null;
    const markets=p.markets||{},probabilities=p.probabilities||modelPrediction?.probabilities||{},e=p.evidence||{},h2h=p.contextual_evidence?.head_to_head||{};
