@@ -76,13 +76,14 @@ const toTeamResult = (row, teamName) => {
   const goalsFor = isHome ? row.home_score : row.away_score;
   const goalsAgainst = isHome ? row.away_score : row.home_score;
   return {
-    event_id: row.event_id || null, date: row.date,
+    sport: row.sport, event_id: row.event_id || null, date: row.date,
     opponent: isHome ? row.away : row.home,
     goals_for: goalsFor, goals_against: goalsAgainst,
     score_for: goalsFor, score_against: goalsAgainst,
     result: goalsFor > goalsAgainst ? "W" : goalsFor < goalsAgainst ? "L" : "D",
     venue: isHome ? "home" : "away",
-    competition: row.competition, source: row.source, source_url: row.source_url
+    competition: row.competition, source: row.source, source_url: row.source_url,
+    verified_at: row.verified_at || now.toISOString()
   };
 };
 const rate = (count, total) => total ? Math.round(count / total * 1000) / 10 : null;
