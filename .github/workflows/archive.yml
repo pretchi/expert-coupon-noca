@@ -27,8 +27,14 @@ jobs:
           node-version: 22
       - name: Archive completed fixtures
         run: node scripts/archive.mjs
-      - name: Refresh calendar from remaining upcoming fixtures
-        run: node scripts/calendar-organizer.mjs
+      - name: Refresh calendar only when active fixtures changed
+        shell: bash
+        run: |
+          if ! git diff --quiet -- data/matches.json; then
+            node scripts/calendar-organizer.mjs
+          else
+            echo "Active fixture list unchanged; calendar refresh skipped."
+          fi
       - name: Compact active fixture data for faster downloads
         run: node scripts/compact-matches.mjs
       - name: Commit archive safely
