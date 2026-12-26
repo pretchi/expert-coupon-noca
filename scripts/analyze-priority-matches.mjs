@@ -156,13 +156,13 @@ const isRecentCollection = value => {
     Date.now() - stamp <= TEAM_RESULTS_CACHE_MS;
 };
 for (const match of matches) {
-  if (match.sport !== "football" || match.analysis_evidence?.provider !== "ESPN" ||
-      !isRecentCollection(match.analysis_evidence?.source_retrieved_at || match.analysis_evidence?.retrieved_at)) continue;
+  if (match.sport !== "football" || match.analysis_evidence?.provider !== "ESPN") continue;
   for (const side of ["home", "away"]) {
     const section = (match.recent_results || []).find(row => row.team === match[side] && row.team_id);
-    if (section && Array.isArray(section.results) && !cache.has(String(section.team_id))) {
+    const sourceStamp = section?.source_retrieved_at || match.analysis_evidence.source_retrieved_at || match.analysis_evidence.retrieved_at;
+    if (section && Array.isArray(section.results) && isRecentCollection(sourceStamp) && !cache.has(String(section.team_id))) {
       cache.set(String(section.team_id), section.results);
-      teamRetrievedAt.set(String(section.team_id), match.analysis_evidence.source_retrieved_at || match.analysis_evidence.retrieved_at);
+      teamRetrievedAt.set(String(section.team_id), sourceStamp);
     }
   }
 }
@@ -414,8 +414,8 @@ for (const match of matches) {
   const homeResults = mergeVerifiedResults(homeLiveResults, homeArchiveResults, kickoff);
   const awayResults = mergeVerifiedResults(awayLiveResults, awayArchiveResults, kickoff);
   match.recent_results = [
-    { team: match.home, team_id: homeId, results: homeResults, summary: summarize(homeResults) },
-    { team: match.away, team_id: awayId, results: awayResults, summary: summarize(awayResults) }
+    { team: match.home, team_id: homeId, results: homeResults, summary: summarize(homeResults), source_retrieved_at: homeId ? (teamRetrievedAt.get(String(homeId)) || null) : null },
+    { team: match.away, team_id: awayId, results: awayResults, summary: summarize(awayResults), source_retrieved_at: awayId ? (teamRetrievedAt.get(String(awayId)) || null) : null }
   ];
   // Head-to-head is descriptive evidence only: it is never used as a model input.
   const awayByEvent = new Map(awayResults.filter(row => row.event_id).map(row => [String(row.event_id), row]));
@@ -543,11 +543,14 @@ for (const match of matches) {
   for (const side of ["home", "away"]) {
     const teamId = match[side + "_team_id"];
     const rows = analysis?.[side]?.recent_results;
-    if (teamId && Array.isArray(rows)) {
+    const perTeamTimes = analysis?.evidence?.team_source_retrieved_at;
+    const sourceStamp = perTeamTimes && Object.prototype.hasOwnProperty.call(perTeamTimes, side)
+      ? perTeamTimes[side] : (analysis.evidence?.source_retrieved_at || analysis.generated_at);
+    if (teamId && Array.isArray(rows) && isRecentCollection(sourceStamp)) {
       const key = slug + "|" + String(teamId);
       if (!basketballCache.has(key)) {
         basketballCache.set(key, rows);
-        basketballTeamRetrievedAt.set(key, analysis.evidence?.source_retrieved_at || analysis.generated_at);
+        basketballTeamRetrievedAt.set(key, sourceStamp);
       }
     }
   }
@@ -775,7 +778,11 @@ for (const match of basketballSelected) {
       source_count: basketballSourceUrls.length,
       source_domain_count: new Set(basketballSourceUrls.map(url => new URL(url).hostname)).size,
       latest_result_date: basketballLatestResult ? new Date(basketballLatestResult).toISOString() : null,
-      source_retrieved_at: basketballSourceRetrievedAt
+      source_retrieved_at: basketballSourceRetrievedAt,
+      team_source_retrieved_at: {
+        home: homeKey ? (basketballTeamRetrievedAt.get(homeKey) || null) : null,
+        away: awayKey ? (basketballTeamRetrievedAt.get(awayKey) || null) : null
+      }
     },
     independence: {
       bookmaker_data_used: false,
