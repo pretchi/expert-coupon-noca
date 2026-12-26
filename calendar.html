@@ -714,7 +714,6 @@ function showDialog(m,details){
  if(merged.sport==='basketball'&&!merged.basketball_analysis)merged.basketball_analysis=basketballLab.get(matchId(merged))||null;
  activeMatch=merged;
  detail(merged);
- $('dialogStats').textContent=details?'Données complémentaires chargées.':'Chargement des statistiques et informations complémentaires…';
  $('dialogAnalyze').disabled=false;
 }
 let dialogOpenRequest=0;
@@ -731,10 +730,8 @@ async function openDetails(m){
   if(merged.sport==='basketball'&&!merged.basketball_analysis)merged.basketball_analysis=basketballLab.get(matchId(merged))||null;
   activeMatch=merged;
   detail(merged);
-  $('dialogStats').textContent=details?'Données complémentaires chargées.':'Aucune fiche statistique complémentaire publiée pour cette rencontre. Les données absentes restent indisponibles.';
  }catch(error){
   if(request!==dialogOpenRequest)return;
-  $('dialogStats').textContent=(error.message||'Détails indisponibles.')+' Les données absentes ne seront pas inventées.';
  }
 }
 
