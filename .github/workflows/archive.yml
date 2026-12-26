@@ -6,8 +6,6 @@ on:
     paths:
       - "scripts/archive.mjs"
       - ".github/workflows/archive.yml"
-  schedule:
-    - cron: "*/5 * * * *"
   workflow_dispatch:
 
 permissions:
