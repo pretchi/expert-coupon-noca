@@ -5,7 +5,7 @@ const text=v=>typeof v==='string'||typeof v==='number'?String(v):v&&typeof v==='
 const first=(...v)=>v.find(x=>x!==undefined&&x!==null&&x!=='');
 function rowsFrom(d){if(Array.isArray(d))return d;if(Array.isArray(d?.matches))return d.matches;if(Array.isArray(d?.data?.matches))return d.data.matches;if(Array.isArray(d?.data))return d.data;if(Array.isArray(d?.results))return d.results;return [];}
 function team(m,s){const raw=m[s+'_team']??m[s];return text(typeof raw==='object'?first(raw.name,raw.display_name,raw.full_name,raw.short_name):raw)||text(first(m[s+'_name'],m[s+'_team_name']));}
-function kickoff(m){const raw=first(m.start_time,m.kickoff,m.date,m.datetime,m.time);if(!raw)return null;let d=new Date(raw);if(!Number.isFinite(+d)&&m.date&&m.time)d=new Date(String(m.date)+'T'+String(m.time)+'Z');return Number.isFinite(+d)?d:null;}
+function kickoff(m){const raw=first(m.start_time,m.kickoff,m.datetime);if(raw){const d=new Date(raw);if(Number.isFinite(+d))return d;}if(m.date&&String(m.date).includes('T')){const d=new Date(m.date);if(Number.isFinite(+d))return d;}if(m.date&&m.time){const time=String(m.time).replace(/Z$/i,'');const d=new Date(String(m.date).slice(0,10)+'T'+time);if(Number.isFinite(+d))return d;}return null;}
 function state(m){return String(first(m.status,m.match_status,m.state,m.status_text,m.status_detail,'')).toLowerCase().replace(/[ -]+/g,'_');}
 function isUpcoming(m,d){const s=state(m);return !m.is_live&&!m.live&&!m.in_progress&&!/live|progress|playing|finished|complete|ended|cancel|postponed|abandoned/.test(s)&&d&&d.getTime()>Date.now();}
 function esc(v){return String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
