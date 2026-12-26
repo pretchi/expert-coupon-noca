@@ -9,6 +9,7 @@ on:
       - "scripts/brain-director.mjs"
       - "scripts/agent-order-status.mjs"
       - "scripts/build-learning-memory.mjs"
+      - "scripts/build-ollama-agent-memory.mjs"
       - "tests/**"
   workflow_run:
     workflows: ["Collect sports fixtures"]
@@ -62,6 +63,7 @@ jobs:
           node --check scripts/coordinate-agents.mjs
           node --check scripts/track-prediction-outcomes.mjs
           node --check scripts/build-learning-memory.mjs
+          node --check scripts/build-ollama-agent-memory.mjs
           node --check scripts/archive-research-agent.mjs
           node --check scripts/archive-study-agent.mjs
           node --check scripts/collect-external-sports-data.mjs
@@ -153,6 +155,8 @@ jobs:
         run: node scripts/run-agent-step.mjs "brain-director" "Issue adaptive orders from the central brain" "scripts/brain-director.mjs"
       - name: Build the general system status report
         run: node scripts/run-agent-step.mjs "system-status" "Build the general system status report" "scripts/system-status.mjs"
+      - name: Build compact agent knowledge for local Ollama
+        run: node scripts/run-agent-step.mjs "ollama-agent-memory" "Prepare verified agent context for local Ollama analysis" "scripts/build-ollama-agent-memory.mjs"
       - name: Validate generated communication board, brain orders and system status
         run: |
           node -e "const b=require('./data/agent-board.json'); const o=require('./data/brain-orders.json'); const s=require('./data/system-status.json'); if(!Array.isArray(b.messages)||!Array.isArray(b.agents)||!b.coordinator||!Array.isArray(o.orders)||!b.brain_director||s.schema_version!==1||!Array.isArray(s.issues)) process.exit(1); console.log(b.agents.length,'agents,',b.messages.length,'messages,',o.orders.length,'brain orders,',s.issues.length,'system issues')"
@@ -164,7 +168,7 @@ jobs:
           set -euo pipefail
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add -f data/api-football-audit.json data/espn-event-statistics-audit.json data/espn-event-statistics.json data/espn-event-statistics-summary.json data/matches.json data/agent-board.json data/agent-reports.json data/calendar.json data/source-registry.json data/match-knowledge.json data/archive-research.json data/archive-study.json data/archive-intelligence.json data/external-sports-knowledge.json data/source-observations.json data/agent-health.json data/agent-execution-errors.json data/brain-orders.json data/system-status.json data/priority-source-verification.json data/simulation-lab.json data/basketball-simulation-lab.json data/prediction-ledger.json data/learning-memory.json data/archive/
+          git add -f data/api-football-audit.json data/espn-event-statistics-audit.json data/espn-event-statistics.json data/espn-event-statistics-summary.json data/matches.json data/agent-board.json data/agent-reports.json data/calendar.json data/source-registry.json data/match-knowledge.json data/archive-research.json data/archive-study.json data/archive-intelligence.json data/external-sports-knowledge.json data/source-observations.json data/agent-health.json data/agent-execution-errors.json data/brain-orders.json data/system-status.json data/priority-source-verification.json data/simulation-lab.json data/basketball-simulation-lab.json data/prediction-ledger.json data/learning-memory.json data/ollama-agent-memory.json data/archive/
           for file in data/openai-review.json data/openai-review-status.json data/grok-review.json data/grok-review-status.json data/groq-review.json data/groq-review-status.json data/sambanova-review.json data/sambanova-review-status.json; do
             if [ -f "$file" ]; then git add -f "$file"; fi
           done
