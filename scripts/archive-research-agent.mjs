@@ -102,6 +102,11 @@ for (const yearInfo of (index.years || [])) {
     if (!proof) { coverage.rejected_without_source++; sportRow.rejected_without_source++; continue; }
     const score = scoreFrom(match);
     if (!score) { coverage.rejected_without_score++; sportRow.rejected_without_score++; continue; }
+    searchRow.source = proof.source;
+    searchRow.source_url = proof.url;
+    searchRow.verified_at = proof.verified_at;
+    searchRow.home_score = score.home;
+    searchRow.away_score = score.away;
     if (!match.home || !match.away || !Number.isFinite(Date.parse(match.date || ""))) continue;
     coverage.verified_finished++;
     sportRow.verified_finished++;
