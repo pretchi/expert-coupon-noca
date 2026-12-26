@@ -13,6 +13,7 @@ on:
       - "scripts/compact-archive-retention.mjs"
       - "scripts/build-match-statistics.mjs"
       - "scripts/simulate-matches.mjs"
+      - "scripts/event-prediction-markets.mjs"
       - "scripts/prediction-markets.mjs"
       - "scripts/basketball-prediction-markets.mjs"
       - "scripts/simulate-basketball.mjs"
@@ -57,6 +58,7 @@ jobs:
           node --check scripts/system-status.mjs
           node --check scripts/audit-api-football.mjs
           node --check scripts/simulate-matches.mjs
+          node --check scripts/event-prediction-markets.mjs
           node --check scripts/prediction-markets.mjs
           node --check scripts/basketball-prediction-markets.mjs
           node --check scripts/simulate-basketball.mjs
