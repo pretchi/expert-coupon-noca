@@ -1,6 +1,8 @@
 name: Archive finished fixtures
 
 on:
+  schedule:
+    - cron: "*/15 * * * *"
   workflow_dispatch:
 
 permissions:
@@ -25,6 +27,8 @@ jobs:
           node-version: 22
       - name: Archive completed fixtures
         run: node scripts/archive.mjs
+      - name: Refresh calendar from remaining upcoming fixtures
+        run: node scripts/calendar-organizer.mjs
       - name: Compact active fixture data for faster downloads
         run: node scripts/compact-matches.mjs
       - name: Commit archive safely
@@ -33,9 +37,9 @@ jobs:
           set -euo pipefail
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add -f data/matches.json data/archive/
+          git add -f data/matches.json data/calendar.json data/archive/
           if git diff --cached --quiet; then
-            echo "No finished fixtures to archive."
+            echo "No started or finished fixtures to archive."
             exit 0
           fi
           git commit -m "Archive finished sports fixtures"
