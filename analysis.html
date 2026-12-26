@@ -126,7 +126,7 @@ const date=v=>{const d=new Date(v);return Number.isFinite(+d)?new Intl.DateTimeF
 const pct=v=>Number.isFinite(Number(v))?Number(v).toFixed(1)+' %':'Non disponible';
 const sourceLinks=(m,p)=>{const h2h=p.contextual_evidence?.head_to_head?.matches||[];const urls=[...(m.source_urls||[]),...(m.source_records||[]).map(x=>x.source_url),...(m.statistics?.source_url?[m.statistics.source_url]:[]),...(p.evidence?.source_urls||[]),...h2h.map(x=>x.source_url),...(p.home?.recent_results||[]).map(x=>x.source_url),...(p.away?.recent_results||[]).map(x=>x.source_url)].filter(u=>typeof u==='string'&&/^https?:\/\//i.test(u));return [...new Set(urls)].map(u=>'<p class="source"><a href="'+esc(u)+'" target="_blank" rel="noopener noreferrer">'+esc(u)+'</a></p>').join('')||'<p class="muted">Aucune URL de source publiée avec cette analyse.</p>';};
 const sampleLabel=p=>{const e=p.evidence||{};if(p.sample)return (p.sample.home??'—')+' / '+(p.sample.away??'—')+' matchs';if(Number.isFinite(Number(e.home_recent_matches))||Number.isFinite(Number(e.away_recent_matches)))return (e.home_recent_matches??'—')+' / '+(e.away_recent_matches??'—')+' matchs · archives '+(e.home_confirmed_archive_sample??0)+' / '+(e.away_confirmed_archive_sample??0);return 'Échantillon non communiqué';};
-let reportSectionIndex=0;const initials=v=>String(v||'EC').trim().split(/\\s+/).slice(0,2).map(x=>x[0]).join('').toUpperCase()||'EC';const marketSection=(title,body)=>body?'<section class="detail" id="report-section-'+(++reportSectionIndex)+'"><h3><span class="section-index">'+String(reportSectionIndex).padStart(2,'0')+'</span>'+esc(title)+'</h3>'+body+'</section>':'';
+let reportSectionIndex=0;const initials=v=>String(v||'EC').trim().split(/\s+/).slice(0,2).map(x=>x[0]).join('').toUpperCase()||'EC';const marketSection=(title,body)=>body?'<section class="detail" id="report-section-'+(++reportSectionIndex)+'"><h3><span class="section-index">'+String(reportSectionIndex).padStart(2,'0')+'</span>'+esc(title)+'</h3>'+body+'</section>':'';
 async function load(){
  try{
   const [cr,sr,br]=await Promise.all([fetch('./data/calendar.json',{cache:'no-store'}),fetch('./data/simulation-lab.json',{cache:'no-store'}),fetch('./data/basketball-simulation-lab.json',{cache:'no-store'}).catch(()=>null)]);
@@ -151,19 +151,22 @@ async function load(){
    const predictionDate=p.kickoff||p.date;
    const existingDate=existing&&Number.isFinite(Date.parse(existing.date))?existing.date:null;
    const kickoff=existingDate||predictionDate;
-   if(!Number.isFinite(Date.parse(kickoff))||!(existing?.home||p.home)||!(existing?.away||p.away))return null;
+   const predictionHome=typeof p.home==='string'?p.home:(p.home?.name||p.home?.displayName||p.home?.team_name||null);
+   const predictionAway=typeof p.away==='string'?p.away:(p.away?.name||p.away?.displayName||p.away?.team_name||null);
+   const homeName=existing?.home||predictionHome,awayName=existing?.away||predictionAway;
+   if(!Number.isFinite(Date.parse(kickoff))||typeof homeName!=='string'||!homeName.trim()||typeof awayName!=='string'||!awayName.trim())return null;
    // Les métadonnées du calendrier restent prioritaires lorsqu'elles sont valides.
    // Si elles sont incomplètes, compléter depuis la prédiction déjà publiée.
    if(existing)return {
     ...existing,
     date:kickoff,
-    home:existing.home||p.home,
-    away:existing.away||p.away,
+    home:homeName,
+    away:awayName,
     sport:existing.sport||p.sport||'football',
     competition:existing.competition||p.competition||'',
     prediction:existing.prediction||p
    };
-   return {id:String(p.match_id),sport:p.sport||'football',competition:p.competition||'',date:kickoff,home:p.home,away:p.away,prediction:p};
+   return {id:String(p.match_id),sport:p.sport||'football',competition:p.competition||'',date:kickoff,home:homeName,away:awayName,prediction:p};
   };
   for(const p of basketballPredictions){
    const m=matchForPrediction(p);
@@ -180,6 +183,8 @@ async function load(){
    const m=matchForPrediction(p);
    if(m&&(p.agent||p.model)&&hasPublishedPrediction(p))rows.set(String(m.id),{m,p,kind:'football'});
   }
+  const normalizeKey=v=>String(v||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,' ').trim();
+  const normalizeSport=v=>{const s=normalizeKey(v);return ['soccer','association football','football soccer'].includes(s)?'football':['basket','hoops'].includes(s)?'basketball':s;};
   for(const m of matches){
    const b=m.basketball_analysis||{};
    if((b.agent||b.model)&&hasPublishedPrediction(b))rows.set(String(m.id),{m,p:b,kind:'basketball'});
@@ -190,8 +195,6 @@ async function load(){
    }
   }
   // Toute rencontre disposant déjà d'une prédiction publiée et calculée est répertoriée ici.
-  const normalizeKey=v=>String(v||'').normalize('NFD').replace(/[\\u0300-\\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,' ').trim();
-  const normalizeSport=v=>{const s=normalizeKey(v);return ['soccer','association football','football soccer'].includes(s)?'football':['basket','hoops'].includes(s)?'basketball':s;};
   const clubAliases=new Map([
    ['man utd','manchester united'],['man united','manchester united'],['manchester utd','manchester united'],['manchester u','manchester united'],
    ['man city','manchester city'],['manchester city fc','manchester city'],
@@ -203,7 +206,7 @@ async function load(){
    ['athletic bilbao','athletic club'],['athletic club bilbao','athletic club']
   ]);
   const normalizeClub=v=>{
-   let s=normalizeKey(v).replace(/^(fc|afc|cf|sc|ac|fk|kvc|kv|sv|if|bk|cd|ud|as|us|rc|real club)\\s+/,'').replace(/\\s+(fc|afc|cf|sc|ac|fk|sv|if|bk|cd|ud|club)$/,'').trim();
+   let s=normalizeKey(v).replace(/^(fc|afc|cf|sc|ac|fk|kvc|kv|sv|if|bk|cd|ud|as|us|rc|real club)\s+/,'').replace(/\s+(fc|afc|cf|sc|ac|fk|sv|if|bk|cd|ud|club)$/,'').trim();
    return clubAliases.get(s)||s;
   };
   const sameClub=(a,b)=>{
