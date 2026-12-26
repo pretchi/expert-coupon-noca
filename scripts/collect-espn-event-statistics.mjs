@@ -5,7 +5,7 @@ const cachePath = "data/espn-event-statistics.json";
 const maxRequests = 36;
 const now = new Date();
 const nowMs = now.getTime();
-const horizon = nowMs + 72 * 60 * 60 * 1000;
+const horizon = nowMs + 14 * 24 * 60 * 60 * 1000;
 const normalize = value => String(value || "").normalize("NFKD").toLowerCase()
   .replace(/[\u0300-\u036f]/g, "").replace(/[^a-z0-9]+/g, " ").trim();
 const isHttpUrl = value => {
@@ -348,7 +348,7 @@ cache.last_run = {
     candidateCountsBySport.football + candidateCountsBySport.basketball - requests),
   max_requests_per_run: maxRequests,
   attached_result_rows: attached,
-  horizon_hours: 72
+  horizon_hours: 336
 };
 await fs.writeFile(cachePath, JSON.stringify(cache, null, 2) + "\n");
 const eventRows = Object.values(cache.events || {});
