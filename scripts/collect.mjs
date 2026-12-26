@@ -221,8 +221,11 @@ async function appendEspnEvents(events, label, slug) {
     };
     const date = new Date(competition?.date || event.date || "");
     if (!event.id || !home || !away || !Number.isFinite(date.getTime())) continue;
-    if (date < now || date > future) continue;
     const state = competition?.status?.type?.state || event.status?.type?.state;
+    // Keep past-kickoff events only when ESPN explicitly confirms they are
+    // in progress or finished. This moves started fixtures out of the
+    // upcoming calendar and makes them available to the live/archive pipeline.
+    if (date > future || (date < now && !["in", "post"].includes(state))) continue;
     all.push({
       id: `espn-${event.id}`, sport: "football", home, away,
       home_team_id: homeCompetitor?.team?.id || null,
@@ -347,11 +350,14 @@ async function appendAdditionalSportEvents(events, league) {
       diagnostics.rejected_invalid_date++;
       continue;
     }
-    if (date < now || date > future) {
+    const state = competition?.status?.type?.state || event.status?.type?.state;
+    // Do not discard a match just because kickoff has passed: retain it when
+    // ESPN explicitly reports "in" (live) or "post" (finished). The archive
+    // job handles finished fixtures; unconfirmed old fixtures remain guarded.
+    if (date > future || (date < now && !["in", "post"].includes(state))) {
       diagnostics.rejected_outside_collection_window++;
       continue;
     }
-    const state = competition?.status?.type?.state || event.status?.type?.state;
     const tournament = league.sport === "tennis" ? (event.name || league.label) : null;
     const competitionName = league.sport === "tennis"
       ? [tournament, division].filter(Boolean).join(" — ")
