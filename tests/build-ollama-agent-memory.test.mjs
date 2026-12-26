@@ -7,14 +7,18 @@ test("keeps only selected match reports and strips non-evidence fields", () => {
     generated_at: "2026-12-26T00:00:00Z",
     summary: { matches_reviewed: 200, recommendations_published: 0 },
     sports: { football: { fixtures_reviewed: 150, insufficient_evidence: 100 } },
+    priority_queue: [{ rank: 1, match_id: "m1", sport: "football", home: "A", away: "B", kickoff_utc: "2026-12-26T12:30:00Z" }],
     matches: [
-      { match_id: "m1", sport: "football", home: "A", away: "B", deep_review_selected: true, source_count: 2, status: "partial_evidence", available_evidence: { recent_results: true }, missing_evidence: ["lineups"], betting_decision: "no_recommendation_without_verified_evidence", raw_private_field: "drop" },
+      { match_id: "m1", sport: "football", deep_review_selected: true, source_count: 2, status: "partial_evidence", available_evidence: { recent_results: true }, missing_evidence: ["lineups"], betting_decision: "no_recommendation_without_verified_evidence", raw_private_field: "drop" },
       { match_id: "m2", sport: "football", home: "C", away: "D", deep_review_selected: false }
     ]
   };
   const memory = buildOllamaAgentMemory(reports, { evidence: { settled_verified_predictions: 0 } }, "fixed");
   assert.equal(memory.matches.length, 1);
   assert.equal(memory.matches[0].match_id, "m1");
+  assert.equal(memory.matches[0].home, "A");
+  assert.equal(memory.matches[0].away, "B");
+  assert.equal(memory.matches[0].kickoff_utc, "2026-12-26T12:30:00Z");
   assert.equal(memory.matches[0].available_evidence.recent_results, true);
   assert.equal("raw_private_field" in memory.matches[0], false);
   assert.equal(memory.agent_summary.recommendations_published, 0);
