@@ -139,8 +139,8 @@ jobs:
             data/balldontlie-data.json \
             data/balldontlie-status.json \
             data/football-data-org-data.json \
-            data/football-data-org-status.json \\
-            data/sportapi-status.json \\
+            data/football-data-org-status.json \
+            data/sportapi-status.json \
             data/source-observations.json \
             data/source-registry.json; do
             if [ -f "$file" ]; then git add -f "$file"; fi
