@@ -26,7 +26,8 @@ permissions:
   contents: write
 
 concurrency:
-  group: expert-coupon-collector
+  # Share one publication lock with agent coordination: both workflows write overlapping data files.
+  group: expert-coupon-data-writers
   cancel-in-progress: false
 
 jobs:
