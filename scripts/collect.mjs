@@ -19,7 +19,7 @@ const leagues = [
 const api = "https://www.thesportsdb.com/api/v1/json/123";
 const ROTATION_SLOT_MS = 4 * 60 * 60 * 1000;
 const rotationSlot = Math.floor(Date.now() / ROTATION_SLOT_MS);
-const THESPORTSDB_LEAGUES_PER_CYCLE = 8;
+const THESPORTSDB_LEAGUES_PER_CYCLE = 4;
 const thesportsdbOffset = (rotationSlot * THESPORTSDB_LEAGUES_PER_CYCLE) % leagues.length;
 const thesportsdbLeaguesThisCycle = leagues.slice(thesportsdbOffset)
   .concat(leagues.slice(0, thesportsdbOffset))
@@ -202,6 +202,9 @@ const espnLeagues = [
   ["uefa.nations", "UEFA Nations League"], ["fifa.world", "FIFA World Cup"]
 ];
 const espnBase = "https://site.api.espn.com/apis/site/v2/sports/soccer";
+const ESPN_FOOTBALL_LEAGUES_PER_CYCLE = 6;
+const espnLeagueOffset = (rotationSlot * ESPN_FOOTBALL_LEAGUES_PER_CYCLE) % espnLeagues.length;
+const espnLeaguesThisCycle = espnLeagues.slice(espnLeagueOffset).concat(espnLeagues.slice(0, espnLeagueOffset)).slice(0, ESPN_FOOTBALL_LEAGUES_PER_CYCLE);
 const now = new Date();
 const dateStart = now.toISOString().slice(0, 10).replaceAll("-", "");
 const future = new Date(now.getTime() + 365 * 24 * 60 * 60 * 1000);
@@ -271,7 +274,7 @@ async function appendEspnEvents(events, label, slug) {
     });
   }
 }
-for (const [index, [slug, label]] of espnLeagues.entries()) {
+for (const [index, [slug, label]] of espnLeaguesThisCycle.entries()) {
   if (espnPaused) break;
   if (index > 0) await sleep(1500);
   try {
@@ -294,7 +297,7 @@ for (const [index, [slug, label]] of espnLeagues.entries()) {
         .map(value => String(value).slice(0, 10).replaceAll("-", ""))
         .filter(value => /^\d{8}$/.test(value) && value >= dateStart && value <= dateEnd))]
         .sort();
-      const daysPerCycle = Math.min(2, availableDays.length);
+      const daysPerCycle = Math.min(1, availableDays.length);
       const dayOffset = availableDays.length ? (rotationSlot * daysPerCycle) % availableDays.length : 0;
       const rotatedDays = availableDays.slice(dayOffset).concat(availableDays.slice(0, dayOffset));
       const upcomingDays = rotatedDays.slice(0, daysPerCycle);
@@ -436,7 +439,7 @@ for (const league of additionalEspnLeagues) {
         .map(value => String(value).slice(0, 10).replaceAll("-", ""))
         .filter(value => /^\d{8}$/.test(value) && value >= dateStart && value <= dateEnd))]
         .sort();
-      const daysPerCycle = Math.min(2, availableDays.length);
+      const daysPerCycle = Math.min(1, availableDays.length);
       const dayOffset = availableDays.length ? (rotationSlot * daysPerCycle) % availableDays.length : 0;
       const rotatedDays = availableDays.slice(dayOffset).concat(availableDays.slice(0, dayOffset));
       const days = rotatedDays.slice(0, daysPerCycle);
