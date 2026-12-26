@@ -146,7 +146,7 @@ const date=v=>{const d=new Date(v);return Number.isFinite(+d)?new Intl.DateTimeF
 const pct=v=>Number.isFinite(Number(v))?Number(v).toFixed(1)+' %':'Non disponible';
 const sourceLinks=(m,p)=>{const h2h=p.contextual_evidence?.head_to_head?.matches||[];const urls=[...(m.source_urls||[]),...(m.source_records||[]).map(x=>x.source_url),...(m.statistics?.source_url?[m.statistics.source_url]:[]),...(p.evidence?.source_urls||[]),...h2h.map(x=>x.source_url),...(p.home?.recent_results||[]).map(x=>x.source_url),...(p.away?.recent_results||[]).map(x=>x.source_url)].filter(u=>typeof u==='string'&&/^https?:\/\//i.test(u));return [...new Set(urls)].map(u=>'<p class="source"><a href="'+esc(u)+'" target="_blank" rel="noopener noreferrer">'+esc(u)+'</a></p>').join('')||'<p class="muted">Aucune URL de source publiée avec cette analyse.</p>';};
 const sampleLabel=p=>{const e=p.evidence||{};if(p.sample)return (p.sample.home??'—')+' / '+(p.sample.away??'—')+' matchs';if(Number.isFinite(Number(e.home_recent_matches))||Number.isFinite(Number(e.away_recent_matches)))return (e.home_recent_matches??'—')+' / '+(e.away_recent_matches??'—')+' matchs · archives '+(e.home_confirmed_archive_sample??0)+' / '+(e.away_confirmed_archive_sample??0);return 'Échantillon non communiqué';};
-let reportSectionIndex=0;const initials=v=>String(v||'EC').trim().split(/\s+/).slice(0,2).map(x=>x[0]).join('').toUpperCase()||'EC';const marketSection=(title,body)=>body?'<section class="detail'+(/statistiques|événementielles/i.test(title)?' statistics-section':'')+'" id="report-section-'+(++reportSectionIndex)+'"><h3><span class="section-index">'+String(reportSectionIndex).padStart(2,'0')+'</span>'+esc(title)+'</h3>'+body+'</section>':'';
+let reportSectionIndex=0;const initials=v=>String(v||'EC').trim().split(/\s+/).slice(0,2).map(x=>x[0]).join('').toUpperCase()||'EC';const marketSection=(title,body)=>body?'<section class="detail'+(/statistiques|événementielles/i.test(title)?' statistics-section':'')+'" id="report-section-'+(++reportSectionIndex)+'"><h3><span class="section-index">'+String(reportSectionIndex).padStart(2,'0')+'</span>'+esc(title)+'</h3>'+body+'<button type="button" class="section-ai-button" data-section-ai>Calculer avec l’IA</button><div class="section-ai-result" aria-live="polite" hidden></div></section>':'';
 async function load(){
  try{
   const [cr,sr,br]=await Promise.all([fetch('./data/calendar.json',{cache:'no-store'}),fetch('./data/simulation-lab.json',{cache:'no-store'}),fetch('./data/basketball-simulation-lab.json',{cache:'no-store'}).catch(()=>null)]);
@@ -361,6 +361,21 @@ async function load(){
     marketSection('Confrontations historiques · contexte séparé','<p>Échantillon : '+esc(h2h.sample_size??0)+' · Influence sur les probabilités : '+(h2h.influence_on_probabilities===false?'Aucune':'Non précisée')+'</p>'+h2hRows)+
     marketSection('Indépendance et limites','<p>Données bookmaker utilisées : '+(p.independence?.bookmaker_data_used===false?'Non':'Non précisé')+'.</p><p>Entrées du modèle : '+esc(inputText)+'</p>'+limits+'<p class="muted">'+esc(p.note||p.message||modelPrediction?.note||modelPrediction?.message||'Les projections dépendent de la qualité et de la taille de l’échantillon.')+'</p>')+
     marketSection('Sources consultables',sourceLinks(m,p));
+   $('detailContent').querySelectorAll('[data-section-ai]').forEach(button=>button.addEventListener('click',()=>{
+    const section=button.closest('section.detail');if(!section)return;
+    const output=section.querySelector('.section-ai-result');
+    const clone=section.cloneNode(true);clone.querySelectorAll('.section-ai-button,.section-ai-result').forEach(node=>node.remove());
+    const rubric=clone.innerText.trim().slice(0,6500);
+    const sport=String(row.kind||m.sport||'sport');
+    const match=(m.home||'')+' - '+(m.away||'');
+    const prompt='Tu es le calculateur indépendant d’Expert Coupon. Calcule uniquement le pronostic de la rubrique "'+section.querySelector('h3')?.innerText+'", pour '+match+' ('+sport+'). Utilise exclusivement les statistiques et nombres présents ci-dessous. Fais toi-même le calcul à partir des moyennes, fréquences et échantillons fournis; ne te limite pas à répéter les données. N’utilise aucune cote bookmaker. N’invente aucune statistique, probabilité ou confiance. Si les données ne suffisent pas, écris exactement : "Pas assez de données fiables pour calculer ce pronostic." Réponds uniquement pour cette rubrique, en format court : "Pronostic : ...\nConfiance : ...\nBase du calcul : ..." Ne parle d’aucune autre rubrique.\nDONNÉES DE LA RUBRIQUE : '+rubric;
+    button.disabled=true;button.textContent='Calcul en cours…';output.hidden=false;output.textContent='Calcul du pronostic de cette rubrique…';
+    fetch('http://127.0.0.1:5000/analyze',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({match:prompt})})
+     .then(response=>{if(!response.ok)throw Error('Relais local indisponible');return response.json();})
+     .then(data=>{output.textContent=String(data.analysis||data.response||'Aucun calcul retourné.').slice(0,700);})
+     .catch(()=>{output.textContent='IA locale hors connexion. Vérifie que le relais Termux est actif.';})
+     .finally(()=>{button.disabled=false;button.textContent='Recalculer avec l’IA';});
+   }));
    const dialog=$('detail');
    try{if(!dialog.open)dialog.showModal();}catch(openError){dialog.setAttribute('open','');dialog.style.display='block';dialog.style.position='fixed';dialog.style.inset='2vh 4px';dialog.style.zIndex='99999';}
    if(!dialog.open){dialog.setAttribute('open','');dialog.style.display='block';dialog.style.position='fixed';dialog.style.inset='2vh 4px';dialog.style.zIndex='99999';}
@@ -497,5 +512,10 @@ dialog#detail.dialog #detailContent .detail strong{
   dialog#detail.dialog #detailContent .detail span,
   dialog#detail.dialog #detailContent .detail summary{font-size:14px!important}
 }
+</style>
+<style id="analysis-per-rubric-ai-buttons">
+dialog#detail.dialog #detailContent .section-ai-button{display:inline-block;width:auto;min-height:32px;margin:8px 0 4px;padding:6px 11px;border:1px solid #286b5c;border-radius:8px;background:#173c34;color:#fff!important;font:700 12px Arial,Roboto,sans-serif;cursor:pointer}
+dialog#detail.dialog #detailContent .section-ai-button:disabled{opacity:.65}
+dialog#detail.dialog #detailContent .section-ai-result{margin:6px 0 2px;padding:9px 10px;border:1px solid #aebeb2;border-radius:8px;background:#f3f6f3;color:#17251d!important;font-size:13px;font-weight:700;line-height:1.6;white-space:pre-wrap}
 </style>
 </body></html>
