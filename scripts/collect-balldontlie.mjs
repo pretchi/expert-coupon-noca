@@ -105,7 +105,7 @@ async function main() {
     status.blocked_until_manual_review = false; status.state = "quota_reset_ready";
     delete status.auto_reactivate_at; delete status.block_reason; await writeJson(statusPath, status);
   }
-  if (status.last_attempt_date === today) {
+  if (status.last_attempt_date === today && status.state !== "quota_reset_ready") {
     console.log("BALLDONTLIE skipped: this four-hour slot has already been used.");
     return;
   }

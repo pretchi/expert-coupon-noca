@@ -44,7 +44,7 @@ if (status.auto_reactivate_at && Date.parse(status.auto_reactivate_at) <= now.ge
   delete status.block_reason;
   await write(statusPath, status);
 }
-if (status.last_attempt_date === today) {
+if (status.last_attempt_date === today && status.state !== "quota_reset_ready") {
   console.log("SportAPI.ai skipped: daily request budget already used.");
   process.exit(0);
 }

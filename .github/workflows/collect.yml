@@ -10,6 +10,7 @@ on:
       - "scripts/collect-external-sports-data.mjs"
       - "scripts/collect-balldontlie.mjs"
       - "scripts/collect-sportapi.mjs"
+      - "scripts/monitor-api-quotas.mjs"
       - "config/api-keys.json"
       - "scripts/update-source-registry.mjs"
       - "scripts/calendar-organizer.mjs"
@@ -148,6 +149,7 @@ jobs:
             data/football-data-org-data.json \
             data/football-data-org-status.json \
             data/sportapi-status.json \
+            data/api-quota-status.json \
             data/source-observations.json \
             data/source-registry.json; do
             if [ -f "$file" ]; then git add -f "$file"; fi
@@ -170,7 +172,7 @@ jobs:
               fi
               while IFS= read -r file; do
                 case "$file" in
-                  data/matches.json|data/calendar.json|data/match-knowledge.json|data/external-sports-knowledge.json|data/openligadb-data.json|data/openligadb-status.json|data/thesportsdb-status.json|data/tavily-discovery-status.json|data/balldontlie-data.json|data/balldontlie-status.json|data/football-data-org-status.json|data/sportapi-status.json|data/sporting-events-cache.json|data/sporting-events-status.json|data/openfootball-cache.json|data/openfootball-status.json|data/football-statistical-priors.json|data/forecast-zone-status.json|data/sportsevents24-cache.json|data/sportsevents24-status.json|data/source-observations.json|data/source-registry.json|data/archive/*)
+                  data/matches.json|data/calendar.json|data/match-knowledge.json|data/external-sports-knowledge.json|data/openligadb-data.json|data/openligadb-status.json|data/thesportsdb-status.json|data/tavily-discovery-status.json|data/balldontlie-data.json|data/balldontlie-status.json|data/football-data-org-status.json|data/sportapi-status.json|data/api-quota-status.json|data/sporting-events-cache.json|data/sporting-events-status.json|data/openfootball-cache.json|data/openfootball-status.json|data/football-statistical-priors.json|data/forecast-zone-status.json|data/sportsevents24-cache.json|data/sportsevents24-status.json|data/source-observations.json|data/source-registry.json|data/archive/*)
                     git checkout --theirs -- "$file"
                     git add "$file"
                     ;;
