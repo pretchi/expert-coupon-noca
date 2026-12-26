@@ -183,6 +183,24 @@ jobs:
           for file in data/openai-review.json data/openai-review-status.json data/grok-review.json data/grok-review-status.json data/groq-review.json data/groq-review-status.json data/sambanova-review.json data/sambanova-review-status.json; do
             if [ -f "$file" ]; then git add -f "$file"; fi
           done
+          # GitHub rejects individual blobs at 100 MB. Keep a safety margin at 95 MiB.
+          max_file_bytes=$((95 * 1024 * 1024))
+          oversized=0
+          while IFS= read -r file; do
+            [ -f "$file" ] || continue
+            bytes="$(wc -c < "$file" | tr -d ' ')"
+            if [ "$bytes" -ge "$max_file_bytes" ]; then
+              echo "::error file=$file::File is $bytes bytes; maximum allowed is $max_file_bytes bytes (95 MiB safety limit)."
+              oversized=1
+            elif [ "$bytes" -ge $((10 * 1024 * 1024)) ]; then
+              echo "::warning file=$file::Large generated data file ($bytes bytes); keep it compact or split it into archived parts."
+            fi
+          done < <(git diff --cached --name-only --diff-filter=ACMR)
+          if [ "$oversized" -ne 0 ]; then
+            echo "Publication stopped before commit: no staged file may reach 95 MiB."
+            exit 1
+          fi
+
           if git diff --cached --quiet; then
             echo "Agent reports unchanged."
             exit 0
