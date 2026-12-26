@@ -155,11 +155,23 @@ async function load(){
   // conservé dans matches.json. Dans ce cas, leurs propres métadonnées suffisent
   // à répertorier l'analyse sans relancer de calcul ni inventer de rencontre.
   const matchForPrediction=p=>{
-   if(!p)return null;
+   if(!p||!p.match_id)return null;
    const existing=byId.get(String(p.match_id));
-   if(existing)return existing;
-   const kickoff=p.kickoff||p.date;
-   if(!p.match_id||!p.home||!p.away||!Number.isFinite(Date.parse(kickoff)))return null;
+   const predictionDate=p.kickoff||p.date;
+   const existingDate=existing&&Number.isFinite(Date.parse(existing.date))?existing.date:null;
+   const kickoff=existingDate||predictionDate;
+   if(!Number.isFinite(Date.parse(kickoff))||!(existing?.home||p.home)||!(existing?.away||p.away))return null;
+   // Les métadonnées du calendrier restent prioritaires lorsqu'elles sont valides.
+   // Si elles sont incomplètes, compléter depuis la prédiction déjà publiée.
+   if(existing)return {
+    ...existing,
+    date:kickoff,
+    home:existing.home||p.home,
+    away:existing.away||p.away,
+    sport:existing.sport||p.sport||'football',
+    competition:existing.competition||p.competition||'',
+    prediction:existing.prediction||p
+   };
    return {id:String(p.match_id),sport:p.sport||'football',competition:p.competition||'',date:kickoff,home:p.home,away:p.away,prediction:p};
   };
   for(const p of basketballPredictions){
