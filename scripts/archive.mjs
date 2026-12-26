@@ -2,14 +2,12 @@ import fs from "node:fs/promises";
 
 const now = new Date();
 const cutoff = now.getTime() - 24 * 60 * 60 * 1000;
-const staleLiveThreshold = 6 * 60 * 60 * 1000;
 const inputPath = "data/matches.json";
 const archiveDir = "data/archive";
 const payload = JSON.parse(await fs.readFile(inputPath, "utf8"));
 const active = Array.isArray(payload.matches) ? payload.matches : [];
 const keep = [];
 const moved = new Map();
-let statusesUpdated = 0;
 
 function archiveKey(match) {
   if (match.source && match.id) return `${match.source}:${match.id}`;
@@ -23,26 +21,20 @@ for (const original of active) {
     keep.push(original);
     continue;
   }
-  const staleLive = original.status === "live" && Number.isFinite(kickoff)
-    && now.getTime() - kickoff > staleLiveThreshold;
-  const match = staleLive
-    ? {
-        ...original,
-        status: "unknown",
-        status_detail: [original.status_detail, "Ancien statut en direct expiré après 6 h sans confirmation ; résultat en attente."].filter(Boolean).join(" ")
-      }
-    : original;
-  if (staleLive) statusesUpdated++;
-  const explicitlyFinished = match.status === "finished";
-  const safelyPast = Number.isFinite(kickoff) && kickoff < cutoff && match.status !== "live";
-  if (!explicitlyFinished && !safelyPast) {
+  const match = original;
+  const explicitlyFinished = String(match.status || "").toLowerCase() === "finished";
+  const explicitlyStarted = String(match.status || "").toLowerCase() === "live";
+  // A source-confirmed live match leaves the active calendar immediately.
+  // A past kickoff alone is not enough to claim that a match has started.
+  const safelyPast = Number.isFinite(kickoff) && kickoff < cutoff && !explicitlyStarted;
+  if (!explicitlyFinished && !explicitlyStarted && !safelyPast) {
     keep.push(match);
     continue;
   }
   const year = new Date(match.date).getUTCFullYear();
   const entry = {
     ...match,
-    archive_status: explicitlyFinished ? "finished" : "past_result_unconfirmed",
+    archive_status: explicitlyFinished ? "finished" : explicitlyStarted ? "in_progress" : "past_result_unconfirmed",
     archived_at: now.toISOString()
   };
   if (!moved.has(year)) moved.set(year, []);
@@ -93,11 +85,11 @@ await fs.writeFile(indexPath, JSON.stringify({
   years: refreshed
 }, null, 2) + "\n");
 
-if (archivedCount > 0 || statusesUpdated > 0) {
+if (archivedCount > 0) {
   payload.matches = keep.sort((a, b) => Date.parse(a.date) - Date.parse(b.date));
   payload.count = keep.length;
   payload.generated_at = now.toISOString();
   if (archivedCount > 0) payload.archived_this_run = archivedCount;
   await fs.writeFile(inputPath, JSON.stringify(payload, null, 2) + "\n");
 }
-console.log(`Archived ${archivedCount} fixtures; expired ${statusesUpdated} stale live labels; ${keep.length} remain active; archive total: ${archiveTotal}.`);
+console.log(`Archived ${archivedCount} started/finished or safely past fixtures; ${keep.length} remain active; archive total: ${archiveTotal}.`);
