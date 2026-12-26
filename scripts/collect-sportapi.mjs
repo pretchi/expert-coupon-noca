@@ -259,13 +259,18 @@ const logoDir = "data/team-logos";
 await fs.mkdir(logoDir, { recursive: true });
 const logoBase = "https://pretchi.github.io/expert-coupon-noca/data/team-logos/";
 const logoTasks = new Map();
+const sportApiTeamId = (item, side) => item["sportapi_" + side + "_team_id"] ||
+  (item.source_records || []).find(record => record.source === "SportAPI.ai")?.[side + "_team_id"] || null;
 const addLogoTasks = item => {
   for (const side of ["home", "away"]) {
-    const teamId = item[side + "_team_id"];
+    const teamId = sportApiTeamId(item, side);
     if (!teamId) continue;
     const sport = item.sport === "basketball" ? "basketball" : "football";
     const key = sport + ":" + teamId;
-    if (!logoCache.teams[key]) logoTasks.set(key, { sport, teamId, name: item[side] });
+    const cached = logoCache.teams[key];
+    // Old cache entries may have been downloaded with another provider's numeric ID.
+    if (cached?.name && norm(cached.name) !== norm(item[side])) delete logoCache.teams[key];
+    if (!logoCache.teams[key]) logoTasks.set(key, { sport, teamId: String(teamId), name: item[side] });
   }
 };
 for (const item of incoming) addLogoTasks(item);
@@ -350,20 +355,26 @@ for (const [key, team] of logoTasks) {
 }
 for (const item of incoming) {
   for (const side of ["home", "away"]) {
-    const teamId = item[side + "_team_id"];
+    const teamId = sportApiTeamId(item, side);
     if (!teamId) continue;
     const sport = item.sport === "basketball" ? "basketball" : "football";
     const cached = logoCache.teams[sport + ":" + teamId];
-    if (cached?.url) item[side + "_logo"] = cached.url;
+    if (cached?.url && (!cached.name || norm(cached.name) === norm(item[side]))) {
+      item[side + "_sportapi_logo"] = cached.url;
+      item[side + "_logo"] = item[side + "_badge_url"] || item["espn_" + side + "_logo"] || cached.url;
+    }
   }
 }
 for (const match of matches) {
   for (const side of ["home", "away"]) {
-    const teamId = match[side + "_team_id"];
+    const teamId = sportApiTeamId(match, side);
     if (!teamId) continue;
     const sport = match.sport === "basketball" ? "basketball" : "football";
     const cached = logoCache.teams[sport + ":" + teamId];
-    if (cached?.url) match[side + "_logo"] = cached.url;
+    if (cached?.url && (!cached.name || norm(cached.name) === norm(match[side]))) {
+      match[side + "_sportapi_logo"] = cached.url;
+      match[side + "_logo"] = match[side + "_badge_url"] || match["espn_" + side + "_logo"] || cached.url;
+    }
   }
 }
 logoCache.generated_at = new Date().toISOString();
