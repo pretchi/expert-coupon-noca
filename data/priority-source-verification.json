@@ -1,15 +1,15 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-26T21:11:46.131Z",
+  "generated_at": "2026-12-26T21:21:02.419Z",
   "window_hours": 72,
   "execution_mode": "deterministic_source_provenance_audit_no_page_content_claims",
   "limitations": "Contrôle des URL, identifiants externes, horodatages et domaines fournisseurs. Les références secondaires dont la filiation amont n’est pas établie sont exclues du décompte indépendant. Ce rapport ne prétend pas vérifier le contenu des pages, les compositions ou les blessures.",
   "summary": {
-    "priority_matches_checked": 284,
-    "provenance_multi_source": 84,
-    "single_source_review": 199,
+    "priority_matches_checked": 133,
+    "provenance_multi_source": 34,
+    "single_source_review": 98,
     "insufficient_provenance": 1,
-    "invalid_source_records": 46
+    "invalid_source_records": 41
   },
   "matches": [
     {
@@ -509,31 +509,6 @@
       "invalid_records": []
     },
     {
-      "match_id": "espn-401878299",
-      "sport": "football",
-      "home": "Heart of Midlothian",
-      "away": "Hibernian",
-      "kickoff_utc": "2026-12-27T12:00:00.000Z",
-      "status": "single_source_review",
-      "independent_source_count": 1,
-      "providers": [
-        "espn.com"
-      ],
-      "valid_source_records": 1,
-      "invalid_source_records": 0,
-      "latest_verified_at": "2026-12-25T23:59:14.841Z",
-      "evidence": [
-        {
-          "source": "ESPN",
-          "provider": "espn.com",
-          "source_url": "https://www.espn.com/soccer/scoreboard/_/league/sco.1",
-          "external_id": "espn-401878299",
-          "verified_at": "2026-12-25T23:59:14.841Z"
-        }
-      ],
-      "invalid_records": []
-    },
-    {
       "match_id": "sportapi-football:19444067",
       "sport": "football",
       "home": "Hearts",
@@ -554,6 +529,31 @@
           "source_url": "https://sportapi.ai/",
           "external_id": "19444067",
           "verified_at": "2026-12-26T06:43:23.414Z"
+        }
+      ],
+      "invalid_records": []
+    },
+    {
+      "match_id": "espn-401878299",
+      "sport": "football",
+      "home": "Heart of Midlothian",
+      "away": "Hibernian",
+      "kickoff_utc": "2026-12-27T12:00:00.000Z",
+      "status": "single_source_review",
+      "independent_source_count": 1,
+      "providers": [
+        "espn.com"
+      ],
+      "valid_source_records": 1,
+      "invalid_source_records": 0,
+      "latest_verified_at": "2026-12-26T21:19:03.492Z",
+      "evidence": [
+        {
+          "source": "ESPN",
+          "provider": "espn.com",
+          "source_url": "https://www.espn.com/soccer/scoreboard/_/league/sco.1",
+          "external_id": "espn-401878299",
+          "verified_at": "2026-12-26T21:19:03.492Z"
         }
       ],
       "invalid_records": []
@@ -617,37 +617,40 @@
       "invalid_records": []
     },
     {
-      "match_id": "football-data-org:560706",
+      "match_id": "espn-401878736",
       "sport": "football",
-      "home": "Coventry City FC",
-      "away": "Chelsea FC",
+      "home": "Coventry City",
+      "away": "Chelsea",
       "kickoff_utc": "2026-12-27T14:00:00.000Z",
-      "status": "provenance_multi_source",
-      "independent_source_count": 2,
+      "status": "single_source_review",
+      "independent_source_count": 1,
       "providers": [
-        "football-data.org",
-        "sportapi.ai"
+        "espn.com"
       ],
-      "valid_source_records": 2,
-      "invalid_source_records": 0,
-      "latest_verified_at": "2026-12-26T06:43:23.414Z",
+      "valid_source_records": 1,
+      "invalid_source_records": 1,
+      "latest_verified_at": "2026-12-24T17:19:49.740Z",
       "evidence": [
         {
-          "source": "football-data.org",
-          "provider": "football-data.org",
-          "source_url": "https://www.football-data.org/",
-          "external_id": "560706",
-          "verified_at": "2026-12-26T06:19:27.950Z"
-        },
-        {
-          "source": "SportAPI.ai",
-          "provider": "sportapi.ai",
-          "source_url": "https://sportapi.ai/",
-          "external_id": "19444061",
-          "verified_at": "2026-12-26T06:43:23.414Z"
+          "source": "ESPN",
+          "provider": "espn.com",
+          "source_url": "https://www.espn.com/soccer/scoreboard/_/league/eng.1",
+          "external_id": "espn-401878736",
+          "verified_at": "2026-12-24T17:19:49.740Z"
         }
       ],
-      "invalid_records": []
+      "invalid_records": [
+        {
+          "source": "OpenFootball",
+          "provider": "openfootball.org",
+          "source_url": "https://github.com/openfootball/football.json/blob/master/2026-27/en.1.json",
+          "external_id": "openfootball:2026-27:en.1.json:2026-12-27:coventry city:chelsea",
+          "verified_at": "2026-12-26T06:20:02.952Z",
+          "reasons": [
+            "upstream_independence_not_verified"
+          ]
+        }
+      ]
     },
     {
       "match_id": "sportapi-football:19456576",
@@ -983,37 +986,40 @@
       "invalid_records": []
     },
     {
-      "match_id": "football-data-org:560703",
+      "match_id": "espn-401879195",
       "sport": "football",
-      "home": "Manchester United FC",
-      "away": "Nottingham Forest FC",
+      "home": "Manchester United",
+      "away": "Nottingham Forest",
       "kickoff_utc": "2026-12-27T16:30:00.000Z",
-      "status": "provenance_multi_source",
-      "independent_source_count": 2,
+      "status": "single_source_review",
+      "independent_source_count": 1,
       "providers": [
-        "football-data.org",
-        "sportapi.ai"
+        "espn.com"
       ],
-      "valid_source_records": 2,
-      "invalid_source_records": 0,
-      "latest_verified_at": "2026-12-26T06:43:23.414Z",
+      "valid_source_records": 1,
+      "invalid_source_records": 1,
+      "latest_verified_at": "2026-12-24T17:19:49.740Z",
       "evidence": [
         {
-          "source": "football-data.org",
-          "provider": "football-data.org",
-          "source_url": "https://www.football-data.org/",
-          "external_id": "560703",
-          "verified_at": "2026-12-26T06:19:27.950Z"
-        },
-        {
-          "source": "SportAPI.ai",
-          "provider": "sportapi.ai",
-          "source_url": "https://sportapi.ai/",
-          "external_id": "19444062",
-          "verified_at": "2026-12-26T06:43:23.414Z"
+          "source": "ESPN",
+          "provider": "espn.com",
+          "source_url": "https://www.espn.com/soccer/scoreboard/_/league/eng.1",
+          "external_id": "espn-401879195",
+          "verified_at": "2026-12-24T17:19:49.740Z"
         }
       ],
-      "invalid_records": []
+      "invalid_records": [
+        {
+          "source": "OpenFootball",
+          "provider": "openfootball.org",
+          "source_url": "https://github.com/openfootball/football.json/blob/master/2026-27/en.1.json",
+          "external_id": "openfootball:2026-27:en.1.json:2026-12-27:manchester united:nottingham forest",
+          "verified_at": "2026-12-26T06:20:02.952Z",
+          "reasons": [
+            "upstream_independence_not_verified"
+          ]
+        }
+      ]
     },
     {
       "match_id": "espn-401878904",
@@ -1166,37 +1172,40 @@
       "invalid_records": []
     },
     {
-      "match_id": "football-data-org:560704",
+      "match_id": "espn-401878735",
       "sport": "football",
-      "home": "Crystal Palace FC",
-      "away": "Arsenal FC",
+      "home": "Crystal Palace",
+      "away": "Arsenal",
       "kickoff_utc": "2026-12-27T19:00:00.000Z",
-      "status": "provenance_multi_source",
-      "independent_source_count": 2,
+      "status": "single_source_review",
+      "independent_source_count": 1,
       "providers": [
-        "football-data.org",
-        "sportapi.ai"
+        "espn.com"
       ],
-      "valid_source_records": 2,
-      "invalid_source_records": 0,
-      "latest_verified_at": "2026-12-26T06:43:23.414Z",
+      "valid_source_records": 1,
+      "invalid_source_records": 1,
+      "latest_verified_at": "2026-12-24T17:19:49.740Z",
       "evidence": [
         {
-          "source": "football-data.org",
-          "provider": "football-data.org",
-          "source_url": "https://www.football-data.org/",
-          "external_id": "560704",
-          "verified_at": "2026-12-26T06:19:27.950Z"
-        },
-        {
-          "source": "SportAPI.ai",
-          "provider": "sportapi.ai",
-          "source_url": "https://sportapi.ai/",
-          "external_id": "19444063",
-          "verified_at": "2026-12-26T06:43:23.414Z"
+          "source": "ESPN",
+          "provider": "espn.com",
+          "source_url": "https://www.espn.com/soccer/scoreboard/_/league/eng.1",
+          "external_id": "espn-401878735",
+          "verified_at": "2026-12-24T17:19:49.740Z"
         }
       ],
-      "invalid_records": []
+      "invalid_records": [
+        {
+          "source": "OpenFootball",
+          "provider": "openfootball.org",
+          "source_url": "https://github.com/openfootball/football.json/blob/master/2026-27/en.1.json",
+          "external_id": "openfootball:2026-27:en.1.json:2026-12-27:crystal palace:arsenal",
+          "verified_at": "2026-12-26T06:20:02.952Z",
+          "reasons": [
+            "upstream_independence_not_verified"
+          ]
+        }
+      ]
     },
     {
       "match_id": "espn-basketball-401925784",
@@ -1212,14 +1221,14 @@
       ],
       "valid_source_records": 2,
       "invalid_source_records": 0,
-      "latest_verified_at": "2026-12-26T21:08:09.036Z",
+      "latest_verified_at": "2026-12-26T21:19:06.887Z",
       "evidence": [
         {
           "source": "ESPN",
           "provider": "espn.com",
           "source_url": "https://www.espn.com/basketball/scoreboard/_/league/mens-college-basketball",
           "external_id": "espn-basketball-401925784",
-          "verified_at": "2026-12-26T21:08:09.036Z"
+          "verified_at": "2026-12-26T21:19:06.887Z"
         },
         {
           "source": "SportAPI.ai",
@@ -1320,14 +1329,14 @@
       ],
       "valid_source_records": 2,
       "invalid_source_records": 0,
-      "latest_verified_at": "2026-12-26T21:08:09.036Z",
+      "latest_verified_at": "2026-12-26T21:19:06.887Z",
       "evidence": [
         {
           "source": "ESPN",
           "provider": "espn.com",
           "source_url": "https://www.espn.com/basketball/scoreboard/_/league/mens-college-basketball",
           "external_id": "espn-basketball-401911260",
-          "verified_at": "2026-12-26T21:08:09.036Z"
+          "verified_at": "2026-12-26T21:19:06.887Z"
         },
         {
           "source": "SportAPI.ai",
@@ -1407,14 +1416,14 @@
       ],
       "valid_source_records": 2,
       "invalid_source_records": 0,
-      "latest_verified_at": "2026-12-26T21:08:09.036Z",
+      "latest_verified_at": "2026-12-26T21:19:06.887Z",
       "evidence": [
         {
           "source": "ESPN",
           "provider": "espn.com",
           "source_url": "https://www.espn.com/basketball/scoreboard/_/league/mens-college-basketball",
           "external_id": "espn-basketball-401928799",
-          "verified_at": "2026-12-26T21:08:09.036Z"
+          "verified_at": "2026-12-26T21:19:06.887Z"
         },
         {
           "source": "SportAPI.ai",
@@ -1465,14 +1474,14 @@
       ],
       "valid_source_records": 2,
       "invalid_source_records": 0,
-      "latest_verified_at": "2026-12-26T21:08:09.036Z",
+      "latest_verified_at": "2026-12-26T21:19:06.887Z",
       "evidence": [
         {
           "source": "ESPN",
           "provider": "espn.com",
           "source_url": "https://www.espn.com/basketball/scoreboard/_/league/mens-college-basketball",
           "external_id": "espn-basketball-401920083",
-          "verified_at": "2026-12-26T21:08:09.036Z"
+          "verified_at": "2026-12-26T21:19:06.887Z"
         },
         {
           "source": "SportAPI.ai",
@@ -3175,6 +3184,31 @@
       "invalid_records": []
     },
     {
+      "match_id": "sportapi-basketball:24446",
+      "sport": "basketball",
+      "home": "West Georgia Wolves Women",
+      "away": "Auburn Montgomery Senators Women",
+      "kickoff_utc": "2026-12-28T17:00:00.000Z",
+      "status": "single_source_review",
+      "independent_source_count": 1,
+      "providers": [
+        "sportapi.ai"
+      ],
+      "valid_source_records": 1,
+      "invalid_source_records": 0,
+      "latest_verified_at": "2026-12-26T06:43:23.414Z",
+      "evidence": [
+        {
+          "source": "SportAPI.ai",
+          "provider": "sportapi.ai",
+          "source_url": "https://sportapi.ai/",
+          "external_id": "24446",
+          "verified_at": "2026-12-26T06:43:23.414Z"
+        }
+      ],
+      "invalid_records": []
+    },
+    {
       "match_id": "espn-basketball-401926823",
       "sport": "basketball",
       "home": "Drexel Dragons",
@@ -3188,14 +3222,14 @@
       ],
       "valid_source_records": 2,
       "invalid_source_records": 0,
-      "latest_verified_at": "2026-12-26T06:43:23.414Z",
+      "latest_verified_at": "2026-12-26T21:19:08.425Z",
       "evidence": [
         {
           "source": "ESPN",
           "provider": "espn.com",
           "source_url": "https://www.espn.com/basketball/scoreboard/_/league/mens-college-basketball",
           "external_id": "espn-basketball-401926823",
-          "verified_at": "2026-12-24T17:24:37.110Z"
+          "verified_at": "2026-12-26T21:19:08.425Z"
         },
         {
           "source": "SportAPI.ai",
@@ -3221,45 +3255,20 @@
       ],
       "valid_source_records": 2,
       "invalid_source_records": 0,
-      "latest_verified_at": "2026-12-26T06:43:23.414Z",
+      "latest_verified_at": "2026-12-26T21:19:08.425Z",
       "evidence": [
         {
           "source": "ESPN",
           "provider": "espn.com",
           "source_url": "https://www.espn.com/basketball/scoreboard/_/league/mens-college-basketball",
           "external_id": "espn-basketball-401919767",
-          "verified_at": "2026-12-24T17:24:37.110Z"
+          "verified_at": "2026-12-26T21:19:08.425Z"
         },
         {
           "source": "SportAPI.ai",
           "provider": "sportapi.ai",
           "source_url": "https://sportapi.ai/",
           "external_id": "12458",
-          "verified_at": "2026-12-26T06:43:23.414Z"
-        }
-      ],
-      "invalid_records": []
-    },
-    {
-      "match_id": "sportapi-basketball:24446",
-      "sport": "basketball",
-      "home": "West Georgia Wolves Women",
-      "away": "Auburn Montgomery Senators Women",
-      "kickoff_utc": "2026-12-28T17:00:00.000Z",
-      "status": "single_source_review",
-      "independent_source_count": 1,
-      "providers": [
-        "sportapi.ai"
-      ],
-      "valid_source_records": 1,
-      "invalid_source_records": 0,
-      "latest_verified_at": "2026-12-26T06:43:23.414Z",
-      "evidence": [
-        {
-          "source": "SportAPI.ai",
-          "provider": "sportapi.ai",
-          "source_url": "https://sportapi.ai/",
-          "external_id": "24446",
           "verified_at": "2026-12-26T06:43:23.414Z"
         }
       ],
@@ -3341,39 +3350,6 @@
       "invalid_records": []
     },
     {
-      "match_id": "espn-basketball-401923267",
-      "sport": "basketball",
-      "home": "Florida Atlantic Owls",
-      "away": "St. Thomas (FL) Bobcats",
-      "kickoff_utc": "2026-12-28T18:00:00.000Z",
-      "status": "provenance_multi_source",
-      "independent_source_count": 2,
-      "providers": [
-        "espn.com",
-        "sportapi.ai"
-      ],
-      "valid_source_records": 2,
-      "invalid_source_records": 0,
-      "latest_verified_at": "2026-12-26T06:43:23.414Z",
-      "evidence": [
-        {
-          "source": "ESPN",
-          "provider": "espn.com",
-          "source_url": "https://www.espn.com/basketball/scoreboard/_/league/mens-college-basketball",
-          "external_id": "espn-basketball-401923267",
-          "verified_at": "2026-12-24T17:24:37.110Z"
-        },
-        {
-          "source": "SportAPI.ai",
-          "provider": "sportapi.ai",
-          "source_url": "https://sportapi.ai/",
-          "external_id": "12459",
-          "verified_at": "2026-12-26T06:43:23.414Z"
-        }
-      ],
-      "invalid_records": []
-    },
-    {
       "match_id": "sportapi-basketball:24452",
       "sport": "basketball",
       "home": "Bowling Green Falcons Women",
@@ -3393,6 +3369,39 @@
           "provider": "sportapi.ai",
           "source_url": "https://sportapi.ai/",
           "external_id": "24452",
+          "verified_at": "2026-12-26T06:43:23.414Z"
+        }
+      ],
+      "invalid_records": []
+    },
+    {
+      "match_id": "espn-basketball-401923267",
+      "sport": "basketball",
+      "home": "Florida Atlantic Owls",
+      "away": "St. Thomas (FL) Bobcats",
+      "kickoff_utc": "2026-12-28T18:00:00.000Z",
+      "status": "provenance_multi_source",
+      "independent_source_count": 2,
+      "providers": [
+        "espn.com",
+        "sportapi.ai"
+      ],
+      "valid_source_records": 2,
+      "invalid_source_records": 0,
+      "latest_verified_at": "2026-12-26T21:19:08.425Z",
+      "evidence": [
+        {
+          "source": "ESPN",
+          "provider": "espn.com",
+          "source_url": "https://www.espn.com/basketball/scoreboard/_/league/mens-college-basketball",
+          "external_id": "espn-basketball-401923267",
+          "verified_at": "2026-12-26T21:19:08.425Z"
+        },
+        {
+          "source": "SportAPI.ai",
+          "provider": "sportapi.ai",
+          "source_url": "https://sportapi.ai/",
+          "external_id": "12459",
           "verified_at": "2026-12-26T06:43:23.414Z"
         }
       ],
@@ -3426,171 +3435,6 @@
           "provider": "sportapi.ai",
           "source_url": "https://sportapi.ai/",
           "external_id": "19467677",
-          "verified_at": "2026-12-26T06:43:23.414Z"
-        }
-      ],
-      "invalid_records": []
-    },
-    {
-      "match_id": "espn-basketball-401927356",
-      "sport": "basketball",
-      "home": "North Carolina Central Eagles",
-      "away": "Truett McConnell Bears",
-      "kickoff_utc": "2026-12-28T19:00:00.000Z",
-      "status": "provenance_multi_source",
-      "independent_source_count": 2,
-      "providers": [
-        "espn.com",
-        "sportapi.ai"
-      ],
-      "valid_source_records": 2,
-      "invalid_source_records": 0,
-      "latest_verified_at": "2026-12-26T06:43:23.414Z",
-      "evidence": [
-        {
-          "source": "ESPN",
-          "provider": "espn.com",
-          "source_url": "https://www.espn.com/basketball/scoreboard/_/league/mens-college-basketball",
-          "external_id": "espn-basketball-401927356",
-          "verified_at": "2026-12-24T17:24:37.110Z"
-        },
-        {
-          "source": "SportAPI.ai",
-          "provider": "sportapi.ai",
-          "source_url": "https://sportapi.ai/",
-          "external_id": "12451",
-          "verified_at": "2026-12-26T06:43:23.414Z"
-        }
-      ],
-      "invalid_records": []
-    },
-    {
-      "match_id": "espn-basketball-401922289",
-      "sport": "basketball",
-      "home": "South Carolina Upstate Spartans",
-      "away": "Virginia Lynchburg Dragons",
-      "kickoff_utc": "2026-12-28T19:00:00.000Z",
-      "status": "provenance_multi_source",
-      "independent_source_count": 2,
-      "providers": [
-        "espn.com",
-        "sportapi.ai"
-      ],
-      "valid_source_records": 2,
-      "invalid_source_records": 0,
-      "latest_verified_at": "2026-12-26T06:43:23.414Z",
-      "evidence": [
-        {
-          "source": "ESPN",
-          "provider": "espn.com",
-          "source_url": "https://www.espn.com/basketball/scoreboard/_/league/mens-college-basketball",
-          "external_id": "espn-basketball-401922289",
-          "verified_at": "2026-12-24T17:24:37.110Z"
-        },
-        {
-          "source": "SportAPI.ai",
-          "provider": "sportapi.ai",
-          "source_url": "https://sportapi.ai/",
-          "external_id": "12454",
-          "verified_at": "2026-12-26T06:43:23.414Z"
-        }
-      ],
-      "invalid_records": []
-    },
-    {
-      "match_id": "espn-basketball-401922216",
-      "sport": "basketball",
-      "home": "Florida Gulf Coast Eagles",
-      "away": "Florida Tech Panthers",
-      "kickoff_utc": "2026-12-28T19:00:00.000Z",
-      "status": "provenance_multi_source",
-      "independent_source_count": 2,
-      "providers": [
-        "espn.com",
-        "sportapi.ai"
-      ],
-      "valid_source_records": 2,
-      "invalid_source_records": 0,
-      "latest_verified_at": "2026-12-26T06:43:23.414Z",
-      "evidence": [
-        {
-          "source": "ESPN",
-          "provider": "espn.com",
-          "source_url": "https://www.espn.com/basketball/scoreboard/_/league/mens-college-basketball",
-          "external_id": "espn-basketball-401922216",
-          "verified_at": "2026-12-24T17:24:37.110Z"
-        },
-        {
-          "source": "SportAPI.ai",
-          "provider": "sportapi.ai",
-          "source_url": "https://sportapi.ai/",
-          "external_id": "12455",
-          "verified_at": "2026-12-26T06:43:23.414Z"
-        }
-      ],
-      "invalid_records": []
-    },
-    {
-      "match_id": "espn-basketball-401920884",
-      "sport": "basketball",
-      "home": "Jacksonville Dolphins",
-      "away": "Fort Lauderdale Eagles",
-      "kickoff_utc": "2026-12-28T19:00:00.000Z",
-      "status": "provenance_multi_source",
-      "independent_source_count": 2,
-      "providers": [
-        "espn.com",
-        "sportapi.ai"
-      ],
-      "valid_source_records": 2,
-      "invalid_source_records": 0,
-      "latest_verified_at": "2026-12-26T06:43:23.414Z",
-      "evidence": [
-        {
-          "source": "ESPN",
-          "provider": "espn.com",
-          "source_url": "https://www.espn.com/basketball/scoreboard/_/league/mens-college-basketball",
-          "external_id": "espn-basketball-401920884",
-          "verified_at": "2026-12-24T17:24:37.110Z"
-        },
-        {
-          "source": "SportAPI.ai",
-          "provider": "sportapi.ai",
-          "source_url": "https://sportapi.ai/",
-          "external_id": "12460",
-          "verified_at": "2026-12-26T06:43:23.414Z"
-        }
-      ],
-      "invalid_records": []
-    },
-    {
-      "match_id": "espn-basketball-401911269",
-      "sport": "basketball",
-      "home": "St. Bonaventure Bonnies",
-      "away": "Roberts Wesleyan Redhawks",
-      "kickoff_utc": "2026-12-28T19:00:00.000Z",
-      "status": "provenance_multi_source",
-      "independent_source_count": 2,
-      "providers": [
-        "espn.com",
-        "sportapi.ai"
-      ],
-      "valid_source_records": 2,
-      "invalid_source_records": 0,
-      "latest_verified_at": "2026-12-26T06:43:23.414Z",
-      "evidence": [
-        {
-          "source": "ESPN",
-          "provider": "espn.com",
-          "source_url": "https://www.espn.com/basketball/scoreboard/_/league/mens-college-basketball",
-          "external_id": "espn-basketball-401911269",
-          "verified_at": "2026-12-24T17:24:37.110Z"
-        },
-        {
-          "source": "SportAPI.ai",
-          "provider": "sportapi.ai",
-          "source_url": "https://sportapi.ai/",
-          "external_id": "12461",
           "verified_at": "2026-12-26T06:43:23.414Z"
         }
       ],
@@ -3722,6 +3566,171 @@
       "invalid_records": []
     },
     {
+      "match_id": "espn-basketball-401927356",
+      "sport": "basketball",
+      "home": "North Carolina Central Eagles",
+      "away": "Truett McConnell Bears",
+      "kickoff_utc": "2026-12-28T19:00:00.000Z",
+      "status": "provenance_multi_source",
+      "independent_source_count": 2,
+      "providers": [
+        "espn.com",
+        "sportapi.ai"
+      ],
+      "valid_source_records": 2,
+      "invalid_source_records": 0,
+      "latest_verified_at": "2026-12-26T21:19:08.426Z",
+      "evidence": [
+        {
+          "source": "ESPN",
+          "provider": "espn.com",
+          "source_url": "https://www.espn.com/basketball/scoreboard/_/league/mens-college-basketball",
+          "external_id": "espn-basketball-401927356",
+          "verified_at": "2026-12-26T21:19:08.426Z"
+        },
+        {
+          "source": "SportAPI.ai",
+          "provider": "sportapi.ai",
+          "source_url": "https://sportapi.ai/",
+          "external_id": "12451",
+          "verified_at": "2026-12-26T06:43:23.414Z"
+        }
+      ],
+      "invalid_records": []
+    },
+    {
+      "match_id": "espn-basketball-401922289",
+      "sport": "basketball",
+      "home": "South Carolina Upstate Spartans",
+      "away": "Virginia Lynchburg Dragons",
+      "kickoff_utc": "2026-12-28T19:00:00.000Z",
+      "status": "provenance_multi_source",
+      "independent_source_count": 2,
+      "providers": [
+        "espn.com",
+        "sportapi.ai"
+      ],
+      "valid_source_records": 2,
+      "invalid_source_records": 0,
+      "latest_verified_at": "2026-12-26T21:19:08.426Z",
+      "evidence": [
+        {
+          "source": "ESPN",
+          "provider": "espn.com",
+          "source_url": "https://www.espn.com/basketball/scoreboard/_/league/mens-college-basketball",
+          "external_id": "espn-basketball-401922289",
+          "verified_at": "2026-12-26T21:19:08.426Z"
+        },
+        {
+          "source": "SportAPI.ai",
+          "provider": "sportapi.ai",
+          "source_url": "https://sportapi.ai/",
+          "external_id": "12454",
+          "verified_at": "2026-12-26T06:43:23.414Z"
+        }
+      ],
+      "invalid_records": []
+    },
+    {
+      "match_id": "espn-basketball-401922216",
+      "sport": "basketball",
+      "home": "Florida Gulf Coast Eagles",
+      "away": "Florida Tech Panthers",
+      "kickoff_utc": "2026-12-28T19:00:00.000Z",
+      "status": "provenance_multi_source",
+      "independent_source_count": 2,
+      "providers": [
+        "espn.com",
+        "sportapi.ai"
+      ],
+      "valid_source_records": 2,
+      "invalid_source_records": 0,
+      "latest_verified_at": "2026-12-26T21:19:08.426Z",
+      "evidence": [
+        {
+          "source": "ESPN",
+          "provider": "espn.com",
+          "source_url": "https://www.espn.com/basketball/scoreboard/_/league/mens-college-basketball",
+          "external_id": "espn-basketball-401922216",
+          "verified_at": "2026-12-26T21:19:08.426Z"
+        },
+        {
+          "source": "SportAPI.ai",
+          "provider": "sportapi.ai",
+          "source_url": "https://sportapi.ai/",
+          "external_id": "12455",
+          "verified_at": "2026-12-26T06:43:23.414Z"
+        }
+      ],
+      "invalid_records": []
+    },
+    {
+      "match_id": "espn-basketball-401920884",
+      "sport": "basketball",
+      "home": "Jacksonville Dolphins",
+      "away": "Fort Lauderdale Eagles",
+      "kickoff_utc": "2026-12-28T19:00:00.000Z",
+      "status": "provenance_multi_source",
+      "independent_source_count": 2,
+      "providers": [
+        "espn.com",
+        "sportapi.ai"
+      ],
+      "valid_source_records": 2,
+      "invalid_source_records": 0,
+      "latest_verified_at": "2026-12-26T21:19:08.426Z",
+      "evidence": [
+        {
+          "source": "ESPN",
+          "provider": "espn.com",
+          "source_url": "https://www.espn.com/basketball/scoreboard/_/league/mens-college-basketball",
+          "external_id": "espn-basketball-401920884",
+          "verified_at": "2026-12-26T21:19:08.426Z"
+        },
+        {
+          "source": "SportAPI.ai",
+          "provider": "sportapi.ai",
+          "source_url": "https://sportapi.ai/",
+          "external_id": "12460",
+          "verified_at": "2026-12-26T06:43:23.414Z"
+        }
+      ],
+      "invalid_records": []
+    },
+    {
+      "match_id": "espn-basketball-401911269",
+      "sport": "basketball",
+      "home": "St. Bonaventure Bonnies",
+      "away": "Roberts Wesleyan Redhawks",
+      "kickoff_utc": "2026-12-28T19:00:00.000Z",
+      "status": "provenance_multi_source",
+      "independent_source_count": 2,
+      "providers": [
+        "espn.com",
+        "sportapi.ai"
+      ],
+      "valid_source_records": 2,
+      "invalid_source_records": 0,
+      "latest_verified_at": "2026-12-26T21:19:08.426Z",
+      "evidence": [
+        {
+          "source": "ESPN",
+          "provider": "espn.com",
+          "source_url": "https://www.espn.com/basketball/scoreboard/_/league/mens-college-basketball",
+          "external_id": "espn-basketball-401911269",
+          "verified_at": "2026-12-26T21:19:08.426Z"
+        },
+        {
+          "source": "SportAPI.ai",
+          "provider": "sportapi.ai",
+          "source_url": "https://sportapi.ai/",
+          "external_id": "12461",
+          "verified_at": "2026-12-26T06:43:23.414Z"
+        }
+      ],
+      "invalid_records": []
+    },
+    {
       "match_id": "sportapi-basketball:24457",
       "sport": "basketball",
       "home": "Drexel Dragons Women",
@@ -3741,105 +3750,6 @@
           "provider": "sportapi.ai",
           "source_url": "https://sportapi.ai/",
           "external_id": "24457",
-          "verified_at": "2026-12-26T06:43:23.414Z"
-        }
-      ],
-      "invalid_records": []
-    },
-    {
-      "match_id": "espn-basketball-401928393",
-      "sport": "basketball",
-      "home": "Grambling Tigers",
-      "away": "College of Biblical Studies Ambassadors",
-      "kickoff_utc": "2026-12-28T20:00:00.000Z",
-      "status": "provenance_multi_source",
-      "independent_source_count": 2,
-      "providers": [
-        "espn.com",
-        "sportapi.ai"
-      ],
-      "valid_source_records": 2,
-      "invalid_source_records": 0,
-      "latest_verified_at": "2026-12-26T06:43:23.414Z",
-      "evidence": [
-        {
-          "source": "ESPN",
-          "provider": "espn.com",
-          "source_url": "https://www.espn.com/basketball/scoreboard/_/league/mens-college-basketball",
-          "external_id": "espn-basketball-401928393",
-          "verified_at": "2026-12-24T17:24:37.110Z"
-        },
-        {
-          "source": "SportAPI.ai",
-          "provider": "sportapi.ai",
-          "source_url": "https://sportapi.ai/",
-          "external_id": "12450",
-          "verified_at": "2026-12-26T06:43:23.414Z"
-        }
-      ],
-      "invalid_records": []
-    },
-    {
-      "match_id": "espn-basketball-401928363",
-      "sport": "basketball",
-      "home": "Southern Jaguars",
-      "away": "Southern New Orleans Knights",
-      "kickoff_utc": "2026-12-28T20:00:00.000Z",
-      "status": "provenance_multi_source",
-      "independent_source_count": 2,
-      "providers": [
-        "espn.com",
-        "sportapi.ai"
-      ],
-      "valid_source_records": 2,
-      "invalid_source_records": 0,
-      "latest_verified_at": "2026-12-26T06:43:23.414Z",
-      "evidence": [
-        {
-          "source": "ESPN",
-          "provider": "espn.com",
-          "source_url": "https://www.espn.com/basketball/scoreboard/_/league/mens-college-basketball",
-          "external_id": "espn-basketball-401928363",
-          "verified_at": "2026-12-24T17:24:37.110Z"
-        },
-        {
-          "source": "SportAPI.ai",
-          "provider": "sportapi.ai",
-          "source_url": "https://sportapi.ai/",
-          "external_id": "12462",
-          "verified_at": "2026-12-26T06:43:23.414Z"
-        }
-      ],
-      "invalid_records": []
-    },
-    {
-      "match_id": "espn-basketball-401925716",
-      "sport": "basketball",
-      "home": "Winthrop Eagles",
-      "away": "Morris Hornets",
-      "kickoff_utc": "2026-12-28T20:00:00.000Z",
-      "status": "provenance_multi_source",
-      "independent_source_count": 2,
-      "providers": [
-        "espn.com",
-        "sportapi.ai"
-      ],
-      "valid_source_records": 2,
-      "invalid_source_records": 0,
-      "latest_verified_at": "2026-12-26T06:43:23.414Z",
-      "evidence": [
-        {
-          "source": "ESPN",
-          "provider": "espn.com",
-          "source_url": "https://www.espn.com/basketball/scoreboard/_/league/mens-college-basketball",
-          "external_id": "espn-basketball-401925716",
-          "verified_at": "2026-12-24T17:24:37.110Z"
-        },
-        {
-          "source": "SportAPI.ai",
-          "provider": "sportapi.ai",
-          "source_url": "https://sportapi.ai/",
-          "external_id": "12463",
           "verified_at": "2026-12-26T06:43:23.414Z"
         }
       ],
@@ -3890,6 +3800,105 @@
           "provider": "sportapi.ai",
           "source_url": "https://sportapi.ai/",
           "external_id": "24451",
+          "verified_at": "2026-12-26T06:43:23.414Z"
+        }
+      ],
+      "invalid_records": []
+    },
+    {
+      "match_id": "espn-basketball-401928393",
+      "sport": "basketball",
+      "home": "Grambling Tigers",
+      "away": "College of Biblical Studies Ambassadors",
+      "kickoff_utc": "2026-12-28T20:00:00.000Z",
+      "status": "provenance_multi_source",
+      "independent_source_count": 2,
+      "providers": [
+        "espn.com",
+        "sportapi.ai"
+      ],
+      "valid_source_records": 2,
+      "invalid_source_records": 0,
+      "latest_verified_at": "2026-12-26T21:19:08.426Z",
+      "evidence": [
+        {
+          "source": "ESPN",
+          "provider": "espn.com",
+          "source_url": "https://www.espn.com/basketball/scoreboard/_/league/mens-college-basketball",
+          "external_id": "espn-basketball-401928393",
+          "verified_at": "2026-12-26T21:19:08.426Z"
+        },
+        {
+          "source": "SportAPI.ai",
+          "provider": "sportapi.ai",
+          "source_url": "https://sportapi.ai/",
+          "external_id": "12450",
+          "verified_at": "2026-12-26T06:43:23.414Z"
+        }
+      ],
+      "invalid_records": []
+    },
+    {
+      "match_id": "espn-basketball-401928363",
+      "sport": "basketball",
+      "home": "Southern Jaguars",
+      "away": "Southern New Orleans Knights",
+      "kickoff_utc": "2026-12-28T20:00:00.000Z",
+      "status": "provenance_multi_source",
+      "independent_source_count": 2,
+      "providers": [
+        "espn.com",
+        "sportapi.ai"
+      ],
+      "valid_source_records": 2,
+      "invalid_source_records": 0,
+      "latest_verified_at": "2026-12-26T21:19:08.426Z",
+      "evidence": [
+        {
+          "source": "ESPN",
+          "provider": "espn.com",
+          "source_url": "https://www.espn.com/basketball/scoreboard/_/league/mens-college-basketball",
+          "external_id": "espn-basketball-401928363",
+          "verified_at": "2026-12-26T21:19:08.426Z"
+        },
+        {
+          "source": "SportAPI.ai",
+          "provider": "sportapi.ai",
+          "source_url": "https://sportapi.ai/",
+          "external_id": "12462",
+          "verified_at": "2026-12-26T06:43:23.414Z"
+        }
+      ],
+      "invalid_records": []
+    },
+    {
+      "match_id": "espn-basketball-401925716",
+      "sport": "basketball",
+      "home": "Winthrop Eagles",
+      "away": "Morris Hornets",
+      "kickoff_utc": "2026-12-28T20:00:00.000Z",
+      "status": "provenance_multi_source",
+      "independent_source_count": 2,
+      "providers": [
+        "espn.com",
+        "sportapi.ai"
+      ],
+      "valid_source_records": 2,
+      "invalid_source_records": 0,
+      "latest_verified_at": "2026-12-26T21:19:08.426Z",
+      "evidence": [
+        {
+          "source": "ESPN",
+          "provider": "espn.com",
+          "source_url": "https://www.espn.com/basketball/scoreboard/_/league/mens-college-basketball",
+          "external_id": "espn-basketball-401925716",
+          "verified_at": "2026-12-26T21:19:08.426Z"
+        },
+        {
+          "source": "SportAPI.ai",
+          "provider": "sportapi.ai",
+          "source_url": "https://sportapi.ai/",
+          "external_id": "12463",
           "verified_at": "2026-12-26T06:43:23.414Z"
         }
       ],
@@ -4016,4248 +4025,6 @@
           "source_url": "https://sportapi.ai/",
           "external_id": "24458",
           "verified_at": "2026-12-26T06:43:23.414Z"
-        }
-      ],
-      "invalid_records": []
-    },
-    {
-      "match_id": "espn-basketball-401926866",
-      "sport": "basketball",
-      "home": "UNC Wilmington Seahawks",
-      "away": "Columbia (SC) Fighting Koalas",
-      "kickoff_utc": "2026-12-28T22:00:00.000Z",
-      "status": "provenance_multi_source",
-      "independent_source_count": 2,
-      "providers": [
-        "espn.com",
-        "sportapi.ai"
-      ],
-      "valid_source_records": 2,
-      "invalid_source_records": 0,
-      "latest_verified_at": "2026-12-26T06:43:23.414Z",
-      "evidence": [
-        {
-          "source": "ESPN",
-          "provider": "espn.com",
-          "source_url": "https://www.espn.com/basketball/scoreboard/_/league/mens-college-basketball",
-          "external_id": "espn-basketball-401926866",
-          "verified_at": "2026-12-24T17:24:37.110Z"
-        },
-        {
-          "source": "SportAPI.ai",
-          "provider": "sportapi.ai",
-          "source_url": "https://sportapi.ai/",
-          "external_id": "12464",
-          "verified_at": "2026-12-26T06:43:23.414Z"
-        }
-      ],
-      "invalid_records": []
-    },
-    {
-      "match_id": "espn-basketball-401922053",
-      "sport": "basketball",
-      "home": "Longwood Lancers",
-      "away": "Lynchburg Hornets",
-      "kickoff_utc": "2026-12-28T22:00:00.000Z",
-      "status": "provenance_multi_source",
-      "independent_source_count": 2,
-      "providers": [
-        "espn.com",
-        "sportapi.ai"
-      ],
-      "valid_source_records": 2,
-      "invalid_source_records": 0,
-      "latest_verified_at": "2026-12-26T06:43:23.414Z",
-      "evidence": [
-        {
-          "source": "ESPN",
-          "provider": "espn.com",
-          "source_url": "https://www.espn.com/basketball/scoreboard/_/league/mens-college-basketball",
-          "external_id": "espn-basketball-401922053",
-          "verified_at": "2026-12-24T17:24:37.110Z"
-        },
-        {
-          "source": "SportAPI.ai",
-          "provider": "sportapi.ai",
-          "source_url": "https://sportapi.ai/",
-          "external_id": "12465",
-          "verified_at": "2026-12-26T06:43:23.414Z"
-        }
-      ],
-      "invalid_records": []
-    },
-    {
-      "match_id": "espn-basketball-401917590",
-      "sport": "basketball",
-      "home": "Portland Pilots",
-      "away": "Evergreen State Geoducks",
-      "kickoff_utc": "2026-12-28T22:00:00.000Z",
-      "status": "provenance_multi_source",
-      "independent_source_count": 2,
-      "providers": [
-        "espn.com",
-        "sportapi.ai"
-      ],
-      "valid_source_records": 2,
-      "invalid_source_records": 0,
-      "latest_verified_at": "2026-12-26T06:43:23.414Z",
-      "evidence": [
-        {
-          "source": "ESPN",
-          "provider": "espn.com",
-          "source_url": "https://www.espn.com/basketball/scoreboard/_/league/mens-college-basketball",
-          "external_id": "espn-basketball-401917590",
-          "verified_at": "2026-12-24T17:24:37.110Z"
-        },
-        {
-          "source": "SportAPI.ai",
-          "provider": "sportapi.ai",
-          "source_url": "https://sportapi.ai/",
-          "external_id": "12466",
-          "verified_at": "2026-12-26T06:43:23.414Z"
-        }
-      ],
-      "invalid_records": []
-    },
-    {
-      "match_id": "espn-basketball-401911388",
-      "sport": "basketball",
-      "home": "Old Dominion Monarchs",
-      "away": "Charleston Southern Buccaneers",
-      "kickoff_utc": "2026-12-28T22:00:00.000Z",
-      "status": "provenance_multi_source",
-      "independent_source_count": 2,
-      "providers": [
-        "espn.com",
-        "sportapi.ai"
-      ],
-      "valid_source_records": 2,
-      "invalid_source_records": 0,
-      "latest_verified_at": "2026-12-26T06:43:23.414Z",
-      "evidence": [
-        {
-          "source": "ESPN",
-          "provider": "espn.com",
-          "source_url": "https://www.espn.com/basketball/scoreboard/_/league/mens-college-basketball",
-          "external_id": "espn-basketball-401911388",
-          "verified_at": "2026-12-24T17:24:37.110Z"
-        },
-        {
-          "source": "SportAPI.ai",
-          "provider": "sportapi.ai",
-          "source_url": "https://sportapi.ai/",
-          "external_id": "12467",
-          "verified_at": "2026-12-26T06:43:23.414Z"
-        }
-      ],
-      "invalid_records": []
-    },
-    {
-      "match_id": "sportapi-basketball:24449",
-      "sport": "basketball",
-      "home": "Stanford Cardinal Women",
-      "away": "Cal Poly Mustangs Women",
-      "kickoff_utc": "2026-12-28T22:00:00.000Z",
-      "status": "single_source_review",
-      "independent_source_count": 1,
-      "providers": [
-        "sportapi.ai"
-      ],
-      "valid_source_records": 1,
-      "invalid_source_records": 0,
-      "latest_verified_at": "2026-12-26T06:43:23.414Z",
-      "evidence": [
-        {
-          "source": "SportAPI.ai",
-          "provider": "sportapi.ai",
-          "source_url": "https://sportapi.ai/",
-          "external_id": "24449",
-          "verified_at": "2026-12-26T06:43:23.414Z"
-        }
-      ],
-      "invalid_records": []
-    },
-    {
-      "match_id": "sportapi-basketball:24459",
-      "sport": "basketball",
-      "home": "Monmouth Hawks Women",
-      "away": "Cheyney (PA) Wolves Women",
-      "kickoff_utc": "2026-12-28T22:00:00.000Z",
-      "status": "single_source_review",
-      "independent_source_count": 1,
-      "providers": [
-        "sportapi.ai"
-      ],
-      "valid_source_records": 1,
-      "invalid_source_records": 0,
-      "latest_verified_at": "2026-12-26T06:43:23.414Z",
-      "evidence": [
-        {
-          "source": "SportAPI.ai",
-          "provider": "sportapi.ai",
-          "source_url": "https://sportapi.ai/",
-          "external_id": "24459",
-          "verified_at": "2026-12-26T06:43:23.414Z"
-        }
-      ],
-      "invalid_records": []
-    },
-    {
-      "match_id": "sportapi-basketball:24460",
-      "sport": "basketball",
-      "home": "Florida Gulf Coast Eagles Women",
-      "away": "New College Mighty Banyans Women",
-      "kickoff_utc": "2026-12-28T22:00:00.000Z",
-      "status": "single_source_review",
-      "independent_source_count": 1,
-      "providers": [
-        "sportapi.ai"
-      ],
-      "valid_source_records": 1,
-      "invalid_source_records": 0,
-      "latest_verified_at": "2026-12-26T06:43:23.414Z",
-      "evidence": [
-        {
-          "source": "SportAPI.ai",
-          "provider": "sportapi.ai",
-          "source_url": "https://sportapi.ai/",
-          "external_id": "24460",
-          "verified_at": "2026-12-26T06:43:23.414Z"
-        }
-      ],
-      "invalid_records": []
-    },
-    {
-      "match_id": "sportapi-basketball:24461",
-      "sport": "basketball",
-      "home": "Dartmouth Big Green Women",
-      "away": "Vermont Catamounts Women",
-      "kickoff_utc": "2026-12-28T22:30:00.000Z",
-      "status": "single_source_review",
-      "independent_source_count": 1,
-      "providers": [
-        "sportapi.ai"
-      ],
-      "valid_source_records": 1,
-      "invalid_source_records": 0,
-      "latest_verified_at": "2026-12-26T06:43:23.414Z",
-      "evidence": [
-        {
-          "source": "SportAPI.ai",
-          "provider": "sportapi.ai",
-          "source_url": "https://sportapi.ai/",
-          "external_id": "24461",
-          "verified_at": "2026-12-26T06:43:23.414Z"
-        }
-      ],
-      "invalid_records": []
-    },
-    {
-      "match_id": "espn-basketball-401926861",
-      "sport": "basketball",
-      "home": "Towson Tigers",
-      "away": "Johns Hopkins Blue Jays",
-      "kickoff_utc": "2026-12-28T23:00:00.000Z",
-      "status": "provenance_multi_source",
-      "independent_source_count": 2,
-      "providers": [
-        "espn.com",
-        "sportapi.ai"
-      ],
-      "valid_source_records": 2,
-      "invalid_source_records": 0,
-      "latest_verified_at": "2026-12-26T06:43:23.414Z",
-      "evidence": [
-        {
-          "source": "ESPN",
-          "provider": "espn.com",
-          "source_url": "https://www.espn.com/basketball/scoreboard/_/league/mens-college-basketball",
-          "external_id": "espn-basketball-401926861",
-          "verified_at": "2026-12-24T17:24:37.110Z"
-        },
-        {
-          "source": "SportAPI.ai",
-          "provider": "sportapi.ai",
-          "source_url": "https://sportapi.ai/",
-          "external_id": "12452",
-          "verified_at": "2026-12-26T06:43:23.414Z"
-        }
-      ],
-      "invalid_records": []
-    },
-    {
-      "match_id": "sportapi-basketball:24440",
-      "sport": "basketball",
-      "home": "South Carolina Gamecocks Women",
-      "away": "Gardner-Webb Runnin' Bulldogs Women",
-      "kickoff_utc": "2026-12-28T23:00:00.000Z",
-      "status": "single_source_review",
-      "independent_source_count": 1,
-      "providers": [
-        "sportapi.ai"
-      ],
-      "valid_source_records": 1,
-      "invalid_source_records": 0,
-      "latest_verified_at": "2026-12-26T06:43:23.414Z",
-      "evidence": [
-        {
-          "source": "SportAPI.ai",
-          "provider": "sportapi.ai",
-          "source_url": "https://sportapi.ai/",
-          "external_id": "24440",
-          "verified_at": "2026-12-26T06:43:23.414Z"
-        }
-      ],
-      "invalid_records": []
-    },
-    {
-      "match_id": "sportapi-basketball:24448",
-      "sport": "basketball",
-      "home": "Virginia Cavaliers Women",
-      "away": "Norfolk State Spartans Women",
-      "kickoff_utc": "2026-12-28T23:00:00.000Z",
-      "status": "single_source_review",
-      "independent_source_count": 1,
-      "providers": [
-        "sportapi.ai"
-      ],
-      "valid_source_records": 1,
-      "invalid_source_records": 0,
-      "latest_verified_at": "2026-12-26T06:43:23.414Z",
-      "evidence": [
-        {
-          "source": "SportAPI.ai",
-          "provider": "sportapi.ai",
-          "source_url": "https://sportapi.ai/",
-          "external_id": "24448",
-          "verified_at": "2026-12-26T06:43:23.414Z"
-        }
-      ],
-      "invalid_records": []
-    },
-    {
-      "match_id": "sportapi-basketball:24462",
-      "sport": "basketball",
-      "home": "Duke Blue Devils Women",
-      "away": "Syracuse Orange Women",
-      "kickoff_utc": "2026-12-28T23:00:00.000Z",
-      "status": "single_source_review",
-      "independent_source_count": 1,
-      "providers": [
-        "sportapi.ai"
-      ],
-      "valid_source_records": 1,
-      "invalid_source_records": 0,
-      "latest_verified_at": "2026-12-26T06:43:23.414Z",
-      "evidence": [
-        {
-          "source": "SportAPI.ai",
-          "provider": "sportapi.ai",
-          "source_url": "https://sportapi.ai/",
-          "external_id": "24462",
-          "verified_at": "2026-12-26T06:43:23.414Z"
-        }
-      ],
-      "invalid_records": []
-    },
-    {
-      "match_id": "sportapi-basketball:24463",
-      "sport": "basketball",
-      "home": "Jacksonville Dolphins Women",
-      "away": "Fort Lauderdale Eagles Women",
-      "kickoff_utc": "2026-12-28T23:00:00.000Z",
-      "status": "single_source_review",
-      "independent_source_count": 1,
-      "providers": [
-        "sportapi.ai"
-      ],
-      "valid_source_records": 1,
-      "invalid_source_records": 0,
-      "latest_verified_at": "2026-12-26T06:43:23.414Z",
-      "evidence": [
-        {
-          "source": "SportAPI.ai",
-          "provider": "sportapi.ai",
-          "source_url": "https://sportapi.ai/",
-          "external_id": "24463",
-          "verified_at": "2026-12-26T06:43:23.414Z"
-        }
-      ],
-      "invalid_records": []
-    },
-    {
-      "match_id": "espn-basketball-401911400",
-      "sport": "basketball",
-      "home": "Kentucky Wildcats",
-      "away": "Gardner-Webb Runnin' Bulldogs",
-      "kickoff_utc": "2026-12-29T00:00:00.000Z",
-      "status": "provenance_multi_source",
-      "independent_source_count": 2,
-      "providers": [
-        "espn.com",
-        "sportapi.ai"
-      ],
-      "valid_source_records": 2,
-      "invalid_source_records": 0,
-      "latest_verified_at": "2026-12-26T06:43:23.414Z",
-      "evidence": [
-        {
-          "source": "ESPN",
-          "provider": "espn.com",
-          "source_url": "https://www.espn.com/basketball/scoreboard/_/league/mens-college-basketball",
-          "external_id": "espn-basketball-401911400",
-          "verified_at": "2026-12-24T17:24:37.110Z"
-        },
-        {
-          "source": "SportAPI.ai",
-          "provider": "sportapi.ai",
-          "source_url": "https://sportapi.ai/",
-          "external_id": "12468",
-          "verified_at": "2026-12-26T06:43:23.414Z"
-        }
-      ],
-      "invalid_records": []
-    },
-    {
-      "match_id": "espn-basketball-401929454",
-      "sport": "basketball",
-      "home": "James Madison Dukes",
-      "away": "Notre Dame (MD) Gators",
-      "kickoff_utc": "2026-12-29T00:00:00.000Z",
-      "status": "provenance_multi_source",
-      "independent_source_count": 2,
-      "providers": [
-        "espn.com",
-        "sportapi.ai"
-      ],
-      "valid_source_records": 2,
-      "invalid_source_records": 0,
-      "latest_verified_at": "2026-12-26T06:43:23.414Z",
-      "evidence": [
-        {
-          "source": "ESPN",
-          "provider": "espn.com",
-          "source_url": "https://www.espn.com/basketball/scoreboard/_/league/mens-college-basketball",
-          "external_id": "espn-basketball-401929454",
-          "verified_at": "2026-12-24T17:24:37.110Z"
-        },
-        {
-          "source": "SportAPI.ai",
-          "provider": "sportapi.ai",
-          "source_url": "https://sportapi.ai/",
-          "external_id": "12470",
-          "verified_at": "2026-12-26T06:43:23.414Z"
-        }
-      ],
-      "invalid_records": []
-    },
-    {
-      "match_id": "espn-basketball-401928350",
-      "sport": "basketball",
-      "home": "Presbyterian Blue Hose",
-      "away": "Columbia International Rams",
-      "kickoff_utc": "2026-12-29T00:00:00.000Z",
-      "status": "provenance_multi_source",
-      "independent_source_count": 2,
-      "providers": [
-        "espn.com",
-        "sportapi.ai"
-      ],
-      "valid_source_records": 2,
-      "invalid_source_records": 0,
-      "latest_verified_at": "2026-12-26T06:43:23.414Z",
-      "evidence": [
-        {
-          "source": "ESPN",
-          "provider": "espn.com",
-          "source_url": "https://www.espn.com/basketball/scoreboard/_/league/mens-college-basketball",
-          "external_id": "espn-basketball-401928350",
-          "verified_at": "2026-12-24T17:24:37.110Z"
-        },
-        {
-          "source": "SportAPI.ai",
-          "provider": "sportapi.ai",
-          "source_url": "https://sportapi.ai/",
-          "external_id": "12471",
-          "verified_at": "2026-12-26T06:43:23.414Z"
-        }
-      ],
-      "invalid_records": []
-    },
-    {
-      "match_id": "espn-basketball-401921041",
-      "sport": "basketball",
-      "home": "Ole Miss Rebels",
-      "away": "Jackson State Tigers",
-      "kickoff_utc": "2026-12-29T00:00:00.000Z",
-      "status": "provenance_multi_source",
-      "independent_source_count": 2,
-      "providers": [
-        "espn.com",
-        "sportapi.ai"
-      ],
-      "valid_source_records": 2,
-      "invalid_source_records": 0,
-      "latest_verified_at": "2026-12-26T06:43:23.414Z",
-      "evidence": [
-        {
-          "source": "ESPN",
-          "provider": "espn.com",
-          "source_url": "https://www.espn.com/basketball/scoreboard/_/league/mens-college-basketball",
-          "external_id": "espn-basketball-401921041",
-          "verified_at": "2026-12-24T17:24:37.110Z"
-        },
-        {
-          "source": "SportAPI.ai",
-          "provider": "sportapi.ai",
-          "source_url": "https://sportapi.ai/",
-          "external_id": "12472",
-          "verified_at": "2026-12-26T06:43:23.414Z"
-        }
-      ],
-      "invalid_records": []
-    },
-    {
-      "match_id": "espn-basketball-401920421",
-      "sport": "basketball",
-      "home": "High Point Panthers",
-      "away": "Pfeiffer Falcons",
-      "kickoff_utc": "2026-12-29T00:00:00.000Z",
-      "status": "provenance_multi_source",
-      "independent_source_count": 2,
-      "providers": [
-        "espn.com",
-        "sportapi.ai"
-      ],
-      "valid_source_records": 2,
-      "invalid_source_records": 0,
-      "latest_verified_at": "2026-12-26T06:43:23.414Z",
-      "evidence": [
-        {
-          "source": "ESPN",
-          "provider": "espn.com",
-          "source_url": "https://www.espn.com/basketball/scoreboard/_/league/mens-college-basketball",
-          "external_id": "espn-basketball-401920421",
-          "verified_at": "2026-12-24T17:24:37.110Z"
-        },
-        {
-          "source": "SportAPI.ai",
-          "provider": "sportapi.ai",
-          "source_url": "https://sportapi.ai/",
-          "external_id": "12473",
-          "verified_at": "2026-12-26T06:43:23.414Z"
-        }
-      ],
-      "invalid_records": []
-    },
-    {
-      "match_id": "sportapi-basketball:24442",
-      "sport": "basketball",
-      "home": "Pittsburgh Panthers Women",
-      "away": "Notre Dame Fighting Irish Women",
-      "kickoff_utc": "2026-12-29T00:00:00.000Z",
-      "status": "single_source_review",
-      "independent_source_count": 1,
-      "providers": [
-        "sportapi.ai"
-      ],
-      "valid_source_records": 1,
-      "invalid_source_records": 0,
-      "latest_verified_at": "2026-12-26T06:43:23.414Z",
-      "evidence": [
-        {
-          "source": "SportAPI.ai",
-          "provider": "sportapi.ai",
-          "source_url": "https://sportapi.ai/",
-          "external_id": "24442",
-          "verified_at": "2026-12-26T06:43:23.414Z"
-        }
-      ],
-      "invalid_records": []
-    },
-    {
-      "match_id": "sportapi-basketball:24444",
-      "sport": "basketball",
-      "home": "Auburn Tigers Women",
-      "away": "South Alabama Jaguars Women",
-      "kickoff_utc": "2026-12-29T00:00:00.000Z",
-      "status": "single_source_review",
-      "independent_source_count": 1,
-      "providers": [
-        "sportapi.ai"
-      ],
-      "valid_source_records": 1,
-      "invalid_source_records": 0,
-      "latest_verified_at": "2026-12-26T06:43:23.414Z",
-      "evidence": [
-        {
-          "source": "SportAPI.ai",
-          "provider": "sportapi.ai",
-          "source_url": "https://sportapi.ai/",
-          "external_id": "24444",
-          "verified_at": "2026-12-26T06:43:23.414Z"
-        }
-      ],
-      "invalid_records": []
-    },
-    {
-      "match_id": "sportapi-basketball:24464",
-      "sport": "basketball",
-      "home": "Cleveland State Vikings Women",
-      "away": "Defiance Yellow Jackets Women",
-      "kickoff_utc": "2026-12-29T00:00:00.000Z",
-      "status": "single_source_review",
-      "independent_source_count": 1,
-      "providers": [
-        "sportapi.ai"
-      ],
-      "valid_source_records": 1,
-      "invalid_source_records": 0,
-      "latest_verified_at": "2026-12-26T06:43:23.414Z",
-      "evidence": [
-        {
-          "source": "SportAPI.ai",
-          "provider": "sportapi.ai",
-          "source_url": "https://sportapi.ai/",
-          "external_id": "24464",
-          "verified_at": "2026-12-26T06:43:23.414Z"
-        }
-      ],
-      "invalid_records": []
-    },
-    {
-      "match_id": "sportapi-basketball:24465",
-      "sport": "basketball",
-      "home": "SE Louisiana Lady Lions Women",
-      "away": "Louisiana Christian Wildcats Women",
-      "kickoff_utc": "2026-12-29T00:00:00.000Z",
-      "status": "single_source_review",
-      "independent_source_count": 1,
-      "providers": [
-        "sportapi.ai"
-      ],
-      "valid_source_records": 1,
-      "invalid_source_records": 0,
-      "latest_verified_at": "2026-12-26T06:43:23.414Z",
-      "evidence": [
-        {
-          "source": "SportAPI.ai",
-          "provider": "sportapi.ai",
-          "source_url": "https://sportapi.ai/",
-          "external_id": "24465",
-          "verified_at": "2026-12-26T06:43:23.414Z"
-        }
-      ],
-      "invalid_records": []
-    },
-    {
-      "match_id": "sportapi-basketball:24466",
-      "sport": "basketball",
-      "home": "Clemson Tigers Women",
-      "away": "Kennesaw State Owls Women",
-      "kickoff_utc": "2026-12-29T00:00:00.000Z",
-      "status": "single_source_review",
-      "independent_source_count": 1,
-      "providers": [
-        "sportapi.ai"
-      ],
-      "valid_source_records": 1,
-      "invalid_source_records": 0,
-      "latest_verified_at": "2026-12-26T06:43:23.414Z",
-      "evidence": [
-        {
-          "source": "SportAPI.ai",
-          "provider": "sportapi.ai",
-          "source_url": "https://sportapi.ai/",
-          "external_id": "24466",
-          "verified_at": "2026-12-26T06:43:23.414Z"
-        }
-      ],
-      "invalid_records": []
-    },
-    {
-      "match_id": "sportapi-basketball:24467",
-      "sport": "basketball",
-      "home": "West Florida Argonauts Women",
-      "away": "UT Arlington Mavericks Women",
-      "kickoff_utc": "2026-12-29T00:00:00.000Z",
-      "status": "single_source_review",
-      "independent_source_count": 1,
-      "providers": [
-        "sportapi.ai"
-      ],
-      "valid_source_records": 1,
-      "invalid_source_records": 0,
-      "latest_verified_at": "2026-12-26T06:43:23.414Z",
-      "evidence": [
-        {
-          "source": "SportAPI.ai",
-          "provider": "sportapi.ai",
-          "source_url": "https://sportapi.ai/",
-          "external_id": "24467",
-          "verified_at": "2026-12-26T06:43:23.414Z"
-        }
-      ],
-      "invalid_records": []
-    },
-    {
-      "match_id": "sportapi-basketball:24468",
-      "sport": "basketball",
-      "home": "Miami Hurricanes Women",
-      "away": "Bethune-Cookman Wildcats Women",
-      "kickoff_utc": "2026-12-29T00:00:00.000Z",
-      "status": "single_source_review",
-      "independent_source_count": 1,
-      "providers": [
-        "sportapi.ai"
-      ],
-      "valid_source_records": 1,
-      "invalid_source_records": 0,
-      "latest_verified_at": "2026-12-26T06:43:23.414Z",
-      "evidence": [
-        {
-          "source": "SportAPI.ai",
-          "provider": "sportapi.ai",
-          "source_url": "https://sportapi.ai/",
-          "external_id": "24468",
-          "verified_at": "2026-12-26T06:43:23.414Z"
-        }
-      ],
-      "invalid_records": []
-    },
-    {
-      "match_id": "espn-basketball-401910207",
-      "sport": "basketball",
-      "home": "Toronto Raptors",
-      "away": "New Orleans Pelicans",
-      "kickoff_utc": "2026-12-29T00:30:00.000Z",
-      "status": "provenance_multi_source",
-      "independent_source_count": 2,
-      "providers": [
-        "espn.com",
-        "sportapi.ai"
-      ],
-      "valid_source_records": 2,
-      "invalid_source_records": 2,
-      "latest_verified_at": "2026-12-26T06:43:23.414Z",
-      "evidence": [
-        {
-          "source": "ESPN",
-          "provider": "espn.com",
-          "source_url": "https://www.espn.com/basketball/scoreboard/_/league/nba",
-          "external_id": "espn-basketball-401910207",
-          "verified_at": "2026-12-24T17:24:27.352Z"
-        },
-        {
-          "source": "SportAPI.ai",
-          "provider": "sportapi.ai",
-          "source_url": "https://sportapi.ai/",
-          "external_id": "1922",
-          "verified_at": "2026-12-26T06:43:23.414Z"
-        }
-      ],
-      "invalid_records": [
-        {
-          "source": "Sporting Events",
-          "provider": "sporting-events.org",
-          "source_url": "https://sporting-events.org/data/nba/",
-          "external_id": "sporting-events:basketball:80:2026-12-29",
-          "verified_at": "2026-12-25T21:46:11.339Z",
-          "reasons": [
-            "upstream_independence_not_verified"
-          ]
-        },
-        {
-          "source": "BALLDONTLIE",
-          "provider": "balldontlie.io",
-          "source_url": "https://api.balldontlie.io/v1/games",
-          "external_id": "21718376",
-          "verified_at": "2026-12-26T00:00:54.219Z",
-          "reasons": [
-            "upstream_independence_not_verified"
-          ]
-        }
-      ]
-    },
-    {
-      "match_id": "espn-basketball-401921138",
-      "sport": "basketball",
-      "home": "Texas Tech Red Raiders",
-      "away": "Mississippi Valley State Delta Devils",
-      "kickoff_utc": "2026-12-29T00:30:00.000Z",
-      "status": "provenance_multi_source",
-      "independent_source_count": 2,
-      "providers": [
-        "espn.com",
-        "sportapi.ai"
-      ],
-      "valid_source_records": 2,
-      "invalid_source_records": 0,
-      "latest_verified_at": "2026-12-26T06:43:23.414Z",
-      "evidence": [
-        {
-          "source": "ESPN",
-          "provider": "espn.com",
-          "source_url": "https://www.espn.com/basketball/scoreboard/_/league/mens-college-basketball",
-          "external_id": "espn-basketball-401921138",
-          "verified_at": "2026-12-24T17:24:37.110Z"
-        },
-        {
-          "source": "SportAPI.ai",
-          "provider": "sportapi.ai",
-          "source_url": "https://sportapi.ai/",
-          "external_id": "12449",
-          "verified_at": "2026-12-26T06:43:23.414Z"
-        }
-      ],
-      "invalid_records": []
-    },
-    {
-      "match_id": "espn-basketball-401906799",
-      "sport": "basketball",
-      "home": "Mississippi State Bulldogs",
-      "away": "Campbell Fighting Camels",
-      "kickoff_utc": "2026-12-29T00:30:00.000Z",
-      "status": "provenance_multi_source",
-      "independent_source_count": 2,
-      "providers": [
-        "espn.com",
-        "sportapi.ai"
-      ],
-      "valid_source_records": 2,
-      "invalid_source_records": 0,
-      "latest_verified_at": "2026-12-26T06:43:23.414Z",
-      "evidence": [
-        {
-          "source": "ESPN",
-          "provider": "espn.com",
-          "source_url": "https://www.espn.com/basketball/scoreboard/_/league/mens-college-basketball",
-          "external_id": "espn-basketball-401906799",
-          "verified_at": "2026-12-24T17:24:37.110Z"
-        },
-        {
-          "source": "SportAPI.ai",
-          "provider": "sportapi.ai",
-          "source_url": "https://sportapi.ai/",
-          "external_id": "12457",
-          "verified_at": "2026-12-26T06:43:23.414Z"
-        }
-      ],
-      "invalid_records": []
-    },
-    {
-      "match_id": "espn-basketball-401928803",
-      "sport": "basketball",
-      "home": "Western Kentucky Hilltoppers",
-      "away": "Bethel (TN) Wildcats",
-      "kickoff_utc": "2026-12-29T00:30:00.000Z",
-      "status": "provenance_multi_source",
-      "independent_source_count": 2,
-      "providers": [
-        "espn.com",
-        "sportapi.ai"
-      ],
-      "valid_source_records": 2,
-      "invalid_source_records": 0,
-      "latest_verified_at": "2026-12-26T06:43:23.414Z",
-      "evidence": [
-        {
-          "source": "ESPN",
-          "provider": "espn.com",
-          "source_url": "https://www.espn.com/basketball/scoreboard/_/league/mens-college-basketball",
-          "external_id": "espn-basketball-401928803",
-          "verified_at": "2026-12-24T17:24:37.110Z"
-        },
-        {
-          "source": "SportAPI.ai",
-          "provider": "sportapi.ai",
-          "source_url": "https://sportapi.ai/",
-          "external_id": "12474",
-          "verified_at": "2026-12-26T06:43:23.414Z"
-        }
-      ],
-      "invalid_records": []
-    },
-    {
-      "match_id": "espn-basketball-401917946",
-      "sport": "basketball",
-      "home": "Central Arkansas Bears",
-      "away": "Stetson Hatters",
-      "kickoff_utc": "2026-12-29T00:30:00.000Z",
-      "status": "provenance_multi_source",
-      "independent_source_count": 2,
-      "providers": [
-        "espn.com",
-        "sportapi.ai"
-      ],
-      "valid_source_records": 2,
-      "invalid_source_records": 0,
-      "latest_verified_at": "2026-12-26T06:43:23.414Z",
-      "evidence": [
-        {
-          "source": "ESPN",
-          "provider": "espn.com",
-          "source_url": "https://www.espn.com/basketball/scoreboard/_/league/mens-college-basketball",
-          "external_id": "espn-basketball-401917946",
-          "verified_at": "2026-12-24T17:24:37.110Z"
-        },
-        {
-          "source": "SportAPI.ai",
-          "provider": "sportapi.ai",
-          "source_url": "https://sportapi.ai/",
-          "external_id": "12475",
-          "verified_at": "2026-12-26T06:43:23.414Z"
-        }
-      ],
-      "invalid_records": []
-    },
-    {
-      "match_id": "sportapi-basketball:24441",
-      "sport": "basketball",
-      "home": "Vanderbilt Commodores Women",
-      "away": "Little Rock Trojans Women",
-      "kickoff_utc": "2026-12-29T00:30:00.000Z",
-      "status": "single_source_review",
-      "independent_source_count": 1,
-      "providers": [
-        "sportapi.ai"
-      ],
-      "valid_source_records": 1,
-      "invalid_source_records": 0,
-      "latest_verified_at": "2026-12-26T06:43:23.414Z",
-      "evidence": [
-        {
-          "source": "SportAPI.ai",
-          "provider": "sportapi.ai",
-          "source_url": "https://sportapi.ai/",
-          "external_id": "24441",
-          "verified_at": "2026-12-26T06:43:23.414Z"
-        }
-      ],
-      "invalid_records": []
-    },
-    {
-      "match_id": "sportapi-basketball:24469",
-      "sport": "basketball",
-      "home": "Arkansas Razorbacks Women",
-      "away": "UL Monroe Warhawks Women",
-      "kickoff_utc": "2026-12-29T00:30:00.000Z",
-      "status": "single_source_review",
-      "independent_source_count": 1,
-      "providers": [
-        "sportapi.ai"
-      ],
-      "valid_source_records": 1,
-      "invalid_source_records": 0,
-      "latest_verified_at": "2026-12-26T06:43:23.414Z",
-      "evidence": [
-        {
-          "source": "SportAPI.ai",
-          "provider": "sportapi.ai",
-          "source_url": "https://sportapi.ai/",
-          "external_id": "24469",
-          "verified_at": "2026-12-26T06:43:23.414Z"
-        }
-      ],
-      "invalid_records": []
-    },
-    {
-      "match_id": "sportapi-basketball:28640",
-      "sport": "basketball",
-      "home": "Iowa Wolves",
-      "away": "Memphis Hustle",
-      "kickoff_utc": "2026-12-29T00:30:00.000Z",
-      "status": "single_source_review",
-      "independent_source_count": 1,
-      "providers": [
-        "sportapi.ai"
-      ],
-      "valid_source_records": 2,
-      "invalid_source_records": 0,
-      "latest_verified_at": "2026-12-26T06:43:23.414Z",
-      "evidence": [
-        {
-          "source": "SportAPI.ai",
-          "provider": "sportapi.ai",
-          "source_url": "https://sportapi.ai/",
-          "external_id": "28640",
-          "verified_at": "2026-12-26T06:43:23.414Z"
-        },
-        {
-          "source": "SportAPI.ai",
-          "provider": "sportapi.ai",
-          "source_url": "https://sportapi.ai/",
-          "external_id": "28647",
-          "verified_at": "2026-12-26T06:43:23.414Z"
-        }
-      ],
-      "invalid_records": []
-    },
-    {
-      "match_id": "espn-basketball-401910208",
-      "sport": "basketball",
-      "home": "Boston Celtics",
-      "away": "Cleveland Cavaliers",
-      "kickoff_utc": "2026-12-29T01:00:00.000Z",
-      "status": "provenance_multi_source",
-      "independent_source_count": 2,
-      "providers": [
-        "espn.com",
-        "sportapi.ai"
-      ],
-      "valid_source_records": 2,
-      "invalid_source_records": 2,
-      "latest_verified_at": "2026-12-26T06:43:23.414Z",
-      "evidence": [
-        {
-          "source": "ESPN",
-          "provider": "espn.com",
-          "source_url": "https://www.espn.com/basketball/scoreboard/_/league/nba",
-          "external_id": "espn-basketball-401910208",
-          "verified_at": "2026-12-24T17:24:27.352Z"
-        },
-        {
-          "source": "SportAPI.ai",
-          "provider": "sportapi.ai",
-          "source_url": "https://sportapi.ai/",
-          "external_id": "1923",
-          "verified_at": "2026-12-26T06:43:23.414Z"
-        }
-      ],
-      "invalid_records": [
-        {
-          "source": "Sporting Events",
-          "provider": "sporting-events.org",
-          "source_url": "https://sporting-events.org/data/nba/",
-          "external_id": "sporting-events:basketball:81:2026-12-29",
-          "verified_at": "2026-12-25T21:46:11.339Z",
-          "reasons": [
-            "upstream_independence_not_verified"
-          ]
-        },
-        {
-          "source": "BALLDONTLIE",
-          "provider": "balldontlie.io",
-          "source_url": "https://api.balldontlie.io/v1/games",
-          "external_id": "21718377",
-          "verified_at": "2026-12-26T00:00:54.219Z",
-          "reasons": [
-            "upstream_independence_not_verified"
-          ]
-        }
-      ]
-    },
-    {
-      "match_id": "espn-basketball-401906814",
-      "sport": "basketball",
-      "home": "Oklahoma Sooners",
-      "away": "UL Monroe Warhawks",
-      "kickoff_utc": "2026-12-29T01:00:00.000Z",
-      "status": "provenance_multi_source",
-      "independent_source_count": 2,
-      "providers": [
-        "espn.com",
-        "sportapi.ai"
-      ],
-      "valid_source_records": 2,
-      "invalid_source_records": 0,
-      "latest_verified_at": "2026-12-26T06:43:23.414Z",
-      "evidence": [
-        {
-          "source": "ESPN",
-          "provider": "espn.com",
-          "source_url": "https://www.espn.com/basketball/scoreboard/_/league/mens-college-basketball",
-          "external_id": "espn-basketball-401906814",
-          "verified_at": "2026-12-24T17:24:37.110Z"
-        },
-        {
-          "source": "SportAPI.ai",
-          "provider": "sportapi.ai",
-          "source_url": "https://sportapi.ai/",
-          "external_id": "12456",
-          "verified_at": "2026-12-26T06:43:23.414Z"
-        }
-      ],
-      "invalid_records": []
-    },
-    {
-      "match_id": "espn-basketball-401930569",
-      "sport": "basketball",
-      "home": "South Alabama Jaguars",
-      "away": "Mobile Rams",
-      "kickoff_utc": "2026-12-29T01:00:00.000Z",
-      "status": "provenance_multi_source",
-      "independent_source_count": 2,
-      "providers": [
-        "espn.com",
-        "sportapi.ai"
-      ],
-      "valid_source_records": 2,
-      "invalid_source_records": 0,
-      "latest_verified_at": "2026-12-26T06:43:23.414Z",
-      "evidence": [
-        {
-          "source": "ESPN",
-          "provider": "espn.com",
-          "source_url": "https://www.espn.com/basketball/scoreboard/_/league/mens-college-basketball",
-          "external_id": "espn-basketball-401930569",
-          "verified_at": "2026-12-24T17:24:37.110Z"
-        },
-        {
-          "source": "SportAPI.ai",
-          "provider": "sportapi.ai",
-          "source_url": "https://sportapi.ai/",
-          "external_id": "12469",
-          "verified_at": "2026-12-26T06:43:23.414Z"
-        }
-      ],
-      "invalid_records": []
-    },
-    {
-      "match_id": "espn-basketball-401927870",
-      "sport": "basketball",
-      "home": "Northern Arizona Lumberjacks",
-      "away": "Benedictine Mesa Redhawks",
-      "kickoff_utc": "2026-12-29T01:00:00.000Z",
-      "status": "provenance_multi_source",
-      "independent_source_count": 2,
-      "providers": [
-        "espn.com",
-        "sportapi.ai"
-      ],
-      "valid_source_records": 2,
-      "invalid_source_records": 0,
-      "latest_verified_at": "2026-12-26T06:43:23.414Z",
-      "evidence": [
-        {
-          "source": "ESPN",
-          "provider": "espn.com",
-          "source_url": "https://www.espn.com/basketball/scoreboard/_/league/mens-college-basketball",
-          "external_id": "espn-basketball-401927870",
-          "verified_at": "2026-12-24T17:24:37.110Z"
-        },
-        {
-          "source": "SportAPI.ai",
-          "provider": "sportapi.ai",
-          "source_url": "https://sportapi.ai/",
-          "external_id": "12476",
-          "verified_at": "2026-12-26T06:43:23.414Z"
-        }
-      ],
-      "invalid_records": []
-    },
-    {
-      "match_id": "espn-basketball-401923398",
-      "sport": "basketball",
-      "home": "Southern Indiana Screaming Eagles",
-      "away": "Brescia Bearcats",
-      "kickoff_utc": "2026-12-29T01:00:00.000Z",
-      "status": "provenance_multi_source",
-      "independent_source_count": 2,
-      "providers": [
-        "espn.com",
-        "sportapi.ai"
-      ],
-      "valid_source_records": 2,
-      "invalid_source_records": 0,
-      "latest_verified_at": "2026-12-26T06:43:23.414Z",
-      "evidence": [
-        {
-          "source": "ESPN",
-          "provider": "espn.com",
-          "source_url": "https://www.espn.com/basketball/scoreboard/_/league/mens-college-basketball",
-          "external_id": "espn-basketball-401923398",
-          "verified_at": "2026-12-24T17:24:37.110Z"
-        },
-        {
-          "source": "SportAPI.ai",
-          "provider": "sportapi.ai",
-          "source_url": "https://sportapi.ai/",
-          "external_id": "12477",
-          "verified_at": "2026-12-26T06:43:23.414Z"
-        }
-      ],
-      "invalid_records": []
-    },
-    {
-      "match_id": "espn-basketball-401922258",
-      "sport": "basketball",
-      "home": "Tarleton State Texans",
-      "away": "West Florida Argonauts",
-      "kickoff_utc": "2026-12-29T01:00:00.000Z",
-      "status": "provenance_multi_source",
-      "independent_source_count": 2,
-      "providers": [
-        "espn.com",
-        "sportapi.ai"
-      ],
-      "valid_source_records": 2,
-      "invalid_source_records": 0,
-      "latest_verified_at": "2026-12-26T06:43:23.414Z",
-      "evidence": [
-        {
-          "source": "ESPN",
-          "provider": "espn.com",
-          "source_url": "https://www.espn.com/basketball/scoreboard/_/league/mens-college-basketball",
-          "external_id": "espn-basketball-401922258",
-          "verified_at": "2026-12-24T17:24:37.110Z"
-        },
-        {
-          "source": "SportAPI.ai",
-          "provider": "sportapi.ai",
-          "source_url": "https://sportapi.ai/",
-          "external_id": "12478",
-          "verified_at": "2026-12-26T06:43:23.414Z"
-        }
-      ],
-      "invalid_records": []
-    },
-    {
-      "match_id": "espn-basketball-401921814",
-      "sport": "basketball",
-      "home": "LSU Tigers",
-      "away": "Washington State Cougars",
-      "kickoff_utc": "2026-12-29T01:00:00.000Z",
-      "status": "provenance_multi_source",
-      "independent_source_count": 2,
-      "providers": [
-        "espn.com",
-        "sportapi.ai"
-      ],
-      "valid_source_records": 2,
-      "invalid_source_records": 0,
-      "latest_verified_at": "2026-12-26T06:43:23.414Z",
-      "evidence": [
-        {
-          "source": "ESPN",
-          "provider": "espn.com",
-          "source_url": "https://www.espn.com/basketball/scoreboard/_/league/mens-college-basketball",
-          "external_id": "espn-basketball-401921814",
-          "verified_at": "2026-12-24T17:24:37.110Z"
-        },
-        {
-          "source": "SportAPI.ai",
-          "provider": "sportapi.ai",
-          "source_url": "https://sportapi.ai/",
-          "external_id": "12479",
-          "verified_at": "2026-12-26T06:43:23.414Z"
-        }
-      ],
-      "invalid_records": []
-    },
-    {
-      "match_id": "espn-basketball-401917959",
-      "sport": "basketball",
-      "home": "Austin Peay Governors",
-      "away": "UT Southern Firehawks",
-      "kickoff_utc": "2026-12-29T01:00:00.000Z",
-      "status": "provenance_multi_source",
-      "independent_source_count": 2,
-      "providers": [
-        "espn.com",
-        "sportapi.ai"
-      ],
-      "valid_source_records": 2,
-      "invalid_source_records": 0,
-      "latest_verified_at": "2026-12-26T06:43:23.414Z",
-      "evidence": [
-        {
-          "source": "ESPN",
-          "provider": "espn.com",
-          "source_url": "https://www.espn.com/basketball/scoreboard/_/league/mens-college-basketball",
-          "external_id": "espn-basketball-401917959",
-          "verified_at": "2026-12-24T17:24:37.110Z"
-        },
-        {
-          "source": "SportAPI.ai",
-          "provider": "sportapi.ai",
-          "source_url": "https://sportapi.ai/",
-          "external_id": "12480",
-          "verified_at": "2026-12-26T06:43:23.414Z"
-        }
-      ],
-      "invalid_records": []
-    },
-    {
-      "match_id": "sportapi-basketball:24470",
-      "sport": "basketball",
-      "home": "Texas Longhorns Women",
-      "away": "Harvard Crimson Women",
-      "kickoff_utc": "2026-12-29T01:00:00.000Z",
-      "status": "single_source_review",
-      "independent_source_count": 1,
-      "providers": [
-        "sportapi.ai"
-      ],
-      "valid_source_records": 1,
-      "invalid_source_records": 0,
-      "latest_verified_at": "2026-12-26T06:43:23.414Z",
-      "evidence": [
-        {
-          "source": "SportAPI.ai",
-          "provider": "sportapi.ai",
-          "source_url": "https://sportapi.ai/",
-          "external_id": "24470",
-          "verified_at": "2026-12-26T06:43:23.414Z"
-        }
-      ],
-      "invalid_records": []
-    },
-    {
-      "match_id": "sportapi-basketball:24471",
-      "sport": "basketball",
-      "home": "North Carolina Tar Heels Women",
-      "away": "UNC Wilmington Seahawks Women",
-      "kickoff_utc": "2026-12-29T01:00:00.000Z",
-      "status": "single_source_review",
-      "independent_source_count": 1,
-      "providers": [
-        "sportapi.ai"
-      ],
-      "valid_source_records": 1,
-      "invalid_source_records": 0,
-      "latest_verified_at": "2026-12-26T06:43:23.414Z",
-      "evidence": [
-        {
-          "source": "SportAPI.ai",
-          "provider": "sportapi.ai",
-          "source_url": "https://sportapi.ai/",
-          "external_id": "24471",
-          "verified_at": "2026-12-26T06:43:23.414Z"
-        }
-      ],
-      "invalid_records": []
-    },
-    {
-      "match_id": "sportapi-basketball:28648",
-      "sport": "basketball",
-      "home": "Texas Legends",
-      "away": "Stockton Kings",
-      "kickoff_utc": "2026-12-29T01:00:00.000Z",
-      "status": "single_source_review",
-      "independent_source_count": 1,
-      "providers": [
-        "sportapi.ai"
-      ],
-      "valid_source_records": 1,
-      "invalid_source_records": 0,
-      "latest_verified_at": "2026-12-26T06:43:23.414Z",
-      "evidence": [
-        {
-          "source": "SportAPI.ai",
-          "provider": "sportapi.ai",
-          "source_url": "https://sportapi.ai/",
-          "external_id": "28648",
-          "verified_at": "2026-12-26T06:43:23.414Z"
-        }
-      ],
-      "invalid_records": []
-    },
-    {
-      "match_id": "espn-basketball-401910209",
-      "sport": "basketball",
-      "home": "Phoenix Suns",
-      "away": "Golden State Warriors",
-      "kickoff_utc": "2026-12-29T02:00:00.000Z",
-      "status": "provenance_multi_source",
-      "independent_source_count": 2,
-      "providers": [
-        "espn.com",
-        "sportapi.ai"
-      ],
-      "valid_source_records": 2,
-      "invalid_source_records": 2,
-      "latest_verified_at": "2026-12-26T06:43:23.414Z",
-      "evidence": [
-        {
-          "source": "ESPN",
-          "provider": "espn.com",
-          "source_url": "https://www.espn.com/basketball/scoreboard/_/league/nba",
-          "external_id": "espn-basketball-401910209",
-          "verified_at": "2026-12-24T17:24:27.352Z"
-        },
-        {
-          "source": "SportAPI.ai",
-          "provider": "sportapi.ai",
-          "source_url": "https://sportapi.ai/",
-          "external_id": "1924",
-          "verified_at": "2026-12-26T06:43:23.414Z"
-        }
-      ],
-      "invalid_records": [
-        {
-          "source": "Sporting Events",
-          "provider": "sporting-events.org",
-          "source_url": "https://sporting-events.org/data/nba/",
-          "external_id": "sporting-events:basketball:82:2026-12-29",
-          "verified_at": "2026-12-25T21:46:11.339Z",
-          "reasons": [
-            "upstream_independence_not_verified"
-          ]
-        },
-        {
-          "source": "BALLDONTLIE",
-          "provider": "balldontlie.io",
-          "source_url": "https://api.balldontlie.io/v1/games",
-          "external_id": "21718378",
-          "verified_at": "2026-12-26T00:00:54.219Z",
-          "reasons": [
-            "upstream_independence_not_verified"
-          ]
-        }
-      ]
-    },
-    {
-      "match_id": "espn-basketball-401909749",
-      "sport": "basketball",
-      "home": "Arizona Wildcats",
-      "away": "Incarnate Word Cardinals",
-      "kickoff_utc": "2026-12-29T02:00:00.000Z",
-      "status": "provenance_multi_source",
-      "independent_source_count": 2,
-      "providers": [
-        "espn.com",
-        "sportapi.ai"
-      ],
-      "valid_source_records": 2,
-      "invalid_source_records": 0,
-      "latest_verified_at": "2026-12-26T06:43:23.414Z",
-      "evidence": [
-        {
-          "source": "ESPN",
-          "provider": "espn.com",
-          "source_url": "https://www.espn.com/basketball/scoreboard/_/league/mens-college-basketball",
-          "external_id": "espn-basketball-401909749",
-          "verified_at": "2026-12-24T17:24:37.110Z"
-        },
-        {
-          "source": "SportAPI.ai",
-          "provider": "sportapi.ai",
-          "source_url": "https://sportapi.ai/",
-          "external_id": "12481",
-          "verified_at": "2026-12-26T06:43:23.414Z"
-        }
-      ],
-      "invalid_records": []
-    },
-    {
-      "match_id": "espn-basketball-401922027",
-      "sport": "basketball",
-      "home": "Idaho State Bengals",
-      "away": "Northwest Indian RedHawks",
-      "kickoff_utc": "2026-12-29T02:00:00.000Z",
-      "status": "provenance_multi_source",
-      "independent_source_count": 2,
-      "providers": [
-        "espn.com",
-        "sportapi.ai"
-      ],
-      "valid_source_records": 2,
-      "invalid_source_records": 0,
-      "latest_verified_at": "2026-12-26T06:43:23.414Z",
-      "evidence": [
-        {
-          "source": "ESPN",
-          "provider": "espn.com",
-          "source_url": "https://www.espn.com/basketball/scoreboard/_/league/mens-college-basketball",
-          "external_id": "espn-basketball-401922027",
-          "verified_at": "2026-12-24T17:24:37.110Z"
-        },
-        {
-          "source": "SportAPI.ai",
-          "provider": "sportapi.ai",
-          "source_url": "https://sportapi.ai/",
-          "external_id": "12482",
-          "verified_at": "2026-12-26T06:43:23.414Z"
-        }
-      ],
-      "invalid_records": []
-    },
-    {
-      "match_id": "espn-basketball-401911530",
-      "sport": "basketball",
-      "home": "UC Davis Aggies",
-      "away": "Pacific Union Pioneers",
-      "kickoff_utc": "2026-12-29T02:00:00.000Z",
-      "status": "provenance_multi_source",
-      "independent_source_count": 2,
-      "providers": [
-        "espn.com",
-        "sportapi.ai"
-      ],
-      "valid_source_records": 2,
-      "invalid_source_records": 0,
-      "latest_verified_at": "2026-12-26T06:43:23.414Z",
-      "evidence": [
-        {
-          "source": "ESPN",
-          "provider": "espn.com",
-          "source_url": "https://www.espn.com/basketball/scoreboard/_/league/mens-college-basketball",
-          "external_id": "espn-basketball-401911530",
-          "verified_at": "2026-12-24T17:24:37.110Z"
-        },
-        {
-          "source": "SportAPI.ai",
-          "provider": "sportapi.ai",
-          "source_url": "https://sportapi.ai/",
-          "external_id": "12483",
-          "verified_at": "2026-12-26T06:43:23.414Z"
-        }
-      ],
-      "invalid_records": []
-    },
-    {
-      "match_id": "espn-basketball-401924726",
-      "sport": "basketball",
-      "home": "Washington Huskies",
-      "away": "Cornell Big Red",
-      "kickoff_utc": "2026-12-29T03:00:00.000Z",
-      "status": "provenance_multi_source",
-      "independent_source_count": 2,
-      "providers": [
-        "espn.com",
-        "sportapi.ai"
-      ],
-      "valid_source_records": 2,
-      "invalid_source_records": 0,
-      "latest_verified_at": "2026-12-26T06:43:23.414Z",
-      "evidence": [
-        {
-          "source": "ESPN",
-          "provider": "espn.com",
-          "source_url": "https://www.espn.com/basketball/scoreboard/_/league/mens-college-basketball",
-          "external_id": "espn-basketball-401924726",
-          "verified_at": "2026-12-24T17:24:37.110Z"
-        },
-        {
-          "source": "SportAPI.ai",
-          "provider": "sportapi.ai",
-          "source_url": "https://sportapi.ai/",
-          "external_id": "12484",
-          "verified_at": "2026-12-26T06:43:23.414Z"
-        }
-      ],
-      "invalid_records": []
-    },
-    {
-      "match_id": "sportapi-basketball:24447",
-      "sport": "basketball",
-      "home": "Santa Clara Broncos Women",
-      "away": "Dominican (CA) Penguins Women",
-      "kickoff_utc": "2026-12-29T03:00:00.000Z",
-      "status": "single_source_review",
-      "independent_source_count": 1,
-      "providers": [
-        "sportapi.ai"
-      ],
-      "valid_source_records": 1,
-      "invalid_source_records": 0,
-      "latest_verified_at": "2026-12-26T06:43:23.414Z",
-      "evidence": [
-        {
-          "source": "SportAPI.ai",
-          "provider": "sportapi.ai",
-          "source_url": "https://sportapi.ai/",
-          "external_id": "24447",
-          "verified_at": "2026-12-26T06:43:23.414Z"
-        }
-      ],
-      "invalid_records": []
-    },
-    {
-      "match_id": "sportapi-basketball:28650",
-      "sport": "basketball",
-      "home": "San Diego Clippers",
-      "away": "Coachella Valley Lakers",
-      "kickoff_utc": "2026-12-29T03:00:00.000Z",
-      "status": "single_source_review",
-      "independent_source_count": 1,
-      "providers": [
-        "sportapi.ai"
-      ],
-      "valid_source_records": 1,
-      "invalid_source_records": 0,
-      "latest_verified_at": "2026-12-26T06:43:23.414Z",
-      "evidence": [
-        {
-          "source": "SportAPI.ai",
-          "provider": "sportapi.ai",
-          "source_url": "https://sportapi.ai/",
-          "external_id": "28650",
-          "verified_at": "2026-12-26T06:43:23.414Z"
-        }
-      ],
-      "invalid_records": []
-    },
-    {
-      "match_id": "espn-basketball-401910210",
-      "sport": "basketball",
-      "home": "Denver Nuggets",
-      "away": "Minnesota Timberwolves",
-      "kickoff_utc": "2026-12-29T03:30:00.000Z",
-      "status": "provenance_multi_source",
-      "independent_source_count": 2,
-      "providers": [
-        "espn.com",
-        "sportapi.ai"
-      ],
-      "valid_source_records": 2,
-      "invalid_source_records": 2,
-      "latest_verified_at": "2026-12-26T06:43:23.414Z",
-      "evidence": [
-        {
-          "source": "ESPN",
-          "provider": "espn.com",
-          "source_url": "https://www.espn.com/basketball/scoreboard/_/league/nba",
-          "external_id": "espn-basketball-401910210",
-          "verified_at": "2026-12-24T17:24:27.352Z"
-        },
-        {
-          "source": "SportAPI.ai",
-          "provider": "sportapi.ai",
-          "source_url": "https://sportapi.ai/",
-          "external_id": "1925",
-          "verified_at": "2026-12-26T06:43:23.414Z"
-        }
-      ],
-      "invalid_records": [
-        {
-          "source": "Sporting Events",
-          "provider": "sporting-events.org",
-          "source_url": "https://sporting-events.org/data/nba/",
-          "external_id": "sporting-events:basketball:83:2026-12-29",
-          "verified_at": "2026-12-25T21:46:11.339Z",
-          "reasons": [
-            "upstream_independence_not_verified"
-          ]
-        },
-        {
-          "source": "BALLDONTLIE",
-          "provider": "balldontlie.io",
-          "source_url": "https://api.balldontlie.io/v1/games",
-          "external_id": "21718379",
-          "verified_at": "2026-12-26T00:00:54.219Z",
-          "reasons": [
-            "upstream_independence_not_verified"
-          ]
-        }
-      ]
-    },
-    {
-      "match_id": "sportapi-basketball:29467",
-      "sport": "basketball",
-      "home": "Sydney Kings",
-      "away": "Melbourne United",
-      "kickoff_utc": "2026-12-29T08:30:00.000Z",
-      "status": "single_source_review",
-      "independent_source_count": 1,
-      "providers": [
-        "sportapi.ai"
-      ],
-      "valid_source_records": 1,
-      "invalid_source_records": 0,
-      "latest_verified_at": "2026-12-26T06:43:23.414Z",
-      "evidence": [
-        {
-          "source": "SportAPI.ai",
-          "provider": "sportapi.ai",
-          "source_url": "https://sportapi.ai/",
-          "external_id": "29467",
-          "verified_at": "2026-12-26T06:43:23.414Z"
-        }
-      ],
-      "invalid_records": []
-    },
-    {
-      "match_id": "sportapi-football:19515449",
-      "sport": "football",
-      "home": "Melbourne Victory",
-      "away": "Wellington Phoenix",
-      "kickoff_utc": "2026-12-29T08:45:00.000Z",
-      "status": "single_source_review",
-      "independent_source_count": 1,
-      "providers": [
-        "sportapi.ai"
-      ],
-      "valid_source_records": 1,
-      "invalid_source_records": 0,
-      "latest_verified_at": "2026-12-26T06:43:23.414Z",
-      "evidence": [
-        {
-          "source": "SportAPI.ai",
-          "provider": "sportapi.ai",
-          "source_url": "https://sportapi.ai/",
-          "external_id": "19515449",
-          "verified_at": "2026-12-26T06:43:23.414Z"
-        }
-      ],
-      "invalid_records": []
-    },
-    {
-      "match_id": "2654302",
-      "sport": "football",
-      "home": "MO Béjaïa",
-      "away": "NRB Teleghma",
-      "kickoff_utc": "2026-12-29T13:00:00.000Z",
-      "status": "single_source_review",
-      "independent_source_count": 1,
-      "providers": [
-        "thesportsdb.com"
-      ],
-      "valid_source_records": 1,
-      "invalid_source_records": 0,
-      "latest_verified_at": "2026-12-26T14:34:01.783Z",
-      "evidence": [
-        {
-          "source": "TheSportsDB",
-          "provider": "thesportsdb.com",
-          "source_url": "https://www.thesportsdb.com/",
-          "external_id": "2654302",
-          "verified_at": "2026-12-26T14:34:01.783Z"
-        }
-      ],
-      "invalid_records": []
-    },
-    {
-      "match_id": "sportapi-basketball:30947",
-      "sport": "basketball",
-      "home": "Turk Telekom Ankara",
-      "away": "London Lions",
-      "kickoff_utc": "2026-12-29T16:30:00.000Z",
-      "status": "single_source_review",
-      "independent_source_count": 1,
-      "providers": [
-        "sportapi.ai"
-      ],
-      "valid_source_records": 1,
-      "invalid_source_records": 0,
-      "latest_verified_at": "2026-12-26T06:43:23.414Z",
-      "evidence": [
-        {
-          "source": "SportAPI.ai",
-          "provider": "sportapi.ai",
-          "source_url": "https://sportapi.ai/",
-          "external_id": "30947",
-          "verified_at": "2026-12-26T06:43:23.414Z"
-        }
-      ],
-      "invalid_records": []
-    },
-    {
-      "match_id": "lfp-alg-2026-12-29-crt-usma",
-      "sport": "football",
-      "home": "CR Témouchent",
-      "away": "USM Alger",
-      "kickoff_utc": "2026-12-29T17:45:00+01:00",
-      "status": "provenance_multi_source",
-      "independent_source_count": 2,
-      "providers": [
-        "algerie-foot.com",
-        "mediafootdz.dz"
-      ],
-      "valid_source_records": 2,
-      "invalid_source_records": 0,
-      "latest_verified_at": "2026-12-24T13:52:00.000Z",
-      "evidence": [
-        {
-          "source": "MediaFootDZ",
-          "provider": "mediafootdz.dz",
-          "source_url": "https://mediafootdz.dz/ligue-1-mobilis-usma-mca-le-derby-algerois-officiellement-fixe-voici-le-programme-complet-des-matchs-en-retard/",
-          "external_id": "mediafootdz:lfp-alg-2026-12-29-crt-usma",
-          "verified_at": "2026-12-24T13:52:00.000Z"
-        },
-        {
-          "source": "Algerie-foot.com",
-          "provider": "algerie-foot.com",
-          "source_url": "https://algerie-foot.com/fr/la-ligue-professionnelle-fixe-les-dates/",
-          "external_id": "algerie-foot:lfp-alg-2026-12-29-crt-usma",
-          "verified_at": "2026-12-24T13:52:00.000Z"
-        }
-      ],
-      "invalid_records": []
-    },
-    {
-      "match_id": "espn-basketball-401918095",
-      "sport": "basketball",
-      "home": "Clemson Tigers",
-      "away": "Virginia Cavaliers",
-      "kickoff_utc": "2026-12-29T17:00:00.000Z",
-      "status": "provenance_multi_source",
-      "independent_source_count": 2,
-      "providers": [
-        "espn.com",
-        "sportapi.ai"
-      ],
-      "valid_source_records": 2,
-      "invalid_source_records": 0,
-      "latest_verified_at": "2026-12-26T06:43:23.414Z",
-      "evidence": [
-        {
-          "source": "ESPN",
-          "provider": "espn.com",
-          "source_url": "https://www.espn.com/basketball/scoreboard/_/league/mens-college-basketball",
-          "external_id": "espn-basketball-401918095",
-          "verified_at": "2026-12-24T17:24:38.679Z"
-        },
-        {
-          "source": "SportAPI.ai",
-          "provider": "sportapi.ai",
-          "source_url": "https://sportapi.ai/",
-          "external_id": "12514",
-          "verified_at": "2026-12-26T06:43:23.414Z"
-        }
-      ],
-      "invalid_records": []
-    },
-    {
-      "match_id": "sportapi-basketball:24473",
-      "sport": "basketball",
-      "home": "Ohio Bobcats Women",
-      "away": "Ohio Wesleyan Battling Bishops Women",
-      "kickoff_utc": "2026-12-29T17:00:00.000Z",
-      "status": "single_source_review",
-      "independent_source_count": 1,
-      "providers": [
-        "sportapi.ai"
-      ],
-      "valid_source_records": 1,
-      "invalid_source_records": 0,
-      "latest_verified_at": "2026-12-26T06:43:23.414Z",
-      "evidence": [
-        {
-          "source": "SportAPI.ai",
-          "provider": "sportapi.ai",
-          "source_url": "https://sportapi.ai/",
-          "external_id": "24473",
-          "verified_at": "2026-12-26T06:43:23.414Z"
-        }
-      ],
-      "invalid_records": []
-    },
-    {
-      "match_id": "sportapi-basketball:30386",
-      "sport": "basketball",
-      "home": "Fenerbahce Istanbul",
-      "away": "Panathinaikos BC",
-      "kickoff_utc": "2026-12-29T17:45:00.000Z",
-      "status": "single_source_review",
-      "independent_source_count": 1,
-      "providers": [
-        "sportapi.ai"
-      ],
-      "valid_source_records": 1,
-      "invalid_source_records": 0,
-      "latest_verified_at": "2026-12-26T06:43:23.414Z",
-      "evidence": [
-        {
-          "source": "SportAPI.ai",
-          "provider": "sportapi.ai",
-          "source_url": "https://sportapi.ai/",
-          "external_id": "30386",
-          "verified_at": "2026-12-26T06:43:23.414Z"
-        }
-      ],
-      "invalid_records": []
-    },
-    {
-      "match_id": "espn-401879666",
-      "sport": "football",
-      "home": "Wrexham",
-      "away": "Blackburn Rovers",
-      "kickoff_utc": "2026-12-29T18:00:00.000Z",
-      "status": "single_source_review",
-      "independent_source_count": 1,
-      "providers": [
-        "espn.com"
-      ],
-      "valid_source_records": 1,
-      "invalid_source_records": 0,
-      "latest_verified_at": "2026-12-24T17:20:09.946Z",
-      "evidence": [
-        {
-          "source": "ESPN",
-          "provider": "espn.com",
-          "source_url": "https://www.espn.com/soccer/scoreboard/_/league/eng.2",
-          "external_id": "espn-401879666",
-          "verified_at": "2026-12-24T17:20:09.946Z"
-        }
-      ],
-      "invalid_records": []
-    },
-    {
-      "match_id": "sportapi-basketball:24483",
-      "sport": "basketball",
-      "home": "Illinois Fighting Illini Women",
-      "away": "Iowa Hawkeyes Women",
-      "kickoff_utc": "2026-12-29T18:00:00.000Z",
-      "status": "single_source_review",
-      "independent_source_count": 1,
-      "providers": [
-        "sportapi.ai"
-      ],
-      "valid_source_records": 1,
-      "invalid_source_records": 0,
-      "latest_verified_at": "2026-12-26T06:43:23.414Z",
-      "evidence": [
-        {
-          "source": "SportAPI.ai",
-          "provider": "sportapi.ai",
-          "source_url": "https://sportapi.ai/",
-          "external_id": "24483",
-          "verified_at": "2026-12-26T06:43:23.414Z"
-        }
-      ],
-      "invalid_records": []
-    },
-    {
-      "match_id": "sportapi-basketball:24484",
-      "sport": "basketball",
-      "home": "Alabama State Lady Hornets Women",
-      "away": "Rust Bearcats Women",
-      "kickoff_utc": "2026-12-29T18:00:00.000Z",
-      "status": "single_source_review",
-      "independent_source_count": 1,
-      "providers": [
-        "sportapi.ai"
-      ],
-      "valid_source_records": 1,
-      "invalid_source_records": 0,
-      "latest_verified_at": "2026-12-26T06:43:23.414Z",
-      "evidence": [
-        {
-          "source": "SportAPI.ai",
-          "provider": "sportapi.ai",
-          "source_url": "https://sportapi.ai/",
-          "external_id": "24484",
-          "verified_at": "2026-12-26T06:43:23.414Z"
-        }
-      ],
-      "invalid_records": []
-    },
-    {
-      "match_id": "sportapi-basketball:24501",
-      "sport": "basketball",
-      "home": "Central Michigan Chippewas Women",
-      "away": "IU Wesleyan Wildcats Women",
-      "kickoff_utc": "2026-12-29T18:00:00.000Z",
-      "status": "single_source_review",
-      "independent_source_count": 1,
-      "providers": [
-        "sportapi.ai"
-      ],
-      "valid_source_records": 1,
-      "invalid_source_records": 0,
-      "latest_verified_at": "2026-12-26T06:43:23.414Z",
-      "evidence": [
-        {
-          "source": "SportAPI.ai",
-          "provider": "sportapi.ai",
-          "source_url": "https://sportapi.ai/",
-          "external_id": "24501",
-          "verified_at": "2026-12-26T06:43:23.414Z"
-        }
-      ],
-      "invalid_records": []
-    },
-    {
-      "match_id": "sportapi-basketball:30948",
-      "sport": "basketball",
-      "home": "KK Buducnost",
-      "away": "Dolomiti Energia Trento",
-      "kickoff_utc": "2026-12-29T18:00:00.000Z",
-      "status": "single_source_review",
-      "independent_source_count": 1,
-      "providers": [
-        "sportapi.ai"
-      ],
-      "valid_source_records": 1,
-      "invalid_source_records": 0,
-      "latest_verified_at": "2026-12-26T06:43:23.414Z",
-      "evidence": [
-        {
-          "source": "SportAPI.ai",
-          "provider": "sportapi.ai",
-          "source_url": "https://sportapi.ai/",
-          "external_id": "30948",
-          "verified_at": "2026-12-26T06:43:23.414Z"
-        }
-      ],
-      "invalid_records": []
-    },
-    {
-      "match_id": "sportapi-basketball:30949",
-      "sport": "basketball",
-      "home": "PAOK Thessaloniki",
-      "away": "Bahcesehir Koleji Istanbul",
-      "kickoff_utc": "2026-12-29T18:30:00.000Z",
-      "status": "single_source_review",
-      "independent_source_count": 1,
-      "providers": [
-        "sportapi.ai"
-      ],
-      "valid_source_records": 1,
-      "invalid_source_records": 0,
-      "latest_verified_at": "2026-12-26T06:43:23.414Z",
-      "evidence": [
-        {
-          "source": "SportAPI.ai",
-          "provider": "sportapi.ai",
-          "source_url": "https://sportapi.ai/",
-          "external_id": "30949",
-          "verified_at": "2026-12-26T06:43:23.414Z"
-        }
-      ],
-      "invalid_records": []
-    },
-    {
-      "match_id": "sportapi-basketball:30950",
-      "sport": "basketball",
-      "home": "JL Bourg",
-      "away": "NINERS Chemnitz",
-      "kickoff_utc": "2026-12-29T18:30:00.000Z",
-      "status": "single_source_review",
-      "independent_source_count": 1,
-      "providers": [
-        "sportapi.ai"
-      ],
-      "valid_source_records": 1,
-      "invalid_source_records": 0,
-      "latest_verified_at": "2026-12-26T06:43:23.414Z",
-      "evidence": [
-        {
-          "source": "SportAPI.ai",
-          "provider": "sportapi.ai",
-          "source_url": "https://sportapi.ai/",
-          "external_id": "30950",
-          "verified_at": "2026-12-26T06:43:23.414Z"
-        }
-      ],
-      "invalid_records": []
-    },
-    {
-      "match_id": "espn-401885357",
-      "sport": "football",
-      "home": "Casa Pia",
-      "away": "FC Famalicao",
-      "kickoff_utc": "2026-12-29T18:45:00.000Z",
-      "status": "provenance_multi_source",
-      "independent_source_count": 2,
-      "providers": [
-        "espn.com",
-        "sportapi.ai"
-      ],
-      "valid_source_records": 2,
-      "invalid_source_records": 0,
-      "latest_verified_at": "2026-12-26T06:43:23.414Z",
-      "evidence": [
-        {
-          "source": "ESPN",
-          "provider": "espn.com",
-          "source_url": "https://www.espn.com/soccer/scoreboard/_/league/por.1",
-          "external_id": "espn-401885357",
-          "verified_at": "2026-12-25T15:48:30.437Z"
-        },
-        {
-          "source": "SportAPI.ai",
-          "provider": "sportapi.ai",
-          "source_url": "https://sportapi.ai/",
-          "external_id": "19515355",
-          "verified_at": "2026-12-26T06:43:23.414Z"
-        }
-      ],
-      "invalid_records": []
-    },
-    {
-      "match_id": "football-data-org:567393",
-      "sport": "football",
-      "home": "Casa Pia AC",
-      "away": "FC Famalicão",
-      "kickoff_utc": "2026-12-29T18:45:00.000Z",
-      "status": "single_source_review",
-      "independent_source_count": 1,
-      "providers": [
-        "football-data.org"
-      ],
-      "valid_source_records": 1,
-      "invalid_source_records": 0,
-      "latest_verified_at": "2026-12-26T06:19:27.950Z",
-      "evidence": [
-        {
-          "source": "football-data.org",
-          "provider": "football-data.org",
-          "source_url": "https://www.football-data.org/",
-          "external_id": "567393",
-          "verified_at": "2026-12-26T06:19:27.950Z"
-        }
-      ],
-      "invalid_records": []
-    },
-    {
-      "match_id": "sportapi-basketball:28651",
-      "sport": "basketball",
-      "home": "Noblesville Boom",
-      "away": "Motor City Cruise",
-      "kickoff_utc": "2026-12-29T19:00:00.000Z",
-      "status": "single_source_review",
-      "independent_source_count": 1,
-      "providers": [
-        "sportapi.ai"
-      ],
-      "valid_source_records": 1,
-      "invalid_source_records": 0,
-      "latest_verified_at": "2026-12-26T06:43:23.414Z",
-      "evidence": [
-        {
-          "source": "SportAPI.ai",
-          "provider": "sportapi.ai",
-          "source_url": "https://sportapi.ai/",
-          "external_id": "28651",
-          "verified_at": "2026-12-26T06:43:23.414Z"
-        }
-      ],
-      "invalid_records": []
-    },
-    {
-      "match_id": "sportapi-football:19515397",
-      "sport": "football",
-      "home": "Forest Green Rovers",
-      "away": "Solihull Moors",
-      "kickoff_utc": "2026-12-29T19:00:00.000Z",
-      "status": "single_source_review",
-      "independent_source_count": 1,
-      "providers": [
-        "sportapi.ai"
-      ],
-      "valid_source_records": 1,
-      "invalid_source_records": 0,
-      "latest_verified_at": "2026-12-26T06:43:23.414Z",
-      "evidence": [
-        {
-          "source": "SportAPI.ai",
-          "provider": "sportapi.ai",
-          "source_url": "https://sportapi.ai/",
-          "external_id": "19515397",
-          "verified_at": "2026-12-26T06:43:23.414Z"
-        }
-      ],
-      "invalid_records": []
-    },
-    {
-      "match_id": "espn-basketball-401925102",
-      "sport": "basketball",
-      "home": "Houston Cougars",
-      "away": "Texas A&M-Corpus Christi Islanders",
-      "kickoff_utc": "2026-12-29T19:00:00.000Z",
-      "status": "provenance_multi_source",
-      "independent_source_count": 2,
-      "providers": [
-        "espn.com",
-        "sportapi.ai"
-      ],
-      "valid_source_records": 2,
-      "invalid_source_records": 0,
-      "latest_verified_at": "2026-12-26T06:43:23.414Z",
-      "evidence": [
-        {
-          "source": "ESPN",
-          "provider": "espn.com",
-          "source_url": "https://www.espn.com/basketball/scoreboard/_/league/mens-college-basketball",
-          "external_id": "espn-basketball-401925102",
-          "verified_at": "2026-12-24T17:24:38.679Z"
-        },
-        {
-          "source": "SportAPI.ai",
-          "provider": "sportapi.ai",
-          "source_url": "https://sportapi.ai/",
-          "external_id": "12486",
-          "verified_at": "2026-12-26T06:43:23.414Z"
-        }
-      ],
-      "invalid_records": []
-    },
-    {
-      "match_id": "espn-basketball-401920875",
-      "sport": "basketball",
-      "home": "NJIT Highlanders",
-      "away": "Saint Elizabeth Eagles",
-      "kickoff_utc": "2026-12-29T19:00:00.000Z",
-      "status": "provenance_multi_source",
-      "independent_source_count": 2,
-      "providers": [
-        "espn.com",
-        "sportapi.ai"
-      ],
-      "valid_source_records": 2,
-      "invalid_source_records": 0,
-      "latest_verified_at": "2026-12-26T06:43:23.414Z",
-      "evidence": [
-        {
-          "source": "ESPN",
-          "provider": "espn.com",
-          "source_url": "https://www.espn.com/basketball/scoreboard/_/league/mens-college-basketball",
-          "external_id": "espn-basketball-401920875",
-          "verified_at": "2026-12-24T17:24:38.680Z"
-        },
-        {
-          "source": "SportAPI.ai",
-          "provider": "sportapi.ai",
-          "source_url": "https://sportapi.ai/",
-          "external_id": "12500",
-          "verified_at": "2026-12-26T06:43:23.414Z"
-        }
-      ],
-      "invalid_records": []
-    },
-    {
-      "match_id": "espn-basketball-401923451",
-      "sport": "basketball",
-      "home": "UMass Lowell River Hawks",
-      "away": "Emerson Lions",
-      "kickoff_utc": "2026-12-29T19:00:00.000Z",
-      "status": "provenance_multi_source",
-      "independent_source_count": 2,
-      "providers": [
-        "espn.com",
-        "sportapi.ai"
-      ],
-      "valid_source_records": 2,
-      "invalid_source_records": 0,
-      "latest_verified_at": "2026-12-26T06:43:23.414Z",
-      "evidence": [
-        {
-          "source": "ESPN",
-          "provider": "espn.com",
-          "source_url": "https://www.espn.com/basketball/scoreboard/_/league/mens-college-basketball",
-          "external_id": "espn-basketball-401923451",
-          "verified_at": "2026-12-24T17:24:38.680Z"
-        },
-        {
-          "source": "SportAPI.ai",
-          "provider": "sportapi.ai",
-          "source_url": "https://sportapi.ai/",
-          "external_id": "12505",
-          "verified_at": "2026-12-26T06:43:23.414Z"
-        }
-      ],
-      "invalid_records": []
-    },
-    {
-      "match_id": "espn-basketball-401922295",
-      "sport": "basketball",
-      "home": "UNC Asheville Bulldogs",
-      "away": "Spartanburg Methodist Pioneers",
-      "kickoff_utc": "2026-12-29T19:00:00.000Z",
-      "status": "provenance_multi_source",
-      "independent_source_count": 2,
-      "providers": [
-        "espn.com",
-        "sportapi.ai"
-      ],
-      "valid_source_records": 2,
-      "invalid_source_records": 0,
-      "latest_verified_at": "2026-12-26T06:43:23.414Z",
-      "evidence": [
-        {
-          "source": "ESPN",
-          "provider": "espn.com",
-          "source_url": "https://www.espn.com/basketball/scoreboard/_/league/mens-college-basketball",
-          "external_id": "espn-basketball-401922295",
-          "verified_at": "2026-12-24T17:24:38.680Z"
-        },
-        {
-          "source": "SportAPI.ai",
-          "provider": "sportapi.ai",
-          "source_url": "https://sportapi.ai/",
-          "external_id": "12506",
-          "verified_at": "2026-12-26T06:43:23.414Z"
-        }
-      ],
-      "invalid_records": []
-    },
-    {
-      "match_id": "espn-basketball-401920911",
-      "sport": "basketball",
-      "home": "Delaware Blue Hens",
-      "away": "Georgian Court Lions",
-      "kickoff_utc": "2026-12-29T19:00:00.000Z",
-      "status": "provenance_multi_source",
-      "independent_source_count": 2,
-      "providers": [
-        "espn.com",
-        "sportapi.ai"
-      ],
-      "valid_source_records": 2,
-      "invalid_source_records": 0,
-      "latest_verified_at": "2026-12-26T06:43:23.414Z",
-      "evidence": [
-        {
-          "source": "ESPN",
-          "provider": "espn.com",
-          "source_url": "https://www.espn.com/basketball/scoreboard/_/league/mens-college-basketball",
-          "external_id": "espn-basketball-401920911",
-          "verified_at": "2026-12-24T17:24:38.680Z"
-        },
-        {
-          "source": "SportAPI.ai",
-          "provider": "sportapi.ai",
-          "source_url": "https://sportapi.ai/",
-          "external_id": "12507",
-          "verified_at": "2026-12-26T06:43:23.414Z"
-        }
-      ],
-      "invalid_records": []
-    },
-    {
-      "match_id": "espn-basketball-401919855",
-      "sport": "basketball",
-      "home": "Dartmouth Big Green",
-      "away": "Stonehill Skyhawks",
-      "kickoff_utc": "2026-12-29T19:00:00.000Z",
-      "status": "provenance_multi_source",
-      "independent_source_count": 2,
-      "providers": [
-        "espn.com",
-        "sportapi.ai"
-      ],
-      "valid_source_records": 2,
-      "invalid_source_records": 0,
-      "latest_verified_at": "2026-12-26T06:43:23.414Z",
-      "evidence": [
-        {
-          "source": "ESPN",
-          "provider": "espn.com",
-          "source_url": "https://www.espn.com/basketball/scoreboard/_/league/mens-college-basketball",
-          "external_id": "espn-basketball-401919855",
-          "verified_at": "2026-12-24T17:24:38.680Z"
-        },
-        {
-          "source": "SportAPI.ai",
-          "provider": "sportapi.ai",
-          "source_url": "https://sportapi.ai/",
-          "external_id": "12508",
-          "verified_at": "2026-12-26T06:43:23.414Z"
-        }
-      ],
-      "invalid_records": []
-    },
-    {
-      "match_id": "espn-basketball-401920361",
-      "sport": "basketball",
-      "home": "Bryant Bulldogs",
-      "away": "Harvard Crimson",
-      "kickoff_utc": "2026-12-29T19:00:00.000Z",
-      "status": "provenance_multi_source",
-      "independent_source_count": 2,
-      "providers": [
-        "espn.com",
-        "sportapi.ai"
-      ],
-      "valid_source_records": 2,
-      "invalid_source_records": 0,
-      "latest_verified_at": "2026-12-26T06:43:23.414Z",
-      "evidence": [
-        {
-          "source": "ESPN",
-          "provider": "espn.com",
-          "source_url": "https://www.espn.com/basketball/scoreboard/_/league/mens-college-basketball",
-          "external_id": "espn-basketball-401920361",
-          "verified_at": "2026-12-24T17:24:38.680Z"
-        },
-        {
-          "source": "SportAPI.ai",
-          "provider": "sportapi.ai",
-          "source_url": "https://sportapi.ai/",
-          "external_id": "12517",
-          "verified_at": "2026-12-26T06:43:23.414Z"
-        }
-      ],
-      "invalid_records": []
-    },
-    {
-      "match_id": "espn-basketball-401919046",
-      "sport": "basketball",
-      "home": "Oklahoma State Cowboys",
-      "away": "Houston Christian Huskies",
-      "kickoff_utc": "2026-12-29T19:00:00.000Z",
-      "status": "provenance_multi_source",
-      "independent_source_count": 2,
-      "providers": [
-        "espn.com",
-        "sportapi.ai"
-      ],
-      "valid_source_records": 2,
-      "invalid_source_records": 0,
-      "latest_verified_at": "2026-12-26T06:43:23.414Z",
-      "evidence": [
-        {
-          "source": "ESPN",
-          "provider": "espn.com",
-          "source_url": "https://www.espn.com/basketball/scoreboard/_/league/mens-college-basketball",
-          "external_id": "espn-basketball-401919046",
-          "verified_at": "2026-12-24T17:24:38.680Z"
-        },
-        {
-          "source": "SportAPI.ai",
-          "provider": "sportapi.ai",
-          "source_url": "https://sportapi.ai/",
-          "external_id": "12546",
-          "verified_at": "2026-12-26T06:43:23.414Z"
-        }
-      ],
-      "invalid_records": []
-    },
-    {
-      "match_id": "sportapi-basketball:24475",
-      "sport": "basketball",
-      "home": "Elon Phoenix Women",
-      "away": "North Carolina Wesleyan Battling Bishops Women",
-      "kickoff_utc": "2026-12-29T19:00:00.000Z",
-      "status": "single_source_review",
-      "independent_source_count": 1,
-      "providers": [
-        "sportapi.ai"
-      ],
-      "valid_source_records": 1,
-      "invalid_source_records": 0,
-      "latest_verified_at": "2026-12-26T06:43:23.414Z",
-      "evidence": [
-        {
-          "source": "SportAPI.ai",
-          "provider": "sportapi.ai",
-          "source_url": "https://sportapi.ai/",
-          "external_id": "24475",
-          "verified_at": "2026-12-26T06:43:23.414Z"
-        }
-      ],
-      "invalid_records": []
-    },
-    {
-      "match_id": "sportapi-basketball:24485",
-      "sport": "basketball",
-      "home": "Delaware State Hornets Women",
-      "away": "Notre Dame (MD) Gators Women",
-      "kickoff_utc": "2026-12-29T19:00:00.000Z",
-      "status": "single_source_review",
-      "independent_source_count": 1,
-      "providers": [
-        "sportapi.ai"
-      ],
-      "valid_source_records": 1,
-      "invalid_source_records": 0,
-      "latest_verified_at": "2026-12-26T06:43:23.414Z",
-      "evidence": [
-        {
-          "source": "SportAPI.ai",
-          "provider": "sportapi.ai",
-          "source_url": "https://sportapi.ai/",
-          "external_id": "24485",
-          "verified_at": "2026-12-26T06:43:23.414Z"
-        }
-      ],
-      "invalid_records": []
-    },
-    {
-      "match_id": "sportapi-basketball:24486",
-      "sport": "basketball",
-      "home": "North Carolina A&T Aggies Women",
-      "away": "Lander Senators Women",
-      "kickoff_utc": "2026-12-29T19:00:00.000Z",
-      "status": "single_source_review",
-      "independent_source_count": 1,
-      "providers": [
-        "sportapi.ai"
-      ],
-      "valid_source_records": 1,
-      "invalid_source_records": 0,
-      "latest_verified_at": "2026-12-26T06:43:23.414Z",
-      "evidence": [
-        {
-          "source": "SportAPI.ai",
-          "provider": "sportapi.ai",
-          "source_url": "https://sportapi.ai/",
-          "external_id": "24486",
-          "verified_at": "2026-12-26T06:43:23.414Z"
-        }
-      ],
-      "invalid_records": []
-    },
-    {
-      "match_id": "sportapi-basketball:24487",
-      "sport": "basketball",
-      "home": "Chicago State Cougars Women",
-      "away": "Howard Bison Women",
-      "kickoff_utc": "2026-12-29T19:00:00.000Z",
-      "status": "single_source_review",
-      "independent_source_count": 1,
-      "providers": [
-        "sportapi.ai"
-      ],
-      "valid_source_records": 1,
-      "invalid_source_records": 0,
-      "latest_verified_at": "2026-12-26T06:43:23.414Z",
-      "evidence": [
-        {
-          "source": "SportAPI.ai",
-          "provider": "sportapi.ai",
-          "source_url": "https://sportapi.ai/",
-          "external_id": "24487",
-          "verified_at": "2026-12-26T06:43:23.414Z"
-        }
-      ],
-      "invalid_records": []
-    },
-    {
-      "match_id": "sportapi-basketball:24488",
-      "sport": "basketball",
-      "home": "North Florida Ospreys Women",
-      "away": "Tarleton State Texans Women",
-      "kickoff_utc": "2026-12-29T19:00:00.000Z",
-      "status": "single_source_review",
-      "independent_source_count": 1,
-      "providers": [
-        "sportapi.ai"
-      ],
-      "valid_source_records": 1,
-      "invalid_source_records": 0,
-      "latest_verified_at": "2026-12-26T06:43:23.414Z",
-      "evidence": [
-        {
-          "source": "SportAPI.ai",
-          "provider": "sportapi.ai",
-          "source_url": "https://sportapi.ai/",
-          "external_id": "24488",
-          "verified_at": "2026-12-26T06:43:23.414Z"
-        }
-      ],
-      "invalid_records": []
-    },
-    {
-      "match_id": "sportapi-basketball:24489",
-      "sport": "basketball",
-      "home": "Marist Red Foxes Women",
-      "away": "Mount St. Mary's Mountaineers Women",
-      "kickoff_utc": "2026-12-29T19:00:00.000Z",
-      "status": "single_source_review",
-      "independent_source_count": 1,
-      "providers": [
-        "sportapi.ai"
-      ],
-      "valid_source_records": 1,
-      "invalid_source_records": 0,
-      "latest_verified_at": "2026-12-26T06:43:23.414Z",
-      "evidence": [
-        {
-          "source": "SportAPI.ai",
-          "provider": "sportapi.ai",
-          "source_url": "https://sportapi.ai/",
-          "external_id": "24489",
-          "verified_at": "2026-12-26T06:43:23.414Z"
-        }
-      ],
-      "invalid_records": []
-    },
-    {
-      "match_id": "sportapi-basketball:30387",
-      "sport": "basketball",
-      "home": "Hapoel Tel Aviv",
-      "away": "Maccabi Rapyd Tel Aviv",
-      "kickoff_utc": "2026-12-29T19:00:00.000Z",
-      "status": "single_source_review",
-      "independent_source_count": 1,
-      "providers": [
-        "sportapi.ai"
-      ],
-      "valid_source_records": 1,
-      "invalid_source_records": 0,
-      "latest_verified_at": "2026-12-26T06:43:23.414Z",
-      "evidence": [
-        {
-          "source": "SportAPI.ai",
-          "provider": "sportapi.ai",
-          "source_url": "https://sportapi.ai/",
-          "external_id": "30387",
-          "verified_at": "2026-12-26T06:43:23.414Z"
-        }
-      ],
-      "invalid_records": []
-    },
-    {
-      "match_id": "sportapi-basketball:30951",
-      "sport": "basketball",
-      "home": "Umana Reyer Venice",
-      "away": "La Laguna Tenerife",
-      "kickoff_utc": "2026-12-29T19:00:00.000Z",
-      "status": "single_source_review",
-      "independent_source_count": 1,
-      "providers": [
-        "sportapi.ai"
-      ],
-      "valid_source_records": 1,
-      "invalid_source_records": 0,
-      "latest_verified_at": "2026-12-26T06:43:23.414Z",
-      "evidence": [
-        {
-          "source": "SportAPI.ai",
-          "provider": "sportapi.ai",
-          "source_url": "https://sportapi.ai/",
-          "external_id": "30951",
-          "verified_at": "2026-12-26T06:43:23.414Z"
-        }
-      ],
-      "invalid_records": []
-    },
-    {
-      "match_id": "sportapi-basketball:30952",
-      "sport": "basketball",
-      "home": "ROSTOCK SEAWOLVES",
-      "away": "Baglietto Derthona Tortona",
-      "kickoff_utc": "2026-12-29T19:00:00.000Z",
-      "status": "single_source_review",
-      "independent_source_count": 1,
-      "providers": [
-        "sportapi.ai"
-      ],
-      "valid_source_records": 1,
-      "invalid_source_records": 0,
-      "latest_verified_at": "2026-12-26T06:43:23.414Z",
-      "evidence": [
-        {
-          "source": "SportAPI.ai",
-          "provider": "sportapi.ai",
-          "source_url": "https://sportapi.ai/",
-          "external_id": "30952",
-          "verified_at": "2026-12-26T06:43:23.414Z"
-        }
-      ],
-      "invalid_records": []
-    },
-    {
-      "match_id": "lfp-alg-2026-12-29-mca-jss",
-      "sport": "football",
-      "home": "MC Alger",
-      "away": "JS Saoura",
-      "kickoff_utc": "2026-12-29T20:00:00+01:00",
-      "status": "provenance_multi_source",
-      "independent_source_count": 2,
-      "providers": [
-        "algerie-foot.com",
-        "mediafootdz.dz"
-      ],
-      "valid_source_records": 2,
-      "invalid_source_records": 0,
-      "latest_verified_at": "2026-12-24T13:52:00.000Z",
-      "evidence": [
-        {
-          "source": "MediaFootDZ",
-          "provider": "mediafootdz.dz",
-          "source_url": "https://mediafootdz.dz/ligue-1-mobilis-usma-mca-le-derby-algerois-officiellement-fixe-voici-le-programme-complet-des-matchs-en-retard/",
-          "external_id": "mediafootdz:lfp-alg-2026-12-29-mca-jss",
-          "verified_at": "2026-12-24T13:52:00.000Z"
-        },
-        {
-          "source": "Algerie-foot.com",
-          "provider": "algerie-foot.com",
-          "source_url": "https://algerie-foot.com/fr/la-ligue-professionnelle-fixe-les-dates/",
-          "external_id": "algerie-foot:lfp-alg-2026-12-29-mca-jss",
-          "verified_at": "2026-12-24T13:52:00.000Z"
-        }
-      ],
-      "invalid_records": []
-    },
-    {
-      "match_id": "espn-401879190",
-      "sport": "football",
-      "home": "Hull City",
-      "away": "Leeds United",
-      "kickoff_utc": "2026-12-29T19:30:00.000Z",
-      "status": "provenance_multi_source",
-      "independent_source_count": 2,
-      "providers": [
-        "espn.com",
-        "openligadb.de"
-      ],
-      "valid_source_records": 2,
-      "invalid_source_records": 0,
-      "latest_verified_at": "2026-12-26T06:19:31.647Z",
-      "evidence": [
-        {
-          "source": "ESPN",
-          "provider": "espn.com",
-          "source_url": "https://www.espn.com/soccer/scoreboard/_/league/eng.1",
-          "external_id": "espn-401879190",
-          "verified_at": "2026-12-24T17:19:51.313Z"
-        },
-        {
-          "source": "OpenLigaDB",
-          "provider": "openligadb.de",
-          "source_url": "https://api.openligadb.de/getmatchdata/pl/2026",
-          "external_id": "86704",
-          "verified_at": "2026-12-26T06:19:31.647Z"
-        }
-      ],
-      "invalid_records": []
-    },
-    {
-      "match_id": "football-data-org:560719",
-      "sport": "football",
-      "home": "Tottenham Hotspur FC",
-      "away": "Brighton & Hove Albion FC",
-      "kickoff_utc": "2026-12-29T19:30:00.000Z",
-      "status": "provenance_multi_source",
-      "independent_source_count": 2,
-      "providers": [
-        "football-data.org",
-        "sportapi.ai"
-      ],
-      "valid_source_records": 2,
-      "invalid_source_records": 0,
-      "latest_verified_at": "2026-12-26T06:43:23.414Z",
-      "evidence": [
-        {
-          "source": "football-data.org",
-          "provider": "football-data.org",
-          "source_url": "https://www.football-data.org/",
-          "external_id": "560719",
-          "verified_at": "2026-12-26T06:19:27.950Z"
-        },
-        {
-          "source": "SportAPI.ai",
-          "provider": "sportapi.ai",
-          "source_url": "https://sportapi.ai/",
-          "external_id": "19515358",
-          "verified_at": "2026-12-26T06:43:23.414Z"
-        }
-      ],
-      "invalid_records": []
-    },
-    {
-      "match_id": "sportapi-basketball:30388",
-      "sport": "basketball",
-      "home": "Saski Baskonia",
-      "away": "Valencia Basket",
-      "kickoff_utc": "2026-12-29T19:30:00.000Z",
-      "status": "single_source_review",
-      "independent_source_count": 1,
-      "providers": [
-        "sportapi.ai"
-      ],
-      "valid_source_records": 1,
-      "invalid_source_records": 0,
-      "latest_verified_at": "2026-12-26T06:43:23.414Z",
-      "evidence": [
-        {
-          "source": "SportAPI.ai",
-          "provider": "sportapi.ai",
-          "source_url": "https://sportapi.ai/",
-          "external_id": "30388",
-          "verified_at": "2026-12-26T06:43:23.414Z"
-        }
-      ],
-      "invalid_records": []
-    },
-    {
-      "match_id": "sportapi-basketball:30953",
-      "sport": "basketball",
-      "home": "Kids&Us Manresa",
-      "away": "Balkan Botevgrad",
-      "kickoff_utc": "2026-12-29T19:30:00.000Z",
-      "status": "single_source_review",
-      "independent_source_count": 1,
-      "providers": [
-        "sportapi.ai"
-      ],
-      "valid_source_records": 1,
-      "invalid_source_records": 0,
-      "latest_verified_at": "2026-12-26T06:43:23.414Z",
-      "evidence": [
-        {
-          "source": "SportAPI.ai",
-          "provider": "sportapi.ai",
-          "source_url": "https://sportapi.ai/",
-          "external_id": "30953",
-          "verified_at": "2026-12-26T06:43:23.414Z"
-        }
-      ],
-      "invalid_records": []
-    },
-    {
-      "match_id": "sportapi-basketball:30954",
-      "sport": "basketball",
-      "home": "MAXIMA ROMA",
-      "away": "Siauliai",
-      "kickoff_utc": "2026-12-29T19:30:00.000Z",
-      "status": "single_source_review",
-      "independent_source_count": 1,
-      "providers": [
-        "sportapi.ai"
-      ],
-      "valid_source_records": 1,
-      "invalid_source_records": 0,
-      "latest_verified_at": "2026-12-26T06:43:23.414Z",
-      "evidence": [
-        {
-          "source": "SportAPI.ai",
-          "provider": "sportapi.ai",
-          "source_url": "https://sportapi.ai/",
-          "external_id": "30954",
-          "verified_at": "2026-12-26T06:43:23.414Z"
-        }
-      ],
-      "invalid_records": []
-    },
-    {
-      "match_id": "espn-401879676",
-      "sport": "football",
-      "home": "Bristol City",
-      "away": "Stoke City",
-      "kickoff_utc": "2026-12-29T19:45:00.000Z",
-      "status": "single_source_review",
-      "independent_source_count": 1,
-      "providers": [
-        "espn.com"
-      ],
-      "valid_source_records": 1,
-      "invalid_source_records": 0,
-      "latest_verified_at": "2026-12-24T17:20:09.946Z",
-      "evidence": [
-        {
-          "source": "ESPN",
-          "provider": "espn.com",
-          "source_url": "https://www.espn.com/soccer/scoreboard/_/league/eng.2",
-          "external_id": "espn-401879676",
-          "verified_at": "2026-12-24T17:20:09.946Z"
-        }
-      ],
-      "invalid_records": []
-    },
-    {
-      "match_id": "espn-401879675",
-      "sport": "football",
-      "home": "Burnley",
-      "away": "Lincoln City",
-      "kickoff_utc": "2026-12-29T19:45:00.000Z",
-      "status": "single_source_review",
-      "independent_source_count": 1,
-      "providers": [
-        "espn.com"
-      ],
-      "valid_source_records": 1,
-      "invalid_source_records": 0,
-      "latest_verified_at": "2026-12-24T17:20:09.946Z",
-      "evidence": [
-        {
-          "source": "ESPN",
-          "provider": "espn.com",
-          "source_url": "https://www.espn.com/soccer/scoreboard/_/league/eng.2",
-          "external_id": "espn-401879675",
-          "verified_at": "2026-12-24T17:20:09.946Z"
-        }
-      ],
-      "invalid_records": []
-    },
-    {
-      "match_id": "espn-401879674",
-      "sport": "football",
-      "home": "Derby County",
-      "away": "Sheffield United",
-      "kickoff_utc": "2026-12-29T19:45:00.000Z",
-      "status": "single_source_review",
-      "independent_source_count": 1,
-      "providers": [
-        "espn.com"
-      ],
-      "valid_source_records": 1,
-      "invalid_source_records": 0,
-      "latest_verified_at": "2026-12-24T17:20:09.946Z",
-      "evidence": [
-        {
-          "source": "ESPN",
-          "provider": "espn.com",
-          "source_url": "https://www.espn.com/soccer/scoreboard/_/league/eng.2",
-          "external_id": "espn-401879674",
-          "verified_at": "2026-12-24T17:20:09.946Z"
-        }
-      ],
-      "invalid_records": []
-    },
-    {
-      "match_id": "espn-401879673",
-      "sport": "football",
-      "home": "Middlesbrough",
-      "away": "Bolton Wanderers",
-      "kickoff_utc": "2026-12-29T19:45:00.000Z",
-      "status": "single_source_review",
-      "independent_source_count": 1,
-      "providers": [
-        "espn.com"
-      ],
-      "valid_source_records": 1,
-      "invalid_source_records": 0,
-      "latest_verified_at": "2026-12-24T17:20:09.946Z",
-      "evidence": [
-        {
-          "source": "ESPN",
-          "provider": "espn.com",
-          "source_url": "https://www.espn.com/soccer/scoreboard/_/league/eng.2",
-          "external_id": "espn-401879673",
-          "verified_at": "2026-12-24T17:20:09.946Z"
-        }
-      ],
-      "invalid_records": []
-    },
-    {
-      "match_id": "espn-401879672",
-      "sport": "football",
-      "home": "Millwall",
-      "away": "Portsmouth",
-      "kickoff_utc": "2026-12-29T19:45:00.000Z",
-      "status": "single_source_review",
-      "independent_source_count": 1,
-      "providers": [
-        "espn.com"
-      ],
-      "valid_source_records": 1,
-      "invalid_source_records": 0,
-      "latest_verified_at": "2026-12-24T17:20:09.946Z",
-      "evidence": [
-        {
-          "source": "ESPN",
-          "provider": "espn.com",
-          "source_url": "https://www.espn.com/soccer/scoreboard/_/league/eng.2",
-          "external_id": "espn-401879672",
-          "verified_at": "2026-12-24T17:20:09.946Z"
-        }
-      ],
-      "invalid_records": []
-    },
-    {
-      "match_id": "espn-401879671",
-      "sport": "football",
-      "home": "Norwich City",
-      "away": "Charlton Athletic",
-      "kickoff_utc": "2026-12-29T19:45:00.000Z",
-      "status": "single_source_review",
-      "independent_source_count": 1,
-      "providers": [
-        "espn.com"
-      ],
-      "valid_source_records": 1,
-      "invalid_source_records": 0,
-      "latest_verified_at": "2026-12-24T17:20:09.946Z",
-      "evidence": [
-        {
-          "source": "ESPN",
-          "provider": "espn.com",
-          "source_url": "https://www.espn.com/soccer/scoreboard/_/league/eng.2",
-          "external_id": "espn-401879671",
-          "verified_at": "2026-12-24T17:20:09.946Z"
-        }
-      ],
-      "invalid_records": []
-    },
-    {
-      "match_id": "espn-401879669",
-      "sport": "football",
-      "home": "Swansea City",
-      "away": "Queens Park Rangers",
-      "kickoff_utc": "2026-12-29T19:45:00.000Z",
-      "status": "single_source_review",
-      "independent_source_count": 1,
-      "providers": [
-        "espn.com"
-      ],
-      "valid_source_records": 1,
-      "invalid_source_records": 0,
-      "latest_verified_at": "2026-12-24T17:20:09.946Z",
-      "evidence": [
-        {
-          "source": "ESPN",
-          "provider": "espn.com",
-          "source_url": "https://www.espn.com/soccer/scoreboard/_/league/eng.2",
-          "external_id": "espn-401879669",
-          "verified_at": "2026-12-24T17:20:09.946Z"
-        }
-      ],
-      "invalid_records": []
-    },
-    {
-      "match_id": "espn-401879668",
-      "sport": "football",
-      "home": "Watford",
-      "away": "Wolverhampton Wanderers",
-      "kickoff_utc": "2026-12-29T19:45:00.000Z",
-      "status": "single_source_review",
-      "independent_source_count": 1,
-      "providers": [
-        "espn.com"
-      ],
-      "valid_source_records": 1,
-      "invalid_source_records": 0,
-      "latest_verified_at": "2026-12-24T17:20:09.946Z",
-      "evidence": [
-        {
-          "source": "ESPN",
-          "provider": "espn.com",
-          "source_url": "https://www.espn.com/soccer/scoreboard/_/league/eng.2",
-          "external_id": "espn-401879668",
-          "verified_at": "2026-12-24T17:20:09.946Z"
-        }
-      ],
-      "invalid_records": []
-    },
-    {
-      "match_id": "espn-401879667",
-      "sport": "football",
-      "home": "West Bromwich Albion",
-      "away": "Preston North End",
-      "kickoff_utc": "2026-12-29T19:45:00.000Z",
-      "status": "single_source_review",
-      "independent_source_count": 1,
-      "providers": [
-        "espn.com"
-      ],
-      "valid_source_records": 1,
-      "invalid_source_records": 0,
-      "latest_verified_at": "2026-12-24T17:20:09.946Z",
-      "evidence": [
-        {
-          "source": "ESPN",
-          "provider": "espn.com",
-          "source_url": "https://www.espn.com/soccer/scoreboard/_/league/eng.2",
-          "external_id": "espn-401879667",
-          "verified_at": "2026-12-24T17:20:09.946Z"
-        }
-      ],
-      "invalid_records": []
-    },
-    {
-      "match_id": "sportapi-football:19416145",
-      "sport": "football",
-      "home": "CS Strollers",
-      "away": "Dunipace",
-      "kickoff_utc": "2026-12-29T19:45:00.000Z",
-      "status": "single_source_review",
-      "independent_source_count": 1,
-      "providers": [
-        "sportapi.ai"
-      ],
-      "valid_source_records": 1,
-      "invalid_source_records": 0,
-      "latest_verified_at": "2026-12-26T06:43:23.414Z",
-      "evidence": [
-        {
-          "source": "SportAPI.ai",
-          "provider": "sportapi.ai",
-          "source_url": "https://sportapi.ai/",
-          "external_id": "19416145",
-          "verified_at": "2026-12-26T06:43:23.414Z"
-        }
-      ],
-      "invalid_records": []
-    },
-    {
-      "match_id": "sportapi-football:19515373",
-      "sport": "football",
-      "home": "AFC Wimbledon",
-      "away": "Luton Town",
-      "kickoff_utc": "2026-12-29T19:45:00.000Z",
-      "status": "single_source_review",
-      "independent_source_count": 1,
-      "providers": [
-        "sportapi.ai"
-      ],
-      "valid_source_records": 1,
-      "invalid_source_records": 0,
-      "latest_verified_at": "2026-12-26T06:43:23.414Z",
-      "evidence": [
-        {
-          "source": "SportAPI.ai",
-          "provider": "sportapi.ai",
-          "source_url": "https://sportapi.ai/",
-          "external_id": "19515373",
-          "verified_at": "2026-12-26T06:43:23.414Z"
-        }
-      ],
-      "invalid_records": []
-    },
-    {
-      "match_id": "sportapi-football:19515374",
-      "sport": "football",
-      "home": "Barnsley",
-      "away": "Burton Albion",
-      "kickoff_utc": "2026-12-29T19:45:00.000Z",
-      "status": "single_source_review",
-      "independent_source_count": 1,
-      "providers": [
-        "sportapi.ai"
-      ],
-      "valid_source_records": 1,
-      "invalid_source_records": 0,
-      "latest_verified_at": "2026-12-26T06:43:23.414Z",
-      "evidence": [
-        {
-          "source": "SportAPI.ai",
-          "provider": "sportapi.ai",
-          "source_url": "https://sportapi.ai/",
-          "external_id": "19515374",
-          "verified_at": "2026-12-26T06:43:23.414Z"
-        }
-      ],
-      "invalid_records": []
-    },
-    {
-      "match_id": "sportapi-football:19515375",
-      "sport": "football",
-      "home": "Blackpool",
-      "away": "Bradford City",
-      "kickoff_utc": "2026-12-29T19:45:00.000Z",
-      "status": "single_source_review",
-      "independent_source_count": 1,
-      "providers": [
-        "sportapi.ai"
-      ],
-      "valid_source_records": 1,
-      "invalid_source_records": 0,
-      "latest_verified_at": "2026-12-26T06:43:23.414Z",
-      "evidence": [
-        {
-          "source": "SportAPI.ai",
-          "provider": "sportapi.ai",
-          "source_url": "https://sportapi.ai/",
-          "external_id": "19515375",
-          "verified_at": "2026-12-26T06:43:23.414Z"
-        }
-      ],
-      "invalid_records": []
-    },
-    {
-      "match_id": "sportapi-football:19515376",
-      "sport": "football",
-      "home": "Bromley",
-      "away": "Oxford United",
-      "kickoff_utc": "2026-12-29T19:45:00.000Z",
-      "status": "single_source_review",
-      "independent_source_count": 1,
-      "providers": [
-        "sportapi.ai"
-      ],
-      "valid_source_records": 1,
-      "invalid_source_records": 0,
-      "latest_verified_at": "2026-12-26T06:43:23.414Z",
-      "evidence": [
-        {
-          "source": "SportAPI.ai",
-          "provider": "sportapi.ai",
-          "source_url": "https://sportapi.ai/",
-          "external_id": "19515376",
-          "verified_at": "2026-12-26T06:43:23.414Z"
-        }
-      ],
-      "invalid_records": []
-    },
-    {
-      "match_id": "sportapi-football:19515377",
-      "sport": "football",
-      "home": "Cambridge United",
-      "away": "Doncaster Rovers",
-      "kickoff_utc": "2026-12-29T19:45:00.000Z",
-      "status": "single_source_review",
-      "independent_source_count": 1,
-      "providers": [
-        "sportapi.ai"
-      ],
-      "valid_source_records": 1,
-      "invalid_source_records": 0,
-      "latest_verified_at": "2026-12-26T06:43:23.414Z",
-      "evidence": [
-        {
-          "source": "SportAPI.ai",
-          "provider": "sportapi.ai",
-          "source_url": "https://sportapi.ai/",
-          "external_id": "19515377",
-          "verified_at": "2026-12-26T06:43:23.414Z"
-        }
-      ],
-      "invalid_records": []
-    },
-    {
-      "match_id": "sportapi-football:19515378",
-      "sport": "football",
-      "home": "Leyton Orient",
-      "away": "Leicester City",
-      "kickoff_utc": "2026-12-29T19:45:00.000Z",
-      "status": "single_source_review",
-      "independent_source_count": 1,
-      "providers": [
-        "sportapi.ai"
-      ],
-      "valid_source_records": 1,
-      "invalid_source_records": 0,
-      "latest_verified_at": "2026-12-26T06:43:23.414Z",
-      "evidence": [
-        {
-          "source": "SportAPI.ai",
-          "provider": "sportapi.ai",
-          "source_url": "https://sportapi.ai/",
-          "external_id": "19515378",
-          "verified_at": "2026-12-26T06:43:23.414Z"
-        }
-      ],
-      "invalid_records": []
-    },
-    {
-      "match_id": "sportapi-football:19515379",
-      "sport": "football",
-      "home": "Plymouth Argyle",
-      "away": "Milton Keynes Dons",
-      "kickoff_utc": "2026-12-29T19:45:00.000Z",
-      "status": "single_source_review",
-      "independent_source_count": 1,
-      "providers": [
-        "sportapi.ai"
-      ],
-      "valid_source_records": 1,
-      "invalid_source_records": 0,
-      "latest_verified_at": "2026-12-26T06:43:23.414Z",
-      "evidence": [
-        {
-          "source": "SportAPI.ai",
-          "provider": "sportapi.ai",
-          "source_url": "https://sportapi.ai/",
-          "external_id": "19515379",
-          "verified_at": "2026-12-26T06:43:23.414Z"
-        }
-      ],
-      "invalid_records": []
-    },
-    {
-      "match_id": "sportapi-football:19515380",
-      "sport": "football",
-      "home": "Sheffield Wednesday",
-      "away": "Mansfield Town",
-      "kickoff_utc": "2026-12-29T19:45:00.000Z",
-      "status": "single_source_review",
-      "independent_source_count": 1,
-      "providers": [
-        "sportapi.ai"
-      ],
-      "valid_source_records": 1,
-      "invalid_source_records": 0,
-      "latest_verified_at": "2026-12-26T06:43:23.414Z",
-      "evidence": [
-        {
-          "source": "SportAPI.ai",
-          "provider": "sportapi.ai",
-          "source_url": "https://sportapi.ai/",
-          "external_id": "19515380",
-          "verified_at": "2026-12-26T06:43:23.414Z"
-        }
-      ],
-      "invalid_records": []
-    },
-    {
-      "match_id": "sportapi-football:19515381",
-      "sport": "football",
-      "home": "Stockport County",
-      "away": "Huddersfield Town",
-      "kickoff_utc": "2026-12-29T19:45:00.000Z",
-      "status": "single_source_review",
-      "independent_source_count": 1,
-      "providers": [
-        "sportapi.ai"
-      ],
-      "valid_source_records": 1,
-      "invalid_source_records": 0,
-      "latest_verified_at": "2026-12-26T06:43:23.414Z",
-      "evidence": [
-        {
-          "source": "SportAPI.ai",
-          "provider": "sportapi.ai",
-          "source_url": "https://sportapi.ai/",
-          "external_id": "19515381",
-          "verified_at": "2026-12-26T06:43:23.414Z"
-        }
-      ],
-      "invalid_records": []
-    },
-    {
-      "match_id": "sportapi-football:19515382",
-      "sport": "football",
-      "home": "Wigan Athletic",
-      "away": "Notts County",
-      "kickoff_utc": "2026-12-29T19:45:00.000Z",
-      "status": "single_source_review",
-      "independent_source_count": 1,
-      "providers": [
-        "sportapi.ai"
-      ],
-      "valid_source_records": 1,
-      "invalid_source_records": 0,
-      "latest_verified_at": "2026-12-26T06:43:23.414Z",
-      "evidence": [
-        {
-          "source": "SportAPI.ai",
-          "provider": "sportapi.ai",
-          "source_url": "https://sportapi.ai/",
-          "external_id": "19515382",
-          "verified_at": "2026-12-26T06:43:23.414Z"
-        }
-      ],
-      "invalid_records": []
-    },
-    {
-      "match_id": "sportapi-football:19515383",
-      "sport": "football",
-      "home": "Wycombe Wanderers",
-      "away": "Stevenage",
-      "kickoff_utc": "2026-12-29T19:45:00.000Z",
-      "status": "single_source_review",
-      "independent_source_count": 1,
-      "providers": [
-        "sportapi.ai"
-      ],
-      "valid_source_records": 1,
-      "invalid_source_records": 0,
-      "latest_verified_at": "2026-12-26T06:43:23.414Z",
-      "evidence": [
-        {
-          "source": "SportAPI.ai",
-          "provider": "sportapi.ai",
-          "source_url": "https://sportapi.ai/",
-          "external_id": "19515383",
-          "verified_at": "2026-12-26T06:43:23.414Z"
-        }
-      ],
-      "invalid_records": []
-    },
-    {
-      "match_id": "sportapi-football:19515385",
-      "sport": "football",
-      "home": "Accrington Stanley",
-      "away": "Rotherham United",
-      "kickoff_utc": "2026-12-29T19:45:00.000Z",
-      "status": "single_source_review",
-      "independent_source_count": 1,
-      "providers": [
-        "sportapi.ai"
-      ],
-      "valid_source_records": 1,
-      "invalid_source_records": 0,
-      "latest_verified_at": "2026-12-26T06:43:23.414Z",
-      "evidence": [
-        {
-          "source": "SportAPI.ai",
-          "provider": "sportapi.ai",
-          "source_url": "https://sportapi.ai/",
-          "external_id": "19515385",
-          "verified_at": "2026-12-26T06:43:23.414Z"
-        }
-      ],
-      "invalid_records": []
-    },
-    {
-      "match_id": "sportapi-football:19515386",
-      "sport": "football",
-      "home": "Colchester United",
-      "away": "Crawley Town",
-      "kickoff_utc": "2026-12-29T19:45:00.000Z",
-      "status": "single_source_review",
-      "independent_source_count": 1,
-      "providers": [
-        "sportapi.ai"
-      ],
-      "valid_source_records": 1,
-      "invalid_source_records": 0,
-      "latest_verified_at": "2026-12-26T06:43:23.414Z",
-      "evidence": [
-        {
-          "source": "SportAPI.ai",
-          "provider": "sportapi.ai",
-          "source_url": "https://sportapi.ai/",
-          "external_id": "19515386",
-          "verified_at": "2026-12-26T06:43:23.414Z"
-        }
-      ],
-      "invalid_records": []
-    },
-    {
-      "match_id": "sportapi-football:19515387",
-      "sport": "football",
-      "home": "Crewe Alexandra",
-      "away": "Tranmere Rovers",
-      "kickoff_utc": "2026-12-29T19:45:00.000Z",
-      "status": "single_source_review",
-      "independent_source_count": 1,
-      "providers": [
-        "sportapi.ai"
-      ],
-      "valid_source_records": 1,
-      "invalid_source_records": 0,
-      "latest_verified_at": "2026-12-26T06:43:23.414Z",
-      "evidence": [
-        {
-          "source": "SportAPI.ai",
-          "provider": "sportapi.ai",
-          "source_url": "https://sportapi.ai/",
-          "external_id": "19515387",
-          "verified_at": "2026-12-26T06:43:23.414Z"
-        }
-      ],
-      "invalid_records": []
-    },
-    {
-      "match_id": "sportapi-football:19515388",
-      "sport": "football",
-      "home": "Gillingham",
-      "away": "Barnet",
-      "kickoff_utc": "2026-12-29T19:45:00.000Z",
-      "status": "single_source_review",
-      "independent_source_count": 1,
-      "providers": [
-        "sportapi.ai"
-      ],
-      "valid_source_records": 1,
-      "invalid_source_records": 0,
-      "latest_verified_at": "2026-12-26T06:43:23.414Z",
-      "evidence": [
-        {
-          "source": "SportAPI.ai",
-          "provider": "sportapi.ai",
-          "source_url": "https://sportapi.ai/",
-          "external_id": "19515388",
-          "verified_at": "2026-12-26T06:43:23.414Z"
-        }
-      ],
-      "invalid_records": []
-    },
-    {
-      "match_id": "sportapi-football:19515389",
-      "sport": "football",
-      "home": "Grimsby Town",
-      "away": "Oldham Athletic",
-      "kickoff_utc": "2026-12-29T19:45:00.000Z",
-      "status": "single_source_review",
-      "independent_source_count": 1,
-      "providers": [
-        "sportapi.ai"
-      ],
-      "valid_source_records": 1,
-      "invalid_source_records": 0,
-      "latest_verified_at": "2026-12-26T06:43:23.414Z",
-      "evidence": [
-        {
-          "source": "SportAPI.ai",
-          "provider": "sportapi.ai",
-          "source_url": "https://sportapi.ai/",
-          "external_id": "19515389",
-          "verified_at": "2026-12-26T06:43:23.414Z"
-        }
-      ],
-      "invalid_records": []
-    },
-    {
-      "match_id": "sportapi-football:19515390",
-      "sport": "football",
-      "home": "Newport County",
-      "away": "Shrewsbury Town",
-      "kickoff_utc": "2026-12-29T19:45:00.000Z",
-      "status": "single_source_review",
-      "independent_source_count": 1,
-      "providers": [
-        "sportapi.ai"
-      ],
-      "valid_source_records": 1,
-      "invalid_source_records": 0,
-      "latest_verified_at": "2026-12-26T06:43:23.414Z",
-      "evidence": [
-        {
-          "source": "SportAPI.ai",
-          "provider": "sportapi.ai",
-          "source_url": "https://sportapi.ai/",
-          "external_id": "19515390",
-          "verified_at": "2026-12-26T06:43:23.414Z"
-        }
-      ],
-      "invalid_records": []
-    },
-    {
-      "match_id": "sportapi-football:19515391",
-      "sport": "football",
-      "home": "Northampton Town",
-      "away": "Cheltenham Town",
-      "kickoff_utc": "2026-12-29T19:45:00.000Z",
-      "status": "single_source_review",
-      "independent_source_count": 1,
-      "providers": [
-        "sportapi.ai"
-      ],
-      "valid_source_records": 1,
-      "invalid_source_records": 0,
-      "latest_verified_at": "2026-12-26T06:43:23.414Z",
-      "evidence": [
-        {
-          "source": "SportAPI.ai",
-          "provider": "sportapi.ai",
-          "source_url": "https://sportapi.ai/",
-          "external_id": "19515391",
-          "verified_at": "2026-12-26T06:43:23.414Z"
-        }
-      ],
-      "invalid_records": []
-    },
-    {
-      "match_id": "sportapi-football:19515392",
-      "sport": "football",
-      "home": "Port Vale",
-      "away": "Bristol Rovers",
-      "kickoff_utc": "2026-12-29T19:45:00.000Z",
-      "status": "single_source_review",
-      "independent_source_count": 1,
-      "providers": [
-        "sportapi.ai"
-      ],
-      "valid_source_records": 1,
-      "invalid_source_records": 0,
-      "latest_verified_at": "2026-12-26T06:43:23.414Z",
-      "evidence": [
-        {
-          "source": "SportAPI.ai",
-          "provider": "sportapi.ai",
-          "source_url": "https://sportapi.ai/",
-          "external_id": "19515392",
-          "verified_at": "2026-12-26T06:43:23.414Z"
-        }
-      ],
-      "invalid_records": []
-    },
-    {
-      "match_id": "sportapi-football:19515393",
-      "sport": "football",
-      "home": "Rochdale",
-      "away": "Salford City",
-      "kickoff_utc": "2026-12-29T19:45:00.000Z",
-      "status": "single_source_review",
-      "independent_source_count": 1,
-      "providers": [
-        "sportapi.ai"
-      ],
-      "valid_source_records": 1,
-      "invalid_source_records": 0,
-      "latest_verified_at": "2026-12-26T06:43:23.414Z",
-      "evidence": [
-        {
-          "source": "SportAPI.ai",
-          "provider": "sportapi.ai",
-          "source_url": "https://sportapi.ai/",
-          "external_id": "19515393",
-          "verified_at": "2026-12-26T06:43:23.414Z"
-        }
-      ],
-      "invalid_records": []
-    },
-    {
-      "match_id": "sportapi-football:19515394",
-      "sport": "football",
-      "home": "Swindon Town",
-      "away": "Exeter City",
-      "kickoff_utc": "2026-12-29T19:45:00.000Z",
-      "status": "single_source_review",
-      "independent_source_count": 1,
-      "providers": [
-        "sportapi.ai"
-      ],
-      "valid_source_records": 1,
-      "invalid_source_records": 0,
-      "latest_verified_at": "2026-12-26T06:43:23.414Z",
-      "evidence": [
-        {
-          "source": "SportAPI.ai",
-          "provider": "sportapi.ai",
-          "source_url": "https://sportapi.ai/",
-          "external_id": "19515394",
-          "verified_at": "2026-12-26T06:43:23.414Z"
-        }
-      ],
-      "invalid_records": []
-    },
-    {
-      "match_id": "sportapi-football:19515395",
-      "sport": "football",
-      "home": "Walsall",
-      "away": "Chesterfield",
-      "kickoff_utc": "2026-12-29T19:45:00.000Z",
-      "status": "single_source_review",
-      "independent_source_count": 1,
-      "providers": [
-        "sportapi.ai"
-      ],
-      "valid_source_records": 1,
-      "invalid_source_records": 0,
-      "latest_verified_at": "2026-12-26T06:43:23.414Z",
-      "evidence": [
-        {
-          "source": "SportAPI.ai",
-          "provider": "sportapi.ai",
-          "source_url": "https://sportapi.ai/",
-          "external_id": "19515395",
-          "verified_at": "2026-12-26T06:43:23.414Z"
-        }
-      ],
-      "invalid_records": []
-    },
-    {
-      "match_id": "sportapi-football:19515396",
-      "sport": "football",
-      "home": "York City",
-      "away": "Fleetwood Town",
-      "kickoff_utc": "2026-12-29T19:45:00.000Z",
-      "status": "single_source_review",
-      "independent_source_count": 1,
-      "providers": [
-        "sportapi.ai"
-      ],
-      "valid_source_records": 1,
-      "invalid_source_records": 0,
-      "latest_verified_at": "2026-12-26T06:43:23.414Z",
-      "evidence": [
-        {
-          "source": "SportAPI.ai",
-          "provider": "sportapi.ai",
-          "source_url": "https://sportapi.ai/",
-          "external_id": "19515396",
-          "verified_at": "2026-12-26T06:43:23.414Z"
-        }
-      ],
-      "invalid_records": []
-    },
-    {
-      "match_id": "sportapi-football:19515398",
-      "sport": "football",
-      "home": "Boston United",
-      "away": "Harrogate Town",
-      "kickoff_utc": "2026-12-29T19:45:00.000Z",
-      "status": "single_source_review",
-      "independent_source_count": 1,
-      "providers": [
-        "sportapi.ai"
-      ],
-      "valid_source_records": 1,
-      "invalid_source_records": 0,
-      "latest_verified_at": "2026-12-26T06:43:23.414Z",
-      "evidence": [
-        {
-          "source": "SportAPI.ai",
-          "provider": "sportapi.ai",
-          "source_url": "https://sportapi.ai/",
-          "external_id": "19515398",
-          "verified_at": "2026-12-26T06:43:23.414Z"
-        }
-      ],
-      "invalid_records": []
-    },
-    {
-      "match_id": "sportapi-football:19515399",
-      "sport": "football",
-      "home": "Wealdstone",
-      "away": "Eastleigh",
-      "kickoff_utc": "2026-12-29T19:45:00.000Z",
-      "status": "single_source_review",
-      "independent_source_count": 1,
-      "providers": [
-        "sportapi.ai"
-      ],
-      "valid_source_records": 1,
-      "invalid_source_records": 0,
-      "latest_verified_at": "2026-12-26T06:43:23.414Z",
-      "evidence": [
-        {
-          "source": "SportAPI.ai",
-          "provider": "sportapi.ai",
-          "source_url": "https://sportapi.ai/",
-          "external_id": "19515399",
-          "verified_at": "2026-12-26T06:43:23.414Z"
-        }
-      ],
-      "invalid_records": []
-    },
-    {
-      "match_id": "sportapi-football:19515400",
-      "sport": "football",
-      "home": "South Shields",
-      "away": "Darlington",
-      "kickoff_utc": "2026-12-29T19:45:00.000Z",
-      "status": "single_source_review",
-      "independent_source_count": 1,
-      "providers": [
-        "sportapi.ai"
-      ],
-      "valid_source_records": 1,
-      "invalid_source_records": 0,
-      "latest_verified_at": "2026-12-26T06:43:23.414Z",
-      "evidence": [
-        {
-          "source": "SportAPI.ai",
-          "provider": "sportapi.ai",
-          "source_url": "https://sportapi.ai/",
-          "external_id": "19515400",
-          "verified_at": "2026-12-26T06:43:23.414Z"
-        }
-      ],
-      "invalid_records": []
-    },
-    {
-      "match_id": "sportapi-football:19515444",
-      "sport": "football",
-      "home": "Ballymena United",
-      "away": "Bangor",
-      "kickoff_utc": "2026-12-29T19:45:00.000Z",
-      "status": "single_source_review",
-      "independent_source_count": 1,
-      "providers": [
-        "sportapi.ai"
-      ],
-      "valid_source_records": 1,
-      "invalid_source_records": 0,
-      "latest_verified_at": "2026-12-26T06:43:23.414Z",
-      "evidence": [
-        {
-          "source": "SportAPI.ai",
-          "provider": "sportapi.ai",
-          "source_url": "https://sportapi.ai/",
-          "external_id": "19515444",
-          "verified_at": "2026-12-26T06:43:23.414Z"
-        }
-      ],
-      "invalid_records": []
-    },
-    {
-      "match_id": "sportapi-football:19515445",
-      "sport": "football",
-      "home": "Cliftonville",
-      "away": "Dungannon Swifts",
-      "kickoff_utc": "2026-12-29T19:45:00.000Z",
-      "status": "single_source_review",
-      "independent_source_count": 1,
-      "providers": [
-        "sportapi.ai"
-      ],
-      "valid_source_records": 1,
-      "invalid_source_records": 0,
-      "latest_verified_at": "2026-12-26T06:43:23.414Z",
-      "evidence": [
-        {
-          "source": "SportAPI.ai",
-          "provider": "sportapi.ai",
-          "source_url": "https://sportapi.ai/",
-          "external_id": "19515445",
-          "verified_at": "2026-12-26T06:43:23.414Z"
-        }
-      ],
-      "invalid_records": []
-    },
-    {
-      "match_id": "sportapi-football:19515446",
-      "sport": "football",
-      "home": "Limavady United",
-      "away": "Crusaders",
-      "kickoff_utc": "2026-12-29T19:45:00.000Z",
-      "status": "single_source_review",
-      "independent_source_count": 1,
-      "providers": [
-        "sportapi.ai"
-      ],
-      "valid_source_records": 1,
-      "invalid_source_records": 0,
-      "latest_verified_at": "2026-12-26T06:43:23.414Z",
-      "evidence": [
-        {
-          "source": "SportAPI.ai",
-          "provider": "sportapi.ai",
-          "source_url": "https://sportapi.ai/",
-          "external_id": "19515446",
-          "verified_at": "2026-12-26T06:43:23.414Z"
-        }
-      ],
-      "invalid_records": []
-    },
-    {
-      "match_id": "sportapi-football:19515447",
-      "sport": "football",
-      "home": "Linfield",
-      "away": "Coleraine",
-      "kickoff_utc": "2026-12-29T19:45:00.000Z",
-      "status": "single_source_review",
-      "independent_source_count": 1,
-      "providers": [
-        "sportapi.ai"
-      ],
-      "valid_source_records": 1,
-      "invalid_source_records": 0,
-      "latest_verified_at": "2026-12-26T06:43:23.414Z",
-      "evidence": [
-        {
-          "source": "SportAPI.ai",
-          "provider": "sportapi.ai",
-          "source_url": "https://sportapi.ai/",
-          "external_id": "19515447",
-          "verified_at": "2026-12-26T06:43:23.414Z"
-        }
-      ],
-      "invalid_records": []
-    },
-    {
-      "match_id": "sportapi-football:19515448",
-      "sport": "football",
-      "home": "Portadown",
-      "away": "Larne",
-      "kickoff_utc": "2026-12-29T19:45:00.000Z",
-      "status": "single_source_review",
-      "independent_source_count": 1,
-      "providers": [
-        "sportapi.ai"
-      ],
-      "valid_source_records": 1,
-      "invalid_source_records": 0,
-      "latest_verified_at": "2026-12-26T06:43:23.414Z",
-      "evidence": [
-        {
-          "source": "SportAPI.ai",
-          "provider": "sportapi.ai",
-          "source_url": "https://sportapi.ai/",
-          "external_id": "19515448",
-          "verified_at": "2026-12-26T06:43:23.414Z"
-        }
-      ],
-      "invalid_records": []
-    },
-    {
-      "match_id": "sportapi-basketball:30389",
-      "sport": "basketball",
-      "home": "Partizan Mozzart Bet Belgrade",
-      "away": "Zalgiris Kaunas",
-      "kickoff_utc": "2026-12-29T19:45:00.000Z",
-      "status": "single_source_review",
-      "independent_source_count": 1,
-      "providers": [
-        "sportapi.ai"
-      ],
-      "valid_source_records": 1,
-      "invalid_source_records": 0,
-      "latest_verified_at": "2026-12-26T06:43:23.414Z",
-      "evidence": [
-        {
-          "source": "SportAPI.ai",
-          "provider": "sportapi.ai",
-          "source_url": "https://sportapi.ai/",
-          "external_id": "30389",
-          "verified_at": "2026-12-26T06:43:23.414Z"
-        }
-      ],
-      "invalid_records": []
-    },
-    {
-      "match_id": "espn-401879677",
-      "sport": "football",
-      "home": "Birmingham City",
-      "away": "Cardiff City",
-      "kickoff_utc": "2026-12-29T20:00:00.000Z",
-      "status": "single_source_review",
-      "independent_source_count": 1,
-      "providers": [
-        "espn.com"
-      ],
-      "valid_source_records": 1,
-      "invalid_source_records": 0,
-      "latest_verified_at": "2026-12-24T17:20:09.946Z",
-      "evidence": [
-        {
-          "source": "ESPN",
-          "provider": "espn.com",
-          "source_url": "https://www.espn.com/soccer/scoreboard/_/league/eng.2",
-          "external_id": "espn-401879677",
-          "verified_at": "2026-12-24T17:20:09.946Z"
-        }
-      ],
-      "invalid_records": []
-    },
-    {
-      "match_id": "sportapi-football:19515384",
-      "sport": "football",
-      "home": "Reading",
-      "away": "Peterborough United",
-      "kickoff_utc": "2026-12-29T20:00:00.000Z",
-      "status": "single_source_review",
-      "independent_source_count": 1,
-      "providers": [
-        "sportapi.ai"
-      ],
-      "valid_source_records": 1,
-      "invalid_source_records": 0,
-      "latest_verified_at": "2026-12-26T06:43:23.414Z",
-      "evidence": [
-        {
-          "source": "SportAPI.ai",
-          "provider": "sportapi.ai",
-          "source_url": "https://sportapi.ai/",
-          "external_id": "19515384",
-          "verified_at": "2026-12-26T06:43:23.414Z"
-        }
-      ],
-      "invalid_records": []
-    },
-    {
-      "match_id": "espn-basketball-401928847",
-      "sport": "basketball",
-      "home": "Ohio Bobcats",
-      "away": "Bryant & Stratton (OH) Bobcats",
-      "kickoff_utc": "2026-12-29T20:00:00.000Z",
-      "status": "provenance_multi_source",
-      "independent_source_count": 2,
-      "providers": [
-        "espn.com",
-        "sportapi.ai"
-      ],
-      "valid_source_records": 2,
-      "invalid_source_records": 0,
-      "latest_verified_at": "2026-12-26T06:43:23.414Z",
-      "evidence": [
-        {
-          "source": "ESPN",
-          "provider": "espn.com",
-          "source_url": "https://www.espn.com/basketball/scoreboard/_/league/mens-college-basketball",
-          "external_id": "espn-basketball-401928847",
-          "verified_at": "2026-12-24T17:24:38.680Z"
-        },
-        {
-          "source": "SportAPI.ai",
-          "provider": "sportapi.ai",
-          "source_url": "https://sportapi.ai/",
-          "external_id": "12509",
-          "verified_at": "2026-12-26T06:43:23.414Z"
-        }
-      ],
-      "invalid_records": []
-    },
-    {
-      "match_id": "sportapi-basketball:24476",
-      "sport": "basketball",
-      "home": "Texas Southern Tigers Women",
-      "away": "Southern Arkansas Muleriders Women",
-      "kickoff_utc": "2026-12-29T20:00:00.000Z",
-      "status": "single_source_review",
-      "independent_source_count": 1,
-      "providers": [
-        "sportapi.ai"
-      ],
-      "valid_source_records": 1,
-      "invalid_source_records": 0,
-      "latest_verified_at": "2026-12-26T06:43:23.414Z",
-      "evidence": [
-        {
-          "source": "SportAPI.ai",
-          "provider": "sportapi.ai",
-          "source_url": "https://sportapi.ai/",
-          "external_id": "24476",
-          "verified_at": "2026-12-26T06:43:23.414Z"
-        }
-      ],
-      "invalid_records": []
-    },
-    {
-      "match_id": "sportapi-basketball:24477",
-      "sport": "basketball",
-      "home": "Valparaiso Beacons Women",
-      "away": "Indiana State Sycamores Women",
-      "kickoff_utc": "2026-12-29T20:00:00.000Z",
-      "status": "single_source_review",
-      "independent_source_count": 1,
-      "providers": [
-        "sportapi.ai"
-      ],
-      "valid_source_records": 1,
-      "invalid_source_records": 0,
-      "latest_verified_at": "2026-12-26T06:43:23.414Z",
-      "evidence": [
-        {
-          "source": "SportAPI.ai",
-          "provider": "sportapi.ai",
-          "source_url": "https://sportapi.ai/",
-          "external_id": "24477",
-          "verified_at": "2026-12-26T06:43:23.414Z"
-        }
-      ],
-      "invalid_records": []
-    },
-    {
-      "match_id": "sportapi-basketball:24481",
-      "sport": "basketball",
-      "home": "Fairleigh Dickinson Knights Women",
-      "away": "Bloomfield Deacons Women",
-      "kickoff_utc": "2026-12-29T20:00:00.000Z",
-      "status": "single_source_review",
-      "independent_source_count": 1,
-      "providers": [
-        "sportapi.ai"
-      ],
-      "valid_source_records": 1,
-      "invalid_source_records": 0,
-      "latest_verified_at": "2026-12-26T06:43:23.414Z",
-      "evidence": [
-        {
-          "source": "SportAPI.ai",
-          "provider": "sportapi.ai",
-          "source_url": "https://sportapi.ai/",
-          "external_id": "24481",
-          "verified_at": "2026-12-26T06:43:23.414Z"
-        }
-      ],
-      "invalid_records": []
-    },
-    {
-      "match_id": "sportapi-basketball:24482",
-      "sport": "basketball",
-      "home": "Towson Tigers Women",
-      "away": "Maryland Eastern Shore Hawks Women",
-      "kickoff_utc": "2026-12-29T20:00:00.000Z",
-      "status": "single_source_review",
-      "independent_source_count": 1,
-      "providers": [
-        "sportapi.ai"
-      ],
-      "valid_source_records": 1,
-      "invalid_source_records": 0,
-      "latest_verified_at": "2026-12-26T06:43:23.414Z",
-      "evidence": [
-        {
-          "source": "SportAPI.ai",
-          "provider": "sportapi.ai",
-          "source_url": "https://sportapi.ai/",
-          "external_id": "24482",
-          "verified_at": "2026-12-26T06:43:23.414Z"
-        }
-      ],
-      "invalid_records": []
-    },
-    {
-      "match_id": "sportapi-basketball:24491",
-      "sport": "basketball",
-      "home": "Wisconsin Badgers Women",
-      "away": "USC Trojans Women",
-      "kickoff_utc": "2026-12-29T20:00:00.000Z",
-      "status": "single_source_review",
-      "independent_source_count": 1,
-      "providers": [
-        "sportapi.ai"
-      ],
-      "valid_source_records": 1,
-      "invalid_source_records": 0,
-      "latest_verified_at": "2026-12-26T06:43:23.414Z",
-      "evidence": [
-        {
-          "source": "SportAPI.ai",
-          "provider": "sportapi.ai",
-          "source_url": "https://sportapi.ai/",
-          "external_id": "24491",
-          "verified_at": "2026-12-26T06:43:23.414Z"
-        }
-      ],
-      "invalid_records": []
-    },
-    {
-      "match_id": "sportapi-basketball:24492",
-      "sport": "basketball",
-      "home": "Sam Houston Bearkats Women",
-      "away": "UNT Dallas Trailblazers Women",
-      "kickoff_utc": "2026-12-29T20:00:00.000Z",
-      "status": "single_source_review",
-      "independent_source_count": 1,
-      "providers": [
-        "sportapi.ai"
-      ],
-      "valid_source_records": 1,
-      "invalid_source_records": 0,
-      "latest_verified_at": "2026-12-26T06:43:23.414Z",
-      "evidence": [
-        {
-          "source": "SportAPI.ai",
-          "provider": "sportapi.ai",
-          "source_url": "https://sportapi.ai/",
-          "external_id": "24492",
-          "verified_at": "2026-12-26T06:43:23.414Z"
-        }
-      ],
-      "invalid_records": []
-    },
-    {
-      "match_id": "sportapi-basketball:30390",
-      "sport": "basketball",
-      "home": "Real Madrid",
-      "away": "Dubai Basketball",
-      "kickoff_utc": "2026-12-29T20:00:00.000Z",
-      "status": "single_source_review",
-      "independent_source_count": 1,
-      "providers": [
-        "sportapi.ai"
-      ],
-      "valid_source_records": 1,
-      "invalid_source_records": 0,
-      "latest_verified_at": "2026-12-26T06:43:23.414Z",
-      "evidence": [
-        {
-          "source": "SportAPI.ai",
-          "provider": "sportapi.ai",
-          "source_url": "https://sportapi.ai/",
-          "external_id": "30390",
-          "verified_at": "2026-12-26T06:43:23.414Z"
-        }
-      ],
-      "invalid_records": []
-    },
-    {
-      "match_id": "football-data-org:560720",
-      "sport": "football",
-      "home": "Everton FC",
-      "away": "Manchester City FC",
-      "kickoff_utc": "2026-12-29T20:15:00.000Z",
-      "status": "provenance_multi_source",
-      "independent_source_count": 2,
-      "providers": [
-        "football-data.org",
-        "sportapi.ai"
-      ],
-      "valid_source_records": 2,
-      "invalid_source_records": 0,
-      "latest_verified_at": "2026-12-26T06:43:23.414Z",
-      "evidence": [
-        {
-          "source": "football-data.org",
-          "provider": "football-data.org",
-          "source_url": "https://www.football-data.org/",
-          "external_id": "560720",
-          "verified_at": "2026-12-26T06:19:27.950Z"
-        },
-        {
-          "source": "SportAPI.ai",
-          "provider": "sportapi.ai",
-          "source_url": "https://sportapi.ai/",
-          "external_id": "19515359",
-          "verified_at": "2026-12-26T06:43:23.414Z"
-        }
-      ],
-      "invalid_records": []
-    },
-    {
-      "match_id": "espn-401879670",
-      "sport": "football",
-      "home": "Southampton",
-      "away": "West Ham United",
-      "kickoff_utc": "2026-12-29T20:15:00.000Z",
-      "status": "single_source_review",
-      "independent_source_count": 1,
-      "providers": [
-        "espn.com"
-      ],
-      "valid_source_records": 1,
-      "invalid_source_records": 0,
-      "latest_verified_at": "2026-12-24T17:20:09.946Z",
-      "evidence": [
-        {
-          "source": "ESPN",
-          "provider": "espn.com",
-          "source_url": "https://www.espn.com/soccer/scoreboard/_/league/eng.2",
-          "external_id": "espn-401879670",
-          "verified_at": "2026-12-24T17:20:09.946Z"
-        }
-      ],
-      "invalid_records": []
-    },
-    {
-      "match_id": "espn-basketball-401911068",
-      "sport": "basketball",
-      "home": "Central Michigan Chippewas",
-      "away": "Michigan Dearborn Wolves",
-      "kickoff_utc": "2026-12-29T20:30:00.000Z",
-      "status": "provenance_multi_source",
-      "independent_source_count": 2,
-      "providers": [
-        "espn.com",
-        "sportapi.ai"
-      ],
-      "valid_source_records": 2,
-      "invalid_source_records": 0,
-      "latest_verified_at": "2026-12-26T06:43:23.414Z",
-      "evidence": [
-        {
-          "source": "ESPN",
-          "provider": "espn.com",
-          "source_url": "https://www.espn.com/basketball/scoreboard/_/league/mens-college-basketball",
-          "external_id": "espn-basketball-401911068",
-          "verified_at": "2026-12-24T17:24:38.680Z"
-        },
-        {
-          "source": "SportAPI.ai",
-          "provider": "sportapi.ai",
-          "source_url": "https://sportapi.ai/",
-          "external_id": "12510",
-          "verified_at": "2026-12-26T06:43:23.414Z"
-        }
-      ],
-      "invalid_records": []
-    },
-    {
-      "match_id": "espn-401885350",
-      "sport": "football",
-      "home": "Benfica",
-      "away": "Sporting CP",
-      "kickoff_utc": "2026-12-29T20:45:00.000Z",
-      "status": "provenance_multi_source",
-      "independent_source_count": 2,
-      "providers": [
-        "espn.com",
-        "sportapi.ai"
-      ],
-      "valid_source_records": 2,
-      "invalid_source_records": 0,
-      "latest_verified_at": "2026-12-26T06:43:23.414Z",
-      "evidence": [
-        {
-          "source": "ESPN",
-          "provider": "espn.com",
-          "source_url": "https://www.espn.com/soccer/scoreboard/_/league/por.1",
-          "external_id": "espn-401885350",
-          "verified_at": "2026-12-25T15:48:30.437Z"
-        },
-        {
-          "source": "SportAPI.ai",
-          "provider": "sportapi.ai",
-          "source_url": "https://sportapi.ai/",
-          "external_id": "19515356",
-          "verified_at": "2026-12-26T06:43:23.414Z"
-        }
-      ],
-      "invalid_records": []
-    },
-    {
-      "match_id": "football-data-org:567397",
-      "sport": "football",
-      "home": "Sport Lisboa e Benfica",
-      "away": "Sporting Clube de Portugal",
-      "kickoff_utc": "2026-12-29T20:45:00.000Z",
-      "status": "single_source_review",
-      "independent_source_count": 1,
-      "providers": [
-        "football-data.org"
-      ],
-      "valid_source_records": 1,
-      "invalid_source_records": 0,
-      "latest_verified_at": "2026-12-26T06:19:27.950Z",
-      "evidence": [
-        {
-          "source": "football-data.org",
-          "provider": "football-data.org",
-          "source_url": "https://www.football-data.org/",
-          "external_id": "567397",
-          "verified_at": "2026-12-26T06:19:27.950Z"
         }
       ],
       "invalid_records": []
