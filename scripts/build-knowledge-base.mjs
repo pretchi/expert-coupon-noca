@@ -421,7 +421,7 @@ database.stats = {
   external_national_team_results: (externalSports.team_results || []).length,
   external_cricket_matches: (externalSports.cricket_match_summaries || []).length,
   archived_teams_profiled: Object.keys(archiveResearch.teams || {}).length,
-  basketball_historical_results: Object.keys(basketballResults).length,
+  basketball_historical_results: Object.keys(database.sport_history?.basketball?.results || {}).length,
   basketball_teams_profiled: Object.keys(basketballTeams).length,
   basketball_fixture_dossiers_available: Object.values(database.fixtures).filter(fixture =>
     fixture.sport === "basketball" && fixture.basketball_analysis?.status === "available"
