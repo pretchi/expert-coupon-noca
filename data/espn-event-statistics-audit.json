@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "audited_at": "2026-12-26T04:28:51.773Z",
+  "audited_at": "2026-12-26T04:31:12.354Z",
   "purpose": "One-sample internal validation only; no odds, no prediction inputs, no public publication.",
   "provider": "ESPN public event summary",
   "status": "sample_received_with_statistics",
@@ -8,14 +8,14 @@
   "sample": {
     "sport": "basketball",
     "slug": "mens-college-basketball",
-    "event_id": "401921111",
-    "match_id": "espn-basketball-401923398",
-    "upcoming_match": "Southern Indiana Screaming Eagles - Brescia Bearcats",
-    "historical_team": "Southern Indiana Screaming Eagles",
-    "historical_opponent": "Bellarmine Knights",
+    "event_id": "401921135",
+    "match_id": "espn-basketball-401921138",
+    "upcoming_match": "Texas Tech Red Raiders - Mississippi Valley State Delta Devils",
+    "historical_team": "Texas Tech Red Raiders",
+    "historical_opponent": "Omaha Mavericks",
     "historical_competition": "NCAA Men's Basketball",
-    "historical_date": "2026-12-17T01:00:00.000Z",
-    "source_url": "https://site.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/summary?event=401921111"
+    "historical_date": "2026-12-09T00:30:00.000Z",
+    "source_url": "https://site.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/summary?event=401921135"
   },
   "available_team_statistics": [
     "assists",
@@ -72,31 +72,7 @@
   "notes": [],
   "player_group_shapes": [
     {
-      "team": "Bellarmine Knights",
-      "keys": [
-        "displayOrder",
-        "statistics",
-        "team"
-      ],
-      "statistics_count": 1,
-      "category_shapes": [
-        {
-          "name": null,
-          "keys": [
-            "athletes",
-            "descriptions",
-            "keys",
-            "labels",
-            "names",
-            "totals"
-          ],
-          "athletes_count": 16,
-          "statistics_count": 0
-        }
-      ]
-    },
-    {
-      "team": "Southern Indiana Screaming Eagles",
+      "team": "Omaha Mavericks",
       "keys": [
         "displayOrder",
         "statistics",
@@ -118,13 +94,37 @@
           "statistics_count": 0
         }
       ]
+    },
+    {
+      "team": "Texas Tech Red Raiders",
+      "keys": [
+        "displayOrder",
+        "statistics",
+        "team"
+      ],
+      "statistics_count": 1,
+      "category_shapes": [
+        {
+          "name": null,
+          "keys": [
+            "athletes",
+            "descriptions",
+            "keys",
+            "labels",
+            "names",
+            "totals"
+          ],
+          "athletes_count": 14,
+          "statistics_count": 0
+        }
+      ]
     }
   ],
   "leader_group_count": 2,
   "leader_player_count": 6,
   "leader_group_shapes": [
     {
-      "team": "Southern Indiana Screaming Eagles",
+      "team": "Texas Tech Red Raiders",
       "categories": [
         {
           "name": "Points",
@@ -141,7 +141,7 @@
       ]
     },
     {
-      "team": "Bellarmine Knights",
+      "team": "Omaha Mavericks",
       "categories": [
         {
           "name": "Points",
