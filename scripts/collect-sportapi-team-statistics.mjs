@@ -41,7 +41,9 @@ const apiUnavailableReason = !KEY ? "api_key_missing"
   : status.blocked_until_manual_review ? "blocked_until_manual_review"
   : status.auto_reactivate_at && Date.parse(status.auto_reactivate_at) > now.getTime() ? "waiting_for_quota_reset"
   : null;
-const skipApiRequests = Boolean(apiUnavailableReason) || status.last_attempt_date === today;
+const sameDayAttempts = status.last_attempt_date === today ? Number(status.same_day_attempts || 1) : 0;
+const skipApiRequests = Boolean(apiUnavailableReason) ||
+  (status.last_attempt_date === today && (status.state === "completed" || sameDayAttempts >= 2));
 if (skipApiRequests) {
   console.log("SportAPI team statistics: API requests skipped (" +
     (apiUnavailableReason || "daily_request_budget_already_used") +
@@ -112,6 +114,7 @@ const requestJson = async url => {
 const teamGames = new Map();
 let stopped = false;
 status = { ...status, last_attempt_date: skipApiRequests ? status.last_attempt_date : today,
+  same_day_attempts: skipApiRequests ? sameDayAttempts : sameDayAttempts + 1,
   started_at: now.toISOString(), state: skipApiRequests ? "reusing_cached_statistics" : "collecting",
   skip_api_requests_reason: skipApiRequests ? (apiUnavailableReason || "daily_request_budget_already_used") : null,
   requests_made: 0, team_requests: 0, stats_requests: 0, errors: [] };
