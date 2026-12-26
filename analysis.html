@@ -92,7 +92,8 @@ dialog#detail.dialog>.report-toolbar>#close:focus-visible{outline:3px solid #b8e
 </style>
 <style id="analysis-match-cards">
 /* Cartes d'analyse alignées sur le style compact du calendrier */
-.grid{display:grid;grid-template-columns:1fr;gap:9px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+@media(max-width:650px){.grid{grid-template-columns:1fr;gap:9px}}
 .tile.match-card.compact-match{aspect-ratio:auto;min-height:0;padding:0;border-radius:16px;display:flex;flex-direction:column;gap:0;overflow:hidden;background:linear-gradient(145deg,#12233a,#0d1929);border:1px solid #263d59;box-shadow:0 8px 24px #0003}
 .tile.match-card.compact-match:hover{border-color:#3985d0;background:linear-gradient(145deg,#142f4d,#0a192d)}
 .tile.match-card .match-open{display:block;width:100%;padding:13px 14px 11px;border:0;background:transparent;color:inherit;text-align:inherit;font:inherit}
@@ -183,8 +184,14 @@ async function load(){
    sameClub(a.m.home,b.m.home)&&sameClub(a.m.away,b.m.away)||
    sameClub(a.m.home,b.m.away)&&sameClub(a.m.away,b.m.home)
   );
+  const sameCompetition=(a,b)=>{
+   const x=normalizeKey(a.m.competition||''),y=normalizeKey(b.m.competition||'');
+   if(!x||!y)return !x&&!y;
+   return x===y||x.includes(y)||y.includes(x);
+  };
   const rankRow=r=>{const p=r.p||{};return (p.markets?Object.keys(p.markets).length*3:0)+(p.projection?5:0)+(p.evidence?2:0)+(r.m.statistics?2:0)+(p.generated_at?1:0);};
-  // Déduplication multi-source : identifiants communs d'abord, puis équipes + sport + horaire.
+  // Déduplication multi-source : identifiants d'événement communs, puis sport + équipes + compétition + horaire.
+  // La compétition évite de fusionner deux affiches distinctes entre les mêmes clubs.
   const clusters=[];
   const candidates=[...rows.values()].filter(({m})=>Number.isFinite(Date.parse(m.date))&&Date.parse(m.date)>Date.now()).sort((a,b)=>Date.parse(a.m.date)-Date.parse(b.m.date));
   for(const row of candidates){
@@ -192,9 +199,9 @@ async function load(){
    const index=clusters.findIndex(existing=>{
     const other=existing.row;
     if(normalizeSport(other.m.sport||other.kind)!==sport)return false;
-    const otherKickoff=Date.parse(other.m.date);
     if(sharedSourceEvent(other.m,row.m))return true;
-    return Math.abs(otherKickoff-kickoff)<=18*60*60*1000&&sameTeams(other,row);
+    const otherKickoff=Date.parse(other.m.date);
+    return Math.abs(otherKickoff-kickoff)<=18*60*60*1000&&sameCompetition(other,row)&&sameTeams(other,row);
    });
    if(index<0)clusters.push({row});
    else if(rankRow(row)>rankRow(clusters[index].row))clusters[index]={row};
