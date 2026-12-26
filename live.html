@@ -38,7 +38,72 @@ $('list').querySelectorAll('[data-detail]').forEach(btn=>btn.addEventListener('c
 function labelize(k){return String(k).replace(/([a-z])([A-Z])/g,'$1 $2').replace(/[_-]+/g,' ').replace(/^./,s=>s.toUpperCase());}
 function valueText(v){if(v===null||v===undefined||v==='')return 'Non communiqué';if(typeof v==='boolean')return v?'Oui':'Non';if(typeof v==='string'||typeof v==='number')return String(v);if(Array.isArray(v))return v.length? v.map(x=>typeof x==='object'?Object.entries(x).map(([k,val])=>labelize(k)+': '+valueText(val)).join(' · '):valueText(x)).join(' ; '):'Aucune donnée';return '';}
 const SKIP=new Set(['id','match_id','slug','sport','home','away','home_team','away_team','home_score','away_score','status','competition','league','tournament','date','time','start_time','kickoff','started_at','updated','updated_at']);
-function detailBlocks(obj){const envelope=obj?.data??obj??{};const match=envelope?.match??envelope?.data?.match??(Array.isArray(envelope?.incidents)?envelope:(Array.isArray(envelope?.data?.incidents)?envelope.data:envelope));const sections=[];const incidents=Array.isArray(match?.incidents)?match.incidents:[];if(incidents.length){const rows=incidents.map(ev=>{const minute=first(ev.time,ev.minute,ev.elapsed);const when=minute!==undefined?esc(String(minute).replace(/′?$/,'')+'′'):'Minute non communiquée';const kind=esc(first(ev.type,ev.name,ev.event,'Événement'));const side=ev.side==='home'?'Domicile':ev.side==='away'?'Extérieur':text(ev.side);const player=text(ev.player);const score=ev.home_score!==undefined&&ev.away_score!==undefined?' · '+esc(ev.home_score)+'–'+esc(ev.away_score):'';return '<li><b>'+when+'</b> · '+kind+(side?' · '+esc(side):'')+(player?' · '+esc(player):'')+score+'</li>';}).join('');sections.push('<section class="detail-section"><h3>Événements du match</h3><ul class="detail-list">'+rows+'</ul></section>');}else if(Array.isArray(match?.incidents)){sections.push('<section class="detail-section"><h3>Événements du match</h3><p class="detail-empty">Aucun événement détaillé communiqué pour le moment.</p></section>');}if(Array.isArray(match?.stats)){if(match.stats.length){const rows=match.stats.map(stat=>'<li>'+esc(valueText(stat))+'</li>').join('');sections.push('<section class="detail-section"><h3>Statistiques</h3><ul class="detail-list">'+rows+'</ul></section>');}else{sections.push('<section class="detail-section"><h3>Statistiques</h3><p class="detail-empty">SportScore ne fournit pas de statistiques détaillées pour cette rencontre.</p></section>');}}const skip=new Set(['id','match_id','slug','url','sport','home','away','home_logo','away_logo','home_score','away_score','home_shootout_score','away_shootout_score','status','status_text','competition','competition_logo','country_logo','incidents','stats','lineups','tracker','updated','updated_at','time','live_minute','coverage_mlive']);const scalar=Object.entries(match&&typeof match==='object'?match:{}).filter(([k,v])=>!skip.has(k.toLowerCase())&&v!==null&&v!==undefined&&v!==''&&typeof v!=='object');if(scalar.length){sections.push('<section class="detail-section"><h3>Informations complémentaires</h3><div class="detail-grid">'+scalar.map(([k,v])=>'<div class="detail-item"><b>'+esc(labelize(k))+'</b><span>'+esc(valueText(v))+'</span></div>').join('')+'</div></section>');}return sections;}
+function detailBlocks(obj){
+ const envelope=obj?.data??obj??{};
+ const match=envelope?.match??envelope?.data?.match??(Array.isArray(envelope?.incidents)?envelope:(Array.isArray(envelope?.data?.incidents)?envelope.data:envelope));
+ const sections=[];
+ const eventLabel=ev=>{
+  const raw=text(first(ev.type,ev.name,ev.event,'Événement'));
+  const key=raw.toLowerCase().replace(/[ _-]+/g,'');
+  const labels={goal:'But',owngoal:'But contre son camp',yellowcard:'Carton jaune',redcard:'Carton rouge',secondyellowcard:'Deuxième carton jaune',substitution:'Remplacement',penalty:'Penalty',missedpenalty:'Penalty manqué',var:'Assistance vidéo',startperiod:'Début de période',endperiod:'Fin de période'};
+  const icons={goal:'⚽',owngoal:'⚽',yellowcard:'🟨',redcard:'🟥',secondyellowcard:'🟨🟥',substitution:'🔄',penalty:'⚽',missedpenalty:'❌',var:'📺',startperiod:'▶️',endperiod:'⏸️'};
+  return {label:labels[key]||raw,icon:icons[key]||'•'};
+ };
+ const incidents=Array.isArray(match?.incidents)?match.incidents:[];
+ if(incidents.length){
+  const ordered=[...incidents].sort((a,b)=>Number(first(a.time,a.minute,0))-Number(first(b.time,b.minute,0)));
+  const rows=ordered.map(ev=>{
+   const minute=first(ev.time,ev.minute,ev.elapsed);
+   const when=minute!==undefined?esc(String(minute).replace(/′?$/,'')+'′'):'—';
+   const kind=eventLabel(ev),side=ev.side==='home'?'Domicile':ev.side==='away'?'Extérieur':text(ev.side);
+   const player=text(first(ev.player_name,ev.player?.name,ev.player));
+   const assist=text(first(ev.assist?.name,ev.assist_name,ev.assisting_player));
+   const score=ev.home_score!==undefined&&ev.away_score!==undefined?' · '+esc(ev.home_score)+'–'+esc(ev.away_score):'';
+   return '<li><b>'+when+'</b> · '+kind.icon+' '+esc(kind.label)+(side?' · '+esc(side):'')+(player?' · '+esc(player):'')+(assist?' (passe : '+esc(assist)+')':'')+score+'</li>';
+  }).join('');
+  sections.push('<section class="detail-section"><h3>Événements du match</h3><ul class="detail-list">'+rows+'</ul></section>');
+ }else if(Array.isArray(match?.incidents)){
+  sections.push('<section class="detail-section"><h3>Événements du match</h3><p class="detail-empty">Aucun événement détaillé communiqué pour le moment.</p></section>');
+ }
+ const statRows=[];
+ const addStat=(label,value)=>{
+  if(value===null||value===undefined||value==='')return;
+  if(value&&typeof value==='object'&&!Array.isArray(value)){
+   const home=first(value.home,value.home_value,value.homeValue,value.local,value.team1);
+   const away=first(value.away,value.away_value,value.awayValue,value.visitor,value.team2);
+   if(home!==undefined||away!==undefined)statRows.push('<div class="detail-item"><b>'+esc(label)+'</b><span>'+esc(valueText(home??'—'))+' — '+esc(valueText(away??'—'))+'</span></div>');
+   else statRows.push('<div class="detail-item"><b>'+esc(label)+'</b><span>'+esc(valueText(value))+'</span></div>');
+  }else statRows.push('<div class="detail-item"><b>'+esc(label)+'</b><span>'+esc(valueText(value))+'</span></div>');
+ };
+ if(Array.isArray(match?.stats))match.stats.forEach((s,i)=>{
+  if(s&&typeof s==='object'&&!Array.isArray(s)){
+   const label=text(first(s.name,s.type,s.label,s.stat,s.title))||'Statistique '+(i+1);
+   const vals={home:first(s.home,s.home_value,s.homeValue,s.local,s.team1),away:first(s.away,s.away_value,s.awayValue,s.visitor,s.team2)};
+   addStat(label,vals.home!==undefined||vals.away!==undefined?vals:s.value??s);
+  }else addStat('Statistique '+(i+1),s);
+ });
+ else if(match?.stats&&typeof match.stats==='object')Object.entries(match.stats).forEach(([k,v])=>addStat(labelize(k),v));
+ if(statRows.length)sections.push('<section class="detail-section"><h3>Statistiques</h3><div class="detail-grid">'+statRows.join('')+'</div></section>');
+ else if(Array.isArray(match?.stats))sections.push('<section class="detail-section"><h3>Statistiques</h3><p class="detail-empty">SportScore ne fournit pas de statistiques détaillées pour cette rencontre.</p></section>');
+ const lineups=match?.lineups;
+ if(lineups&&typeof lineups==='object'){
+  const groups=[];
+  for(const [side,label] of [['home','Domicile'],['away','Extérieur']]){
+   const team=lineups[side]??lineups[side+'_lineup'];
+   const players=Array.isArray(team)?team:Array.isArray(team?.players)?team.players:[];
+   if(players.length){
+    const names=players.map(p=>{const name=text(first(p.name,p.player_name,p.player?.name,p.player));const number=first(p.number,p.shirt_number,p.jersey_number);return (number!==undefined?'#'+number+' ':'')+(name||'Joueur');});
+    groups.push('<div class="detail-item"><b>Composition · '+label+'</b><span>'+names.map(esc).join(' · ')+'</span></div>');
+   }
+  }
+  if(groups.length)sections.push('<section class="detail-section"><h3>Compositions</h3><div class="detail-grid">'+groups.join('')+'</div></section>');
+ }
+ const skip=new Set(['id','match_id','slug','url','sport','home','away','home_logo','away_logo','home_score','away_score','home_shootout_score','away_shootout_score','status','status_text','competition','competition_logo','country_logo','incidents','stats','lineups','tracker','updated','updated_at','time','live_minute','coverage_mlive']);
+ const scalar=Object.entries(match&&typeof match==='object'?match:{}).filter(([k,v])=>!skip.has(k.toLowerCase())&&v!==null&&v!==undefined&&v!==''&&typeof v!=='object');
+ if(match?.coverage_mlive===false)sections.push('<section class="detail-section"><h3>Couverture des événements</h3><p class="detail-empty">Couverture détaillée limitée selon SportScore pour cette rencontre.</p></section>');
+ if(scalar.length)sections.push('<section class="detail-section"><h3>Informations complémentaires</h3><div class="detail-grid">'+scalar.map(([k,v])=>'<div class="detail-item"><b>'+esc(labelize(k))+'</b><span>'+esc(valueText(v))+'</span></div>').join('')+'</div></section>');
+ return sections;
+}
 async function openDetails(m){currentMatch=m;const sport=text(m.sport||m.sport_name||'football').toLowerCase();const id=matchId(m);const slug=null;$('detailSport').textContent=sport==='basketball'?'BASKETBALL':'FOOTBALL';$('detailCompetition').textContent=text(m.competition||m.league||m.tournament||'Compétition non communiquée');$('detailHome').textContent=teamName(m,'home');$('detailAway').textContent=teamName(m,'away');$('detailScore').textContent=first(scoreValue(m,'home'),'—')+' — '+first(scoreValue(m,'away'),'—');$('detailStatus').textContent=text(m.status_label||m.status_detail||m.status||'EN DIRECT');for(const [side,node] of [['home','detailHomeLogo'],['away','detailAwayLogo']]){const src=logo(m,side),img=$(node);img.hidden=!src;if(src)img.src=src;else img.removeAttribute('src');}$('detailUpdated').textContent='Interrogation de la fiche individuelle SportScore…';$('detailContent').innerHTML='<section class="detail-section"><p class="detail-empty">Récupération des détails officiels…</p></section>';if(!$('matchDialog').open)$('matchDialog').showModal();try{if(!id)throw Error('SportScore ne fournit pas d’identifiant exploitable pour cette rencontre.');const q=new URLSearchParams({sport,id,src:'expert-coupon'});const res=await fetch('https://sportscore.com/api/widget/match/?'+q.toString(),{headers:{accept:'application/json'},cache:'no-store'});if(!res.ok)throw Error('SportScore répond HTTP '+res.status);const data=await res.json();const blocks=detailBlocks(data);$('detailUpdated').textContent='Détails reçus de SportScore · '+fmt(new Date().toISOString());$('detailContent').innerHTML=blocks.length?blocks.join(''):'<section class="detail-section"><p class="detail-empty">La fiche répond, mais ne contient pas de statistiques ou événements détaillés pour cette rencontre pour le moment.</p></section>';}catch(e){$('detailUpdated').textContent='Détails momentanément indisponibles';$('detailContent').innerHTML='<section class="detail-section"><p class="detail-empty">'+esc(e.message||'Impossible de récupérer les détails SportScore.')+'</p><p class="detail-empty">Les scores en direct restent affichés. Réessaie dans un instant.</p></section>';}}
 $('closeDialog').addEventListener('click',()=>$('matchDialog').close());$('matchDialog').addEventListener('click',e=>{if(e.target===$('matchDialog'))$('matchDialog').close();});
 async function fetchSport(sport){const url='https://sportscore.com/api/widget/matches/?sport='+encodeURIComponent(sport)+'&limit=50&src=expert-coupon';const r=await fetch(url,{headers:{accept:'application/json'},cache:'no-store'});if(!r.ok)throw Error(sport+' : HTTP '+r.status);return rowsFrom(await r.json()).map(m=>({...m,sport:m.sport||sport})).filter(isLive);}
