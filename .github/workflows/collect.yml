@@ -10,6 +10,7 @@ on:
       - "scripts/collect-external-sports-data.mjs"
       - "scripts/collect-balldontlie.mjs"
       - "scripts/collect-sportapi.mjs"
+      - "scripts/collect-espn-event-statistics.mjs"
       - "scripts/monitor-api-quotas.mjs"
       - "config/api-keys.json"
       - "scripts/update-source-registry.mjs"
@@ -154,6 +155,8 @@ jobs:
             data/openligadb-status.json \
             data/thesportsdb-status.json \
             data/espn-status.json \
+            data/espn-event-statistics.json \
+            data/espn-event-statistics-summary.json \
             data/tavily-discovery-status.json \
             data/secondary-fixture-evidence.json \
             data/secondary-sources-status.json \
