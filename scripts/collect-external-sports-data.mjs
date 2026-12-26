@@ -14,7 +14,7 @@ const out = {
   generated_at: now,
   policy: "Historical and reference data only. Never treat as confirmed current fixture data. Every record retains source, licence and retrieval timestamp.",
   sources: { ...(previous.sources || {}) },
-  team_results: (previous.team_results || []).filter(row => !["football", "basketball"].includes(row.sport)),
+  team_results: (previous.team_results || []).filter(row => !["football", "basketball"].includes(row.sport) || row.source === "OpenFootball World"),
   cricket_match_summaries: previous.cricket_match_summaries || [],
   nfl_player_stats: previous.nfl_player_stats || [],
   nfl_reference: previous.nfl_reference || { status: "paused; previous archive retained" },
@@ -94,6 +94,7 @@ if (algeriaWorldStatus.last_attempt_date !== now.slice(0, 10)) {
     const unique = [...new Map(rows.map(row =>
       [row.date + "|" + norm(row.home) + "|" + norm(row.away), row])).values()];
     if (unique.length < 100) throw new Error("OpenFootball World Algeria dataset failed minimum coverage validation: " + unique.length + " rows");
+    out.team_results = out.team_results.filter(row => row.source !== "OpenFootball World");
     out.team_results.push(...unique);
     out.sources["openfootball-world-algeria"] = {
       status: "collected", rows: unique.length, url: algeriaWorldUrl,
@@ -116,11 +117,7 @@ if (algeriaWorldStatus.last_attempt_date !== now.slice(0, 10)) {
   }
   await fs.writeFile(algeriaWorldStatusPath, JSON.stringify(algeriaWorldStatus, null, 2) + "\n");
 } else if (algeriaWorldStatus.state === "completed") {
-  // Reuse the already committed historical snapshot without another network request.
-  try {
-    const existingRows = JSON.parse(await fs.readFile("data/external-sports-knowledge.json", "utf8")).team_results || [];
-    out.team_results.push(...existingRows.filter(row => row.source === "OpenFootball World"));
-  } catch {}
+  // Historical rows were retained from the previous committed knowledge file above.
 }
 
 // EloCross: international national-team results and Elo ratings. Only ingest the openly licensed CSV results.
