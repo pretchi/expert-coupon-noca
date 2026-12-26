@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "audited_at": "2026-12-26T04:31:12.354Z",
+  "audited_at": "2026-12-26T04:34:31.102Z",
   "purpose": "One-sample internal validation only; no odds, no prediction inputs, no public publication.",
   "provider": "ESPN public event summary",
   "status": "sample_received_with_statistics",
@@ -8,14 +8,14 @@
   "sample": {
     "sport": "basketball",
     "slug": "mens-college-basketball",
-    "event_id": "401921135",
-    "match_id": "espn-basketball-401921138",
-    "upcoming_match": "Texas Tech Red Raiders - Mississippi Valley State Delta Devils",
-    "historical_team": "Texas Tech Red Raiders",
-    "historical_opponent": "Omaha Mavericks",
+    "event_id": "401922242",
+    "match_id": "espn-basketball-401917946",
+    "upcoming_match": "Central Arkansas Bears - Stetson Hatters",
+    "historical_team": "Stetson Hatters",
+    "historical_opponent": "Trinity College of Jacksonville Eagles",
     "historical_competition": "NCAA Men's Basketball",
-    "historical_date": "2026-12-09T00:30:00.000Z",
-    "source_url": "https://site.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/summary?event=401921135"
+    "historical_date": "2026-12-03T00:00:00.000Z",
+    "source_url": "https://site.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/summary?event=401922242"
   },
   "available_team_statistics": [
     "assists",
@@ -72,7 +72,31 @@
   "notes": [],
   "player_group_shapes": [
     {
-      "team": "Omaha Mavericks",
+      "team": "Trinity College of Jacksonville Eagles",
+      "keys": [
+        "displayOrder",
+        "statistics",
+        "team"
+      ],
+      "statistics_count": 1,
+      "category_shapes": [
+        {
+          "name": null,
+          "keys": [
+            "athletes",
+            "descriptions",
+            "keys",
+            "labels",
+            "names",
+            "totals"
+          ],
+          "athletes_count": 19,
+          "statistics_count": 0
+        }
+      ]
+    },
+    {
+      "team": "Stetson Hatters",
       "keys": [
         "displayOrder",
         "statistics",
@@ -94,37 +118,13 @@
           "statistics_count": 0
         }
       ]
-    },
-    {
-      "team": "Texas Tech Red Raiders",
-      "keys": [
-        "displayOrder",
-        "statistics",
-        "team"
-      ],
-      "statistics_count": 1,
-      "category_shapes": [
-        {
-          "name": null,
-          "keys": [
-            "athletes",
-            "descriptions",
-            "keys",
-            "labels",
-            "names",
-            "totals"
-          ],
-          "athletes_count": 14,
-          "statistics_count": 0
-        }
-      ]
     }
   ],
   "leader_group_count": 2,
   "leader_player_count": 6,
   "leader_group_shapes": [
     {
-      "team": "Texas Tech Red Raiders",
+      "team": "Stetson Hatters",
       "categories": [
         {
           "name": "Points",
@@ -141,7 +141,7 @@
       ]
     },
     {
-      "team": "Omaha Mavericks",
+      "team": "Trinity College of Jacksonville Eagles",
       "categories": [
         {
           "name": "Points",
