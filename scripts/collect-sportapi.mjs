@@ -44,7 +44,7 @@ if (status.auto_reactivate_at && Date.parse(status.auto_reactivate_at) <= now.ge
   delete status.block_reason;
   await write(statusPath, status);
 }
-if (status.last_attempt_date === today && status.state !== "quota_reset_ready") {
+if (status.last_attempt_date === today && status.state !== "quota_reset_ready" && status.team_logo_collection_completed) {
   console.log("SportAPI.ai skipped: daily request budget already used.");
   process.exit(0);
 }
@@ -340,7 +340,7 @@ status = { ...status, state: "completed", football_fixtures_received: footballRo
   existing_fixtures_enriched: enriched, requests_made: status.requests_made,
   daily_request_budget_max: 94, logo_requests_made: logoRequests,
   team_logos_downloaded: logosDownloaded, team_logos_cached: Object.keys(logoCache.teams).length,
-  logo_errors: logoErrors, monthly_free_tier_limit: 7000,
+  logo_errors: logoErrors, team_logo_collection_completed: true, monthly_free_tier_limit: 7000,
   free_tier: true, no_odds_requested: true, completed_at: new Date().toISOString(), errors };
 await write(statusPath, status);
 console.log("SportAPI.ai:", JSON.stringify(data.sportapi_summary));
