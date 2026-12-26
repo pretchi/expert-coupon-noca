@@ -134,7 +134,7 @@ async function load(){
   const md=await mr.json(),sd=await sr.json(),bd=br.ok?await br.json():{},agentBoard=ar.ok?await ar.json():{},matches=Array.isArray(md)?md:(md.matches||[]);
   const byId=new Map(matches.map(m=>[String(m.id),m])),predictions=Array.isArray(sd.predictions)?sd.predictions:[],basketballPredictions=Array.isArray(bd.predictions)?bd.predictions:[];
   const hasPublishedPrediction=p=>{
-   if(!p||p.status!=='available')return false;
+   if(!p||(p.status!=='available'&&p.diagnostic_status!=='calculated'))return false;
    const markets=p.markets&&Object.values(p.markets).some(v=>Array.isArray(v)?v.length>0:!!v&&typeof v==='object'&&Object.keys(v).length>0);
    const probabilities=p.probabilities&&Object.values(p.probabilities).some(v=>v!==null&&v!==''&&Number.isFinite(Number(v)));
    const projection=p.projection&&Object.values(p.projection).some(v=>v!==null&&v!==undefined&&String(v).trim()!=='');
