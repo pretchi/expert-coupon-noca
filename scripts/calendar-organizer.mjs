@@ -15,6 +15,24 @@ function normalizeTeam(value) {
     .toLowerCase().replace(/\b(fc|cf|sc|afc|club)\b/g, " ").replace(/[^a-z0-9]+/g, " ").trim();
 }
 
+let teamBadgeCatalog = [];
+try {
+  const catalog = JSON.parse(await fs.readFile("data/team-badges.json", "utf8"));
+  teamBadgeCatalog = Array.isArray(catalog.teams) ? catalog.teams : [];
+} catch {}
+
+function exactCatalogBadge(item, side) {
+  const teamName = normalizeTeam(item[side]);
+  if (!teamName) return null;
+  const sport = String(item.sport || "").toLowerCase();
+  const matches = teamBadgeCatalog.filter(team =>
+    String(team.sport || "").toLowerCase() === sport &&
+    normalizeTeam(team.name) === teamName &&
+    typeof team.url === "string" && team.url.startsWith("https://")
+  );
+  return matches.length === 1 ? matches[0].url : null;
+}
+
 function isDirectSportApiLogo(value) {
   try {
     const url = new URL(String(value || ""));
@@ -35,7 +53,7 @@ function resolvedTeamLogo(item, side) {
     item["espn_" + side + "_logo"]
   ].filter(value => typeof value === "string" && value.trim());
   return candidates.find(value => !isDirectSportApiLogo(value)) ||
-    candidates.find(Boolean) || null;
+    candidates.find(Boolean) || exactCatalogBadge(item, side) || null;
 }
 
 // Fusionne les mêmes rencontres issues de plusieurs fournisseurs.
