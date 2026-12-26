@@ -11,7 +11,7 @@
 const $=id=>document.getElementById(id),esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const text=v=>typeof v==='string'||typeof v==='number'?String(v):v&&typeof v==='object'?String(v.name??v.label??v.short_name??v.code??''):'';
 const first=(...v)=>v.find(x=>x!==undefined&&x!==null&&x!=='');
-function teamName(m,side){const t=m[side+'_team']||m[side]||{};return text(first(t.name,t.display_name,t.full_name,t.short_name,m[side+'_name'],m[side+'_team_name']));}
+function teamName(m,side){const raw=m[side+'_team']??m[side];if(typeof raw==='string'||typeof raw==='number')return text(raw);const t=raw&&typeof raw==='object'?raw:{};return text(first(t.name,t.display_name,t.full_name,t.short_name,m[side+'_name'],m[side+'_team_name']));}
 function scoreValue(m,side){const s=m[side+'_score']??m.score?.[side]??m.scores?.[side];if(s&&typeof s==='object')return first(s.current,s.total,s.score,s.value);return s;}
 function statusText(m){const s=m.status??m.match_status??m.state??m.status_text??m.status_detail;return text(s).toLowerCase().replace(/[ -]+/g,'_');}
 function isLive(m){const s=statusText(m);return m.is_live===true||m.live===true||m.in_progress===true||/^(live|in_progress|inprogress|1h|2h|3h|4h|ht|break|1st_half|first_half|2nd_half|second_half|half_time|halftime|extra_time|overtime|penalties|q[1-4]|quarter_[1-4]|period_[1-4]|1st_quarter|2nd_quarter|3rd_quarter|4th_quarter)$/.test(s)||/^(in_play|playing)$/.test(s);}
