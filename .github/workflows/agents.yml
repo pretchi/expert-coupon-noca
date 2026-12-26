@@ -10,6 +10,7 @@ on:
       - "scripts/agent-order-status.mjs"
       - "scripts/build-learning-memory.mjs"
       - "scripts/build-ollama-agent-memory.mjs"
+      - "scripts/build-match-statistics.mjs"
       - "tests/**"
   workflow_run:
     workflows: ["Collect sports fixtures"]
@@ -93,13 +94,13 @@ jobs:
         run: node scripts/run-agent-step.mjs "calendar-priority" "Build priority queue from earliest kickoffs" "scripts/coordinate-agents.mjs"
       - name: Collect recent team results for priority fixtures
         run: node scripts/run-agent-step.mjs "recent-form-analysis" "Collect recent team results for priority fixtures" "scripts/analyze-priority-matches.mjs"
-      - name: Build compact verified statistics for upcoming matches
-        run: node scripts/run-agent-step.mjs "match-statistics" "Aggregate recent verified ESPN team statistics for upcoming fixtures" "scripts/build-match-statistics.mjs"
       - name: Audit one recent ESPN event for detailed team and player statistics
         continue-on-error: true
         run: node scripts/run-agent-step.mjs "espn-event-statistics-audit" "Audit one recent ESPN event for detailed team and player statistics" "scripts/audit-espn-event-statistics.mjs"
       - name: Collect detailed ESPN event statistics for priority fixtures
         run: node scripts/run-agent-step.mjs "espn-event-statistics-collection" "Collect verified team and player statistics from recent ESPN event summaries" "scripts/collect-espn-event-statistics.mjs"
+      - name: Build compact verified statistics for upcoming matches
+        run: node scripts/run-agent-step.mjs "match-statistics" "Aggregate recent verified ESPN team statistics for upcoming fixtures" "scripts/build-match-statistics.mjs"
       - name: Run quota-limited OpenAI secondary review
         continue-on-error: true
         env:
