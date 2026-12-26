@@ -234,11 +234,11 @@ for (const fixture of candidates) {
       total_goals_bands: Object.entries(totalBands).map(([range, probability]) => ({ range, probability_percent: round(probability) })),
       winning_margin: Object.entries(marginBands).map(([margin, probability]) => ({ margin, probability_percent: round(probability) })),
       draw_no_bet: {
-        home_percent: homeWin+draw > 0 ? round(homeWin/(homeWin+awayWin)) : null,
+        home_percent: homeWin+awayWin > 0 ? round(homeWin/(homeWin+awayWin)) : null,
         away_percent: homeWin+awayWin > 0 ? round(awayWin/(homeWin+awayWin)) : null
       },
       result_and_btts: [
-        { selection: "1+BTTS", probability_percent: round(outcomes.find(x=>x.selection==="1").probability * (btts ? 1 : 0)) },
+        { selection: "1+BTTS", probability_percent: round(scores.filter(x=>{const [h,a]=x.score.split("-").map(Number);return h>a&&h>0&&a>0;}).reduce((sum,x)=>sum+x.probability,0)) },
         { selection: "X+BTTS", probability_percent: round(scores.filter(x=>x.score.split("-").every(v=>Number(v)>0) && x.score.split("-")[0]===x.score.split("-")[1]).reduce((sum,x)=>sum+x.probability,0)) },
         { selection: "2+BTTS", probability_percent: round(scores.filter(x=>{const [h,a]=x.score.split("-").map(Number);return a>h&&h>0;}).reduce((sum,x)=>sum+x.probability,0)) }
       ]
