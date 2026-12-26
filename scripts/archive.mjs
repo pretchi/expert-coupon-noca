@@ -79,11 +79,13 @@ for (const year of [...years].sort((a, b) => b - a)) {
 }
 const archiveTotal = refreshed.reduce((sum, item) => sum + item.count, 0);
 // Keep the archive heartbeat current even on runs with no new completed fixtures.
-await fs.writeFile(indexPath, JSON.stringify({
-  generated_at: now.toISOString(),
-  total_archived: archiveTotal,
-  years: refreshed
-}, null, 2) + "\n");
+if (archivedCount > 0 || !index.generated_at) {
+  await fs.writeFile(indexPath, JSON.stringify({
+    generated_at: now.toISOString(),
+    total_archived: archiveTotal,
+    years: refreshed
+  }, null, 2) + "\n");
+}
 
 if (archivedCount > 0) {
   payload.matches = keep.sort((a, b) => Date.parse(a.date) - Date.parse(b.date));
