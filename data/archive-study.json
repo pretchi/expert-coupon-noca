@@ -1,17 +1,17 @@
 {
   "schema_version": 1,
   "agent_id": "archive-research-agent",
-  "generated_at": "2026-12-26T06:23:40.048Z",
+  "generated_at": "2026-12-26T06:31:27.677Z",
   "execution_mode": "deterministic_archive_coverage_and_prediction_audit_not_autonomous_llm",
   "archive_consistency": {
-    "index_generated_at": "2026-12-26T06:21:25.688Z",
-    "research_generated_at": "2026-12-26T06:23:38.650Z",
-    "total_in_index": 3986,
+    "index_generated_at": "2026-12-26T06:28:47.170Z",
+    "research_generated_at": "2026-12-26T06:31:26.133Z",
+    "total_in_index": 3987,
     "total_years": 3,
     "years": [
       {
         "year": 2026,
-        "count": 2968
+        "count": 2969
       },
       {
         "year": 2025,
@@ -24,11 +24,11 @@
     ]
   },
   "coverage": {
-    "records_read": 3986,
-    "explicitly_finished": 3286,
+    "records_read": 3987,
+    "explicitly_finished": 3287,
     "verified_finished": 3222,
     "confirmed_score_records": 3222,
-    "finished_without_confirmed_score": 64,
+    "finished_without_confirmed_score": 65,
     "teams_profiled": 411,
     "competitions_indexed": 37,
     "head_to_head_pairs": 2260,
@@ -56,18 +56,18 @@
       },
       {
         "sport": "football",
-        "archived_records": 3975,
-        "explicitly_finished": 3281,
+        "archived_records": 3976,
+        "explicitly_finished": 3282,
         "verified_finished": 3222,
         "rejected_unconfirmed": 694,
         "rejected_without_source": 0,
-        "rejected_without_score": 59,
-        "verified_coverage_percent": 81.1
+        "rejected_without_score": 60,
+        "verified_coverage_percent": 81
       }
     ]
   },
   "external_reference_catalogue": {
-    "generated_at": "2026-12-26T06:23:39.000Z",
+    "generated_at": "2026-12-26T06:31:26.453Z",
     "policy": "Références historiques externes séparées de l'archive canonique. Elles ne deviennent pas des résultats de club ni des scores finaux vérifiés sans contrôle d'identité, de date et de source.",
     "team_result_records": 24995,
     "verified_team_result_records": 24995,
@@ -172,7 +172,7 @@
         "url": "https://elocross.com/soccer/matches.csv",
         "license": "CC0-1.0",
         "scope": "national teams only",
-        "retrieved_at": "2026-12-26T06:23:39.000Z"
+        "retrieved_at": "2026-12-26T06:31:26.453Z"
       },
       "elocross-rugby": {
         "status": "collected",
@@ -188,7 +188,7 @@
         "url": "https://elocross.com/basketball/matches.csv",
         "license": "CC-BY-SA-4.0",
         "scope": "national teams only",
-        "retrieved_at": "2026-12-26T06:23:39.000Z"
+        "retrieved_at": "2026-12-26T06:31:26.453Z"
       },
       "elocross-volleyball": {
         "status": "collected",
@@ -251,12 +251,12 @@
     "dominant_source_share_percent": 100
   },
   "prediction_evaluation": {
-    "pending_predictions": 108,
+    "pending_predictions": 123,
     "settled_predictions": 0,
     "accuracy_percent": null,
     "mean_brier_score_1x2": null,
     "mean_log_loss": null,
-    "last_reconciliation_at": "2026-12-26T04:41:05.541Z",
+    "last_reconciliation_at": "2026-12-26T06:23:51.595Z",
     "note": "Aucune prédiction réglée à ce cycle; aucune performance ne peut être revendiquée."
   },
   "findings": [

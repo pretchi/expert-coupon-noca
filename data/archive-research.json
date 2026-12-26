@@ -1,17 +1,17 @@
 {
   "schema_version": 1,
   "agent_id": "archive-research-agent",
-  "generated_at": "2026-12-26T06:23:38.650Z",
+  "generated_at": "2026-12-26T06:31:26.133Z",
   "execution_mode": "deterministic_archive_research_not_autonomous_llm",
   "policy": "Seules les rencontres explicitement terminées, avec score final et source horodatée, alimentent les historiques. Les statuts incertains sont exclus. Aucune statistique absente n'est estimée.",
   "archive": {
-    "generated_at": "2026-12-26T06:21:25.688Z",
-    "total_archived": 3986,
+    "generated_at": "2026-12-26T06:28:47.170Z",
+    "total_archived": 3987,
     "years": [
       {
         "year": 2026,
         "file": "data/archive/matches-2026.json",
-        "count": 2968
+        "count": 2969
       },
       {
         "year": 2025,
@@ -26,12 +26,12 @@
     ]
   },
   "coverage": {
-    "archive_records_read": 3986,
-    "explicitly_finished": 3286,
+    "archive_records_read": 3987,
+    "explicitly_finished": 3287,
     "verified_finished": 3222,
     "rejected_unconfirmed": 700,
     "rejected_without_source": 0,
-    "rejected_without_score": 64,
+    "rejected_without_score": 65,
     "rejected_invalid_date": 0,
     "matches_with_half_time": 3189,
     "matches_with_goal_events": 3076,
@@ -60,12 +60,12 @@
       "rejected_invalid_date": 0
     },
     "football": {
-      "archived_records": 3975,
-      "explicitly_finished": 3281,
+      "archived_records": 3976,
+      "explicitly_finished": 3282,
       "verified_finished": 3222,
       "rejected_unconfirmed": 694,
       "rejected_without_source": 0,
-      "rejected_without_score": 59,
+      "rejected_without_score": 60,
       "rejected_invalid_date": 0
     }
   },
@@ -255097,10 +255097,7 @@
       "home_score": null,
       "away_score": null,
       "source_urls": [
-        "https://www.espn.com/basketball/scoreboard/_/league/nba",
-        "https://sporting-events.org/data/nba/",
-        "https://sportapi.ai/",
-        "https://sporting-events.org/event/denver-nuggets-at-golden-state-warriors/"
+        "https://www.espn.com/basketball/scoreboard/_/league/nba"
       ],
       "verified_result": false
     },
@@ -255118,10 +255115,7 @@
       "home_score": null,
       "away_score": null,
       "source_urls": [
-        "https://www.espn.com/basketball/scoreboard/_/league/nba",
-        "https://sporting-events.org/data/nba/",
-        "https://sportapi.ai/",
-        "https://sporting-events.org/event/oklahoma-city-thunder-at-minnesota-timberwolves/"
+        "https://www.espn.com/basketball/scoreboard/_/league/nba"
       ],
       "verified_result": false
     },
@@ -255139,9 +255133,7 @@
       "home_score": null,
       "away_score": null,
       "source_urls": [
-        "https://www.espn.com/basketball/scoreboard/_/league/nba",
-        "https://sporting-events.org/data/nba/",
-        "https://sporting-events.org/event/philadelphia-76ers-at-los-angeles-lakers/"
+        "https://www.espn.com/basketball/scoreboard/_/league/nba"
       ],
       "verified_result": false
     },
@@ -265630,6 +265622,24 @@
         "https://www.espn.com/soccer/scoreboard/_/league/uefa.nations"
       ],
       "verified_result": true
+    },
+    {
+      "match_id": "espn-401861189",
+      "year": 2026,
+      "file": "data/archive/matches-2026.json",
+      "sport": "football",
+      "competition": "UEFA Nations League",
+      "date": "2026-11-17T19:45:00.000Z",
+      "home": "Wales",
+      "away": "Portugal",
+      "status": "finished",
+      "archive_status": "finished",
+      "home_score": null,
+      "away_score": null,
+      "source_urls": [
+        "https://www.espn.com/soccer/scoreboard/_/league/uefa.nations"
+      ],
+      "verified_result": false
     },
     {
       "match_id": "openligadb-85297",
