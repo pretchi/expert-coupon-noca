@@ -658,7 +658,7 @@ dialog#modal .dossier-foot{margin-top:auto}
 (()=>{'use strict';
 const API='./data/calendar.json';let all=[],sport='all',status='all',selectedDay='all',searchQuery='',homeWindowSignature='';
 let teamBadgesPromise=null,sportApiTeamLogosPromise=null;
-function normalizeBadgeTeam(value){return String(value||'').normalize('NFKD').replace(/[\\u0300-\\u036f]/g,'').toLowerCase().replace(/\\b(fc|afc|cf|sc|ac|club)\\b/g,' ').replace(/[^a-z0-9]+/g,' ').replace(/\\s+/g,' ').trim();}
+function normalizeBadgeTeam(value){return String(value||'').normalize('NFKD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/\b(fc|afc|cf|sc|ac|club)\b/g,' ').replace(/[^a-z0-9]+/g,' ').replace(/\s+/g,' ').trim();}
 async function applyTeamBadges(rows){
  try{
   if(!teamBadgesPromise)teamBadgesPromise=fetch('./data/team-badges.json',{headers:{accept:'application/json'},cache:'no-cache'}).then(response=>{if(!response.ok)throw Error('Blasons indisponibles');return response.json();}).catch(()=>null);
