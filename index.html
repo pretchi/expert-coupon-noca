@@ -818,8 +818,19 @@ function predictionMarkup(m){
  const formRow=(team,name)=>'<div class="prediction-form-row"><strong>'+esc(name)+'</strong><span class="prediction-form-code">'+esc(team?.last5||'—')+'</span><small>'+esc(team?.points_last5??'—')+' pts / 15 · '+val(team?.goals_for_last5)+' buts marqués / match · '+val(team?.goals_against_last5)+' encaissés</small></div>';
  return '<section class="prediction-panel"><div class="prediction-headline"><h5>PRONOSTIC STATISTIQUE APPROFONDI</h5><span class="prediction-confidence">'+esc(p.confidence||'limitée').toUpperCase()+'</span></div><div class="prediction-lead"><span>Tendance statistique principale</span><strong>'+esc(({home_win:'Victoire à domicile',draw:'Match nul',away_win:'Victoire à l’extérieur'})[lean.outcome]||'Équilibre')+'</strong><small>'+pct(lean.probability)+' · écart avec la deuxième issue : '+pct(lean.margin_vs_second)+'</small></div><div class="prediction-grid prediction-grid-main"><div><small>'+esc(m.home)+' · buts attendus</small><b>'+val(g.home)+'</b></div><div><small>'+esc(m.away)+' · buts attendus</small><b>'+val(g.away)+'</b></div><div><small>Total attendu</small><b>'+val(g.total)+'</b></div><div><small>Score le plus probable</small><b class="prediction-score">'+esc(p.most_likely_score||'—')+'</b></div></div><div class="prediction-subtitle">Probabilités 1N2</div>'+bar('Victoire '+esc(m.home),v.home_win)+bar('Match nul',v.draw)+bar('Victoire '+esc(m.away),v.away_win)+'<div class="prediction-subtitle">Buts et marchés de total</div><div class="prediction-grid"><div><small>Plus de 1,5 but</small><b>'+pct(v.over_1_5)+'</b></div><div><small>Plus de 2,5 buts</small><b>'+pct(v.over_2_5)+'</b></div><div><small>Plus de 3,5 buts</small><b>'+pct(v.over_3_5)+'</b></div><div><small>Moins de 2,5 buts</small><b>'+pct(v.under_2_5)+'</b></div><div><small>Les deux marquent</small><b>'+pct(v.both_teams_score)+'</b></div><div><small>Au moins une équipe muette</small><b>'+pct(100-Number(v.both_teams_score))+'</b></div></div><div class="prediction-subtitle">Options complémentaires</div><div class="prediction-grid"><div><small>'+esc(m.home)+' marque</small><b>'+pct(v.home_to_score)+'</b></div><div><small>'+esc(m.away)+' marque</small><b>'+pct(v.away_to_score)+'</b></div><div><small>Double chance 1X</small><b>'+pct(v.home_or_draw)+'</b></div><div><small>Double chance X2</small><b>'+pct(v.draw_or_away)+'</b></div><div><small>Clean sheet '+esc(m.home)+'</small><b>'+pct(v.home_clean_sheet)+'</b></div><div><small>Clean sheet '+esc(m.away)+'</small><b>'+pct(v.away_clean_sheet)+'</b></div></div><div class="prediction-subtitle">Scores exacts les plus probables</div><div class="prediction-score-list">'+(top||'<span>Non disponible</span>')+'</div><div class="prediction-subtitle">Forme récente comparée · 5 derniers matchs</div><div class="prediction-form-grid">'+formRow(form.home,m.home)+formRow(form.away,m.away)+'</div>'+footballEvidenceMarkup(m)+'<p class="prediction-note">Échantillon : '+esc(sample.home??0)+' résultats pour '+esc(m.home)+' dont '+esc(sample.home_at_home??0)+' à domicile · '+esc(sample.away??0)+' pour '+esc(m.away)+' dont '+esc(sample.away_away??0)+' à l’extérieur. Modèle '+esc(p.model||'statistique')+'. '+esc(p.note||'Estimation indicative, non garantie.')+'</p><p class="prediction-warning">Aucun pronostic n’est une garantie. Tirs cadrés, corners, absences et compositions ne sont pas intégrés faute de données confirmées.</p></section>';
 }
+function findFootballSimulation(m){
+ const direct=simulationByMatch.get(String(m?.id));
+ if(direct)return direct;
+ const key=value=>String(value||'').normalize('NFD').replace(/[\\u0300-\\u036f]/g,'').toLocaleLowerCase('fr').replace(/[^a-z0-9]/g,'');
+ const home=key(m?.home),away=key(m?.away);
+ if(!home||!away)return null;
+ for(const item of simulationByMatch.values()){
+  if(key(item.home)===home&&key(item.away)===away)return item;
+ }
+ return null;
+}
 function simulationMarkup(m){
- const s=simulationByMatch.get(String(m.id));
+ const s=findFootballSimulation(m);
  if(!s||m.sport!=='football')return '';
  const outcomes=s.markets?.result_1x2||[];
  const names={1:'Victoire domicile',X:'Match nul',2:'Victoire extérieur'};
@@ -856,7 +867,7 @@ function matchPredictionPreview(m){
    return '<div class="match-prediction-preview"><div><small>BASKET · '+label.toUpperCase()+'</small><strong>'+n(p.home_points)+' – '+n(p.away_points)+'</strong></div><div><small>TOTAL PROJETÉ</small><strong>'+n(p.total_points)+'</strong></div><div><small>ÉCART</small><strong>'+n(p.home_margin)+'</strong></div><div><small>ÉCHANTILLON</small><strong>'+esc(basketball.sample?.home??0)+' / '+esc(basketball.sample?.away??0)+'</strong></div></div>';
   }
   if(m?.sport==='football'){
-   const sim=simulationByMatch.get(String(m.id));
+   const sim=findFootballSimulation(m);
    if(sim){
     const outcomes=(sim.markets?.result_1x2||[]).filter(x=>['1','X','2'].includes(String(x.selection))&&x.probability_percent!==null&&x.probability_percent!==undefined&&x.probability_percent!==''&&Number.isFinite(Number(x.probability_percent))).sort((a,b)=>Number(b.probability_percent)-Number(a.probability_percent));
     const best=outcomes[0],expected=sim.expected_goals||{},totals=sim.markets?.total_goals_over||[],over25=totals.find(x=>Number(x.line)===2.5),btts=sim.markets?.both_teams_to_score||{};
