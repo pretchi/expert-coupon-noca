@@ -1,4 +1,5 @@
 import fs from "node:fs/promises";
+import { readKnowledgeDatabase, writeKnowledgeDatabase } from "./knowledge-store.mjs";
 
 const matchesPath = "data/matches.json";
 const databasePath = "data/match-knowledge.json";
@@ -14,7 +15,7 @@ try { archiveResearch = JSON.parse(await fs.readFile("data/archive-research.json
 let archiveIntelligence = { external_team_profiles: {}, external_cricket_matches: [], external_player_statistics: {}, external_reference_catalogue: {} };
 try { archiveIntelligence = JSON.parse(await fs.readFile("data/archive-intelligence.json", "utf8")); } catch {}
 let database = { version: 1, created_at: new Date().toISOString(), updated_at: null, fixtures: {}, teams: {}, results: {}, sources: {}, external_sports: {} };
-try { database = { ...database, ...JSON.parse(await fs.readFile(databasePath, "utf8")) }; } catch {}
+try { database = { ...database, ...await readKnowledgeDatabase() }; } catch {}
 const now = new Date().toISOString();
 const normalize = value => String(value || "").normalize("NFKD").toLowerCase()
   .replace(/[\u0300-\u036f]/g, "").replace(/[^a-z0-9]+/g, " ").trim();
@@ -430,5 +431,5 @@ database.stats = {
     fixture.sport === "football" && fixture.prediction?.status === "available"
   ).length
 };
-await fs.writeFile(databasePath, JSON.stringify(database, null, 2) + "\n");
+await writeKnowledgeDatabase(database);
 console.log("Sports knowledge base updated:", JSON.stringify(database.stats));

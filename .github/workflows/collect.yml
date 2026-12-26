@@ -14,6 +14,7 @@ on:
       - "scripts/collect-espn-event-statistics.mjs"
       - "scripts/compact-generated-data.mjs"
       - "scripts/build-knowledge-base.mjs"
+      - "scripts/knowledge-store.mjs"
       - "scripts/enrich-match-historical-results.mjs"
       - "scripts/monitor-api-quotas.mjs"
       - "config/api-keys.json"
@@ -73,6 +74,7 @@ jobs:
           node --check scripts/collect-sportapi-team-statistics.mjs
           node --check scripts/collect-espn-event-statistics.mjs
           node --check scripts/enrich-match-historical-results.mjs
+          node --check scripts/knowledge-store.mjs
       # Run independent quota-limited providers first; the main collector
       # merges their matches.json records instead of overwriting them.
       - name: Check and collect optional Football-Data.org Free fixtures

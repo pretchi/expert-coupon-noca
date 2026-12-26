@@ -1,4 +1,5 @@
 import fs from "node:fs/promises";
+import { readKnowledgeDatabase } from "./knowledge-store.mjs";
 
 // Independent football simulator. Deliberately reads only verified sports results;
 // bookmaker odds, bookmaker predictions and other agents' conclusions are not inputs.
@@ -8,7 +9,7 @@ const readJson = async (path, fallback) => {
 };
 const [matchesData, knowledge, archiveResearch] = await Promise.all([
   readJson("data/matches.json", { matches: [] }),
-  readJson("data/match-knowledge.json", { fixtures: {}, results: {}, teams: {} }),
+  readKnowledgeDatabase(),
   readJson("data/archive-research.json", { generated_at: null, coverage: {}, teams: {}, head_to_head: {} })
 ]);
 const archiveResearchAge = Date.now() - Date.parse(archiveResearch.generated_at || "");
