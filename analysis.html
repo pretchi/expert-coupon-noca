@@ -142,17 +142,60 @@ async function load(){
    else if(['available'].includes(m.analysis_status)||m.analysis?.status==='available'||m.sport_analysis?.status==='available')rows.set(String(m.id),{m,p:m.analysis||m.sport_analysis||{},kind:m.sport});
   }
   const normalizeKey=v=>String(v||'').normalize('NFD').replace(/[\\u0300-\\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,' ').trim();
-  // Retire les préfixes/suffixes de club courants pour rapprocher les noms de sources différentes.
-  const normalizeClub=v=>normalizeKey(v).split(' ').filter((part,i,all)=>!((i===0&&['fc','afc','cf','sc','ac','fk','kvc','kv','sv','if','bk','cd','ud','as','us','rc','real','club'].includes(part))||(i===all.length-1&&['fc','afc','cf','sc','ac','fk','sv','if','bk','cd','ud','club'].includes(part)))).join(' ');
-  const sameClub=(a,b)=>{const x=normalizeClub(a),y=normalizeClub(b);if(!x||!y)return false;if(x===y)return true;const shorter=x.length<=y.length?x:y,longer=x.length<=y.length?y:x;return shorter.length>=5&&longer.startsWith(shorter+' ');};
-  const sameTeams=(a,b)=>sameClub(a.m.home,b.m.home)&&sameClub(a.m.away,b.m.away)||sameClub(a.m.home,b.m.away)&&sameClub(a.m.away,b.m.home);
+  const normalizeSport=v=>{const s=normalizeKey(v);return ['soccer','association football','football soccer'].includes(s)?'football':['basket','hoops'].includes(s)?'basketball':s;};
+  const clubAliases=new Map([
+   ['man utd','manchester united'],['man united','manchester united'],['manchester utd','manchester united'],['manchester u','manchester united'],
+   ['man city','manchester city'],['manchester city fc','manchester city'],
+   ['psg','paris saint germain'],['paris sg','paris saint germain'],['paris saint germain fc','paris saint germain'],
+   ['inter','inter milan'],['internazionale','inter milan'],['fc internazionale milano','inter milan'],
+   ['atletico de madrid','atletico madrid'],['atletico madrid cf','atletico madrid'],
+   ['bayern munchen','bayern munich'],['fc bayern munchen','bayern munich'],
+   ['sporting lisbon','sporting cp'],['sporting clube de portugal','sporting cp'],
+   ['athletic bilbao','athletic club'],['athletic club bilbao','athletic club']
+  ]);
+  const normalizeClub=v=>{
+   let s=normalizeKey(v).replace(/^(fc|afc|cf|sc|ac|fk|kvc|kv|sv|if|bk|cd|ud|as|us|rc|real club)\\s+/,'').replace(/\\s+(fc|afc|cf|sc|ac|fk|sv|if|bk|cd|ud|club)$/,'').trim();
+   return clubAliases.get(s)||s;
+  };
+  const sameClub=(a,b)=>{
+   const x=normalizeClub(a),y=normalizeClub(b);
+   if(!x||!y)return false;
+   if(x===y)return true;
+   const xt=x.split(' ').filter(Boolean),yt=y.split(' ').filter(Boolean);
+   const common=xt.filter(t=>yt.includes(t)).length;
+   const overlap=common/Math.max(xt.length,yt.length,1);
+   return overlap>=0.8;
+  };
+  const sharedSourceEvent=(a,b)=>{
+   const records=m=>(Array.isArray(m.source_records)?m.source_records:[]).map(r=>String(r.source||'')+'|'+String(r.external_id||'')).filter(x=>!x.endsWith('|'));
+   const ids=new Set(records(a));return records(b).some(x=>ids.has(x));
+  };
+  const sameProviderTeamIds=(a,b)=>{
+   for(const provider of ['sportapi','espn']){
+    const ah=a[provider+'_home_team_id'],aa=a[provider+'_away_team_id'];
+    const bh=b[provider+'_home_team_id'],ba=b[provider+'_away_team_id'];
+    if(ah&&aa&&bh&&ba&&String(ah)===String(bh)&&String(aa)===String(ba))return true;
+    if(ah&&aa&&bh&&ba&&String(ah)===String(ba)&&String(aa)===String(bh))return true;
+   }
+   return false;
+  };
+  const sameTeams=(a,b)=>sameProviderTeamIds(a.m,b.m)||(
+   sameClub(a.m.home,b.m.home)&&sameClub(a.m.away,b.m.away)||
+   sameClub(a.m.home,b.m.away)&&sameClub(a.m.away,b.m.home)
+  );
   const rankRow=r=>{const p=r.p||{};return (p.markets?Object.keys(p.markets).length*3:0)+(p.projection?5:0)+(p.evidence?2:0)+(r.m.statistics?2:0)+(p.generated_at?1:0);};
-  // Déduplication entre identifiants et sources différents, même si les noms portent FC/KVC/etc.
+  // Déduplication multi-source : identifiants communs d'abord, puis équipes + sport + horaire.
   const clusters=[];
   const candidates=[...rows.values()].filter(({m})=>Number.isFinite(Date.parse(m.date))&&Date.parse(m.date)>Date.now()).sort((a,b)=>Date.parse(a.m.date)-Date.parse(b.m.date));
   for(const row of candidates){
-   const sport=normalizeKey(row.m.sport||row.kind),kickoff=Date.parse(row.m.date);
-   const index=clusters.findIndex(existing=>normalizeKey(existing.row.m.sport||existing.row.kind)===sport&&Math.abs(Date.parse(existing.row.m.date)-kickoff)<=6*60*60*1000&&sameTeams(existing.row,row));
+   const sport=normalizeSport(row.m.sport||row.kind),kickoff=Date.parse(row.m.date);
+   const index=clusters.findIndex(existing=>{
+    const other=existing.row;
+    if(normalizeSport(other.m.sport||other.kind)!==sport)return false;
+    const otherKickoff=Date.parse(other.m.date);
+    if(sharedSourceEvent(other.m,row.m))return true;
+    return Math.abs(otherKickoff-kickoff)<=18*60*60*1000&&sameTeams(other,row);
+   });
    if(index<0)clusters.push({row});
    else if(rankRow(row)>rankRow(clusters[index].row))clusters[index]={row};
   }
