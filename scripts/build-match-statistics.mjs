@@ -1,4 +1,6 @@
 import fs from "node:fs/promises";
+import { resolve } from "node:path";
+import { pathToFileURL } from "node:url";
 
 const read = async (path, fallback) => {
   try { return JSON.parse(await fs.readFile(path, "utf8")); } catch { return fallback; }
@@ -59,7 +61,7 @@ export function buildMatchStatistics(matchesData, cache, now = Date.now()) {
   }
   return {schema_version:1,generated_at:new Date(now).toISOString(),provider:"ESPN public event summaries",fixtures:output};
 }
-if (process.argv[1] && import.meta.url === new URL("file://" + process.argv[1]).href) {
+if (process.argv[1] && import.meta.url === pathToFileURL(resolve(process.argv[1])).href) {
   const [matches,cache] = await Promise.all([
     read("data/matches.json",{matches:[]}),read("data/espn-event-statistics.json",{events:{}})
   ]);
