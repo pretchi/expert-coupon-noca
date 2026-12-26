@@ -1,0 +1,35 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import { buildEventPredictionMarkets } from "../scripts/event-prediction-markets.mjs";
+
+test("builds shot, corner and card markets from verified team averages",()=>{
+ const result=buildEventPredictionMarkets(
+  {source_urls:["https://espn.com/home"],metrics:{totalShots:{average:14.6,sample_size:5},wonCorners:{average:4.4,sample_size:5},yellowCards:{average:2.8,sample_size:5}}},
+  {source_urls:["https://espn.com/away"],metrics:{totalShots:{average:17.6,sample_size:5},wonCorners:{average:6,sample_size:5},yellowCards:{average:1.6,sample_size:5}}}
+ );
+ assert.ok(result.markets.some(x=>x.key==="totalShots"));
+ const corners=result.markets.find(x=>x.key==="wonCorners");
+ assert.equal(corners.expected_total,10.4);
+ assert.equal(corners.confidence,"moderate");
+ for(const row of corners.total.lines) assert.ok(Math.abs(row.over_percent+row.under_percent-100)<0.11);
+});
+
+test("keeps team-only markets when one side is missing and never invents a match total",()=>{
+ const result=buildEventPredictionMarkets(
+  {metrics:{shotsOnTarget:{average:4.8,sample_size:2}}},
+  {metrics:{}}
+ );
+ const shots=result.markets.find(x=>x.key==="shotsOnTarget");
+ assert.ok(shots);
+ assert.equal(shots.expected_total,null);
+ assert.equal(shots.total,null);
+ assert.equal(shots.home.expected,4.8);
+ assert.equal(shots.away.expected,null);
+ assert.equal(shots.confidence,"very_limited");
+});
+
+test("does not publish event markets without verified metric samples",()=>{
+ const result=buildEventPredictionMarkets({metrics:{}},{metrics:{}});
+ assert.equal(result.markets.length,0);
+ assert.ok(result.missing_metrics.includes("wonCorners"));
+});
