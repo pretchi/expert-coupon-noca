@@ -65,8 +65,9 @@ function deduplicateMatches(items) {
     ]).filter(Boolean))];
     merged.push({
       ...primary,
-      home_badge_url: primary.home_badge_url || primary.home_logo || ranked.find(item => item.home_badge_url || item.home_logo)?.home_badge_url || ranked.find(item => item.home_logo)?.home_logo || null,
-      away_badge_url: primary.away_badge_url || primary.away_logo || ranked.find(item => item.away_badge_url || item.away_logo)?.away_badge_url || ranked.find(item => item.away_logo)?.away_logo || null,
+      // Only pass through logos already resolved against their own provider IDs.
+      home_badge_url: ranked.map(item => item.home_logo || item.home_badge_url || item.home_sportapi_logo || item.espn_home_logo).find(Boolean) || null,
+      away_badge_url: ranked.map(item => item.away_logo || item.away_badge_url || item.away_sportapi_logo || item.espn_away_logo).find(Boolean) || null,
       sources,
       source_records: sourceRecords,
       source_urls: sourceUrls,
