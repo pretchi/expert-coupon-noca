@@ -26,13 +26,13 @@ function isDirectSportApiLogo(value) {
 }
 
 function resolvedTeamLogo(item, side) {
-  // Keep an already resolved ESPN/local logo; never let a direct SportAPI
-  // endpoint override the cached image downloaded into data/team-logos/.
+  // Priorité au logo SportAPI.ai mis en cache et lié à l’identifiant SportAPI.
+  // Ne jamais publier un endpoint API direct comme image.
   const candidates = [
-    item["espn_" + side + "_logo"],
+    item[side + "_sportapi_logo"],
     item[side + "_logo"],
     item[side + "_badge_url"],
-    item[side + "_sportapi_logo"]
+    item["espn_" + side + "_logo"]
   ].filter(value => typeof value === "string" && value.trim());
   return candidates.find(value => !isDirectSportApiLogo(value)) ||
     candidates.find(Boolean) || null;
@@ -173,8 +173,8 @@ for (const match of matches) {
     home_flag: match.home_flag ?? null,
     away_country: match.away_country ?? null,
     away_flag: match.away_flag ?? null,
-    home_badge_url: match.home_badge_url || match.home_logo || null,
-    away_badge_url: match.away_badge_url || match.away_logo || null,
+    home_badge_url: resolvedTeamLogo(match, "home"),
+    away_badge_url: resolvedTeamLogo(match, "away"),
     competition: match.competition ?? "",
     status: match.status ?? "unknown",
     venue: match.venue ?? null,
