@@ -115,6 +115,12 @@ dialog#detail.dialog>.report-toolbar>#close:focus-visible{outline:3px solid #b8e
 .tile.match-card .action{font-size:10px;padding:7px 9px;border:1px solid #286b5c;border-radius:9px;background:#0b2b27;color:#8ff0c4}
 @media(max-width:390px){.tile.match-card .team-crest{width:29px;height:29px}.tile.match-card .teamname{font-size:11px}.tile.match-card .compact-footer{align-items:flex-start;flex-direction:column}}
 </style>
+<style id="local-ai-pronostics-visible">
+/* Le bouton ne doit jamais flotter au-dessus des pronostics */
+#detailContent #local-ai-pick #run-local-ai{float:none;display:block;clear:both;width:100%;min-height:44px;margin:12px 0 10px;padding:11px 14px;border:1px solid #286b5c;border-radius:11px;background:#0b2b27;color:#8ff0c4;font-size:12px;font-weight:900;text-align:center;cursor:pointer}
+#detailContent #local-ai-pick #run-local-ai:disabled{opacity:.7;cursor:wait}
+#detailContent #local-ai-pick #local-ai-result{display:block;clear:both;position:relative;width:100%;min-height:44px;margin:10px 0 0;padding:13px 14px;border:1px solid #cbd9ce;border-radius:11px;background:#f1f7f2;color:#183326;font-size:13px;font-weight:800;line-height:1.7;white-space:pre-wrap;overflow-wrap:anywhere;visibility:visible;opacity:1}
+</style>
 </head><body><main class="wrap"><header class="top"><b>EXPERT COUPON · DOSSIERS ANALYTIQUES</b></header><nav class="site-nav" aria-label="Navigation principale"><a href="./index.html">⌂ Accueil</a><a href="./calendar.html">▦ À venir</a><a href="./live.html">● En direct</a><a href="./analysis.html">▥ Analyses</a><a href="./status.html">◉ Pilotage</a><a href="./local-ai.html">✦ IA locale</a></nav>
 <section class="hero"><small>RUBRIQUE INDÉPENDANTE</small><h1>Analyses vérifiées</h1><p class="muted">Cette page ne montre que les rencontres pour lesquelles un calcul ou une analyse réellement disponible a été publié. Une fiche s’ouvre au toucher. Les informations absentes restent absentes : aucune statistique n’est complétée artificiellement.</p><p class="muted" id="state">Chargement des analyses et simulations…</p></section>
 <div id="content"><div class="empty">Chargement…</div></div>
