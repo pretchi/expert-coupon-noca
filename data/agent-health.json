@@ -1,28 +1,28 @@
 {
-  "generated_at": "2026-12-26T17:20:52.277Z",
+  "generated_at": "2026-12-26T21:11:42.348Z",
   "execution_mode": "deterministic_lightweight_audits_not_autonomous_llm",
   "summary": {
-    "matches_reviewed": 4231,
-    "source_observations_added": 4995,
+    "matches_reviewed": 4262,
+    "source_observations_added": 4997,
     "source_observations_total": 12000,
-    "anomalies_detected": 2,
+    "anomalies_detected": 122,
     "missing_sports": [],
     "top_source": "ESPN",
-    "top_source_share_percent": 42.2,
-    "archive_total": 4419,
-    "archive_generated_at": "2026-12-26T17:05:42.768Z",
+    "top_source_share_percent": 42.7,
+    "archive_total": 4445,
+    "archive_generated_at": "2026-12-26T21:09:07.887Z",
     "archive_verified_results": 3491
   },
   "agents": [
     {
       "id": "source-provenance-agent",
       "status": "completed",
-      "items_added": 4995
+      "items_added": 4997
     },
     {
       "id": "fixture-sanity-agent",
       "status": "completed",
-      "anomalies": 2
+      "anomalies": 122
     },
     {
       "id": "coverage-agent",
@@ -33,32 +33,32 @@
     {
       "id": "archive-watch-agent",
       "status": "completed",
-      "archive_total": 4419,
-      "generated_at": "2026-12-26T17:05:42.768Z"
+      "archive_total": 4445,
+      "generated_at": "2026-12-26T21:09:07.887Z"
     },
     {
       "id": "archive-research-agent",
       "status": "completed",
       "verified_finished": 3491,
-      "rejected_unconfirmed": 789,
-      "generated_at": "2026-12-26T17:20:33.401Z"
+      "rejected_unconfirmed": 791,
+      "generated_at": "2026-12-26T21:11:28.604Z"
     }
   ],
   "source_counts": {
-    "SportAPI.ai": 871,
+    "SportAPI.ai": 864,
     "football-data.org": 64,
-    "ESPN": 1787,
-    "TheSportsDB": 15,
-    "OpenLigaDB": 1571,
-    "OpenFootball": 58,
+    "TheSportsDB": 12,
+    "OpenLigaDB": 1570,
+    "ESPN": 1822,
     "MediaFootDZ": 4,
     "Algerie-foot.com": 4,
-    "Sporting Events": 391,
-    "BALLDONTLIE": 57
+    "Sporting Events": 389,
+    "BALLDONTLIE": 55,
+    "OpenFootball": 46
   },
   "sport_counts": {
-    "basketball": 1376,
-    "football": 2855
+    "basketball": 1415,
+    "football": 2847
   },
   "competition_counts": {
     "NBL": 8,
@@ -68,8 +68,6 @@
     "Championship": 36,
     "National League": 24,
     "National League N / S": 48,
-    "English Premier League": 71,
-    "English Championship": 97,
     "Algerian League 2": 2,
     "Premier League 2026/2027": 208,
     "Belgian Pro League": 79,
@@ -80,20 +78,22 @@
     "Scottish Championship": 3,
     "Scottish League One": 3,
     "Scottish League Two": 3,
-    "Scottish Premiership": 70,
+    "English Premier League": 68,
     "Italian Serie B": 10,
     "Algerian Ligue 1": 4,
-    "NBA": 459,
+    "NBA": 464,
     "Costa Rican Primera División": 1,
+    "Scottish Premiership": 71,
     "Primeira Liga": 7,
     "Portuguese Primeira Liga": 64,
     "AFC Champions League Elite": 1,
     "NBA G League": 26,
-    "NCAA Men's Basketball": 631,
+    "NCAA Men's Basketball": 665,
     "NCAA Division I Women's Basketball": 226,
     "Nigerian Premier League": 10,
     "EuroCup": 16,
     "EuroLeague": 10,
+    "English Championship": 85,
     "Saudi Pro League": 111,
     "Saudi Arabian League": 1,
     "Italian Serie A": 60,
@@ -102,7 +102,7 @@
     "Dutch Eredivisie": 47,
     "Eredivisie 2026/2027": 139,
     "1. Fußball-Bundesliga 2026/2027": 170,
-    "German Bundesliga": 57,
+    "German Bundesliga": 63,
     "Liga MX": 50,
     "Turkish Süper Lig": 63,
     "1. Frauen Fußballbundesliga 2026/2027": 91,
@@ -125,14 +125,854 @@
       "match_id": "sportapi-basketball:29464",
       "type": "past_unconfirmed_status",
       "severity": "review",
-      "age_hours": 8.8,
+      "age_hours": 12.7,
       "note": "Le coup d'envoi est passé; le résultat reste non confirmé et la rencontre n'est pas présentée comme à venir."
     },
     {
       "match_id": "sportapi-football:19416174",
       "type": "past_unconfirmed_status",
       "severity": "review",
+      "age_hours": 12.5,
+      "note": "Le coup d'envoi est passé; le résultat reste non confirmé et la rencontre n'est pas présentée comme à venir."
+    },
+    {
+      "match_id": "sportapi-football:19416166",
+      "type": "past_unconfirmed_status",
+      "severity": "review",
+      "age_hours": 9.2,
+      "note": "Le coup d'envoi est passé; le résultat reste non confirmé et la rencontre n'est pas présentée comme à venir."
+    },
+    {
+      "match_id": "football-data-org:560702",
+      "type": "past_unconfirmed_status",
+      "severity": "review",
       "age_hours": 8.7,
+      "note": "Le coup d'envoi est passé; le résultat reste non confirmé et la rencontre n'est pas présentée comme à venir."
+    },
+    {
+      "match_id": "football-data-org:562026",
+      "type": "past_unconfirmed_status",
+      "severity": "review",
+      "age_hours": 8.7,
+      "note": "Le coup d'envoi est passé; le résultat reste non confirmé et la rencontre n'est pas présentée comme à venir."
+    },
+    {
+      "match_id": "football-data-org:562025",
+      "type": "past_unconfirmed_status",
+      "severity": "review",
+      "age_hours": 8.7,
+      "note": "Le coup d'envoi est passé; le résultat reste non confirmé et la rencontre n'est pas présentée comme à venir."
+    },
+    {
+      "match_id": "sportapi-football:19416011",
+      "type": "past_unconfirmed_status",
+      "severity": "review",
+      "age_hours": 8.7,
+      "note": "Le coup d'envoi est passé; le résultat reste non confirmé et la rencontre n'est pas présentée comme à venir."
+    },
+    {
+      "match_id": "sportapi-football:19416012",
+      "type": "past_unconfirmed_status",
+      "severity": "review",
+      "age_hours": 8.7,
+      "note": "Le coup d'envoi est passé; le résultat reste non confirmé et la rencontre n'est pas présentée comme à venir."
+    },
+    {
+      "match_id": "sportapi-football:19416023",
+      "type": "past_unconfirmed_status",
+      "severity": "review",
+      "age_hours": 8.7,
+      "note": "Le coup d'envoi est passé; le résultat reste non confirmé et la rencontre n'est pas présentée comme à venir."
+    },
+    {
+      "match_id": "sportapi-football:19416167",
+      "type": "past_unconfirmed_status",
+      "severity": "review",
+      "age_hours": 8.4,
+      "note": "Le coup d'envoi est passé; le résultat reste non confirmé et la rencontre n'est pas présentée comme à venir."
+    },
+    {
+      "match_id": "2654289",
+      "type": "past_unconfirmed_status",
+      "severity": "review",
+      "age_hours": 8.2,
+      "note": "Le coup d'envoi est passé; le résultat reste non confirmé et la rencontre n'est pas présentée comme à venir."
+    },
+    {
+      "match_id": "sportapi-football:19416024",
+      "type": "past_unconfirmed_status",
+      "severity": "review",
+      "age_hours": 8.2,
+      "note": "Le coup d'envoi est passé; le résultat reste non confirmé et la rencontre n'est pas présentée comme à venir."
+    },
+    {
+      "match_id": "sportapi-football:19416035",
+      "type": "past_unconfirmed_status",
+      "severity": "review",
+      "age_hours": 8.2,
+      "note": "Le coup d'envoi est passé; le résultat reste non confirmé et la rencontre n'est pas présentée comme à venir."
+    },
+    {
+      "match_id": "sportapi-football:19416036",
+      "type": "past_unconfirmed_status",
+      "severity": "review",
+      "age_hours": 8.2,
+      "note": "Le coup d'envoi est passé; le résultat reste non confirmé et la rencontre n'est pas présentée comme à venir."
+    },
+    {
+      "match_id": "sportapi-football:19416037",
+      "type": "past_unconfirmed_status",
+      "severity": "review",
+      "age_hours": 8.2,
+      "note": "Le coup d'envoi est passé; le résultat reste non confirmé et la rencontre n'est pas présentée comme à venir."
+    },
+    {
+      "match_id": "sportapi-football:19416038",
+      "type": "past_unconfirmed_status",
+      "severity": "review",
+      "age_hours": 7.2,
+      "note": "Le coup d'envoi est passé; le résultat reste non confirmé et la rencontre n'est pas présentée comme à venir."
+    },
+    {
+      "match_id": "sportapi-football:19416168",
+      "type": "past_unconfirmed_status",
+      "severity": "review",
+      "age_hours": 6.7,
+      "note": "Le coup d'envoi est passé; le résultat reste non confirmé et la rencontre n'est pas présentée comme à venir."
+    },
+    {
+      "match_id": "sportapi-football:19416169",
+      "type": "past_unconfirmed_status",
+      "severity": "review",
+      "age_hours": 6.7,
+      "note": "Le coup d'envoi est passé; le résultat reste non confirmé et la rencontre n'est pas présentée comme à venir."
+    },
+    {
+      "match_id": "sportapi-football:19416170",
+      "type": "past_unconfirmed_status",
+      "severity": "review",
+      "age_hours": 6.7,
+      "note": "Le coup d'envoi est passé; le résultat reste non confirmé et la rencontre n'est pas présentée comme à venir."
+    },
+    {
+      "match_id": "sportapi-football:19416171",
+      "type": "past_unconfirmed_status",
+      "severity": "review",
+      "age_hours": 6.7,
+      "note": "Le coup d'envoi est passé; le résultat reste non confirmé et la rencontre n'est pas présentée comme à venir."
+    },
+    {
+      "match_id": "sportapi-football:19416172",
+      "type": "past_unconfirmed_status",
+      "severity": "review",
+      "age_hours": 6.7,
+      "note": "Le coup d'envoi est passé; le résultat reste non confirmé et la rencontre n'est pas présentée comme à venir."
+    },
+    {
+      "match_id": "sportapi-football:19416173",
+      "type": "past_unconfirmed_status",
+      "severity": "review",
+      "age_hours": 6.7,
+      "note": "Le coup d'envoi est passé; le résultat reste non confirmé et la rencontre n'est pas présentée comme à venir."
+    },
+    {
+      "match_id": "openligadb-86692",
+      "type": "past_unconfirmed_status",
+      "severity": "review",
+      "age_hours": 6.2,
+      "note": "Le coup d'envoi est passé; le résultat reste non confirmé et la rencontre n'est pas présentée comme à venir."
+    },
+    {
+      "match_id": "openligadb-86693",
+      "type": "past_unconfirmed_status",
+      "severity": "review",
+      "age_hours": 6.2,
+      "note": "Le coup d'envoi est passé; le résultat reste non confirmé et la rencontre n'est pas présentée comme à venir."
+    },
+    {
+      "match_id": "openligadb-86695",
+      "type": "past_unconfirmed_status",
+      "severity": "review",
+      "age_hours": 6.2,
+      "note": "Le coup d'envoi est passé; le résultat reste non confirmé et la rencontre n'est pas présentée comme à venir."
+    },
+    {
+      "match_id": "football-data-org:562032",
+      "type": "past_unconfirmed_status",
+      "severity": "review",
+      "age_hours": 6.2,
+      "note": "Le coup d'envoi est passé; le résultat reste non confirmé et la rencontre n'est pas présentée comme à venir."
+    },
+    {
+      "match_id": "football-data-org:562028",
+      "type": "past_unconfirmed_status",
+      "severity": "review",
+      "age_hours": 6.2,
+      "note": "Le coup d'envoi est passé; le résultat reste non confirmé et la rencontre n'est pas présentée comme à venir."
+    },
+    {
+      "match_id": "football-data-org:562034",
+      "type": "past_unconfirmed_status",
+      "severity": "review",
+      "age_hours": 6.2,
+      "note": "Le coup d'envoi est passé; le résultat reste non confirmé et la rencontre n'est pas présentée comme à venir."
+    },
+    {
+      "match_id": "football-data-org:562030",
+      "type": "past_unconfirmed_status",
+      "severity": "review",
+      "age_hours": 6.2,
+      "note": "Le coup d'envoi est passé; le résultat reste non confirmé et la rencontre n'est pas présentée comme à venir."
+    },
+    {
+      "match_id": "football-data-org:560708",
+      "type": "past_unconfirmed_status",
+      "severity": "review",
+      "age_hours": 6.2,
+      "note": "Le coup d'envoi est passé; le résultat reste non confirmé et la rencontre n'est pas présentée comme à venir."
+    },
+    {
+      "match_id": "football-data-org:562036",
+      "type": "past_unconfirmed_status",
+      "severity": "review",
+      "age_hours": 6.2,
+      "note": "Le coup d'envoi est passé; le résultat reste non confirmé et la rencontre n'est pas présentée comme à venir."
+    },
+    {
+      "match_id": "football-data-org:562027",
+      "type": "past_unconfirmed_status",
+      "severity": "review",
+      "age_hours": 6.2,
+      "note": "Le coup d'envoi est passé; le résultat reste non confirmé et la rencontre n'est pas présentée comme à venir."
+    },
+    {
+      "match_id": "football-data-org:560705",
+      "type": "past_unconfirmed_status",
+      "severity": "review",
+      "age_hours": 6.2,
+      "note": "Le coup d'envoi est passé; le résultat reste non confirmé et la rencontre n'est pas présentée comme à venir."
+    },
+    {
+      "match_id": "football-data-org:562033",
+      "type": "past_unconfirmed_status",
+      "severity": "review",
+      "age_hours": 6.2,
+      "note": "Le coup d'envoi est passé; le résultat reste non confirmé et la rencontre n'est pas présentée comme à venir."
+    },
+    {
+      "match_id": "football-data-org:560711",
+      "type": "past_unconfirmed_status",
+      "severity": "review",
+      "age_hours": 6.2,
+      "note": "Le coup d'envoi est passé; le résultat reste non confirmé et la rencontre n'est pas présentée comme à venir."
+    },
+    {
+      "match_id": "football-data-org:562029",
+      "type": "past_unconfirmed_status",
+      "severity": "review",
+      "age_hours": 6.2,
+      "note": "Le coup d'envoi est passé; le résultat reste non confirmé et la rencontre n'est pas présentée comme à venir."
+    },
+    {
+      "match_id": "football-data-org:562035",
+      "type": "past_unconfirmed_status",
+      "severity": "review",
+      "age_hours": 6.2,
+      "note": "Le coup d'envoi est passé; le résultat reste non confirmé et la rencontre n'est pas présentée comme à venir."
+    },
+    {
+      "match_id": "football-data-org:562031",
+      "type": "past_unconfirmed_status",
+      "severity": "review",
+      "age_hours": 6.2,
+      "note": "Le coup d'envoi est passé; le résultat reste non confirmé et la rencontre n'est pas présentée comme à venir."
+    },
+    {
+      "match_id": "openligadb-86698",
+      "type": "past_unconfirmed_status",
+      "severity": "review",
+      "age_hours": 6.2,
+      "note": "Le coup d'envoi est passé; le résultat reste non confirmé et la rencontre n'est pas présentée comme à venir."
+    },
+    {
+      "match_id": "sportapi-football:19415964",
+      "type": "past_unconfirmed_status",
+      "severity": "review",
+      "age_hours": 6.2,
+      "note": "Le coup d'envoi est passé; le résultat reste non confirmé et la rencontre n'est pas présentée comme à venir."
+    },
+    {
+      "match_id": "sportapi-football:19416140",
+      "type": "past_unconfirmed_status",
+      "severity": "review",
+      "age_hours": 6.2,
+      "note": "Le coup d'envoi est passé; le résultat reste non confirmé et la rencontre n'est pas présentée comme à venir."
+    },
+    {
+      "match_id": "sportapi-football:19416141",
+      "type": "past_unconfirmed_status",
+      "severity": "review",
+      "age_hours": 6.2,
+      "note": "Le coup d'envoi est passé; le résultat reste non confirmé et la rencontre n'est pas présentée comme à venir."
+    },
+    {
+      "match_id": "sportapi-football:19416142",
+      "type": "past_unconfirmed_status",
+      "severity": "review",
+      "age_hours": 6.2,
+      "note": "Le coup d'envoi est passé; le résultat reste non confirmé et la rencontre n'est pas présentée comme à venir."
+    },
+    {
+      "match_id": "sportapi-football:19416143",
+      "type": "past_unconfirmed_status",
+      "severity": "review",
+      "age_hours": 6.2,
+      "note": "Le coup d'envoi est passé; le résultat reste non confirmé et la rencontre n'est pas présentée comme à venir."
+    },
+    {
+      "match_id": "sportapi-football:19416146",
+      "type": "past_unconfirmed_status",
+      "severity": "review",
+      "age_hours": 6.2,
+      "note": "Le coup d'envoi est passé; le résultat reste non confirmé et la rencontre n'est pas présentée comme à venir."
+    },
+    {
+      "match_id": "sportapi-football:19416148",
+      "type": "past_unconfirmed_status",
+      "severity": "review",
+      "age_hours": 6.2,
+      "note": "Le coup d'envoi est passé; le résultat reste non confirmé et la rencontre n'est pas présentée comme à venir."
+    },
+    {
+      "match_id": "sportapi-football:19416149",
+      "type": "past_unconfirmed_status",
+      "severity": "review",
+      "age_hours": 6.2,
+      "note": "Le coup d'envoi est passé; le résultat reste non confirmé et la rencontre n'est pas présentée comme à venir."
+    },
+    {
+      "match_id": "sportapi-football:19416150",
+      "type": "past_unconfirmed_status",
+      "severity": "review",
+      "age_hours": 6.2,
+      "note": "Le coup d'envoi est passé; le résultat reste non confirmé et la rencontre n'est pas présentée comme à venir."
+    },
+    {
+      "match_id": "sportapi-football:19416151",
+      "type": "past_unconfirmed_status",
+      "severity": "review",
+      "age_hours": 6.2,
+      "note": "Le coup d'envoi est passé; le résultat reste non confirmé et la rencontre n'est pas présentée comme à venir."
+    },
+    {
+      "match_id": "sportapi-football:19416152",
+      "type": "past_unconfirmed_status",
+      "severity": "review",
+      "age_hours": 6.2,
+      "note": "Le coup d'envoi est passé; le résultat reste non confirmé et la rencontre n'est pas présentée comme à venir."
+    },
+    {
+      "match_id": "sportapi-football:19416153",
+      "type": "past_unconfirmed_status",
+      "severity": "review",
+      "age_hours": 6.2,
+      "note": "Le coup d'envoi est passé; le résultat reste non confirmé et la rencontre n'est pas présentée comme à venir."
+    },
+    {
+      "match_id": "sportapi-football:19416156",
+      "type": "past_unconfirmed_status",
+      "severity": "review",
+      "age_hours": 6.2,
+      "note": "Le coup d'envoi est passé; le résultat reste non confirmé et la rencontre n'est pas présentée comme à venir."
+    },
+    {
+      "match_id": "sportapi-football:19416157",
+      "type": "past_unconfirmed_status",
+      "severity": "review",
+      "age_hours": 6.2,
+      "note": "Le coup d'envoi est passé; le résultat reste non confirmé et la rencontre n'est pas présentée comme à venir."
+    },
+    {
+      "match_id": "sportapi-football:19415987",
+      "type": "past_unconfirmed_status",
+      "severity": "review",
+      "age_hours": 6.2,
+      "note": "Le coup d'envoi est passé; le résultat reste non confirmé et la rencontre n'est pas présentée comme à venir."
+    },
+    {
+      "match_id": "sportapi-football:19415988",
+      "type": "past_unconfirmed_status",
+      "severity": "review",
+      "age_hours": 6.2,
+      "note": "Le coup d'envoi est passé; le résultat reste non confirmé et la rencontre n'est pas présentée comme à venir."
+    },
+    {
+      "match_id": "sportapi-football:19415989",
+      "type": "past_unconfirmed_status",
+      "severity": "review",
+      "age_hours": 6.2,
+      "note": "Le coup d'envoi est passé; le résultat reste non confirmé et la rencontre n'est pas présentée comme à venir."
+    },
+    {
+      "match_id": "sportapi-football:19415990",
+      "type": "past_unconfirmed_status",
+      "severity": "review",
+      "age_hours": 6.2,
+      "note": "Le coup d'envoi est passé; le résultat reste non confirmé et la rencontre n'est pas présentée comme à venir."
+    },
+    {
+      "match_id": "sportapi-football:19415991",
+      "type": "past_unconfirmed_status",
+      "severity": "review",
+      "age_hours": 6.2,
+      "note": "Le coup d'envoi est passé; le résultat reste non confirmé et la rencontre n'est pas présentée comme à venir."
+    },
+    {
+      "match_id": "sportapi-football:19415992",
+      "type": "past_unconfirmed_status",
+      "severity": "review",
+      "age_hours": 6.2,
+      "note": "Le coup d'envoi est passé; le résultat reste non confirmé et la rencontre n'est pas présentée comme à venir."
+    },
+    {
+      "match_id": "sportapi-football:19415993",
+      "type": "past_unconfirmed_status",
+      "severity": "review",
+      "age_hours": 6.2,
+      "note": "Le coup d'envoi est passé; le résultat reste non confirmé et la rencontre n'est pas présentée comme à venir."
+    },
+    {
+      "match_id": "sportapi-football:19415994",
+      "type": "past_unconfirmed_status",
+      "severity": "review",
+      "age_hours": 6.2,
+      "note": "Le coup d'envoi est passé; le résultat reste non confirmé et la rencontre n'est pas présentée comme à venir."
+    },
+    {
+      "match_id": "sportapi-football:19415995",
+      "type": "past_unconfirmed_status",
+      "severity": "review",
+      "age_hours": 6.2,
+      "note": "Le coup d'envoi est passé; le résultat reste non confirmé et la rencontre n'est pas présentée comme à venir."
+    },
+    {
+      "match_id": "sportapi-football:19415996",
+      "type": "past_unconfirmed_status",
+      "severity": "review",
+      "age_hours": 6.2,
+      "note": "Le coup d'envoi est passé; le résultat reste non confirmé et la rencontre n'est pas présentée comme à venir."
+    },
+    {
+      "match_id": "sportapi-football:19415997",
+      "type": "past_unconfirmed_status",
+      "severity": "review",
+      "age_hours": 6.2,
+      "note": "Le coup d'envoi est passé; le résultat reste non confirmé et la rencontre n'est pas présentée comme à venir."
+    },
+    {
+      "match_id": "sportapi-football:19415998",
+      "type": "past_unconfirmed_status",
+      "severity": "review",
+      "age_hours": 6.2,
+      "note": "Le coup d'envoi est passé; le résultat reste non confirmé et la rencontre n'est pas présentée comme à venir."
+    },
+    {
+      "match_id": "sportapi-football:19415999",
+      "type": "past_unconfirmed_status",
+      "severity": "review",
+      "age_hours": 6.2,
+      "note": "Le coup d'envoi est passé; le résultat reste non confirmé et la rencontre n'est pas présentée comme à venir."
+    },
+    {
+      "match_id": "sportapi-football:19416000",
+      "type": "past_unconfirmed_status",
+      "severity": "review",
+      "age_hours": 6.2,
+      "note": "Le coup d'envoi est passé; le résultat reste non confirmé et la rencontre n'est pas présentée comme à venir."
+    },
+    {
+      "match_id": "sportapi-football:19416001",
+      "type": "past_unconfirmed_status",
+      "severity": "review",
+      "age_hours": 6.2,
+      "note": "Le coup d'envoi est passé; le résultat reste non confirmé et la rencontre n'est pas présentée comme à venir."
+    },
+    {
+      "match_id": "sportapi-football:19416002",
+      "type": "past_unconfirmed_status",
+      "severity": "review",
+      "age_hours": 6.2,
+      "note": "Le coup d'envoi est passé; le résultat reste non confirmé et la rencontre n'est pas présentée comme à venir."
+    },
+    {
+      "match_id": "sportapi-football:19416003",
+      "type": "past_unconfirmed_status",
+      "severity": "review",
+      "age_hours": 6.2,
+      "note": "Le coup d'envoi est passé; le résultat reste non confirmé et la rencontre n'est pas présentée comme à venir."
+    },
+    {
+      "match_id": "sportapi-football:19416004",
+      "type": "past_unconfirmed_status",
+      "severity": "review",
+      "age_hours": 6.2,
+      "note": "Le coup d'envoi est passé; le résultat reste non confirmé et la rencontre n'est pas présentée comme à venir."
+    },
+    {
+      "match_id": "sportapi-football:19416005",
+      "type": "past_unconfirmed_status",
+      "severity": "review",
+      "age_hours": 6.2,
+      "note": "Le coup d'envoi est passé; le résultat reste non confirmé et la rencontre n'est pas présentée comme à venir."
+    },
+    {
+      "match_id": "sportapi-football:19416006",
+      "type": "past_unconfirmed_status",
+      "severity": "review",
+      "age_hours": 6.2,
+      "note": "Le coup d'envoi est passé; le résultat reste non confirmé et la rencontre n'est pas présentée comme à venir."
+    },
+    {
+      "match_id": "sportapi-football:19416007",
+      "type": "past_unconfirmed_status",
+      "severity": "review",
+      "age_hours": 6.2,
+      "note": "Le coup d'envoi est passé; le résultat reste non confirmé et la rencontre n'est pas présentée comme à venir."
+    },
+    {
+      "match_id": "sportapi-football:19416008",
+      "type": "past_unconfirmed_status",
+      "severity": "review",
+      "age_hours": 6.2,
+      "note": "Le coup d'envoi est passé; le résultat reste non confirmé et la rencontre n'est pas présentée comme à venir."
+    },
+    {
+      "match_id": "sportapi-football:19416009",
+      "type": "past_unconfirmed_status",
+      "severity": "review",
+      "age_hours": 6.2,
+      "note": "Le coup d'envoi est passé; le résultat reste non confirmé et la rencontre n'est pas présentée comme à venir."
+    },
+    {
+      "match_id": "sportapi-football:19416010",
+      "type": "past_unconfirmed_status",
+      "severity": "review",
+      "age_hours": 6.2,
+      "note": "Le coup d'envoi est passé; le résultat reste non confirmé et la rencontre n'est pas présentée comme à venir."
+    },
+    {
+      "match_id": "sportapi-football:19416013",
+      "type": "past_unconfirmed_status",
+      "severity": "review",
+      "age_hours": 6.2,
+      "note": "Le coup d'envoi est passé; le résultat reste non confirmé et la rencontre n'est pas présentée comme à venir."
+    },
+    {
+      "match_id": "sportapi-football:19416014",
+      "type": "past_unconfirmed_status",
+      "severity": "review",
+      "age_hours": 6.2,
+      "note": "Le coup d'envoi est passé; le résultat reste non confirmé et la rencontre n'est pas présentée comme à venir."
+    },
+    {
+      "match_id": "sportapi-football:19416015",
+      "type": "past_unconfirmed_status",
+      "severity": "review",
+      "age_hours": 6.2,
+      "note": "Le coup d'envoi est passé; le résultat reste non confirmé et la rencontre n'est pas présentée comme à venir."
+    },
+    {
+      "match_id": "sportapi-football:19416016",
+      "type": "past_unconfirmed_status",
+      "severity": "review",
+      "age_hours": 6.2,
+      "note": "Le coup d'envoi est passé; le résultat reste non confirmé et la rencontre n'est pas présentée comme à venir."
+    },
+    {
+      "match_id": "sportapi-football:19416017",
+      "type": "past_unconfirmed_status",
+      "severity": "review",
+      "age_hours": 6.2,
+      "note": "Le coup d'envoi est passé; le résultat reste non confirmé et la rencontre n'est pas présentée comme à venir."
+    },
+    {
+      "match_id": "sportapi-football:19416018",
+      "type": "past_unconfirmed_status",
+      "severity": "review",
+      "age_hours": 6.2,
+      "note": "Le coup d'envoi est passé; le résultat reste non confirmé et la rencontre n'est pas présentée comme à venir."
+    },
+    {
+      "match_id": "sportapi-football:19416019",
+      "type": "past_unconfirmed_status",
+      "severity": "review",
+      "age_hours": 6.2,
+      "note": "Le coup d'envoi est passé; le résultat reste non confirmé et la rencontre n'est pas présentée comme à venir."
+    },
+    {
+      "match_id": "sportapi-football:19416020",
+      "type": "past_unconfirmed_status",
+      "severity": "review",
+      "age_hours": 6.2,
+      "note": "Le coup d'envoi est passé; le résultat reste non confirmé et la rencontre n'est pas présentée comme à venir."
+    },
+    {
+      "match_id": "sportapi-football:19416021",
+      "type": "past_unconfirmed_status",
+      "severity": "review",
+      "age_hours": 6.2,
+      "note": "Le coup d'envoi est passé; le résultat reste non confirmé et la rencontre n'est pas présentée comme à venir."
+    },
+    {
+      "match_id": "sportapi-football:19416022",
+      "type": "past_unconfirmed_status",
+      "severity": "review",
+      "age_hours": 6.2,
+      "note": "Le coup d'envoi est passé; le résultat reste non confirmé et la rencontre n'est pas présentée comme à venir."
+    },
+    {
+      "match_id": "sportapi-football:19416025",
+      "type": "past_unconfirmed_status",
+      "severity": "review",
+      "age_hours": 6.2,
+      "note": "Le coup d'envoi est passé; le résultat reste non confirmé et la rencontre n'est pas présentée comme à venir."
+    },
+    {
+      "match_id": "sportapi-football:19416026",
+      "type": "past_unconfirmed_status",
+      "severity": "review",
+      "age_hours": 6.2,
+      "note": "Le coup d'envoi est passé; le résultat reste non confirmé et la rencontre n'est pas présentée comme à venir."
+    },
+    {
+      "match_id": "sportapi-football:19416027",
+      "type": "past_unconfirmed_status",
+      "severity": "review",
+      "age_hours": 6.2,
+      "note": "Le coup d'envoi est passé; le résultat reste non confirmé et la rencontre n'est pas présentée comme à venir."
+    },
+    {
+      "match_id": "sportapi-football:19416028",
+      "type": "past_unconfirmed_status",
+      "severity": "review",
+      "age_hours": 6.2,
+      "note": "Le coup d'envoi est passé; le résultat reste non confirmé et la rencontre n'est pas présentée comme à venir."
+    },
+    {
+      "match_id": "sportapi-football:19416029",
+      "type": "past_unconfirmed_status",
+      "severity": "review",
+      "age_hours": 6.2,
+      "note": "Le coup d'envoi est passé; le résultat reste non confirmé et la rencontre n'est pas présentée comme à venir."
+    },
+    {
+      "match_id": "sportapi-football:19416030",
+      "type": "past_unconfirmed_status",
+      "severity": "review",
+      "age_hours": 6.2,
+      "note": "Le coup d'envoi est passé; le résultat reste non confirmé et la rencontre n'est pas présentée comme à venir."
+    },
+    {
+      "match_id": "sportapi-football:19416031",
+      "type": "past_unconfirmed_status",
+      "severity": "review",
+      "age_hours": 6.2,
+      "note": "Le coup d'envoi est passé; le résultat reste non confirmé et la rencontre n'est pas présentée comme à venir."
+    },
+    {
+      "match_id": "sportapi-football:19416032",
+      "type": "past_unconfirmed_status",
+      "severity": "review",
+      "age_hours": 6.2,
+      "note": "Le coup d'envoi est passé; le résultat reste non confirmé et la rencontre n'est pas présentée comme à venir."
+    },
+    {
+      "match_id": "sportapi-football:19416033",
+      "type": "past_unconfirmed_status",
+      "severity": "review",
+      "age_hours": 6.2,
+      "note": "Le coup d'envoi est passé; le résultat reste non confirmé et la rencontre n'est pas présentée comme à venir."
+    },
+    {
+      "match_id": "sportapi-football:19416034",
+      "type": "past_unconfirmed_status",
+      "severity": "review",
+      "age_hours": 6.2,
+      "note": "Le coup d'envoi est passé; le résultat reste non confirmé et la rencontre n'est pas présentée comme à venir."
+    },
+    {
+      "match_id": "sportapi-football:19416039",
+      "type": "past_unconfirmed_status",
+      "severity": "review",
+      "age_hours": 6.2,
+      "note": "Le coup d'envoi est passé; le résultat reste non confirmé et la rencontre n'est pas présentée comme à venir."
+    },
+    {
+      "match_id": "sportapi-football:19416040",
+      "type": "past_unconfirmed_status",
+      "severity": "review",
+      "age_hours": 6.2,
+      "note": "Le coup d'envoi est passé; le résultat reste non confirmé et la rencontre n'est pas présentée comme à venir."
+    },
+    {
+      "match_id": "sportapi-football:19416041",
+      "type": "past_unconfirmed_status",
+      "severity": "review",
+      "age_hours": 6.2,
+      "note": "Le coup d'envoi est passé; le résultat reste non confirmé et la rencontre n'est pas présentée comme à venir."
+    },
+    {
+      "match_id": "sportapi-football:19416042",
+      "type": "past_unconfirmed_status",
+      "severity": "review",
+      "age_hours": 6.2,
+      "note": "Le coup d'envoi est passé; le résultat reste non confirmé et la rencontre n'est pas présentée comme à venir."
+    },
+    {
+      "match_id": "sportapi-football:19416043",
+      "type": "past_unconfirmed_status",
+      "severity": "review",
+      "age_hours": 6.2,
+      "note": "Le coup d'envoi est passé; le résultat reste non confirmé et la rencontre n'est pas présentée comme à venir."
+    },
+    {
+      "match_id": "sportapi-football:19416044",
+      "type": "past_unconfirmed_status",
+      "severity": "review",
+      "age_hours": 6.2,
+      "note": "Le coup d'envoi est passé; le résultat reste non confirmé et la rencontre n'est pas présentée comme à venir."
+    },
+    {
+      "match_id": "sportapi-football:19416045",
+      "type": "past_unconfirmed_status",
+      "severity": "review",
+      "age_hours": 6.2,
+      "note": "Le coup d'envoi est passé; le résultat reste non confirmé et la rencontre n'est pas présentée comme à venir."
+    },
+    {
+      "match_id": "sportapi-football:19416046",
+      "type": "past_unconfirmed_status",
+      "severity": "review",
+      "age_hours": 6.2,
+      "note": "Le coup d'envoi est passé; le résultat reste non confirmé et la rencontre n'est pas présentée comme à venir."
+    },
+    {
+      "match_id": "sportapi-football:19416160",
+      "type": "past_unconfirmed_status",
+      "severity": "review",
+      "age_hours": 6.2,
+      "note": "Le coup d'envoi est passé; le résultat reste non confirmé et la rencontre n'est pas présentée comme à venir."
+    },
+    {
+      "match_id": "sportapi-football:19416161",
+      "type": "past_unconfirmed_status",
+      "severity": "review",
+      "age_hours": 6.2,
+      "note": "Le coup d'envoi est passé; le résultat reste non confirmé et la rencontre n'est pas présentée comme à venir."
+    },
+    {
+      "match_id": "sportapi-football:19416162",
+      "type": "past_unconfirmed_status",
+      "severity": "review",
+      "age_hours": 6.2,
+      "note": "Le coup d'envoi est passé; le résultat reste non confirmé et la rencontre n'est pas présentée comme à venir."
+    },
+    {
+      "match_id": "sportapi-football:19416163",
+      "type": "past_unconfirmed_status",
+      "severity": "review",
+      "age_hours": 6.2,
+      "note": "Le coup d'envoi est passé; le résultat reste non confirmé et la rencontre n'est pas présentée comme à venir."
+    },
+    {
+      "match_id": "sportapi-football:19416164",
+      "type": "past_unconfirmed_status",
+      "severity": "review",
+      "age_hours": 6.2,
+      "note": "Le coup d'envoi est passé; le résultat reste non confirmé et la rencontre n'est pas présentée comme à venir."
+    },
+    {
+      "match_id": "sportapi-football:19416165",
+      "type": "past_unconfirmed_status",
+      "severity": "review",
+      "age_hours": 6.2,
+      "note": "Le coup d'envoi est passé; le résultat reste non confirmé et la rencontre n'est pas présentée comme à venir."
+    },
+    {
+      "match_id": "sportapi-football:19416107",
+      "type": "past_unconfirmed_status",
+      "severity": "review",
+      "age_hours": 6.2,
+      "note": "Le coup d'envoi est passé; le résultat reste non confirmé et la rencontre n'est pas présentée comme à venir."
+    },
+    {
+      "match_id": "sportapi-football:19416108",
+      "type": "past_unconfirmed_status",
+      "severity": "review",
+      "age_hours": 6.2,
+      "note": "Le coup d'envoi est passé; le résultat reste non confirmé et la rencontre n'est pas présentée comme à venir."
+    },
+    {
+      "match_id": "sportapi-football:19416109",
+      "type": "past_unconfirmed_status",
+      "severity": "review",
+      "age_hours": 6.2,
+      "note": "Le coup d'envoi est passé; le résultat reste non confirmé et la rencontre n'est pas présentée comme à venir."
+    },
+    {
+      "match_id": "sportapi-football:19416110",
+      "type": "past_unconfirmed_status",
+      "severity": "review",
+      "age_hours": 6.2,
+      "note": "Le coup d'envoi est passé; le résultat reste non confirmé et la rencontre n'est pas présentée comme à venir."
+    },
+    {
+      "match_id": "sportapi-football:19416111",
+      "type": "past_unconfirmed_status",
+      "severity": "review",
+      "age_hours": 6.2,
+      "note": "Le coup d'envoi est passé; le résultat reste non confirmé et la rencontre n'est pas présentée comme à venir."
+    },
+    {
+      "match_id": "sportapi-football:19416112",
+      "type": "past_unconfirmed_status",
+      "severity": "review",
+      "age_hours": 6.2,
+      "note": "Le coup d'envoi est passé; le résultat reste non confirmé et la rencontre n'est pas présentée comme à venir."
+    },
+    {
+      "match_id": "sportapi-football:19416113",
+      "type": "past_unconfirmed_status",
+      "severity": "review",
+      "age_hours": 6.2,
+      "note": "Le coup d'envoi est passé; le résultat reste non confirmé et la rencontre n'est pas présentée comme à venir."
+    },
+    {
+      "match_id": "sportapi-football:19416114",
+      "type": "past_unconfirmed_status",
+      "severity": "review",
+      "age_hours": 6.2,
+      "note": "Le coup d'envoi est passé; le résultat reste non confirmé et la rencontre n'est pas présentée comme à venir."
+    },
+    {
+      "match_id": "sportapi-football:19416115",
+      "type": "past_unconfirmed_status",
+      "severity": "review",
+      "age_hours": 6.2,
+      "note": "Le coup d'envoi est passé; le résultat reste non confirmé et la rencontre n'est pas présentée comme à venir."
+    },
+    {
+      "match_id": "2494162",
+      "type": "past_unconfirmed_status",
+      "severity": "review",
+      "age_hours": 6.2,
+      "note": "Le coup d'envoi est passé; le résultat reste non confirmé et la rencontre n'est pas présentée comme à venir."
+    },
+    {
+      "match_id": "espn-401878903",
+      "type": "past_unconfirmed_status",
+      "severity": "review",
+      "age_hours": 6.2,
       "note": "Le coup d'envoi est passé; le résultat reste non confirmé et la rencontre n'est pas présentée comme à venir."
     }
   ]

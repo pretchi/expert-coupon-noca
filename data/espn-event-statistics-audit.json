@@ -1,186 +1,139 @@
 {
   "schema_version": 1,
-  "audited_at": "2026-12-26T17:20:18.823Z",
+  "audited_at": "2026-12-26T21:11:14.331Z",
   "purpose": "One-sample internal validation only; no odds, no prediction inputs, no public publication.",
   "provider": "ESPN public event summary",
   "status": "sample_received_with_statistics",
   "requests_made": 1,
   "sample": {
-    "sport": "basketball",
-    "slug": "mens-college-basketball",
-    "event_id": "401918077",
-    "match_id": "espn-basketball-401918095",
-    "upcoming_match": "Clemson Tigers - Virginia Cavaliers",
-    "historical_team": "Clemson Tigers",
-    "historical_opponent": "Auburn Tigers",
-    "historical_competition": "NCAA Men's Basketball",
-    "historical_date": "2026-12-02T00:00:00.000Z",
-    "source_url": "https://site.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/summary?event=401918077"
+    "sport": "football",
+    "slug": "eng.1",
+    "event_id": "401878733",
+    "match_id": "espn-401879190",
+    "upcoming_match": "Hull City - Leeds United",
+    "historical_team": "Hull City",
+    "historical_opponent": "Liverpool",
+    "historical_competition": "English Premier League",
+    "historical_date": "2026-12-26T17:30:00.000Z",
+    "source_url": "https://site.api.espn.com/apis/site/v2/sports/soccer/eng.1/summary?event=401878733"
   },
   "available_team_statistics": [
-    "assists",
-    "blocks",
-    "defensiveRebounds",
-    "fastBreakPoints",
-    "fieldGoalPct",
-    "fieldGoalsMade-fieldGoalsAttempted",
-    "flagrantFouls",
-    "fouls",
-    "freeThrowPct",
-    "freeThrowsMade-freeThrowsAttempted",
-    "largestLead",
-    "leadChanges",
-    "leadPercentage",
-    "offensiveRebounds",
-    "pointsInPaint",
-    "steals",
-    "teamTurnovers",
-    "technicalFouls",
-    "threePointFieldGoalPct",
-    "threePointFieldGoalsMade-threePointFieldGoalsAttempted",
-    "totalRebounds",
-    "totalTechnicalFouls",
-    "totalTurnovers",
-    "turnoverPoints",
-    "turnovers"
+    "accurateCrosses",
+    "accurateLongBalls",
+    "accuratePasses",
+    "blockedShots",
+    "crossPct",
+    "effectiveClearance",
+    "effectiveTackles",
+    "foulsCommitted",
+    "interceptions",
+    "longballPct",
+    "offsides",
+    "passPct",
+    "penaltyKickGoals",
+    "penaltyKickShots",
+    "possessionPct",
+    "redCards",
+    "saves",
+    "shotPct",
+    "shotsOnTarget",
+    "tacklePct",
+    "totalClearance",
+    "totalCrosses",
+    "totalLongBalls",
+    "totalPasses",
+    "totalShots",
+    "totalTackles",
+    "wonCorners",
+    "yellowCards"
   ],
   "available_player_statistics": [
-    "3PT",
-    "AST",
-    "BLK",
-    "DREB",
-    "FG",
-    "FT",
-    "MIN",
-    "OREB",
-    "PF",
-    "PTS",
-    "REB",
-    "STL",
-    "TO",
-    "assistTurnoverRatio",
-    "assists",
-    "defensiveRebounds",
-    "fieldGoals",
-    "freeThrows",
-    "minutes",
-    "offensiveRebounds",
-    "points",
-    "rebounds",
-    "turnovers"
+    "accuratePasses",
+    "bigChanceCreated",
+    "defensiveInterventions",
+    "duelsWon",
+    "effectiveTackles",
+    "expectedGoals",
+    "expectedGoalsConceded",
+    "saves",
+    "shotsOnGoalAgainst",
+    "shotsOnTarget",
+    "totalPasses",
+    "totalShots"
   ],
   "notes": [],
-  "player_group_shapes": [
-    {
-      "team": "Auburn Tigers",
-      "keys": [
-        "displayOrder",
-        "statistics",
-        "team"
-      ],
-      "statistics_count": 1,
-      "category_shapes": [
-        {
-          "name": null,
-          "keys": [
-            "athletes",
-            "descriptions",
-            "keys",
-            "labels",
-            "names",
-            "totals"
-          ],
-          "athletes_count": 17,
-          "statistics_count": 0
-        }
-      ]
-    },
-    {
-      "team": "Clemson Tigers",
-      "keys": [
-        "displayOrder",
-        "statistics",
-        "team"
-      ],
-      "statistics_count": 1,
-      "category_shapes": [
-        {
-          "name": null,
-          "keys": [
-            "athletes",
-            "descriptions",
-            "keys",
-            "labels",
-            "names",
-            "totals"
-          ],
-          "athletes_count": 15,
-          "statistics_count": 0
-        }
-      ]
-    }
-  ],
+  "player_group_shapes": [],
   "leader_group_count": 2,
-  "leader_player_count": 6,
+  "leader_player_count": 8,
   "leader_group_shapes": [
     {
-      "team": "Clemson Tigers",
+      "team": "Hull City",
       "categories": [
         {
-          "name": "Points",
+          "name": "Total Shots",
           "leaders": 1
         },
         {
-          "name": "Assists",
+          "name": "Accurate Passes",
           "leaders": 1
         },
         {
-          "name": "Rebounds",
+          "name": "Defensive Interventions",
+          "leaders": 1
+        },
+        {
+          "name": "Saves",
           "leaders": 1
         }
       ]
     },
     {
-      "team": "Auburn Tigers",
+      "team": "Liverpool",
       "categories": [
         {
-          "name": "Points",
+          "name": "Total Shots",
           "leaders": 1
         },
         {
-          "name": "Assists",
+          "name": "Accurate Passes",
           "leaders": 1
         },
         {
-          "name": "Rebounds",
+          "name": "Defensive Interventions",
+          "leaders": 1
+        },
+        {
+          "name": "Saves",
           "leaders": 1
         }
       ]
     }
   ],
   "payload_sections": [
-    "againstTheSpread",
     "article",
     "boxscore",
     "broadcasts",
+    "commentary",
     "format",
     "gameInfo",
+    "hasOdds",
     "header",
+    "keyEvents",
+    "lastFiveGames",
     "leaders",
     "meta",
     "news",
     "odds",
     "pickcenter",
-    "plays",
+    "rosters",
+    "seasonseries",
     "standings",
     "videos",
-    "wallclockAvailable",
-    "winprobability"
+    "wallclockAvailable"
   ],
   "boxscore_sections": [
-    "players",
     "teams"
   ],
   "teams_in_boxscore": 2,
-  "player_groups_in_boxscore": 2
+  "player_groups_in_boxscore": 0
 }
