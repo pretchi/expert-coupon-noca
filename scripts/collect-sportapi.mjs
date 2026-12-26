@@ -1,4 +1,5 @@
 import fs from "node:fs/promises";
+import { createHash } from "node:crypto";
 
 const API = "https://sportapi.ai/api";
 const KEY = process.env.SPORTAPI_API_KEY || "";
@@ -44,6 +45,47 @@ if (status.auto_reactivate_at && Date.parse(status.auto_reactivate_at) <= now.ge
   delete status.block_reason;
   await write(statusPath, status);
 }
+// Validate cached SportAPI images before treating the daily logo job as complete.
+// The provider can return the same generic placeholder image for many unrelated teams.
+const logoCachePath = "data/sportapi-team-logos.json";
+const logoCache = await read(logoCachePath, { schema_version: 1, provider: "SportAPI.ai", teams: {} });
+if (!logoCache.teams || typeof logoCache.teams !== "object") logoCache.teams = {};
+const logoDir = "data/team-logos";
+const invalidLogoUrls = new Set();
+const hashGroups = new Map();
+for (const [key, entry] of Object.entries(logoCache.teams)) {
+  if (!entry?.file || !entry?.url) continue;
+  const filename = String(entry.file);
+  if (filename !== filename.split("/").pop()) continue;
+  try {
+    const bytes = await fs.readFile(logoDir + "/" + filename);
+    const digest = createHash("sha256").update(bytes).digest("hex");
+    if (!hashGroups.has(digest)) hashGroups.set(digest, []);
+    hashGroups.get(digest).push(key);
+  } catch {
+    invalidLogoUrls.add(entry.url);
+    logoCache.teams[key] = { ...entry, file: null, url: null, status: "cached_file_missing",
+      checked_at: now.toISOString(), retry_after: new Date(now.getTime() + 30 * 86400000).toISOString() };
+  }
+}
+const rejectedLogoKeys = new Set();
+for (const keys of hashGroups.values()) {
+  if (keys.length >= 5) for (const key of keys) rejectedLogoKeys.add(key);
+}
+for (const key of rejectedLogoKeys) {
+  const entry = logoCache.teams[key];
+  if (entry?.url) invalidLogoUrls.add(entry.url);
+  if (entry?.file) await fs.rm(logoDir + "/" + entry.file, { force: true }).catch(() => {});
+  logoCache.teams[key] = { ...entry, file: null, url: null, status: "generic_logo_rejected",
+    checked_at: now.toISOString(), retry_after: new Date(now.getTime() + 30 * 86400000).toISOString() };
+}
+if (rejectedLogoKeys.size) {
+  status.team_logo_collection_completed = false;
+  status.generic_logos_rejected = Number(status.generic_logos_rejected || 0) + rejectedLogoKeys.size;
+  await write(logoCachePath, logoCache);
+  console.warn("SportAPI.ai generic logos rejected:", rejectedLogoKeys.size);
+}
+
 if (status.last_attempt_date === today && status.state !== "quota_reset_ready" && status.team_logo_collection_completed) {
   console.log("SportAPI.ai skipped: daily request budget already used.");
   process.exit(0);
@@ -214,6 +256,14 @@ try {
 
 const data = await read(matchesPath, { matches: [] });
 const matches = Array.isArray(data.matches) ? data.matches : [];
+// Remove stale URLs that pointed to rejected generic images so a verified alternate badge can be used.
+for (const match of matches) {
+  for (const side of ["home", "away"]) {
+    for (const field of [side + "_sportapi_logo", side + "_logo", side + "_badge_url", "espn_" + side + "_logo"]) {
+      if (invalidLogoUrls.has(match[field])) delete match[field];
+    }
+  }
+}
 let added = 0, enriched = 0;
 for (const item of incoming) {
   const matchTime = Date.parse(item.date);
@@ -252,10 +302,6 @@ for (const item of incoming) {
 }
 
 // Download and cache actual SportAPI.ai team images during this same collection cycle.
-const logoCachePath = "data/sportapi-team-logos.json";
-const logoCache = await read(logoCachePath, { schema_version: 1, provider: "SportAPI.ai", teams: {} });
-if (!logoCache.teams || typeof logoCache.teams !== "object") logoCache.teams = {};
-const logoDir = "data/team-logos";
 await fs.mkdir(logoDir, { recursive: true });
 const logoBase = "https://pretchi.github.io/expert-coupon-noca/data/team-logos/";
 const logoTasks = new Map();
@@ -270,6 +316,7 @@ const addLogoTasks = item => {
     const cached = logoCache.teams[key];
     // Old cache entries may have been downloaded with another provider's numeric ID.
     if (cached?.name && norm(cached.name) !== norm(item[side])) delete logoCache.teams[key];
+    if (cached?.retry_after && Date.parse(cached.retry_after) <= now.getTime()) delete logoCache.teams[key];
     if (!logoCache.teams[key]) logoTasks.set(key, { sport, teamId: String(teamId), name: item[side] });
   }
 };
@@ -282,8 +329,16 @@ const dailyRemaining = Number(status.quota?.daily_remaining);
 const monthlyRemaining = Number(status.quota?.monthly_remaining);
 const logoBudget = Number.isFinite(dailyRemaining) && Number.isFinite(monthlyRemaining)
   ? Math.max(0, Math.min(80, dailyRemaining - 20, monthlyRemaining - 50)) : 0;
-let logosDownloaded = 0, logoRequests = 0;
+let logosDownloaded = 0, logoRequests = 0, logosRejected = 0;
 const logoErrors = [];
+const logoContentOwners = new Map();
+for (const [key, entry] of Object.entries(logoCache.teams)) {
+  if (!entry?.file || !entry?.url) continue;
+  try {
+    const bytes = await fs.readFile(logoDir + "/" + entry.file);
+    logoContentOwners.set(createHash("sha256").update(bytes).digest("hex"), key);
+  } catch {}
+}
 for (const [key, team] of logoTasks) {
   if (logoRequests >= logoBudget) break;
   try {
@@ -328,11 +383,22 @@ for (const [key, team] of logoTasks) {
     const extension = contentType.includes("svg") ? "svg" : contentType.includes("webp") ? "webp" : contentType.includes("jpeg") ? "jpg" : "png";
     const bytes = Buffer.from(await response.arrayBuffer());
     if (!bytes.length || bytes.length > 1024 * 1024 || !contentType.includes("image/")) throw new Error("Logo response is not a valid image");
+    const digest = createHash("sha256").update(bytes).digest("hex");
+    const previousOwner = logoContentOwners.get(digest);
+    if (previousOwner && previousOwner !== key) {
+      logoCache.teams[key] = { sport: team.sport, team_id: team.teamId, name: team.name || null,
+        file: null, url: null, source: "SportAPI.ai", status: "generic_or_duplicate_logo_rejected",
+        checked_at: new Date().toISOString(), retry_after: new Date(Date.now() + 30 * 86400000).toISOString() };
+      logosRejected++;
+      console.warn("SportAPI.ai duplicate/generic logo rejected:", key);
+      continue;
+    }
     const filename = team.sport + "-" + team.teamId + "." + extension;
     await fs.writeFile(logoDir + "/" + filename, bytes);
     logoCache.teams[key] = { sport: team.sport, team_id: team.teamId, name: team.name || null,
       file: filename, url: logoBase + filename, source: "SportAPI.ai", collected_at: new Date().toISOString() };
     logosDownloaded++;
+    logoContentOwners.set(digest, key);
   } catch (error) {
     logoErrors.push({ team: key, error: String(error).slice(0, 180) });
     console.warn("SportAPI.ai team logo skipped:", key, String(error));
@@ -412,7 +478,9 @@ status = { ...status,
   existing_fixtures_enriched: resumeLogoOnly ? (status.existing_fixtures_enriched || 0) : enriched,
   requests_made: status.requests_made,
   daily_request_budget_max: 94, logo_requests_made: logoRequests,
-  team_logos_downloaded: logosDownloaded, team_logos_cached: Object.keys(logoCache.teams).length,
+  team_logos_downloaded: logosDownloaded, team_logos_cached: Object.values(logoCache.teams).filter(entry => Boolean(entry?.url)).length,
+  team_logos_unavailable: Object.values(logoCache.teams).filter(entry => !entry?.url).length,
+  team_logos_rejected_this_run: logosRejected + rejectedLogoKeys.size,
   team_logos_pending: logoPending, logo_errors: logoErrors,
   team_logo_collection_completed: logoPending === 0, logo_resume_only: false, monthly_free_tier_limit: 7000,
   free_tier: true, no_odds_requested: true, completed_at: new Date().toISOString(), errors };
