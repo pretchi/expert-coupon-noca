@@ -65,8 +65,8 @@ for (const [year, additions] of moved) {
       merged.set(key, match);
       continue;
     }
-    const oldIsFinished = old.archive_status === "finished" || /^(finished|final|full_time|ft|completed|ended|post|after_extra_time)$/.test(String(old.status || "").toLowerCase().replace(/[.\\s-]+/g, "_"));
-    const incomingIsFinished = match.archive_status === "finished" || /^(finished|final|full_time|ft|completed|ended|post|after_extra_time)$/.test(String(match.status || "").toLowerCase().replace(/[.\\s-]+/g, "_"));
+    const oldIsFinished = old.archive_status === "finished" || /^(finished|final|full_time|ft|completed|ended|post|after_extra_time)$/.test(String(old.status || "").toLowerCase().replaceAll(".", "_").replaceAll(" ", "_").replaceAll("-", "_"));
+    const incomingIsFinished = match.archive_status === "finished" || /^(finished|final|full_time|ft|completed|ended|post|after_extra_time)$/.test(String(match.status || "").toLowerCase().replaceAll(".", "_").replaceAll(" ", "_").replaceAll("-", "_"));
     // A later stale LIVE snapshot must never overwrite a result already confirmed final.
     const keepFinal = oldIsFinished && !incomingIsFinished;
     merged.set(key, {
