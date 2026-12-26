@@ -587,6 +587,10 @@ dialog#modal .dossier-foot{margin-top:auto}
 <div class="hero-foot"><span>EXPERT COUPON / 2026</span><span>DES DONNÉES. DES PREUVES. PAS DE PROMESSES.</span></div>
 </section>
 <nav class="workspace-nav" aria-label="Accès rapide au travail"><a href="./analysis.html"><b>01</b><span>Analyses vérifiées</span></a><a href="./calendar.html"><b>02</b><span>Toutes les rencontres à venir</span></a><a href="./live.html"><b>03</b><span>Rencontres en direct</span></a><a href="./status.html"><b>05</b><span>Pilotage du système</span></a></nav>
+<section class="analysis-shelf" id="analysisShelf" aria-label="Analyses vérifiées">
+ <div class="sectionhead"><div><h3>ANALYSES VÉRIFIÉES</h3><p class="hint">Rencontres disposant déjà d’une simulation publiée et de données sportives vérifiées.</p></div><strong id="analysisCount">—</strong></div>
+ <div id="analysisCards" class="analysis-shelf-grid analysis-square-grid"><div class="empty analysis-empty">Chargement des analyses…</div></div>
+</section>
 <div class="workspace-kicker">01 · CHOISIR LE SPORT</div>
 <nav class="toolbar" id="sports"><button class="tab active" data-sport="all">🌐 Tous</button><button class="tab" data-sport="football">⚽ Football</button><button class="tab" data-sport="basketball">🏀 Basket</button></nav>
 <section class="match-search" id="matchSearch" aria-label="Recherche de rencontres">
@@ -667,6 +671,7 @@ async function applyTeamBadges(rows){
  }
 }
 let simulationByMatch=new Map(),simulationCoverage=null,basketballSimulationByMatch=new Map();
+let analysisVisibleLimit=80;
 let localAiBusy=false;
 const collapsedDays=new Set();
 const MATCHES_PER_BATCH=80;
@@ -946,7 +951,8 @@ function renderAnalysisShelf(base){
   if(m.sport==='basketball')return m.basketball_analysis?.status==='available'&&!!m.basketball_analysis?.projection;
   return m.analysis_status==='available'||m.analysis?.status==='available'||m.sport_analysis?.status==='available';
  }).sort((a,b)=>Date.parse(a.date)-Date.parse(b.date));
- const count=$('analysisCount');if(count)count.textContent=String(analyzed.length);
+ const totalAnalyzed=analyzed.length,visibleAnalyzed=analyzed.slice(0,analysisVisibleLimit);
+ const count=$('analysisCount');if(count)count.textContent=String(totalAnalyzed);
  if(!analyzed.length){
   shelf.classList.add('analysis-square-grid');
   shelf.innerHTML='<div class="empty analysis-empty"><strong>Aucune rencontre analysée pour le moment</strong><p>Seules les rencontres ayant reçu une analyse calculée à partir de données sportives réelles apparaîtront ici. Le calendrier reste séparé.</p></div>';
@@ -954,7 +960,7 @@ function renderAnalysisShelf(base){
  }
  const pct=v=>Number.isFinite(Number(v))?Number(v).toFixed(1)+'%':'—';
  const groups=new Map();
- for(const match of analyzed){const key=dayKey(match.date);if(!groups.has(key))groups.set(key,[]);groups.get(key).push(match);}
+ for(const match of visibleAnalyzed){const key=dayKey(match.date);if(!groups.has(key))groups.set(key,[]);groups.get(key).push(match);}
  const card=m=>{
   const sim=simulationByMatch.get(String(m.id)),p=m.prediction||{},basket=m.basketball_analysis||{};
   let signal='Analyse disponible',confidence='limitée',sample='Échantillon non communiqué';
@@ -979,11 +985,13 @@ function renderAnalysisShelf(base){
   return '<button type="button" class="analysis-tile" data-analysis-id="'+esc(m.id)+'" aria-label="Ouvrir l’analyse complète de '+esc(m.home)+' contre '+esc(m.away)+'"><span class="analysis-tile-top"><span>'+esc(info.flag||'🏟️')+' '+esc(m.competition||m.sport)+'</span><b>'+esc(timeLabel(m.date))+'</b></span><span class="analysis-tile-teams"><strong>'+esc(m.home)+'</strong><i>VS</i><strong>'+esc(m.away)+'</strong></span><span class="analysis-tile-signal">'+esc(signal)+'</span><span class="analysis-tile-bottom"><span>Confiance '+esc(confidence)+'</span><small>'+esc(sample)+' · '+sourceCount+' source(s) recensée(s)</small></span></button>';
  };
  shelf.classList.add('analysis-square-grid');
- shelf.innerHTML=[...groups.entries()].map(([key,items])=>'<section class="analysis-day"><div class="dayheading"><strong>📅 '+esc(dayTitle(key))+'</strong><span>'+items.length+' analyse'+(items.length>1?'s':'')+'</span></div><div class="analysis-squares">'+items.map(card).join('')+'</div></section>').join('');
+ shelf.innerHTML=[...groups.entries()].map(([key,items])=>'<section class="analysis-day"><div class="dayheading"><strong>📅 '+esc(dayTitle(key))+'</strong><span>'+items.length+' analyse'+(items.length>1?'s':'')+'</span></div><div class="analysis-squares">'+items.map(card).join('')+'</div></section>').join('')+(visibleAnalyzed.length<totalAnalyzed?'<div class="load-more-wrap"><button type="button" class="primary" data-analysis-more>Afficher plus d’analyses · '+visibleAnalyzed.length+' / '+totalAnalyzed+'</button></div>':'');
  shelf.querySelectorAll('[data-analysis-id]').forEach(button=>button.addEventListener('click',()=>{
   const match=analyzed.find(m=>String(m.id)===button.dataset.analysisId);
   if(match)toggleMatchDetails(match);
  }));
+ const more=shelf.querySelector('[data-analysis-more]');
+ if(more)more.addEventListener('click',()=>{analysisVisibleLimit+=80;renderAnalysisShelf(base);});
 }
 function render(){
  const base=filtered();
