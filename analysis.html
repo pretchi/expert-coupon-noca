@@ -462,4 +462,40 @@ dialog#detail.dialog #detailContent .detail b,
 dialog#detail.dialog #detailContent .detail strong{font-weight:900!important}
 </style>
 
+<style id="analysis-detail-font-weight-strong">
+/* Police plus nette, un peu plus grande et franchement lisible dans les fiches */
+dialog#detail.dialog #detailContent .detail,
+dialog#detail.dialog #detailContent .detail p,
+dialog#detail.dialog #detailContent .detail li,
+dialog#detail.dialog #detailContent .detail span,
+dialog#detail.dialog #detailContent .detail summary,
+dialog#detail.dialog #detailContent .detail td,
+dialog#detail.dialog #detailContent .detail th,
+dialog#detail.dialog #detailContent .detail small,
+dialog#detail.dialog #detailContent .detail .muted,
+dialog#detail.dialog #detailContent .detail label{
+  font-family:Arial,Roboto,"Helvetica Neue",sans-serif!important;
+  font-size:14px!important;
+  font-weight:750!important;
+  line-height:1.7!important;
+  -webkit-font-smoothing:antialiased;
+  text-rendering:optimizeLegibility;
+}
+dialog#detail.dialog #detailContent .detail h3{
+  font-family:Arial,Roboto,"Helvetica Neue",sans-serif!important;
+  font-size:16px!important;
+  font-weight:900!important;
+}
+dialog#detail.dialog #detailContent .detail b,
+dialog#detail.dialog #detailContent .detail strong{
+  font-family:Arial,Roboto,"Helvetica Neue",sans-serif!important;
+  font-weight:900!important;
+}
+@media(max-width:650px){
+  dialog#detail.dialog #detailContent .detail p,
+  dialog#detail.dialog #detailContent .detail li,
+  dialog#detail.dialog #detailContent .detail span,
+  dialog#detail.dialog #detailContent .detail summary{font-size:14px!important}
+}
+</style>
 </body></html>
