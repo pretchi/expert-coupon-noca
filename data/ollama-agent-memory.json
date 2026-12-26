@@ -1,0 +1,40 @@
+{
+  "schema_version": 1,
+  "generated_at": "2026-12-26T04:29:09.474Z",
+  "purpose": "Contexte compact des contrôles d'agents à transmettre à Ollama au moment de l'analyse.",
+  "agent_summary": {
+    "generated_at": "2026-12-26T04:26:08.185Z",
+    "matches_reviewed": 3417,
+    "multi_source_matches": 171,
+    "recommendations_published": 0,
+    "queued_deep_review_tasks": 147,
+    "completed_deep_review_tasks": 393,
+    "football": {
+      "reviewed": 2518,
+      "insufficient_evidence": 2419,
+      "partial_evidence": 99
+    },
+    "basketball": {
+      "reviewed": 899,
+      "insufficient_evidence": 689,
+      "partial_evidence": 210
+    },
+    "policy": "Aucune recommandation de pari sans preuves sportives vérifiées, comparables et suffisamment récentes."
+  },
+  "verified_learning": {
+    "generated_at": "2026-12-26T04:26:05.247Z",
+    "settled_verified_predictions": 0,
+    "pending_predictions": 108,
+    "overall": {
+      "sample_size": 0,
+      "accuracy_percent": null,
+      "mean_brier_score_1x2": null,
+      "mean_log_loss": null
+    },
+    "confidence_calibration": [],
+    "lessons": [],
+    "automatic_parameter_changes": false,
+    "bookmaker_data_used": false
+  },
+  "matches": []
+}
