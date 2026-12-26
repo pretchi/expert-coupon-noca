@@ -69,6 +69,22 @@ for (const row of history) {
   if (!uniqueHistory.has(key)) uniqueHistory.set(key, row);
 }
 const historicalRows = [...uniqueHistory.values()];
+
+// Index verified history once by sport and normalized team. The previous
+// implementation rescanned and resorted the full historical dataset twice
+// for every upcoming fixture, which became quadratic as the archives grew.
+const historyByTeam = new Map();
+for (const row of historicalRows) {
+  for (const teamName of [row.home, row.away]) {
+    const key = `${row.sport}|${normalize(teamName)}`;
+    if (!historyByTeam.has(key)) historyByTeam.set(key, []);
+    const result = toTeamResult(row, teamName);
+    if (result) historyByTeam.get(key).push(result);
+  }
+}
+for (const rows of historyByTeam.values()) {
+  rows.sort((a, b) => Date.parse(b.date) - Date.parse(a.date));
+}
 const toTeamResult = (row, teamName) => {
   const isHome = normalize(row.home) === normalize(teamName);
   const isAway = normalize(row.away) === normalize(teamName);
@@ -136,10 +152,8 @@ for (const match of matches) {
   const byTeam = [];
   for (const side of ["home", "away"]) {
     const teamName = match[side];
-    const rows = historicalRows
-      .filter(row => row.sport === match.sport && Date.parse(row.date) < kickoff)
-      .map(row => toTeamResult(row, teamName)).filter(Boolean)
-      .sort((a, b) => Date.parse(b.date) - Date.parse(a.date));
+    const indexedRows = historyByTeam.get(`${match.sport}|${normalize(teamName)}`) || [];
+    const rows = indexedRows.filter(row => Date.parse(row.date) < kickoff).slice(0, 10);
     const existing = (Array.isArray(match.historical_team_results) ? match.historical_team_results : [])
       .find(item => normalize(item.team) === normalize(teamName));
     const merged = new Map();
