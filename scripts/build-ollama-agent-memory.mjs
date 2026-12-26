@@ -13,8 +13,8 @@ const normalize = value => String(value || "")
   .normalize("NFD").replace(/[\u0300-\u036f]/g, "")
   .toLowerCase().replace(/[^a-z0-9]+/g, " ").trim();
 const STAT_METRICS = {
-  football:["totalShots","shotsOnTarget","wonCorners","foulsCommitted","yellowCards","redCards","offsides","saves","possessionPct","totalTackles"],
-  basketball:["fieldGoalPct","threePointFieldGoalPct","freeThrowPct","totalRebounds","offensiveRebounds","defensiveRebounds","assists","steals","blocks","turnovers"]
+  football:["totalShots","shotsOnTarget","wonCorners","foulsCommitted","yellowCards","saves"],
+  basketball:["fieldGoalPct","threePointFieldGoalPct","freeThrowPct","totalRebounds","assists","turnovers"]
 };
 const compactStatistics = (fixture,sport) => {
   if(!fixture||typeof fixture!=="object")return null;
