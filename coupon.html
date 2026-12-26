@@ -135,7 +135,7 @@ function sources(r){const a=[...(r.prediction?.evidence?.source_urls||[]),...(r.
 function renderAnalyses(){
  $('analysisCount').textContent=state.rows.length;
  const usable=state.rows.filter(r=>r.options.length);
- $('marketCount').textContent=usable.length;
+ $('marketCount').textContent=usable.reduce((n,r)=>n+r.options.length,0);
  $('eligibleLabel').textContent=state.rows.length+' match(s)';
  $('analyses').innerHTML=state.rows.length?state.rows.map(r=>{
   const m=r.match,opts=r.options;
