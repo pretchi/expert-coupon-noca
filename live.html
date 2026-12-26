@@ -216,7 +216,7 @@ function detailBlocks(obj){
    return '<li><b>'+when+'</b> · '+kind.icon+' '+esc(kind.label)+(side?' · '+esc(side):'')+(player?' · '+esc(player):'')+(assist?' (passe : '+esc(assist)+')':'')+score+'</li>';
   }).join('');
   sections.push('<section class="detail-section" id="liveEvents"><h3>Événements du match</h3><ul class="detail-list">'+rows+'</ul></section>');
- }else if(Array.isArray(match?.incidents)){
+ }else{
   sections.push('<section class="detail-section"><h3>Événements du match</h3><p class="detail-empty">Aucun événement détaillé communiqué pour le moment.</p></section>');
  }
  const statRows=[];
@@ -251,10 +251,11 @@ function detailBlocks(obj){
    }
   }
   if(groups.length)sections.push('<section class="detail-section" id="liveLineups"><h3>Compositions</h3><div class="detail-grid">'+groups.join('')+'</div></section>');
- }
+  else sections.push('<section class="detail-section" id="liveLineups"><h3>Compositions</h3><p class="detail-empty">Aucune composition communiquée par SportScore pour cette rencontre.</p></section>');
+ }else sections.push('<section class="detail-section" id="liveLineups"><h3>Compositions</h3><p class="detail-empty">Aucune composition communiquée par SportScore pour cette rencontre.</p></section>');
  const skip=new Set(['id','match_id','slug','url','sport','home','away','home_logo','away_logo','home_score','away_score','home_shootout_score','away_shootout_score','status','status_text','competition','competition_logo','country_logo','incidents','stats','lineups','tracker','updated','updated_at','time','live_minute','coverage_mlive']);
  const scalar=Object.entries(match&&typeof match==='object'?match:{}).filter(([k,v])=>!skip.has(k.toLowerCase())&&v!==null&&v!==undefined&&v!==''&&typeof v!=='object');
- if(match?.coverage_mlive===false)sections.push('<section class="detail-section" id="liveCoverage"><h3>Couverture des événements</h3><p class="detail-empty">Couverture détaillée limitée selon SportScore pour cette rencontre.</p></section>');
+ sections.push('<section class="detail-section" id="liveCoverage"><h3>Couverture des événements</h3><p class="detail-empty">'+(match?.coverage_mlive===false?'Couverture détaillée limitée selon SportScore pour cette rencontre.':match?.coverage_mlive===true?'SportScore signale une couverture live active pour cette rencontre.':'Le niveau de couverture détaillée n’est pas précisé par SportScore.')+'</p></section>');
  if(scalar.length)sections.push('<section class="detail-section" id="liveInfo"><h3>Informations complémentaires</h3><div class="detail-grid">'+scalar.map(([k,v])=>'<div class="detail-item"><b>'+esc(labelize(k))+'</b><span>'+esc(valueText(v))+'</span></div>').join('')+'</div></section>');
  return sections;
 }
