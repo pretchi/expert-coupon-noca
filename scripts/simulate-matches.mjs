@@ -132,7 +132,7 @@ const coverage = { football_fixtures_considered: candidates.length, simulated: 0
   archive_confirmed_score_records: archiveConfirmedScores, archive_research_generated_at: archiveMemoryFresh ? archiveMemory.generated_at : null,
   fixtures_with_archived_history: 0,
   fixtures_with_verified_head_to_head: candidates.filter(item => (item.head_to_head?.matches || []).length > 0 || hasArchivedHeadToHead(item)).length,
-  markets_predicted: ["1X2", "double_chance", "total_goals", "both_teams_to_score", "top_exact_scores"],
+  markets_predicted: ["1X2", "double_chance", "draw_no_bet", "total_goals_0_5_to_5_5", "team_total_goals", "both_teams_to_score", "clean_sheet", "win_to_nil", "total_goals_bands", "winning_margin", "result_and_btts", "top_10_exact_scores"],
   markets_waiting_for_event_data: ["shots", "shots_on_target", "corners", "yellow_cards", "red_cards",
     "fouls", "throw_ins", "offsides", "goalkeeper_saves", "player_props"] };
 
@@ -160,14 +160,28 @@ for (const fixture of candidates) {
   const lambdaHome = Math.max(0.15, Math.min(4.5, (homeAttack + awayDefence) / 2));
   const lambdaAway = Math.max(0.15, Math.min(4.5, (awayAttack + homeDefence) / 2));
   const homeP = poisson(lambdaHome), awayP = poisson(lambdaAway);
-  let homeWin = 0, draw = 0, awayWin = 0, over = { "1.5": 0, "2.5": 0, "3.5": 0, "4.5": 0 }, btts = 0;
+  let homeWin = 0, draw = 0, awayWin = 0, over = { "0.5": 0, "1.5": 0, "2.5": 0, "3.5": 0, "4.5": 0, "5.5": 0 }, btts = 0;
+  const homeTeamOver = { "0.5": 0, "1.5": 0, "2.5": 0 }, awayTeamOver = { "0.5": 0, "1.5": 0, "2.5": 0 };
+  let homeCleanSheet = 0, awayCleanSheet = 0, homeWinToNil = 0, awayWinToNil = 0;
+  const totalBands = { "0-1": 0, "2-3": 0, "4+": 0 };
+  const marginBands = { "home_by_1": 0, "home_by_2+": 0, "draw": 0, "away_by_1": 0, "away_by_2+": 0 };
   const scores = [];
   for (let h = 0; h < homeP.length; h++) for (let a = 0; a < awayP.length; a++) {
     const probability = homeP[h] * awayP[a];
     if (h > a) homeWin += probability; else if (h === a) draw += probability; else awayWin += probability;
     const total = h + a;
     for (const line of Object.keys(over)) if (total > Number(line)) over[line] += probability;
+    for (const line of Object.keys(homeTeamOver)) if (h > Number(line)) homeTeamOver[line] += probability;
+    for (const line of Object.keys(awayTeamOver)) if (a > Number(line)) awayTeamOver[line] += probability;
     if (h > 0 && a > 0) btts += probability;
+    if (a === 0) homeCleanSheet += probability;
+    if (h === 0) awayCleanSheet += probability;
+    if (h > a && a === 0) homeWinToNil += probability;
+    if (a > h && h === 0) awayWinToNil += probability;
+    if (total <= 1) totalBands["0-1"] += probability; else if (total <= 3) totalBands["2-3"] += probability; else totalBands["4+"] += probability;
+    if (h > a) marginBands[h-a===1 ? "home_by_1" : "home_by_2+"] += probability;
+    else if (a > h) marginBands[a-h===1 ? "away_by_1" : "away_by_2+"] += probability;
+    else marginBands.draw += probability;
     scores.push({ score: h + "-" + a, probability });
   }
   scores.sort((a, b) => b.probability - a.probability);
@@ -210,7 +224,24 @@ for (const fixture of candidates) {
         line: Number(line), over_percent: round(probability), under_percent: round(1 - probability)
       })),
       both_teams_to_score: { yes_percent: round(btts), no_percent: round(1 - btts) },
-      most_likely_scores: scores.slice(0, 5).map(item => ({ score: item.score, probability_percent: round(item.probability) }))
+      most_likely_scores: scores.slice(0, 10).map(item => ({ score: item.score, probability_percent: round(item.probability) })),
+      team_total_goals: {
+        home: Object.entries(homeTeamOver).map(([line, probability]) => ({ line: Number(line), over_percent: round(probability), under_percent: round(1-probability) })),
+        away: Object.entries(awayTeamOver).map(([line, probability]) => ({ line: Number(line), over_percent: round(probability), under_percent: round(1-probability) }))
+      },
+      clean_sheet: { home_percent: round(homeCleanSheet), away_percent: round(awayCleanSheet) },
+      win_to_nil: { home_percent: round(homeWinToNil), away_percent: round(awayWinToNil) },
+      total_goals_bands: Object.entries(totalBands).map(([range, probability]) => ({ range, probability_percent: round(probability) })),
+      winning_margin: Object.entries(marginBands).map(([margin, probability]) => ({ margin, probability_percent: round(probability) })),
+      draw_no_bet: {
+        home_percent: homeWin+draw > 0 ? round(homeWin/(homeWin+awayWin)) : null,
+        away_percent: homeWin+awayWin > 0 ? round(awayWin/(homeWin+awayWin)) : null
+      },
+      result_and_btts: [
+        { selection: "1+BTTS", probability_percent: round(outcomes.find(x=>x.selection==="1").probability * (btts ? 1 : 0)) },
+        { selection: "X+BTTS", probability_percent: round(scores.filter(x=>x.score.split("-").every(v=>Number(v)>0) && x.score.split("-")[0]===x.score.split("-")[1]).reduce((sum,x)=>sum+x.probability,0)) },
+        { selection: "2+BTTS", probability_percent: round(scores.filter(x=>{const [h,a]=x.score.split("-").map(Number);return a>h&&h>0;}).reduce((sum,x)=>sum+x.probability,0)) }
+      ]
     },
     evidence: { home_recent_matches: homeRows.length, away_recent_matches: awayRows.length,
       minimum_sample: sample, source_urls: sourceUrls, source_count: sourceUrls.length, source_domain_count: sourceDomains.length,
