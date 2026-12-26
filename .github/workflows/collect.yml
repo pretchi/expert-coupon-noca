@@ -203,7 +203,7 @@ jobs:
               fi
               while IFS= read -r file; do
                 case "$file" in
-                  data/matches.json|data/calendar.json|data/external-sports-knowledge.json|data/openligadb-data.json|data/openligadb-status.json|data/thesportsdb-status.json|data/espn-status.json|data/tavily-discovery-status.json|data/balldontlie-data.json|data/balldontlie-status.json|data/football-data-org-status.json|data/sportapi-status.json|data/api-quota-status.json|data/sporting-events-cache.json|data/sporting-events-status.json|data/openfootball-cache.json|data/openfootball-status.json|data/football-statistical-priors.json|data/forecast-zone-status.json|data/sportsevents24-cache.json|data/sportsevents24-status.json|data/source-observations.json|data/source-registry.json|data/archive/*|data/match-details/*)
+                  data/*.json|data/archive/*|data/match-details/*|data/team-logos/*)
                     git checkout --theirs -- "$file"
                     git add "$file"
                     ;;
