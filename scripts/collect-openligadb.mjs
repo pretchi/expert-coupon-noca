@@ -180,6 +180,22 @@ for (const [index, league] of targets.entries()) {
   }
 }
 
+// Retain verified historical match results across rotating competition cycles.
+let previousSnapshot = { matches: [] };
+try { previousSnapshot = JSON.parse(await fs.readFile("data/openligadb-data.json", "utf8")); } catch {}
+const historyCutoff = now.getTime() - 3 * 365 * 86400000;
+const retainedById = new Map();
+for (const row of [...(Array.isArray(previousSnapshot.matches) ? previousSnapshot.matches : []), ...collected]) {
+  const timestamp = Date.parse(row.date || "");
+  if (!row.match_is_finished || !Number.isFinite(timestamp) || timestamp < historyCutoff) continue;
+  const key = String(row.openligadb_match_id || row.external_id || row.id || "");
+  if (!key) continue;
+  retainedById.set(key, row);
+}
+const retainedHistory = [...retainedById.values()]
+  .sort((a, b) => Date.parse(a.date) - Date.parse(b.date))
+  .slice(-25000);
+
 const snapshot = {
   provider: "OpenLigaDB",
   api: API,
@@ -195,7 +211,10 @@ const snapshot = {
   collection_slot: collectionSlot,
   rotation_offset: cycleOffset,
   matches_count: collected.length,
-  matches: collected,
+  current_cycle_matches: collected.length,
+  retained_finished_history: retainedHistory.length,
+  history_retention_years: 3,
+  matches: [...retainedHistory, ...collected.filter(row => !row.match_is_finished)],
   failures
 };
 await fs.mkdir("data", { recursive: true });
