@@ -23,10 +23,10 @@ for (const original of active) {
   }
   const match = original;
   const sourceStatus = String(match.status || "").toLowerCase().replace(/[.\s-]+/g, "_");
-  const explicitlyFinished = /^(finished|final|full_time|ft|completed|ended)$/.test(sourceStatus);
-  const explicitlyStarted = /^(live|in_progress|inprogress|in_play|playing|1h|2h|3h|4h|ht|break|1st_half|first_half|2nd_half|second_half|half_time|halftime|extra_time|overtime|penalties|q[1-4]|quarter_[1-4]|period_[1-4]|1st_quarter|2nd_quarter|3rd_quarter|4th_quarter)$/.test(sourceStatus);
-  // A source-confirmed live match leaves the active calendar immediately.
-  // A past kickoff alone is not enough to claim that a match has started.
+  const explicitlyFinished = /^(finished|final|full_time|ft|completed|ended|post|after_extra_time)$/.test(sourceStatus);
+  const explicitlyStarted = /^(live|live_now|started|match_started|in|in_progress|inprogress|in_play|playing|playing_now|1h|2h|3h|4h|ht|half_time|halftime|break|1st_half|first_half|2nd_half|second_half|extra_time|overtime|penalties|q[1-4]|quarter_[1-4]|period_[1-4]|1st_period|2nd_period|3rd_period|4th_period|1st_quarter|2nd_quarter|3rd_quarter|4th_quarter)$/.test(sourceStatus);
+  // Any source-confirmed started match leaves active fixtures immediately and is archived,
+  // including live periods/halves. A past kickoff alone is not enough to claim it started.
   const safelyPast = Number.isFinite(kickoff) && kickoff < cutoff && !explicitlyStarted;
   if (!explicitlyFinished && !explicitlyStarted && !safelyPast) {
     keep.push(match);
