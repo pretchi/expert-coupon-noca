@@ -63,6 +63,19 @@ if (previousStatus.blocked_until_manual_review) {
   process.exit(0);
 }
 
+// The quota monitor calls Tavily's non-credit /usage endpoint before search.
+const quotaMonitorPath = "data/api-quota-status.json";
+let quotaMonitor = {};
+try { quotaMonitor = JSON.parse(await fs.readFile(quotaMonitorPath, "utf8")); } catch {}
+const tavilyQuota = quotaMonitor.providers?.tavily;
+if (key && freeQuotaConfirmed && tavilyQuota && tavilyQuota.allow_search === false) {
+  status.state = tavilyQuota.state || "quota_wait";
+  status.note = tavilyQuota.note || "Tavily search held by quota monitor; no search request sent.";
+  status.quota = tavilyQuota;
+  await fs.writeFile(statusPath, JSON.stringify(status, null, 2) + "\n");
+  console.log(status.note);
+  process.exit(0);
+}
 if (!freeQuotaConfirmed) {
   status.note = "Aucun appel envoyé : quota gratuit et absence de facturation au dépassement non confirmés.";
   status.state = "waiting_for_free_quota_confirmation";

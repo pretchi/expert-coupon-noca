@@ -97,6 +97,14 @@ async function main() {
     console.log("BALLDONTLIE blocked until manual review; zero requests.");
     return;
   }
+  if (status.auto_reactivate_at && Date.parse(status.auto_reactivate_at) > now.getTime()) {
+    console.log("BALLDONTLIE rate-limit reset pending until " + status.auto_reactivate_at + "; zero requests.");
+    return;
+  }
+  if (status.auto_reactivate_at && Date.parse(status.auto_reactivate_at) <= now.getTime()) {
+    status.blocked_until_manual_review = false; status.state = "quota_reset_ready";
+    delete status.auto_reactivate_at; delete status.block_reason; await writeJson(statusPath, status);
+  }
   if (status.last_attempt_date === today) {
     console.log("BALLDONTLIE skipped: this four-hour slot has already been used.");
     return;
@@ -118,10 +126,20 @@ async function main() {
       headers: { Authorization: apiKey, accept: "application/json", "user-agent": "ExpertCoupon/1.0" },
       signal: AbortSignal.timeout(12000)
     });
+    status.quota = {
+      limit: Number(response.headers.get("x-ratelimit-limit")) || null,
+      remaining: Number(response.headers.get("x-ratelimit-remaining")) || null,
+      reset: response.headers.get("x-ratelimit-reset") || null,
+      observed_at: now.toISOString()
+    };
     if (!response.ok) {
-      const blocked = [401, 403, 429].includes(response.status);
-      status = { ...status, state: blocked ? "blocked_until_manual_review" : "error",
-        blocked_until_manual_review: blocked, http_status: response.status,
+      const manualBlock = [401, 403].includes(response.status), quotaBlock = response.status === 429;
+      const resetRaw = Number(response.headers.get("x-ratelimit-reset"));
+      const resetMs = resetRaw > 1e12 ? resetRaw : resetRaw > 0 ? resetRaw * 1000 : now.getTime() + 15 * 60 * 1000;
+      status = { ...status, state: manualBlock ? "blocked_until_manual_review" : quotaBlock ? "quota_wait" : "error",
+        blocked_until_manual_review: manualBlock,
+        ...(quotaBlock ? { block_reason: "quota_or_rate_limit", auto_reactivate_at: new Date(resetMs + 5000).toISOString() } : {}),
+        http_status: response.status,
         error: "BALLDONTLIE HTTP " + response.status + "; no retry." };
       await writeJson(statusPath, status);
       console.warn(status.error);

@@ -22,6 +22,14 @@ if(status.blocked_until_manual_review){
  console.log("football-data.org blocked until manual review; zero requests.");
  process.exit(0);
 }
+if(status.auto_reactivate_at && Date.parse(status.auto_reactivate_at)>now.getTime()){
+ console.log("football-data.org rate-limit reset pending until "+status.auto_reactivate_at+"; zero requests.");
+ process.exit(0);
+}
+if(status.auto_reactivate_at && Date.parse(status.auto_reactivate_at)<=now.getTime()){
+ status.blocked_until_manual_review=false; status.state="quota_reset_ready";
+ delete status.auto_reactivate_at; delete status.block_reason; await write(statusPath,status);
+}
 if(status.last_attempt_date===today){
  console.log("football-data.org skipped: one daily request already used.");
  process.exit(0);
@@ -35,10 +43,15 @@ await write(statusPath,status);
 let payload;
 try{
  const response=await fetch(url,{headers:{"X-Auth-Token":apiKey,accept:"application/json","user-agent":"ExpertCoupon-free-fixture-collector/1.0"},signal:AbortSignal.timeout(15000)});
+ status.quota={requests_available_minute:Number(response.headers.get("x-requests-available-minute"))||null,
+  seconds_to_counter_reset:Number(response.headers.get("x-requestcounter-reset"))||null,observed_at:now.toISOString()};
  if(!response.ok){
-  const blocked=[401,403,429].includes(response.status);
-  status={...status,state:blocked?"blocked_until_manual_review":"error_no_retry_today",
-   blocked_until_manual_review:blocked,http_status:response.status,
+  const manualBlock=[401,403].includes(response.status), quotaBlock=response.status===429;
+  const resetSeconds=Number(response.headers.get("x-requestcounter-reset"));
+  status={...status,state:manualBlock?"blocked_until_manual_review":quotaBlock?"quota_wait":"error_no_retry_today",
+   blocked_until_manual_review:manualBlock,
+   ...(quotaBlock?{block_reason:"quota_or_rate_limit",auto_reactivate_at:new Date(now.getTime()+(resetSeconds>0?resetSeconds*1000:60*60*1000)+5000).toISOString()}:{}),
+   http_status:response.status,
    error:"football-data.org HTTP "+response.status+"; no retry."};
   await write(statusPath,status);console.warn(status.error);process.exit(0);
  }

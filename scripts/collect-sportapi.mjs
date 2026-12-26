@@ -33,6 +33,17 @@ if (status.blocked_until_manual_review) {
   console.log("SportAPI.ai blocked until manual review; zero requests.");
   process.exit(0);
 }
+if (status.auto_reactivate_at && Date.parse(status.auto_reactivate_at) > now.getTime()) {
+  console.log("SportAPI.ai quota reset pending until " + status.auto_reactivate_at + "; zero requests.");
+  process.exit(0);
+}
+if (status.auto_reactivate_at && Date.parse(status.auto_reactivate_at) <= now.getTime()) {
+  status.blocked_until_manual_review = false;
+  status.state = "quota_reset_ready";
+  delete status.auto_reactivate_at;
+  delete status.block_reason;
+  await write(statusPath, status);
+}
 if (status.last_attempt_date === today) {
   console.log("SportAPI.ai skipped: daily request budget already used.");
   process.exit(0);
@@ -52,9 +63,32 @@ const request = async (url) => {
       "user-agent": "ExpertCoupon-free-sports-collector/1.0" },
     signal: AbortSignal.timeout(15000)
   });
+  status.quota = {
+    daily_limit: Number(response.headers.get("x-ratelimit-limit")) || null,
+    daily_remaining: Number(response.headers.get("x-ratelimit-remaining")) || null,
+    daily_reset_at: Number(response.headers.get("x-ratelimit-reset")) || null,
+    monthly_limit: Number(response.headers.get("x-ratelimit-month-limit")) || null,
+    monthly_remaining: Number(response.headers.get("x-ratelimit-month-remaining")) || null,
+    monthly_reset_at: Number(response.headers.get("x-ratelimit-month-reset")) || null,
+    observed_at: new Date().toISOString()
+  };
+  await write(statusPath, status);
   if (!response.ok) {
     const error = new Error("SportAPI.ai HTTP " + response.status);
     error.status = response.status;
+    if (response.status === 429) {
+      let body = {};
+      try { body = await response.clone().json(); } catch {}
+      const retry = Number(response.headers.get("retry-after"));
+      const dailyReset = status.quota.daily_reset_at;
+      const monthlyReset = status.quota.monthly_reset_at;
+      const monthlyExhausted = body.scope === "month" || status.quota.monthly_remaining === 0;
+      const resetAt = monthlyExhausted && monthlyReset ? monthlyReset * 1000
+        : retry ? Date.now() + retry * 1000
+        : dailyReset ? dailyReset * 1000
+        : Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate() + 1);
+      error.autoReactivateAt = new Date(resetAt + 5000).toISOString();
+    }
     throw error;
   }
   const payload = await response.json();
@@ -145,9 +179,13 @@ try {
     }
   }
 } catch (error) {
-  const blocked = [401, 403, 429].includes(error.status);
-  status = { ...status, state: blocked ? "blocked_until_manual_review" : "error_no_retry_today",
-    blocked_until_manual_review: blocked, http_status: error.status || null,
+  const manualBlock = [401, 403].includes(error.status);
+  const quotaBlock = error.status === 429;
+  status = { ...status,
+    state: manualBlock ? "blocked_until_manual_review" : quotaBlock ? "quota_wait" : "error_no_retry_today",
+    blocked_until_manual_review: manualBlock,
+    ...(quotaBlock ? { block_reason: "quota_or_rate_limit", auto_reactivate_at: error.autoReactivateAt || new Date(Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate() + 1) + 5000).toISOString() } : {}),
+    http_status: error.status || null,
     error: String(error).slice(0, 240), errors, completed_at: new Date().toISOString() };
   await write(statusPath, status);
   console.warn("SportAPI.ai stopped; no retry:", status.error);

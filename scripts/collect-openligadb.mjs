@@ -21,6 +21,14 @@ if (previousStatus.blocked_until_manual_review) {
   console.log("OpenLigaDB blocked until quota/access conditions are manually re-verified.");
   process.exit(0);
 }
+if (previousStatus.auto_reactivate_at && Date.parse(previousStatus.auto_reactivate_at) > now.getTime()) {
+  console.log("OpenLigaDB rate-limit reset pending until " + previousStatus.auto_reactivate_at + ".");
+  process.exit(0);
+}
+if (previousStatus.auto_reactivate_at && Date.parse(previousStatus.auto_reactivate_at) <= now.getTime()) {
+  previousStatus.blocked_until_manual_review = false;
+  delete previousStatus.auto_reactivate_at; delete previousStatus.block_reason;
+}
 if (previousStatus.last_attempt_slot === collectionSlot) {
   console.log("OpenLigaDB skipped: this four-hour collection slot has already used its request budget.");
   process.exit(0);
@@ -57,10 +65,11 @@ try {
   runStatus.requests_made = 1;
 } catch (error) {
   if (/HTTP 429/.test(String(error))) {
-    runStatus.blocked_until_manual_review = true;
+    runStatus.blocked_until_manual_review = false;
     runStatus.block_reason = "quota_or_rate_limit";
     runStatus.http_status = 429;
-    runStatus.state = "blocked_until_manual_review";
+    runStatus.auto_reactivate_at = new Date(now.getTime() + 4 * 60 * 60 * 1000 + 5000).toISOString();
+    runStatus.state = "quota_wait";
   } else {
     runStatus.state = "skipped_for_this_cycle";
     runStatus.error = String(error).slice(0, 240);
@@ -160,10 +169,11 @@ for (const [index, league] of targets.entries()) {
   } catch (error) {
     failures.push({ league: league.leagueName, shortcut: league.leagueShortcut, season: league.leagueSeason, error: String(error) });
     if (/HTTP 429/.test(String(error))) {
-      runStatus.blocked_until_manual_review = true;
+      runStatus.blocked_until_manual_review = false;
       runStatus.block_reason = "quota_or_rate_limit";
       runStatus.http_status = 429;
-      runStatus.state = "blocked_until_manual_review";
+      runStatus.auto_reactivate_at = new Date(now.getTime() + 4 * 60 * 60 * 1000 + 5000).toISOString();
+      runStatus.state = "quota_wait";
     }
     console.warn(`OpenLigaDB skipped ${league.leagueName}: ${error}`);
     break; // One failed request disables this API for the rest of the current cycle.
