@@ -70,6 +70,6 @@ if (process.argv[1] && import.meta.url === pathToFileURL(resolve(process.argv[1]
     read("data/matches.json",{matches:[]}),read("data/espn-event-statistics.json",{events:{}})
   ]);
   const result=buildMatchStatistics(matches,cache);
-  await fs.writeFile("data/match-statistics.json",JSON.stringify(result)+"\\n");
+  await fs.writeFile("data/match-statistics.json",JSON.stringify(result)+"\n");
   console.log("Compact match statistics:",Object.keys(result.fixtures).length,"fixtures.");
 }
