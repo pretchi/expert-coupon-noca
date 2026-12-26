@@ -159,7 +159,9 @@ for (const match of matches) {
   if (match.sport !== "football" || match.analysis_evidence?.provider !== "ESPN") continue;
   for (const side of ["home", "away"]) {
     const section = (match.recent_results || []).find(row => row.team === match[side] && row.team_id);
-    const sourceStamp = section?.source_retrieved_at || match.analysis_evidence.source_retrieved_at || match.analysis_evidence.retrieved_at;
+    const sourceStamp = section && Object.prototype.hasOwnProperty.call(section, "source_retrieved_at")
+      ? section.source_retrieved_at
+      : (match.analysis_evidence.source_retrieved_at || match.analysis_evidence.retrieved_at);
     if (section && Array.isArray(section.results) && isRecentCollection(sourceStamp) && !cache.has(String(section.team_id))) {
       cache.set(String(section.team_id), section.results);
       teamRetrievedAt.set(String(section.team_id), sourceStamp);
