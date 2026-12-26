@@ -1,17 +1,17 @@
 {
   "schema_version": 1,
   "agent_id": "archive-research-agent",
-  "generated_at": "2026-12-26T16:56:36.790Z",
+  "generated_at": "2026-12-26T17:05:47.500Z",
   "execution_mode": "deterministic_archive_coverage_and_prediction_audit_not_autonomous_llm",
   "archive_consistency": {
-    "index_generated_at": "2026-12-26T16:54:29.580Z",
-    "research_generated_at": "2026-12-26T16:56:35.303Z",
-    "total_in_index": 4418,
+    "index_generated_at": "2026-12-26T17:05:42.768Z",
+    "research_generated_at": "2026-12-26T17:05:46.074Z",
+    "total_in_index": 4419,
     "total_years": 3,
     "years": [
       {
         "year": 2026,
-        "count": 3336
+        "count": 3337
       },
       {
         "year": 2025,
@@ -24,7 +24,7 @@
     ]
   },
   "coverage": {
-    "records_read": 4418,
+    "records_read": 4419,
     "explicitly_finished": 3630,
     "verified_finished": 3491,
     "confirmed_score_records": 3491,
@@ -36,10 +36,10 @@
     "sports": [
       {
         "sport": "football",
-        "archived_records": 4407,
+        "archived_records": 4408,
         "explicitly_finished": 3625,
         "verified_finished": 3491,
-        "rejected_unconfirmed": 782,
+        "rejected_unconfirmed": 783,
         "rejected_without_source": 0,
         "rejected_without_score": 134,
         "verified_coverage_percent": 79.2
@@ -67,7 +67,7 @@
     ]
   },
   "external_reference_catalogue": {
-    "generated_at": "2026-12-26T16:56:35.696Z",
+    "generated_at": "2026-12-26T17:05:46.424Z",
     "policy": "Références historiques externes séparées de l'archive canonique. Elles ne deviennent pas des résultats de club ni des scores finaux vérifiés sans contrôle d'identité, de date et de source.",
     "team_result_records": 24995,
     "verified_team_result_records": 24995,
@@ -172,7 +172,7 @@
         "url": "https://elocross.com/soccer/matches.csv",
         "license": "CC0-1.0",
         "scope": "national teams only",
-        "retrieved_at": "2026-12-26T16:56:35.696Z"
+        "retrieved_at": "2026-12-26T17:05:46.424Z"
       },
       "elocross-rugby": {
         "status": "collected",
@@ -188,7 +188,7 @@
         "url": "https://elocross.com/basketball/matches.csv",
         "license": "CC-BY-SA-4.0",
         "scope": "national teams only",
-        "retrieved_at": "2026-12-26T16:56:35.696Z"
+        "retrieved_at": "2026-12-26T17:05:46.424Z"
       },
       "elocross-volleyball": {
         "status": "collected",
@@ -256,7 +256,7 @@
     "accuracy_percent": null,
     "mean_brier_score_1x2": null,
     "mean_log_loss": null,
-    "last_reconciliation_at": "2026-12-26T16:43:24.949Z",
+    "last_reconciliation_at": "2026-12-26T16:56:48.136Z",
     "note": "Aucune prédiction réglée à ce cycle; aucune performance ne peut être revendiquée."
   },
   "findings": [

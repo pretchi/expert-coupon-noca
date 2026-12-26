@@ -1,28 +1,28 @@
 {
-  "generated_at": "2026-12-26T16:56:48.445Z",
+  "generated_at": "2026-12-26T17:05:57.880Z",
   "execution_mode": "deterministic_lightweight_audits_not_autonomous_llm",
   "summary": {
-    "matches_reviewed": 4232,
-    "source_observations_added": 4998,
+    "matches_reviewed": 4231,
+    "source_observations_added": 4995,
     "source_observations_total": 12000,
-    "anomalies_detected": 3,
+    "anomalies_detected": 2,
     "missing_sports": [],
     "top_source": "ESPN",
     "top_source_share_percent": 42.2,
-    "archive_total": 4418,
-    "archive_generated_at": "2026-12-26T16:54:29.580Z",
+    "archive_total": 4419,
+    "archive_generated_at": "2026-12-26T17:05:42.768Z",
     "archive_verified_results": 3491
   },
   "agents": [
     {
       "id": "source-provenance-agent",
       "status": "completed",
-      "items_added": 4998
+      "items_added": 4995
     },
     {
       "id": "fixture-sanity-agent",
       "status": "completed",
-      "anomalies": 3
+      "anomalies": 2
     },
     {
       "id": "coverage-agent",
@@ -33,35 +33,34 @@
     {
       "id": "archive-watch-agent",
       "status": "completed",
-      "archive_total": 4418,
-      "generated_at": "2026-12-26T16:54:29.580Z"
+      "archive_total": 4419,
+      "generated_at": "2026-12-26T17:05:42.768Z"
     },
     {
       "id": "archive-research-agent",
       "status": "completed",
       "verified_finished": 3491,
-      "rejected_unconfirmed": 788,
-      "generated_at": "2026-12-26T16:56:35.303Z"
+      "rejected_unconfirmed": 789,
+      "generated_at": "2026-12-26T17:05:46.074Z"
     }
   ],
   "source_counts": {
-    "TheSportsDB": 16,
-    "MediaFootDZ": 5,
-    "Algerie-foot.com": 5,
     "SportAPI.ai": 871,
     "football-data.org": 64,
     "ESPN": 1787,
+    "TheSportsDB": 15,
     "OpenLigaDB": 1571,
     "OpenFootball": 58,
+    "MediaFootDZ": 4,
+    "Algerie-foot.com": 4,
     "Sporting Events": 391,
     "BALLDONTLIE": 57
   },
   "sport_counts": {
-    "football": 2856,
-    "basketball": 1376
+    "basketball": 1376,
+    "football": 2855
   },
   "competition_counts": {
-    "Algerian Ligue 1": 5,
     "NBL": 8,
     "Australian A-League Men": 9,
     "Cymru Premier": 16,
@@ -83,6 +82,7 @@
     "Scottish League Two": 3,
     "Scottish Premiership": 70,
     "Italian Serie B": 10,
+    "Algerian Ligue 1": 4,
     "NBA": 459,
     "Costa Rican Primera División": 1,
     "Primeira Liga": 7,
@@ -122,24 +122,17 @@
   },
   "anomalies": [
     {
-      "match_id": "2558953",
-      "type": "past_unconfirmed_status",
-      "severity": "review",
-      "age_hours": 23.9,
-      "note": "Le coup d'envoi est passé; le résultat reste non confirmé et la rencontre n'est pas présentée comme à venir."
-    },
-    {
       "match_id": "sportapi-basketball:29464",
       "type": "past_unconfirmed_status",
       "severity": "review",
-      "age_hours": 8.4,
+      "age_hours": 8.6,
       "note": "Le coup d'envoi est passé; le résultat reste non confirmé et la rencontre n'est pas présentée comme à venir."
     },
     {
       "match_id": "sportapi-football:19416174",
       "type": "past_unconfirmed_status",
       "severity": "review",
-      "age_hours": 8.3,
+      "age_hours": 8.4,
       "note": "Le coup d'envoi est passé; le résultat reste non confirmé et la rencontre n'est pas présentée comme à venir."
     }
   ]
