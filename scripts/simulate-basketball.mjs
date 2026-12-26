@@ -123,7 +123,7 @@ for (const match of fixtures) {
   const away = summarize(awayRows);
   const homeVenue = home.venue_split.home;
   const awayVenue = away.venue_split.away;
-  const enough = homeRows.length >= 3 && awayRows.length >= 3;
+  const enough = homeRows.length >= 1 && awayRows.length >= 1;
   let projection = null;
   let confidence = "limitée";
   let status = "insufficient_history";
@@ -164,6 +164,15 @@ for (const match of fixtures) {
     },
     home_team_id: match.home_team_id || null, away_team_id: match.away_team_id || null,
     home, away, projection, confidence,
+    agent_opinion: projection ? {
+      status: "published",
+      likely_direction: projection.lean,
+      expected_margin: projection.home_margin,
+      rationale: "Avis autonome du simulateur, fondé sur les résultats vérifiés disponibles; confiance adaptée à la taille réelle de l'échantillon."
+    } : {
+      status: "waiting_for_evidence",
+      rationale: "Le simulateur ne dispose pas encore d'au moins un résultat vérifié pour chacune des deux équipes."
+    },
     evidence: {
       home_recent_matches: homeRows.length, away_recent_matches: awayRows.length,
       home_confirmed_archive_sample: detailResultsFor(match, match.home).filter(row => validResult(row, kickoff)).length,
@@ -187,7 +196,7 @@ for (const match of fixtures) {
     ],
     note: status === "available"
       ? "Projection indépendante basée sur les résultats ESPN vérifiés enregistrés dans la banque interne."
-      : "Analyse non produite : échantillon récent vérifié insuffisant pour une ou les deux équipes."
+      : "Projection exploratoire publiée dès un résultat vérifié par équipe; si une équipe n'a aucun résultat exploitable, avis en attente de preuves."
   });
 }
 const available = predictions.filter(item => item.status === "available");
