@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "checked_at": "2026-12-26T16:27:57.549Z",
+  "checked_at": "2026-12-26T16:39:50.888Z",
   "policy": "Quota telemetry is read from normal API responses; only Tavily /usage is polled because it does not consume search credits. No blind quota probes and no paid-overage calls.",
   "providers": {
     "sportapi": {
@@ -54,8 +54,8 @@
     "openligadb": {
       "name": "OpenLigaDB",
       "state": "completed",
-      "checked_at": "2026-12-26T14:33:44.983Z",
-      "last_request_at": "2026-12-26T14:33:29.200Z",
+      "checked_at": "2026-12-26T16:28:14.472Z",
+      "last_request_at": "2026-12-26T16:27:57.952Z",
       "requests_made": 13,
       "http_status": null,
       "quota": null,
@@ -75,12 +75,12 @@
       "blocked_until_manual_review": false,
       "note": "No Tavily search will be sent until free-only quota and no-overage mode are confirmed.",
       "allow_search": false,
-      "observed_at": "2026-12-26T16:27:57.549Z"
+      "observed_at": "2026-12-26T16:39:50.888Z"
     },
     "api_sports": {
       "name": "API-Sports",
       "state": "blocked_account_suspended",
-      "checked_at": "2026-12-26T15:08:03.517Z",
+      "checked_at": "2026-12-26T16:36:38.915Z",
       "last_request_at": null,
       "requests_made": 0,
       "http_status": null,
@@ -92,9 +92,9 @@
     "espn": {
       "name": "ESPN",
       "state": "completed",
-      "checked_at": "2026-12-26T15:03:42.284Z",
-      "last_request_at": "2026-12-26T15:03:25.590Z",
-      "requests_made": 13,
+      "checked_at": "2026-12-26T16:28:59.285Z",
+      "last_request_at": "2026-12-26T16:28:42.102Z",
+      "requests_made": 14,
       "http_status": null,
       "quota": null,
       "auto_reactivate_at": null,
@@ -104,8 +104,8 @@
     "thesportsdb": {
       "name": "TheSportsDB",
       "state": "completed",
-      "checked_at": "2026-12-26T14:34:21.802Z",
-      "last_request_at": "2026-12-26T14:34:01.448Z",
+      "checked_at": "2026-12-26T16:28:42.101Z",
+      "last_request_at": "2026-12-26T16:28:21.767Z",
       "requests_made": 4,
       "http_status": null,
       "quota": null,
