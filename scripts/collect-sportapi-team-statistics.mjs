@@ -37,23 +37,15 @@ for (const error of status.errors || []) {
   }
 }
 
-if (!KEY) {
-  status = { ...status, state: "waiting_for_api_key", checked_at: now.toISOString(), requests_made: 0 };
-  await write(statusPath, status);
-  console.log("SportAPI team statistics skipped: key missing; zero requests.");
-  process.exit(0);
-}
-if (status.blocked_until_manual_review) {
-  console.log("SportAPI team statistics blocked for manual review; zero requests.");
-  process.exit(0);
-}
-if (status.auto_reactivate_at && Date.parse(status.auto_reactivate_at) > now.getTime()) {
-  console.log("SportAPI team statistics waiting for quota reset; zero requests.");
-  process.exit(0);
-}
-if (status.last_attempt_date === today) {
-  console.log("SportAPI team statistics skipped: daily request budget already used.");
-  process.exit(0);
+const apiUnavailableReason = !KEY ? "api_key_missing"
+  : status.blocked_until_manual_review ? "blocked_until_manual_review"
+  : status.auto_reactivate_at && Date.parse(status.auto_reactivate_at) > now.getTime() ? "waiting_for_quota_reset"
+  : null;
+const skipApiRequests = Boolean(apiUnavailableReason) || status.last_attempt_date === today;
+if (skipApiRequests) {
+  console.log("SportAPI team statistics: API requests skipped (" +
+    (apiUnavailableReason || "daily_request_budget_already_used") +
+    "); cached statistics will still be attached to match details.");
 }
 
 const horizon = now.getTime() + 7 * 86400000;
@@ -119,7 +111,9 @@ const requestJson = async url => {
 
 const teamGames = new Map();
 let stopped = false;
-status = { ...status, last_attempt_date: today, started_at: now.toISOString(), state: "collecting",
+status = { ...status, last_attempt_date: skipApiRequests ? status.last_attempt_date : today,
+  started_at: now.toISOString(), state: skipApiRequests ? "reusing_cached_statistics" : "collecting",
+  skip_api_requests_reason: skipApiRequests ? (apiUnavailableReason || "daily_request_budget_already_used") : null,
   requests_made: 0, team_requests: 0, stats_requests: 0, errors: [] };
 await write(statusPath, status);
 
@@ -135,7 +129,7 @@ const selectedTeams = Array.from(
   { length: Math.min(MAX_TEAM_REQUESTS, teamCandidates.length) },
   (_, index) => teamCandidates[(teamOffset + index) % teamCandidates.length]
 );
-for (const team of selectedTeams) {
+for (const team of (skipApiRequests ? [] : selectedTeams)) {
   if (stopped) break;
   try {
     let payload = null;
@@ -222,7 +216,7 @@ const toStats = raw => {
   }
   return stats;
 };
-for (const item of [...gameQueue.values()].slice(0, MAX_STATS_REQUESTS)) {
+for (const item of (skipApiRequests ? [] : [...gameQueue.values()].slice(0, MAX_STATS_REQUESTS))) {
   if (stopped) break;
   const endpoint = item.sport === "football"
     ? "/fixtures/" + item.id + "/stats"
@@ -259,44 +253,68 @@ for (const item of [...gameQueue.values()].slice(0, MAX_STATS_REQUESTS)) {
   }
 }
 
-const findTeam = (event, teamId, teamName) => (event?.teams || []).find(team =>
-  (teamId && team.team_id && String(team.team_id) === String(teamId)) ||
-  (team.name && normalize(team.name) === normalize(teamName))) || null;
+const findTeam = (event, teamId, teamName) => {
+  const teams = event?.teams || [];
+  const byName = teams.find(team => team.name && normalize(team.name) === normalize(teamName));
+  if (byName) return byName;
+  return teams.find(teamId && team => team.team_id && String(team.team_id) === String(teamId)) || null;
+};
 
 for (const match of fixtures) {
   const histories = [];
+  const kickoff = Date.parse(match.date || "");
   for (const side of ["home", "away"]) {
     const isSportApiFixture = String(match.id || "").startsWith("sportapi-" + match.sport + ":") ||
       String(match.source || "").toLowerCase() === "sportapi.ai";
     const teamId = String(match["sportapi_" + side + "_team_id"] ||
       (isSportApiFixture ? (match.source_team_ids?.[side] || match[side + "_team_id"]) : "") || "");
-    const matchingHistories = [...teamGames.values()].filter(history =>
-      history.team.sport === match.sport &&
-      ((teamId && history.team.id === teamId) || normalize(history.team.name) === normalize(match[side])));
     const rows = [];
-    for (const teamHistory of matchingHistories) {
+    const teamHistory = teamGames.get(match.sport + "|" + teamId);
+    if (teamHistory) {
       for (const game of teamHistory.games) {
         const id = String(game.id || game.game_id || "");
         const event = cache.events[match.sport + "|" + id];
         if (!event || event.status !== "available") continue;
-        const team = findTeam(event, teamHistory.team.id, match[side]) ||
-          findTeam(event, "", teamHistory.team.name);
+        const team = findTeam(event, teamId, match[side]);
         if (!team?.statistics?.length) continue;
         rows.push({ team: { name: match[side] }, team_name: match[side],
           statistics: team.statistics, event_id: event.event_id, date: event.date,
           source: "SportAPI.ai", source_url: event.source_url });
       }
     }
-    const uniqueRows = [...new Map(rows.map(row => [String(row.event_id), row])).values()];
-    histories.push(...uniqueRows);
+    // Reuse already cached event statistics even when today's API budget was used.
+    for (const event of Object.values(cache.events || {})) {
+      if (event.sport !== match.sport || event.status !== "available") continue;
+      const eventDate = Date.parse(event.date || "");
+      if (Number.isFinite(kickoff) && Number.isFinite(eventDate) && eventDate >= kickoff) continue;
+      const team = findTeam(event, teamId, match[side]);
+      if (!team?.statistics?.length) continue;
+      if (rows.some(row => String(row.event_id) === String(event.event_id))) continue;
+      rows.push({ team: { name: match[side] }, team_name: match[side],
+        statistics: team.statistics, event_id: event.event_id, date: event.date,
+        source: "SportAPI.ai", source_url: event.source_url });
+    }
+    rows.sort((a, b) => Date.parse(b.date || "") - Date.parse(a.date || ""));
+    histories.push(...rows.slice(0, HISTORY_PER_TEAM));
   }
-  if (histories.length) {
-    match.sportapi_recent_statistics = histories;
-    const first = histories[0];
-    match.event_statistics = { source: "SportAPI.ai", source_url: first.source_url,
-      retrieved_at: now.toISOString(), historical_sample_size: histories.length,
+  const previous = Array.isArray(match.sportapi_recent_statistics) ? match.sportapi_recent_statistics : [];
+  const merged = new Map();
+  for (const row of [...histories, ...previous]) {
+    const key = [normalize(row.team_name || row.team?.name), String(row.event_id || ""), String(row.date || "")].join("|");
+    if (!merged.has(key)) merged.set(key, row);
+  }
+  const retained = [...merged.values()];
+  const homeRows = retained.filter(row => normalize(row.team_name || row.team?.name) === normalize(match.home)).slice(0, HISTORY_PER_TEAM);
+  const awayRows = retained.filter(row => normalize(row.team_name || row.team?.name) === normalize(match.away)).slice(0, HISTORY_PER_TEAM);
+  const combined = [...homeRows, ...awayRows];
+  if (combined.length) {
+    match.sportapi_recent_statistics = combined;
+    const first = combined[0];
+    match.event_statistics = { ...(match.event_statistics || {}), source: "SportAPI.ai",
+      source_url: first.source_url, retrieved_at: now.toISOString(),
+      historical_sample_size: combined.length,
       note: "Statistiques réelles des dernières rencontres terminées des équipes; pas les statistiques du match à venir." };
-    attachedRows += histories.length;
+    attachedRows += combined.length;
   }
 }
 cache.updated_at = now.toISOString();
@@ -304,8 +322,10 @@ cache.last_run = { requests_made: requests, team_requests: teamRequests, stats_r
   team_candidates: teamMap.size, teams_checked: teamGames.size, games_queued: gameQueue.size,
   games_with_statistics: statsAvailable, attached_rows: attachedRows, stopped,
   errors, completed_at: new Date().toISOString() };
-status = { ...status, state: stopped ? "paused_after_access_or_quota_error" : errors.length ? "partial" : "completed",
-  unavailable_teams: unavailableTeams, ...cache.last_run, quota: status.quota || null };
+status = { ...status,
+  state: stopped ? "paused_after_access_or_quota_error" : skipApiRequests ? "cache_reused" : errors.length ? "partial" : "completed",
+  unavailable_teams: unavailableTeams, skip_api_requests_reason: skipApiRequests ? (apiUnavailableReason || "daily_request_budget_already_used") : null,
+  ...cache.last_run, quota: status.quota || null };
 await write(cachePath, cache);
 await write(statusPath, status);
 await write(matchesPath, { ...matchesData, matches,
