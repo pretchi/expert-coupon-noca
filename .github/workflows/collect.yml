@@ -10,6 +10,7 @@ on:
       - "scripts/collect-external-sports-data.mjs"
       - "scripts/collect-balldontlie.mjs"
       - "scripts/collect-sportapi.mjs"
+      - "data/sportapi-team-logos.json"
       - "scripts/monitor-api-quotas.mjs"
       - "config/api-keys.json"
       - "scripts/update-source-registry.mjs"
@@ -159,12 +160,14 @@ jobs:
             data/football-data-org-data.json \
             data/football-data-org-status.json \
             data/sportapi-status.json \
+            data/sportapi-team-logos.json \
             data/api-quota-status.json \
             data/source-observations.json \
             data/source-registry.json; do
             if [ -f "$file" ]; then git add -f "$file"; fi
           done
           if [ -d data/archive ]; then git add -f data/archive/; fi
+          if [ -d data/team-logos ]; then git add -f data/team-logos/; fi
           if [ -d data/match-details ]; then git add -f data/match-details/; fi
           if git diff --cached --quiet; then
             echo "Calendar unchanged."
