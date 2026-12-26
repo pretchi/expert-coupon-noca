@@ -149,6 +149,11 @@ const request = async (url) => {
   return payload;
 };
 
+const fixtureWindowEnd = now.getTime() + 48 * 60 * 60 * 1000;
+const finishedRecheckCutoff = now.getTime() - 14 * 24 * 60 * 60 * 1000;
+const shouldKeepFixture = (status, kickoff) => status === "live" ||
+  (status === "upcoming" && kickoff >= now.getTime() && kickoff <= fixtureWindowEnd) ||
+  (status === "finished" && kickoff >= finishedRecheckCutoff);
 const toState = (raw, live) => {
   const value = String(raw || "").toUpperCase();
   if (live || ["LIVE", "IN_PLAY", "Q1", "Q2", "Q3", "Q4", "H1", "H2", "HT", "OT"].includes(value)) return "live";
@@ -158,7 +163,7 @@ const toState = (raw, live) => {
   return "unknown";
 };
 try {
-  for (let offset = 0; offset < 7; offset++) {
+  for (let offset = 0; offset < 3; offset++) {
     const day = new Date(Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate() + offset))
       .toISOString().slice(0, 10);
 
@@ -171,7 +176,7 @@ try {
         const kickoff = new Date(item.kickoff_utc || "");
         if (!item.id || !home || !away || !Number.isFinite(kickoff.getTime())) continue;
         const matchStatus = toState(item.status, item.status === "LIVE");
-        if (!["upcoming", "live", "finished"].includes(matchStatus)) continue;
+        if (!shouldKeepFixture(matchStatus, kickoff.getTime())) continue;
         const externalId = String(item.id);
         incoming.push({
           id: "sportapi-football:" + externalId, external_id: externalId, sport: "football",
@@ -210,7 +215,7 @@ try {
         const kickoff = new Date(item.start || "");
         if (!item.id || !home || !away || !Number.isFinite(kickoff.getTime())) continue;
         const matchStatus = toState(item.status, item.live);
-        if (!["upcoming", "live", "finished"].includes(matchStatus)) continue;
+        if (!shouldKeepFixture(matchStatus, kickoff.getTime())) continue;
         const externalId = String(item.id);
         incoming.push({
           id: "sportapi-basketball:" + externalId, external_id: externalId, sport: "basketball",
