@@ -782,22 +782,17 @@ function renderEventStatistics(m){
 
 function loadTeamAnalysis(m){
  const box=$('dialogLiveAnalysis');
- const collected=Array.isArray(m.recent_results)?m.recent_results:[];
- const sportApiRows=Array.isArray(m.sportapi_recent_statistics)?m.sportapi_recent_statistics:[];
- const hasCollected=collected.some(team=>Array.isArray(team.results)&&team.results.length>0);
- const hasSportApiStats=sportApiRows.some(row=>Array.isArray(row.statistics)&&row.statistics.some(stat=>stat?.value!==null&&stat?.value!==undefined&&stat?.value!==''));
- const historicalStatsHtml=hasSportApiStats?'<div class="market" style="margin-top:10px"><strong>Statistiques historiques complémentaires · SportAPI.ai</strong><p class="hint">Données des rencontres précédentes terminées. Elles complètent les résultats récents lorsqu’ils sont disponibles ; elles ne décrivent pas le match à venir.</p>'+[m.home,m.away].map(teamName=>{const rows=sportApiRows.filter(row=>String(row.team_name||row.team?.name||'').normalize('NFKD').replace(/[\u0300-\u036f]/g,'').toLowerCase()===String(teamName||'').normalize('NFKD').replace(/[\u0300-\u036f]/g,'').toLowerCase()).sort((a,b)=>Date.parse(b.date||0)-Date.parse(a.date||0)).slice(0,5);if(!rows.length)return '';return '<div style="margin-top:8px"><strong>'+esc(teamName)+'</strong>'+rows.map(row=>{const stats=(row.statistics||[]).filter(stat=>stat?.value!==null&&stat?.value!==undefined&&stat?.value!=='').slice(0,8);const date=Date.parse(row.date||'');return '<p class="hint" style="margin:5px 0">'+(Number.isFinite(date)?esc(new Date(date).toLocaleDateString('fr-FR',{timeZone:'Africa/Algiers'})):'Date non précisée')+' · '+stats.map(stat=>esc(stat.label||stat.name||'Statistique')+': <b>'+esc(stat.display_value??stat.value)+'</b>').join(' · ')+' · '+esc(row.source||'Source non précisée')+'</p>';}).join('')+'</div>';}).join('')+'</div>':'';
- const historicalResultsHtml=Array.isArray(m.historical_team_results)&&m.historical_team_results.length?'<div class="market" style="margin-top:10px"><strong>Résultats historiques multi-sources</strong><p class="hint">Rencontres terminées retrouvées dans les archives gratuites intégrées. Scores et résultats sont conservés avec leur source.</p>'+m.historical_team_results.map(team=>'<div style="margin-top:8px"><strong>'+esc(team.team||'Équipe')+'</strong>'+((team.results||[]).slice(0,6).map(row=>{const date=Date.parse(row.date||'');return '<p class="hint" style="margin:5px 0">'+(Number.isFinite(date)?esc(new Date(date).toLocaleDateString('fr-FR',{timeZone:'Africa/Algiers'})):'Date non précisée')+' · '+esc(row.opponent||'Adversaire inconnu')+' · '+esc(row.score_for??'—')+' – '+esc(row.score_against??'—')+' · '+esc(row.source||'Source non précisée')+'</p>';}).join(''))+'</div>').join('')+'</div>':'';
  if(m.sport==='cricket'||m.sport==='tennis'){
   box.innerHTML='<strong>Analyse dédiée en préparation.</strong><p class="hint" style="margin:6px 0 0">Les rencontres sont collectées depuis ESPN. Les modèles cricket et tennis attendent encore des historiques statistiques suffisamment complets avant de publier une projection.</p>';
   return;
  }
  if(m.sport==='basketball'&&m.basketball_analysis){
-  box.innerHTML='<strong>Analyse basket issue des résultats vérifiés.</strong><p class="hint" style="margin:6px 0 0">Les statistiques et la projection ci-dessus sont complétées par les historiques réellement disponibles auprès des sources intégrées. Les blessures, rotations et temps de repos ne sont pas supposés lorsqu’ils ne sont pas fournis.</p>'+historicalStatsHtml+historicalResultsHtml;
+  box.innerHTML='<strong>Analyse basket issue des résultats vérifiés.</strong><p class="hint" style="margin:6px 0 0">Les statistiques et la projection ci-dessus reposent sur les calendriers ESPN des deux équipes. Les blessures, rotations et temps de repos ne sont pas intégrés.</p>';
   return;
  }
-
- if(hasCollected||m.analysis_evidence||hasSportApiStats){
+ const collected=Array.isArray(m.recent_results)?m.recent_results:[];
+ const hasCollected=collected.some(team=>Array.isArray(team.results)&&team.results.length>0);
+ if(hasCollected||m.analysis_evidence){
   const teamCards=collected.map(team=>{
    const results=Array.isArray(team.results)?team.results:[];
    const summary=team.summary||{};
@@ -835,10 +830,10 @@ function loadTeamAnalysis(m){
   const comparisonHtml=comparisons.length?'<div class="market" style="margin-top:12px"><strong>Comparaison directe des tendances</strong><p class="hint">Même fenêtre de résultats pour les deux équipes ; ces écarts décrivent le passé et ne prédisent pas le score.</p>'+comparisons.map(item=>'<p class="hint" style="display:flex;justify-content:space-between;gap:10px;border-top:1px solid var(--line);padding-top:7px"><span>'+esc(item[0])+'</span><b>'+item[1]+item[3]+' — '+item[2]+item[3]+'</b></p>').join('')+'</div>':'';
   const sourceLinks=collected.map(team=>team.results||[]).flat().map(item=>item.source_url).filter(Boolean);
   const sourceUrl=sourceLinks[0]||m.analysis_evidence?.home_schedule_url||m.analysis_evidence?.away_schedule_url||'https://www.espn.com/soccer/';
-  box.innerHTML=(hasCollected?'<p><strong>Analyse progressive :</strong> résultats récents collectés pour cette rencontre.</p>':hasSportApiStats?'<p><strong>Analyse partielle :</strong> des statistiques historiques vérifiées sont disponibles auprès d’une autre source, même si les résultats récents détaillés ne sont pas encore complets.</p>':'<p><strong>Couverture partielle :</strong> les données de calendrier sont disponibles, mais aucun historique de résultats suffisamment détaillé n’a encore été rattaché aux deux équipes.</p>')+teamCards+historicalStatsHtml+comparisonHtml+'<p class="hint" style="margin-top:10px">Sources : '+esc([...new Set([...collected.flatMap(team=>(team.results||[]).map(item=>item.source||'ESPN')), ...sportApiRows.map(row=>row.source||'SportAPI.ai')])].join(' · ')||'calendrier et sources sportives intégrées')+'. Les indicateurs sont calculés uniquement à partir de rencontres terminées et de valeurs réellement fournies. Les fréquences historiques ne sont pas des probabilités garanties.</p>';
+  box.innerHTML=(hasCollected?'<p><strong>Analyse progressive :</strong> résultats récents collectés pour cette rencontre.</p>':'<p><strong>Analyse en attente :</strong> la source ESPN n’a pas encore fourni de résultats récents exploitables pour les deux équipes.</p>')+teamCards+comparisonHtml+'<p class="hint" style="margin-top:10px">Source : <a href="'+esc(sourceUrl)+'" target="_blank" rel="noopener noreferrer" style="color:var(--green)">ESPN — calendriers et résultats des équipes</a>. Les statistiques sont calculées uniquement à partir des matchs terminés effectivement renvoyés par la source. Les taux sont des fréquences historiques, pas des probabilités garanties.</p>';
   return;
  }
- box.innerHTML='<strong>Historique statistique incomplet.</strong><p class="hint" style="margin:6px 0 0">Aucun résultat récent ni historique statistique exploitable n’est actuellement rattaché à cette rencontre. Les autres sources intégrées continuent d’être vérifiées selon leurs disponibilités et quotas ; aucune statistique ne sera inventée.</p>';
+ box.innerHTML='<strong>Collecte en attente.</strong><p class="hint" style="margin:6px 0 0">Les résultats récents vérifiés ne sont pas encore disponibles pour cette rencontre. Le site attend une collecte depuis ses sources autorisées ; aucune donnée ne sera inventée ni récupérée depuis un fournisseur non validé.</p>';
 }
 function showDialog(m,details){
  activeMatch=m;activeDetails=details;
