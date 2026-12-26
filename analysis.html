@@ -117,7 +117,7 @@ async function load(){
    else if(m.prediction?.status==='available'){const existing=rows.get(String(m.id));if(existing)existing.matchPrediction=m.prediction;else rows.set(String(m.id),{m,p:m.prediction,kind:'football'});}
    else if(['available'].includes(m.analysis_status)||m.analysis?.status==='available'||m.sport_analysis?.status==='available')rows.set(String(m.id),{m,p:m.analysis||m.sport_analysis||{},kind:m.sport});
   }
-  const list=[...rows.values()].sort((a,b)=>Date.parse(a.m.date)-Date.parse(b.m.date));
+  const list=[...rows.values()].filter(({m})=>String(m.status||'').toLowerCase()==='upcoming'&&Number.isFinite(Date.parse(m.date))&&Date.parse(m.date)>Date.now()).sort((a,b)=>Date.parse(a.m.date)-Date.parse(b.m.date));
   const eventCollection=md.event_statistics_collection||{};
   $('state').textContent=list.length+' analyse(s) répertoriée(s) · simulation publiée : '+date(sd.generated_at)+' · '+Number(eventCollection.succeeded||0)+' résumés statistiques reçus · '+Number(eventCollection.attached_result_rows||0)+' résultats historiques enrichis';
   if(!list.length){$('content').innerHTML='<div class="empty"><b>Aucune analyse validée pour le moment</b><p class="muted">Les rencontres sans calcul disponible restent dans leurs rubriques respectives, pas ici.</p></div>';return;}
