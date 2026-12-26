@@ -1,6 +1,8 @@
 import fs from "node:fs/promises";
 import { collectDiversifiedSources } from "./collect-diversified-sources.mjs";
 
+const SPORTAPI_ONLY = process.env.SPORTAPI_ONLY === "true";
+
 const leagues = [
   { id: "4328", label: "English Premier League", expectedSport: "football" },
   { id: "4329", label: "English Championship", expectedSport: "football" },
@@ -35,8 +37,10 @@ let thesportsdbStatus = {
 try { thesportsdbStatus = { ...thesportsdbStatus, ...JSON.parse(await fs.readFile(thesportsdbStatusPath, "utf8")) }; } catch {}
 const thesportsdbManuallyBlocked = Boolean(thesportsdbStatus.blocked_until_manual_review);
 const thesportsdbAlreadyUsedThisSlot = thesportsdbStatus.last_attempt_slot === rotationSlot;
-const thesportsdbAttemptedThisRun = !thesportsdbManuallyBlocked && !thesportsdbAlreadyUsedThisSlot;
-if (thesportsdbManuallyBlocked) {
+const thesportsdbAttemptedThisRun = !SPORTAPI_ONLY && !thesportsdbManuallyBlocked && !thesportsdbAlreadyUsedThisSlot;
+if (SPORTAPI_ONLY) {
+  console.log("TheSportsDB fixture collection disabled: SportAPI.ai is the only active fixture API.");
+} else if (thesportsdbManuallyBlocked) {
   console.log("TheSportsDB blocked until quota/access conditions are manually re-verified.");
 } else if (thesportsdbAlreadyUsedThisSlot) {
   console.log("TheSportsDB skipped: this four-hour collection slot has already used its request budget.");
@@ -185,6 +189,10 @@ if (thesportsdbAttemptedThisRun) {
   thesportsdbStatus.competitions_requested = thesportsdbLeaguesThisCycle.length;
   thesportsdbStatus.completed_at = new Date().toISOString();
   await fs.writeFile(thesportsdbStatusPath, JSON.stringify(thesportsdbStatus, null, 2) + "\n");
+} else if (SPORTAPI_ONLY) {
+  thesportsdbStatus.state = "disabled_sportapi_only";
+  thesportsdbStatus.completed_at = new Date().toISOString();
+  await fs.writeFile(thesportsdbStatusPath, JSON.stringify(thesportsdbStatus, null, 2) + "\n");
 }
 
 // Independent free source: ESPN public scoreboard API (no API key).
@@ -213,8 +221,12 @@ const espnStatusPath = "data/espn-status.json";
 const ESPN_COOLDOWN_MS = 4 * 60 * 60 * 1000;
 let espnStatus = { provider: "ESPN", state: "ready", auto_reactivate_at: null, requests_made: 0 };
 try { espnStatus = { ...espnStatus, ...JSON.parse(await fs.readFile(espnStatusPath, "utf8")) }; } catch {}
-let espnPaused = Boolean(espnStatus.auto_reactivate_at && Date.parse(espnStatus.auto_reactivate_at) > Date.now());
-if (espnPaused) {
+let espnPaused = SPORTAPI_ONLY || Boolean(espnStatus.auto_reactivate_at && Date.parse(espnStatus.auto_reactivate_at) > Date.now());
+if (SPORTAPI_ONLY) {
+  espnStatus.state = "disabled_sportapi_only";
+  espnStatus.auto_reactivate_at = null;
+  console.log("ESPN fixture scoreboards disabled; separate team-logo directory enrichment remains active.");
+} else if (espnPaused) {
   console.log(`ESPN temporarily paused until ${espnStatus.auto_reactivate_at}; cached fixtures remain available.`);
 } else {
   espnStatus = { ...espnStatus, state: "collecting", auto_reactivate_at: null, last_attempt_at: new Date().toISOString(), requests_made: 0 };
@@ -469,7 +481,10 @@ for (const league of additionalEspnLeagues) {
 }
 
  
-if (!espnPaused) {
+if (SPORTAPI_ONLY) {
+  espnStatus.state = "disabled_sportapi_only";
+  espnStatus.auto_reactivate_at = null;
+} else if (!espnPaused) {
   espnStatus.state = "completed";
   espnStatus.last_success_at = new Date().toISOString();
   espnStatus.auto_reactivate_at = null;
@@ -516,7 +531,8 @@ let cricketFixturesCollected = 0;
 
 // Independent fixture diversification: timed fixtures, date-only corroboration,
 // and separately stored season-level reference statistics.
-const diversifiedFixtures = await collectDiversifiedSources(all);
+const diversifiedFixtures = SPORTAPI_ONLY ? [] : await collectDiversifiedSources(all);
+if (SPORTAPI_ONLY) console.log("Secondary fixture-provider requests disabled; SportAPI.ai remains the sole fixture API.");
 all.push(...diversifiedFixtures);
 
 // Conservative aliases for known source naming differences. Avoid broad
@@ -925,7 +941,7 @@ await fs.writeFile("data/matches.json", JSON.stringify({
     matches_with_one_or_more_badges: matches.filter(match => match.home_logo || match.away_logo).length,
     source: "ESPN team metadata; official image URLs retained only when supplied by the source"
   },
-  sources: ["TheSportsDB", "ESPN"],
+  sources: SPORTAPI_ONLY ? ["SportAPI.ai"] : ["TheSportsDB", "ESPN"],
   generated_at: new Date().toISOString(),
   errors,
   skipped_events: skipped,
