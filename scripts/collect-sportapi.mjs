@@ -135,13 +135,17 @@ try {
           id: "sportapi-football:" + externalId, external_id: externalId, sport: "football",
           home, away, home_team_id: item.home_id ? String(item.home_id) : null,
           away_team_id: item.away_id ? String(item.away_id) : null,
+          sportapi_home_team_id: item.home_id ? String(item.home_id) : null,
+          sportapi_away_team_id: item.away_id ? String(item.away_id) : null,
           home_logo_file: item.home_logo || null, away_logo_file: item.away_logo || null,
           date: kickoff.toISOString(),
           competition: String(item.league_name || "Football"),
           status: matchStatus, source: "SportAPI.ai", source_url: "https://sportapi.ai/",
           sources: ["SportAPI.ai"],
           source_records: [{ source: "SportAPI.ai", source_url: "https://sportapi.ai/",
-            external_id: externalId, verified_at: now.toISOString(), role: "free_tier_fixture_result_source" }],
+            external_id: externalId, home_team_id: item.home_id ? String(item.home_id) : null,
+            away_team_id: item.away_id ? String(item.away_id) : null,
+            verified_at: now.toISOString(), role: "free_tier_fixture_result_source" }],
           verified_at: now.toISOString(),
           ...(Number.isFinite(Number(item.home_score)) && item.home_score !== null &&
              Number.isFinite(Number(item.away_score)) && item.away_score !== null
@@ -170,13 +174,17 @@ try {
           id: "sportapi-basketball:" + externalId, external_id: externalId, sport: "basketball",
           home, away, home_team_id: item.home?.id ? String(item.home.id) : null,
           away_team_id: item.away?.id ? String(item.away.id) : null,
+          sportapi_home_team_id: item.home?.id ? String(item.home.id) : null,
+          sportapi_away_team_id: item.away?.id ? String(item.away.id) : null,
           date: kickoff.toISOString(),
           competition: String(item.league?.name || "Basketball"),
           status: matchStatus, venue: item.venue || null,
           source: "SportAPI.ai", source_url: "https://sportapi.ai/",
           sources: ["SportAPI.ai"],
           source_records: [{ source: "SportAPI.ai", source_url: "https://sportapi.ai/",
-            external_id: externalId, verified_at: now.toISOString(), role: "free_tier_fixture_result_source" }],
+            external_id: externalId, home_team_id: item.home?.id ? String(item.home.id) : null,
+            away_team_id: item.away?.id ? String(item.away.id) : null,
+            verified_at: now.toISOString(), role: "free_tier_fixture_result_source" }],
           verified_at: now.toISOString(),
           ...(Number.isFinite(Number(item.home?.score)) && item.home?.score !== null &&
              Number.isFinite(Number(item.away?.score)) && item.away?.score !== null
@@ -236,6 +244,8 @@ for (const item of incoming) {
   existing.verified_at = [existing.verified_at, item.verified_at].filter(Boolean).sort().at(-1);
   if (!existing.home_team_id && item.home_team_id) existing.home_team_id = item.home_team_id;
   if (!existing.away_team_id && item.away_team_id) existing.away_team_id = item.away_team_id;
+  if (item.sportapi_home_team_id) existing.sportapi_home_team_id = item.sportapi_home_team_id;
+  if (item.sportapi_away_team_id) existing.sportapi_away_team_id = item.sportapi_away_team_id;
   if (!existing.home_logo_file && item.home_logo_file) existing.home_logo_file = item.home_logo_file;
   if (!existing.away_logo_file && item.away_logo_file) existing.away_logo_file = item.away_logo_file;
   enriched++;
