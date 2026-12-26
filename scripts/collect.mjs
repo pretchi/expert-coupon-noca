@@ -897,8 +897,10 @@ await fs.writeFile("data/matches.json", JSON.stringify({
   collection_rotation: {
     cycle_hours: 4,
     thesportsdb_competitions_per_cycle: THESPORTSDB_LEAGUES_PER_CYCLE,
-    espn_football_calendar_days_per_competition: 2,
-    espn_additional_sport_calendar_days_per_competition: 2,
+    espn_football_calendar_days_per_competition: 1,
+    espn_additional_sport_calendar_days_per_competition: 1,
+    upcoming_fixture_window_hours: COLLECTION_WINDOW_HOURS,
+    finished_fixture_recheck_days: FINISHED_RECHECK_DAYS,
     slot: rotationSlot
   },
   team_badges_summary: {
