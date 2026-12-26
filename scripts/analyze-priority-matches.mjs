@@ -338,11 +338,12 @@ function recentAverage(results, field, count = 5) {
 }
 function buildPrediction(homeResults, awayResults) {
   const h = summarize(homeResults), a = summarize(awayResults);
-  const enough = homeResults.length >= 5 && awayResults.length >= 5;
+  const enough = homeResults.length >= 1 && awayResults.length >= 1;
   if (!enough) return {
-    status: "insufficient_data", model: "Expert Coupon Poisson v2",
+    status: "awaiting_evidence", model: "Expert Coupon Poisson v2",
     sample: { home: homeResults.length, away: awayResults.length },
-    message: "Pronostic suspendu : au moins 5 résultats vérifiés par équipe sont nécessaires."
+    confidence: "indisponible",
+    message: "Projection en attente : au moins un résultat vérifié par équipe est nécessaire pour calculer une estimation."
   };
   const hs = h.venue_split.home, aa = a.venue_split.away;
   const blend = (venue, n, overall, recent) => {
@@ -379,7 +380,7 @@ function buildPrediction(homeResults, awayResults) {
   scores.sort((a,b)=>b.probability-a.probability);
   const pct = n => Number((n * 100).toFixed(1));
   const venueSamples = hs.sample_size + aa.sample_size;
-  const confidence = homeResults.length >= 9 && awayResults.length >= 9 && venueSamples >= 7 ? "modérée" : "limitée";
+  const confidence = homeResults.length >= 9 && awayResults.length >= 9 && venueSamples >= 7 ? "modérée" : (homeResults.length >= 3 && awayResults.length >= 3 ? "limitée" : "très faible");
   const outcomes = [{key:"home_win",name:"Victoire domicile",value:homeWin},{key:"draw",name:"Match nul",value:draw},{key:"away_win",name:"Victoire extérieur",value:awayWin}].sort((x,y)=>y.value-x.value);
   const recentHomePoints = h.last5.wins*3+h.last5.draws;
   const recentAwayPoints = a.last5.wins*3+a.last5.draws;
