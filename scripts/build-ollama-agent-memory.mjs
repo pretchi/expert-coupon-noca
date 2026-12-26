@@ -6,12 +6,14 @@ const REPORTS_PATH = "data/agent-reports.json";
 const LEARNING_PATH = "data/learning-memory.json";
 const OUTPUT_PATH = "data/ollama-agent-memory.json";
 const STATS_PATH = "data/match-statistics.json";
+const ARCHIVE_PATH = "data/archive-research.json";
+const BOARD_PATH = "data/agent-board.json";
 
 const normalize = value => String(value || "")
   .normalize("NFD").replace(/[\u0300-\u036f]/g, "")
   .toLowerCase().replace(/[^a-z0-9]+/g, " ").trim();
 
-export function buildOllamaAgentMemory(reports, learning, generatedAt = new Date().toISOString(), statistics = {}) {
+export function buildOllamaAgentMemory(reports, learning, generatedAt = new Date().toISOString(), statistics = {}, archive = {}, board = {}) {
   const all = Array.isArray(reports?.matches) ? reports.matches : [];
   const priorityById = new Map((Array.isArray(reports?.priority_queue) ? reports.priority_queue : [])
     .filter(item => item?.match_id != null)
@@ -41,6 +43,33 @@ export function buildOllamaAgentMemory(reports, learning, generatedAt = new Date
   });
   }).filter(row => row.match_id);
 
+  const recentFinishedMatches = (Array.isArray(archive?.retrieval_index) ? archive.retrieval_index : [])
+    .filter(row => row?.verified_result === true && row.match_id && Number.isFinite(Date.parse(row.date || "")))
+    .sort((a, b) => Date.parse(b.date) - Date.parse(a.date))
+    .slice(0, 12)
+    .map(row => ({
+      match_id: String(row.match_id),
+      date: String(row.date).slice(0, 10),
+      sport: String(row.sport || "unknown"),
+      competition: row.competition || null,
+      home: String(row.home || ""),
+      away: String(row.away || ""),
+      home_score: Number.isFinite(Number(row.home_score)) ? Number(row.home_score) : null,
+      away_score: Number.isFinite(Number(row.away_score)) ? Number(row.away_score) : null,
+      source: row.source || null,
+      verified_result: true
+    }));
+  const selectedIds = new Set(matches.map(row => row.match_id));
+  const agentMessages = (Array.isArray(board?.messages) ? board.messages : [])
+    .filter(message => message?.match_id && selectedIds.has(String(message.match_id)))
+    .slice(-24)
+    .map(message => ({
+      from: String(message.from || ""),
+      to: String(message.to || ""),
+      type: String(message.type || ""),
+      match_id: String(message.match_id),
+      content: String(message.content || "").slice(0, 320)
+    }));
   const summary = reports?.summary || {};
   const sports = reports?.sports || {};
   const learn = learning || {};
@@ -67,6 +96,11 @@ export function buildOllamaAgentMemory(reports, learning, generatedAt = new Date
       },
       policy: "Aucune recommandation de pari sans preuves sportives vérifiées, comparables et suffisamment récentes."
     },
+    agent_collaboration: {
+      messages_count: agentMessages.length,
+      messages: agentMessages
+    },
+    recent_finished_matches: recentFinishedMatches,
     verified_learning: {
       generated_at: learn.generated_at || null,
       settled_verified_predictions: Number(learn.evidence?.settled_verified_predictions || 0),
@@ -82,12 +116,12 @@ export function buildOllamaAgentMemory(reports, learning, generatedAt = new Date
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(resolve(process.argv[1])).href) {
-  const [reports, learning, statistics] = await Promise.all([
+  const [reports, learning, statistics, archive, board] = await Promise.all([
     fs.readFile(REPORTS_PATH, "utf8").then(JSON.parse),
     fs.readFile(LEARNING_PATH, "utf8").then(JSON.parse).catch(() => ({})),
     fs.readFile(STATS_PATH, "utf8").then(JSON.parse).catch(() => ({}))
   ]);
-  const memory = buildOllamaAgentMemory(reports, learning, new Date().toISOString(), statistics);
+  const memory = buildOllamaAgentMemory(reports, learning, new Date().toISOString(), statistics, archive, board);
   await fs.writeFile(OUTPUT_PATH, JSON.stringify(memory) + "\n");
   console.log("Ollama agent memory:", memory.matches.length, "match-specific reports;", memory.verified_learning.settled_verified_predictions, "verified settled forecasts;", (await fs.stat(OUTPUT_PATH)).size, "bytes.");
 }
