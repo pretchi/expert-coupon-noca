@@ -58,9 +58,10 @@ const fixtures = matches.filter(match => {
 const teamMap = new Map();
 for (const match of fixtures) {
   const sport = match.sport;
+  const isSportApiFixture = String(match.id || "").startsWith("sportapi-" + sport + ":") ||
+    String(match.source || "").toLowerCase() === "sportapi.ai";
   const sportApiId = (side) => match["sportapi_" + side + "_team_id"] ||
-    match.source_team_ids?.[side] ||
-    (String(match.id || "").startsWith("sportapi-" + sport + ":") ? match[side + "_team_id"] : null);
+    (isSportApiFixture ? (match.source_team_ids?.[side] || match[side + "_team_id"]) : null);
   for (const side of ["home", "away"]) {
     const id = String(sportApiId(side) || "");
     if (!/^\d+$/.test(id)) continue;
@@ -231,8 +232,10 @@ const findTeam = (event, teamId, teamName) => (event?.teams || []).find(team =>
 for (const match of fixtures) {
   const histories = [];
   for (const side of ["home", "away"]) {
+    const isSportApiFixture = String(match.id || "").startsWith("sportapi-" + match.sport + ":") ||
+      String(match.source || "").toLowerCase() === "sportapi.ai";
     const teamId = String(match["sportapi_" + side + "_team_id"] ||
-      (String(match.id || "").startsWith("sportapi-" + match.sport + ":") ? match[side + "_team_id"] : "") || "");
+      (isSportApiFixture ? (match.source_team_ids?.[side] || match[side + "_team_id"]) : "") || "");
     const teamHistory = teamGames.get(match.sport + "|" + teamId);
     if (!teamHistory) continue;
     const rows = [];
