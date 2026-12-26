@@ -895,7 +895,7 @@ function renderAnalysisShelf(base){
   return !!(sim&&Array.isArray(sim.markets?.result_1x2)&&sim.markets.result_1x2.filter(x=>['1','X','2'].includes(String(x.selection))&&Number.isFinite(Number(x.probability_percent))).length===3);
  };
  const analyzed=(base||[]).filter(m=>{
-  if(!m||!['upcoming','live'].includes(String(m.status||'').toLowerCase())||!Number.isFinite(Date.parse(m.date))||(String(m.status).toLowerCase()!=='live'&&Date.parse(m.date)<=now))return false;
+  if(!m||String(m.status||'').toLowerCase()!=='upcoming'||!Number.isFinite(Date.parse(m.date))||Date.parse(m.date)<=now)return false;
   if(m.sport==='football')return hasSimulation(m)||m.prediction?.status==='available';
   if(m.sport==='basketball')return m.basketball_analysis?.status==='available'&&!!m.basketball_analysis?.projection;
   return m.analysis_status==='available'||m.analysis?.status==='available'||m.sport_analysis?.status==='available';
