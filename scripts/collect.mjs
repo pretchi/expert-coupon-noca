@@ -270,8 +270,12 @@ async function appendEspnEvents(events, label, slug) {
       id: `espn-${event.id}`, sport: "football", home, away,
       home_team_id: homeCompetitor?.team?.id || null,
       away_team_id: awayCompetitor?.team?.id || null,
-      home_logo: homeCompetitor?.team?.logos?.[0]?.href || homeCompetitor?.team?.logo || null,
-      away_logo: awayCompetitor?.team?.logos?.[0]?.href || awayCompetitor?.team?.logo || null,
+      espn_home_team_id: homeCompetitor?.team?.id ? String(homeCompetitor.team.id) : null,
+      espn_away_team_id: awayCompetitor?.team?.id ? String(awayCompetitor.team.id) : null,
+      espn_home_logo: espnTeamBadge(homeCompetitor?.team),
+      espn_away_logo: espnTeamBadge(awayCompetitor?.team),
+      home_logo: espnTeamBadge(homeCompetitor?.team),
+      away_logo: espnTeamBadge(awayCompetitor?.team),
       ...(espnTeamBadge(homeCompetitor?.team) ? { home_badge_url: espnTeamBadge(homeCompetitor?.team) } : {}),
       ...(espnTeamBadge(awayCompetitor?.team) ? { away_badge_url: espnTeamBadge(awayCompetitor?.team) } : {}),
       home_record: seasonRecord(homeCompetitor),
@@ -414,8 +418,12 @@ async function appendAdditionalSportEvents(events, league) {
       home, away,
       home_team_id: first?.team?.id || first?.athlete?.id || first?.id || null,
       away_team_id: second?.team?.id || second?.athlete?.id || second?.id || null,
-      home_logo: first?.team?.logos?.[0]?.href || first?.team?.logo || null,
-      away_logo: second?.team?.logos?.[0]?.href || second?.team?.logo || null,
+      espn_home_team_id: first?.team?.id ? String(first.team.id) : null,
+      espn_away_team_id: second?.team?.id ? String(second.team.id) : null,
+      espn_home_logo: espnTeamBadge(first?.team),
+      espn_away_logo: espnTeamBadge(second?.team),
+      home_logo: espnTeamBadge(first?.team),
+      away_logo: espnTeamBadge(second?.team),
       ...(espnTeamBadge(first?.team) ? { home_badge_url: espnTeamBadge(first?.team) } : {}),
       ...(espnTeamBadge(second?.team) ? { away_badge_url: espnTeamBadge(second?.team) } : {}),
       date: date.toISOString(),
@@ -698,87 +706,19 @@ for (const rawIncoming of [...previousMatches, ...all]) {
       incoming.source_records?.find(record => record.source === "SportAPI.ai")?.home_team_id || null,
     sportapi_away_team_id: current.sportapi_away_team_id || incoming.sportapi_away_team_id ||
       current.source_records?.find(record => record.source === "SportAPI.ai")?.away_team_id ||
-      incoming.source_records?.find(record => record.source === "SportAPI.ai")?.away_team_id || null
+      incoming.source_records?.find(record => record.source === "SportAPI.ai")?.away_team_id || null,
+    // Keep each provider's identifiers and logos separate. Numeric IDs are not portable between APIs.
+    espn_home_team_id: current.espn_home_team_id || incoming.espn_home_team_id || null,
+    espn_away_team_id: current.espn_away_team_id || incoming.espn_away_team_id || null,
+    espn_home_logo: current.espn_home_logo || incoming.espn_home_logo || null,
+    espn_away_logo: current.espn_away_logo || incoming.espn_away_logo || null,
+    home_sportapi_logo: current.home_sportapi_logo || incoming.home_sportapi_logo || null,
+    away_sportapi_logo: current.away_sportapi_logo || incoming.away_sportapi_logo || null
   };
   unique.delete(existingKey);
   unique.set(identity, merged);
 }
 const matches = [...unique.values()].sort((a, b) => Date.parse(a.date) - Date.parse(b.date));
-/* Team badge catalogue: ESPN's dedicated teams endpoints expose the official
-   team logos independently of whether a fixture is currently on the scoreboard.
-   Refresh the catalogue once per day; no paid key and no quota retries. */
-const teamBadgeCachePath = "data/team-badges.json";
-const teamBadgeLeagues = [
-  ...espnLeagues.map(([slug]) => ({ sport: "football", slug })),
-  { sport: "basketball", slug: "nba" },
-  { sport: "basketball", slug: "mens-college-basketball" }
-];
-let teamBadgeCache = { schema_version: 1, updated_at: null, teams: [] };
-try {
-  const saved = JSON.parse(await fs.readFile(teamBadgeCachePath, "utf8"));
-  if (Array.isArray(saved.teams)) teamBadgeCache = { ...teamBadgeCache, ...saved };
-} catch {}
-const badgeCacheAge = Date.now() - Date.parse(teamBadgeCache.updated_at || 0);
-if (!teamBadgeCache.teams.length || !Number.isFinite(badgeCacheAge) || badgeCacheAge > 24 * 60 * 60 * 1000) {
-  const collectedBadges = [];
-  const badgeErrors = [];
-  for (const [index, league] of teamBadgeLeagues.entries()) {
-    if (index) await sleep(180);
-    try {
-      const endpoint = `https://site.api.espn.com/apis/site/v2/sports/${league.sport}/${league.slug}/teams?limit=500`;
-      const response = await fetch(endpoint, {
-        headers: { accept: "application/json", "user-agent": "ExpertCoupon-team-badges/1.0" },
-        signal: AbortSignal.timeout(8000)
-      });
-      if (!response.ok) throw new Error(`HTTP ${response.status}`);
-      const payload = await response.json();
-      const entries = payload.sports?.[0]?.leagues?.[0]?.teams;
-      if (!Array.isArray(entries)) throw new Error("No team catalogue in ESPN response");
-      for (const entry of entries) {
-        const team = entry?.team || entry;
-        const logo = team?.logo || team?.logos?.find(item => item?.href)?.href || null;
-        if (!logo || !/^https:\/\/[^\s]+$/i.test(logo) || !/espncdn\.com$/i.test(new URL(logo).hostname)) continue;
-        const names = [...new Set([team.displayName, team.name, team.shortDisplayName]
-          .filter(value => typeof value === "string" && value.trim()))];
-        collectedBadges.push({
-          sport: league.sport,
-          team_id: team.id ? String(team.id) : null,
-          names,
-          logo
-        });
-      }
-    } catch (error) {
-      badgeErrors.push({ sport: league.sport, league: league.slug, error: String(error) });
-      console.warn(`ESPN team badge catalogue skipped ${league.slug}: ${error}`);
-    }
-  }
-  if (collectedBadges.length) {
-    teamBadgeCache = {
-      schema_version: 1,
-      updated_at: new Date().toISOString(),
-      leagues_checked: teamBadgeLeagues.length,
-      teams: [...new Map(collectedBadges.map(item =>
-        [`${item.sport}|${item.team_id || item.names[0]}|${item.logo}`, item]
-      )).values()],
-      errors: badgeErrors
-    };
-    await fs.writeFile(teamBadgeCachePath, JSON.stringify(teamBadgeCache, null, 2) + "\n");
-  } else if (badgeErrors.length) {
-    console.warn("No new ESPN team badges collected; preserving previous cache.");
-  }
-}
-const teamBadgeById = new Map();
-const teamBadgeByName = new Map();
-for (const team of teamBadgeCache.teams) {
-  if (team.team_id) teamBadgeById.set(`${team.sport}|${team.team_id}`, team.logo);
-  for (const name of team.names || []) teamBadgeByName.set(`${team.sport}|${canonicalTeam(name)}`, team.logo);
-}
-for (const match of unique.values()) {
-  match.home_logo ||= teamBadgeById.get(`${match.sport}|${match.home_team_id}`)
-    || teamBadgeByName.get(`${match.sport}|${canonicalTeam(match.home)}`) || null;
-  match.away_logo ||= teamBadgeById.get(`${match.sport}|${match.away_team_id}`)
-    || teamBadgeByName.get(`${match.sport}|${canonicalTeam(match.away)}`) || null;
-}
 // Country metadata. Domestic leagues identify the club country; international
 // competitions use explicit team mappings. Unknown teams are never guessed.
 const countryInfo = {
@@ -887,9 +827,11 @@ const saveBadge = (sport,team) => {
   const record={url,name:team.displayName||team.name||team.shortDisplayName||null,
     team_id:team.id?String(team.id):null,sport,source:"ESPN"};
   if(record.team_id) badgeById.set(sport+":"+record.team_id,record);
-  for(const label of [team.displayName,team.name,team.shortDisplayName,team.abbreviation,team.nickname,team.alternateDisplayName]){
-    const key=normalizeBadgeTeam(label);
-    if(key && !badgeByName.has(sport+":"+key)) badgeByName.set(sport+":"+key,record);
+  for(const label of [team.displayName,team.name,team.shortDisplayName]){
+    const key=normalizeBadgeTeam(label), mapKey=sport+":"+key;
+    if(!key) continue;
+    if(!badgeByName.has(mapKey)) badgeByName.set(mapKey,record);
+    else if(badgeByName.get(mapKey)?.url!==record.url) badgeByName.set(mapKey,null);
   }
 };
 for(const [index,league] of badgeLeagues.entries()){
@@ -910,10 +852,12 @@ for(const match of matches){
   for(const side of ["home","away"]){
     if(match[side+"_logo"]) continue;
     const sport=match.sport==="basketball"?"basketball":"football";
-    const id=match[side+"_team_id"]?badgeById.get(sport+":"+String(match[side+"_team_id"])):null;
+    const id=match["espn_"+side+"_team_id"]?badgeById.get(sport+":"+String(match["espn_"+side+"_team_id"])):null;
     const named=badgeByName.get(sport+":"+normalizeBadgeTeam(match[side]));
-    const badge=id||named;
-    if(badge) match[side+"_logo"]=badge.url;
+    const badge=id||named||null;
+    if(badge) match["espn_"+side+"_logo"]=badge.url;
+    // Rebuild the public logo only from source-bound logos; discard old mixed-provider cache values.
+    match[side+"_logo"]=match[side+"_badge_url"]||match["espn_"+side+"_logo"]||match[side+"_sportapi_logo"]||null;
   }
 }
 const teamBadges=[...new Map([...badgeById.values()].map(item=>[item.sport+":"+item.team_id,item])).values()];
