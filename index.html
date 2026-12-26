@@ -1607,7 +1607,7 @@ async function refreshSimulationData(){
   const data=await response.json();
   simulationByMatch=new Map((Array.isArray(data.predictions)?data.predictions:[]).map(item=>[String(item.match_id),item]));
   simulationCoverage=data.coverage||null;
-  if(all.length)renderAnalysisShelf(all);
+  if(all.length)render();
  }catch(error){simulationByMatch=new Map();simulationCoverage=null;}
 }
 async function refreshBasketballSimulationData(){
@@ -1616,7 +1616,7 @@ async function refreshBasketballSimulationData(){
   if(!response.ok)throw Error('Simulation basket indisponible');
   const data=await response.json();
   basketballSimulationByMatch=new Map((Array.isArray(data.predictions)?data.predictions:[]).map(item=>[String(item.match_id),item]));
-  if(all.length)renderAnalysisShelf(all);
+  if(all.length)render();
  }catch(error){basketballSimulationByMatch=new Map();}
 }
 const CACHE_KEY='expert-coupon-calendar-cache-v2';
