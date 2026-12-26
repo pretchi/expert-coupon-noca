@@ -113,7 +113,14 @@ status = { ...status, last_attempt_date: today, started_at: now.toISOString(), s
   requests_made: 0, team_requests: 0, stats_requests: 0, errors: [] };
 await write(statusPath, status);
 
-for (const team of [...teamMap.values()].slice(0, MAX_TEAM_REQUESTS)) {
+const teamCandidates = [...teamMap.values()].sort((a, b) => a.key.localeCompare(b.key));
+const dayNumber = Math.floor(Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate()) / 86400000);
+const teamOffset = teamCandidates.length ? (dayNumber * MAX_TEAM_REQUESTS) % teamCandidates.length : 0;
+const selectedTeams = Array.from(
+  { length: Math.min(MAX_TEAM_REQUESTS, teamCandidates.length) },
+  (_, index) => teamCandidates[(teamOffset + index) % teamCandidates.length]
+);
+for (const team of selectedTeams) {
   if (stopped) break;
   const endpoint = team.sport === "football" ? "/teams/" : "/basketball/teams/";
   try {
