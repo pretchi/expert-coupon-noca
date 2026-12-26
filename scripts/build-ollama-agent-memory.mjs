@@ -5,12 +5,13 @@ import { pathToFileURL } from "node:url";
 const REPORTS_PATH = "data/agent-reports.json";
 const LEARNING_PATH = "data/learning-memory.json";
 const OUTPUT_PATH = "data/ollama-agent-memory.json";
+const STATS_PATH = "data/match-statistics.json";
 
 const normalize = value => String(value || "")
   .normalize("NFD").replace(/[\u0300-\u036f]/g, "")
   .toLowerCase().replace(/[^a-z0-9]+/g, " ").trim();
 
-export function buildOllamaAgentMemory(reports, learning, generatedAt = new Date().toISOString()) {
+export function buildOllamaAgentMemory(reports, learning, generatedAt = new Date().toISOString(), statistics = {}) {
   const all = Array.isArray(reports?.matches) ? reports.matches : [];
   const priorityById = new Map((Array.isArray(reports?.priority_queue) ? reports.priority_queue : [])
     .filter(item => item?.match_id != null)
@@ -35,7 +36,8 @@ export function buildOllamaAgentMemory(reports, learning, generatedAt = new Date
       sport_specific_analysis: row.available_evidence?.sport_specific_analysis === true
     },
     missing_evidence: Array.isArray(row.missing_evidence) ? row.missing_evidence.slice(0, 6).map(String) : [],
-    decision: String(row.betting_decision || "no_recommendation_without_verified_evidence")
+    decision: String(row.betting_decision || "no_recommendation_without_verified_evidence"),
+    statistics: statistics?.fixtures?.[String(row.match_id)] || null
   });
   }).filter(row => row.match_id);
 
@@ -80,11 +82,12 @@ export function buildOllamaAgentMemory(reports, learning, generatedAt = new Date
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(resolve(process.argv[1])).href) {
-  const [reports, learning] = await Promise.all([
+  const [reports, learning, statistics] = await Promise.all([
     fs.readFile(REPORTS_PATH, "utf8").then(JSON.parse),
-    fs.readFile(LEARNING_PATH, "utf8").then(JSON.parse).catch(() => ({}))
+    fs.readFile(LEARNING_PATH, "utf8").then(JSON.parse).catch(() => ({})),
+    fs.readFile(STATS_PATH, "utf8").then(JSON.parse).catch(() => ({}))
   ]);
-  const memory = buildOllamaAgentMemory(reports, learning);
+  const memory = buildOllamaAgentMemory(reports, learning, new Date().toISOString(), statistics);
   await fs.writeFile(OUTPUT_PATH, JSON.stringify(memory) + "\n");
   console.log("Ollama agent memory:", memory.matches.length, "match-specific reports;", memory.verified_learning.settled_verified_predictions, "verified settled forecasts;", (await fs.stat(OUTPUT_PATH)).size, "bytes.");
 }
