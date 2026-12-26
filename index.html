@@ -5,7 +5,7 @@
 <meta name="theme-color" content="#08111f"><title>Expert Coupon — Analyse sportive</title>
 \n<style>
 :root{color-scheme:dark;--bg:#08111f;--panel:#101d30;--panel2:#14243a;--line:#263851;--muted:#91a3ba;--text:#edf4ff;--green:#42d392;--blue:#65a9ff;--amber:#ffc76a}
-.top{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-bottom:28px}.brand{display:flex;align-items:center;gap:12px}.logo{width:44px;height:44px;border-radius:14px;background:linear-gradient(135deg,#38d99a,#1689a7);display:grid;place-items:center;color:#061722;font-size:22px;font-weight:900}.brand h1{font-size:18px;letter-spacing:.08em;margin:0}.brand p{margin:2px 0 0;color:var(--muted);font-size:12px}.status{font-size:12px;color:var(--amber);border:1px solid #70552b;border-radius:30px;padding:7px 11px}
+.top{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-bottom:28px}.brand{display:flex;align-items:center;gap:12px}.logo{width:44px;height:44px;border-radius:14px;background:linear-gradient(135deg,#38d99a,#1689a7);display:grid;place-items:center;color:#061722}.logo svg{display:block;width:29px;height:29px}.brand h1{font-size:18px;letter-spacing:.08em;margin:0}.brand p{margin:2px 0 0;color:var(--muted);font-size:12px}.status{font-size:12px;color:var(--amber);border:1px solid #70552b;border-radius:30px;padding:7px 11px}
 .hero{padding:24px;border:1px solid var(--line);border-radius:22px;background:linear-gradient(120deg,#132840,#102033 65%,#102a32);margin-bottom:18px}.eyebrow{font-size:11px;letter-spacing:.16em;color:var(--green);font-weight:800}.hero h2{font-size:clamp(25px,5vw,38px);line-height:1.12;margin:9px 0}.hero p{color:#b3c3d6;max-width:650px;margin:0}
 .toolbar{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0}
 .match-search{margin:10px 0 16px;padding:14px;border:1px solid var(--line);border-radius:15px;background:linear-gradient(120deg,#0d2036,#091629)}
@@ -577,7 +577,7 @@ dialog#modal .dossier-foot{margin-top:auto}
 </head>
 <body><main class="wrap">
 <header class="top">
-<div class="brand"><div class="logo">♛</div><div><h1>EXPERT <span>COUPON</span></h1><p>ANALYSE · PRONOSTICS · PERFORMANCE</p></div></div>
+<div class="brand"><div class="logo" aria-label="Expert Coupon"><svg viewBox="0 0 48 48" role="img" aria-hidden="true"><path d="M8 13l8 7 8-12 8 12 8-7-4 22H12L8 13Z" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linejoin="round"/><path d="M13 40h22" stroke="currentColor" stroke-width="3.2" stroke-linecap="round"/></svg></div><div><h1>EXPERT <span>COUPON</span></h1><p>ANALYSE · PRONOSTICS · PERFORMANCE</p></div></div>
 <nav class="site-nav" aria-label="Navigation principale"><a href="./index.html">⌂ Accueil</a><a href="./calendar.html">▦ À venir</a><a href="./live.html">● En direct</a><a href="./analysis.html">▥ Analyses</a><a href="./status.html">◉ Pilotage</a><a href="./local-ai.html">✦ IA locale</a></nav>
 <div class="status" id="connection">● Serveur non configuré</div>
 </header>
@@ -1067,11 +1067,15 @@ async function toggleMatchDetails(m){
  if(!m)return;
  const request=++matchOpenRequest;
  const modal=$('modal');
+ modal.classList.remove('inline-details');
+ if(!modal.open){
+  try{modal.showModal();}
+  catch(error){modal.setAttribute('open','');}
+ }
  if(m.sport==='basketball'&&!m.basketball_analysis){
   const basketball=basketballSimulationByMatch.get(String(m.id));
   if(basketball)m.basketball_analysis=basketball;
  }
- if(modal.open)modal.close();
  modal.dataset.matchId=String(m.id??(m.home+'-'+m.away+'-'+m.date));
  $('analysisState').textContent='Dossier de rencontre';
  detail(m);
@@ -1397,7 +1401,6 @@ function detail(m){
  renderEventStatistics(m);
  const modal=$('modal');
  modal.classList.remove('inline-details');
- if(!modal.open)modal.showModal();
  loadTeamAnalysis(m);
  showInstantDiagnostic(m);
 }
