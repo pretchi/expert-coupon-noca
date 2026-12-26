@@ -1,4 +1,4 @@
-name: Archive started and finished fixtures
+name: Archive every started or finished fixture
 
 on:
   push:
@@ -7,7 +7,7 @@ on:
       - "scripts/archive.mjs"
       - ".github/workflows/archive.yml"
   schedule:
-    - cron: "*/15 * * * *"
+    - cron: "*/5 * * * *"
   workflow_dispatch:
 
 permissions:
@@ -30,9 +30,9 @@ jobs:
         uses: actions/setup-node@v4
         with:
           node-version: 22
-      - name: Archive source-confirmed started and completed fixtures
+      - name: Move source-confirmed started and completed fixtures into historical archives
         run: node scripts/archive.mjs
-      - name: Refresh calendar only when active fixtures changed
+      - name: Refresh upcoming calendar after started fixtures leave active data
         shell: bash
         run: |
           if ! git diff --quiet -- data/matches.json; then
@@ -53,7 +53,7 @@ jobs:
             echo "No started or finished fixtures to archive."
             exit 0
           fi
-          git commit -m "Archive finished sports fixtures"
+          git commit -m "Archive started and finished sports fixtures"
           for attempt in 1 2 3 4 5 6 7 8 9 10; do
             git fetch origin main
             if ! git rebase origin/main; then
