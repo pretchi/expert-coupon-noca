@@ -133,14 +133,20 @@ async function load(){
   if(!mr.ok||!sr.ok)throw Error('Fichiers de données principales indisponibles');
   const md=await mr.json(),sd=await sr.json(),bd=br.ok?await br.json():{},matches=Array.isArray(md)?md:(md.matches||[]);
   const byId=new Map(matches.map(m=>[String(m.id),m])),predictions=Array.isArray(sd.predictions)?sd.predictions:[],basketballPredictions=Array.isArray(bd.predictions)?bd.predictions:[];
-  for(const p of basketballPredictions){const m=byId.get(String(p.match_id));if(m&&m.sport==='basketball'&&p.status==='available'&&p.projection)m.basketball_analysis=p;}
+  const hasPublishedPrediction=p=>{
+   if(!p||p.status!=='available')return false;
+   const markets=p.markets&&Object.values(p.markets).some(v=>Array.isArray(v)?v.length>0:!!v&&typeof v==='object'&&Object.keys(v).length>0);
+   const probabilities=p.probabilities&&Object.values(p.probabilities).some(v=>v!==null&&v!==''&&Number.isFinite(Number(v)));
+   const projection=p.projection&&Object.values(p.projection).some(v=>v!==null&&v!==undefined&&String(v).trim()!=='');
+   return !!(markets||probabilities||projection);
+  };
+  for(const p of basketballPredictions){const m=byId.get(String(p.match_id));if(m&&m.sport==='basketball'&&hasPublishedPrediction(p))m.basketball_analysis=p;}
   const rows=new Map();
-  for(const p of predictions){const m=byId.get(String(p.match_id));if(m)rows.set(String(m.id),{m,p,kind:'football'});}
+  for(const p of predictions){const m=byId.get(String(p.match_id));if(m&&hasPublishedPrediction(p))rows.set(String(m.id),{m,p,kind:'football'});}
   for(const m of matches){
    const b=m.basketball_analysis||{};
-   if(b.status==='available'&&b.projection)rows.set(String(m.id),{m,p:b,kind:'basketball'});
-   else if(m.prediction?.status==='available'){const existing=rows.get(String(m.id));if(existing)existing.matchPrediction=m.prediction;else rows.set(String(m.id),{m,p:m.prediction,kind:'football'});}
-   else if(['available'].includes(m.analysis_status)||m.analysis?.status==='available'||m.sport_analysis?.status==='available')rows.set(String(m.id),{m,p:m.analysis||m.sport_analysis||{},kind:m.sport});
+   if(hasPublishedPrediction(b))rows.set(String(m.id),{m,p:b,kind:'basketball'});
+   else if(hasPublishedPrediction(m.prediction)){const existing=rows.get(String(m.id));if(existing)existing.matchPrediction=m.prediction;else rows.set(String(m.id),{m,p:m.prediction,kind:'football'});}
   }
   const normalizeKey=v=>String(v||'').normalize('NFD').replace(/[\\u0300-\\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,' ').trim();
   const normalizeSport=v=>{const s=normalizeKey(v);return ['soccer','association football','football soccer'].includes(s)?'football':['basket','hoops'].includes(s)?'basketball':s;};
