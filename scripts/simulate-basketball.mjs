@@ -91,7 +91,7 @@ const detailResultsFor = (match, team) => {
   const section = (match.historical_team_results || []).find(item => normalize(item.team) === normalize(team));
   return (section?.results || []).map(row => ({
     ...row, sport: "basketball", team,
-    verified_at: row.verified_at || matchesData.historical_results_enrichment?.generated_at || matchesData.generated_at || null,
+    verified_at: row.verified_at || matchesData.historical_results_enrichment?.generated_at || null,
     points_for: row.points_for ?? row.goals_for ?? row.score_for,
     points_against: row.points_against ?? row.goals_against ?? row.score_against,
     side: row.side || row.venue || null,
