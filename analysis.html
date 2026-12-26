@@ -176,34 +176,23 @@ async function load(){
   };
   for(const p of basketballPredictions){
    const m=matchForPrediction(p);
-   if(m&&String(m.sport||p.sport).toLowerCase()==='basketball'&&hasPublishedPrediction(p))m.basketball_analysis=p;
+   if(m&&String(m.sport||p.sport).toLowerCase()==='basketball'&&p.model&&hasPublishedPrediction(p))m.basketball_analysis=p;
   }
   const rows=new Map();
   // Inclure aussi les analyses basket publiées dont l'identifiant n'existe plus dans matches.json.
   // Cela ne déclenche aucun calcul : on ne fait que répertorier les prédictions déjà disponibles.
   for(const p of basketballPredictions){
    const m=matchForPrediction(p);
-   if(m&&String(m.sport||p.sport).toLowerCase()==='basketball'&&hasPublishedPrediction(p))rows.set(String(m.id),{m,p,kind:'basketball'});
+   if(m&&String(m.sport||p.sport).toLowerCase()==='basketball'&&p.model&&hasPublishedPrediction(p))rows.set(String(m.id),{m,p,kind:'basketball'});
   }
   for(const p of predictions){
    const m=matchForPrediction(p);
-   if(m&&hasPublishedPrediction(p))rows.set(String(m.id),{m,p,kind:'football'});
+   if(m&&p.agent&&hasPublishedPrediction(p))rows.set(String(m.id),{m,p,kind:'football'});
   }
   for(const m of matches){
    const b=m.basketball_analysis||{};
-   if(hasPublishedPrediction(b))rows.set(String(m.id),{m,p:b,kind:'basketball'});
-   else if(hasPublishedPrediction(m.prediction)){const existing=rows.get(String(m.id));if(existing)existing.matchPrediction=m.prediction;else rows.set(String(m.id),{m,p:m.prediction,kind:'football'});}
-  }
-  // Ajouter les diagnostics indépendants déjà enregistrés dans le registre, sans les recalculer.
-  // Une simulation plus détaillée déjà publiée garde la priorité pour le même identifiant.
-  for(const saved of Object.values(ld.pending||{})){
-   const raw=saved?.probabilities||{};
-   const home=Number(raw['1']),draw=Number(raw.X),away=Number(raw['2']);
-   if(!saved?.match_id||![home,draw,away].every(Number.isFinite))continue;
-   const m=matchForPrediction(saved);
-   if(!m||String(m.sport||saved.sport||'football').toLowerCase()==='basketball')continue;
-   if(rows.has(String(m.id)))continue;
-   const p={...saved,status:'available',diagnostic_status:'calculated',probabilities:{home_win:home*100,draw:draw*100,away_win:away*100},markets:{result_1x2:[{selection:'1',probability_percent:home*100},{selection:'X',probability_percent:draw*100},{selection:'2',probability_percent:away*100}]}};
+   if(b.model&&hasPublishedPrediction(b))rows.set(String(m.id),{m,p:b,kind:'basketball'});
+   else if((m.prediction?.agent||m.prediction?.model)&&hasPublishedPrediction(m.prediction)){const existing=rows.get(String(m.id));if(existing)existing.matchPrediction=m.lity_percent:away*100}]}};
    rows.set(String(m.id),{m,p,kind:'football'});
   }
   // Toute rencontre disposant déjà d'une prédiction publiée et calculée est répertoriée ici.
