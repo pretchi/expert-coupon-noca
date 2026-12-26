@@ -12,7 +12,9 @@ const trustSummary = { multi_source: 0, single_source: 0, no_source_evidence: 0 
 
 function normalizeTeam(value) {
   return String(value || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "")
-    .toLowerCase().replace(/\b(fc|cf|sc|afc|club)\b/g, " ").replace(/[^a-z0-9]+/g, " ").trim();
+    .toLowerCase().replace(/&/g, " and ").replace(/[^a-z0-9]+/g, " ").trim()
+    .replace(/\b(?:f c|c f|s c|a f c|fc|cf|sc|afc|club)\b/g, " ")
+    .replace(/\s+/g, " ").trim();
 }
 
 let teamBadgeCatalog = [];
@@ -93,7 +95,7 @@ function resolvedTeamLogo(item, side) {
     item["espn_" + side + "_logo"]
   ].filter(value => typeof value === "string" && value.trim() &&
     !isDirectSportApiLogo(value) && !isUnverifiedLocalTeamLogo(value));
-  return candidates[0] || exactCatalogBadge(item, side) || null;
+  return exactCatalogBadge(item, side) || candidates[0] || null;
 }
 
 // Fusionne les mêmes rencontres issues de plusieurs fournisseurs.
