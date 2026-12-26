@@ -1,21 +1,21 @@
 {
   "schema_version": 1,
-  "audited_at": "2026-12-26T04:25:45.347Z",
+  "audited_at": "2026-12-26T04:28:51.773Z",
   "purpose": "One-sample internal validation only; no odds, no prediction inputs, no public publication.",
   "provider": "ESPN public event summary",
   "status": "sample_received_with_statistics",
   "requests_made": 1,
   "sample": {
     "sport": "basketball",
-    "slug": "nba",
-    "event_id": "401909100",
-    "match_id": "espn-basketball-401910210",
-    "upcoming_match": "Denver Nuggets - Minnesota Timberwolves",
-    "historical_team": "Minnesota Timberwolves",
-    "historical_opponent": "Oklahoma City Thunder",
-    "historical_competition": "NBA",
-    "historical_date": "2026-12-26T01:00:00.000Z",
-    "source_url": "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/summary?event=401909100"
+    "slug": "mens-college-basketball",
+    "event_id": "401921111",
+    "match_id": "espn-basketball-401923398",
+    "upcoming_match": "Southern Indiana Screaming Eagles - Brescia Bearcats",
+    "historical_team": "Southern Indiana Screaming Eagles",
+    "historical_opponent": "Bellarmine Knights",
+    "historical_competition": "NCAA Men's Basketball",
+    "historical_date": "2026-12-17T01:00:00.000Z",
+    "source_url": "https://site.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/summary?event=401921111"
   },
   "available_team_statistics": [
     "assists",
@@ -45,7 +45,6 @@
     "turnovers"
   ],
   "available_player_statistics": [
-    "+/-",
     "3PT",
     "AST",
     "BLK",
@@ -73,7 +72,7 @@
   "notes": [],
   "player_group_shapes": [
     {
-      "team": "Oklahoma City Thunder",
+      "team": "Bellarmine Knights",
       "keys": [
         "displayOrder",
         "statistics",
@@ -91,13 +90,13 @@
             "names",
             "totals"
           ],
-          "athletes_count": 12,
+          "athletes_count": 16,
           "statistics_count": 0
         }
       ]
     },
     {
-      "team": "Minnesota Timberwolves",
+      "team": "Southern Indiana Screaming Eagles",
       "keys": [
         "displayOrder",
         "statistics",
@@ -115,7 +114,7 @@
             "names",
             "totals"
           ],
-          "athletes_count": 12,
+          "athletes_count": 15,
           "statistics_count": 0
         }
       ]
@@ -125,7 +124,7 @@
   "leader_player_count": 6,
   "leader_group_shapes": [
     {
-      "team": "Minnesota Timberwolves",
+      "team": "Southern Indiana Screaming Eagles",
       "categories": [
         {
           "name": "Points",
@@ -142,7 +141,7 @@
       ]
     },
     {
-      "team": "Oklahoma City Thunder",
+      "team": "Bellarmine Knights",
       "categories": [
         {
           "name": "Points",
@@ -167,14 +166,12 @@
     "format",
     "gameInfo",
     "header",
-    "injuries",
     "leaders",
     "meta",
     "news",
     "odds",
     "pickcenter",
     "plays",
-    "seasonseries",
     "standings",
     "videos",
     "wallclockAvailable",

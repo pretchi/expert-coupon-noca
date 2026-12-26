@@ -1,17 +1,17 @@
 {
   "schema_version": 1,
   "provider": "ESPN public event summaries",
-  "generated_at": "2026-12-26T04:25:46.035Z",
-  "updated_at": "2026-12-26T04:25:46.035Z",
+  "generated_at": "2026-12-26T04:28:52.467Z",
+  "updated_at": "2026-12-26T04:28:52.467Z",
   "blocked": false,
-  "total_events": 881,
+  "total_events": 917,
   "by_sport": {
     "basketball": {
-      "events": 498,
-      "players": 9908,
-      "team_stat_rows": 24688,
-      "events_with_player_stats": 455,
-      "events_with_team_stats": 455
+      "events": 534,
+      "players": 10676,
+      "team_stat_rows": 26638,
+      "events_with_player_stats": 491,
+      "events_with_team_stats": 491
     },
     "football": {
       "events": 383,
@@ -22,10 +22,10 @@
     }
   },
   "totals": {
-    "players": 12930,
-    "team_stat_rows": 46388,
-    "events_with_player_stats": 838,
-    "events_with_team_stats": 838
+    "players": 13698,
+    "team_stat_rows": 48338,
+    "events_with_player_stats": 874,
+    "events_with_team_stats": 874
   },
   "last_run": {
     "requests": 36,
@@ -35,7 +35,7 @@
     "errors": [],
     "candidate_counts_by_sport": {
       "football": 0,
-      "basketball": 249
+      "basketball": 213
     },
     "requested_by_sport": {
       "football": 0,
@@ -51,7 +51,7 @@
     },
     "attached_by_sport": {
       "football": 802,
-      "basketball": 804
+      "basketball": 844
     },
     "queue_counts_by_sport": {
       "football": 0,
@@ -59,15 +59,15 @@
     },
     "candidate_remaining_by_sport": {
       "football": 0,
-      "basketball": 213
+      "basketball": 177
     },
-    "queued_remaining": 213,
+    "queued_remaining": 177,
     "max_requests_per_run": 36,
-    "attached_result_rows": 1606,
+    "attached_result_rows": 1646,
     "horizon_hours": 72
   },
   "notes": {
     "football_player_stats": "ESPN : 3022 fiches joueurs sur 383 événements avec statistiques joueurs; historique uniquement, pas de compositions en direct.",
-    "basketball_player_stats": "ESPN : 9908 fiches joueurs sur 455 événements avec statistiques joueurs; historique uniquement, pas de blessures/compositions en direct."
+    "basketball_player_stats": "ESPN : 10676 fiches joueurs sur 491 événements avec statistiques joueurs; historique uniquement, pas de blessures/compositions en direct."
   }
 }
