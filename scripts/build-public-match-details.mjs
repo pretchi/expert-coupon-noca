@@ -6,6 +6,8 @@ const matchesPath = path.join(dataDir, "matches.json");
 const calendarPath = path.join(dataDir, "calendar.json");
 const matchesPayload = JSON.parse(await fs.readFile(matchesPath, "utf8"));
 const calendar = JSON.parse(await fs.readFile(calendarPath, "utf8"));
+let matchStatistics = { fixtures: {} };
+try { matchStatistics = JSON.parse(await fs.readFile(path.join(dataDir, "match-statistics.json"), "utf8")); } catch {}
 const matches = Array.isArray(matchesPayload.matches) ? matchesPayload.matches : [];
 const days = Array.isArray(calendar.days) ? calendar.days : [];
 if (!matches.length || !days.length) {
@@ -42,7 +44,8 @@ for (const day of days) {
     if (!["football", "basketball"].includes(String(detail.sport || "").toLowerCase())) {
       throw new Error("Out-of-scope sport in public detail shard: " + detail.sport);
     }
-    rows.push(detail);
+    const eventMarkets = matchStatistics.fixtures?.[String(detail.id)]?.event_prediction_markets;
+    rows.push(eventMarkets ? { ...detail, event_prediction_markets: eventMarkets } : detail);
   }
   if (!rows.length) continue;
   const content = JSON.stringify({
