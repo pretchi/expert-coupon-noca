@@ -279,14 +279,18 @@ async function load(){
   };
   const isGemCandidate=row=>{
    const p=row.p||{},pick=bestGemPick(row),level=confidenceValue(p.confidence);
-   if(!pick||level<2)return false;
+   // Les dossiers à confiance limitée restent visibles si leurs preuves sont riches ;
+   // les dossiers très limités, sans échantillon, restent exclus.
+   if(!pick||level<1)return false;
+   const e=p.evidence||{};
    if(row.kind==='basketball'){
-    const sample=Math.min(Number(p.home?.sample_size||0),Number(p.away?.sample_size||0));
-    return sample>=8&&p.agent_opinion?.status==='published'&&Object.keys(p.markets||{}).length>=3;
+    const sample=Math.min(Number(e.home_recent_matches??p.home?.sample_size??0),Number(e.away_recent_matches??p.away?.sample_size??0));
+    const sources=Number(e.source_count??row.m.independent_source_count??0);
+    return sample>=8&&sources>=2;
    }
-   const e=p.evidence||{},q=p.evidence_quality||{};
+   const q=p.evidence_quality||{};
    const sample=Math.min(Number(q.home_sample??e.home_recent_matches??0),Number(q.away_sample??e.away_recent_matches??0));
-   return p.agent==='independent-match-simulator-v1'&&p.diagnostic_status==='calculated'&&p.agent_opinion?.status==='published'&&sample>=8&&Number(e.source_count||0)>=3&&Number(e.source_domain_count||0)>=1;
+   return p.agent==='independent-match-simulator-v1'&&p.diagnostic_status==='calculated'&&p.agent_opinion?.status==='published'&&sample>=8&&Number(e.source_count||0)>=2;
   };
   const gemScore=row=>{const p=row.p||{},e=p.evidence||{},sample=row.kind==='basketball'?Math.min(Number(p.home?.sample_size||0),Number(p.away?.sample_size||0)):Math.min(Number(p.evidence_quality?.home_sample??e.home_recent_matches??0),Number(p.evidence_quality?.away_sample??e.away_recent_matches??0));return (confidenceValue(p.confidence)*100)+(sample*3)+(Number(e.source_count||row.m.independent_source_count||0)*2)+(bestGemPick(row)?.probability||0);};
   const rankRow=r=>gemScore(r)+(r.p?.markets?Object.keys(r.p.markets).length:0);
