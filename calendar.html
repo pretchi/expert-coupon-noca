@@ -502,7 +502,7 @@ function simulationMarkup(m){
  const marginHtml=(s.markets?.winning_margin||[]).map(x=>'<div><small>'+esc(marginLabels[x.margin]||x.margin)+'</small><b>'+Number(x.probability_percent).toFixed(1)+'%</b></div>').join('');
  const comboHtml=(s.markets?.result_and_btts||[]).map(x=>'<div><small>'+esc(x.selection)+'</small><b>'+Number(x.probability_percent).toFixed(1)+'%</b></div>').join('');
  const opinion=s.agent_opinion;
- const opinionText=opinion?.status==='published'?'Avis du simulateur : '+(opinion.most_likely_outcome==='1'?m.home:opinion.most_likely_outcome==='2'?m.away:'Match nul')+' ('+Number(opinion.probability_percent).toFixed(1)+'%).':'';
+ const opinionText=opinion?.status==='published'?'Issue la plus probable : '+(opinion.most_likely_outcome==='1'?m.home:opinion.most_likely_outcome==='2'?m.away:'Match nul')+' · '+(Number.isFinite(Number(opinion.probability_percent))?Number(opinion.probability_percent).toFixed(1)+'%':'—')+' de probabilité 1N2 (ce chiffre n’est pas le niveau de confiance). Les probabilités des trois issues sont détaillées juste en dessous.':'';
  const scores=(s.markets?.most_likely_scores||[]).slice(0,10).map(x=>'<span class="prediction-score-chip">'+esc(x.score)+' <b>'+Number(x.probability_percent).toFixed(1)+'%</b></span>').join('');
  const eventMarkets=s.markets?.event_statistics||[];
  const eventLines=(rows)=>(rows||[]).map(x=>'<span class="prediction-score-chip">Plus '+esc(x.line)+' : <b>'+Number(x.over_percent).toFixed(1)+'%</b> · Moins '+Number(x.under_percent).toFixed(1)+'%</span>').join('');
