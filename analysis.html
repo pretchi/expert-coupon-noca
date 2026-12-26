@@ -264,7 +264,7 @@ async function load(){
   };
   const confidenceValue=v=>{const s=String(v||'').toLowerCase();return /high|élevée|elevee/.test(s)?3:/moderate|modérée|moderee/.test(s)?2:/limited|limitée|limitee/.test(s)?1:0;};
   const bestGemPick=row=>{
-   const p=row.p||{},mk=p.markets||{},out=[],add=(label,value)=>{const n=Number(value);if(Number.isFinite(n)&&n>=5&&n<=95)out.push({label,probability:n});};
+   const p=row.p||{},mk=p.markets||{},out=[],add=(label,value)=>{const n=Number(value);if(Number.isFinite(n)&&n>=70&&n<=88)out.push({label,probability:n});};
    const addRows=(items,labeler)=>{for(const x of Array.isArray(items)?items:[])add(labeler(x),x.probability_percent??x.probability);};
    if(row.kind==='basketball'){
     const r=mk.result||{};
@@ -291,7 +291,7 @@ async function load(){
    const p=row.p||{},pick=bestGemPick(row),level=confidenceValue(p.confidence);
    // Les dossiers à confiance limitée restent visibles si leurs preuves sont riches ;
    // les dossiers très limités, sans échantillon, restent exclus.
-   if(!pick||level<1)return false;
+   if(!pick||level<2)return false;
    const e=p.evidence||{};
    if(row.kind==='basketball'){
     const sample=Math.min(Number(e.home_recent_matches??p.home?.sample_size??0),Number(e.away_recent_matches??p.away?.sample_size??0));
@@ -300,7 +300,7 @@ async function load(){
    }
    const q=p.evidence_quality||{};
    const sample=Math.min(Number(q.home_sample??e.home_recent_matches??0),Number(q.away_sample??e.away_recent_matches??0));
-   return p.agent==='independent-match-simulator-v1'&&p.diagnostic_status==='calculated'&&p.agent_opinion?.status==='published'&&sample>=8&&Number(e.source_count||0)>=2;
+   return p.agent==='independent-match-simulator-v1'&&p.diagnostic_status==='calculated'&&p.agent_opinion?.status==='published'&&sample>=8&&Number(e.source_domain_count||0)>=2;
   };
   const gemScore=row=>{const p=row.p||{},e=p.evidence||{},sample=row.kind==='basketball'?Math.min(Number(p.home?.sample_size||0),Number(p.away?.sample_size||0)):Math.min(Number(p.evidence_quality?.home_sample??e.home_recent_matches??0),Number(p.evidence_quality?.away_sample??e.away_recent_matches??0));return (confidenceValue(p.confidence)*100)+(sample*3)+(Number(e.source_count||row.m.independent_source_count||0)*2)+(bestGemPick(row)?.probability||0);};
   const rankRow=r=>gemScore(r)+(r.p?.markets?Object.keys(r.p.markets).length:0);
@@ -322,8 +322,8 @@ async function load(){
    else if(rankRow(row)>rankRow(clusters[index].row))clusters[index]={row};
   }
   const list=clusters.map(group=>group.row).filter(isGemCandidate).map(row=>({...row,pick:bestGemPick(row)})).sort((a,b)=>gemScore(b)-gemScore(a));
-  $('state').textContent=list.length+' pépite(s) retenue(s) · '+rows.size+' prédiction(s) publiées examinées · critères : dossier statistique exploitable, échantillons suffisants, sources indépendantes et marché calculé.';
-  if(!list.length){$('content').innerHTML='<div class="empty"><b>Aucune pépite suffisamment solide pour le moment</b><p class="muted">Les rencontres sont examinées, mais seules celles avec historique exploitable pour les deux équipes, plusieurs sources indépendantes et au moins un marché réellement calculé sont affichées. La sélection est classée selon la solidité des preuves ; aucune statistique n’est inventée.</p></div>';return;}
+  $('state').textContent=list.length+' pépite(s) retenue(s) · '+rows.size+' prédiction(s) publiées examinées · critères : confiance modérée ou élevée, au moins 8 matchs vérifiés par équipe, 2 sources indépendantes et une sélection calculée entre 70 % et 88 %.';
+  if(!list.length){$('content').innerHTML='<div class="empty"><b>Aucune pépite suffisamment solide pour le moment</b><p class="muted">Les rencontres sont examinées, mais seules celles avec confiance modérée ou élevée, au moins 8 matchs vérifiés par équipe, 2 sources indépendantes et un marché calculé entre 70 % et 88 % sont affichées. Aucune sélection n’est forcée.</p></div>';return;}
   const groups=new Map();for(const row of list){const k=new Intl.DateTimeFormat('en-CA',{timeZone:'Africa/Algiers',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date(row.m.date));if(!groups.has(k))groups.set(k,[]);groups.get(k).push(row);}
   $('content').innerHTML=[...groups.entries()].map(([day,items])=>'<section class="day"><h2>'+esc(date(day+'T12:00:00Z').split(' à ')[0])+' · '+items.length+' pépite(s) classées</h2><div class="grid">'+items.map(({m,p,kind,pick})=>{
    const signal=pick.label+' · '+pct(pick.probability);
