@@ -119,7 +119,9 @@ if (process.argv[1] && import.meta.url === pathToFileURL(resolve(process.argv[1]
   const [reports, learning, statistics, archive, board] = await Promise.all([
     fs.readFile(REPORTS_PATH, "utf8").then(JSON.parse),
     fs.readFile(LEARNING_PATH, "utf8").then(JSON.parse).catch(() => ({})),
-    fs.readFile(STATS_PATH, "utf8").then(JSON.parse).catch(() => ({}))
+    fs.readFile(STATS_PATH, "utf8").then(JSON.parse).catch(() => ({})),
+    fs.readFile(ARCHIVE_PATH, "utf8").then(JSON.parse).catch(() => ({})),
+    fs.readFile(BOARD_PATH, "utf8").then(JSON.parse).catch(() => ({}))
   ]);
   const memory = buildOllamaAgentMemory(reports, learning, new Date().toISOString(), statistics, archive, board);
   await fs.writeFile(OUTPUT_PATH, JSON.stringify(memory) + "\n");
