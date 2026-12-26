@@ -99,7 +99,7 @@ const choiceMetric=c=>c.probability!==null&&c.probability!==undefined?pct(c.prob
 const rate=v=>{const n=Number(v);return Number.isFinite(n)?(n>1?n/100:n):null};
 function optionsFor(row){
  const p=row.prediction||{},m=row.match,markets=p.markets||{},out=[];
- const add=(market,selection,probability,detail='')=>{const n=Number(probability);if(Number.isFinite(n)&&n>=55&&n<=100)out.push({market,selection,probability:n,detail});};
+ const add=(market,selection,probability,detail='')=>{const n=Number(probability);if(Number.isFinite(n)&&n>0&&n<=100)out.push({market,selection,probability:n,detail});};
  for(const x of markets.result_1x2||[])add('Résultat 1X2',x.selection==='1'?m.home:x.selection==='2'?m.away:'Match nul',x.probability_percent??(Number(x.probability)*100),'Probabilité publiée dans l’analyse.');
  for(const x of markets.double_chance||[])add('Double chance',x.selection,x.probability_percent,'Probabilité publiée dans l’analyse.');
  for(const x of markets.total_goals_over||[]){add('Total buts', 'Plus de '+x.line,x.over_percent,'Estimation publiée dans l’analyse.');add('Total buts','Moins de '+x.line,x.under_percent,'Estimation publiée dans l’analyse.');}
@@ -132,6 +132,7 @@ function analysisRows(md,sd,bd){
   .sort((a,b)=>Date.parse(a.match.date)-Date.parse(b.match.date)).map(r=>({...r,options:optionsFor(r)}));
 }
 function sources(r){const a=[...(r.prediction?.evidence?.source_urls||[]),...(r.match.source_urls||[])];return [...new Set(a.filter(Boolean))].slice(0,2);}
+function evidenceText(r){const p=r.prediction||{},e=p.evidence||{},s=p.sample||{};const home=s.home??e.home_recent_matches,away=s.away??e.away_recent_matches;const sample=home!=null||away!=null?'Échantillon : '+(home??'—')+' / '+(away??'—')+' matchs récents.':'Échantillon non communiqué.';const reason=p.note||p.message||p.projection?.method||p.model||'Motif détaillé non publié.';const limits=(p.limitations||[]).slice(0,2);return sample+' '+reason+(limits.length?' Limites : '+limits.join(' · '):'');}
 function renderAnalyses(){
  $('analysisCount').textContent=state.rows.length;
  const usable=state.rows.filter(r=>r.options.length);
@@ -139,7 +140,7 @@ function renderAnalyses(){
  $('eligibleLabel').textContent=state.rows.length+' match(s)';
  $('analyses').innerHTML=state.rows.length?state.rows.map(r=>{
   const m=r.match,opts=r.options;
-  return '<article class="match"><div class="match-head"><span>'+esc(m.competition||m.sport||r.kind)+'</span><span>'+fmtDate(m.date)+'</span></div><div class="teams">'+esc(m.home)+' — '+esc(m.away)+'</div><div class="between"><span class="pill">'+esc(String(m.sport||r.kind).toUpperCase())+'</span><span class="meta">Confiance : '+esc(r.prediction?.confidence||'non précisée')+'</span></div><p class="'+(opts.length?'market':'warning')+'">'+(opts.length?opts.length+' marché(s) exploitable(s)':'Analyse recensée, aucun marché chiffré exploitable')+'</p></article>';
+  return '<article class="match"><div class="match-head"><span>'+esc(m.competition||m.sport||r.kind)+'</span><span>'+fmtDate(m.date)+'</span></div><div class="teams">'+esc(m.home)+' — '+esc(m.away)+'</div><div class="between"><span class="pill">'+esc(String(m.sport||r.kind).toUpperCase())+'</span><span class="meta">Confiance : '+esc(r.prediction?.confidence||'non précisée')+'</span></div><p class="'+(opts.length?'market':'warning')+'">'+(opts.length?opts.length+' marché(s) publiés':'Analyse recensée, aucun marché exploitable')+'</p><p class="note">'+esc(evidenceText(r))+'</p></article>';
  }).join(''):'<div class="empty">Aucun match futur avec analyse disponible n’est recensé.</div>';
  $('build').disabled=!usable.length;
 }
@@ -151,7 +152,7 @@ function renderCoupon(){
  $('clear').disabled=state.validated;
  $('coupon').innerHTML=state.selections.length?state.selections.map((s,i)=>{
   const m=s.match,src=sources(s);
-  return '<article class="selection"><div class="selection-head"><span class="pill">'+esc(String(m.sport||s.kind).toUpperCase())+'</span><div class="selection-actions"><button data-remove="'+i+'" '+(state.validated?'disabled':'')+' aria-label="Retirer cette sélection">Retirer</button></div></div><div class="teams">'+esc(m.home)+' — '+esc(m.away)+'</div><div class="market">'+esc(s.choice.market)+' : '+esc(s.choice.selection)+'</div><div class="between"><span class="meta">'+fmtDate(m.date)+'</span><b>'+choiceMetric(s.choice)+'</b></div><label class="edit-choice">Modifier la sélection <select data-choice="'+i+'" '+(state.validated?'disabled':'')+'>'+s.options.map((o,j)=>'<option value="'+j+'" '+(o===s.choice?'selected':'')+'>'+esc(o.market+' · '+o.selection+(o.probability!=null?' · '+pct(o.probability):' · projection '+Math.abs(Number(o.projectionMargin)||0).toFixed(1)+' pts'))+'</option>').join('')+'</select></label><p class="meta">Confiance du modèle : '+esc(s.prediction?.confidence||'non précisée')+' · '+esc(m.competition||'')+'</p><p class="note">'+esc(s.choice.detail||'Marché issu de l’analyse publiée.')+(src.length?' · Sources : '+src.map(esc).join(' · '):'')+'</p></article>';
+  return '<article class="selection"><div class="selection-head"><span class="pill">'+esc(String(m.sport||s.kind).toUpperCase())+'</span><div class="selection-actions"><button data-remove="'+i+'" '+(state.validated?'disabled':'')+' aria-label="Retirer cette sélection">Retirer</button></div></div><div class="teams">'+esc(m.home)+' — '+esc(m.away)+'</div><div class="market">'+esc(s.choice.market)+' : '+esc(s.choice.selection)+'</div><div class="between"><span class="meta">'+fmtDate(m.date)+'</span><b>'+choiceMetric(s.choice)+'</b></div><label class="edit-choice">Modifier la sélection <select data-choice="'+i+'" '+(state.validated?'disabled':'')+'>'+s.options.map((o,j)=>'<option value="'+j+'" '+(o===s.choice?'selected':'')+'>'+esc(o.market+' · '+o.selection+(o.probability!=null?' · '+pct(o.probability):' · projection '+Math.abs(Number(o.projectionMargin)||0).toFixed(1)+' pts'))+'</option>').join('')+'</select></label><p class="meta">Confiance du modèle : '+esc(s.prediction?.confidence||'non précisée')+' · '+esc(m.competition||'')+'</p><p class="note">'+esc(s.choice.detail||'Marché issu de l’analyse publiée.')+' '+esc(evidenceText(s))+(src.length?' · Sources : '+src.map(esc).join(' · '):'')+'</p></article>';
  }).join(''):'<div class="empty">Aucune sélection dans le coupon pour le moment.</div>';
  $('coupon').querySelectorAll('[data-remove]').forEach(b=>b.addEventListener('click',()=>{if(state.validated)return;state.selections.splice(Number(b.dataset.remove),1);renderCoupon();}));
  $('coupon').querySelectorAll('[data-choice]').forEach(sel=>sel.addEventListener('change',()=>{if(state.validated)return;const item=state.selections[Number(sel.dataset.choice)];if(item)item.choice=item.options[Number(sel.value)];renderCoupon();}));
