@@ -8,6 +8,7 @@ const read = async (path, fallback) => {
 };
 const matchesData = await read("data/matches.json", { matches: [] });
 const knowledge = await read("data/match-knowledge.json", { sport_history: {} });
+const matchStatistics = await read("data/match-statistics.json", { fixtures: {} });
 const history = knowledge.sport_history?.basketball || { teams: {}, results: {} };
 const teams = history.teams || {};
 const now = new Date();
@@ -149,7 +150,15 @@ for (const match of fixtures) {
       homeRows.length >= 5 && awayRows.length >= 5 ? "limitée" : "très limitée";
     status = "available";
   }
-  const markets = projection ? buildBasketballPredictionMarkets(homeRows, awayRows, projection.home_points, projection.away_points, match.competition) : null;
+  const baseMarkets = projection ? buildBasketballPredictionMarkets(homeRows, awayRows, projection.home_points, projection.away_points, match.competition) : {};
+  const eventStatistics = matchStatistics.fixtures?.[String(match.id)] || null;
+  const eventMarkets = eventStatistics?.event_prediction_markets?.markets || [];
+  const markets = projection || eventMarkets.length ? {...baseMarkets,event_statistics:eventMarkets} : null;
+  if (!projection && eventMarkets.length) {
+    status = "event_data_only";
+    confidence = eventStatistics.event_prediction_markets.confidence === "moderate" ? "modérée" :
+      eventStatistics.event_prediction_markets.confidence === "limited" ? "limitée" : "très limitée";
+  }
   const usedRows = [...homeRows, ...awayRows];
   const detailHistoryRows = usedRows.filter(row => row.sport === "basketball" && !isBasketballResultFromCompetition(row, match.competition));
   const sourceUrls = [...new Set(usedRows.map(row => row.source_url).filter(validUrl))];
@@ -171,6 +180,9 @@ for (const match of fixtures) {
       likely_direction: projection.lean,
       expected_margin: projection.home_margin,
       rationale: "Avis autonome du simulateur, fondé sur les résultats vérifiés disponibles; confiance adaptée à la taille réelle de l'échantillon."
+    } : eventMarkets.length ? {
+      status: "partial_data",
+      rationale: "Pronostics de statistiques basket calculés à partir des moyennes ESPN vérifiées; l'historique des scores ne permet pas encore une projection du vainqueur."
     } : {
       status: "waiting_for_evidence",
       rationale: "Le simulateur ne dispose pas encore d'au moins un résultat vérifié pour chacune des deux équipes."
@@ -184,21 +196,28 @@ for (const match of fixtures) {
       source_domain_count: new Set(sourceUrls.map(url => new URL(url).hostname)).size,
       latest_result_date: dates.length ? new Date(Math.max(...dates)).toISOString() : null,
       data_source: detailHistoryRows.length ? "Historiques vérifiés des fiches et résultats ESPN" : "Historique interne des résultats ESPN",
-      historical_window_days: 180
+      historical_window_days: 180,
+      event_statistics_sample_home: eventStatistics?.home?.sample_size || 0,
+      event_statistics_sample_away: eventStatistics?.away?.sample_size || 0,
+      event_statistics_source_urls: eventStatistics?.event_prediction_markets?.source_urls || []
     },
     independence: {
       bookmaker_data_used: false,
-      inputs: ["Résultats terminés ESPN conservés dans la banque interne", "Points marqués et encaissés", "Forme récente", "Séparation domicile/extérieur"]
+      inputs: ["Résultats terminés ESPN conservés dans la banque interne", "Points marqués et encaissés", "Forme récente", "Séparation domicile/extérieur",
+        ...(eventMarkets.length ? ["Statistiques événementielles ESPN vérifiées"] : [])]
     },
     limitations: [
       "Modèle indicatif non calibré par backtest suffisant.",
       "Blessures, rotations, compositions, rythme, fatigue et temps de repos non intégrés.",
       "Aucune cote ni donnée bookmaker n'entre dans le calcul.",
-      "L'historique utilisé est celui du club et ne doit pas être remplacé par des résultats de sélections nationales."
+      "L'historique utilisé est celui du club et ne doit pas être remplacé par des résultats de sélections nationales.",
+      ...(eventMarkets.length ? ["Les marchés de rebonds, passes décisives, interceptions, contres, pertes de balle, points dans la raquette et fautes sont exploratoires; confiance liée à l'échantillon."] : [])
     ],
     note: status === "available"
       ? "Projection indépendante basée sur les résultats ESPN vérifiés enregistrés dans la banque interne."
-      : "Projection exploratoire publiée dès un résultat vérifié par équipe; si une équipe n'a aucun résultat exploitable, avis en attente de preuves."
+      : status === "event_data_only"
+        ? "Pronostics statistiques événementiels disponibles; projection du vainqueur et des points en attente d'un historique de scores suffisant."
+        : "Projection exploratoire publiée dès un résultat vérifié par équipe; si une équipe n'a aucun résultat exploitable, avis en attente de preuves."
   });
 }
 const available = predictions.filter(item => item.status === "available");
@@ -210,7 +229,10 @@ const output = {
   coverage: {
     fixtures_considered: fixtures.length,
     simulated: available.length,
-    insufficient_history: predictions.length - available.length,
+    insufficient_history: predictions.filter(item => item.status === "insufficient_history").length,
+    event_only_predictions: predictions.filter(item => item.status === "event_data_only").length,
+    fixtures_with_event_markets: predictions.filter(item => (item.markets?.event_statistics || []).length > 0).length,
+    event_markets_generated: predictions.reduce((sum,item) => sum + (item.markets?.event_statistics || []).length,0),
     fixtures_with_detail_history: predictions.filter(item => item.evidence.archive_used).length,
     teams_profiled: Object.keys(teams).length,
     verified_historical_results: Object.keys(history.results || {}).length,
