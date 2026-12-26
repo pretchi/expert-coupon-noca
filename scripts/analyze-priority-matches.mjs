@@ -146,6 +146,24 @@ for (const match of selected) {
 }
 const cache = new Map();
 const retrievedAt = new Date().toISOString();
+// Réutiliser les calendriers ESPN déjà collectés pendant 6 h : une nouvelle
+// coordination ne doit pas retélécharger les mêmes résultats pour chaque équipe.
+const TEAM_RESULTS_CACHE_MS = 6 * 60 * 60 * 1000;
+const isRecentCollection = value => {
+  const stamp = Date.parse(value || "");
+  return Number.isFinite(stamp) && stamp <= Date.now() + 5 * 60 * 1000 &&
+    Date.now() - stamp <= TEAM_RESULTS_CACHE_MS;
+};
+for (const match of matches) {
+  if (match.sport !== "football" || match.analysis_evidence?.provider !== "ESPN" ||
+      !isRecentCollection(match.analysis_evidence?.retrieved_at)) continue;
+  for (const side of ["home", "away"]) {
+    const section = (match.recent_results || []).find(row => row.team === match[side] && row.team_id);
+    if (section && Array.isArray(section.results) && !cache.has(String(section.team_id))) {
+      cache.set(String(section.team_id), section.results);
+    }
+  }
+}
 
 function parseTeamResults(payload, teamId, scheduleUrl) {
   const events = Array.isArray(payload.events) ? payload.events : [];
@@ -183,8 +201,9 @@ function parseTeamResults(payload, teamId, scheduleUrl) {
 }
 
 const teamEntries = [...teamIds.entries()];
-for (let offset = 0; offset < teamEntries.length; offset += 8) {
-  const batch = teamEntries.slice(offset, offset + 8);
+const teamsNeedingRefresh = teamEntries.filter(([teamId]) => !cache.has(String(teamId)));
+for (let offset = 0; offset < teamsNeedingRefresh.length; offset += 8) {
+  const batch = teamsNeedingRefresh.slice(offset, offset + 8);
   await Promise.all(batch.map(async ([teamId, teamName]) => {
     try {
       const slug = teamSlugById.get(String(teamId));
@@ -506,6 +525,21 @@ for (const match of basketballSelected) {
   }
 }
 const basketballCache = new Map();
+// Même cache pour les calendriers basket : les résultats déjà vérifiés restent
+// réutilisables tant que leur collecte ESPN est récente.
+for (const match of matches) {
+  const analysis = match.basketball_analysis;
+  const slug = basketballLeagueSlugs.get(match.competition);
+  if (match.sport !== "basketball" || !slug || !isRecentCollection(analysis?.generated_at)) continue;
+  for (const side of ["home", "away"]) {
+    const teamId = match[side + "_team_id"];
+    const rows = analysis?.[side]?.recent_results;
+    if (teamId && Array.isArray(rows)) {
+      const key = slug + "|" + String(teamId);
+      if (!basketballCache.has(key)) basketballCache.set(key, rows);
+    }
+  }
+}
 const basketballErrors = [];
 const basketballBase = "https://site.api.espn.com/apis/site/v2/sports/basketball";
 function basketballScore(competitor) {
@@ -546,8 +580,9 @@ function parseBasketballSchedule(payload, teamId, teamName, slug) {
   return results.filter(isValidBasketballResult).sort((a, b) => Date.parse(b.date) - Date.parse(a.date)).slice(0, 10);
 }
 const basketballTeamEntries = [...basketballTeams.entries()];
-for (let offset = 0; offset < basketballTeamEntries.length; offset += 8) {
-  const batch = basketballTeamEntries.slice(offset, offset + 8);
+const basketballTeamsNeedingRefresh = basketballTeamEntries.filter(([key]) => !basketballCache.has(key));
+for (let offset = 0; offset < basketballTeamsNeedingRefresh.length; offset += 8) {
+  const batch = basketballTeamsNeedingRefresh.slice(offset, offset + 8);
   await Promise.all(batch.map(async ([key, team]) => {
     try {
       const response = await fetch(`${basketballBase}/${team.slug}/teams/${encodeURIComponent(team.team_id)}/schedule`, {
