@@ -125,7 +125,10 @@ try {
         const externalId = String(item.id);
         incoming.push({
           id: "sportapi-football:" + externalId, external_id: externalId, sport: "football",
-          home, away, date: kickoff.toISOString(),
+          home, away, home_team_id: item.home_id ? String(item.home_id) : null,
+          away_team_id: item.away_id ? String(item.away_id) : null,
+          home_logo_file: item.home_logo || null, away_logo_file: item.away_logo || null,
+          date: kickoff.toISOString(),
           competition: String(item.league_name || "Football"),
           status: matchStatus, source: "SportAPI.ai", source_url: "https://sportapi.ai/",
           sources: ["SportAPI.ai"],
@@ -157,7 +160,9 @@ try {
         const externalId = String(item.id);
         incoming.push({
           id: "sportapi-basketball:" + externalId, external_id: externalId, sport: "basketball",
-          home, away, date: kickoff.toISOString(),
+          home, away, home_team_id: item.home?.id ? String(item.home.id) : null,
+          away_team_id: item.away?.id ? String(item.away.id) : null,
+          date: kickoff.toISOString(),
           competition: String(item.league?.name || "Basketball"),
           status: matchStatus, venue: item.venue || null,
           ...(item.home?.logo_url ? { home_badge_url: item.home.logo_url } : {}),
@@ -222,8 +227,94 @@ for (const item of incoming) {
   if (!existing.home_badge_url && item.home_badge_url) existing.home_badge_url = item.home_badge_url;
   if (!existing.away_badge_url && item.away_badge_url) existing.away_badge_url = item.away_badge_url;
   existing.verified_at = [existing.verified_at, item.verified_at].filter(Boolean).sort().at(-1);
+  if (!existing.home_team_id && item.home_team_id) existing.home_team_id = item.home_team_id;
+  if (!existing.away_team_id && item.away_team_id) existing.away_team_id = item.away_team_id;
+  if (!existing.home_logo_file && item.home_logo_file) existing.home_logo_file = item.home_logo_file;
+  if (!existing.away_logo_file && item.away_logo_file) existing.away_logo_file = item.away_logo_file;
   enriched++;
 }
+
+// Download and cache actual SportAPI.ai team images during this same collection cycle.
+const logoCachePath = "data/sportapi-team-logos.json";
+const logoCache = await read(logoCachePath, { schema_version: 1, provider: "SportAPI.ai", teams: {} });
+if (!logoCache.teams || typeof logoCache.teams !== "object") logoCache.teams = {};
+const logoDir = "data/team-logos";
+await fs.mkdir(logoDir, { recursive: true });
+const logoBase = "https://pretchi.github.io/expert-coupon-noca/data/team-logos/";
+const logoTasks = new Map();
+for (const item of incoming) {
+  for (const side of ["home", "away"]) {
+    const teamId = item[side + "_team_id"];
+    if (!teamId) continue;
+    const sport = item.sport === "basketball" ? "basketball" : "football";
+    const key = sport + ":" + teamId;
+    if (!logoCache.teams[key]) logoTasks.set(key, { sport, teamId, name: item[side] });
+  }
+}
+let logosDownloaded = 0, logoRequests = 0;
+const logoErrors = [];
+for (const [key, team] of logoTasks) {
+  if (logoRequests >= 80) break;
+  try {
+    status.requests_made++;
+    logoRequests++;
+    await write(statusPath, status);
+    const endpoint = team.sport === "basketball"
+      ? API + "/basketball/teams/" + encodeURIComponent(team.teamId) + "/logo"
+      : API + "/teams/" + encodeURIComponent(team.teamId) + "/logo";
+    const response = await fetch(endpoint, {
+      headers: { "X-Api-Key": KEY, accept: "image/png,image/svg+xml,image/*",
+        "user-agent": "ExpertCoupon-free-sports-collector/1.0" },
+      signal: AbortSignal.timeout(12000)
+    });
+    status.quota = {
+      daily_limit: Number(response.headers.get("x-ratelimit-limit")) || status.quota?.daily_limit || null,
+      daily_remaining: response.headers.get("x-ratelimit-remaining") === null ? status.quota?.daily_remaining : Number(response.headers.get("x-ratelimit-remaining")),
+      daily_reset_at: Number(response.headers.get("x-ratelimit-reset")) || status.quota?.daily_reset_at || null,
+      monthly_limit: Number(response.headers.get("x-ratelimit-month-limit")) || status.quota?.monthly_limit || null,
+      monthly_remaining: response.headers.get("x-ratelimit-month-remaining") === null ? status.quota?.monthly_remaining : Number(response.headers.get("x-ratelimit-month-remaining")),
+      monthly_reset_at: Number(response.headers.get("x-ratelimit-month-reset")) || status.quota?.monthly_reset_at || null,
+      observed_at: new Date().toISOString()
+    };
+    await write(statusPath, status);
+    if (!response.ok) { const error = new Error("Logo HTTP " + response.status); error.status = response.status; throw error; }
+    const contentType = String(response.headers.get("content-type") || "").toLowerCase();
+    const extension = contentType.includes("svg") ? "svg" : contentType.includes("webp") ? "webp" : contentType.includes("jpeg") ? "jpg" : "png";
+    const bytes = Buffer.from(await response.arrayBuffer());
+    if (!bytes.length || bytes.length > 1024 * 1024 || !contentType.includes("image/")) throw new Error("Logo response is not a valid image");
+    const filename = team.sport + "-" + team.teamId + "." + extension;
+    await fs.writeFile(logoDir + "/" + filename, bytes);
+    logoCache.teams[key] = { sport: team.sport, team_id: team.teamId, name: team.name || null,
+      file: filename, url: logoBase + filename, source: "SportAPI.ai", collected_at: new Date().toISOString() };
+    logosDownloaded++;
+  } catch (error) {
+    logoErrors.push({ team: key, error: String(error).slice(0, 180) });
+    console.warn("SportAPI.ai team logo skipped:", key, String(error));
+    if (error.status === 429) break;
+  }
+}
+for (const item of incoming) {
+  for (const side of ["home", "away"]) {
+    const teamId = item[side + "_team_id"];
+    if (!teamId) continue;
+    const sport = item.sport === "basketball" ? "basketball" : "football";
+    const cached = logoCache.teams[sport + ":" + teamId];
+    if (cached?.url) item[side + "_logo"] = cached.url;
+  }
+}
+for (const match of matches) {
+  for (const side of ["home", "away"]) {
+    const teamId = match[side + "_team_id"];
+    if (!teamId) continue;
+    const sport = match.sport === "basketball" ? "basketball" : "football";
+    const cached = logoCache.teams[sport + ":" + teamId];
+    if (cached?.url) match[side + "_logo"] = cached.url;
+  }
+}
+logoCache.generated_at = new Date().toISOString();
+logoCache.teams_count = Object.keys(logoCache.teams).length;
+await write(logoCachePath, logoCache);
+
 matches.sort((a, b) => Date.parse(a.date || 0) - Date.parse(b.date || 0));
 data.matches = matches;
 data.count = matches.length;
@@ -247,7 +338,9 @@ if (registry && Array.isArray(registry.sources)) {
 status = { ...status, state: "completed", football_fixtures_received: footballRows,
   basketball_games_received: basketballRows, accepted: incoming.length, fixtures_added: added,
   existing_fixtures_enriched: enriched, requests_made: status.requests_made,
-  daily_request_budget_max: 14, monthly_free_tier_limit: 7000,
-  free_tier: true, no_odds_requested: true, completed_at: new Date().toISOString(), errors: [] };
+  daily_request_budget_max: 94, logo_requests_made: logoRequests,
+  team_logos_downloaded: logosDownloaded, team_logos_cached: Object.keys(logoCache.teams).length,
+  logo_errors: logoErrors, monthly_free_tier_limit: 7000,
+  free_tier: true, no_odds_requested: true, completed_at: new Date().toISOString(), errors };
 await write(statusPath, status);
 console.log("SportAPI.ai:", JSON.stringify(data.sportapi_summary));
