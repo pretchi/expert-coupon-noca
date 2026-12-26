@@ -4,13 +4,16 @@ on:
   push:
     branches: [main]
     paths:
+      - "scripts/collect.mjs"
+      - "scripts/collect-diversified-sources.mjs"
+      - "scripts/collect-football-data-org.mjs"
+      - "scripts/collect-external-sports-data.mjs"
+      - "scripts/collect-balldontlie.mjs"
       - "scripts/collect-sportapi.mjs"
-      - "scripts/archive.mjs"
+      - "scripts/monitor-api-quotas.mjs"
+      - "config/api-keys.json"
+      - "scripts/update-source-registry.mjs"
       - "scripts/calendar-organizer.mjs"
-      - "scripts/build-knowledge-base.mjs"
-      - "scripts/build-public-match-details.mjs"
-      - "scripts/validate-data.mjs"
-      - "scripts/compact-matches.mjs"
       - ".github/workflows/collect.yml"
   schedule:
     - cron: "17 */4 * * *"
@@ -26,7 +29,7 @@ concurrency:
 jobs:
   collect:
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 25
     steps:
       - name: Checkout latest main
         uses: actions/checkout@v4
@@ -37,49 +40,131 @@ jobs:
         uses: actions/setup-node@v4
         with:
           node-version: 22
-      - name: Validate SportAPI collector
-        run: node --check scripts/collect-sportapi.mjs
-      - name: Collect football and basketball fixtures from SportAPI.ai only
+      - name: Check registered API secrets (values never exposed)
+        env:
+          TAVILY_API_KEY: ${{ secrets.TAVILY_API_KEY }}
+          TAVILY_FREE_QUOTA_CONFIRMED: ${{ vars.TAVILY_FREE_QUOTA_CONFIRMED }}
+          API_FOOTBALL_KEY: ${{ secrets.API_FOOTBALL_KEY }}
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+          XAI_API_KEY: ${{ secrets.XAI_API_KEY }}
+          BALLDONTLIE_API_KEY: ${{ secrets.BALLDONTLIE_API_KEY }}
+          FOOTBALL_DATA_API_KEY: ${{ secrets.FOOTBALL_DATA_API_KEY }}
+          GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+          SPORTAPI_API_KEY: ${{ secrets.SPORTAPI_API_KEY }}
+        run: node scripts/check-api-keys.mjs
+      - name: Monitor API quotas and automatic reactivation windows
+        env:
+          TAVILY_API_KEY: ${{ secrets.TAVILY_API_KEY }}
+          TAVILY_FREE_QUOTA_CONFIRMED: ${{ vars.TAVILY_FREE_QUOTA_CONFIRMED }}
+        run: node scripts/monitor-api-quotas.mjs
+      - name: Check primary collector syntax
+        run: |
+          node --check scripts/collect.mjs
+          node --check scripts/collect-diversified-sources.mjs
+          node --check scripts/collect-sportapi.mjs
+      # Run independent quota-limited providers first; the main collector
+      # merges their matches.json records instead of overwriting them.
+      - name: Check and collect optional Football-Data.org Free fixtures
+        continue-on-error: true
+        env:
+          FOOTBALL_DATA_API_KEY: ${{ secrets.FOOTBALL_DATA_API_KEY }}
+        run: |
+          node --check scripts/collect-football-data-org.mjs
+          node scripts/collect-football-data-org.mjs
+      - name: Check and collect optional BALLDONTLIE free NBA fixtures
+        continue-on-error: true
+        env:
+          BALLDONTLIE_API_KEY: ${{ secrets.BALLDONTLIE_API_KEY }}
+        run: |
+          node --check scripts/collect-balldontlie.mjs
+          node scripts/collect-balldontlie.mjs
+      - name: Check OpenLigaDB collector syntax
+        run: node --check scripts/collect-openligadb.mjs
+      - name: Collect OpenLigaDB fixtures, results and supported competitions
+        continue-on-error: true
+        run: node scripts/collect-openligadb.mjs
+      - name: Collect SportAPI.ai free football and basketball fixtures
+        continue-on-error: true
         env:
           SPORTAPI_API_KEY: ${{ secrets.SPORTAPI_API_KEY }}
         run: node scripts/collect-sportapi.mjs
+      - name: Collect public fixtures
+        run: node scripts/collect.mjs
+      - name: Discover distant fixture calendars with Tavily (optional, quota-limited)
+        continue-on-error: true
+        env:
+          TAVILY_API_KEY: ${{ secrets.TAVILY_API_KEY }}
+          TAVILY_FREE_QUOTA_CONFIRMED: ${{ vars.TAVILY_FREE_QUOTA_CONFIRMED }}
+        run: node scripts/collect-tavily-discovery.mjs
+      - name: Check external sports collector syntax
+        run: node --check scripts/collect-external-sports-data.mjs
+      - name: Collect licensed historical and detailed sports datasets
+        continue-on-error: true
+        run: node scripts/collect-external-sports-data.mjs
       - name: Validate merged sports data
         run: node scripts/validate-data.mjs
-      - name: Archive finished fixtures without external API requests
+      - name: Archive finished fixtures and expire stale live labels
         run: node scripts/archive.mjs
-      - name: Build local sports knowledge from saved data
+      - name: Build the reusable sports knowledge base
         run: node scripts/build-knowledge-base.mjs
-      - name: Organize calendar in Algeria local time
+      - name: Update the central source catalogue
+        run: node scripts/update-source-registry.mjs
+      - name: Organize matches by Algerian local day and kickoff time
         run: node scripts/calendar-organizer.mjs
-      - name: Build public match detail shards
+      - name: Build public match detail shards for calendar analysis
         run: node scripts/build-public-match-details.mjs
       - name: Validate organized calendar
         run: node -e "const c=require('./data/calendar.json'); if(!Array.isArray(c.days)||c.scheduled_matches+c.unscheduled_count!==c.total_matches) process.exit(1); console.log(c.scheduled_matches,'fixtures organized across',c.days.length,'days')"
-      - name: Compact active fixture data
+      - name: Compact active fixture data for faster downloads
         run: node scripts/compact-matches.mjs
-      - name: Commit SportAPI fixtures and local calendar outputs
+      - name: Commit collected sports data and calendar safely
         shell: bash
         run: |
           set -euo pipefail
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          # Persist every generated output that downstream agent coordination consumes.
+          # Without these files, a fresh workflow_run checkout would silently lose the new fixtures.
           for file in \
             data/matches.json \
+            data/team-badges.json \
+            data/sporting-events-cache.json \
+            data/sporting-events-status.json \
+            data/openfootball-cache.json \
+            data/openfootball-status.json \
+            data/football-statistical-priors.json \
+            data/forecast-zone-status.json \
+            data/sportsevents24-cache.json \
+            data/sportsevents24-status.json \
             data/calendar.json \
-            data/sportapi-status.json \
-            data/source-registry.json \
             data/match-knowledge.json \
-            data/archive/index.json \
-            data/ollama-agent-memory.json; do
+            data/external-sports-knowledge.json \
+            data/openfootball-world-algeria-status.json \
+            data/openligadb-data.json \
+            data/openligadb-status.json \
+            data/thesportsdb-status.json \
+            data/espn-status.json \
+            data/tavily-discovery-status.json \
+            data/secondary-fixture-evidence.json \
+            data/secondary-sources-status.json \
+            data/balldontlie-data.json \
+            data/balldontlie-status.json \
+            data/football-data-org-data.json \
+            data/football-data-org-status.json \
+            data/sportapi-status.json \
+            data/api-quota-status.json \
+            data/source-observations.json \
+            data/source-registry.json; do
             if [ -f "$file" ]; then git add -f "$file"; fi
           done
           if [ -d data/archive ]; then git add -f data/archive/; fi
           if [ -d data/match-details ]; then git add -f data/match-details/; fi
           if git diff --cached --quiet; then
-            echo "SportAPI data and calendar unchanged."
+            echo "Calendar unchanged."
             exit 0
           fi
-          git commit -m "Update fixtures from SportAPI.ai only"
+          git commit -m "Weekly update sports fixtures"
+          # Keep generated, intentionally uncommitted outputs out of the rebase working tree.
           git stash push --include-untracked -m "generated outputs before publish rebase" || true
           for attempt in 1 2 3 4 5 6 7 8 9 10; do
             git fetch origin main
@@ -91,7 +176,7 @@ jobs:
               fi
               while IFS= read -r file; do
                 case "$file" in
-                  data/matches.json|data/calendar.json|data/sportapi-status.json|data/source-registry.json|data/match-knowledge.json|data/archive/*|data/match-details/*)
+                  data/matches.json|data/calendar.json|data/match-knowledge.json|data/external-sports-knowledge.json|data/openligadb-data.json|data/openligadb-status.json|data/thesportsdb-status.json|data/espn-status.json|data/tavily-discovery-status.json|data/balldontlie-data.json|data/balldontlie-status.json|data/football-data-org-status.json|data/sportapi-status.json|data/api-quota-status.json|data/sporting-events-cache.json|data/sporting-events-status.json|data/openfootball-cache.json|data/openfootball-status.json|data/football-statistical-priors.json|data/forecast-zone-status.json|data/sportsevents24-cache.json|data/sportsevents24-status.json|data/source-observations.json|data/source-registry.json|data/archive/*|data/match-details/*)
                     git checkout --theirs -- "$file"
                     git add "$file"
                     ;;
@@ -105,11 +190,11 @@ jobs:
               GIT_EDITOR=true git rebase --continue
             fi
             if git push origin HEAD:main; then
-              echo "SportAPI-only collection committed and pushed."
+              echo "Weekly calendar committed and pushed."
               exit 0
             fi
-            echo "Push race on attempt $attempt; retrying."
+            echo "Push race on attempt $attempt; waiting before retry."
             sleep 2
           done
-          echo "Could not push SportAPI collection after 10 attempts."
+          echo "Could not push calendar after 10 attempts."
           exit 1
