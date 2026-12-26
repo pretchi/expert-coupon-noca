@@ -149,6 +149,8 @@ function deduplicateMatches(items) {
     merged.push({
       ...primary,
       // Only pass through logos already resolved against their own provider IDs.
+      sportapi_home_team_id: ranked.map(item => item.sportapi_home_team_id || item.home_team_id).find(Boolean) || null,
+      sportapi_away_team_id: ranked.map(item => item.sportapi_away_team_id || item.away_team_id).find(Boolean) || null,
       home_badge_url: ranked.map(item => resolvedTeamLogo(item, "home")).find(Boolean) || null,
       away_badge_url: ranked.map(item => resolvedTeamLogo(item, "away")).find(Boolean) || null,
       sources,
