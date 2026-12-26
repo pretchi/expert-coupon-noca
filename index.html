@@ -851,24 +851,7 @@ function matchPredictionPreview(m){
   const label=({home_win:'Tendance domicile',draw:'Tendance nul',away_win:'Tendance extérieur'})[lean.outcome]||'Tendance statistique';
   const pct=x=>Number.isFinite(Number(x))?Number(x).toFixed(0)+'%':'—';
   return '<div class="match-prediction-preview"><div><small>PRONOSTIC · '+label+'</small><strong>'+pct(lean.probability)+'</strong></div><div><small>BUTS ATTENDUS</small><strong>'+n(g.total)+'</strong></div><div><small>+2,5 BUTS</small><strong>'+pct(v.over_2_5)+'</strong></div><div><small>BTTS</small><strong>'+pct(v.both_teams_score)+'</strong></div></div>';
- }
- if(m?.sport==='tennis')return '<div class="match-prediction-preview"><div><small>TENNIS</small><strong>Analyse en attente</strong></div></div>';
- const basketball=m?.basketball_analysis;
- if(m?.sport==='basketball'){
-  if(basketball?.status!=='available'||!basketball.projection)return '';
-  const p=basketball.projection,n=x=>Number.isFinite(Number(x))?Number(x).toFixed(1):'—';
-  const label=p.lean==='avantage_domicile'?'Avantage domicile':p.lean==='avantage_exterieur'?'Avantage extérieur':'Match serré';
-  return '<div class="match-prediction-preview"><div><small>BASKET · '+label.toUpperCase()+'</small><strong>'+n(p.home_points)+' – '+n(p.away_points)+'</strong></div><div><small>TOTAL PROJETÉ</small><strong>'+n(p.total_points)+'</strong></div><div><small>ÉCART</small><strong>'+n(p.home_margin)+'</strong></div><div><small>ÉCHANTILLON</small><strong>'+esc(basketball.sample?.home??0)+' / '+esc(basketball.sample?.away??0)+'</strong></div></div>';
- }
- const p=m?.prediction||{};if(p.status!=='available')return '';
- const v=p.probabilities||{},g=p.expected_goals||{},lean=p.statistical_lean||{};
- const label=({home_win:'Tendance domicile',draw:'Tendance nul',away_win:'Tendance extérieur'})[lean.outcome]||'Tendance statistique';
- const pct=x=>Number.isFinite(Number(x))?Number(x).toFixed(0)+'%':'—';
- return '<div class="match-prediction-preview"><div><small>PRONOSTIC · '+label+'</small><strong>'+pct(lean.probability)+'</strong></div><div><small>BUTS ATTENDUS</small><strong>'+Number(g.total||0).toFixed(1)+'</strong></div><div><small>+2,5 BUTS</small><strong>'+pct(v.over_2_5)+'</strong></div><div><small>BTTS</small><strong>'+pct(v.both_teams_score)+'</strong></div></div>';
-}
-
-
-function analysisQuickVerdictMarkup(m){
+ }function analysisQuickVerdictMarkup(m){
  const sim=simulationByMatch.get(String(m.id));
  const p=m.prediction||{};
  const basket=m.basketball_analysis||{};
