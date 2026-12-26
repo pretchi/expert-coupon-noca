@@ -149,6 +149,24 @@ for (const fixture of candidates) {
       home_verified_matches: homeRows.length, away_verified_matches: awayRows.length,
       missing_for: [homeRows.length === 0 ? "home_team_history" : null, awayRows.length === 0 ? "away_team_history" : null].filter(Boolean)
     });
+    if (eventMarketResult.markets.length) {
+      predictions.push({
+        match_id:String(fixture.id),sport:"football",competition:fixture.competition||null,
+        kickoff:fixture.date,home:fixture.home,away:fixture.away,generated_at:nowIso,
+        agent:"independent-event-statistics-simulator-v1",
+        model:"verified_event_statistics_poisson_v1",
+        markets:{event_statistics:eventMarketResult.markets},
+        event_market_coverage:{confidence:eventMarketResult.confidence,missing_metrics:eventMarketResult.missing_metrics,source_urls:eventMarketResult.source_urls},
+        evidence:{home_recent_matches:homeRows.length,away_recent_matches:awayRows.length,
+          home_event_sample:eventStatistics?.home?.sample_size||0,away_event_sample:eventStatistics?.away?.sample_size||0,
+          event_statistics_generated_at:eventStatistics?.generated_at||null},
+        confidence:"very_limited",diagnostic_status:"event_data_only",
+        agent_opinion:{status:"partial_data",rationale:"Pronostics limités aux statistiques événementielles vérifiées; aucun pronostic 1N2 ou buts n'est calculé sans historique de scores."},
+        limitations:["Historique de buts insuffisant pour calculer le résultat 1N2, les totaux de buts et les scores exacts.",
+          "Les marchés événementiels sont exploratoires et leur confiance dépend du nombre de feuilles statistiques vérifiées."]
+      });
+      coverage.event_only_predictions = (coverage.event_only_predictions||0)+1;
+    }
     continue;
   }
   if (homeRows.length < 3 || awayRows.length < 3) coverage.partial_history = (coverage.partial_history || 0) + 1;
