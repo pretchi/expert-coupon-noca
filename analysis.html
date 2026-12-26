@@ -139,17 +139,8 @@ async function load(){
    const markets=p.markets&&Object.values(p.markets).some(v=>Array.isArray(v)?v.length>0:!!v&&typeof v==='object'&&Object.keys(v).length>0);
    const probabilities=p.probabilities&&Object.values(p.probabilities).some(v=>v!==null&&v!==''&&Number.isFinite(Number(v)));
    const projection=p.projection&&Object.values(p.projection).some(v=>v!==null&&v!==undefined&&String(v).trim()!=='');
-   // Certains sports publient une analyse statistique par équipe (forme, échantillon,
-   // points/buts moyens) sans marché ni probabilité 1X2. Elle doit aussi être listée.
-   const teamEvidence=[p.home,p.away].every(team=>team&&typeof team==='object')&&
-    [p.home,p.away].every(team=>
-     Number(team.sample_size)>0||
-     (Array.isArray(team.recent_results)&&team.recent_results.length>0)||
-     (team.last5&&Number(team.last5.sample_size)>0)||
-     Number.isFinite(Number(team.average_points_for))||
-     Number.isFinite(Number(team.average_goals_for))
-    );
-   return !!(markets||probabilities||projection||teamEvidence);
+   // Une simple fiche de statistiques ne suffit pas : un pronostic calculé est obligatoire.
+   return !!(markets||probabilities||projection);
   };
   // Les simulations peuvent provenir d'un identifiant fournisseur différent de celui
   // conservé dans matches.json. Dans ce cas, leurs propres métadonnées suffisent
