@@ -657,19 +657,22 @@ dialog#modal .dossier-foot{margin-top:auto}
 </dialog><script>
 (()=>{'use strict';
 const API='./data/calendar.json';let all=[],sport='all',status='all',selectedDay='all',searchQuery='',homeWindowSignature='';
-let teamBadgesPromise=null;
-function normalizeBadgeTeam(value){return String(value||'').normalize('NFKD').replace(/[\\u0300-\\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,' ').trim();}
+let teamBadgesPromise=null,sportApiTeamLogosPromise=null;
+function normalizeBadgeTeam(value){return String(value||'').normalize('NFKD').replace(/[\\u0300-\\u036f]/g,'').toLowerCase().replace(/\\b(fc|afc|cf|sc|ac|club)\\b/g,' ').replace(/[^a-z0-9]+/g,' ').replace(/\\s+/g,' ').trim();}
 async function applyTeamBadges(rows){
  try{
-  if(!teamBadgesPromise)teamBadgesPromise=fetch('./data/team-badges.json',{headers:{accept:'application/json'},cache:'default'}).then(response=>{if(!response.ok)throw Error('Blasons indisponibles');return response.json();}).catch(()=>null);
-  const catalog=await teamBadgesPromise;
-  if(!catalog||!Array.isArray(catalog.teams))return;
+  if(!teamBadgesPromise)teamBadgesPromise=fetch('./data/team-badges.json',{headers:{accept:'application/json'},cache:'no-cache'}).then(response=>{if(!response.ok)throw Error('Blasons indisponibles');return response.json();}).catch(()=>null);
+  if(!sportApiTeamLogosPromise)sportApiTeamLogosPromise=fetch('./data/sportapi-team-logos.json',{headers:{accept:'application/json'},cache:'no-cache'}).then(response=>{if(!response.ok)throw Error('Logos SportAPI indisponibles');return response.json();}).catch(()=>null);
+  const [catalog,sportApiCatalog]=await Promise.all([teamBadgesPromise,sportApiTeamLogosPromise]);
   const byName=new Map(),byId=new Map();
-  for(const team of catalog.teams){
-   if(!team||!team.logo)continue;
-   if(team.team_id)byId.set(String(team.sport)+'|'+String(team.team_id),team.logo);
-   for(const name of team.names||[])byName.set(String(team.sport)+'|'+normalizeBadgeTeam(name),team.logo);
-  }
+  const add=(sport,teamId,name,logo)=>{
+   if(!logo)return;
+   const key=String(sport||'').toLowerCase();
+   if(teamId)byId.set(key+'|'+String(teamId),logo);
+   if(name)byName.set(key+'|'+normalizeBadgeTeam(name),logo);
+  };
+  for(const team of catalog?.teams||[])add(team.sport,team.team_id,team.name,team.logo||team.url);
+  for(const team of Object.values(sportApiCatalog?.teams||{}))add(team.sport,team.team_id,team.name,team.url||('./data/team-logos/'+team.file));
   for(const match of rows){
    const sportKey=String(match.sport||'').toLowerCase();
    match.home_logo=match.home_logo||byId.get(sportKey+'|'+String(match.home_team_id||''))||byName.get(sportKey+'|'+normalizeBadgeTeam(match.home))||null;
@@ -705,7 +708,7 @@ function competitionInfo(m){
  const found=rules.find(([re])=>re.test(c));
  return found?{country:found[1],flag:found[2]}:{country:'',flag:''};
 }
-function teamCrestMarkup(url,name){try{const parsed=new URL(String(url||''));const host=parsed.hostname.toLowerCase();const trusted=host==='espncdn.com'||host.endsWith('.espncdn.com')||host==='thesportsdb.com'||host.endsWith('.thesportsdb.com');if(parsed.protocol!=='https:'||!trusted)return '';return '<img class="team-crest" src="'+esc(parsed.href)+'" alt="" aria-label="Blason '+esc(name)+'" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.remove()">';}catch{return '';}}
+function teamCrestMarkup(url,name){try{const parsed=new URL(String(url||''));const host=parsed.hostname.toLowerCase();const trusted=host==='espncdn.com'||host.endsWith('.espncdn.com')||host==='thesportsdb.com'||host.endsWith('.thesportsdb.com')||host==='pretchi.github.io'||host.endsWith('.github.io');if(parsed.protocol!=='https:'||!trusted)return '';return '<img class="team-crest" src="'+esc(parsed.href)+'" alt="" aria-label="Blason '+esc(name)+'" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.remove()">';}catch{return '';}}
 function teamMarkup(name,country,flag,align,logo){const crest=teamCrestMarkup(logo,name);const symbol=flag?'<span class="flag" role="img" aria-label="'+esc(country||'Pays non confirmé')+'" title="'+esc(country||'Pays non confirmé')+'">'+esc(flag)+'</span>':'<span class="flag flag-missing" aria-hidden="true">🌐</span>';return '<div class="team '+align+'"><span class="teamhead">'+(crest||symbol)+'<span class="teamname">'+esc(name)+'</span></span>'+(country?'<small class="teamcountry">'+esc(country)+'</small>':'<small class="teamcountry">Pays à confirmer</small>')+'</div>';}
 function competitionMarkup(m){
  const info=competitionInfo(m);
