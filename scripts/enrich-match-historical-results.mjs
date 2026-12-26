@@ -16,11 +16,12 @@ const matches = Array.isArray(matchesData.matches) ? matchesData.matches : [];
 const openLiga = await read(openLigaPath, { matches: [] });
 const external = await read(externalPath, { team_results: [] });
 const history = [];
+const historyCutoff = now.getTime() - 3 * 365 * 86400000;
 const validScore = value => value !== null && value !== undefined && value !== "" && Number.isFinite(Number(value));
 const pushHistory = row => {
   if (!row || !["football", "basketball"].includes(row.sport)) return;
   const date = new Date(row.date || "");
-  if (!Number.isFinite(date.getTime()) || !validScore(row.home_score) || !validScore(row.away_score)) return;
+  if (!Number.isFinite(date.getTime()) || date.getTime() < historyCutoff || date.getTime() > now.getTime() || !validScore(row.home_score) || !validScore(row.away_score)) return;
   const homeScore = Number(row.home_score);
   const awayScore = Number(row.away_score);
   if (!row.home || !row.away || normalize(row.home) === normalize(row.away)) return;
