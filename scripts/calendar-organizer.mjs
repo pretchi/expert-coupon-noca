@@ -62,8 +62,14 @@ function exactCatalogBadge(item, side) {
 function isDirectSportApiLogo(value) {
   try {
     const url = new URL(String(value || ""));
-    return /(^|\\.)sportapi\\.ai$/i.test(url.hostname) &&
-      /\\/api\\/(?:basketball\\/)?teams\\/[^/]+\\/logo\\/?$/i.test(url.pathname);
+    const parts = url.pathname.split("/").filter(Boolean);
+    const hostMatches = url.hostname.toLowerCase() === "sportapi.ai" ||
+      url.hostname.toLowerCase().endsWith(".sportapi.ai");
+    const pathMatches = (parts.length === 4 && parts[0] === "api" &&
+      parts[1] === "teams" && parts[3] === "logo") ||
+      (parts.length === 5 && parts[0] === "api" &&
+      parts[1] === "basketball" && parts[2] === "teams" && parts[4] === "logo");
+    return hostMatches && pathMatches;
   } catch {
     return false;
   }
