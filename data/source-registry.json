@@ -383,6 +383,24 @@
         "SportAPI.ai"
       ],
       "last_verified": "2026-12-26T08:34:00.808Z"
+    },
+    {
+      "id": "football-data-org-fixtures",
+      "name": "football-data.org",
+      "domain": "api.football-data.org",
+      "role": [
+        "fixtures",
+        "match_status",
+        "competition_metadata"
+      ],
+      "sports": [
+        "football"
+      ],
+      "mode": "scheduled_collector",
+      "status": "active",
+      "schedule": "once per UTC day; free-tier request quota guarded",
+      "api_key_required": true,
+      "publication_review": "Use only the provider's €0 Free tier; preserve attribution and respect its competition coverage and request limits. Never retry after quota or access errors."
     }
   ],
   "candidate_sources": [
