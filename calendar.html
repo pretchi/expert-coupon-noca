@@ -787,7 +787,9 @@ function loadTeamAnalysis(m){
   return;
  }
  if(m.sport==='basketball'&&m.basketball_analysis){
-  box.innerHTML='<strong>Analyse basket issue des résultats vérifiés.</strong><p class="hint" style="margin:6px 0 0">Les statistiques et la projection ci-dessus reposent sur les calendriers ESPN des deux équipes. Les blessures, rotations et temps de repos ne sont pas intégrés.</p>';
+  const rows=Array.isArray(m.historical_team_results)?m.historical_team_results:[];
+  const archive=rows.length?'<div class="market" style="margin-top:10px"><strong>Résultats historiques multi-sources</strong>'+rows.map(team=>'<p class="hint"><b>'+esc(team.team||'Équipe')+'</b> · '+(team.results||[]).slice(0,6).map(row=>esc(row.date||'')+' : '+esc(row.opponent||'')+' '+esc(row.score_for??'—')+'–'+esc(row.score_against??'—')+' · '+esc(row.source||'')).join(' | ')+'</p>').join('')+'</div>':'';
+  box.innerHTML='<strong>Analyse basket issue des résultats vérifiés.</strong><p class="hint" style="margin:6px 0 0">Les données disponibles auprès des sources intégrées complètent cette analyse. Les blessures, rotations et temps de repos ne sont pas supposés lorsqu’ils ne sont pas fournis.</p>'+archive;
   return;
  }
  const collected=Array.isArray(m.recent_results)?m.recent_results:[];
@@ -830,10 +832,10 @@ function loadTeamAnalysis(m){
   const comparisonHtml=comparisons.length?'<div class="market" style="margin-top:12px"><strong>Comparaison directe des tendances</strong><p class="hint">Même fenêtre de résultats pour les deux équipes ; ces écarts décrivent le passé et ne prédisent pas le score.</p>'+comparisons.map(item=>'<p class="hint" style="display:flex;justify-content:space-between;gap:10px;border-top:1px solid var(--line);padding-top:7px"><span>'+esc(item[0])+'</span><b>'+item[1]+item[3]+' — '+item[2]+item[3]+'</b></p>').join('')+'</div>':'';
   const sourceLinks=collected.map(team=>team.results||[]).flat().map(item=>item.source_url).filter(Boolean);
   const sourceUrl=sourceLinks[0]||m.analysis_evidence?.home_schedule_url||m.analysis_evidence?.away_schedule_url||'https://www.espn.com/soccer/';
-  box.innerHTML=(hasCollected?'<p><strong>Analyse progressive :</strong> résultats récents collectés pour cette rencontre.</p>':'<p><strong>Analyse en attente :</strong> la source ESPN n’a pas encore fourni de résultats récents exploitables pour les deux équipes.</p>')+teamCards+comparisonHtml+'<p class="hint" style="margin-top:10px">Source : <a href="'+esc(sourceUrl)+'" target="_blank" rel="noopener noreferrer" style="color:var(--green)">ESPN — calendriers et résultats des équipes</a>. Les statistiques sont calculées uniquement à partir des matchs terminés effectivement renvoyés par la source. Les taux sont des fréquences historiques, pas des probabilités garanties.</p>';
+  box.innerHTML=(hasCollected?'<p><strong>Analyse progressive :</strong> résultats récents collectés pour cette rencontre.</p>':'<p><strong>Couverture partielle :</strong> aucun historique de résultats suffisamment détaillé n’est encore rattaché aux deux équipes par les sources actuellement disponibles.</p>')+teamCards+comparisonHtml+'<p class="hint" style="margin-top:10px">Source : <a href="'+esc(sourceUrl)+'" target="_blank" rel="noopener noreferrer" style="color:var(--green)">ESPN — calendriers et résultats des équipes</a>. Les statistiques sont calculées uniquement à partir des matchs terminés effectivement renvoyés par la source. Les taux sont des fréquences historiques, pas des probabilités garanties.</p>';
   return;
  }
- box.innerHTML='<strong>Collecte en attente.</strong><p class="hint" style="margin:6px 0 0">Les résultats récents vérifiés ne sont pas encore disponibles pour cette rencontre. Le site attend une collecte depuis ses sources autorisées ; aucune donnée ne sera inventée ni récupérée depuis un fournisseur non validé.</p>';
+ box.innerHTML='<strong>Historique statistique incomplet.</strong><p class="hint" style="margin:6px 0 0">Aucun résultat récent ni historique statistique exploitable n’est actuellement rattaché à cette rencontre. Les sources autorisées continuent d’être exploitées selon leurs disponibilités et quotas ; aucune statistique ne sera inventée.</p>';
 }
 function showDialog(m,details){
  activeMatch=m;activeDetails=details;
