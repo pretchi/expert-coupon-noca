@@ -65,8 +65,8 @@ const priorityById = new Map(priorityQueue.map((item, index) => [String(item.mat
 const hasVerifiedBasketballAnalysis = match => Boolean(
   match?.sport === "basketball" &&
   match.basketball_analysis?.status === "available" &&
-  Number(match.basketball_analysis.home?.sample_size) >= 5 &&
-  Number(match.basketball_analysis.away?.sample_size) >= 5 &&
+  Number(match.basketball_analysis.home?.sample_size) >= 1 &&
+  Number(match.basketball_analysis.away?.sample_size) >= 1 &&
   Number.isFinite(Number(match.basketball_analysis.projection?.total_points))
 );
 const taskQueue = [];
