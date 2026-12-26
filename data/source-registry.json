@@ -648,7 +648,7 @@
       "api_key_required": true,
       "request_policy": "One limited validation request first; no retry on HTTP 429, quota exhaustion or provider error. Respect the user's free-tier/no-overage constraint.",
       "publication_review": "Do not activate ingestion or publish provider data until endpoint response, competition coverage, free-tier limits, attribution and reuse terms are checked. Fixtures only; never collect odds or bookmaker promotions.",
-      "last_checked": "2026-12-26T04:40:35.701Z",
+      "last_checked": "2026-12-26T06:23:19.555Z",
       "block_reason": "Provider reports account suspended; do not retry until manually reviewed.",
       "priority_order": 18,
       "integration_order": 18,
@@ -936,9 +936,9 @@
         "URL copiée d'une fiche existante; ne constitue pas une validation indépendante."
       ],
       "first_seen": "2026-12-24T14:02:26.084Z",
-      "last_seen": "2026-12-26T06:21:38.590Z",
+      "last_seen": "2026-12-26T06:23:52.338Z",
       "last_verified": "2026-12-25T20:37:45.146Z",
-      "discovery_count": 4548,
+      "discovery_count": 4568,
       "status": "active",
       "registration_note": "Source déjà répertoriée ; points d'accès et usages observés mis à jour automatiquement."
     },
@@ -1035,9 +1035,9 @@
         "URL copiée d'une fiche existante; ne constitue pas une validation indépendante."
       ],
       "first_seen": "2026-12-26T00:01:26.291Z",
-      "last_seen": "2026-12-26T06:21:38.590Z",
+      "last_seen": "2026-12-26T06:23:52.338Z",
       "last_verified": "2026-12-26T06:19:55.819Z",
-      "discovery_count": 2482,
+      "discovery_count": 2748,
       "status": "discovered_pending_review",
       "registration_note": "Source découverte automatiquement ; vérifier la couverture, les limites, les conditions et les droits de réutilisation avant activation."
     },
@@ -1077,6 +1077,7 @@
         "NOFV-Oberliga Süd",
         "Portuguese Primeira Liga",
         "Premier League 2026/2027",
+        "Primeira Liga",
         "Regionalliga West Frauen",
         "Scottish Premiership"
       ],
@@ -1169,6 +1170,7 @@
         "espn-401884683",
         "espn-401884690",
         "espn-401885352",
+        "football-data-org:567394",
         "openligadb-83282",
         "openligadb-83284",
         "openligadb-83285",
@@ -1217,8 +1219,7 @@
         "openligadb-83337",
         "openligadb-83338",
         "openligadb-83339",
-        "openligadb-83340",
-        "openligadb-83341"
+        "openligadb-83340"
       ],
       "discovered_by": [
         "source-provenance-agent"
@@ -1227,9 +1228,9 @@
         "URL copiée d'une fiche existante; ne constitue pas une validation indépendante."
       ],
       "first_seen": "2026-12-24T17:26:04.375Z",
-      "last_seen": "2026-12-26T06:21:38.590Z",
+      "last_seen": "2026-12-26T06:23:52.338Z",
       "last_verified": "2026-12-26T06:19:55.819Z",
-      "discovery_count": 1513619,
+      "discovery_count": 1523990,
       "status": "active",
       "registration_note": "Source déjà répertoriée ; points d'accès et usages observés mis à jour automatiquement."
     },
@@ -1408,9 +1409,9 @@
         "espn-401875776"
       ],
       "first_seen": "2026-12-24T04:27:23.851Z",
-      "last_seen": "2026-12-26T06:21:38.590Z",
+      "last_seen": "2026-12-26T06:23:52.338Z",
       "last_verified": "2026-12-26T06:20:39.199Z",
-      "discovery_count": 1554158,
+      "discovery_count": 1562991,
       "status": "active",
       "registration_note": "Source déjà répertoriée ; points d'accès et usages observés mis à jour automatiquement.",
       "discovered_by": [
@@ -1504,6 +1505,7 @@
       "roles": [
         "competition_metadata",
         "delayed_results",
+        "fixture",
         "fixtures",
         "league_tables",
         "match_or_team_information"
@@ -1589,12 +1591,16 @@
         "openligadb-86698",
         "openligadb-86701"
       ],
-      "discovered_by": [],
-      "notes": [],
+      "discovered_by": [
+        "source-provenance-agent"
+      ],
+      "notes": [
+        "URL copiée d'une fiche existante; ne constitue pas une validation indépendante."
+      ],
       "first_seen": "2026-12-26T06:21:38.590Z",
-      "last_seen": "2026-12-26T06:21:38.590Z",
+      "last_seen": "2026-12-26T06:23:52.338Z",
       "last_verified": "2026-12-26T06:19:55.819Z",
-      "discovery_count": 192,
+      "discovery_count": 448,
       "status": "waiting_for_free_api_key",
       "registration_note": "Source déjà répertoriée ; points d'accès et usages observés mis à jour automatiquement."
     },
@@ -1695,9 +1701,9 @@
         "URL copiée d'une fiche existante; ne constitue pas une validation indépendante."
       ],
       "first_seen": "2026-12-25T21:49:36.423Z",
-      "last_seen": "2026-12-26T06:21:38.590Z",
+      "last_seen": "2026-12-26T06:23:52.338Z",
       "last_verified": "2026-12-26T06:19:31.647Z",
-      "discovery_count": 4488,
+      "discovery_count": 4704,
       "status": "active",
       "registration_note": "Source déjà répertoriée ; points d'accès et usages observés mis à jour automatiquement."
     },
@@ -1737,9 +1743,9 @@
         "URL copiée d'une fiche existante; ne constitue pas une validation indépendante."
       ],
       "first_seen": "2026-12-24T14:02:26.084Z",
-      "last_seen": "2026-12-26T06:21:38.590Z",
+      "last_seen": "2026-12-26T06:23:52.338Z",
       "last_verified": "2026-12-25T20:37:45.146Z",
-      "discovery_count": 5141,
+      "discovery_count": 5164,
       "status": "active",
       "registration_note": "Source déjà répertoriée ; points d'accès et usages observés mis à jour automatiquement."
     },
@@ -1997,9 +2003,9 @@
         "espn-basketball-401905603"
       ],
       "first_seen": "2026-12-24T04:27:23.851Z",
-      "last_seen": "2026-12-26T06:21:38.590Z",
-      "last_verified": "2026-12-26T06:20:37.619Z",
-      "discovery_count": 485491,
+      "last_seen": "2026-12-26T06:23:52.338Z",
+      "last_verified": "2026-12-26T06:23:22.901Z",
+      "discovery_count": 489286,
       "status": "active",
       "registration_note": "Source déjà répertoriée ; points d'accès et usages observés mis à jour automatiquement.",
       "discovered_by": [],
@@ -2010,6 +2016,7 @@
       "name": "SportAPI.ai",
       "domain": "sportapi.ai",
       "roles": [
+        "fixture",
         "fixtures",
         "head_to_head",
         "lineups",
@@ -2165,12 +2172,16 @@
         "espn-basketball-401911464",
         "espn-basketball-401911479"
       ],
-      "discovered_by": [],
-      "notes": [],
+      "discovered_by": [
+        "source-provenance-agent"
+      ],
+      "notes": [
+        "URL copiée d'une fiche existante; ne constitue pas une validation indépendante."
+      ],
       "first_seen": "2026-12-26T06:21:38.590Z",
-      "last_seen": "2026-12-26T06:21:38.590Z",
+      "last_seen": "2026-12-26T06:23:52.338Z",
       "last_verified": "2026-12-26T06:20:37.619Z",
-      "discovery_count": 2496,
+      "discovery_count": 5864,
       "status": "active",
       "registration_note": "Source déjà répertoriée ; points d'accès et usages observés mis à jour automatiquement."
     },
@@ -2804,9 +2815,9 @@
         "URL copiée d'une fiche existante; ne constitue pas une validation indépendante."
       ],
       "first_seen": "2026-12-25T21:49:36.423Z",
-      "last_seen": "2026-12-26T06:21:38.590Z",
+      "last_seen": "2026-12-26T06:23:52.338Z",
       "last_verified": "2026-12-26T06:19:55.819Z",
-      "discovery_count": 61783,
+      "discovery_count": 64886,
       "status": "active",
       "registration_note": "Source déjà répertoriée ; points d'accès et usages observés mis à jour automatiquement."
     },
@@ -2867,9 +2878,9 @@
         "lfp-alg-2026-12-26-crb-oa"
       ],
       "first_seen": "2026-12-24T04:27:23.851Z",
-      "last_seen": "2026-12-26T06:21:38.590Z",
+      "last_seen": "2026-12-26T06:23:52.338Z",
       "last_verified": "2026-12-26T06:20:23.073Z",
-      "discovery_count": 14095,
+      "discovery_count": 14173,
       "status": "active",
       "registration_note": "Source déjà répertoriée ; points d'accès et usages observés mis à jour automatiquement.",
       "discovered_by": [
@@ -2880,7 +2891,7 @@
       ]
     }
   ],
-  "updated_at": "2026-12-26T06:21:38.590Z",
+  "updated_at": "2026-12-26T06:23:52.338Z",
   "discovery_summary": {
     "domains_catalogued": 12,
     "newly_discovered_pending_review": 2,

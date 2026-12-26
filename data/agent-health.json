@@ -1,28 +1,28 @@
 {
-  "generated_at": "2026-12-26T04:41:05.824Z",
+  "generated_at": "2026-12-26T06:23:51.814Z",
   "execution_mode": "deterministic_lightweight_audits_not_autonomous_llm",
   "summary": {
-    "matches_reviewed": 3417,
-    "source_observations_added": 3807,
+    "matches_reviewed": 4018,
+    "source_observations_added": 4755,
     "source_observations_total": 12000,
-    "anomalies_detected": 5,
+    "anomalies_detected": 2,
     "missing_sports": [],
     "top_source": "OpenLigaDB",
-    "top_source_share_percent": 45.7,
-    "archive_total": 3923,
-    "archive_generated_at": "2026-12-26T00:03:06.455Z",
-    "archive_verified_results": 3173
+    "top_source_share_percent": 39.1,
+    "archive_total": 3986,
+    "archive_generated_at": "2026-12-26T06:21:25.688Z",
+    "archive_verified_results": 3222
   },
   "agents": [
     {
       "id": "source-provenance-agent",
       "status": "completed",
-      "items_added": 3807
+      "items_added": 4755
     },
     {
       "id": "fixture-sanity-agent",
       "status": "completed",
-      "anomalies": 5
+      "anomalies": 2
     },
     {
       "id": "coverage-agent",
@@ -33,43 +33,69 @@
     {
       "id": "archive-watch-agent",
       "status": "completed",
-      "archive_total": 3923,
-      "generated_at": "2026-12-26T00:03:06.455Z"
+      "archive_total": 3986,
+      "generated_at": "2026-12-26T06:21:25.688Z"
     },
     {
       "id": "archive-research-agent",
       "status": "completed",
-      "verified_finished": 3173,
-      "rejected_unconfirmed": 701,
-      "generated_at": "2026-12-26T04:40:50.707Z"
+      "verified_finished": 3222,
+      "rejected_unconfirmed": 700,
+      "generated_at": "2026-12-26T06:23:38.650Z"
     }
   ],
   "source_counts": {
     "TheSportsDB": 15,
-    "ESPN": 1552,
     "MediaFootDZ": 5,
     "Algerie-foot.com": 5,
-    "Sporting Events": 394,
-    "OpenLigaDB": 1563,
+    "SportAPI.ai": 872,
+    "ESPN": 1566,
+    "OpenLigaDB": 1571,
     "OpenFootball": 47,
-    "BALLDONTLIE": 64
+    "football-data.org": 64,
+    "Sporting Events": 391,
+    "BALLDONTLIE": 57
   },
   "sport_counts": {
-    "football": 2518,
-    "basketball": 899
+    "football": 2835,
+    "basketball": 1183
   },
   "competition_counts": {
     "Algerian League 2": 2,
-    "NBA": 471,
     "Algerian Ligue 1": 5,
+    "NBL": 8,
+    "Australian A-League Men": 9,
+    "Cymru Premier": 16,
     "English Premier League": 70,
     "English Championship": 97,
-    "Belgian Pro League": 63,
+    "Premier League": 19,
+    "Championship": 36,
+    "Belgian Pro League": 71,
+    "National League": 24,
+    "National League N / S": 48,
     "Premier League 2026/2027": 208,
-    "Scottish Premiership": 68,
-    "Portuguese Primeira Liga": 62,
-    "NCAA Men's Basketball": 428,
-    "Saudi Pro League": 102,
+    "Scottish Premiership": 70,
+    "Highland / Lowland": 18,
+    "League One": 33,
+    "League Two": 34,
+    "Northern Irish Premiership": 12,
+    "Scottish Championship": 3,
+    "Scottish League One": 3,
+    "Scottish League Two": 3,
+    "Italian Serie B": 10,
+    "NBA": 459,
+    "Costa Rican Primera División": 1,
+    "Primeira Liga": 7,
+    "Portuguese Primeira Liga": 64,
+    "AFC Champions League Elite": 1,
+    "NBA G League": 26,
+    "NCAA Men's Basketball": 438,
+    "NCAA Division I Women's Basketball": 226,
+    "Nigerian Premier League": 10,
+    "EuroCup": 16,
+    "EuroLeague": 10,
+    "Saudi Pro League": 111,
+    "Saudi Arabian League": 1,
     "Italian Serie A": 60,
     "Spanish La Liga": 168,
     "French Ligue 1": 88,
@@ -91,42 +117,22 @@
     "Regionalliga West Frauen": 120,
     "NOFV-Oberliga Süd": 112,
     "Fußball-Regionalliga Nord": 117,
-    "DFB-Pokal Frauen 2026/2027": 4
+    "DFB-Pokal Frauen 2026/2027": 4,
+    "Nations League 2026": 8
   },
   "anomalies": [
     {
       "match_id": "2654286",
       "type": "past_unconfirmed_status",
       "severity": "review",
-      "age_hours": 14.7,
-      "note": "Le coup d'envoi est passé; le résultat reste non confirmé et la rencontre n'est pas présentée comme à venir."
-    },
-    {
-      "match_id": "espn-basketball-401909097",
-      "type": "past_unconfirmed_status",
-      "severity": "review",
-      "age_hours": 11.7,
+      "age_hours": 16.4,
       "note": "Le coup d'envoi est passé; le résultat reste non confirmé et la rencontre n'est pas présentée comme à venir."
     },
     {
       "match_id": "2558953",
       "type": "past_unconfirmed_status",
       "severity": "review",
-      "age_hours": 11.7,
-      "note": "Le coup d'envoi est passé; le résultat reste non confirmé et la rencontre n'est pas présentée comme à venir."
-    },
-    {
-      "match_id": "espn-basketball-401909098",
-      "type": "past_unconfirmed_status",
-      "severity": "review",
-      "age_hours": 9.2,
-      "note": "Le coup d'envoi est passé; le résultat reste non confirmé et la rencontre n'est pas présentée comme à venir."
-    },
-    {
-      "match_id": "espn-basketball-401909099",
-      "type": "past_unconfirmed_status",
-      "severity": "review",
-      "age_hours": 6.7,
+      "age_hours": 13.4,
       "note": "Le coup d'envoi est passé; le résultat reste non confirmé et la rencontre n'est pas présentée comme à venir."
     }
   ]

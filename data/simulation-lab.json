@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-26T04:41:05.358Z",
+  "generated_at": "2026-12-26T06:23:51.472Z",
   "agent": "independent-match-simulator-v1",
   "policy": [
     "Décider à partir des seules données sportives datées et vérifiables.",
@@ -10,14 +10,14 @@
     "N'utiliser que les résultats antérieurs à l'heure du coup d'envoi pour chaque simulation."
   ],
   "coverage": {
-    "football_fixtures_considered": 52,
-    "simulated": 50,
-    "insufficient_history": 2,
+    "football_fixtures_considered": 244,
+    "simulated": 65,
+    "insufficient_history": 179,
     "archive_research_used": true,
     "archive_memory_file": "data/archive-research.json",
-    "archive_confirmed_score_records": 3173,
-    "archive_research_generated_at": "2026-12-26T04:40:50.707Z",
-    "fixtures_with_archived_history": 22,
+    "archive_confirmed_score_records": 3222,
+    "archive_research_generated_at": "2026-12-26T06:23:38.650Z",
+    "fixtures_with_archived_history": 34,
     "fixtures_with_verified_head_to_head": 1,
     "markets_predicted": [
       "1X2",
@@ -47,7 +47,7 @@
       "kickoff": "2026-12-26T12:30:00.000Z",
       "home": "Sheffield United",
       "away": "Middlesbrough",
-      "generated_at": "2026-12-26T04:41:05.358Z",
+      "generated_at": "2026-12-26T06:23:51.472Z",
       "agent": "independent-match-simulator-v1",
       "independence": {
         "bookmaker_data_used": false,
@@ -174,7 +174,7 @@
         "source_domain_count": 1,
         "home_confirmed_archive_sample": 0,
         "away_confirmed_archive_sample": 0,
-        "archive_research_generated_at": "2026-12-26T04:40:50.707Z",
+        "archive_research_generated_at": "2026-12-26T06:23:38.650Z",
         "latest_result_date": "2026-12-19T15:00:00.000Z"
       },
       "confidence": "limited",
@@ -190,7 +190,7 @@
       "kickoff": "2026-12-26T12:30:00.000Z",
       "home": "Aston Villa",
       "away": "Leeds United",
-      "generated_at": "2026-12-26T04:41:05.358Z",
+      "generated_at": "2026-12-26T06:23:51.472Z",
       "agent": "independent-match-simulator-v1",
       "independence": {
         "bookmaker_data_used": false,
@@ -219,87 +219,87 @@
       },
       "model": "recency_weighted_independent_poisson_goals_v1",
       "expected_goals": {
-        "home": 0.79,
-        "away": 0.79
+        "home": 0.5,
+        "away": 0.5
       },
       "markets": {
         "result_1x2": [
           {
             "selection": "X",
-            "probability": 0.35555112410823697,
-            "probability_percent": 35.6
-          },
-          {
-            "selection": "1",
-            "probability": 0.32222443794588146,
-            "probability_percent": 32.2
+            "probability": 0.46575960775289954,
+            "probability_percent": 46.6
           },
           {
             "selection": "2",
-            "probability": 0.32222443794588146,
-            "probability_percent": 32.2
+            "probability": 0.2671201961235503,
+            "probability_percent": 26.7
+          },
+          {
+            "selection": "1",
+            "probability": 0.2671201961235502,
+            "probability_percent": 26.7
           }
         ],
         "double_chance": [
           {
             "selection": "1X",
-            "probability_percent": 67.8
+            "probability_percent": 73.3
           },
           {
             "selection": "X2",
-            "probability_percent": 67.8
+            "probability_percent": 73.3
           },
           {
             "selection": "12",
-            "probability_percent": 64.4
+            "probability_percent": 53.4
           }
         ],
         "total_goals_over": [
           {
             "line": 1.5,
-            "over_percent": 47,
-            "under_percent": 53
+            "over_percent": 26.4,
+            "under_percent": 73.6
           },
           {
             "line": 2.5,
-            "over_percent": 21.2,
-            "under_percent": 78.8
+            "over_percent": 8,
+            "under_percent": 92
           },
           {
             "line": 3.5,
-            "over_percent": 7.7,
-            "under_percent": 92.3
+            "over_percent": 1.9,
+            "under_percent": 98.1
           },
           {
             "line": 4.5,
-            "over_percent": 2.3,
-            "under_percent": 97.7
+            "over_percent": 0.4,
+            "under_percent": 99.6
           }
         ],
         "both_teams_to_score": {
-          "yes_percent": 29.9,
-          "no_percent": 70.1
+          "yes_percent": 15.5,
+          "no_percent": 84.5
         },
         "most_likely_scores": [
           {
             "score": "0-0",
-            "probability_percent": 20.5
+            "probability_percent": 36.8
           },
           {
             "score": "0-1",
-            "probability_percent": 16.3
+            "probability_percent": 18.4
           },
           {
             "score": "1-0",
-            "probability_percent": 16.3
+            "probability_percent": 18.4
           },
           {
             "score": "1-1",
-            "probability_percent": 12.9
+            "probability_percent": 9.2
           },
           {
             "score": "0-2",
-            "probability_percent": 6.4
+            "probability_percent": 4.6
           }
         ]
       },
@@ -317,9 +317,9 @@
         ],
         "source_count": 6,
         "source_domain_count": 2,
-        "home_confirmed_archive_sample": 4,
+        "home_confirmed_archive_sample": 5,
         "away_confirmed_archive_sample": 5,
-        "archive_research_generated_at": "2026-12-26T04:40:50.707Z",
+        "archive_research_generated_at": "2026-12-26T06:23:38.650Z",
         "latest_result_date": "2026-12-21T20:00:00.000Z"
       },
       "confidence": "moderate",
@@ -334,8 +334,8 @@
       "competition": "Belgian Pro League",
       "kickoff": "2026-12-26T12:30:00.000Z",
       "home": "Club Brugge",
-      "away": "Royal Charleroi SC",
-      "generated_at": "2026-12-26T04:41:05.358Z",
+      "away": "Sporting Charleroi",
+      "generated_at": "2026-12-26T06:23:51.472Z",
       "agent": "independent-match-simulator-v1",
       "independence": {
         "bookmaker_data_used": false,
@@ -461,7 +461,7 @@
         "source_domain_count": 1,
         "home_confirmed_archive_sample": 0,
         "away_confirmed_archive_sample": 0,
-        "archive_research_generated_at": "2026-12-26T04:40:50.707Z",
+        "archive_research_generated_at": "2026-12-26T06:23:38.650Z",
         "latest_result_date": "2026-12-20T17:30:00.000Z"
       },
       "confidence": "limited",
@@ -477,7 +477,7 @@
       "kickoff": "2026-12-26T12:30:00.000Z",
       "home": "Bolton Wanderers",
       "away": "Burnley",
-      "generated_at": "2026-12-26T04:41:05.358Z",
+      "generated_at": "2026-12-26T06:23:51.472Z",
       "agent": "independent-match-simulator-v1",
       "independence": {
         "bookmaker_data_used": false,
@@ -604,8 +604,145 @@
         "source_domain_count": 1,
         "home_confirmed_archive_sample": 0,
         "away_confirmed_archive_sample": 0,
-        "archive_research_generated_at": "2026-12-26T04:40:50.707Z",
+        "archive_research_generated_at": "2026-12-26T06:23:38.650Z",
         "latest_result_date": "2026-12-19T15:00:00.000Z"
+      },
+      "confidence": "limited",
+      "limitations": [
+        "Probabilités exploratoires, non garanties et non encore validées par backtest walk-forward.",
+        "Aucun marché de tirs, corners, cartons ou touches n'est estimé sans données historiques vérifiées."
+      ]
+    },
+    {
+      "match_id": "football-data-org:560702",
+      "sport": "football",
+      "competition": "Premier League",
+      "kickoff": "2026-12-26T12:30:00.000Z",
+      "home": "Aston Villa FC",
+      "away": "Leeds United FC",
+      "generated_at": "2026-12-26T06:23:51.472Z",
+      "agent": "independent-match-simulator-v1",
+      "independence": {
+        "bookmaker_data_used": false,
+        "other_agent_predictions_used": false,
+        "inputs": [
+          "recent_verified_team_results",
+          "home_away_split",
+          "recency_weighting"
+        ],
+        "contextual_evidence_not_used_for_probabilities": [
+          "verified_head_to_head"
+        ]
+      },
+      "contextual_evidence": {
+        "head_to_head": {
+          "sample_size": 0,
+          "home_team_record": null,
+          "matches": [],
+          "status": "not_found",
+          "influence_on_probabilities": false
+        }
+      },
+      "model": "recency_weighted_independent_poisson_goals_v1",
+      "expected_goals": {
+        "home": 1.27,
+        "away": 1.06
+      },
+      "markets": {
+        "result_1x2": [
+          {
+            "selection": "1",
+            "probability": 0.41361253727262837,
+            "probability_percent": 41.4
+          },
+          {
+            "selection": "2",
+            "probability": 0.3068617729110862,
+            "probability_percent": 30.7
+          },
+          {
+            "selection": "X",
+            "probability": 0.2795256898162853,
+            "probability_percent": 28
+          }
+        ],
+        "double_chance": [
+          {
+            "selection": "1X",
+            "probability_percent": 69.3
+          },
+          {
+            "selection": "X2",
+            "probability_percent": 58.6
+          },
+          {
+            "selection": "12",
+            "probability_percent": 72
+          }
+        ],
+        "total_goals_over": [
+          {
+            "line": 1.5,
+            "over_percent": 67.6,
+            "under_percent": 32.4
+          },
+          {
+            "line": 2.5,
+            "over_percent": 41.1,
+            "under_percent": 58.9
+          },
+          {
+            "line": 3.5,
+            "over_percent": 20.6,
+            "under_percent": 79.4
+          },
+          {
+            "line": 4.5,
+            "over_percent": 8.7,
+            "under_percent": 91.3
+          }
+        ],
+        "both_teams_to_score": {
+          "yes_percent": 46.9,
+          "no_percent": 53.1
+        },
+        "most_likely_scores": [
+          {
+            "score": "1-1",
+            "probability_percent": 13.1
+          },
+          {
+            "score": "1-0",
+            "probability_percent": 12.4
+          },
+          {
+            "score": "0-1",
+            "probability_percent": 10.3
+          },
+          {
+            "score": "0-0",
+            "probability_percent": 9.7
+          },
+          {
+            "score": "2-1",
+            "probability_percent": 8.3
+          }
+        ]
+      },
+      "evidence": {
+        "home_recent_matches": 10,
+        "away_recent_matches": 10,
+        "minimum_sample": 10,
+        "source_urls": [
+          "https://api.openligadb.de/getmatchdata/pl/2026",
+          "https://api.openligadb.de/getmatchdata/ucl/2026"
+        ],
+        "source_count": 2,
+        "source_domain_count": 1,
+        "home_confirmed_archive_sample": 10,
+        "away_confirmed_archive_sample": 10,
+        "archive_research_generated_at": "2026-12-26T06:23:38.650Z",
+        "latest_result_date": "2026-12-21T20:00:00.000Z"
       },
       "confidence": "limited",
       "limitations": [
@@ -620,7 +757,7 @@
       "kickoff": "2026-12-26T15:00:00.000Z",
       "home": "Celtic",
       "away": "Motherwell",
-      "generated_at": "2026-12-26T04:41:05.358Z",
+      "generated_at": "2026-12-26T06:23:51.472Z",
       "agent": "independent-match-simulator-v1",
       "independence": {
         "bookmaker_data_used": false,
@@ -747,7 +884,7 @@
         "source_domain_count": 1,
         "home_confirmed_archive_sample": 0,
         "away_confirmed_archive_sample": 0,
-        "archive_research_generated_at": "2026-12-26T04:40:50.707Z",
+        "archive_research_generated_at": "2026-12-26T06:23:38.650Z",
         "latest_result_date": "2026-12-20T12:00:00.000Z"
       },
       "confidence": "limited",
@@ -763,7 +900,7 @@
       "kickoff": "2026-12-26T15:00:00.000Z",
       "home": "Everton",
       "away": "Sunderland",
-      "generated_at": "2026-12-26T04:41:05.358Z",
+      "generated_at": "2026-12-26T06:23:51.472Z",
       "agent": "independent-match-simulator-v1",
       "independence": {
         "bookmaker_data_used": false,
@@ -891,7 +1028,7 @@
         "source_domain_count": 2,
         "home_confirmed_archive_sample": 3,
         "away_confirmed_archive_sample": 4,
-        "archive_research_generated_at": "2026-12-26T04:40:50.707Z",
+        "archive_research_generated_at": "2026-12-26T06:23:38.650Z",
         "latest_result_date": "2026-12-20T14:00:00.000Z"
       },
       "confidence": "moderate",
@@ -907,7 +1044,7 @@
       "kickoff": "2026-12-26T15:00:00.000Z",
       "home": "Fulham",
       "away": "Brighton & Hove Albion",
-      "generated_at": "2026-12-26T04:41:05.358Z",
+      "generated_at": "2026-12-26T06:23:51.472Z",
       "agent": "independent-match-simulator-v1",
       "independence": {
         "bookmaker_data_used": false,
@@ -1035,7 +1172,7 @@
         "source_domain_count": 2,
         "home_confirmed_archive_sample": 4,
         "away_confirmed_archive_sample": 4,
-        "archive_research_generated_at": "2026-12-26T04:40:50.707Z",
+        "archive_research_generated_at": "2026-12-26T06:23:38.650Z",
         "latest_result_date": "2026-12-20T14:00:00.000Z"
       },
       "confidence": "moderate",
@@ -1051,7 +1188,7 @@
       "kickoff": "2026-12-26T15:00:00.000Z",
       "home": "Ipswich Town",
       "away": "Brentford",
-      "generated_at": "2026-12-26T04:41:05.358Z",
+      "generated_at": "2026-12-26T06:23:51.472Z",
       "agent": "independent-match-simulator-v1",
       "independence": {
         "bookmaker_data_used": false,
@@ -1179,7 +1316,7 @@
         "source_domain_count": 2,
         "home_confirmed_archive_sample": 5,
         "away_confirmed_archive_sample": 4,
-        "archive_research_generated_at": "2026-12-26T04:40:50.707Z",
+        "archive_research_generated_at": "2026-12-26T06:23:38.650Z",
         "latest_result_date": "2026-12-20T14:00:00.000Z"
       },
       "confidence": "moderate",
@@ -1195,7 +1332,7 @@
       "kickoff": "2026-12-26T15:00:00.000Z",
       "home": "Tottenham Hotspur",
       "away": "AFC Bournemouth",
-      "generated_at": "2026-12-26T04:41:05.358Z",
+      "generated_at": "2026-12-26T06:23:51.472Z",
       "agent": "independent-match-simulator-v1",
       "independence": {
         "bookmaker_data_used": false,
@@ -1324,7 +1461,7 @@
         "source_domain_count": 2,
         "home_confirmed_archive_sample": 3,
         "away_confirmed_archive_sample": 5,
-        "archive_research_generated_at": "2026-12-26T04:40:50.707Z",
+        "archive_research_generated_at": "2026-12-26T06:23:38.650Z",
         "latest_result_date": "2026-12-19T17:30:00.000Z"
       },
       "confidence": "moderate",
@@ -1340,7 +1477,7 @@
       "kickoff": "2026-12-26T15:00:00.000Z",
       "home": "Blackburn Rovers",
       "away": "Birmingham City",
-      "generated_at": "2026-12-26T04:41:05.358Z",
+      "generated_at": "2026-12-26T06:23:51.472Z",
       "agent": "independent-match-simulator-v1",
       "independence": {
         "bookmaker_data_used": false,
@@ -1467,7 +1604,7 @@
         "source_domain_count": 1,
         "home_confirmed_archive_sample": 0,
         "away_confirmed_archive_sample": 0,
-        "archive_research_generated_at": "2026-12-26T04:40:50.707Z",
+        "archive_research_generated_at": "2026-12-26T06:23:38.650Z",
         "latest_result_date": "2026-12-19T15:00:00.000Z"
       },
       "confidence": "limited",
@@ -1483,7 +1620,7 @@
       "kickoff": "2026-12-26T15:00:00.000Z",
       "home": "Cardiff City",
       "away": "Millwall",
-      "generated_at": "2026-12-26T04:41:05.358Z",
+      "generated_at": "2026-12-26T06:23:51.472Z",
       "agent": "independent-match-simulator-v1",
       "independence": {
         "bookmaker_data_used": false,
@@ -1610,7 +1747,7 @@
         "source_domain_count": 1,
         "home_confirmed_archive_sample": 0,
         "away_confirmed_archive_sample": 0,
-        "archive_research_generated_at": "2026-12-26T04:40:50.707Z",
+        "archive_research_generated_at": "2026-12-26T06:23:38.650Z",
         "latest_result_date": "2026-12-19T12:30:00.000Z"
       },
       "confidence": "limited",
@@ -1626,7 +1763,7 @@
       "kickoff": "2026-12-26T15:00:00.000Z",
       "home": "Charlton Athletic",
       "away": "Southampton",
-      "generated_at": "2026-12-26T04:41:05.358Z",
+      "generated_at": "2026-12-26T06:23:51.472Z",
       "agent": "independent-match-simulator-v1",
       "independence": {
         "bookmaker_data_used": false,
@@ -1753,7 +1890,7 @@
         "source_domain_count": 1,
         "home_confirmed_archive_sample": 0,
         "away_confirmed_archive_sample": 0,
-        "archive_research_generated_at": "2026-12-26T04:40:50.707Z",
+        "archive_research_generated_at": "2026-12-26T06:23:38.650Z",
         "latest_result_date": "2026-12-19T15:00:00.000Z"
       },
       "confidence": "limited",
@@ -1769,7 +1906,7 @@
       "kickoff": "2026-12-26T15:00:00.000Z",
       "home": "Lincoln City",
       "away": "West Bromwich Albion",
-      "generated_at": "2026-12-26T04:41:05.358Z",
+      "generated_at": "2026-12-26T06:23:51.472Z",
       "agent": "independent-match-simulator-v1",
       "independence": {
         "bookmaker_data_used": false,
@@ -1896,7 +2033,7 @@
         "source_domain_count": 1,
         "home_confirmed_archive_sample": 0,
         "away_confirmed_archive_sample": 0,
-        "archive_research_generated_at": "2026-12-26T04:40:50.707Z",
+        "archive_research_generated_at": "2026-12-26T06:23:38.650Z",
         "latest_result_date": "2026-12-19T15:00:00.000Z"
       },
       "confidence": "limited",
@@ -1912,7 +2049,7 @@
       "kickoff": "2026-12-26T15:00:00.000Z",
       "home": "Portsmouth",
       "away": "Watford",
-      "generated_at": "2026-12-26T04:41:05.358Z",
+      "generated_at": "2026-12-26T06:23:51.472Z",
       "agent": "independent-match-simulator-v1",
       "independence": {
         "bookmaker_data_used": false,
@@ -2039,7 +2176,7 @@
         "source_domain_count": 1,
         "home_confirmed_archive_sample": 0,
         "away_confirmed_archive_sample": 0,
-        "archive_research_generated_at": "2026-12-26T04:40:50.707Z",
+        "archive_research_generated_at": "2026-12-26T06:23:38.650Z",
         "latest_result_date": "2026-12-19T15:00:00.000Z"
       },
       "confidence": "limited",
@@ -2055,7 +2192,7 @@
       "kickoff": "2026-12-26T15:00:00.000Z",
       "home": "Preston North End",
       "away": "Derby County",
-      "generated_at": "2026-12-26T04:41:05.358Z",
+      "generated_at": "2026-12-26T06:23:51.472Z",
       "agent": "independent-match-simulator-v1",
       "independence": {
         "bookmaker_data_used": false,
@@ -2182,7 +2319,7 @@
         "source_domain_count": 1,
         "home_confirmed_archive_sample": 0,
         "away_confirmed_archive_sample": 0,
-        "archive_research_generated_at": "2026-12-26T04:40:50.707Z",
+        "archive_research_generated_at": "2026-12-26T06:23:38.650Z",
         "latest_result_date": "2026-12-19T15:00:00.000Z"
       },
       "confidence": "limited",
@@ -2198,7 +2335,7 @@
       "kickoff": "2026-12-26T15:00:00.000Z",
       "home": "Queens Park Rangers",
       "away": "Bristol City",
-      "generated_at": "2026-12-26T04:41:05.358Z",
+      "generated_at": "2026-12-26T06:23:51.472Z",
       "agent": "independent-match-simulator-v1",
       "independence": {
         "bookmaker_data_used": false,
@@ -2325,7 +2462,7 @@
         "source_domain_count": 1,
         "home_confirmed_archive_sample": 0,
         "away_confirmed_archive_sample": 0,
-        "archive_research_generated_at": "2026-12-26T04:40:50.707Z",
+        "archive_research_generated_at": "2026-12-26T06:23:38.650Z",
         "latest_result_date": "2026-12-19T15:00:00.000Z"
       },
       "confidence": "limited",
@@ -2341,7 +2478,7 @@
       "kickoff": "2026-12-26T15:00:00.000Z",
       "home": "Stoke City",
       "away": "Wrexham",
-      "generated_at": "2026-12-26T04:41:05.358Z",
+      "generated_at": "2026-12-26T06:23:51.472Z",
       "agent": "independent-match-simulator-v1",
       "independence": {
         "bookmaker_data_used": false,
@@ -2468,7 +2605,7 @@
         "source_domain_count": 1,
         "home_confirmed_archive_sample": 0,
         "away_confirmed_archive_sample": 0,
-        "archive_research_generated_at": "2026-12-26T04:40:50.707Z",
+        "archive_research_generated_at": "2026-12-26T06:23:38.650Z",
         "latest_result_date": "2026-12-19T15:00:00.000Z"
       },
       "confidence": "limited",
@@ -2484,7 +2621,7 @@
       "kickoff": "2026-12-26T15:00:00.000Z",
       "home": "West Ham United",
       "away": "Norwich City",
-      "generated_at": "2026-12-26T04:41:05.358Z",
+      "generated_at": "2026-12-26T06:23:51.472Z",
       "agent": "independent-match-simulator-v1",
       "independence": {
         "bookmaker_data_used": false,
@@ -2611,7 +2748,7 @@
         "source_domain_count": 1,
         "home_confirmed_archive_sample": 0,
         "away_confirmed_archive_sample": 0,
-        "archive_research_generated_at": "2026-12-26T04:40:50.707Z",
+        "archive_research_generated_at": "2026-12-26T06:23:38.650Z",
         "latest_result_date": "2026-12-19T15:00:00.000Z"
       },
       "confidence": "limited",
@@ -2627,7 +2764,7 @@
       "kickoff": "2026-12-26T15:00:00.000Z",
       "home": "Wolverhampton Wanderers",
       "away": "Swansea City",
-      "generated_at": "2026-12-26T04:41:05.358Z",
+      "generated_at": "2026-12-26T06:23:51.472Z",
       "agent": "independent-match-simulator-v1",
       "independence": {
         "bookmaker_data_used": false,
@@ -2754,7 +2891,7 @@
         "source_domain_count": 1,
         "home_confirmed_archive_sample": 0,
         "away_confirmed_archive_sample": 0,
-        "archive_research_generated_at": "2026-12-26T04:40:50.707Z",
+        "archive_research_generated_at": "2026-12-26T06:23:38.650Z",
         "latest_result_date": "2026-12-19T15:00:00.000Z"
       },
       "confidence": "limited",
@@ -2770,7 +2907,7 @@
       "kickoff": "2026-12-26T15:00:00.000Z",
       "home": "Dundee",
       "away": "St Mirren",
-      "generated_at": "2026-12-26T04:41:05.358Z",
+      "generated_at": "2026-12-26T06:23:51.472Z",
       "agent": "independent-match-simulator-v1",
       "independence": {
         "bookmaker_data_used": false,
@@ -2897,7 +3034,7 @@
         "source_domain_count": 1,
         "home_confirmed_archive_sample": 0,
         "away_confirmed_archive_sample": 0,
-        "archive_research_generated_at": "2026-12-26T04:40:50.707Z",
+        "archive_research_generated_at": "2026-12-26T06:23:38.650Z",
         "latest_result_date": "2026-12-19T15:00:00.000Z"
       },
       "confidence": "limited",
@@ -2913,7 +3050,7 @@
       "kickoff": "2026-12-26T15:00:00.000Z",
       "home": "Falkirk",
       "away": "Dundee United",
-      "generated_at": "2026-12-26T04:41:05.358Z",
+      "generated_at": "2026-12-26T06:23:51.472Z",
       "agent": "independent-match-simulator-v1",
       "independence": {
         "bookmaker_data_used": false,
@@ -3040,7 +3177,7 @@
         "source_domain_count": 1,
         "home_confirmed_archive_sample": 0,
         "away_confirmed_archive_sample": 0,
-        "archive_research_generated_at": "2026-12-26T04:40:50.707Z",
+        "archive_research_generated_at": "2026-12-26T06:23:38.650Z",
         "latest_result_date": "2026-12-19T15:00:00.000Z"
       },
       "confidence": "limited",
@@ -3056,7 +3193,7 @@
       "kickoff": "2026-12-26T15:00:00.000Z",
       "home": "St Johnstone",
       "away": "Aberdeen",
-      "generated_at": "2026-12-26T04:41:05.358Z",
+      "generated_at": "2026-12-26T06:23:51.472Z",
       "agent": "independent-match-simulator-v1",
       "independence": {
         "bookmaker_data_used": false,
@@ -3183,7 +3320,7 @@
         "source_domain_count": 1,
         "home_confirmed_archive_sample": 0,
         "away_confirmed_archive_sample": 0,
-        "archive_research_generated_at": "2026-12-26T04:40:50.707Z",
+        "archive_research_generated_at": "2026-12-26T06:23:38.650Z",
         "latest_result_date": "2026-12-20T12:00:00.000Z"
       },
       "confidence": "limited",
@@ -3199,7 +3336,7 @@
       "kickoff": "2026-12-26T15:00:00.000Z",
       "home": "KV Kortrijk",
       "away": "Cercle Brugge KSV",
-      "generated_at": "2026-12-26T04:41:05.358Z",
+      "generated_at": "2026-12-26T06:23:51.472Z",
       "agent": "independent-match-simulator-v1",
       "independence": {
         "bookmaker_data_used": false,
@@ -3324,7 +3461,7 @@
         "source_domain_count": 1,
         "home_confirmed_archive_sample": 0,
         "away_confirmed_archive_sample": 0,
-        "archive_research_generated_at": "2026-12-26T04:40:50.707Z",
+        "archive_research_generated_at": "2026-12-26T06:23:38.650Z",
         "latest_result_date": "2026-12-20T15:00:00.000Z"
       },
       "confidence": "limited",
@@ -3340,7 +3477,7 @@
       "kickoff": "2026-12-26T15:00:00.000Z",
       "home": "Everton FC",
       "away": "Sunderland",
-      "generated_at": "2026-12-26T04:41:05.358Z",
+      "generated_at": "2026-12-26T06:23:51.472Z",
       "agent": "independent-match-simulator-v1",
       "independence": {
         "bookmaker_data_used": false,
@@ -3467,7 +3604,7 @@
         "source_domain_count": 2,
         "home_confirmed_archive_sample": 5,
         "away_confirmed_archive_sample": 4,
-        "archive_research_generated_at": "2026-12-26T04:40:50.707Z",
+        "archive_research_generated_at": "2026-12-26T06:23:38.650Z",
         "latest_result_date": "2026-12-20T14:00:00.000Z"
       },
       "confidence": "moderate",
@@ -3483,7 +3620,7 @@
       "kickoff": "2026-12-26T15:00:00.000Z",
       "home": "Fulham FC",
       "away": "Brighton & Hove Albion",
-      "generated_at": "2026-12-26T04:41:05.358Z",
+      "generated_at": "2026-12-26T06:23:51.472Z",
       "agent": "independent-match-simulator-v1",
       "independence": {
         "bookmaker_data_used": false,
@@ -3610,7 +3747,7 @@
         "source_domain_count": 2,
         "home_confirmed_archive_sample": 5,
         "away_confirmed_archive_sample": 4,
-        "archive_research_generated_at": "2026-12-26T04:40:50.707Z",
+        "archive_research_generated_at": "2026-12-26T06:23:38.650Z",
         "latest_result_date": "2026-12-20T14:00:00.000Z"
       },
       "confidence": "moderate",
@@ -3626,7 +3763,7 @@
       "kickoff": "2026-12-26T15:00:00.000Z",
       "home": "Ipswich Town",
       "away": "Brentford F.C.",
-      "generated_at": "2026-12-26T04:41:05.358Z",
+      "generated_at": "2026-12-26T06:23:51.472Z",
       "agent": "independent-match-simulator-v1",
       "independence": {
         "bookmaker_data_used": false,
@@ -3753,7 +3890,7 @@
         "source_domain_count": 2,
         "home_confirmed_archive_sample": 5,
         "away_confirmed_archive_sample": 5,
-        "archive_research_generated_at": "2026-12-26T04:40:50.707Z",
+        "archive_research_generated_at": "2026-12-26T06:23:38.650Z",
         "latest_result_date": "2026-12-20T14:00:00.000Z"
       },
       "confidence": "moderate",
@@ -3769,7 +3906,7 @@
       "kickoff": "2026-12-26T15:00:00.000Z",
       "home": "Tottenham Hotspur FC",
       "away": "AFC Bournemouth",
-      "generated_at": "2026-12-26T04:41:05.358Z",
+      "generated_at": "2026-12-26T06:23:51.472Z",
       "agent": "independent-match-simulator-v1",
       "independence": {
         "bookmaker_data_used": false,
@@ -3897,10 +4034,421 @@
         "source_domain_count": 2,
         "home_confirmed_archive_sample": 5,
         "away_confirmed_archive_sample": 5,
-        "archive_research_generated_at": "2026-12-26T04:40:50.707Z",
+        "archive_research_generated_at": "2026-12-26T06:23:38.650Z",
         "latest_result_date": "2026-12-19T17:30:00.000Z"
       },
       "confidence": "moderate",
+      "limitations": [
+        "Probabilités exploratoires, non garanties et non encore validées par backtest walk-forward.",
+        "Aucun marché de tirs, corners, cartons ou touches n'est estimé sans données historiques vérifiées."
+      ]
+    },
+    {
+      "match_id": "football-data-org:560708",
+      "sport": "football",
+      "competition": "Premier League",
+      "kickoff": "2026-12-26T15:00:00.000Z",
+      "home": "Fulham FC",
+      "away": "Brighton & Hove Albion FC",
+      "generated_at": "2026-12-26T06:23:51.472Z",
+      "agent": "independent-match-simulator-v1",
+      "independence": {
+        "bookmaker_data_used": false,
+        "other_agent_predictions_used": false,
+        "inputs": [
+          "recent_verified_team_results",
+          "home_away_split",
+          "recency_weighting"
+        ],
+        "contextual_evidence_not_used_for_probabilities": [
+          "verified_head_to_head"
+        ]
+      },
+      "contextual_evidence": {
+        "head_to_head": {
+          "sample_size": 0,
+          "home_team_record": null,
+          "matches": [],
+          "status": "not_found",
+          "influence_on_probabilities": false
+        }
+      },
+      "model": "recency_weighted_independent_poisson_goals_v1",
+      "expected_goals": {
+        "home": 0.58,
+        "away": 1.09
+      },
+      "markets": {
+        "result_1x2": [
+          {
+            "selection": "2",
+            "probability": 0.47585333316621425,
+            "probability_percent": 47.6
+          },
+          {
+            "selection": "X",
+            "probability": 0.3278941192264401,
+            "probability_percent": 32.8
+          },
+          {
+            "selection": "1",
+            "probability": 0.19625254760734556,
+            "probability_percent": 19.6
+          }
+        ],
+        "double_chance": [
+          {
+            "selection": "1X",
+            "probability_percent": 52.4
+          },
+          {
+            "selection": "X2",
+            "probability_percent": 80.4
+          },
+          {
+            "selection": "12",
+            "probability_percent": 67.2
+          }
+        ],
+        "total_goals_over": [
+          {
+            "line": 1.5,
+            "over_percent": 49.7,
+            "under_percent": 50.3
+          },
+          {
+            "line": 2.5,
+            "over_percent": 23.5,
+            "under_percent": 76.5
+          },
+          {
+            "line": 3.5,
+            "over_percent": 8.9,
+            "under_percent": 91.1
+          },
+          {
+            "line": 4.5,
+            "over_percent": 2.8,
+            "under_percent": 97.2
+          }
+        ],
+        "both_teams_to_score": {
+          "yes_percent": 29.3,
+          "no_percent": 70.7
+        },
+        "most_likely_scores": [
+          {
+            "score": "0-1",
+            "probability_percent": 20.5
+          },
+          {
+            "score": "0-0",
+            "probability_percent": 18.8
+          },
+          {
+            "score": "1-1",
+            "probability_percent": 11.9
+          },
+          {
+            "score": "0-2",
+            "probability_percent": 11.1
+          },
+          {
+            "score": "1-0",
+            "probability_percent": 11
+          }
+        ]
+      },
+      "evidence": {
+        "home_recent_matches": 10,
+        "away_recent_matches": 10,
+        "minimum_sample": 10,
+        "source_urls": [
+          "https://api.openligadb.de/getmatchdata/pl/2026",
+          "https://site.api.espn.com/apis/site/v2/sports/soccer/eng.1/teams/370/schedule"
+        ],
+        "source_count": 2,
+        "source_domain_count": 2,
+        "home_confirmed_archive_sample": 5,
+        "away_confirmed_archive_sample": 10,
+        "archive_research_generated_at": "2026-12-26T06:23:38.650Z",
+        "latest_result_date": "2026-12-20T14:00:00.000Z"
+      },
+      "confidence": "moderate",
+      "limitations": [
+        "Probabilités exploratoires, non garanties et non encore validées par backtest walk-forward.",
+        "Aucun marché de tirs, corners, cartons ou touches n'est estimé sans données historiques vérifiées."
+      ]
+    },
+    {
+      "match_id": "football-data-org:560705",
+      "sport": "football",
+      "competition": "Premier League",
+      "kickoff": "2026-12-26T15:00:00.000Z",
+      "home": "Everton FC",
+      "away": "Sunderland AFC",
+      "generated_at": "2026-12-26T06:23:51.472Z",
+      "agent": "independent-match-simulator-v1",
+      "independence": {
+        "bookmaker_data_used": false,
+        "other_agent_predictions_used": false,
+        "inputs": [
+          "recent_verified_team_results",
+          "home_away_split",
+          "recency_weighting"
+        ],
+        "contextual_evidence_not_used_for_probabilities": [
+          "verified_head_to_head"
+        ]
+      },
+      "contextual_evidence": {
+        "head_to_head": {
+          "sample_size": 0,
+          "home_team_record": null,
+          "matches": [],
+          "status": "not_found",
+          "influence_on_probabilities": false
+        }
+      },
+      "model": "recency_weighted_independent_poisson_goals_v1",
+      "expected_goals": {
+        "home": 1.64,
+        "away": 1.22
+      },
+      "markets": {
+        "result_1x2": [
+          {
+            "selection": "1",
+            "probability": 0.4717411914527872,
+            "probability_percent": 47.2
+          },
+          {
+            "selection": "2",
+            "probability": 0.2848891224245675,
+            "probability_percent": 28.5
+          },
+          {
+            "selection": "X",
+            "probability": 0.2433696861226455,
+            "probability_percent": 24.3
+          }
+        ],
+        "double_chance": [
+          {
+            "selection": "1X",
+            "probability_percent": 71.5
+          },
+          {
+            "selection": "X2",
+            "probability_percent": 52.8
+          },
+          {
+            "selection": "12",
+            "probability_percent": 75.7
+          }
+        ],
+        "total_goals_over": [
+          {
+            "line": 1.5,
+            "over_percent": 78,
+            "under_percent": 22
+          },
+          {
+            "line": 2.5,
+            "over_percent": 54.6,
+            "under_percent": 45.4
+          },
+          {
+            "line": 3.5,
+            "over_percent": 32.3,
+            "under_percent": 67.7
+          },
+          {
+            "line": 4.5,
+            "over_percent": 16.3,
+            "under_percent": 83.7
+          }
+        ],
+        "both_teams_to_score": {
+          "yes_percent": 56.9,
+          "no_percent": 43.1
+        },
+        "most_likely_scores": [
+          {
+            "score": "1-1",
+            "probability_percent": 11.4
+          },
+          {
+            "score": "2-1",
+            "probability_percent": 9.4
+          },
+          {
+            "score": "1-0",
+            "probability_percent": 9.3
+          },
+          {
+            "score": "2-0",
+            "probability_percent": 7.7
+          },
+          {
+            "score": "1-2",
+            "probability_percent": 7
+          }
+        ]
+      },
+      "evidence": {
+        "home_recent_matches": 10,
+        "away_recent_matches": 6,
+        "minimum_sample": 6,
+        "source_urls": [
+          "https://api.openligadb.de/getmatchdata/pl/2026",
+          "https://site.api.espn.com/apis/site/v2/sports/soccer/eng.1/teams/368/schedule",
+          "https://api.openligadb.de/getmatchdata/uel2026/2026"
+        ],
+        "source_count": 3,
+        "source_domain_count": 2,
+        "home_confirmed_archive_sample": 5,
+        "away_confirmed_archive_sample": 6,
+        "archive_research_generated_at": "2026-12-26T06:23:38.650Z",
+        "latest_result_date": "2026-12-20T14:00:00.000Z"
+      },
+      "confidence": "limited",
+      "limitations": [
+        "Probabilités exploratoires, non garanties et non encore validées par backtest walk-forward.",
+        "Aucun marché de tirs, corners, cartons ou touches n'est estimé sans données historiques vérifiées."
+      ]
+    },
+    {
+      "match_id": "football-data-org:560711",
+      "sport": "football",
+      "competition": "Premier League",
+      "kickoff": "2026-12-26T15:00:00.000Z",
+      "home": "Ipswich Town FC",
+      "away": "Brentford FC",
+      "generated_at": "2026-12-26T06:23:51.472Z",
+      "agent": "independent-match-simulator-v1",
+      "independence": {
+        "bookmaker_data_used": false,
+        "other_agent_predictions_used": false,
+        "inputs": [
+          "recent_verified_team_results",
+          "home_away_split",
+          "recency_weighting"
+        ],
+        "contextual_evidence_not_used_for_probabilities": [
+          "verified_head_to_head"
+        ]
+      },
+      "contextual_evidence": {
+        "head_to_head": {
+          "sample_size": 0,
+          "home_team_record": null,
+          "matches": [],
+          "status": "not_found",
+          "influence_on_probabilities": false
+        }
+      },
+      "model": "recency_weighted_independent_poisson_goals_v1",
+      "expected_goals": {
+        "home": 0.82,
+        "away": 1.98
+      },
+      "markets": {
+        "result_1x2": [
+          {
+            "selection": "2",
+            "probability": 0.6456708462139757,
+            "probability_percent": 64.6
+          },
+          {
+            "selection": "X",
+            "probability": 0.2077744775833101,
+            "probability_percent": 20.8
+          },
+          {
+            "selection": "1",
+            "probability": 0.14655467620271445,
+            "probability_percent": 14.7
+          }
+        ],
+        "double_chance": [
+          {
+            "selection": "1X",
+            "probability_percent": 35.4
+          },
+          {
+            "selection": "X2",
+            "probability_percent": 85.3
+          },
+          {
+            "selection": "12",
+            "probability_percent": 79.2
+          }
+        ],
+        "total_goals_over": [
+          {
+            "line": 1.5,
+            "over_percent": 76.8,
+            "under_percent": 23.2
+          },
+          {
+            "line": 2.5,
+            "over_percent": 52.9,
+            "under_percent": 47.1
+          },
+          {
+            "line": 3.5,
+            "over_percent": 30.7,
+            "under_percent": 69.3
+          },
+          {
+            "line": 4.5,
+            "over_percent": 15.1,
+            "under_percent": 84.9
+          }
+        ],
+        "both_teams_to_score": {
+          "yes_percent": 48.1,
+          "no_percent": 51.9
+        },
+        "most_likely_scores": [
+          {
+            "score": "0-1",
+            "probability_percent": 12.1
+          },
+          {
+            "score": "0-2",
+            "probability_percent": 12
+          },
+          {
+            "score": "1-1",
+            "probability_percent": 9.9
+          },
+          {
+            "score": "1-2",
+            "probability_percent": 9.8
+          },
+          {
+            "score": "0-3",
+            "probability_percent": 7.9
+          }
+        ]
+      },
+      "evidence": {
+        "home_recent_matches": 10,
+        "away_recent_matches": 10,
+        "minimum_sample": 10,
+        "source_urls": [
+          "https://api.openligadb.de/getmatchdata/pl/2026"
+        ],
+        "source_count": 1,
+        "source_domain_count": 1,
+        "home_confirmed_archive_sample": 10,
+        "away_confirmed_archive_sample": 10,
+        "archive_research_generated_at": "2026-12-26T06:23:38.650Z",
+        "latest_result_date": "2026-12-20T14:00:00.000Z"
+      },
+      "confidence": "limited",
       "limitations": [
         "Probabilités exploratoires, non garanties et non encore validées par backtest walk-forward.",
         "Aucun marché de tirs, corners, cartons ou touches n'est estimé sans données historiques vérifiées."
@@ -3913,7 +4461,7 @@
       "kickoff": "2026-12-26T17:15:00.000Z",
       "home": "OH Leuven",
       "away": "KVC Westerlo",
-      "generated_at": "2026-12-26T04:41:05.358Z",
+      "generated_at": "2026-12-26T06:23:51.472Z",
       "agent": "independent-match-simulator-v1",
       "independence": {
         "bookmaker_data_used": false,
@@ -4038,7 +4586,148 @@
         "source_domain_count": 1,
         "home_confirmed_archive_sample": 0,
         "away_confirmed_archive_sample": 0,
-        "archive_research_generated_at": "2026-12-26T04:40:50.707Z",
+        "archive_research_generated_at": "2026-12-26T06:23:38.650Z",
+        "latest_result_date": "2026-12-20T18:15:00.000Z"
+      },
+      "confidence": "limited",
+      "limitations": [
+        "Probabilités exploratoires, non garanties et non encore validées par backtest walk-forward.",
+        "Aucun marché de tirs, corners, cartons ou touches n'est estimé sans données historiques vérifiées."
+      ]
+    },
+    {
+      "match_id": "sportapi-football:19415965",
+      "sport": "football",
+      "competition": "Belgian Pro League",
+      "kickoff": "2026-12-26T17:15:00.000Z",
+      "home": "OH Leuven",
+      "away": "Westerlo",
+      "generated_at": "2026-12-26T06:23:51.472Z",
+      "agent": "independent-match-simulator-v1",
+      "independence": {
+        "bookmaker_data_used": false,
+        "other_agent_predictions_used": false,
+        "inputs": [
+          "recent_verified_team_results",
+          "home_away_split",
+          "recency_weighting"
+        ],
+        "contextual_evidence_not_used_for_probabilities": [
+          "verified_head_to_head"
+        ]
+      },
+      "contextual_evidence": {
+        "head_to_head": {
+          "sample_size": 0,
+          "home_team_record": {
+            "wins": 0,
+            "draws": 0,
+            "losses": 0
+          },
+          "matches": [],
+          "status": "not_found",
+          "influence_on_probabilities": false
+        }
+      },
+      "model": "recency_weighted_independent_poisson_goals_v1",
+      "expected_goals": {
+        "home": 1.77,
+        "away": 0.8
+      },
+      "markets": {
+        "result_1x2": [
+          {
+            "selection": "1",
+            "probability": 0.6041039457090519,
+            "probability_percent": 60.4
+          },
+          {
+            "selection": "X",
+            "probability": 0.23028316788202788,
+            "probability_percent": 23
+          },
+          {
+            "selection": "2",
+            "probability": 0.16561288640892022,
+            "probability_percent": 16.6
+          }
+        ],
+        "double_chance": [
+          {
+            "selection": "1X",
+            "probability_percent": 83.4
+          },
+          {
+            "selection": "X2",
+            "probability_percent": 39.6
+          },
+          {
+            "selection": "12",
+            "probability_percent": 77
+          }
+        ],
+        "total_goals_over": [
+          {
+            "line": 1.5,
+            "over_percent": 72.6,
+            "under_percent": 27.4
+          },
+          {
+            "line": 2.5,
+            "over_percent": 47.2,
+            "under_percent": 52.8
+          },
+          {
+            "line": 3.5,
+            "over_percent": 25.6,
+            "under_percent": 74.4
+          },
+          {
+            "line": 4.5,
+            "over_percent": 11.7,
+            "under_percent": 88.3
+          }
+        ],
+        "both_teams_to_score": {
+          "yes_percent": 45.6,
+          "no_percent": 54.4
+        },
+        "most_likely_scores": [
+          {
+            "score": "1-0",
+            "probability_percent": 13.6
+          },
+          {
+            "score": "2-0",
+            "probability_percent": 12
+          },
+          {
+            "score": "1-1",
+            "probability_percent": 10.9
+          },
+          {
+            "score": "2-1",
+            "probability_percent": 9.6
+          },
+          {
+            "score": "0-0",
+            "probability_percent": 7.7
+          }
+        ]
+      },
+      "evidence": {
+        "home_recent_matches": 10,
+        "away_recent_matches": 10,
+        "minimum_sample": 10,
+        "source_urls": [
+          "https://site.api.espn.com/apis/site/v2/sports/soccer/bel.1/teams/5579/schedule",
+          "https://site.api.espn.com/apis/site/v2/sports/soccer/bel.1/teams/606/schedule"
+        ],
+        "source_count": 2,
+        "source_domain_count": 1,
+        "home_confirmed_archive_sample": 0,
+        "away_confirmed_archive_sample": 0,
+        "archive_research_generated_at": "2026-12-26T06:23:38.650Z",
         "latest_result_date": "2026-12-20T18:15:00.000Z"
       },
       "confidence": "limited",
@@ -4054,7 +4743,7 @@
       "kickoff": "2026-12-26T17:30:00.000Z",
       "home": "Hull City",
       "away": "Liverpool",
-      "generated_at": "2026-12-26T04:41:05.358Z",
+      "generated_at": "2026-12-26T06:23:51.472Z",
       "agent": "independent-match-simulator-v1",
       "independence": {
         "bookmaker_data_used": false,
@@ -4182,7 +4871,7 @@
         "source_domain_count": 2,
         "home_confirmed_archive_sample": 5,
         "away_confirmed_archive_sample": 3,
-        "archive_research_generated_at": "2026-12-26T04:40:50.707Z",
+        "archive_research_generated_at": "2026-12-26T06:23:38.650Z",
         "latest_result_date": "2026-12-19T17:30:00.000Z"
       },
       "confidence": "moderate",
@@ -4198,7 +4887,7 @@
       "kickoff": "2026-12-26T17:30:00.000Z",
       "home": "Hull City",
       "away": "FC Liverpool",
-      "generated_at": "2026-12-26T04:41:05.358Z",
+      "generated_at": "2026-12-26T06:23:51.472Z",
       "agent": "independent-match-simulator-v1",
       "independence": {
         "bookmaker_data_used": false,
@@ -4326,10 +5015,147 @@
         "source_domain_count": 2,
         "home_confirmed_archive_sample": 5,
         "away_confirmed_archive_sample": 4,
-        "archive_research_generated_at": "2026-12-26T04:40:50.707Z",
+        "archive_research_generated_at": "2026-12-26T06:23:38.650Z",
         "latest_result_date": "2026-12-19T17:30:00.000Z"
       },
       "confidence": "moderate",
+      "limitations": [
+        "Probabilités exploratoires, non garanties et non encore validées par backtest walk-forward.",
+        "Aucun marché de tirs, corners, cartons ou touches n'est estimé sans données historiques vérifiées."
+      ]
+    },
+    {
+      "match_id": "football-data-org:560710",
+      "sport": "football",
+      "competition": "Premier League",
+      "kickoff": "2026-12-26T17:30:00.000Z",
+      "home": "Hull City AFC",
+      "away": "Liverpool FC",
+      "generated_at": "2026-12-26T06:23:51.472Z",
+      "agent": "independent-match-simulator-v1",
+      "independence": {
+        "bookmaker_data_used": false,
+        "other_agent_predictions_used": false,
+        "inputs": [
+          "recent_verified_team_results",
+          "home_away_split",
+          "recency_weighting"
+        ],
+        "contextual_evidence_not_used_for_probabilities": [
+          "verified_head_to_head"
+        ]
+      },
+      "contextual_evidence": {
+        "head_to_head": {
+          "sample_size": 0,
+          "home_team_record": null,
+          "matches": [],
+          "status": "not_found",
+          "influence_on_probabilities": false
+        }
+      },
+      "model": "recency_weighted_independent_poisson_goals_v1",
+      "expected_goals": {
+        "home": 1.62,
+        "away": 1.18
+      },
+      "markets": {
+        "result_1x2": [
+          {
+            "selection": "1",
+            "probability": 0.4760020926168557,
+            "probability_percent": 47.6
+          },
+          {
+            "selection": "2",
+            "probability": 0.2780766012240487,
+            "probability_percent": 27.8
+          },
+          {
+            "selection": "X",
+            "probability": 0.24592130615909577,
+            "probability_percent": 24.6
+          }
+        ],
+        "double_chance": [
+          {
+            "selection": "1X",
+            "probability_percent": 72.2
+          },
+          {
+            "selection": "X2",
+            "probability_percent": 52.4
+          },
+          {
+            "selection": "12",
+            "probability_percent": 75.4
+          }
+        ],
+        "total_goals_over": [
+          {
+            "line": 1.5,
+            "over_percent": 76.9,
+            "under_percent": 23.1
+          },
+          {
+            "line": 2.5,
+            "over_percent": 53.1,
+            "under_percent": 46.9
+          },
+          {
+            "line": 3.5,
+            "over_percent": 30.8,
+            "under_percent": 69.2
+          },
+          {
+            "line": 4.5,
+            "over_percent": 15.2,
+            "under_percent": 84.8
+          }
+        ],
+        "both_teams_to_score": {
+          "yes_percent": 55.6,
+          "no_percent": 44.4
+        },
+        "most_likely_scores": [
+          {
+            "score": "1-1",
+            "probability_percent": 11.6
+          },
+          {
+            "score": "1-0",
+            "probability_percent": 9.8
+          },
+          {
+            "score": "2-1",
+            "probability_percent": 9.4
+          },
+          {
+            "score": "2-0",
+            "probability_percent": 8
+          },
+          {
+            "score": "0-1",
+            "probability_percent": 7.2
+          }
+        ]
+      },
+      "evidence": {
+        "home_recent_matches": 10,
+        "away_recent_matches": 10,
+        "minimum_sample": 10,
+        "source_urls": [
+          "https://api.openligadb.de/getmatchdata/pl/2026",
+          "https://api.openligadb.de/getmatchdata/ucl/2026"
+        ],
+        "source_count": 2,
+        "source_domain_count": 1,
+        "home_confirmed_archive_sample": 10,
+        "away_confirmed_archive_sample": 10,
+        "archive_research_generated_at": "2026-12-26T06:23:38.650Z",
+        "latest_result_date": "2026-12-19T17:30:00.000Z"
+      },
+      "confidence": "limited",
       "limitations": [
         "Probabilités exploratoires, non garanties et non encore validées par backtest walk-forward.",
         "Aucun marché de tirs, corners, cartons ou touches n'est estimé sans données historiques vérifiées."
@@ -4342,7 +5168,7 @@
       "kickoff": "2026-12-26T17:45:00.000Z",
       "home": "Kilmarnock",
       "away": "Rangers",
-      "generated_at": "2026-12-26T04:41:05.358Z",
+      "generated_at": "2026-12-26T06:23:51.472Z",
       "agent": "independent-match-simulator-v1",
       "independence": {
         "bookmaker_data_used": false,
@@ -4469,7 +5295,7 @@
         "source_domain_count": 1,
         "home_confirmed_archive_sample": 0,
         "away_confirmed_archive_sample": 0,
-        "archive_research_generated_at": "2026-12-26T04:40:50.707Z",
+        "archive_research_generated_at": "2026-12-26T06:23:38.650Z",
         "latest_result_date": "2026-12-20T14:30:00.000Z"
       },
       "confidence": "limited",
@@ -4485,7 +5311,7 @@
       "kickoff": "2026-12-26T19:45:00.000Z",
       "home": "RAAL La Louvière",
       "away": "Waasland-Beveren",
-      "generated_at": "2026-12-26T04:41:05.358Z",
+      "generated_at": "2026-12-26T06:23:51.472Z",
       "agent": "independent-match-simulator-v1",
       "independence": {
         "bookmaker_data_used": false,
@@ -4610,7 +5436,7 @@
         "source_domain_count": 1,
         "home_confirmed_archive_sample": 0,
         "away_confirmed_archive_sample": 0,
-        "archive_research_generated_at": "2026-12-26T04:40:50.707Z",
+        "archive_research_generated_at": "2026-12-26T06:23:38.650Z",
         "latest_result_date": "2026-12-19T19:45:00.000Z"
       },
       "confidence": "limited",
@@ -4626,7 +5452,7 @@
       "kickoff": "2026-12-26T19:45:00.000Z",
       "home": "Standard Liege",
       "away": "Union St.-Gilloise",
-      "generated_at": "2026-12-26T04:41:05.358Z",
+      "generated_at": "2026-12-26T06:23:51.472Z",
       "agent": "independent-match-simulator-v1",
       "independence": {
         "bookmaker_data_used": false,
@@ -4753,10 +5579,152 @@
         "source_domain_count": 1,
         "home_confirmed_archive_sample": 0,
         "away_confirmed_archive_sample": 0,
-        "archive_research_generated_at": "2026-12-26T04:40:50.707Z",
+        "archive_research_generated_at": "2026-12-26T06:23:38.650Z",
         "latest_result_date": "2026-12-20T17:30:00.000Z"
       },
       "confidence": "limited",
+      "limitations": [
+        "Probabilités exploratoires, non garanties et non encore validées par backtest walk-forward.",
+        "Aucun marché de tirs, corners, cartons ou touches n'est estimé sans données historiques vérifiées."
+      ]
+    },
+    {
+      "match_id": "sportapi-football:19415967",
+      "sport": "football",
+      "competition": "Belgian Pro League",
+      "kickoff": "2026-12-26T19:45:00.000Z",
+      "home": "Standard Liège",
+      "away": "Union Saint-Gilloise",
+      "generated_at": "2026-12-26T06:23:51.472Z",
+      "agent": "independent-match-simulator-v1",
+      "independence": {
+        "bookmaker_data_used": false,
+        "other_agent_predictions_used": false,
+        "inputs": [
+          "recent_verified_team_results",
+          "home_away_split",
+          "recency_weighting"
+        ],
+        "contextual_evidence_not_used_for_probabilities": [
+          "verified_head_to_head"
+        ]
+      },
+      "contextual_evidence": {
+        "head_to_head": {
+          "sample_size": 0,
+          "home_team_record": {
+            "wins": 0,
+            "draws": 0,
+            "losses": 0
+          },
+          "matches": [],
+          "status": "not_found",
+          "influence_on_probabilities": false
+        }
+      },
+      "model": "recency_weighted_independent_poisson_goals_v1",
+      "expected_goals": {
+        "home": 1.72,
+        "away": 1.54
+      },
+      "markets": {
+        "result_1x2": [
+          {
+            "selection": "1",
+            "probability": 0.4213716014983222,
+            "probability_percent": 42.1
+          },
+          {
+            "selection": "2",
+            "probability": 0.3476524773261947,
+            "probability_percent": 34.8
+          },
+          {
+            "selection": "X",
+            "probability": 0.23097592117548268,
+            "probability_percent": 23.1
+          }
+        ],
+        "double_chance": [
+          {
+            "selection": "1X",
+            "probability_percent": 65.2
+          },
+          {
+            "selection": "X2",
+            "probability_percent": 57.9
+          },
+          {
+            "selection": "12",
+            "probability_percent": 76.9
+          }
+        ],
+        "total_goals_over": [
+          {
+            "line": 1.5,
+            "over_percent": 83.6,
+            "under_percent": 16.4
+          },
+          {
+            "line": 2.5,
+            "over_percent": 63.2,
+            "under_percent": 36.8
+          },
+          {
+            "line": 3.5,
+            "over_percent": 41.1,
+            "under_percent": 58.9
+          },
+          {
+            "line": 4.5,
+            "over_percent": 23,
+            "under_percent": 77
+          }
+        ],
+        "both_teams_to_score": {
+          "yes_percent": 64.5,
+          "no_percent": 35.5
+        },
+        "most_likely_scores": [
+          {
+            "score": "1-1",
+            "probability_percent": 10.2
+          },
+          {
+            "score": "2-1",
+            "probability_percent": 8.7
+          },
+          {
+            "score": "1-2",
+            "probability_percent": 7.8
+          },
+          {
+            "score": "2-2",
+            "probability_percent": 6.7
+          },
+          {
+            "score": "1-0",
+            "probability_percent": 6.6
+          }
+        ]
+      },
+      "evidence": {
+        "home_recent_matches": 10,
+        "away_recent_matches": 10,
+        "minimum_sample": 10,
+        "source_urls": [
+          "https://site.api.espn.com/apis/site/v2/sports/soccer/bel.1/teams/559/schedule",
+          "https://site.api.espn.com/apis/site/v2/sports/soccer/all/teams/559/schedule",
+          "https://api.openligadb.de/getmatchdata/uel2026/2026"
+        ],
+        "source_count": 3,
+        "source_domain_count": 2,
+        "home_confirmed_archive_sample": 0,
+        "away_confirmed_archive_sample": 10,
+        "archive_research_generated_at": "2026-12-26T06:23:38.650Z",
+        "latest_result_date": "2026-12-20T12:30:00.000Z"
+      },
+      "confidence": "moderate",
       "limitations": [
         "Probabilités exploratoires, non garanties et non encore validées par backtest walk-forward.",
         "Aucun marché de tirs, corners, cartons ou touches n'est estimé sans données historiques vérifiées."
@@ -4769,7 +5737,7 @@
       "kickoff": "2026-12-26T20:00:00.000Z",
       "home": "Newcastle United",
       "away": "Manchester City",
-      "generated_at": "2026-12-26T04:41:05.358Z",
+      "generated_at": "2026-12-26T06:23:51.472Z",
       "agent": "independent-match-simulator-v1",
       "independence": {
         "bookmaker_data_used": false,
@@ -4898,7 +5866,7 @@
         "source_domain_count": 2,
         "home_confirmed_archive_sample": 4,
         "away_confirmed_archive_sample": 5,
-        "archive_research_generated_at": "2026-12-26T04:40:50.707Z",
+        "archive_research_generated_at": "2026-12-26T06:23:38.650Z",
         "latest_result_date": "2026-12-19T15:00:00.000Z"
       },
       "confidence": "moderate",
@@ -4914,7 +5882,7 @@
       "kickoff": "2026-12-26T20:00:00.000Z",
       "home": "Newcastle United FC",
       "away": "Manchester City",
-      "generated_at": "2026-12-26T04:41:05.358Z",
+      "generated_at": "2026-12-26T06:23:51.472Z",
       "agent": "independent-match-simulator-v1",
       "independence": {
         "bookmaker_data_used": false,
@@ -5042,7 +6010,145 @@
         "source_domain_count": 2,
         "home_confirmed_archive_sample": 5,
         "away_confirmed_archive_sample": 5,
-        "archive_research_generated_at": "2026-12-26T04:40:50.707Z",
+        "archive_research_generated_at": "2026-12-26T06:23:38.650Z",
+        "latest_result_date": "2026-12-19T15:00:00.000Z"
+      },
+      "confidence": "moderate",
+      "limitations": [
+        "Probabilités exploratoires, non garanties et non encore validées par backtest walk-forward.",
+        "Aucun marché de tirs, corners, cartons ou touches n'est estimé sans données historiques vérifiées."
+      ]
+    },
+    {
+      "match_id": "football-data-org:560707",
+      "sport": "football",
+      "competition": "Premier League",
+      "kickoff": "2026-12-26T20:00:00.000Z",
+      "home": "Newcastle United FC",
+      "away": "Manchester City FC",
+      "generated_at": "2026-12-26T06:23:51.472Z",
+      "agent": "independent-match-simulator-v1",
+      "independence": {
+        "bookmaker_data_used": false,
+        "other_agent_predictions_used": false,
+        "inputs": [
+          "recent_verified_team_results",
+          "home_away_split",
+          "recency_weighting"
+        ],
+        "contextual_evidence_not_used_for_probabilities": [
+          "verified_head_to_head"
+        ]
+      },
+      "contextual_evidence": {
+        "head_to_head": {
+          "sample_size": 0,
+          "home_team_record": null,
+          "matches": [],
+          "status": "not_found",
+          "influence_on_probabilities": false
+        }
+      },
+      "model": "recency_weighted_independent_poisson_goals_v1",
+      "expected_goals": {
+        "home": 1.44,
+        "away": 1.25
+      },
+      "markets": {
+        "result_1x2": [
+          {
+            "selection": "1",
+            "probability": 0.4156701002048702,
+            "probability_percent": 41.6
+          },
+          {
+            "selection": "2",
+            "probability": 0.32718124136246923,
+            "probability_percent": 32.7
+          },
+          {
+            "selection": "X",
+            "probability": 0.25714865843266016,
+            "probability_percent": 25.7
+          }
+        ],
+        "double_chance": [
+          {
+            "selection": "1X",
+            "probability_percent": 67.3
+          },
+          {
+            "selection": "X2",
+            "probability_percent": 58.4
+          },
+          {
+            "selection": "12",
+            "probability_percent": 74.3
+          }
+        ],
+        "total_goals_over": [
+          {
+            "line": 1.5,
+            "over_percent": 75,
+            "under_percent": 25
+          },
+          {
+            "line": 2.5,
+            "over_percent": 50.5,
+            "under_percent": 49.5
+          },
+          {
+            "line": 3.5,
+            "over_percent": 28.5,
+            "under_percent": 71.5
+          },
+          {
+            "line": 4.5,
+            "over_percent": 13.6,
+            "under_percent": 86.4
+          }
+        ],
+        "both_teams_to_score": {
+          "yes_percent": 54.5,
+          "no_percent": 45.5
+        },
+        "most_likely_scores": [
+          {
+            "score": "1-1",
+            "probability_percent": 12.2
+          },
+          {
+            "score": "1-0",
+            "probability_percent": 9.8
+          },
+          {
+            "score": "2-1",
+            "probability_percent": 8.8
+          },
+          {
+            "score": "0-1",
+            "probability_percent": 8.5
+          },
+          {
+            "score": "1-2",
+            "probability_percent": 7.6
+          }
+        ]
+      },
+      "evidence": {
+        "home_recent_matches": 10,
+        "away_recent_matches": 10,
+        "minimum_sample": 10,
+        "source_urls": [
+          "https://api.openligadb.de/getmatchdata/pl/2026",
+          "https://site.api.espn.com/apis/site/v2/sports/soccer/eng.1/teams/361/schedule",
+          "https://api.openligadb.de/getmatchdata/ucl/2026"
+        ],
+        "source_count": 3,
+        "source_domain_count": 2,
+        "home_confirmed_archive_sample": 5,
+        "away_confirmed_archive_sample": 10,
+        "archive_research_generated_at": "2026-12-26T06:23:38.650Z",
         "latest_result_date": "2026-12-19T15:00:00.000Z"
       },
       "confidence": "moderate",
@@ -5058,7 +6164,7 @@
       "kickoff": "2026-12-27T12:00:00.000Z",
       "home": "Heart of Midlothian",
       "away": "Hibernian",
-      "generated_at": "2026-12-26T04:41:05.358Z",
+      "generated_at": "2026-12-26T06:23:51.472Z",
       "agent": "independent-match-simulator-v1",
       "independence": {
         "bookmaker_data_used": false,
@@ -5186,10 +6292,152 @@
         "source_domain_count": 2,
         "home_confirmed_archive_sample": 3,
         "away_confirmed_archive_sample": 0,
-        "archive_research_generated_at": "2026-12-26T04:40:50.707Z",
+        "archive_research_generated_at": "2026-12-26T06:23:38.650Z",
         "latest_result_date": "2026-12-20T14:30:00.000Z"
       },
       "confidence": "moderate",
+      "limitations": [
+        "Probabilités exploratoires, non garanties et non encore validées par backtest walk-forward.",
+        "Aucun marché de tirs, corners, cartons ou touches n'est estimé sans données historiques vérifiées."
+      ]
+    },
+    {
+      "match_id": "sportapi-football:19444067",
+      "sport": "football",
+      "competition": "Scottish Premiership",
+      "kickoff": "2026-12-27T12:00:00.000Z",
+      "home": "Hearts",
+      "away": "Hibernian",
+      "generated_at": "2026-12-26T06:23:51.472Z",
+      "agent": "independent-match-simulator-v1",
+      "independence": {
+        "bookmaker_data_used": false,
+        "other_agent_predictions_used": false,
+        "inputs": [
+          "recent_verified_team_results",
+          "home_away_split",
+          "recency_weighting"
+        ],
+        "contextual_evidence_not_used_for_probabilities": [
+          "verified_head_to_head"
+        ]
+      },
+      "contextual_evidence": {
+        "head_to_head": {
+          "sample_size": 0,
+          "home_team_record": {
+            "wins": 0,
+            "draws": 0,
+            "losses": 0
+          },
+          "matches": [],
+          "status": "not_found",
+          "influence_on_probabilities": false
+        }
+      },
+      "model": "recency_weighted_independent_poisson_goals_v1",
+      "expected_goals": {
+        "home": 2.63,
+        "away": 0.84
+      },
+      "markets": {
+        "result_1x2": [
+          {
+            "selection": "1",
+            "probability": 0.7553095366212329,
+            "probability_percent": 75.5
+          },
+          {
+            "selection": "X",
+            "probability": 0.14853303203451934,
+            "probability_percent": 14.9
+          },
+          {
+            "selection": "2",
+            "probability": 0.09615743134424772,
+            "probability_percent": 9.6
+          }
+        ],
+        "double_chance": [
+          {
+            "selection": "1X",
+            "probability_percent": 90.4
+          },
+          {
+            "selection": "X2",
+            "probability_percent": 24.5
+          },
+          {
+            "selection": "12",
+            "probability_percent": 85.1
+          }
+        ],
+        "total_goals_over": [
+          {
+            "line": 1.5,
+            "over_percent": 86.2,
+            "under_percent": 13.8
+          },
+          {
+            "line": 2.5,
+            "over_percent": 67.5,
+            "under_percent": 32.5
+          },
+          {
+            "line": 3.5,
+            "over_percent": 45.8,
+            "under_percent": 54.2
+          },
+          {
+            "line": 4.5,
+            "over_percent": 27,
+            "under_percent": 73
+          }
+        ],
+        "both_teams_to_score": {
+          "yes_percent": 52.9,
+          "no_percent": 47.1
+        },
+        "most_likely_scores": [
+          {
+            "score": "2-0",
+            "probability_percent": 10.7
+          },
+          {
+            "score": "3-0",
+            "probability_percent": 9.4
+          },
+          {
+            "score": "2-1",
+            "probability_percent": 9
+          },
+          {
+            "score": "1-0",
+            "probability_percent": 8.1
+          },
+          {
+            "score": "3-1",
+            "probability_percent": 7.9
+          }
+        ]
+      },
+      "evidence": {
+        "home_recent_matches": 10,
+        "away_recent_matches": 10,
+        "minimum_sample": 10,
+        "source_urls": [
+          "https://site.api.espn.com/apis/site/v2/sports/soccer/sco.1/teams/262/schedule",
+          "https://site.api.espn.com/apis/site/v2/sports/soccer/sco.1/teams/258/schedule",
+          "https://site.api.espn.com/apis/site/v2/sports/soccer/all/teams/258/schedule"
+        ],
+        "source_count": 3,
+        "source_domain_count": 1,
+        "home_confirmed_archive_sample": 0,
+        "away_confirmed_archive_sample": 0,
+        "archive_research_generated_at": "2026-12-26T06:23:38.650Z",
+        "latest_result_date": "2026-12-20T14:30:00.000Z"
+      },
+      "confidence": "limited",
       "limitations": [
         "Probabilités exploratoires, non garanties et non encore validées par backtest walk-forward.",
         "Aucun marché de tirs, corners, cartons ou touches n'est estimé sans données historiques vérifiées."
@@ -5202,7 +6450,7 @@
       "kickoff": "2026-12-27T12:30:00.000Z",
       "home": "Anderlecht",
       "away": "Sint-Truidense",
-      "generated_at": "2026-12-26T04:41:05.358Z",
+      "generated_at": "2026-12-26T06:23:51.472Z",
       "agent": "independent-match-simulator-v1",
       "independence": {
         "bookmaker_data_used": false,
@@ -5329,7 +6577,7 @@
         "source_domain_count": 1,
         "home_confirmed_archive_sample": 0,
         "away_confirmed_archive_sample": 0,
-        "archive_research_generated_at": "2026-12-26T04:40:50.707Z",
+        "archive_research_generated_at": "2026-12-26T06:23:38.650Z",
         "latest_result_date": "2026-12-20T15:00:00.000Z"
       },
       "confidence": "limited",
@@ -5345,7 +6593,7 @@
       "kickoff": "2026-12-27T14:00:00.000Z",
       "home": "Coventry City",
       "away": "Chelsea",
-      "generated_at": "2026-12-26T04:41:05.358Z",
+      "generated_at": "2026-12-26T06:23:51.472Z",
       "agent": "independent-match-simulator-v1",
       "independence": {
         "bookmaker_data_used": false,
@@ -5472,8 +6720,8 @@
         "source_count": 5,
         "source_domain_count": 2,
         "home_confirmed_archive_sample": 5,
-        "away_confirmed_archive_sample": 3,
-        "archive_research_generated_at": "2026-12-26T04:40:50.707Z",
+        "away_confirmed_archive_sample": 4,
+        "archive_research_generated_at": "2026-12-26T06:23:38.650Z",
         "latest_result_date": "2026-12-21T20:00:00.000Z"
       },
       "confidence": "moderate",
@@ -5489,7 +6737,7 @@
       "kickoff": "2026-12-27T14:00:00.000Z",
       "home": "Coventry City",
       "away": "Chelsea FC",
-      "generated_at": "2026-12-26T04:41:05.358Z",
+      "generated_at": "2026-12-26T06:23:51.472Z",
       "agent": "independent-match-simulator-v1",
       "independence": {
         "bookmaker_data_used": false,
@@ -5616,8 +6864,146 @@
         "source_count": 5,
         "source_domain_count": 2,
         "home_confirmed_archive_sample": 5,
-        "away_confirmed_archive_sample": 2,
-        "archive_research_generated_at": "2026-12-26T04:40:50.707Z",
+        "away_confirmed_archive_sample": 3,
+        "archive_research_generated_at": "2026-12-26T06:23:38.650Z",
+        "latest_result_date": "2026-12-21T20:00:00.000Z"
+      },
+      "confidence": "moderate",
+      "limitations": [
+        "Probabilités exploratoires, non garanties et non encore validées par backtest walk-forward.",
+        "Aucun marché de tirs, corners, cartons ou touches n'est estimé sans données historiques vérifiées."
+      ]
+    },
+    {
+      "match_id": "football-data-org:560706",
+      "sport": "football",
+      "competition": "Premier League",
+      "kickoff": "2026-12-27T14:00:00.000Z",
+      "home": "Coventry City FC",
+      "away": "Chelsea FC",
+      "generated_at": "2026-12-26T06:23:51.472Z",
+      "agent": "independent-match-simulator-v1",
+      "independence": {
+        "bookmaker_data_used": false,
+        "other_agent_predictions_used": false,
+        "inputs": [
+          "recent_verified_team_results",
+          "home_away_split",
+          "recency_weighting"
+        ],
+        "contextual_evidence_not_used_for_probabilities": [
+          "verified_head_to_head"
+        ]
+      },
+      "contextual_evidence": {
+        "head_to_head": {
+          "sample_size": 0,
+          "home_team_record": null,
+          "matches": [],
+          "status": "not_found",
+          "influence_on_probabilities": false
+        }
+      },
+      "model": "recency_weighted_independent_poisson_goals_v1",
+      "expected_goals": {
+        "home": 1.71,
+        "away": 1.87
+      },
+      "markets": {
+        "result_1x2": [
+          {
+            "selection": "2",
+            "probability": 0.42350233774574775,
+            "probability_percent": 42.4
+          },
+          {
+            "selection": "1",
+            "probability": 0.35713879687383265,
+            "probability_percent": 35.7
+          },
+          {
+            "selection": "X",
+            "probability": 0.2193588653804192,
+            "probability_percent": 21.9
+          }
+        ],
+        "double_chance": [
+          {
+            "selection": "1X",
+            "probability_percent": 57.6
+          },
+          {
+            "selection": "X2",
+            "probability_percent": 64.3
+          },
+          {
+            "selection": "12",
+            "probability_percent": 78.1
+          }
+        ],
+        "total_goals_over": [
+          {
+            "line": 1.5,
+            "over_percent": 87.2,
+            "under_percent": 12.8
+          },
+          {
+            "line": 2.5,
+            "over_percent": 69.4,
+            "under_percent": 30.6
+          },
+          {
+            "line": 3.5,
+            "over_percent": 48,
+            "under_percent": 52
+          },
+          {
+            "line": 4.5,
+            "over_percent": 29,
+            "under_percent": 71
+          }
+        ],
+        "both_teams_to_score": {
+          "yes_percent": 69.3,
+          "no_percent": 30.7
+        },
+        "most_likely_scores": [
+          {
+            "score": "1-1",
+            "probability_percent": 8.9
+          },
+          {
+            "score": "1-2",
+            "probability_percent": 8.3
+          },
+          {
+            "score": "2-1",
+            "probability_percent": 7.6
+          },
+          {
+            "score": "2-2",
+            "probability_percent": 7.1
+          },
+          {
+            "score": "0-1",
+            "probability_percent": 5.2
+          }
+        ]
+      },
+      "evidence": {
+        "home_recent_matches": 10,
+        "away_recent_matches": 10,
+        "minimum_sample": 10,
+        "source_urls": [
+          "https://api.openligadb.de/getmatchdata/pl/2026",
+          "https://site.api.espn.com/apis/site/v2/sports/soccer/eng.1/teams/363/schedule",
+          "https://site.api.espn.com/apis/site/v2/sports/soccer/all/teams/364/schedule"
+        ],
+        "source_count": 3,
+        "source_domain_count": 2,
+        "home_confirmed_archive_sample": 10,
+        "away_confirmed_archive_sample": 3,
+        "archive_research_generated_at": "2026-12-26T06:23:38.650Z",
         "latest_result_date": "2026-12-21T20:00:00.000Z"
       },
       "confidence": "moderate",
@@ -5633,7 +7019,7 @@
       "kickoff": "2026-12-27T15:00:00.000Z",
       "home": "Racing Genk",
       "away": "Lommel SK",
-      "generated_at": "2026-12-26T04:41:05.358Z",
+      "generated_at": "2026-12-26T06:23:51.472Z",
       "agent": "independent-match-simulator-v1",
       "independence": {
         "bookmaker_data_used": false,
@@ -5759,7 +7145,7 @@
         "source_domain_count": 1,
         "home_confirmed_archive_sample": 0,
         "away_confirmed_archive_sample": 0,
-        "archive_research_generated_at": "2026-12-26T04:40:50.707Z",
+        "archive_research_generated_at": "2026-12-26T06:23:38.650Z",
         "latest_result_date": "2026-12-19T19:45:00.000Z"
       },
       "confidence": "limited",
@@ -5775,7 +7161,7 @@
       "kickoff": "2026-12-27T15:30:00.000Z",
       "home": "Santa Clara",
       "away": "Estrela",
-      "generated_at": "2026-12-26T04:41:05.358Z",
+      "generated_at": "2026-12-26T06:23:51.472Z",
       "agent": "independent-match-simulator-v1",
       "independence": {
         "bookmaker_data_used": false,
@@ -5902,7 +7288,7 @@
         "source_domain_count": 1,
         "home_confirmed_archive_sample": 0,
         "away_confirmed_archive_sample": 0,
-        "archive_research_generated_at": "2026-12-26T04:40:50.707Z",
+        "archive_research_generated_at": "2026-12-26T06:23:38.650Z",
         "latest_result_date": "2026-12-20T20:30:00.000Z"
       },
       "confidence": "limited",
@@ -5918,7 +7304,7 @@
       "kickoff": "2026-12-27T16:30:00.000Z",
       "home": "Manchester United",
       "away": "Nottingham Forest",
-      "generated_at": "2026-12-26T04:41:05.358Z",
+      "generated_at": "2026-12-26T06:23:51.472Z",
       "agent": "independent-match-simulator-v1",
       "independence": {
         "bookmaker_data_used": false,
@@ -6046,7 +7432,7 @@
         "source_domain_count": 2,
         "home_confirmed_archive_sample": 4,
         "away_confirmed_archive_sample": 5,
-        "archive_research_generated_at": "2026-12-26T04:40:50.707Z",
+        "archive_research_generated_at": "2026-12-26T06:23:38.650Z",
         "latest_result_date": "2026-12-20T16:30:00.000Z"
       },
       "confidence": "moderate",
@@ -6062,7 +7448,7 @@
       "kickoff": "2026-12-27T16:30:00.000Z",
       "home": "Manchester United FC",
       "away": "Nottingham Forest",
-      "generated_at": "2026-12-26T04:41:05.358Z",
+      "generated_at": "2026-12-26T06:23:51.472Z",
       "agent": "independent-match-simulator-v1",
       "independence": {
         "bookmaker_data_used": false,
@@ -6190,7 +7576,145 @@
         "source_domain_count": 2,
         "home_confirmed_archive_sample": 6,
         "away_confirmed_archive_sample": 5,
-        "archive_research_generated_at": "2026-12-26T04:40:50.707Z",
+        "archive_research_generated_at": "2026-12-26T06:23:38.650Z",
+        "latest_result_date": "2026-12-20T16:30:00.000Z"
+      },
+      "confidence": "moderate",
+      "limitations": [
+        "Probabilités exploratoires, non garanties et non encore validées par backtest walk-forward.",
+        "Aucun marché de tirs, corners, cartons ou touches n'est estimé sans données historiques vérifiées."
+      ]
+    },
+    {
+      "match_id": "football-data-org:560703",
+      "sport": "football",
+      "competition": "Premier League",
+      "kickoff": "2026-12-27T16:30:00.000Z",
+      "home": "Manchester United FC",
+      "away": "Nottingham Forest FC",
+      "generated_at": "2026-12-26T06:23:51.472Z",
+      "agent": "independent-match-simulator-v1",
+      "independence": {
+        "bookmaker_data_used": false,
+        "other_agent_predictions_used": false,
+        "inputs": [
+          "recent_verified_team_results",
+          "home_away_split",
+          "recency_weighting"
+        ],
+        "contextual_evidence_not_used_for_probabilities": [
+          "verified_head_to_head"
+        ]
+      },
+      "contextual_evidence": {
+        "head_to_head": {
+          "sample_size": 0,
+          "home_team_record": null,
+          "matches": [],
+          "status": "not_found",
+          "influence_on_probabilities": false
+        }
+      },
+      "model": "recency_weighted_independent_poisson_goals_v1",
+      "expected_goals": {
+        "home": 1.5,
+        "away": 1.38
+      },
+      "markets": {
+        "result_1x2": [
+          {
+            "selection": "1",
+            "probability": 0.40221854756504266,
+            "probability_percent": 40.2
+          },
+          {
+            "selection": "2",
+            "probability": 0.3493892048978784,
+            "probability_percent": 34.9
+          },
+          {
+            "selection": "X",
+            "probability": 0.24839224753707925,
+            "probability_percent": 24.8
+          }
+        ],
+        "double_chance": [
+          {
+            "selection": "1X",
+            "probability_percent": 65.1
+          },
+          {
+            "selection": "X2",
+            "probability_percent": 59.8
+          },
+          {
+            "selection": "12",
+            "probability_percent": 75.2
+          }
+        ],
+        "total_goals_over": [
+          {
+            "line": 1.5,
+            "over_percent": 78.2,
+            "under_percent": 21.8
+          },
+          {
+            "line": 2.5,
+            "over_percent": 54.9,
+            "under_percent": 45.1
+          },
+          {
+            "line": 3.5,
+            "over_percent": 32.5,
+            "under_percent": 67.5
+          },
+          {
+            "line": 4.5,
+            "over_percent": 16.5,
+            "under_percent": 83.5
+          }
+        ],
+        "both_teams_to_score": {
+          "yes_percent": 58.1,
+          "no_percent": 41.9
+        },
+        "most_likely_scores": [
+          {
+            "score": "1-1",
+            "probability_percent": 11.6
+          },
+          {
+            "score": "2-1",
+            "probability_percent": 8.7
+          },
+          {
+            "score": "1-0",
+            "probability_percent": 8.4
+          },
+          {
+            "score": "1-2",
+            "probability_percent": 8
+          },
+          {
+            "score": "0-1",
+            "probability_percent": 7.8
+          }
+        ]
+      },
+      "evidence": {
+        "home_recent_matches": 10,
+        "away_recent_matches": 10,
+        "minimum_sample": 10,
+        "source_urls": [
+          "https://api.openligadb.de/getmatchdata/pl/2026",
+          "https://site.api.espn.com/apis/site/v2/sports/soccer/eng.1/teams/360/schedule",
+          "https://api.openligadb.de/getmatchdata/ucl/2026"
+        ],
+        "source_count": 3,
+        "source_domain_count": 2,
+        "home_confirmed_archive_sample": 6,
+        "away_confirmed_archive_sample": 10,
+        "archive_research_generated_at": "2026-12-26T06:23:38.650Z",
         "latest_result_date": "2026-12-20T16:30:00.000Z"
       },
       "confidence": "moderate",
@@ -6206,7 +7730,7 @@
       "kickoff": "2026-12-27T17:30:00.000Z",
       "home": "KAA Gent",
       "away": "Antwerp",
-      "generated_at": "2026-12-26T04:41:05.358Z",
+      "generated_at": "2026-12-26T06:23:51.472Z",
       "agent": "independent-match-simulator-v1",
       "independence": {
         "bookmaker_data_used": false,
@@ -6333,10 +7857,151 @@
         "source_domain_count": 2,
         "home_confirmed_archive_sample": 4,
         "away_confirmed_archive_sample": 0,
-        "archive_research_generated_at": "2026-12-26T04:40:50.707Z",
+        "archive_research_generated_at": "2026-12-26T06:23:38.650Z",
         "latest_result_date": "2026-12-20T18:15:00.000Z"
       },
       "confidence": "moderate",
+      "limitations": [
+        "Probabilités exploratoires, non garanties et non encore validées par backtest walk-forward.",
+        "Aucun marché de tirs, corners, cartons ou touches n'est estimé sans données historiques vérifiées."
+      ]
+    },
+    {
+      "match_id": "sportapi-football:19444057",
+      "sport": "football",
+      "competition": "Belgian Pro League",
+      "kickoff": "2026-12-27T17:30:00.000Z",
+      "home": "Gent",
+      "away": "Antwerp",
+      "generated_at": "2026-12-26T06:23:51.472Z",
+      "agent": "independent-match-simulator-v1",
+      "independence": {
+        "bookmaker_data_used": false,
+        "other_agent_predictions_used": false,
+        "inputs": [
+          "recent_verified_team_results",
+          "home_away_split",
+          "recency_weighting"
+        ],
+        "contextual_evidence_not_used_for_probabilities": [
+          "verified_head_to_head"
+        ]
+      },
+      "contextual_evidence": {
+        "head_to_head": {
+          "sample_size": 0,
+          "home_team_record": {
+            "wins": 0,
+            "draws": 0,
+            "losses": 0
+          },
+          "matches": [],
+          "status": "not_found",
+          "influence_on_probabilities": false
+        }
+      },
+      "model": "recency_weighted_independent_poisson_goals_v1",
+      "expected_goals": {
+        "home": 1.77,
+        "away": 1.53
+      },
+      "markets": {
+        "result_1x2": [
+          {
+            "selection": "1",
+            "probability": 0.43483990979314197,
+            "probability_percent": 43.5
+          },
+          {
+            "selection": "2",
+            "probability": 0.3364071872115095,
+            "probability_percent": 33.6
+          },
+          {
+            "selection": "X",
+            "probability": 0.22875290299534867,
+            "probability_percent": 22.9
+          }
+        ],
+        "double_chance": [
+          {
+            "selection": "1X",
+            "probability_percent": 66.4
+          },
+          {
+            "selection": "X2",
+            "probability_percent": 56.5
+          },
+          {
+            "selection": "12",
+            "probability_percent": 77.1
+          }
+        ],
+        "total_goals_over": [
+          {
+            "line": 1.5,
+            "over_percent": 84.1,
+            "under_percent": 15.9
+          },
+          {
+            "line": 2.5,
+            "over_percent": 64,
+            "under_percent": 36
+          },
+          {
+            "line": 3.5,
+            "over_percent": 41.9,
+            "under_percent": 58.1
+          },
+          {
+            "line": 4.5,
+            "over_percent": 23.7,
+            "under_percent": 76.3
+          }
+        ],
+        "both_teams_to_score": {
+          "yes_percent": 65,
+          "no_percent": 35
+        },
+        "most_likely_scores": [
+          {
+            "score": "1-1",
+            "probability_percent": 10
+          },
+          {
+            "score": "2-1",
+            "probability_percent": 8.8
+          },
+          {
+            "score": "1-2",
+            "probability_percent": 7.7
+          },
+          {
+            "score": "2-2",
+            "probability_percent": 6.8
+          },
+          {
+            "score": "1-0",
+            "probability_percent": 6.5
+          }
+        ]
+      },
+      "evidence": {
+        "home_recent_matches": 10,
+        "away_recent_matches": 10,
+        "minimum_sample": 10,
+        "source_urls": [
+          "https://site.api.espn.com/apis/site/v2/sports/soccer/bel.1/teams/3611/schedule",
+          "https://site.api.espn.com/apis/site/v2/sports/soccer/bel.1/teams/17544/schedule"
+        ],
+        "source_count": 2,
+        "source_domain_count": 1,
+        "home_confirmed_archive_sample": 0,
+        "away_confirmed_archive_sample": 0,
+        "archive_research_generated_at": "2026-12-26T06:23:38.650Z",
+        "latest_result_date": "2026-12-20T18:15:00.000Z"
+      },
+      "confidence": "limited",
       "limitations": [
         "Probabilités exploratoires, non garanties et non encore validées par backtest walk-forward.",
         "Aucun marché de tirs, corners, cartons ou touches n'est estimé sans données historiques vérifiées."
@@ -6349,7 +8014,7 @@
       "kickoff": "2026-12-27T18:15:00.000Z",
       "home": "KV Mechelen",
       "away": "Zulte-Waregem",
-      "generated_at": "2026-12-26T04:41:05.358Z",
+      "generated_at": "2026-12-26T06:23:51.472Z",
       "agent": "independent-match-simulator-v1",
       "independence": {
         "bookmaker_data_used": false,
@@ -6474,7 +8139,7 @@
         "source_domain_count": 1,
         "home_confirmed_archive_sample": 0,
         "away_confirmed_archive_sample": 0,
-        "archive_research_generated_at": "2026-12-26T04:40:50.707Z",
+        "archive_research_generated_at": "2026-12-26T06:23:38.650Z",
         "latest_result_date": "2026-12-19T17:15:00.000Z"
       },
       "confidence": "limited",
@@ -6490,7 +8155,7 @@
       "kickoff": "2026-12-27T19:00:00.000Z",
       "home": "Crystal Palace",
       "away": "Arsenal",
-      "generated_at": "2026-12-26T04:41:05.358Z",
+      "generated_at": "2026-12-26T06:23:51.472Z",
       "agent": "independent-match-simulator-v1",
       "independence": {
         "bookmaker_data_used": false,
@@ -6618,7 +8283,7 @@
         "source_domain_count": 2,
         "home_confirmed_archive_sample": 3,
         "away_confirmed_archive_sample": 4,
-        "archive_research_generated_at": "2026-12-26T04:40:50.707Z",
+        "archive_research_generated_at": "2026-12-26T06:23:38.650Z",
         "latest_result_date": "2026-12-20T16:30:00.000Z"
       },
       "confidence": "moderate",
@@ -6634,7 +8299,7 @@
       "kickoff": "2026-12-27T19:00:00.000Z",
       "home": "Crystal Palace FC",
       "away": "FC Arsenal",
-      "generated_at": "2026-12-26T04:41:05.358Z",
+      "generated_at": "2026-12-26T06:23:51.472Z",
       "agent": "independent-match-simulator-v1",
       "independence": {
         "bookmaker_data_used": false,
@@ -6762,7 +8427,146 @@
         "source_domain_count": 2,
         "home_confirmed_archive_sample": 6,
         "away_confirmed_archive_sample": 6,
-        "archive_research_generated_at": "2026-12-26T04:40:50.707Z",
+        "archive_research_generated_at": "2026-12-26T06:23:38.650Z",
+        "latest_result_date": "2026-12-20T16:30:00.000Z"
+      },
+      "confidence": "moderate",
+      "limitations": [
+        "Probabilités exploratoires, non garanties et non encore validées par backtest walk-forward.",
+        "Aucun marché de tirs, corners, cartons ou touches n'est estimé sans données historiques vérifiées."
+      ]
+    },
+    {
+      "match_id": "football-data-org:560704",
+      "sport": "football",
+      "competition": "Premier League",
+      "kickoff": "2026-12-27T19:00:00.000Z",
+      "home": "Crystal Palace FC",
+      "away": "Arsenal FC",
+      "generated_at": "2026-12-26T06:23:51.472Z",
+      "agent": "independent-match-simulator-v1",
+      "independence": {
+        "bookmaker_data_used": false,
+        "other_agent_predictions_used": false,
+        "inputs": [
+          "recent_verified_team_results",
+          "home_away_split",
+          "recency_weighting"
+        ],
+        "contextual_evidence_not_used_for_probabilities": [
+          "verified_head_to_head"
+        ]
+      },
+      "contextual_evidence": {
+        "head_to_head": {
+          "sample_size": 0,
+          "home_team_record": null,
+          "matches": [],
+          "status": "not_found",
+          "influence_on_probabilities": false
+        }
+      },
+      "model": "recency_weighted_independent_poisson_goals_v1",
+      "expected_goals": {
+        "home": 1.62,
+        "away": 1.69
+      },
+      "markets": {
+        "result_1x2": [
+          {
+            "selection": "2",
+            "probability": 0.3997775247651824,
+            "probability_percent": 40
+          },
+          {
+            "selection": "1",
+            "probability": 0.3702055566601344,
+            "probability_percent": 37
+          },
+          {
+            "selection": "X",
+            "probability": 0.2300169185746833,
+            "probability_percent": 23
+          }
+        ],
+        "double_chance": [
+          {
+            "selection": "1X",
+            "probability_percent": 60
+          },
+          {
+            "selection": "X2",
+            "probability_percent": 63
+          },
+          {
+            "selection": "12",
+            "probability_percent": 77
+          }
+        ],
+        "total_goals_over": [
+          {
+            "line": 1.5,
+            "over_percent": 84.2,
+            "under_percent": 15.8
+          },
+          {
+            "line": 2.5,
+            "over_percent": 64.1,
+            "under_percent": 35.9
+          },
+          {
+            "line": 3.5,
+            "over_percent": 42,
+            "under_percent": 58
+          },
+          {
+            "line": 4.5,
+            "over_percent": 23.8,
+            "under_percent": 76.2
+          }
+        ],
+        "both_teams_to_score": {
+          "yes_percent": 65.3,
+          "no_percent": 34.7
+        },
+        "most_likely_scores": [
+          {
+            "score": "1-1",
+            "probability_percent": 10
+          },
+          {
+            "score": "1-2",
+            "probability_percent": 8.5
+          },
+          {
+            "score": "2-1",
+            "probability_percent": 8.1
+          },
+          {
+            "score": "2-2",
+            "probability_percent": 6.8
+          },
+          {
+            "score": "0-1",
+            "probability_percent": 6.2
+          }
+        ]
+      },
+      "evidence": {
+        "home_recent_matches": 10,
+        "away_recent_matches": 10,
+        "minimum_sample": 10,
+        "source_urls": [
+          "https://api.openligadb.de/getmatchdata/pl/2026",
+          "https://site.api.espn.com/apis/site/v2/sports/soccer/eng.1/teams/384/schedule",
+          "https://api.openligadb.de/getmatchdata/uel2026/2026",
+          "https://api.openligadb.de/getmatchdata/ucl/2026"
+        ],
+        "source_count": 4,
+        "source_domain_count": 2,
+        "home_confirmed_archive_sample": 6,
+        "away_confirmed_archive_sample": 10,
+        "archive_research_generated_at": "2026-12-26T06:23:38.650Z",
         "latest_result_date": "2026-12-20T16:30:00.000Z"
       },
       "confidence": "moderate",
@@ -6778,7 +8582,7 @@
       "kickoff": "2026-12-28T18:00:00.000Z",
       "home": "Maritimo",
       "away": "Braga",
-      "generated_at": "2026-12-26T04:41:05.358Z",
+      "generated_at": "2026-12-26T06:23:51.472Z",
       "agent": "independent-match-simulator-v1",
       "independence": {
         "bookmaker_data_used": false,
@@ -6905,10 +8709,152 @@
         "source_domain_count": 1,
         "home_confirmed_archive_sample": 0,
         "away_confirmed_archive_sample": 0,
-        "archive_research_generated_at": "2026-12-26T04:40:50.707Z",
+        "archive_research_generated_at": "2026-12-26T06:23:38.650Z",
         "latest_result_date": "2026-12-22T18:45:00.000Z"
       },
       "confidence": "limited",
+      "limitations": [
+        "Probabilités exploratoires, non garanties et non encore validées par backtest walk-forward.",
+        "Aucun marché de tirs, corners, cartons ou touches n'est estimé sans données historiques vérifiées."
+      ]
+    },
+    {
+      "match_id": "sportapi-football:19467676",
+      "sport": "football",
+      "competition": "Portuguese Primeira Liga",
+      "kickoff": "2026-12-28T18:00:00.000Z",
+      "home": "Marítimo",
+      "away": "Sporting Braga",
+      "generated_at": "2026-12-26T06:23:51.472Z",
+      "agent": "independent-match-simulator-v1",
+      "independence": {
+        "bookmaker_data_used": false,
+        "other_agent_predictions_used": false,
+        "inputs": [
+          "recent_verified_team_results",
+          "home_away_split",
+          "recency_weighting"
+        ],
+        "contextual_evidence_not_used_for_probabilities": [
+          "verified_head_to_head"
+        ]
+      },
+      "contextual_evidence": {
+        "head_to_head": {
+          "sample_size": 0,
+          "home_team_record": {
+            "wins": 0,
+            "draws": 0,
+            "losses": 0
+          },
+          "matches": [],
+          "status": "not_found",
+          "influence_on_probabilities": false
+        }
+      },
+      "model": "recency_weighted_independent_poisson_goals_v1",
+      "expected_goals": {
+        "home": 0.78,
+        "away": 1
+      },
+      "markets": {
+        "result_1x2": [
+          {
+            "selection": "2",
+            "probability": 0.3957271694895065,
+            "probability_percent": 39.6
+          },
+          {
+            "selection": "X",
+            "probability": 0.3280094488658339,
+            "probability_percent": 32.8
+          },
+          {
+            "selection": "1",
+            "probability": 0.2762633816446597,
+            "probability_percent": 27.6
+          }
+        ],
+        "double_chance": [
+          {
+            "selection": "1X",
+            "probability_percent": 60.4
+          },
+          {
+            "selection": "X2",
+            "probability_percent": 72.4
+          },
+          {
+            "selection": "12",
+            "probability_percent": 67.2
+          }
+        ],
+        "total_goals_over": [
+          {
+            "line": 1.5,
+            "over_percent": 53.2,
+            "under_percent": 46.8
+          },
+          {
+            "line": 2.5,
+            "over_percent": 26.5,
+            "under_percent": 73.5
+          },
+          {
+            "line": 3.5,
+            "over_percent": 10.6,
+            "under_percent": 89.4
+          },
+          {
+            "line": 4.5,
+            "over_percent": 3.5,
+            "under_percent": 96.5
+          }
+        ],
+        "both_teams_to_score": {
+          "yes_percent": 34.3,
+          "no_percent": 65.7
+        },
+        "most_likely_scores": [
+          {
+            "score": "0-0",
+            "probability_percent": 16.8
+          },
+          {
+            "score": "0-1",
+            "probability_percent": 16.8
+          },
+          {
+            "score": "1-0",
+            "probability_percent": 13.2
+          },
+          {
+            "score": "1-1",
+            "probability_percent": 13.2
+          },
+          {
+            "score": "0-2",
+            "probability_percent": 8.4
+          }
+        ]
+      },
+      "evidence": {
+        "home_recent_matches": 10,
+        "away_recent_matches": 10,
+        "minimum_sample": 10,
+        "source_urls": [
+          "https://site.api.espn.com/apis/site/v2/sports/soccer/por.1/teams/552/schedule",
+          "https://site.api.espn.com/apis/site/v2/sports/soccer/all/teams/552/schedule",
+          "https://api.openligadb.de/getmatchdata/uecl2026/2026"
+        ],
+        "source_count": 3,
+        "source_domain_count": 2,
+        "home_confirmed_archive_sample": 0,
+        "away_confirmed_archive_sample": 10,
+        "archive_research_generated_at": "2026-12-26T06:23:38.650Z",
+        "latest_result_date": "2026-12-20T18:00:00.000Z"
+      },
+      "confidence": "moderate",
       "limitations": [
         "Probabilités exploratoires, non garanties et non encore validées par backtest walk-forward.",
         "Aucun marché de tirs, corners, cartons ou touches n'est estimé sans données historiques vérifiées."
@@ -6921,7 +8867,7 @@
       "kickoff": "2026-12-28T18:45:00.000Z",
       "home": "Gil Vicente",
       "away": "Arouca",
-      "generated_at": "2026-12-26T04:41:05.358Z",
+      "generated_at": "2026-12-26T06:23:51.472Z",
       "agent": "independent-match-simulator-v1",
       "independence": {
         "bookmaker_data_used": false,
@@ -7048,7 +8994,7 @@
         "source_domain_count": 1,
         "home_confirmed_archive_sample": 0,
         "away_confirmed_archive_sample": 0,
-        "archive_research_generated_at": "2026-12-26T04:40:50.707Z",
+        "archive_research_generated_at": "2026-12-26T06:23:38.650Z",
         "latest_result_date": "2026-12-19T20:30:00.000Z"
       },
       "confidence": "limited",
@@ -7064,7 +9010,7 @@
       "kickoff": "2026-12-28T20:45:00.000Z",
       "home": "FC Porto",
       "away": "C.D. Nacional",
-      "generated_at": "2026-12-26T04:41:05.358Z",
+      "generated_at": "2026-12-26T06:23:51.472Z",
       "agent": "independent-match-simulator-v1",
       "independence": {
         "bookmaker_data_used": false,
@@ -7191,7 +9137,149 @@
         "source_domain_count": 2,
         "home_confirmed_archive_sample": 2,
         "away_confirmed_archive_sample": 0,
-        "archive_research_generated_at": "2026-12-26T04:40:50.707Z",
+        "archive_research_generated_at": "2026-12-26T06:23:38.650Z",
+        "latest_result_date": "2026-12-21T20:45:00.000Z"
+      },
+      "confidence": "moderate",
+      "limitations": [
+        "Probabilités exploratoires, non garanties et non encore validées par backtest walk-forward.",
+        "Aucun marché de tirs, corners, cartons ou touches n'est estimé sans données historiques vérifiées."
+      ]
+    },
+    {
+      "match_id": "sportapi-football:19467678",
+      "sport": "football",
+      "competition": "Portuguese Primeira Liga",
+      "kickoff": "2026-12-28T20:45:00.000Z",
+      "home": "Porto",
+      "away": "Nacional",
+      "generated_at": "2026-12-26T06:23:51.472Z",
+      "agent": "independent-match-simulator-v1",
+      "independence": {
+        "bookmaker_data_used": false,
+        "other_agent_predictions_used": false,
+        "inputs": [
+          "recent_verified_team_results",
+          "home_away_split",
+          "recency_weighting"
+        ],
+        "contextual_evidence_not_used_for_probabilities": [
+          "verified_head_to_head"
+        ]
+      },
+      "contextual_evidence": {
+        "head_to_head": {
+          "sample_size": 0,
+          "home_team_record": {
+            "wins": 0,
+            "draws": 0,
+            "losses": 0
+          },
+          "matches": [],
+          "status": "not_found",
+          "influence_on_probabilities": false
+        }
+      },
+      "model": "recency_weighted_independent_poisson_goals_v1",
+      "expected_goals": {
+        "home": 1.5,
+        "away": 1.27
+      },
+      "markets": {
+        "result_1x2": [
+          {
+            "selection": "1",
+            "probability": 0.4269362795536314,
+            "probability_percent": 42.7
+          },
+          {
+            "selection": "2",
+            "probability": 0.3204543135954087,
+            "probability_percent": 32
+          },
+          {
+            "selection": "X",
+            "probability": 0.2526094068509599,
+            "probability_percent": 25.3
+          }
+        ],
+        "double_chance": [
+          {
+            "selection": "1X",
+            "probability_percent": 68
+          },
+          {
+            "selection": "X2",
+            "probability_percent": 57.3
+          },
+          {
+            "selection": "12",
+            "probability_percent": 74.7
+          }
+        ],
+        "total_goals_over": [
+          {
+            "line": 1.5,
+            "over_percent": 76.3,
+            "under_percent": 23.7
+          },
+          {
+            "line": 2.5,
+            "over_percent": 52.2,
+            "under_percent": 47.8
+          },
+          {
+            "line": 3.5,
+            "over_percent": 30,
+            "under_percent": 70
+          },
+          {
+            "line": 4.5,
+            "over_percent": 14.7,
+            "under_percent": 85.3
+          }
+        ],
+        "both_teams_to_score": {
+          "yes_percent": 55.8,
+          "no_percent": 44.2
+        },
+        "most_likely_scores": [
+          {
+            "score": "1-1",
+            "probability_percent": 11.9
+          },
+          {
+            "score": "1-0",
+            "probability_percent": 9.4
+          },
+          {
+            "score": "2-1",
+            "probability_percent": 9
+          },
+          {
+            "score": "0-1",
+            "probability_percent": 8
+          },
+          {
+            "score": "1-2",
+            "probability_percent": 7.6
+          }
+        ]
+      },
+      "evidence": {
+        "home_recent_matches": 10,
+        "away_recent_matches": 10,
+        "minimum_sample": 10,
+        "source_urls": [
+          "https://site.api.espn.com/apis/site/v2/sports/soccer/por.1/teams/437/schedule",
+          "https://api.openligadb.de/getmatchdata/ucl/2026",
+          "https://site.api.espn.com/apis/site/v2/sports/soccer/por.1/teams/3472/schedule"
+        ],
+        "source_count": 3,
+        "source_domain_count": 2,
+        "home_confirmed_archive_sample": 2,
+        "away_confirmed_archive_sample": 0,
+        "archive_research_generated_at": "2026-12-26T06:23:38.650Z",
         "latest_result_date": "2026-12-21T20:45:00.000Z"
       },
       "confidence": "moderate",
@@ -7207,13 +9295,13 @@
     "automatic_weight_updates": false,
     "evaluation": {
       "settled_predictions": 0,
-      "pending_predictions": 108,
+      "pending_predictions": 123,
       "accuracy_percent": null,
       "mean_brier_score_1x2": null,
       "mean_log_loss": null,
-      "last_reconciliation_at": "2026-12-26T04:41:05.541Z",
+      "last_reconciliation_at": "2026-12-26T06:23:51.595Z",
       "newly_settled_this_run": 0,
-      "forecasts_stored_or_updated_this_run": 50,
+      "forecasts_stored_or_updated_this_run": 65,
       "policy": "Évaluation uniquement sur les scores finaux archivés avec statut finished et source vérifiable. Aucun ajustement automatique du modèle."
     },
     "note": "Les prévisions sont conservées avant le coup d'envoi puis évaluées sur les scores finaux vérifiés. Aucun paramètre n'est modifié automatiquement."

@@ -1,17 +1,17 @@
 {
   "schema_version": 1,
   "agent_id": "archive-research-agent",
-  "generated_at": "2026-12-26T04:40:52.609Z",
+  "generated_at": "2026-12-26T06:23:40.048Z",
   "execution_mode": "deterministic_archive_coverage_and_prediction_audit_not_autonomous_llm",
   "archive_consistency": {
-    "index_generated_at": "2026-12-26T00:03:06.455Z",
-    "research_generated_at": "2026-12-26T04:40:50.707Z",
-    "total_in_index": 3923,
+    "index_generated_at": "2026-12-26T06:21:25.688Z",
+    "research_generated_at": "2026-12-26T06:23:38.650Z",
+    "total_in_index": 3986,
     "total_years": 3,
     "years": [
       {
         "year": 2026,
-        "count": 2905
+        "count": 2968
       },
       {
         "year": 2025,
@@ -24,16 +24,26 @@
     ]
   },
   "coverage": {
-    "records_read": 3923,
-    "explicitly_finished": 3222,
-    "verified_finished": 3173,
-    "confirmed_score_records": 3173,
-    "finished_without_confirmed_score": 49,
-    "teams_profiled": 408,
-    "competitions_indexed": 36,
-    "head_to_head_pairs": 2240,
-    "records_with_goal_events": 3028,
+    "records_read": 3986,
+    "explicitly_finished": 3286,
+    "verified_finished": 3222,
+    "confirmed_score_records": 3222,
+    "finished_without_confirmed_score": 64,
+    "teams_profiled": 411,
+    "competitions_indexed": 37,
+    "head_to_head_pairs": 2260,
+    "records_with_goal_events": 3076,
     "sports": [
+      {
+        "sport": "basketball",
+        "archived_records": 5,
+        "explicitly_finished": 5,
+        "verified_finished": 0,
+        "rejected_unconfirmed": 0,
+        "rejected_without_source": 0,
+        "rejected_without_score": 5,
+        "verified_coverage_percent": 0
+      },
       {
         "sport": "cricket",
         "archived_records": 6,
@@ -46,22 +56,22 @@
       },
       {
         "sport": "football",
-        "archived_records": 3917,
-        "explicitly_finished": 3222,
-        "verified_finished": 3173,
-        "rejected_unconfirmed": 695,
+        "archived_records": 3975,
+        "explicitly_finished": 3281,
+        "verified_finished": 3222,
+        "rejected_unconfirmed": 694,
         "rejected_without_source": 0,
-        "rejected_without_score": 49,
-        "verified_coverage_percent": 81
+        "rejected_without_score": 59,
+        "verified_coverage_percent": 81.1
       }
     ]
   },
   "external_reference_catalogue": {
-    "generated_at": "2026-12-26T04:40:51.219Z",
+    "generated_at": "2026-12-26T06:23:39.000Z",
     "policy": "Références historiques externes séparées de l'archive canonique. Elles ne deviennent pas des résultats de club ni des scores finaux vérifiés sans contrôle d'identité, de date et de source.",
-    "team_result_records": 24755,
-    "verified_team_result_records": 24755,
-    "external_team_profiles": 927,
+    "team_result_records": 24995,
+    "verified_team_result_records": 24995,
+    "external_team_profiles": 943,
     "team_results_source_file": "data/external-sports-knowledge.json",
     "sports": {
       "rugby": {
@@ -113,11 +123,12 @@
         ]
       },
       "football": {
-        "records": 7886,
+        "records": 8126,
         "national_team_records": 7886,
         "first_date": "2018-12-27",
         "last_date": "2026-11-17",
         "sources": [
+          "OpenFootball World",
           "EloCross"
         ],
         "licenses": [
@@ -161,7 +172,7 @@
         "url": "https://elocross.com/soccer/matches.csv",
         "license": "CC0-1.0",
         "scope": "national teams only",
-        "retrieved_at": "2026-12-26T04:40:51.219Z"
+        "retrieved_at": "2026-12-26T06:23:39.000Z"
       },
       "elocross-rugby": {
         "status": "collected",
@@ -177,7 +188,7 @@
         "url": "https://elocross.com/basketball/matches.csv",
         "license": "CC-BY-SA-4.0",
         "scope": "national teams only",
-        "retrieved_at": "2026-12-26T04:40:51.219Z"
+        "retrieved_at": "2026-12-26T06:23:39.000Z"
       },
       "elocross-volleyball": {
         "status": "collected",
@@ -218,12 +229,22 @@
         "license": "CC-BY-4.0",
         "scope": "weekly player statistics, game keyed",
         "retrieved_at": "2026-12-25T19:22:32.087Z"
+      },
+      "openfootball-world-algeria": {
+        "status": "collected",
+        "rows": 240,
+        "url": "https://raw.githubusercontent.com/openfootball/world/master/africa/algeria/2025-26_dz1.txt",
+        "upstream_reference": "https://www.rsssf.org/tablesa/alg2026.html",
+        "license": "CC0-1.0",
+        "scope": "Algerian Ligue 1 2025/26 historical results only",
+        "current_fixtures": false,
+        "retrieved_at": "2026-12-26T06:21:23.788Z"
       }
     }
   },
   "source_coverage": {
     "source_counts": {
-      "OpenLigaDB": 3173
+      "OpenLigaDB": 3222
     },
     "source_domains": 1,
     "dominant_source": "OpenLigaDB",
@@ -235,7 +256,7 @@
     "accuracy_percent": null,
     "mean_brier_score_1x2": null,
     "mean_log_loss": null,
-    "last_reconciliation_at": "2026-12-26T04:37:14.383Z",
+    "last_reconciliation_at": "2026-12-26T04:41:05.541Z",
     "note": "Aucune prédiction réglée à ce cycle; aucune performance ne peut être revendiquée."
   },
   "findings": [

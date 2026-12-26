@@ -1,21 +1,21 @@
 {
   "schema_version": 1,
-  "audited_at": "2026-12-26T04:40:44.074Z",
+  "audited_at": "2026-12-26T06:23:29.191Z",
   "purpose": "One-sample internal validation only; no odds, no prediction inputs, no public publication.",
   "provider": "ESPN public event summary",
   "status": "sample_received_with_statistics",
   "requests_made": 1,
   "sample": {
     "sport": "basketball",
-    "slug": "mens-college-basketball",
-    "event_id": "401906868",
-    "match_id": "espn-basketball-401923398",
-    "upcoming_match": "Southern Indiana Screaming Eagles - Brescia Bearcats",
-    "historical_team": "Southern Indiana Screaming Eagles",
-    "historical_opponent": "Texas Longhorns",
-    "historical_competition": "NCAA Men's Basketball",
-    "historical_date": "2026-11-22T20:00:00.000Z",
-    "source_url": "https://site.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/summary?event=401906868"
+    "slug": "nba",
+    "event_id": "401909101",
+    "match_id": "espn-basketball-401910210",
+    "upcoming_match": "Denver Nuggets - Minnesota Timberwolves",
+    "historical_team": "Denver Nuggets",
+    "historical_opponent": "Golden State Warriors",
+    "historical_competition": "NBA",
+    "historical_date": "2026-12-26T03:30:00.000Z",
+    "source_url": "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/summary?event=401909101"
   },
   "available_team_statistics": [
     "assists",
@@ -45,6 +45,7 @@
     "turnovers"
   ],
   "available_player_statistics": [
+    "+/-",
     "3PT",
     "AST",
     "BLK",
@@ -72,7 +73,7 @@
   "notes": [],
   "player_group_shapes": [
     {
-      "team": "Southern Indiana Screaming Eagles",
+      "team": "Denver Nuggets",
       "keys": [
         "displayOrder",
         "statistics",
@@ -90,13 +91,13 @@
             "names",
             "totals"
           ],
-          "athletes_count": 15,
+          "athletes_count": 14,
           "statistics_count": 0
         }
       ]
     },
     {
-      "team": "Texas Longhorns",
+      "team": "Golden State Warriors",
       "keys": [
         "displayOrder",
         "statistics",
@@ -114,7 +115,7 @@
             "names",
             "totals"
           ],
-          "athletes_count": 15,
+          "athletes_count": 14,
           "statistics_count": 0
         }
       ]
@@ -124,7 +125,7 @@
   "leader_player_count": 6,
   "leader_group_shapes": [
     {
-      "team": "Texas Longhorns",
+      "team": "Golden State Warriors",
       "categories": [
         {
           "name": "Points",
@@ -141,7 +142,7 @@
       ]
     },
     {
-      "team": "Southern Indiana Screaming Eagles",
+      "team": "Denver Nuggets",
       "categories": [
         {
           "name": "Points",
@@ -166,12 +167,14 @@
     "format",
     "gameInfo",
     "header",
+    "injuries",
     "leaders",
     "meta",
     "news",
     "odds",
     "pickcenter",
     "plays",
+    "seasonseries",
     "standings",
     "videos",
     "wallclockAvailable",

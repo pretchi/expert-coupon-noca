@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-26T04:41:11.062Z",
+  "generated_at": "2026-12-26T06:23:55.795Z",
   "timezone": "Africa/Algiers",
   "overall_status": "operational",
   "automation": {
@@ -16,19 +16,19 @@
     "api_policy": "APIs facultatives uniquement avec quota gratuit confirmé; aucune facturation autorisée."
   },
   "metrics": {
-    "matches_active": 3349,
-    "matches_reviewed": 3417,
-    "archived_matches": 3923,
-    "verified_archived_results": 3173,
-    "archive_teams_profiled": 408,
+    "matches_active": 3898,
+    "matches_reviewed": 4018,
+    "archived_matches": 3986,
+    "verified_archived_results": 3222,
+    "archive_teams_profiled": 411,
     "archive_research_age_hours": 0,
     "source_observations": 12000,
-    "source_observations_added_last_cycle": 3807,
-    "anomalies_detected": 5,
+    "source_observations_added_last_cycle": 4755,
+    "anomalies_detected": 2,
     "missing_sports": [],
     "sport_counts": {
-      "football": 2455,
-      "basketball": 894
+      "basketball": 1183,
+      "football": 2715
     },
     "sport_collection_diagnostics": {
       "additional_competitions_checked": [
@@ -36,73 +36,82 @@
           "sport": "basketball",
           "slug": "nba",
           "label": "NBA",
-          "fixtures_collected": 19
+          "fixtures_collected": 12
         },
         {
           "sport": "basketball",
           "slug": "mens-college-basketball",
           "label": "NCAA Men's Basketball",
-          "fixtures_collected": 47
+          "fixtures_collected": 14
         }
       ],
       "additional_sport_diagnostics": {
         "nba": {
-          "events_seen": 22,
+          "events_seen": 12,
           "groupings_seen": 0,
-          "competitions_seen": 22,
-          "rejected_missing_id_or_players": 0,
-          "rejected_generic_team_names": 0,
-          "rejected_invalid_date": 0,
-          "rejected_outside_collection_window": 3,
-          "fixtures_accepted": 19
-        },
-        "mens-college-basketball": {
-          "events_seen": 47,
-          "groupings_seen": 0,
-          "competitions_seen": 47,
+          "competitions_seen": 12,
           "rejected_missing_id_or_players": 0,
           "rejected_generic_team_names": 0,
           "rejected_invalid_date": 0,
           "rejected_outside_collection_window": 0,
-          "fixtures_accepted": 47
+          "fixtures_accepted": 12
+        },
+        "mens-college-basketball": {
+          "events_seen": 14,
+          "groupings_seen": 0,
+          "competitions_seen": 14,
+          "rejected_missing_id_or_players": 0,
+          "rejected_generic_team_names": 0,
+          "rejected_invalid_date": 0,
+          "rejected_outside_collection_window": 0,
+          "fixtures_accepted": 14
         }
       },
       "cricket_series_checked": 0,
       "cricket_fixtures_collected": 0
     },
-    "active_sources": 8,
+    "active_sources": 10,
     "candidate_sources": 18,
-    "discovered_sources_pending_review": 3,
+    "discovered_sources_pending_review": 2,
     "top_source": "OpenLigaDB",
-    "top_source_share_percent": 45.7,
-    "priority_fixtures": 108,
-    "queued_deep_review_tasks": 147,
+    "top_source_share_percent": 39.1,
+    "priority_fixtures": 321,
+    "queued_deep_review_tasks": 1184,
     "review_required_deep_review_tasks": 0,
-    "priority_matches_multi_source_verified": 5,
-    "priority_matches_single_source_review": 101,
-    "priority_matches_insufficient_provenance": 2,
+    "priority_matches_multi_source_verified": 74,
+    "priority_matches_single_source_review": 247,
+    "priority_matches_insufficient_provenance": 0,
     "api_sources_total": 7,
     "api_sources_blocked": 1,
     "api_sources_waiting_for_quota": 3,
-    "agent_steps_total": 26,
+    "agent_steps_total": 27,
     "agent_steps_failed": 0
   },
   "archive_research": {
     "agent_id": "archive-research-agent",
-    "generated_at": "2026-12-26T04:40:50.707Z",
+    "generated_at": "2026-12-26T06:23:38.650Z",
     "execution_mode": "deterministic_archive_research_not_autonomous_llm",
     "coverage": {
-      "archive_records_read": 3923,
-      "explicitly_finished": 3222,
-      "verified_finished": 3173,
-      "rejected_unconfirmed": 701,
+      "archive_records_read": 3986,
+      "explicitly_finished": 3286,
+      "verified_finished": 3222,
+      "rejected_unconfirmed": 700,
       "rejected_without_source": 0,
-      "rejected_without_score": 49,
+      "rejected_without_score": 64,
       "rejected_invalid_date": 0,
-      "matches_with_half_time": 3140,
-      "matches_with_goal_events": 3028,
-      "matches_with_named_scorers": 2088,
+      "matches_with_half_time": 3189,
+      "matches_with_goal_events": 3076,
+      "matches_with_named_scorers": 2136,
       "sport_coverage": {
+        "basketball": {
+          "archived_records": 5,
+          "explicitly_finished": 5,
+          "verified_finished": 0,
+          "rejected_unconfirmed": 0,
+          "rejected_without_source": 0,
+          "rejected_without_score": 5,
+          "rejected_invalid_date": 0
+        },
         "cricket": {
           "archived_records": 6,
           "explicitly_finished": 0,
@@ -113,30 +122,30 @@
           "rejected_invalid_date": 0
         },
         "football": {
-          "archived_records": 3917,
-          "explicitly_finished": 3222,
-          "verified_finished": 3173,
-          "rejected_unconfirmed": 695,
+          "archived_records": 3975,
+          "explicitly_finished": 3281,
+          "verified_finished": 3222,
+          "rejected_unconfirmed": 694,
           "rejected_without_source": 0,
-          "rejected_without_score": 49,
+          "rejected_without_score": 59,
           "rejected_invalid_date": 0
         }
       },
-      "teams_profiled": 408,
-      "head_to_head_pairs": 2240,
-      "competitions_indexed": 36,
-      "retrieval_entries": 3923,
+      "teams_profiled": 411,
+      "head_to_head_pairs": 2260,
+      "competitions_indexed": 37,
+      "retrieval_entries": 3986,
       "scorers_indexed": 500,
-      "external_team_profiles": 927,
+      "external_team_profiles": 943,
       "external_cricket_matches": 60,
       "external_player_statistics_rows": 19400,
-      "external_reference_records": 24755,
-      "basketball_historical_results": 3354,
+      "external_reference_records": 24995,
+      "basketball_historical_results": 3356,
       "basketball_teams_profiled": 336,
-      "basketball_analyses_available": 37,
-      "archive_intelligence_generated_at": "2026-12-26T04:40:52.609Z"
+      "basketball_analyses_available": 35,
+      "archive_intelligence_generated_at": "2026-12-26T06:23:40.048Z"
     },
-    "teams_profiled": 408,
+    "teams_profiled": 411,
     "policy": "Only source-verified finished results feed historical analysis."
   },
   "api_sources": [
@@ -145,7 +154,7 @@
       "name": "TheSportsDB",
       "state": "completed",
       "requests_made": 4,
-      "last_activity": "2026-12-25T20:37:31.578Z",
+      "last_activity": "2026-12-26T06:20:02.953Z",
       "blocked_until_manual_review": false
     },
     {
@@ -153,7 +162,7 @@
       "name": "OpenLigaDB",
       "state": "completed",
       "requests_made": 13,
-      "last_activity": "2026-12-26T00:00:55.466Z",
+      "last_activity": "2026-12-26T06:19:31.647Z",
       "blocked_until_manual_review": false
     },
     {
@@ -161,7 +170,7 @@
       "name": "Tavily",
       "state": "waiting_for_free_quota_confirmation",
       "requests_made": 0,
-      "last_activity": "2026-12-26T00:01:15.008Z",
+      "last_activity": "2026-12-26T06:21:23.609Z",
       "blocked_until_manual_review": false
     },
     {
@@ -193,13 +202,13 @@
       "name": "API-Football",
       "state": "blocked_until_manual_review",
       "requests_made": 0,
-      "last_activity": "2026-12-26T04:40:35.701Z",
+      "last_activity": "2026-12-26T06:23:19.555Z",
       "blocked_until_manual_review": true
     }
   ],
   "agent_execution": {
-    "generated_at": "2026-12-26T04:41:09.635Z",
-    "total": 26,
+    "generated_at": "2026-12-26T06:23:54.679Z",
+    "total": 27,
     "failed": 0,
     "executions": [
       {
@@ -208,9 +217,9 @@
         "script": "scripts/check-api-keys.mjs",
         "status": "completed",
         "exit_code": 0,
-        "started_at": "2026-12-26T04:40:35.590Z",
-        "completed_at": "2026-12-26T04:40:35.627Z",
-        "duration_ms": 37,
+        "started_at": "2026-12-26T06:23:19.479Z",
+        "completed_at": "2026-12-26T06:23:19.504Z",
+        "duration_ms": 25,
         "error": null
       },
       {
@@ -219,9 +228,9 @@
         "script": "scripts/audit-api-football.mjs",
         "status": "completed",
         "exit_code": 0,
-        "started_at": "2026-12-26T04:40:35.675Z",
-        "completed_at": "2026-12-26T04:40:35.713Z",
-        "duration_ms": 38,
+        "started_at": "2026-12-26T06:23:19.537Z",
+        "completed_at": "2026-12-26T06:23:19.563Z",
+        "duration_ms": 26,
         "error": null
       },
       {
@@ -230,9 +239,9 @@
         "script": "scripts/calendar-organizer.mjs",
         "status": "completed",
         "exit_code": 0,
-        "started_at": "2026-12-26T04:40:35.763Z",
-        "completed_at": "2026-12-26T04:40:36.950Z",
-        "duration_ms": 1187,
+        "started_at": "2026-12-26T06:23:19.595Z",
+        "completed_at": "2026-12-26T06:23:21.113Z",
+        "duration_ms": 1518,
         "error": null
       },
       {
@@ -241,9 +250,9 @@
         "script": "scripts/coordinate-agents.mjs",
         "status": "completed",
         "exit_code": 0,
-        "started_at": "2026-12-26T04:40:36.998Z",
-        "completed_at": "2026-12-26T04:40:37.995Z",
-        "duration_ms": 996,
+        "started_at": "2026-12-26T06:23:21.148Z",
+        "completed_at": "2026-12-26T06:23:21.854Z",
+        "duration_ms": 706,
         "error": null
       },
       {
@@ -252,9 +261,9 @@
         "script": "scripts/analyze-priority-matches.mjs",
         "status": "completed",
         "exit_code": 0,
-        "started_at": "2026-12-26T04:40:38.045Z",
-        "completed_at": "2026-12-26T04:40:44.001Z",
-        "duration_ms": 5956,
+        "started_at": "2026-12-26T06:23:21.887Z",
+        "completed_at": "2026-12-26T06:23:29.137Z",
+        "duration_ms": 7250,
         "error": null
       },
       {
@@ -263,9 +272,9 @@
         "script": "scripts/audit-espn-event-statistics.mjs",
         "status": "completed",
         "exit_code": 0,
-        "started_at": "2026-12-26T04:40:44.049Z",
-        "completed_at": "2026-12-26T04:40:44.784Z",
-        "duration_ms": 735,
+        "started_at": "2026-12-26T06:23:29.171Z",
+        "completed_at": "2026-12-26T06:23:29.751Z",
+        "duration_ms": 580,
         "error": null
       },
       {
@@ -274,9 +283,20 @@
         "script": "scripts/collect-espn-event-statistics.mjs",
         "status": "completed",
         "exit_code": 0,
-        "started_at": "2026-12-26T04:40:44.837Z",
-        "completed_at": "2026-12-26T04:40:49.670Z",
-        "duration_ms": 4833,
+        "started_at": "2026-12-26T06:23:29.799Z",
+        "completed_at": "2026-12-26T06:23:36.707Z",
+        "duration_ms": 6908,
+        "error": null
+      },
+      {
+        "agent_id": "match-statistics",
+        "label": "Aggregate recent verified ESPN team statistics for upcoming fixtures",
+        "script": "scripts/build-match-statistics.mjs",
+        "status": "completed",
+        "exit_code": 0,
+        "started_at": "2026-12-26T06:23:36.744Z",
+        "completed_at": "2026-12-26T06:23:37.880Z",
+        "duration_ms": 1136,
         "error": null
       },
       {
@@ -285,9 +305,9 @@
         "script": "scripts/review-with-openai.mjs",
         "status": "completed",
         "exit_code": 0,
-        "started_at": "2026-12-26T04:40:49.718Z",
-        "completed_at": "2026-12-26T04:40:49.753Z",
-        "duration_ms": 35,
+        "started_at": "2026-12-26T06:23:37.918Z",
+        "completed_at": "2026-12-26T06:23:37.943Z",
+        "duration_ms": 24,
         "error": null
       },
       {
@@ -296,9 +316,9 @@
         "script": "scripts/review-with-grok.mjs",
         "status": "completed",
         "exit_code": 0,
-        "started_at": "2026-12-26T04:40:49.803Z",
-        "completed_at": "2026-12-26T04:40:49.841Z",
-        "duration_ms": 38,
+        "started_at": "2026-12-26T06:23:37.991Z",
+        "completed_at": "2026-12-26T06:23:38.017Z",
+        "duration_ms": 26,
         "error": null
       },
       {
@@ -307,9 +327,9 @@
         "script": "scripts/review-with-groq.mjs",
         "status": "completed",
         "exit_code": 0,
-        "started_at": "2026-12-26T04:40:49.889Z",
-        "completed_at": "2026-12-26T04:40:49.927Z",
-        "duration_ms": 38,
+        "started_at": "2026-12-26T06:23:38.050Z",
+        "completed_at": "2026-12-26T06:23:38.077Z",
+        "duration_ms": 27,
         "error": null
       },
       {
@@ -318,9 +338,9 @@
         "script": "scripts/review-with-sambanova.mjs",
         "status": "completed",
         "exit_code": 0,
-        "started_at": "2026-12-26T04:40:49.980Z",
-        "completed_at": "2026-12-26T04:40:50.020Z",
-        "duration_ms": 40,
+        "started_at": "2026-12-26T06:23:38.111Z",
+        "completed_at": "2026-12-26T06:23:38.136Z",
+        "duration_ms": 25,
         "error": null
       },
       {
@@ -329,9 +349,9 @@
         "script": "scripts/archive.mjs",
         "status": "completed",
         "exit_code": 0,
-        "started_at": "2026-12-26T04:40:50.077Z",
-        "completed_at": "2026-12-26T04:40:50.632Z",
-        "duration_ms": 555,
+        "started_at": "2026-12-26T06:23:38.168Z",
+        "completed_at": "2026-12-26T06:23:38.595Z",
+        "duration_ms": 427,
         "error": null
       },
       {
@@ -340,9 +360,9 @@
         "script": "scripts/archive-research-agent.mjs",
         "status": "completed",
         "exit_code": 0,
-        "started_at": "2026-12-26T04:40:50.680Z",
-        "completed_at": "2026-12-26T04:40:51.137Z",
-        "duration_ms": 457,
+        "started_at": "2026-12-26T06:23:38.630Z",
+        "completed_at": "2026-12-26T06:23:38.942Z",
+        "duration_ms": 312,
         "error": null
       },
       {
@@ -351,9 +371,9 @@
         "script": "scripts/collect-external-sports-data.mjs",
         "status": "completed",
         "exit_code": 0,
-        "started_at": "2026-12-26T04:40:51.184Z",
-        "completed_at": "2026-12-26T04:40:52.307Z",
-        "duration_ms": 1122,
+        "started_at": "2026-12-26T06:23:38.977Z",
+        "completed_at": "2026-12-26T06:23:39.838Z",
+        "duration_ms": 861,
         "error": null
       },
       {
@@ -362,9 +382,9 @@
         "script": "scripts/archive-study-agent.mjs",
         "status": "completed",
         "exit_code": 0,
-        "started_at": "2026-12-26T04:40:52.353Z",
-        "completed_at": "2026-12-26T04:40:53.152Z",
-        "duration_ms": 799,
+        "started_at": "2026-12-26T06:23:39.871Z",
+        "completed_at": "2026-12-26T06:23:40.421Z",
+        "duration_ms": 550,
         "error": null
       },
       {
@@ -373,9 +393,9 @@
         "script": "scripts/build-knowledge-base.mjs",
         "status": "completed",
         "exit_code": 0,
-        "started_at": "2026-12-26T04:40:53.198Z",
-        "completed_at": "2026-12-26T04:41:02.054Z",
-        "duration_ms": 8856,
+        "started_at": "2026-12-26T06:23:40.456Z",
+        "completed_at": "2026-12-26T06:23:48.897Z",
+        "duration_ms": 8441,
         "error": null
       },
       {
@@ -384,9 +404,9 @@
         "script": "scripts/simulate-basketball.mjs",
         "status": "completed",
         "exit_code": 0,
-        "started_at": "2026-12-26T04:41:02.101Z",
-        "completed_at": "2026-12-26T04:41:03.240Z",
-        "duration_ms": 1139,
+        "started_at": "2026-12-26T06:23:48.930Z",
+        "completed_at": "2026-12-26T06:23:49.832Z",
+        "duration_ms": 901,
         "error": null
       },
       {
@@ -395,9 +415,9 @@
         "script": "scripts/validate-archive-memory.mjs",
         "status": "completed",
         "exit_code": 0,
-        "started_at": "2026-12-26T04:41:03.292Z",
-        "completed_at": "2026-12-26T04:41:04.295Z",
-        "duration_ms": 1003,
+        "started_at": "2026-12-26T06:23:49.868Z",
+        "completed_at": "2026-12-26T06:23:50.625Z",
+        "duration_ms": 757,
         "error": null
       },
       {
@@ -406,9 +426,9 @@
         "script": "scripts/simulate-matches.mjs",
         "status": "completed",
         "exit_code": 0,
-        "started_at": "2026-12-26T04:41:04.347Z",
-        "completed_at": "2026-12-26T04:41:05.470Z",
-        "duration_ms": 1123,
+        "started_at": "2026-12-26T06:23:50.658Z",
+        "completed_at": "2026-12-26T06:23:51.543Z",
+        "duration_ms": 885,
         "error": null
       },
       {
@@ -417,9 +437,9 @@
         "script": "scripts/track-prediction-outcomes.mjs",
         "status": "completed",
         "exit_code": 0,
-        "started_at": "2026-12-26T04:41:05.516Z",
-        "completed_at": "2026-12-26T04:41:05.665Z",
-        "duration_ms": 149,
+        "started_at": "2026-12-26T06:23:51.575Z",
+        "completed_at": "2026-12-26T06:23:51.702Z",
+        "duration_ms": 127,
         "error": null
       },
       {
@@ -428,9 +448,9 @@
         "script": "scripts/build-learning-memory.mjs",
         "status": "completed",
         "exit_code": 0,
-        "started_at": "2026-12-26T04:41:05.711Z",
-        "completed_at": "2026-12-26T04:41:05.750Z",
-        "duration_ms": 39,
+        "started_at": "2026-12-26T06:23:51.737Z",
+        "completed_at": "2026-12-26T06:23:51.765Z",
+        "duration_ms": 28,
         "error": null
       },
       {
@@ -439,9 +459,9 @@
         "script": "scripts/quality-agents.mjs",
         "status": "completed",
         "exit_code": 0,
-        "started_at": "2026-12-26T04:41:05.799Z",
-        "completed_at": "2026-12-26T04:41:06.476Z",
-        "duration_ms": 677,
+        "started_at": "2026-12-26T06:23:51.796Z",
+        "completed_at": "2026-12-26T06:23:52.284Z",
+        "duration_ms": 488,
         "error": null
       },
       {
@@ -450,9 +470,9 @@
         "script": "scripts/update-source-registry.mjs",
         "status": "completed",
         "exit_code": 0,
-        "started_at": "2026-12-26T04:41:06.524Z",
-        "completed_at": "2026-12-26T04:41:07.282Z",
-        "duration_ms": 758,
+        "started_at": "2026-12-26T06:23:52.317Z",
+        "completed_at": "2026-12-26T06:23:52.905Z",
+        "duration_ms": 588,
         "error": null
       },
       {
@@ -461,9 +481,9 @@
         "script": "scripts/verify-priority-sources.mjs",
         "status": "completed",
         "exit_code": 0,
-        "started_at": "2026-12-26T04:41:07.332Z",
-        "completed_at": "2026-12-26T04:41:07.871Z",
-        "duration_ms": 539,
+        "started_at": "2026-12-26T06:23:52.942Z",
+        "completed_at": "2026-12-26T06:23:53.328Z",
+        "duration_ms": 386,
         "error": null
       },
       {
@@ -472,9 +492,9 @@
         "script": "scripts/coordinate-agents.mjs",
         "status": "completed",
         "exit_code": 0,
-        "started_at": "2026-12-26T04:41:07.920Z",
-        "completed_at": "2026-12-26T04:41:08.948Z",
-        "duration_ms": 1028,
+        "started_at": "2026-12-26T06:23:53.363Z",
+        "completed_at": "2026-12-26T06:23:54.159Z",
+        "duration_ms": 796,
         "error": null
       },
       {
@@ -483,21 +503,21 @@
         "script": "scripts/brain-director.mjs",
         "status": "completed",
         "exit_code": 0,
-        "started_at": "2026-12-26T04:41:08.996Z",
-        "completed_at": "2026-12-26T04:41:09.634Z",
-        "duration_ms": 638,
+        "started_at": "2026-12-26T06:23:54.193Z",
+        "completed_at": "2026-12-26T06:23:54.678Z",
+        "duration_ms": 485,
         "error": null
       }
     ]
   },
   "freshness": {
-    "matches_generated_at": "2026-12-26T04:40:39.356Z",
+    "matches_generated_at": "2026-12-26T06:23:22.901Z",
     "matches_age_hours": 0,
-    "health_generated_at": "2026-12-26T04:41:05.824Z",
+    "health_generated_at": "2026-12-26T06:23:51.814Z",
     "health_age_hours": 0,
-    "calendar_generated_at": "2026-12-26T04:40:36.058Z",
+    "calendar_generated_at": "2026-12-26T06:23:19.803Z",
     "calendar_age_hours": 0,
-    "archive_research_generated_at": "2026-12-26T04:40:50.707Z"
+    "archive_research_generated_at": "2026-12-26T06:23:38.650Z"
   },
   "missions": {
     "total": 14,
@@ -615,19 +635,19 @@
       "severity": "normal",
       "code": "data_anomalies",
       "title": "Anomalies à vérifier",
-      "detail": "5 anomalie(s) détectée(s), dont 0 critique(s) ou élevée(s)."
+      "detail": "2 anomalie(s) détectée(s), dont 0 critique(s) ou élevée(s)."
     },
     {
       "severity": "normal",
       "code": "pending_sources",
       "title": "Sources découvertes à examiner",
-      "detail": "3 domaine(s) en attente de revue des conditions et de la couverture."
+      "detail": "2 domaine(s) en attente de revue des conditions et de la couverture."
     },
     {
       "severity": "normal",
       "code": "review_backlog",
       "title": "Vérifications et analyses encore en attente",
-      "detail": "0 mission(s) exigent une revue; 0 tâche(s) nécessitent une revue dédiée; 147 tâche(s) attendent encore des preuves exploitables."
+      "detail": "0 mission(s) exigent une revue; 0 tâche(s) nécessitent une revue dédiée; 1184 tâche(s) attendent encore des preuves exploitables."
     },
     {
       "severity": "normal",
