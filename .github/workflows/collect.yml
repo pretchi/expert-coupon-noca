@@ -23,7 +23,7 @@ permissions:
 
 concurrency:
   group: expert-coupon-data-writers
-  cancel-in-progress: false
+  cancel-in-progress: true
 
 jobs:
   collect:
@@ -56,8 +56,8 @@ jobs:
           node --check scripts/collect.mjs
           node --check scripts/collect-diversified-sources.mjs
           node --check scripts/collect-sportapi.mjs
-      - name: Collect public fixtures
-        run: node scripts/collect.mjs
+      # Run independent quota-limited providers first; the main collector
+      # merges their matches.json records instead of overwriting them.
       - name: Check and collect optional Football-Data.org Free fixtures
         continue-on-error: true
         env:
@@ -77,17 +77,19 @@ jobs:
       - name: Collect OpenLigaDB fixtures, results and supported competitions
         continue-on-error: true
         run: node scripts/collect-openligadb.mjs
+      - name: Collect SportAPI.ai free football and basketball fixtures
+        continue-on-error: true
+        env:
+          SPORTAPI_API_KEY: ${{ secrets.SPORTAPI_API_KEY }}
+        run: node scripts/collect-sportapi.mjs
+      - name: Collect public fixtures
+        run: node scripts/collect.mjs
       - name: Discover distant fixture calendars with Tavily (optional, quota-limited)
         continue-on-error: true
         env:
           TAVILY_API_KEY: ${{ secrets.TAVILY_API_KEY }}
           TAVILY_FREE_QUOTA_CONFIRMED: ${{ vars.TAVILY_FREE_QUOTA_CONFIRMED }}
         run: node scripts/collect-tavily-discovery.mjs
-      - name: Collect SportAPI.ai free football and basketball fixtures
-        continue-on-error: true
-        env:
-          SPORTAPI_API_KEY: ${{ secrets.SPORTAPI_API_KEY }}
-        run: node scripts/collect-sportapi.mjs
       - name: Check external sports collector syntax
         run: node --check scripts/collect-external-sports-data.mjs
       - name: Collect licensed historical and detailed sports datasets
