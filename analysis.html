@@ -287,23 +287,33 @@ async function load(){
    }
    return out.sort((a,b)=>b.probability-a.probability)[0]||null;
   };
+  const dossierSample=row=>{
+   const p=row.p||{},e=p.evidence||{},s=row.m.statistics||{};
+   const home=Number(p.home?.sample_size??p.sample?.home??e.home_recent_matches??s.home?.sample_size??0);
+   const away=Number(p.away?.sample_size??p.sample?.away??e.away_recent_matches??s.away?.sample_size??0);
+   return Math.min(home,away);
+  };
+  const dossierScore=row=>{
+   const p=row.p||{},m=row.m||{},e=p.evidence||{},stats=m.statistics||{};
+   const sample=dossierSample(row);
+   const statFields=o=>o&&typeof o==='object'?Object.entries(o).filter(([k,v])=>!['recent_results','last5','venue_split','source_urls'].includes(k)&&v!==null&&v!==undefined&&typeof v!=='object').length:0;
+   const homeStats=statFields(stats.home||p.home),awayStats=statFields(stats.away||p.away);
+   const recent=[...(p.home?.recent_results||stats.home?.recent_results||[]),...(p.away?.recent_results||stats.away?.recent_results||[])].length;
+   const eventRows=Array.isArray(p.event_statistics)?p.event_statistics.length:Array.isArray(m.event_statistics)?m.event_statistics.length:0;
+   const markets=p.markets||p.probabilities||{};
+   const marketCount=Object.values(markets).reduce((n,v)=>n+(Array.isArray(v)?v.length:(v&&typeof v==='object'?Object.keys(v).length:0)),0);
+   const h2h=Number(m.head_to_head?.sample_size||p.head_to_head?.sample_size||0);
+   const sourceCount=Number(e.source_count??m.analysis_evidence?.source_count??m.independent_source_count??1);
+   return sample*8+(homeStats+awayStats)*2+recent*1.5+eventRows*2+marketCount*3+h2h*2+sourceCount*4+confidenceValue(p.confidence)*5;
+  };
   const isGemCandidate=row=>{
    const p=row.p||{},pick=bestGemPick(row),level=confidenceValue(p.confidence);
-   // Les dossiers à confiance limitée restent visibles si leurs preuves sont riches ;
-   // les dossiers très limités, sans échantillon, restent exclus.
-   if(!pick||level<2)return false;
-   const e=p.evidence||{};
-   if(row.kind==='basketball'){
-    const sample=Math.min(Number(e.home_recent_matches??p.home?.sample_size??0),Number(e.away_recent_matches??p.away?.sample_size??0));
-    const sources=Number(e.source_count??row.m.independent_source_count??0);
-    return sample>=8&&sources>=2;
-   }
-   const q=p.evidence_quality||{};
-   const sample=Math.min(Number(q.home_sample??e.home_recent_matches??0),Number(q.away_sample??e.away_recent_matches??0));
-   return p.agent==='independent-match-simulator-v1'&&p.diagnostic_status==='calculated'&&p.agent_opinion?.status==='published'&&sample>=8&&Number(e.source_count||0)>=2&&Number(e.source_domain_count||0)>=1;
+   // Garder les dossiers ayant une prédiction calculée et un véritable échantillon récent.
+   // La richesse du diagnostic départage ensuite les candidats ; aucune place n'est forcée.
+   return Boolean(pick)&&level>=1&&dossierSample(row)>=5&&dossierScore(row)>=65;
   };
-  const gemScore=row=>{const p=row.p||{},e=p.evidence||{},sample=row.kind==='basketball'?Math.min(Number(p.home?.sample_size||0),Number(p.away?.sample_size||0)):Math.min(Number(p.evidence_quality?.home_sample??e.home_recent_matches??0),Number(p.evidence_quality?.away_sample??e.away_recent_matches??0));return (confidenceValue(p.confidence)*100)+(sample*3)+(Number(e.source_count||row.m.independent_source_count||0)*2)+(bestGemPick(row)?.probability||0);};
-  const rankRow=r=>gemScore(r)+(r.p?.markets?Object.keys(r.p.markets).length:0);
+  const gemScore=row=>dossierScore(row)+(bestGemPick(row)?.probability||0)*0.05;
+  const rankRow=r=>gemScore(r);
   // Déduplication multi-source : identifiants d'événement communs, puis sport + équipes + compétition + horaire.
   // La compétition évite de fusionner deux affiches distinctes entre les mêmes clubs.
   const clusters=[];
@@ -321,9 +331,9 @@ async function load(){
    if(index<0)clusters.push({row});
    else if(rankRow(row)>rankRow(clusters[index].row))clusters[index]={row};
   }
-  const list=clusters.map(group=>group.row).filter(isGemCandidate).map(row=>({...row,pick:bestGemPick(row)})).sort((a,b)=>b.pick.probability-a.pick.probability||confidenceValue(b.p.confidence)-confidenceValue(a.p.confidence)||gemScore(b)-gemScore(a)).slice(0,14);
-  $('state').textContent=list.length+' / 14 meilleurs pronostics affichés · '+rows.size+' prédiction(s) publiées examinées · classement par probabilité décroissante, puis confiance et qualité des preuves. Seules les analyses avec confiance modérée/élevée, au moins 8 matchs vérifiés par équipe et au moins 2 sources sont retenues.';
-  if(!list.length){$('content').innerHTML='<div class="empty"><b>Aucun pronostic suffisamment solide pour le moment</b><p class="muted">Objectif : jusqu’à 14 sélections. Aucune sélection n’est forcée : confiance modérée ou élevée, au moins 8 matchs vérifiés par équipe, au moins 2 sources et probabilité calculée d’au moins 65 % sont exigés.</p></div>';return;}
+  const list=clusters.map(group=>group.row).filter(isGemCandidate).map(row=>({...row,pick:bestGemPick(row)})).sort((a,b)=>dossierScore(b)-dossierScore(a)||confidenceValue(b.p.confidence)-confidenceValue(a.p.confidence)||b.pick.probability-a.pick.probability).slice(0,14);
+  $('state').textContent=list.length+' / 14 matchs les plus riches affichés · '+rows.size+' prédiction(s) publiées examinées · classement par richesse des statistiques, diagnostics, échantillons et marchés calculés.';
+  if(!list.length){$('content').innerHTML='<div class="empty"><b>Pas encore 14 dossiers assez complets</b><p class="muted">La sélection retient jusqu’à 14 matchs avec une prédiction calculée, au moins 5 résultats récents par équipe et suffisamment de statistiques vérifiées. Le classement privilégie la richesse des données, sans remplir artificiellement les places.</p></div>';return;}
   const groups=new Map();for(const row of list){const k=new Intl.DateTimeFormat('en-CA',{timeZone:'Africa/Algiers',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date(row.m.date));if(!groups.has(k))groups.set(k,[]);groups.get(k).push(row);}
   $('content').innerHTML=[...groups.entries()].map(([day,items])=>'<section class="day"><h2>'+esc(date(day+'T12:00:00Z').split(' à ')[0])+' · '+items.length+' pépite(s) classées</h2><div class="grid">'+items.map(({m,p,kind,pick})=>{
    const signal=pick.label+' · '+pct(pick.probability);
