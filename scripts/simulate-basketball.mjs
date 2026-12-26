@@ -1,5 +1,6 @@
 import fs from "node:fs/promises";
 import { isBasketballResultFromCompetition } from "./basketball-validation.mjs";
+import { buildBasketballPredictionMarkets } from "./basketball-prediction-markets.mjs";
 
 const read = async (path, fallback) => {
   try { return JSON.parse(await fs.readFile(path, "utf8")); }
@@ -148,6 +149,7 @@ for (const match of fixtures) {
       homeRows.length >= 5 && awayRows.length >= 5 ? "limitée" : "très limitée";
     status = "available";
   }
+  const markets = projection ? buildBasketballPredictionMarkets(homeRows, awayRows, projection.home_points, projection.away_points, match.competition) : null;
   const usedRows = [...homeRows, ...awayRows];
   const detailHistoryRows = usedRows.filter(row => row.sport === "basketball" && !isBasketballResultFromCompetition(row, match.competition));
   const sourceUrls = [...new Set(usedRows.map(row => row.source_url).filter(validUrl))];
@@ -163,7 +165,7 @@ for (const match of fixtures) {
       home_at_home: homeVenue.sample_size, away_away: awayVenue.sample_size
     },
     home_team_id: match.home_team_id || null, away_team_id: match.away_team_id || null,
-    home, away, projection, confidence,
+    home, away, projection, confidence, markets,
     agent_opinion: projection ? {
       status: "published",
       likely_direction: projection.lean,
