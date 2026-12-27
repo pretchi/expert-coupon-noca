@@ -94,11 +94,11 @@ jobs:
       # Run independent quota-limited providers first; the main collector
       # merges their matches.json records instead of overwriting them.
       - name: Collect worldwide SportScore football fixtures (free API)
-        timeout-minutes: 3
+        timeout-minutes: 10
         continue-on-error: true
         run: node scripts/collect-sportscore-football.mjs
       - name: Collect SportScore team schedules, standings, scorers and assists
-        timeout-minutes: 3
+        timeout-minutes: 5
         continue-on-error: true
         run: node scripts/collect-sportscore-context.mjs
       - name: Check and collect optional Football-Data.org Free fixtures
