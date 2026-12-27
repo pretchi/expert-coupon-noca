@@ -76,7 +76,7 @@ const statNumber = (raw, metric) => {
   const ratio = text.match(/^(\d+(?:\.\d+)?)\s*\/\s*(\d+(?:\.\d+)?)$/);
   if (ratio && ["fieldGoalPct","threePointFieldGoalPct","freeThrowPct"].includes(metric)) {
     const made = Number(ratio[1]), attempted = Number(ratio[2]);
-    return attempted > 0 ? Number((made / attempted * 100).toFixed(2)) : null;
+    return attempted > 0 ? made / attempted * 100 : null;
   }
   const value = Number(text.replace("%",""));
   return Number.isFinite(value) ? value : null;
