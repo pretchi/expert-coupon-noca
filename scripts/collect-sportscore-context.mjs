@@ -158,7 +158,7 @@ for (const team of [...teamSlugs].slice(0, MAX_TEAM_SCHEDULES)) {
     if (fixture) scheduleMatches.push(fixture);
   }
 }
-const mergedFixtures = new Map([...matches, ...scheduleMatches].map(match => [String(match.sportscore_match_id || match.id), match]));
+const mergedFixtures = new Map([...scheduleMatches, ...matches].map(match => [String(match.sportscore_match_id || match.id), match]));
 matches.splice(0, matches.length, ...[...mergedFixtures.values()].sort((a,b) => Date.parse(a.date)-Date.parse(b.date)).slice(0,3000));
 if (!stopped) {
   for (const competition of [...competitionSlugs].slice(0, MAX_COMPETITIONS)) {
