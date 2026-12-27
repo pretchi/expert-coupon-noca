@@ -89,9 +89,9 @@ try {
     runStatus.block_reason = "quota_or_rate_limit";
     runStatus.http_status = 429;
     runStatus.auto_reactivate_at = new Date(now.getTime() + 4 * 60 * 60 * 1000 + 5000).toISOString();
-    runStatus.state = "quota_wait";
+    runStatus.state = "failed";
   } else {
-    runStatus.state = "skipped_for_this_cycle";
+    runStatus.state = "failed";
     runStatus.error = String(error).slice(0, 240);
   }
   await fs.writeFile(statusPath, JSON.stringify(runStatus, null, 2) + "\n");
