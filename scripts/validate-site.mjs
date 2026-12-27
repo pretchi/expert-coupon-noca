@@ -39,6 +39,21 @@ for (const file of publicPages) {
   console.log("Validated", checked, "inline JavaScript block(s) in", file + ".");
 }
 
+for (const file of ["coupon.html", "sportscore.html"]) {
+  const html = fs.readFileSync(file, "utf8");
+  const scripts = [...html.matchAll(/<script\\b([^>]*)>([\\s\\S]*?)<\\/script>/gi)];
+  let checked = 0;
+  for (const [, attributes, source] of scripts) {
+    if (/type\\s*=\\s*["']application\\/ld\\+json["']/i.test(attributes)) continue;
+    if (!source.trim()) continue;
+    new vm.Script(source, { filename: file + ":inline-script-" + (checked + 1) });
+    checked++;
+  }
+  if (!checked) throw new Error("No inline JavaScript was found to validate in " + file);
+  total += checked;
+  console.log("Validated", checked, "inline JavaScript block(s) in", file + ".");
+}
+
 const status = JSON.parse(fs.readFileSync("data/system-status.json", "utf8"));
 if (status.schema_version !== 1 || !Array.isArray(status.agents) || !Array.isArray(status.issues)) {
   throw new Error("data/system-status.json has an invalid schema.");
@@ -60,6 +75,7 @@ if (!home.includes('assets/ec-marketplace.css') || !home.includes('assets/ec-mar
 console.log("Validated sports marketplace layout and competition navigation.");
 const professionalCss = fs.readFileSync("assets/ec-professional.css", "utf8");
 const navigationScript = fs.readFileSync("assets/ec-navigation.js", "utf8");
+new vm.Script(navigationScript, { filename: "assets/ec-navigation.js" });
 for (const page of ["index.html", "calendar.html", "analysis.html", "status.html", "local-ai.html", "live.html", "coupon.html", "sportscore.html"]) {
   if (!fs.readFileSync(page, "utf8").includes("assets/ec-navigation.js")) throw new Error("Unified navigation is missing from " + page);
 }
