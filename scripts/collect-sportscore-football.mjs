@@ -8,25 +8,9 @@ const cycle = Math.floor(now.getTime() / (4 * 60 * 60 * 1000));
 const timeout = ms => AbortSignal.timeout(ms);
 
 const competitions = [
-  ["Bundesliga","bundesliga"],["German Bundesliga Cup","german-bundesliga-cup"],
-  ["DFB Pokal","dfb-pokal"],["DFL Supercup","dfl-supercup"],
-  ["German Bundesliga 2","german-bundesliga-2"],["German 3.Liga","german-3liga"],
-  ["German Frauen Bundesliga","german-frauen-bundesliga"],["German Bundesliga 5","german-bundesliga-5"],
-  ["German Women's Bundesliga II","german-womens-bundesliga-ii"],["German Junioren Bundesliga Cup","german-junioren-bundesliga-cup"],
-  ["Fußball-Landesliga","fuball-landesliga"],["GER JBH","ger-jbh"],
-  ["GER Reg W","ger-reg-w"],["GMR U19","gmr-u19"],
-  ["GR CUP W","gr-cup-w"],["Ger-V","ger-v"],
-  ["GerS","gers"],["German Audi Cup","german-audi-cup"],
-  ["German Bavaria League","german-bavaria-league"],["German Bayern State Premier League","german-bayern-state-premier-league"],
-  ["German Berlin Cup","german-berlin-cup"],["German Landespokal","german-landespokal"],
-  ["German NOFV-Oberliga","german-nofv-oberliga"],["German Oberliga Niedersachsen","german-oberliga-niedersachsen"],
-  ["German Oberliga Westfalen","german-oberliga-westfalen"],["German Regionalliga","german-regionalliga"],
-  ["German Regionalliga Play-off","german-regionalliga-play-off"],["German Schleswig Holstein Liga","german-schleswig-holstein-liga"],
-  ["German Super Cup Women","german-super-cup-women"],["German U17 Youth League","german-u17-youth-league"],
-  ["German U19 Cup","german-u19-cup"],["German U19 Youth League","german-u19-youth-league"],
-  ["German Winter Cup","german-winter-cup"],["German Women's Cup","german-womens-cup"],
-  ["German Women's League Cup","german-womens-league-cup"],["Germany BC","germany-bc"],
-  ["GermanyY U19 P","germanyy-u19-p"],["Telekom Cup","telekom-cup"]
+  ["SportScore API example", "premier-league"],
+  ["Bundesliga", "bundesliga"],
+  ["Bundesliga alternate", "german-bundesliga"]
 ];
 
 const first = (...values) => values.find(v => v !== undefined && v !== null && v !== "");
@@ -114,7 +98,7 @@ try {
   let teamMap=new Map((Array.isArray(cache.german_team_slugs)?cache.german_team_slugs:[]).map(t=>[t.slug,t]));
 
   let standingsRequests=0,teamsDiscovered=teamMap.size,teamRequests=0,teamRows=0;
-  if (status.standings_cycle !== cycle || status.standings_schema !== "competition-slugs-v2") {
+  if (status.standings_cycle !== cycle || status.standings_schema !== "probe-v3") {
     teamMap=new Map();
     for (const [competition,slug] of competitions) {
       const url=API+"standings/?sport=football&slug="+encodeURIComponent(slug)+"&src=expert-coupon-noca";
@@ -130,13 +114,36 @@ try {
       }
     }
     status.standings_cycle=cycle;
-    status.standings_schema="competition-slugs-v2";
+    status.standings_schema="probe-v3";
+    status.standings_errors=[];
     status.team_batch_cycle=null;
     status.team_cursor=0;
     status.german_team_slugs=[...teamMap.values()];
     teamsDiscovered=teamMap.size;
   }
 
+  // Verify the documented team widget with two German club slugs when
+  // standings do not expose team slugs.
+  if (!teamMap.size && status.team_probe_cycle !== cycle) {
+    for (const team of ["rb-leipzig-women","vfb-stuttgart-w"]) {
+      try {
+        const response=await fetchJson(API+"team/?sport=football&slug="+encodeURIComponent(team)+"&limit=10&src=expert-coupon-noca",10000);
+        teamRequests++;
+        if (response.status===403 || response.status===429) throw Object.assign(new Error("HTTP "+response.status),{blocked:true,status:response.status});
+        if (!response.ok) { status.team_errors=[...(status.team_errors||[]),{team,http_status:response.status}]; continue; }
+        const payload=await response.json();
+        const rows=rowsFrom(payload); teamRows+=rows.length;
+        for (const row of rows) {
+          const match=compact(row,"German football");
+          if (match && (isGerman(row) || germanPattern.test(match.competition) || !label(first(row.competition,row.league,row.tournament,row.event_name)))) germanMatches.push({...match,country:"Germany"});
+        }
+      } catch(error) {
+        if (error.blocked) throw error;
+        status.team_errors=[...(status.team_errors||[]),{team,error:String(error).slice(0,160)}];
+      }
+    }
+    status.team_probe_cycle=cycle;
+  }
   const allTeams=[...(status.german_team_slugs||[])];
   const cursor=Number(status.team_cursor||0);
   const batch=status.team_batch_cycle===cycle?[]:allTeams.slice(cursor,cursor+120);
