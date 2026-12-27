@@ -467,11 +467,39 @@ function competitionFlag(m){return m.home_flag&&m.away_flag&&m.home_country===m.
 async function loadBadges(){return true;}
 function dayTitle(day){return day.title||dateFmt.format(new Date(day.date+'T12:00:00Z'));}
 function matchId(m){return String(m.id??(m.home+'-'+m.away+'-'+m.kickoff_utc));}
+const sportScoreFixtureCache=new Map(),sportScoreDetailCache=new Map();
+function sportScoreNorm(v){return String(v||'').toLowerCase().normalize('NFKD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]+/g,' ').trim();}
+function sportScoreTeam(m,side){const raw=m?.[side+'_team']??m?.[side];if(typeof raw==='string'||typeof raw==='number')return String(raw);const t=raw&&typeof raw==='object'?raw:{};return String(t.name??t.display_name??t.full_name??t.short_name??m?.[side+'_name']??m?.[side+'_team_name']??'');}
+function sportScoreRows(d){if(Array.isArray(d))return d;if(Array.isArray(d?.matches))return d.matches;if(Array.isArray(d?.data?.matches))return d.data.matches;if(Array.isArray(d?.data))return d.data;if(Array.isArray(d?.results))return d.results;return [];}
+async function loadSportScoreDetails(m){
+ const sport=String(m.sport||'').toLowerCase();if(!['football','basketball'].includes(sport))return null;
+ const day=String(m.kickoff_utc||m.date||m.day_key||'').slice(0,10);if(!/^\d{4}-\d{2}-\d{2}$/.test(day))return null;
+ const home=sportScoreNorm(m.home),away=sportScoreNorm(m.away);if(!home||!away)return null;
+ const key=sport+'|'+day+'|'+home+'|'+away;
+ if(sportScoreDetailCache.has(key))return sportScoreDetailCache.get(key);
+ const cacheKey=sport+'|'+day;let fixtures=sportScoreFixtureCache.get(cacheKey);
+ if(!fixtures||Date.now()-fixtures.savedAt>60000){
+  const url='https://sportscore.com/api/v1/fixtures/?sport='+encodeURIComponent(sport)+'&date='+encodeURIComponent(day)+'&limit=100&src=expert-coupon';
+  const response=await fetch(url,{headers:{accept:'application/json'},cache:'no-store'});
+  if(!response.ok)throw Error('SportScore fixtures HTTP '+response.status);
+  const payload=await response.json();fixtures={savedAt:Date.now(),rows:sportScoreRows(payload)};sportScoreFixtureCache.set(cacheKey,fixtures);
+ }
+ const same=(x,y)=>x===y||(x.length>4&&y.length>4&&(x.includes(y)||y.includes(x)));
+ const matches=fixtures.rows.filter(row=>same(home,sportScoreNorm(sportScoreTeam(row,'home')))&&same(away,sportScoreNorm(sportScoreTeam(row,'away'))));
+ if(matches.length!==1)return null;
+ const fixture=matches[0],id=fixture.id??fixture.match_id??fixture.slug;if(id===undefined||id===null||id==='')return null;
+ const detailKey=sport+'|'+String(id);if(sportScoreDetailCache.has(detailKey))return sportScoreDetailCache.get(detailKey);
+ const url='https://sportscore.com/api/widget/match/?'+new URLSearchParams({sport,id:String(id),src:'expert-coupon'}).toString();
+ const response=await fetch(url,{headers:{accept:'application/json'},cache:'no-store'});if(!response.ok)throw Error('SportScore fiche HTTP '+response.status);
+ const payload=await response.json(),match=payload?.data?.match??payload?.match??payload?.data??payload;
+ const result={match,fixture_id:String(id),source:'SportScore',source_url:'https://sportscore.com/'};
+ sportScoreDetailCache.set(detailKey,result);sportScoreDetailCache.set(key,result);return result;
+}
 function matchCard(m){const id=matchId(m),source=m.source_confirmation_level==='multi_source'?(m.independent_source_count||2)+' sources vérifiées':(m.source||'Source à vérifier');return '<article class="match compact-match match-card" data-match-card="'+esc(id)+'"><button class="match-open" data-open-match="'+esc(id)+'" type="button" aria-label="Ouvrir le match '+esc(m.home)+' contre '+esc(m.away)+'"><div class="matchtop"><div class="competition"><span>'+esc(competitionFlag(m))+'</span><span class="competition-name">'+esc(m.competition||m.sport||'Sport')+'</span></div><span class="status">À VENIR</span></div><div class="teams"><div class="team">'+teamHtml(m,'home')+'</div><div class="vs">VS</div><div class="team">'+teamHtml(m,'away')+'</div></div><div class="card-meta"><span class="kickoff">◷ '+esc(m.kickoff_local||'Heure à confirmer')+'</span><span>·</span><span>'+esc(m.venue||'Lieu non communiqué')+'</span></div></button><div class="compact-footer"><span class="compact-date">'+esc(source)+'</span><div class="actions"><button class="action primary" data-analyze="'+esc(id)+'" type="button">Analyser avec IA</button></div></div><pre class="ai-result" data-card-result="'+esc(id)+'"></pre></article>';}
 function render(){const futureDays=(data.days||[]).map(day=>({...day,matches:(day.matches||[]).filter(m=>String(m.status||'').toLowerCase()==='upcoming'&&/^https?:\/\//i.test(m.source_url||'')&&Number.isFinite(Date.parse(m.kickoff_utc||m.date))&&['football','basketball'].includes(String(m.sport||'').toLowerCase())&&(sportSelected==='all'||m.sport===sportSelected)&&passesDateTimeFilter(m)&&(!searchQuery||normalize([m.home,m.away,m.competition,m.sport,m.home_country,m.away_country].join(' ')).includes(normalize(searchQuery)))).sort((a,b)=>Date.parse(a.kickoff_utc||a.date)-Date.parse(b.kickoff_utc||b.date))})).filter(d=>d.matches.length);const total=futureDays.reduce((n,d)=>n+d.matches.length,0);const days=selected==='all'?futureDays:futureDays.filter(d=>d.date===selected);$('total').textContent=total;$('scheduled').textContent=total;$('daysCount').textContent=futureDays.length;$('shownCount').textContent=total+' match(s)';$('days').innerHTML='<button class="'+(selected==='all'?'active':'')+'" data-day="all">Toutes · '+total+'</button>'+futureDays.map(d=>'<button class="'+(selected===d.date?'active':'')+'" data-day="'+d.date+'">'+esc(d.title)+' · '+d.matches.length+'</button>').join('');$('calendar').innerHTML=days.map(d=>'<section class="day"><button class="dayhead" type="button" data-toggle-day="'+d.date+'" aria-expanded="'+(!collapsedDays.has(d.date))+'"><strong>📅 '+esc(dayTitle(d))+'</strong><span class="muted">'+d.matches.length+' rencontre(s) <span class="chevron">⌄</span></span></button><div class="day-fixtures" id="day-'+d.date+'" '+(collapsedDays.has(d.date)?'hidden':'')+'>'+d.matches.map(matchCard).join('')+'</div></section>').join('')||'<div class="empty">Aucune rencontre ne correspond aux filtres sélectionnés.</div>';}
 async function loadDetails(m){const day=String(m.day_key||m.kickoff_utc||m.date||'').slice(0,10),id=matchId(m);if(detailCache.has(day))return detailCache.get(day).get(id)||null;let pending=detailPending.get(day);if(!pending){pending=fetch('./data/match-details/'+day+'.json',{cache:'default'}).then(r=>{if(!r.ok)throw Error('Détails statistiques non publiés pour cette journée.');return r.json();}).then(payload=>{const map=new Map((payload.matches||[]).map(x=>[String(x.id),x]));detailCache.set(day,map);return map;});detailPending.set(day,pending);}try{return (await pending).get(id)||null;}finally{if(detailPending.get(day)===pending)detailPending.delete(day);}}
 function safeStats(value,depth=0){if(depth>5||value===null||value===undefined)return undefined;if(Array.isArray(value))return value.slice(0,12).map(x=>safeStats(x,depth+1)).filter(x=>x!==undefined);if(typeof value==='object'){const out={};for(const [k,v] of Object.entries(value)){if(/odds|bookmaker|betting|coupon|market|price|stake|affiliate/i.test(k))continue;const x=safeStats(v,depth+1);if(x!==undefined)out[k]=x;}return out;}if(typeof value==='string')return value.slice(0,500);if(typeof value==='number'||typeof value==='boolean')return value;return undefined;}
-function buildEvidence(m){const fields=['sport','competition','date','venue','source','source_url','sources','source_urls','source_records','source_confirmation_level','independent_source_count','statistics','event_statistics','statistics_event','match_statistics','team_statistics','sportapi_recent_statistics','home_record','away_record','home_form','away_form','recent_form','recent_results','head_to_head','h2h','form','analysis_evidence','basketball_analysis','lineups','injuries','players','player_statistics','player_events'];const evidence={};for(const k of fields)if(m[k]!==undefined)evidence[k]=safeStats(m[k]);return evidence;}
+function buildEvidence(m){const fields=['sport','competition','date','venue','source','source_url','sources','source_urls','source_records','source_confirmation_level','independent_source_count','sportscore_live','statistics','event_statistics','statistics_event','match_statistics','team_statistics','sportapi_recent_statistics','home_record','away_record','home_form','away_form','recent_form','recent_results','head_to_head','h2h','form','analysis_evidence','basketball_analysis','lineups','injuries','players','player_statistics','player_events'];const evidence={};for(const k of fields)if(m[k]!==undefined)evidence[k]=safeStats(m[k]);return evidence;}
 
 let simulationByMatch=new Map(),simulationCoverage=null;
 const fmt=d=>{const x=new Date(d);return Number.isNaN(+x)?'Date non précisée':new Intl.DateTimeFormat('fr-FR',{dateStyle:'medium',timeStyle:'short',timeZone:'Africa/Algiers'}).format(x)};
@@ -799,6 +827,16 @@ function renderHeadToHead(m){
  box.innerHTML=recordText+'<div class="analysis-evidence-grid">'+list+'</div><p class="analysis-source-note">Source : '+esc(h.source||'source non précisée')+'. '+esc(h.note||'Historique descriptif, sans influence sur les probabilités.')+'</p>';
 }
 
+function renderSportScoreLive(m){
+ const data=m.sportscore_live?.match;if(!data)return '<section class="analysisnote" style="margin-top:10px"><strong>Complément SportScore</strong><p class="hint">Recherche des données SportScore à l’ouverture de la fiche. Les statistiques ne sont affichées que si la rencontre correspond exactement.</p></section>';
+ const rows=[],stats=data.stats;
+ if(Array.isArray(stats))stats.forEach((s,i)=>{if(!s||typeof s!=='object')return;const label=s.name||s.type||s.label||s.stat||('Statistique '+(i+1));const h=s.home??s.home_value??s.homeValue??s.local??s.team1,a=s.away??s.away_value??s.awayValue??s.visitor??s.team2;const value=(h!==undefined||a!==undefined)?String(h??'—')+' — '+String(a??'—'):JSON.stringify(s.value??s);rows.push('<div class="analysis-evidence-item"><strong>'+esc(label)+'</strong><small>'+esc(value)+'</small></div>');});
+ else if(stats&&typeof stats==='object')Object.entries(stats).forEach(([k,v])=>rows.push('<div class="analysis-evidence-item"><strong>'+esc(k.replace(/[_-]+/g,' '))+'</strong><small>'+esc(typeof v==='object'?JSON.stringify(v):v)+'</small></div>'));
+ const incidents=Array.isArray(data.incidents)?data.incidents:[];
+ const eventHtml=incidents.slice(0,30).map(ev=>{const minute=ev.time??ev.minute??ev.elapsed??'—',type=ev.type??ev.name??ev.event??'Événement',player=ev.player_name??ev.player?.name??ev.player??'';return '<li>'+esc(minute)+'′ · '+esc(type)+(player?' · '+esc(player):'')+'</li>';}).join('');
+ const lineups=data.lineups&&typeof data.lineups==='object'?['home','away'].map(side=>{const team=data.lineups[side]??data.lineups[side+'_lineup'],players=Array.isArray(team)?team:Array.isArray(team?.players)?team.players:[];return players.length?'<p class="hint"><strong>'+(side==='home'?'Domicile':'Extérieur')+' :</strong> '+players.map(p=>esc(p.name??p.player_name??p.player?.name??p.player??'Joueur')).join(' · ')+'</p>':'';}).join(''):'';
+ return '<section class="prediction-panel" style="margin-top:10px"><div class="prediction-headline"><h5>COMPLÉMENT SPORTScore</h5><span class="prediction-confidence">Source externe</span></div>'+(rows.length?'<div class="analysis-evidence-grid">'+rows.join('')+'</div>':'<p class="hint">Aucune statistique détaillée communiquée pour cette rencontre.</p>')+(eventHtml?'<h5 style="margin-top:12px">ÉVÉNEMENTS</h5><ul>'+eventHtml+'</ul>':'')+(lineups?'<h5 style="margin-top:12px">COMPOSITIONS</h5>'+lineups:'')+'<p class="analysis-source-note">Données récupérées à l’ouverture de la fiche. <a href="https://sportscore.com/" target="_blank" rel="noopener noreferrer">Powered by SportScore</a>.</p></section>';
+}
 function renderEventStatistics(m){
  const box=$('dialogEventStatsPanel');if(!box)return;
  const recentSections=m.sport==='basketball'
@@ -954,7 +992,7 @@ function renderEventStatistics(m){
   return '<div class="analysis-evidence-item"><strong>'+esc(market.label)+' · confiance '+esc(confidence)+'</strong>'+side(m.home,home)+side(m.away,away)+totalMarkup+'</div>';
  }).join('')+'</div><p class="analysis-source-note">Modèle exploratoire de Poisson ; probabilités indicatives, non garanties.</p></section>':'';
  const eventBlock=cards?'<div class="analysis-evidence-grid">'+cards+'</div>':'<div class="analysisnote"><strong>Aucune statistique collective vérifiée reçue pour cette rencontre.</strong><p class="hint">Tirs, tirs cadrés, corners, cartons, fautes, hors-jeu, arrêts, touches, coups francs, penalties et buts par mi-temps restent en attente d’une source gratuite et exploitable. Aucune valeur ne sera estimée ni remplacée par zéro.</p></div>';
- box.innerHTML='<p class="hint"><strong>Statistiques événementielles vérifiées.</strong> Données issues des historiques disponibles auprès des sources intégrées (dont SportAPI.ai et ESPN). Les valeurs sont calculées ou reprises uniquement lorsqu’elles sont réellement fournies ; l’échantillon varie selon l’indicateur. Une donnée absente reste indisponible et n’est jamais remplacée par zéro. Ces valeurs décrivent les matchs précédents, pas la rencontre à venir.</p>'+eventBlock+(eventPredictionMarketBlock||statMarketBlock)+'<p class="analysis-source-note">Sources statistiques exploitées : '+esc(source||'aucune source événementielle confirmée')+sourceLink+'. Les indicateurs non couverts attendent une source exploitable.</p>';
+ box.innerHTML='<p class="hint"><strong>Statistiques événementielles vérifiées.</strong> Données issues des historiques disponibles auprès des sources intégrées (dont SportAPI.ai et ESPN). Les valeurs sont calculées ou reprises uniquement lorsqu’elles sont réellement fournies ; l’échantillon varie selon l’indicateur. Une donnée absente reste indisponible et n’est jamais remplacée par zéro. Ces valeurs décrivent les matchs précédents, pas la rencontre à venir.</p>'+eventBlock+(eventPredictionMarketBlock||statMarketBlock)+renderSportScoreLive(m)+'<p class="analysis-source-note">Sources statistiques exploitées : '+esc(source||'aucune source événementielle confirmée')+sourceLink+'. Les indicateurs non couverts attendent une source exploitable.</p>';
  const playerBox=$('dialogPlayerStatsPanel');
  if(playerBox)playerBox.innerHTML=players;
 }
@@ -1032,7 +1070,11 @@ async function openDetails(m){
   const details=await loadDetails(m);
   if(request!==dialogOpenRequest||!$('matchDialog').open)return;
   activeDetails=details||null;
-  const merged={...m,date:m.date||m.kickoff_utc,...(details||{})};
+  let sportscore=null;
+  try{sportscore=await loadSportScoreDetails(m);}catch(error){sportscore={error:error.message||'SportScore indisponible'};}
+  if(request!==dialogOpenRequest||!$('matchDialog').open)return;
+  const merged={...m,date:m.date||m.kickoff_utc,...(details||{}),...(sportscore?{sportscore_live:sportscore}:{})};
+  activeDetails=merged;
   if(merged.sport==='basketball'&&!merged.basketball_analysis)merged.basketball_analysis=basketballLab.get(matchId(merged))||null;
   activeMatch=merged;
   detail(merged);
