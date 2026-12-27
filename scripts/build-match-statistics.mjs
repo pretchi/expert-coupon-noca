@@ -29,6 +29,7 @@ const ALIASES = new Map(Object.entries({
   totalPasses:["totalpasses","passes","passes_total"],
   accuratePasses:["accuratepasses","passesaccurate","passes_completed"],
   passPct:["passpct","pass_accuracy","passes_accuracy"],
+  longballPct:["longballpct","long_ball_accuracy","longballs_accuracy"],
   totalCrosses:["totalcrosses","crosses"],
   accurateCrosses:["accuratecrosses","crossesaccurate"],
   totalClearance:["totalclearance","clearances"],
