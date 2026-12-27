@@ -60,19 +60,34 @@ if (archiveResearchFresh) for (const profile of Object.values(archiveResearch.te
     if (key && !archiveProfiles.has(key)) archiveProfiles.set(key, profile);
   }
 }
+// The refreshed knowledge base contains more verified club histories than archive-research alone.
+const knowledgeProfiles = new Map();
+for (const profile of Object.values(knowledgeDatabase.teams || {})) {
+  if (profile.sport !== "football" && !(profile.sports || []).includes("football")) continue;
+  for (const name of [profile.name, ...(profile.aliases || [])]) {
+    for (const key of [normalize(name), normalizeTeam(name)]) {
+      if (!key) continue;
+      const previous = knowledgeProfiles.get(key);
+      if (!previous || (profile.last_results || []).length > (previous.last_results || []).length) {
+        knowledgeProfiles.set(key, profile);
+      }
+    }
+  }
+}
 const archiveResultsFor = (teamName, kickoff) => {
-  const profile = archiveProfiles.get(normalizeTeam(teamName)) || archiveProfiles.get(normalize(teamName));
-  return (profile?.last_results || []).filter(row => {
+  const keys = [normalizeTeam(teamName), normalize(teamName)];
+  const profiles = [...new Set(keys.flatMap(key => [archiveProfiles.get(key), knowledgeProfiles.get(key)]).filter(Boolean))];
+  return profiles.flatMap(profile => profile.last_results || []).filter(row => {
     const date = Date.parse(row.date || ""), verified = Date.parse(row.verified_at || "");
     return Number.isFinite(date) && date < kickoff && date >= kickoff - 180 * 86400000 &&
       Number.isFinite(verified) && verified <= Date.now() && isHttpUrl(row.source_url) &&
       Number.isFinite(Number(row.goals_for ?? row.score_for)) && Number.isFinite(Number(row.goals_against ?? row.score_against));
   }).map(row => ({
-    sport: "football", event_id: String(row.event_id || row.match_id || ""), date: new Date(row.date).toISOString(),
-    competition: row.competition || null, opponent: row.opponent || null, venue: row.venue || null,
+    sport: "football", event_id: String(row.event_id || row.match_id || row.id || ""), date: new Date(row.date).toISOString(),
+    competition: row.competition || null, opponent: row.opponent || null, venue: row.venue || row.side || null,
     goals_for: Number(row.goals_for ?? row.score_for), goals_against: Number(row.goals_against ?? row.score_against),
     halftime_goals_for: row.halftime_goals_for ?? null, halftime_goals_against: row.halftime_goals_against ?? null,
-    result: row.result || row.outcome, source: row.source || "Archive vérifiée", source_url: row.source_url,
+    result: row.result || row.outcome, source: row.source || "Historique vérifié", source_url: row.source_url,
     verified_at: row.verified_at, license: row.license || null, archived: true
   }));
 };
@@ -81,9 +96,12 @@ const mergeVerifiedResults = (liveRows, archiveRows, kickoff) => {
   for (const row of [...liveRows, ...archiveRows]) {
     const date = Date.parse(row.date || "");
     if (!Number.isFinite(date) || date >= kickoff || !isValidFootballResult(row) || !isHttpUrl(row.source_url) || !Date.parse(row.verified_at || "")) continue;
-    const key = row.event_id ? String(row.event_id) : [date, normalize(row.opponent), row.goals_for, row.goals_against].join("|");
+    // Different providers often assign different IDs to the same completed match.
+    // Deduplicate by match facts to avoid double-counting one result in the Poisson model.
+    const key = [new Date(date).toISOString().slice(0, 10), normalize(row.opponent),
+      String(row.venue || ""), row.goals_for, row.goals_against].join("|");
     const previous = unique.get(key);
-    if (!previous || row.archived === true) unique.set(key, row);
+    if (!previous || row.archived !== true) unique.set(key, row);
   }
   return [...unique.values()].sort((a, b) => Date.parse(b.date) - Date.parse(a.date)).slice(0, 10);
 };
