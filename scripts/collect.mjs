@@ -582,50 +582,6 @@ function canonicalTeam(name) {
     .replace(/[\u0300-\u036f]/g, "").replace(/[^a-z0-9]+/g, " ").trim();
   return teamAliases.get(normalized) || normalized;
 }
- // SportScore's free widget endpoint supplies recent tennis results, not a complete
- // future schedule. Attach only verified player history to matching future fixtures.
- const tennisHistory = sportScoreTennisResults.filter(match => match.sport === "tennis" && match.status === "finished");
- function tennisPlayerHistory(player) {
-   return tennisHistory.filter(match =>
-     canonicalTeam(match.home) === canonicalTeam(player) || canonicalTeam(match.away) === canonicalTeam(player)
-   ).sort((a,b) => Date.parse(b.date) - Date.parse(a.date)).slice(0,5).map(match => {
-     const isHome = canonicalTeam(match.home) === canonicalTeam(player);
-     const opponent = isHome ? match.away : match.home;
-     const ownScore = isHome ? match.home_score : match.away_score;
-     const opponentScore = isHome ? match.away_score : match.home_score;
-     const ownNumber = Number(ownScore), opponentNumber = Number(opponentScore);
-     const result = ownScore !== null && ownScore !== undefined && opponentScore !== null && opponentScore !== undefined && Number.isFinite(ownNumber) && Number.isFinite(opponentNumber) && String(ownScore).trim() !== "" && String(opponentScore).trim() !== ""
-       ? (ownNumber > opponentNumber ? "win" : ownNumber < opponentNumber ? "loss" : "draw") : "unknown";
-     return {
-       date: match.date, opponent, competition: match.competition,
-       own_score: ownScore ?? null, opponent_score: opponentScore ?? null, result,
-       sets: match.sportscore_match_data?.periods || match.sportscore_match_data?.sets || null,
-       statistics: match.sportscore_match_data?.statistics || match.sportscore_match_data?.stats || null,
-       point_by_point: match.sportscore_match_data?.point_by_point || null,
-       events: match.sportscore_match_data?.events || null,
-       source: "SportScore", source_url: "https://sportscore.com/",
-       external_id: match.sportscore_match_id || match.id
-     };
-   });
- }
- for (const fixture of all) {
-   const fixtureKickoff = Date.parse(fixture.date || "");
-   if (String(fixture.sport || "").toLowerCase() !== "tennis" || !Number.isFinite(fixtureKickoff) || fixtureKickoff <= Date.now()) continue;
-   const homeHistory = tennisPlayerHistory(fixture.home);
-   const awayHistory = tennisPlayerHistory(fixture.away);
-   if (!homeHistory.length && !awayHistory.length) continue;
-   fixture.sportscore_player_form = {
-     home: { player: fixture.home, matches: homeHistory, sample_size: homeHistory.length },
-     away: { player: fixture.away, matches: awayHistory, sample_size: awayHistory.length }
-   };
-   fixture.sources = [...new Set([...(fixture.sources || []), ...(fixture.source ? [fixture.source] : []), "SportScore"])];
-   fixture.source_records = [...(fixture.source_records || []), ...[...homeHistory, ...awayHistory].map(row => ({
-     source: "SportScore", source_url: row.source_url, external_id: row.external_id,
-     verified_at: new Date().toISOString(), role: "tennis_player_recent_results"
-   }))];
- }
-// Merge the weekly refresh with the current calendar. Daily archive automation
-// removes completed/past fixtures; until then, previously collected fixtures survive.
 let previousMatches = [];
 try {
   const previous = JSON.parse(await fs.readFile("data/matches.json", "utf8"));
