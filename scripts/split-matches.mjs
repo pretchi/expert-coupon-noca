@@ -45,7 +45,7 @@ for (let i = 0; i < chunks.length; i++) {
 const keep = new Set(names);
 for (const entry of await fs.readdir(dir)) {
   const number = entry.slice(8, -5);
-  if (entry.startsWith("matches-") && entry.endsWith(".json") && number.length === 4 && /^\\d{4}$/.test(number) && !keep.has(entry)) {
+  if (entry.startsWith("matches-") && entry.endsWith(".json") && number.length === 4 && /^\d{4}$/.test(number) && !keep.has(entry)) {
     await fs.unlink(path.join(dir, entry));
   }
 }
