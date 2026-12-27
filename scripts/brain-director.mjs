@@ -128,7 +128,7 @@ const counts = Object.fromEntries(["completed", "in_progress", "queued", "review
   [status, orders.filter(order => order.status === status).length]));
 const output = {
   schema_version: 2, generated_at: nowIso, brain: "expert-coupon-central-director-v2",
-  execution_policy: "Orchestrateur déterministe : les statuts reflètent les sorties réellement disponibles. Les rôles sans exécuteur dédié restent en attente; aucune autonomie LLM n'est simulée.",
+  execution_policy: "Orchestration à dépendances non bloquantes : chaque rôle avance indépendamment sur ses propres preuves et peut proposer des sous-tâches utiles dans son domaine. Les transmissions coordonnent les travaux sans imposer d'ordre. Les scripts actuels restent déterministes; aucune autonomie LLM n'est simulée.",
   decision_policy: [
     "Limiter les analyses approfondies aux rencontres des 72 prochaines heures; conserver le calendrier complet des rencontres à venir.",
     "Traiter les sports absents, anomalies et concentrations de fournisseurs.",
