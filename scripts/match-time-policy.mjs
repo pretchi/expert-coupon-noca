@@ -1,14 +1,12 @@
 export function staleUpcomingGraceHours(sport) {
   const value = String(sport || "").trim().toLowerCase();
   if (value === "cricket") return 36;
-  if (value === "tennis") return 8;
   if (value === "football" || value === "basketball") return 3;
   return 12;
 }
 
 export function staleLiveGraceHours(sport) {
   const value = String(sport || "").trim().toLowerCase();
-  if (value === "tennis") return 18;
   if (value === "cricket") return 48;
   if (value === "football" || value === "basketball") return 12;
   return 24;
