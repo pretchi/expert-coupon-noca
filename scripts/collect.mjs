@@ -313,7 +313,7 @@ for (const [index, [slug, label]] of espnLeaguesThisCycle.entries()) {
         .map(value => String(value).slice(0, 10).replaceAll("-", ""))
         .filter(value => /^\d{8}$/.test(value) && value >= dateStart && value <= dateEnd))]
         .sort();
-      const daysPerCycle = Math.min(1, availableDays.length);
+      const daysPerCycle = Math.min(7, availableDays.length);
       const dayOffset = availableDays.length ? (rotationSlot * daysPerCycle) % availableDays.length : 0;
       const rotatedDays = availableDays.slice(dayOffset).concat(availableDays.slice(0, dayOffset));
       const upcomingDays = rotatedDays.slice(0, daysPerCycle);
@@ -459,7 +459,7 @@ for (const league of additionalEspnLeagues) {
         .map(value => String(value).slice(0, 10).replaceAll("-", ""))
         .filter(value => /^\d{8}$/.test(value) && value >= dateStart && value <= dateEnd))]
         .sort();
-      const daysPerCycle = Math.min(1, availableDays.length);
+      const daysPerCycle = Math.min(7, availableDays.length);
       const dayOffset = availableDays.length ? (rotationSlot * daysPerCycle) % availableDays.length : 0;
       const rotatedDays = availableDays.slice(dayOffset).concat(availableDays.slice(0, dayOffset));
       const days = rotatedDays.slice(0, daysPerCycle);
@@ -898,8 +898,8 @@ await fs.writeFile("data/matches.json", JSON.stringify({
   collection_rotation: {
     cycle_hours: 4,
     thesportsdb_competitions_per_cycle: THESPORTSDB_LEAGUES_PER_CYCLE,
-    espn_football_calendar_days_per_competition: 1,
-    espn_additional_sport_calendar_days_per_competition: 1,
+    espn_football_calendar_days_per_competition: 7,
+    espn_additional_sport_calendar_days_per_competition: 7,
     upcoming_fixture_window_hours: COLLECTION_WINDOW_HOURS,
     finished_fixture_recheck_days: FINISHED_RECHECK_DAYS,
     slot: rotationSlot
