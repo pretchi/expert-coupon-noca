@@ -1,0 +1,129 @@
+/* EXPERT COUPON — CHAMPAGNE GOLD REFINEMENT
+   Palette harmonisée + surfaces moins carrées. Couche visuelle uniquement. */
+:root{
+  --ec-bg:#0b0a08!important;
+  --ec-paper:#17140f!important;
+  --ec-ink:#f5efdf!important;
+  --ec-muted:#b7aa90!important;
+  --ec-line:rgba(205,174,111,.22)!important;
+  --ec-navy:#241d12!important;
+  --ec-teal:#c9a45b!important;
+  --ec-teal-soft:rgba(201,164,91,.13)!important;
+  --ec-gold:#d9b96f!important;
+  --ec-shadow:0 14px 34px rgba(0,0,0,.28)!important;
+  --gold:#d9b96f!important;
+  --amber:#d9b96f!important;
+}
+html,body{background-color:#0b0a08!important;color:#f5efdf!important}
+body{
+ background:
+  radial-gradient(ellipse at 50% -20%,rgba(201,164,91,.13),transparent 48%),
+  linear-gradient(180deg,#17140f 0%,#0b0a08 100%)!important;
+ color:#f5efdf!important;
+}
+h1,h2,h3,h4,h5,h6,strong,b,label,legend{color:#f5efdf}
+a{color:#e1c47f!important}
+a:hover{color:#f5dfaa!important}
+.top,.site-header,header.top,.site-nav,.mainnav,.toolbar,.controls,.filter-actions,
+.calendar-tools,.calendarbar,.sport-filter,.workspace-nav a{
+ background:linear-gradient(135deg,#211b12,#14110c)!important;
+ border-color:rgba(217,185,111,.22)!important;
+ color:#f5efdf!important;
+ box-shadow:0 8px 22px rgba(0,0,0,.22)!important;
+}
+.site-nav,.mainnav{border-radius:16px!important;padding:7px!important}
+.site-nav a,.mainnav a{color:#d8c9a8!important;border-radius:11px!important}
+.site-nav a.active,.site-nav a.navactive,.mainnav a.active,.mainnav a.navactive{
+ background:linear-gradient(115deg,#e8d39b,#b78c45)!important;
+ color:#21190e!important;border-color:rgba(244,222,168,.72)!important;
+}
+.hero,.hero-premium,.hero-card,.banner{
+ background:
+  radial-gradient(ellipse at 82% 38%,rgba(217,185,111,.16),transparent 46%),
+  linear-gradient(125deg,#302719,#19150f 76%)!important;
+ border:1px solid rgba(217,185,111,.32)!important;
+ border-left:3px solid #c9a45b!important;
+ border-radius:22px!important;
+ box-shadow:0 16px 38px rgba(0,0,0,.30)!important;
+}
+.hero h1,.hero h2,.hero-premium h1,.hero-premium h2,.hero-copy h2{color:#fff5dc!important}
+.eyebrow,.hero .eyebrow,.hero-copy .eyebrow,.sectionhead h3,.section-title,
+.live-kicker,.live-section-title{color:#d9b96f!important}
+.section,.panel,.card,.match,.match-card,.stat,.metric,.stat-card,.selection,
+.coupon-card,.analysis-tile,.report-card,.source-card,.prediction-card,
+.live-home-card,.agent-card,.tile,.widget,.empty,.day,.market,.model,.agent,
+.order,.detailgrid>div,.detail,.data-card,.data-bank,.live-home,.sport-card,
+.sport-tile,.ecf-card,.live-card,.live-empty{
+ background:linear-gradient(145deg,#211c14,#17130e)!important;
+ color:#f5efdf!important;
+ border:1px solid rgba(205,174,111,.20)!important;
+ border-radius:16px!important;
+ box-shadow:0 9px 24px rgba(0,0,0,.22)!important;
+}
+.match,.match-card,.tile,.analysis-tile{border-radius:17px!important}
+.match:hover,.match-card:hover,.card:hover,.tile:hover,.sport-card:hover{
+ border-color:rgba(217,185,111,.48)!important;
+ box-shadow:0 13px 30px rgba(0,0,0,.30)!important;
+}
+.match.priority,.market.featured,.selection.featured{
+ background:linear-gradient(145deg,#302719,#20190f)!important;
+ border-color:rgba(217,185,111,.52)!important;
+}
+button,.btn,.tab,.filter,.control,.daychip,.days button,.sport-filter button,
+input[type=button],input[type=submit],.ecf-btn{
+ background:linear-gradient(145deg,#2a2419,#1c1710)!important;
+ color:#e8dcc0!important;
+ border:1px solid rgba(205,174,111,.28)!important;
+ border-radius:12px!important;
+ box-shadow:none!important;
+}
+button.active,.btn.active,.tab.active,.filter.active,.control.active,
+.daychip.active,.days button.active,.sport-filter button.active,
+button.primary,.primary,.btn-primary,.ecf-btn.primary{
+ background:linear-gradient(115deg,#ead6a1,#c19a52)!important;
+ color:#21190e!important;
+ border-color:rgba(245,225,177,.72)!important;
+}
+input,select,textarea,.match-search input,.calendar-search,.ecf-search,.ecf-select{
+ background:#100e0a!important;color:#f5efdf!important;
+ border:1px solid rgba(205,174,111,.30)!important;border-radius:12px!important;
+}
+input::placeholder,textarea::placeholder{color:#a99b7f!important}
+input:focus,select:focus,textarea:focus{
+ border-color:#d9b96f!important;box-shadow:0 0 0 3px rgba(217,185,111,.13)!important;
+}
+.matchtop,.matchmeta,.matchbottom,.competition,.hint,.muted,.meta,
+.last-update,.live-updated,small,.ecf-muted{color:#b7aa90!important}
+.matchmeta span,.match-card .compact-footer,.sport-tag,.team-logo,.live-ball{
+ background:#100e0a!important;border-color:rgba(205,174,111,.20)!important;color:#dfc27d!important;
+}
+.team,.teamname,.team-name,.score,.live-score{color:#f5efdf!important}
+.matchtime,.prioritytag,.statuslabel,.dayheading,.daychip.active,.statepill,
+.live-state,.live-count,.ecf-pill{
+ background:rgba(145,109,48,.17)!important;color:#e5cb8d!important;
+ border-color:rgba(217,185,111,.34)!important;
+}
+.notice,.note,.analysisnote,.empty-state,.ecf-alert{
+ background:rgba(39,31,19,.78)!important;color:#e5dac2!important;
+ border-color:rgba(205,174,111,.22)!important;border-radius:13px!important;
+}
+table{background:#17140f!important;border-color:rgba(205,174,111,.22)!important}
+thead th,th{background:#2a2217!important;color:#e9d39c!important}
+td,th{border-color:rgba(205,174,111,.16)!important;color:#e9e0ce!important}
+tbody tr:nth-child(even){background:rgba(217,185,111,.025)!important}
+dialog,.dialog{background:#17140f!important;color:#f5efdf!important;border-color:rgba(217,185,111,.34)!important;border-radius:19px!important}
+dialog h1,dialog h2,dialog h3,dialog h4,dialog strong{color:#f5efdf!important}
+footer,.footer{border-color:rgba(205,174,111,.18)!important;color:#b7aa90!important}
+hr{border-color:rgba(205,174,111,.18)!important}
+:focus-visible{outline:2px solid #d9b96f!important;outline-offset:3px}
+.live-header,.live-nav{background:linear-gradient(135deg,#211b12,#14110c)!important;border-color:rgba(217,185,111,.22)!important}
+.live-brand span,.live-hero h1 span,.live-kicker,.live-section-title,.live-league{color:#d9b96f!important}
+.live-card,.live-empty{border-radius:16px!important}
+.live-filter{border-radius:12px!important}
+.live-filter.active{background:linear-gradient(115deg,#ead6a1,#c19a52)!important;color:#21190e!important}
+@media(max-width:650px){
+ .site-nav{background:#17140f!important}
+ .matches,.daymatches{grid-template-columns:1fr!important}
+ .hero,.hero-premium{border-radius:18px!important}
+ .section,.panel,.card,.match,.match-card,.tile,.ecf-card{border-radius:15px!important}
+}
