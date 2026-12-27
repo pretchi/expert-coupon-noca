@@ -54,8 +54,13 @@ for (const day of days) {
       ...(eventMarkets ? { event_prediction_markets: eventMarkets } : {})
     };
     const fileKey = Buffer.from(String(detail.id), "utf8").toString("base64url");
-    const content = JSON.stringify(row) + "\n";
-    await fs.writeFile(path.join(dayDir, fileKey + ".json"), content);
+    const outputPath = path.join(dayDir, fileKey + ".json");
+    let previous = null;
+    try { previous = JSON.parse(await fs.readFile(outputPath, "utf8")); } catch {}
+    const stableRow = preserveUnchangedTimestamps(row, previous);
+    const content = JSON.stringify(stableRow) + "\n";
+    expectedFiles.add(outputPath);
+    await writeTextIfChanged(outputPath, content);
     totalBytes += Buffer.byteLength(content);
     written++;
   }
@@ -63,4 +68,13 @@ for (const day of days) {
 if (missing) {
   throw new Error("Public detail files are incomplete: " + missing + " calendar fixtures have no detailed record.");
 }
+// Remove only stale files after the new complete set has passed validation.
+async function removeStale(dir) {
+  for (const entry of await fs.readdir(dir, { withFileTypes: true })) {
+    const file = path.join(dir, entry.name);
+    if (entry.isDirectory()) { await removeStale(file); try { await fs.rmdir(file); } catch {} }
+    else if (entry.isFile() && entry.name.endsWith(".json") && !expectedFiles.has(file)) await fs.unlink(file);
+  }
+}
+await removeStale(outputDir);
 console.log("Built", written, "individual public match-detail files across", days.length, "days;", totalBytes, "bytes total.");
