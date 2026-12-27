@@ -9,7 +9,6 @@ const cachePath = "data/sportapi-team-statistics.json";
 const matchesPath = "data/matches.json";
 const MAX_TEAM_REQUESTS = 48;
 const MAX_STATS_REQUESTS = 60;
-const HISTORY_PER_TEAM = 5;
 const read = async (path, fallback) => {
   try { return JSON.parse(await fs.readFile(path, "utf8")); } catch { return fallback; }
 };
@@ -162,7 +161,7 @@ for (const team of (skipApiRequests ? [] : selectedTeams)) {
       const date = Date.parse(game.kickoff_utc || game.start || game.date || game.datetime || "");
       return isFinished(game.status) && Number.isFinite(date) && date < now.getTime();
     }).sort((a, b) => Date.parse(b.kickoff_utc || b.start || b.date || b.datetime) -
-      Date.parse(a.kickoff_utc || a.start || a.date || a.datetime)).slice(0, HISTORY_PER_TEAM);
+      Date.parse(a.kickoff_utc || a.start || a.date || a.datetime));
     teamGames.set(team.key, { team, games });
   } catch (error) {
     errors.push({ stage: "team_history", sport: team.sport, team_id: team.id, status: error.status || null,
