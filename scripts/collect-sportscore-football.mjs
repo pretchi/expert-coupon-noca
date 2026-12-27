@@ -105,7 +105,11 @@ try {
     const url=API+"/api/v1/fixtures/?sport=football&date="+date+"&limit=500&src=expert-coupon-noca";
     const payload=await fetchJson(url); requests++;
     const rows=rowsFrom(payload); received+=rows.length;
-  if (day===0) status.response_sample={top_level_keys:Object.keys(payload||{}).slice(0,30),row_keys:Object.keys(rows[0]||{}).slice(0,40),nested_match_keys:Object.keys(rows[0]?.match||rows[0]?.fixture||rows[0]?.event||{}).slice(0,40)};
+  if (day===0) status.response_sample={
+      top_level_keys:Object.keys(payload||{}).slice(0,30),
+      row_keys:Object.keys(rows[0]||{}).slice(0,40),
+      sample:{time:rows[0]?.time,status:rows[0]?.status,status_text:rows[0]?.status_text,home:rows[0]?.home,away:rows[0]?.away,url:rows[0]?.url,home_slug:rows[0]?.home_slug,away_slug:rows[0]?.away_slug,competition:rows[0]?.competition,competition_slug:rows[0]?.competition_slug}
+    };
     for(const row of rows){
       const match=compact(row);
       if(!match) continue;
