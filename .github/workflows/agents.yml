@@ -15,7 +15,6 @@ on:
       - "scripts/compact-archive-retention.mjs"
       - "scripts/build-match-statistics.mjs"
       - "scripts/collect-espn-event-statistics.mjs"
-      - "scripts/review-with-grok.mjs"
       - "scripts/build-public-match-details.mjs"
       - "scripts/simulate-matches.mjs"
       - "scripts/analyze-priority-matches.mjs"
@@ -123,12 +122,6 @@ jobs:
           OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
           OPENAI_FREE_QUOTA_CONFIRMED: ${{ vars.OPENAI_FREE_QUOTA_CONFIRMED }}
         run: node scripts/run-agent-step.mjs "openai-review" "Run quota-limited OpenAI secondary review" "scripts/review-with-openai.mjs"
-      - name: Run one independent Grok secondary review (maximum one request per day)
-        continue-on-error: true
-        env:
-          XAI_API_KEY: ${{ secrets.XAI_API_KEY }}
-          XAI_FREE_QUOTA_CONFIRMED: "true"
-        run: node scripts/run-agent-step.mjs "grok-review" "Run quota-limited independent Grok secondary review" "scripts/review-with-grok.mjs"
       - name: Run guarded Groq secondary review (Free plan only, one request every 7 days)
         continue-on-error: true
         env:
