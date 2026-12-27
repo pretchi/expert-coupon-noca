@@ -118,6 +118,18 @@ jobs:
         timeout-minutes: 3
         continue-on-error: true
         run: node scripts/collect-espn-event-statistics.mjs
+      - name: Collect SportAPI.ai football fixtures
+        timeout-minutes: 5
+        continue-on-error: true
+        env:
+          SPORTAPI_API_KEY: ${{ secrets.SPORTAPI_API_KEY }}
+        run: node scripts/collect-sportapi.mjs
+      - name: Collect SportAPI.ai verified football team statistics
+        timeout-minutes: 5
+        continue-on-error: true
+        env:
+          SPORTAPI_API_KEY: ${{ secrets.SPORTAPI_API_KEY }}
+        run: node scripts/collect-sportapi-team-statistics.mjs
       - name: Build verified recent-match statistics for upcoming football fixtures
         run: |
           node --check scripts/build-match-statistics.mjs
