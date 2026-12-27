@@ -1,6 +1,8 @@
 import fs from "node:fs/promises";
 
 const source = JSON.parse(await fs.readFile("data/matches.json", "utf8"));
+let matchStatistics = { fixtures: {} };
+try { matchStatistics = JSON.parse(await fs.readFile("data/match-statistics.json", "utf8")); } catch {}
 const promptCatalog = JSON.parse(await fs.readFile("config/agent-prompts.json", "utf8"));
 const calendarAgent = promptCatalog.agents.find(agent => agent.id === "calendar-organizer");
 const rawMatches = Array.isArray(source.matches) ? source.matches : [];
@@ -240,6 +242,7 @@ for (const match of matches) {
     away_flag: match.away_flag ?? null,
     home_badge_url: resolvedTeamLogo(match, "home"),
     away_badge_url: resolvedTeamLogo(match, "away"),
+    verified_statistics: matchStatistics.fixtures?.[String(match.id)] || null,
     competition: match.competition ?? "",
     status: match.status ?? "unknown",
     venue: match.venue ?? null,
