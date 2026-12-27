@@ -440,6 +440,19 @@ function renderSportScoreTennisHistory(m){
    }).join('')+'</div></div>':'';
  return '<section class="prediction-panel" style="margin-top:10px"><div class="prediction-headline"><h5>HISTORIQUE RÉCENT DES JOUEURS · SPORTScore</h5><span class="prediction-confidence">Résultats vérifiés</span></div>'+side('Domicile',form.home)+side('Extérieur',form.away)+'<p class="analysis-source-note"><a href="https://sportscore.com/" target="_blank" rel="noopener noreferrer">Powered by SportScore</a>. Historique descriptif ; aucune statistique absente n’est estimée.</p></section>';
 }
+function renderSportScoreContext(m){
+ const context=m?.sportscore_context;if(!context)return '';
+ const rowsOf=(value,keys)=>{if(Array.isArray(value))return value;for(const key of keys){if(Array.isArray(value?.[key]))return value[key];if(Array.isArray(value?.data?.[key]))return value.data[key];}if(Array.isArray(value?.data))return value.data;return [];};
+ const teamRows=(title,value)=>{const rows=rowsOf(value,['matches','fixtures','events','results']);if(!rows.length)return '';return '<div class="market"><strong>'+esc(title)+' · '+rows.length+' rencontre(s) répertoriée(s)</strong>'+rows.slice(0,8).map(row=>{const date=row.date||row.start_time||row.kickoff||row.utcDate||'';const home=row.home?.name||row.home_team?.name||row.home||row.team1?.name||'';const away=row.away?.name||row.away_team?.name||row.away||row.team2?.name||'';const score=row.score||row.result||((row.home_score!==undefined&&row.away_score!==undefined)?row.home_score+'–'+row.away_score:'');return '<p class="hint">'+esc(date?String(date).slice(0,10):'Date non communiquée')+' · '+esc(home||row.opponent||row.team||'Rencontre')+(away?' — '+esc(away):'')+(score?' · '+esc(typeof score==='object'?JSON.stringify(score):score):'')+'</p>';}).join('')+'</div>';};
+ const competition=context.competition||{};
+ const standings=rowsOf(competition.standings,['standings','table','rows','teams']);
+ const scorers=rowsOf(competition.top_scorers,['players','scorers','top_scorers','rows']);
+ const assists=rowsOf(competition.top_assists,['players','scorers','top_scorers','rows']);
+ const table=rows=>rows.slice(0,12).map((row,index)=>'<tr><td>' + esc(row.position??row.rank??index+1) + '</td><td>'+esc(row.team?.name||row.team_name||row.name||row.player?.name||row.player_name||row.player||'—')+'</td><td>'+esc(row.points??row.pts??row.goals??row.total??'—')+'</td><td>'+esc(row.played??row.matches??row.assists??'—')+'</td></tr>').join('');
+ const tableBlock=(title,rows,firstLabel,secondLabel)=>rows.length?'<div class="market"><strong>'+esc(title)+'</strong><table><thead><tr><th>#</th><th>'+firstLabel+'</th><th>'+secondLabel+'</th><th>Matchs / passes</th></tr></thead><tbody>'+table(rows)+'</tbody></table></div>':'';
+ const sections=[teamRows(m.home+' · calendrier SportScore',context.home_team_schedule),teamRows(m.away+' · calendrier SportScore',context.away_team_schedule),tableBlock('Classement SportScore',standings,'Équipe','Pts'),tableBlock('Meilleurs buteurs SportScore',scorers,'Joueur','Buts'),tableBlock('Meilleurs passeurs SportScore',assists,'Joueur','Passes')].filter(Boolean);
+ return sections.length?'<section class="prediction-panel"><h5>DONNÉES COMPLÉMENTAIRES SPORTScore</h5>'+sections.join('')+'<p class="analysis-source-note"><a href="https://sportscore.com/" target="_blank" rel="noopener noreferrer">Powered by SportScore</a> · données publiées par le fournisseur, sans extrapolation.</p></section>':'';
+}
 function renderEventStatistics(m){
  const box=$('dialogEventStatsPanel');if(!box)return;
  const recentSections=m.sport==='basketball'
@@ -586,10 +599,12 @@ function renderEventStatistics(m){
   return '<div class="analysis-evidence-item"><strong>'+esc(label)+' · total attendu '+expected.toFixed(1)+'</strong>'+partial+'<small>'+sampleLabel+' · '+homeN+' / '+awayN+' observation(s) vérifiées</small><div class="prediction-score-list">'+lineHtml+'</div></div>';
  }).filter(Boolean).join('');
  const statMarketBlock=statPredictionCards?'<section class="prediction-panel"><div class="prediction-headline"><h5>PRÉDICTIONS DES STATISTIQUES DE MATCH</h5><span class="prediction-confidence">Données disponibles</span></div><p class="hint">Estimations calculées à partir des moyennes historiques réellement observées pour chaque équipe. Les seuils utilisent une approximation de Poisson ; la fiabilité dépend du nombre d’observations et ces estimations ne sont pas des garanties.</p><div class="analysis-evidence-grid">'+statPredictionCards+'</div></section>':'';
- const eventPredictionMarkets=m.event_prediction_markets?.markets||[];
+ const verifiedEventPrediction=m.verified_statistics?.event_prediction_markets||{};
+ const eventPredictionMarkets=m.event_prediction_markets?.markets||verifiedEventPrediction.markets||[];
+ const eventPredictionConfidence=m.event_prediction_markets?.confidence||verifiedEventPrediction.confidence||'limitée';
  const eventMarketPct=value=>Number.isFinite(Number(value))?Number(value).toFixed(1)+'%':'—';
  const eventMarketLines=rows=>(rows||[]).map(row=>'<span class="prediction-score-chip">+ '+esc(row.line)+' · <b>'+eventMarketPct(row.over_percent)+'</b> <small>− '+eventMarketPct(row.under_percent)+'</small></span>').join('');
- const eventPredictionMarketBlock=eventPredictionMarkets.length?'<section class="prediction-panel"><div class="prediction-headline"><h5>PRONOSTICS DES STATISTIQUES VÉRIFIÉES</h5><span class="prediction-confidence">'+esc(m.event_prediction_markets.confidence||'limitée')+'</span></div><p class="hint">Estimations de marchés de comptage à partir des moyennes historiques réellement vérifiées. Les marchés d’une seule équipe restent visibles si l’autre côté manque ; aucun total combiné n’est alors inventé.</p><div class="analysis-evidence-grid">'+eventPredictionMarkets.map(market=>{
+ const eventPredictionMarketBlock=eventPredictionMarkets.length?'<section class="prediction-panel"><div class="prediction-headline"><h5>PRONOSTICS DES STATISTIQUES VÉRIFIÉES</h5><span class="prediction-confidence">'+esc(eventPredictionConfidence)+'</span></div><p class="hint">Estimations de marchés de comptage à partir des moyennes historiques réellement vérifiées. Les marchés d’une seule équipe restent visibles si l’autre côté manque ; aucun total combiné n’est alors inventé.</p><div class="analysis-evidence-grid">'+eventPredictionMarkets.map(market=>{
   const home=market.home||{},away=market.away||{},total=market.total;
   const confidence=({moderate:'modérée',limited:'limitée',very_limited:'très faible'})[market.confidence]||market.confidence||'limitée';
   const side=(name,item)=>item.expected===null||item.expected===undefined?'':('<small>'+esc(name)+' : '+Number(item.expected).toFixed(1)+'/match · '+esc(item.sample_size||0)+' observation(s)</small>'+('<div class="prediction-score-list">'+eventMarketLines(item.lines)+'</div>'));
@@ -599,7 +614,7 @@ function renderEventStatistics(m){
  const eventBlock=cards?'<div class="analysis-evidence-grid">'+cards+'</div>':'<div class="analysisnote"><strong>Aucune statistique collective vérifiée reçue pour cette rencontre.</strong><p class="hint">Tirs, tirs cadrés, corners, cartons, fautes, hors-jeu, arrêts, touches, coups francs, penalties et buts par mi-temps restent en attente d’une source gratuite et exploitable. Aucune valeur ne sera estimée ni remplacée par zéro.</p></div>';
  box.innerHTML='<p class="hint"><strong>Statistiques événementielles vérifiées.</strong> Données issues des historiques disponibles auprès des sources intégrées (dont SportAPI.ai et ESPN). Les valeurs sont calculées ou reprises uniquement lorsqu’elles sont réellement fournies ; l’échantillon varie selon l’indicateur. Une donnée absente reste indisponible et n’est jamais remplacée par zéro. Ces valeurs décrivent les matchs précédents, pas la rencontre à venir.</p>'+eventBlock+(eventPredictionMarketBlock||statMarketBlock)+renderSportScoreTennisHistory(m)+'<p class="analysis-source-note">Sources statistiques exploitées : '+esc(source||'aucune source événementielle confirmée')+sourceLink+'. Les indicateurs non couverts attendent une source exploitable.</p>';
  const playerBox=$('dialogPlayerStatsPanel');
- if(playerBox)playerBox.innerHTML=players;
+ if(playerBox)playerBox.innerHTML=players+renderSportScoreContext(m);
 }
 
 function loadTeamAnalysis(m){
