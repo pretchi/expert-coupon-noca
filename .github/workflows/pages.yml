@@ -25,7 +25,7 @@ on:
       - "data/ollama-agent-memory.json"
       - ".github/workflows/pages.yml"
   workflow_run:
-    workflows: ["Collect official team badges"]
+    workflows: ["Collect official team badges", "Collect sports fixtures"]
     types: [completed]
     branches: [main]
   workflow_dispatch:
