@@ -58,6 +58,20 @@ if (!home.includes('assets/ec-marketplace.css') || !home.includes('assets/ec-mar
   throw new Error("The sports marketplace layout is not fully connected.");
 }
 console.log("Validated sports marketplace layout and competition navigation.");
+const professionalCss = fs.readFileSync("assets/ec-professional.css", "utf8");
+const navigationScript = fs.readFileSync("assets/ec-navigation.js", "utf8");
+for (const page of ["index.html", "calendar.html", "analysis.html", "status.html", "local-ai.html", "live.html", "coupon.html", "sportscore.html"]) {
+  if (!fs.readFileSync(page, "utf8").includes("assets/ec-navigation.js")) throw new Error("Unified navigation is missing from " + page);
+}
+if (!professionalCss.includes("@media(max-width:700px)") || !professionalCss.includes("#detail") ||
+    !navigationScript.includes("ec-professional.css") || !navigationScript.includes("else if(siteNav&&siteNav.parentElement)")) {
+  throw new Error("Professional responsive theme or accessible navigation fallback is incomplete.");
+}
+if (!fs.readFileSync("analysis.html", "utf8").includes("Jusqu’à 14 sélections") ||
+    !fs.readFileSync("analysis.html", "utf8").includes("slice(0,14)")) {
+  throw new Error("The best-pronostics list must be limited to 14 verified selections.");
+}
+console.log("Validated unified responsive theme, navigation fallback and 14-selection ranking.");
 const featureScript = fs.readFileSync("assets/ec-features.js", "utf8");
 new vm.Script(featureScript, { filename: "assets/ec-features.js" });
 const serviceWorker = fs.readFileSync("sw.js", "utf8");

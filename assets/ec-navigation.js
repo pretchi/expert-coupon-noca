@@ -1,9 +1,10 @@
 (()=>{'use strict';
+const theme=document.createElement('link');theme.rel='stylesheet';theme.href='./assets/ec-professional.css?v=1';document.head.appendChild(theme);
 const links=[['./index.html','⌂','Accueil'],['./live.html','●','En direct'],['./calendar.html','▦','Calendrier'],['./analysis.html','▥','Analyses'],['./coupon.html','▤','Coupon'],['./sportscore.html','◈','Scores'],['./status.html','◉','Pilotage'],['./local-ai.html','✦','IA locale']];
 const path=location.pathname.split('/').pop()||'index.html';
-const header=document.querySelector('.top,header.top,.site-header');
+const header=document.querySelector('.top,header.top,.site-header');const siteNav=document.querySelector('.site-nav');
 const make=(href,icon,label)=>{const a=document.createElement('a');a.href=href;a.innerHTML='<span>'+icon+'</span><span>'+label+'</span>';if(path===href.replace('./',''))a.classList.add('active');return a};
-const trigger=document.createElement('button');trigger.type='button';trigger.className='ec-menu-trigger';trigger.setAttribute('aria-label','Ouvrir le menu');trigger.setAttribute('aria-expanded','false');trigger.innerHTML='<span class="ec-bars">☰</span><span>Menu</span>';if(header)header.insertBefore(trigger,header.firstChild);
+const trigger=document.createElement('button');trigger.type='button';trigger.className='ec-menu-trigger';trigger.setAttribute('aria-label','Ouvrir le menu');trigger.setAttribute('aria-expanded','false');trigger.innerHTML='<span class="ec-bars">☰</span><span>Menu</span>';if(header)header.insertBefore(trigger,header.firstChild);else if(siteNav&&siteNav.parentElement)siteNav.parentElement.insertBefore(trigger,siteNav);
 const backdrop=document.createElement('div');backdrop.className='ec-drawer-backdrop';
 const drawer=document.createElement('aside');drawer.className='ec-drawer';drawer.setAttribute('aria-label','Menu principal');
 const head=document.createElement('div');head.className='ec-drawer-head';head.innerHTML='<div class="ec-drawer-brand">EXPERT <span>COUPON</span></div><button type="button" class="ec-drawer-close" aria-label="Fermer le menu">✕</button>';
