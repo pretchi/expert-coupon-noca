@@ -14,9 +14,16 @@ let knowledgeDatabase = { sport_history: { basketball: { results: {} } } };
 try { knowledgeDatabase = JSON.parse(await fs.readFile("data/match-knowledge.json", "utf8")); } catch {}
 const basketballHistoricalRows = Object.values(knowledgeDatabase.sport_history?.basketball?.results || {});
 const matches = Array.isArray(input.matches) ? input.matches : [];
-const priority = Array.isArray(board.priority_queue) ? board.priority_queue : [];
-const priorityIds = new Set(priority.map(item => String(item.match_id)));
-const selected = matches.filter(match => priorityIds.has(String(match.id)) && match.sport === "football");
+// Analyser toutes les rencontres de football à venir dans les 72 prochaines heures,
+ // pas uniquement les quelques matchs placés dans la file prioritaire.
+const analysisWindowEnd = Date.now() + 72 * 60 * 60 * 1000;
+const selected = matches.filter(match => {
+  const kickoff = Date.parse(match.date || "");
+  return match.sport === "football" &&
+    Number.isFinite(kickoff) && kickoff >= Date.now() && kickoff <= analysisWindowEnd &&
+    match.status !== "finished";
+});
+const selectedIds = new Set(selected.map(match => String(match.id)));
 const scheduleBase = "https://site.api.espn.com/apis/site/v2/sports/soccer";
 const leagueSlugs = new Map([
   ["English Premier League","eng.1"],["Premier League 2026/2027","eng.1"],["English Championship","eng.2"],
@@ -28,10 +35,13 @@ const leagueSlugs = new Map([
   ["Brazilian Serie A","bra.1"],["Argentine Primera División","arg.1"],
   ["Portuguese Primeira Liga","por.1"],["Turkish Süper Lig","tur.1"],
   ["Saudi Pro League","ksa.1"],
-  ["English League Championship","eng.2"],
+  ["English League Championship","eng.2"], ["Championship","eng.2"],
   ["Scottish Premier League","sco.1"],
-  ["English Premier League","eng.1"],
-  ["French Ligue 1","fra.1"]
+  ["English Premier League","eng.1"], ["Premier League","eng.1"],
+  ["French Ligue 1","fra.1"], ["Ligue 1","fra.1"],
+  ["Italian Serie A","ita.1"], ["Serie A","ita.1"],
+  ["Spanish La Liga","esp.1"], ["Primera Division","esp.1"],
+  ["Portuguese Primeira Liga","por.1"], ["Primeira Liga","por.1"]
 ]);
 const normalize = value => String(value || "").normalize("NFKD").toLowerCase()
   .replace(/[\u0300-\u036f]/g, "").replace(/[^a-z0-9]+/g, " ").trim();
@@ -416,7 +426,7 @@ function buildPrediction(homeResults, awayResults) {
 
 let enriched = 0;
 for (const match of matches) {
-  if (!priorityIds.has(String(match.id)) || match.sport !== "football") continue;
+  if (!selectedIds.has(String(match.id)) || match.sport !== "football") continue;
   const homeId = match.home_team_id ? String(match.home_team_id) : null;
   const awayId = match.away_team_id ? String(match.away_team_id) : null;
   const kickoff = Date.parse(match.date);
