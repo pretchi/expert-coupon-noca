@@ -46,9 +46,32 @@ const reports = [];
 const DEEP_REVIEW_WINDOW_HOURS = 168;
 // Les rencontres des 7 prochains jours entrent dans l'analyse approfondie pour récupérer la forme des équipes et alimenter les simulations.
 // Le calendrier général reste indépendant et conserve toutes les rencontres à venir.
+function hasFullVerifiedStatistics(match) {
+  const candidates = [match?.verified_statistics, match?.statistics].filter(value => value && typeof value === "object");
+  for (const item of candidates) {
+    const sides = ["home", "away"].map(side => item[side] || {});
+    const parentProof = Boolean((item.source && item.verified_at) || item.generated_at || item.sources_used?.length);
+    const sidesReady = sides.every(side => {
+      const metrics = side.metrics && typeof side.metrics === "object" && !Array.isArray(side.metrics) ? Object.keys(side.metrics).length : 0;
+      const proof = Boolean(side.source || side.source_url || side.source_count > 0 || side.sources?.length || side.source_urls?.length || parentProof);
+      return Number(side.sample_size) >= 3 && metrics >= 3 && proof;
+    });
+    if (sidesReady && (parentProof || sides.some(side => side.source_count > 0 || side.sources?.length || side.source_urls?.length))) return true;
+  }
+  const basket = match?.basketball_analysis || {};
+  return basket.status === "available" &&
+    Number(basket.home?.sample_size) >= 3 && Number(basket.away?.sample_size) >= 3 &&
+    basket.home?.metrics && Object.keys(basket.home.metrics).length >= 3 &&
+    basket.away?.metrics && Object.keys(basket.away.metrics).length >= 3 &&
+    Number.isFinite(Number(basket.projection?.total_points)) &&
+    Number(basket.evidence?.source_count) > 0 &&
+    Array.isArray(basket.evidence?.source_urls) && basket.evidence.source_urls.length > 0;
+}
 const priorityQueue = canonicalMatches
   .map(match => ({ match, kickoff: Date.parse(match.kickoff_utc || match.date) }))
-  .filter(item => sports.includes(item.match.sport) && Number.isFinite(item.kickoff) && item.kickoff >= now.getTime() && item.kickoff <= now.getTime() + DEEP_REVIEW_WINDOW_HOURS * 60 * 60 * 1000)
+  .filter(item => sports.includes(item.match.sport) && hasFullVerifiedStatistics(item.match) &&
+    Number.isFinite(item.kickoff) && item.kickoff >= now.getTime() &&
+    item.kickoff <= now.getTime() + DEEP_REVIEW_WINDOW_HOURS * 60 * 60 * 1000)
   .sort((a, b) => a.kickoff - b.kickoff);
 const priorityById = new Map(priorityQueue.map((item, index) => [String(item.match.id), {
   rank: index + 1,
