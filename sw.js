@@ -2,7 +2,7 @@ const CACHE='expert-coupon-shell-v4';
 const SHELL=[
   './','./index.html','./calendar.html','./analysis.html','./status.html',
   './local-ai.html','./live.html','./coupon.html','./sportscore.html',
-  './assets/ec-features.css','./assets/ec-features.js',
+  './assets/css/site.css','./assets/ec-features.css','./assets/ec-features.js',
   './assets/expert-coupon-design-system.css','./assets/expert-coupon-theme.css',
   './assets/ec-gold-refine.css','./assets/ec-professional.css',
   './assets/ec-navigation.css','./assets/ec-navigation.js',
