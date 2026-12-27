@@ -375,7 +375,7 @@ function detail(m){
   ['Statistiques récentes',hasStats],
   ['Forme récente',hasForm],
   ['Confrontations directes',hasH2H],
-  ...(m.sport==='football'?[['Tirs cadrés récents',!!(m.statistics?.home?.shots_on_target_per_match!==undefined&&m.statistics?.away?.shots_on_target_per_match!==undefined)],['Corners récents',!!(m.statistics?.home?.corners_per_match!==undefined&&m.statistics?.away?.corners_per_match!==undefined)]]:[])
+  ...(m.sport==='football'?[['Tirs cadrés récents',!!((m.statistics?.home?.shots_on_target_per_match!==undefined&&m.statistics?.away?.shots_on_target_per_match!==undefined)||(m.verified_statistics?.home?.metrics?.shotsOnTarget?.sample_size>0&&m.verified_statistics?.away?.metrics?.shotsOnTarget?.sample_size>0))],['Corners récents',!!((m.statistics?.home?.corners_per_match!==undefined&&m.statistics?.away?.corners_per_match!==undefined)||(m.verified_statistics?.home?.metrics?.wonCorners?.sample_size>0&&m.verified_statistics?.away?.metrics?.wonCorners?.sample_size>0))]]:[])
  ];
  const missing=checks.filter(x=>!x[1]).map(x=>x[0]);
  $('dialogState').textContent=hasStats||hasForm||hasH2H?'Données à recouper':'Diagnostic limité';
