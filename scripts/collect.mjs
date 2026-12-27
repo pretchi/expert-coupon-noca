@@ -362,20 +362,10 @@ async function appendAdditionalSportEvents(events, league) {
   const rows = [];
   for (const event of events || []) {
     diagnostics.events_seen++;
-    if (league.sport === "tennis") {
-      const groupings = Array.isArray(event.groupings) ? event.groupings : [];
-      diagnostics.groupings_seen += groupings.length;
-      for (const grouping of groupings) {
-        for (const competition of grouping.competitions || []) {
-          diagnostics.competitions_seen++;
-          rows.push({ event, competition, division: grouping.grouping?.displayName || null });
-        }
-      }
-    } else {
+ {
       const competition = event.competitions?.[0] || null;
       if (competition) diagnostics.competitions_seen++;
       rows.push({ event, competition, division: null });
-    }
   }
   for (const row of rows) {
     const { event, competition, division } = row;
@@ -392,7 +382,7 @@ async function appendAdditionalSportEvents(events, league) {
       continue;
     }
     const date = new Date(competition?.date || competition?.startDate || event.date || "");
-    const externalId = league.sport === "tennis" ? competition?.id : event.id;
+    const externalId = event.id;
     if (!externalId || !home || !away) {
       diagnostics.rejected_missing_id_or_players++;
       continue;
@@ -409,10 +399,7 @@ async function appendAdditionalSportEvents(events, league) {
       diagnostics.rejected_outside_collection_window++;
       continue;
     }
-    const tournament = league.sport === "tennis" ? (event.name || league.label) : null;
-    const competitionName = league.sport === "tennis"
-      ? [tournament, division].filter(Boolean).join(" — ")
-      : (event.league?.name || league.label);
+    const competitionName = event.league?.name || league.label;
     all.push({
       id: `espn-${league.sport}-${externalId}`,
       sport: league.sport,
