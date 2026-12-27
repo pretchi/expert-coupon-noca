@@ -12,11 +12,13 @@ const init=()=>{
  const compFavTitle=document.createElement('div');compFavTitle.className='ec-market-side-sub';compFavTitle.textContent='Compétitions favorites';
  const compFavList=document.createElement('div');compFavList.className='ec-market-favorites';
  const teamTitle=document.createElement('div');teamTitle.className='ec-market-side-sub';teamTitle.textContent='Équipes favorites';
+ const teamFavList=document.createElement('div');teamFavList.className='ec-market-team-favorites';
+ const addTeamTitle=document.createElement('div');addTeamTitle.className='ec-market-side-sub';addTeamTitle.textContent='Ajouter une équipe';
  const teamSearch=document.createElement('input');teamSearch.className='ec-market-team-search';teamSearch.type='search';teamSearch.placeholder='Rechercher une équipe…';teamSearch.setAttribute('aria-label','Rechercher une équipe à ajouter aux favoris');
  const teamList=document.createElement('div');teamList.className='ec-market-team-list';teamList.innerHTML='<div class="ec-market-competition-empty">Chargement des équipes…</div>';
  const links=document.createElement('div');links.className='ec-side-links';links.innerHTML='<a href="./calendar.html">▦ Calendrier complet</a><a href="./live.html">● Rencontres en direct</a><a href="./analysis.html">▥ Analyses disponibles</a>';
  const main=document.createElement('div');main.className='ec-market-main';
- sports.parentElement.insertBefore(shell,sports);shell.append(sidebar,main);sidebar.append(sports,compTitle,compList,compFavTitle,compFavList,teamTitle,teamSearch,teamList,links);
+ sports.parentElement.insertBefore(shell,sports);shell.append(sidebar,main);sidebar.append(sports,compTitle,compList,compFavTitle,compFavList,teamTitle,teamFavList,addTeamTitle,teamSearch,teamList,links);
  [search,filters,dashboard,stats,bank,heading,days,matchesHeading,matches].forEach(el=>{if(el)main.appendChild(el)});
  const title=document.createElement('div');title.className='ec-market-side-sub';title.textContent='Espace des rencontres';main.insertBefore(title,search);
  const input=document.getElementById('matchSearchInput');
@@ -38,6 +40,10 @@ const init=()=>{
   const rows=competitions.filter(x=>favoriteCompetitions.includes(x.key));
   compFavList.innerHTML=rows.length?rows.map(x=>'<button type="button" class="ec-market-favorite" data-competition="'+esc(x.name)+'" data-sport="'+esc(x.sport)+'"><span>★ '+esc(x.flag||'')+' '+esc(x.name)+'</span><small>'+x.count+'</small></button>').join(''):'<div class="ec-market-competition-empty">Utilise ☆ pour enregistrer une compétition.</div>';
  };
+ const renderTeamFavorites=()=>{
+  const rows=teams.filter(x=>favoriteTeams.includes(x.key));
+  teamFavList.innerHTML=rows.length?rows.map(x=>'<div class="ec-market-team-row"><button type="button" class="ec-market-team-name" data-team="'+esc(x.name)+'" data-sport="'+esc(x.sport)+'"><span>★ '+esc(x.flag||'🏅')+' '+esc(x.name)+'</span><small>'+esc(x.sportLabel)+'</small></button><button type="button" class="ec-market-fav-toggle" data-team-favorite="'+esc(x.key)+'" aria-label="Retirer des favoris">★</button></div>').join(''):'<div class="ec-market-competition-empty">Ajoute tes équipes avec ☆ dans la liste ci-dessous.</div>';
+ };
  const renderTeamList=()=>{
   const q=teamSearch.value.trim().toLocaleLowerCase('fr');
   const rows=teams.filter(x=>visibleSport(x)&&( !q||x.name.toLocaleLowerCase('fr').includes(q)||x.country.toLocaleLowerCase('fr').includes(q))).slice(0,28);
@@ -46,7 +52,7 @@ const init=()=>{
  const renderCompetitions=()=>{
   const rows=competitions.filter(visibleSport).slice().sort((a,b)=>b.count-a.count||a.name.localeCompare(b.name,'fr')).slice(0,36);
   compList.innerHTML=rows.length?rows.map(x=>'<div class="ec-market-competition-row"><button type="button" class="ec-market-competition" data-competition="'+esc(x.name)+'" data-sport="'+esc(x.sport)+'"><span>'+esc(x.flag||'')+' '+esc(x.name)+'</span><small>'+x.count+'</small></button><button type="button" class="ec-market-fav-toggle" data-competition-favorite="'+esc(x.key)+'" aria-label="'+(favoriteCompetitions.includes(x.key)?'Retirer des':'Ajouter aux')+' favoris">'+(favoriteCompetitions.includes(x.key)?'★':'☆')+'</button></div>').join(''):'<div class="ec-market-competition-empty">Aucune compétition à venir pour ce sport.</div>';
-  renderCompFavorites();renderTeamList();
+  renderCompFavorites();renderTeamFavorites();renderTeamList();
  };
  sports.addEventListener('click',e=>{const tab=e.target.closest('[data-sport]');if(!tab)return;activeSport=tab.dataset.sport||'all';renderCompetitions()});
  teamSearch.addEventListener('input',renderTeamList);
@@ -58,7 +64,7 @@ const init=()=>{
  compFavList.addEventListener('click',e=>{const b=e.target.closest('[data-competition]');if(b)chooseSearch(b.dataset.competition)});
  teamList.addEventListener('click',e=>{
   const fav=e.target.closest('[data-team-favorite]');
-  if(fav){const k=fav.dataset.teamFavorite;favoriteTeams=favoriteTeams.includes(k)?favoriteTeams.filter(x=>x!==k):[...favoriteTeams,k];save();renderTeamList();return}
+  if(fav){const k=fav.dataset.teamFavorite;favoriteTeams=favoriteTeams.includes(k)?favoriteTeams.filter(x=>x!==k):[...favoriteTeams,k];save();renderTeamFavorites();renderTeamList();return}
   const b=e.target.closest('[data-team]');if(b)chooseSearch(b.dataset.team,b.dataset.sport);
  });
  fetch('./data/calendar.json',{cache:'no-store'}).then(r=>{if(!r.ok)throw Error('calendar');return r.json()}).then(data=>{
@@ -75,7 +81,7 @@ const init=()=>{
   }
   competitions=[...cm.values()];teams=[...tm.values()].sort((a,b)=>a.name.localeCompare(b.name,'fr'));
   renderCompetitions();
- }).catch(()=>{compList.innerHTML='<div class="ec-market-competition-empty">Calendrier indisponible. Utilise la recherche ou le calendrier complet.</div>';renderCompFavorites();teamList.innerHTML='<div class="ec-market-competition-empty">Liste des équipes indisponible.</div>'});
+ }).catch(()=>{compList.innerHTML='<div class="ec-market-competition-empty">Calendrier indisponible. Utilise la recherche ou le calendrier complet.</div>';renderCompFavorites();teamFavList.innerHTML='<div class="ec-market-competition-empty">Favoris momentanément indisponibles.</div>';teamList.innerHTML='<div class="ec-market-competition-empty">Liste des équipes indisponible.</div>'});
 };
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init,{once:true});else init();
 })();
