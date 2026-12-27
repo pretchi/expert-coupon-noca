@@ -441,7 +441,8 @@ function renderSportScoreTennisHistory(m){
  return '<section class="prediction-panel" style="margin-top:10px"><div class="prediction-headline"><h5>HISTORIQUE RÉCENT DES JOUEURS · SPORTScore</h5><span class="prediction-confidence">Résultats vérifiés</span></div>'+side('Domicile',form.home)+side('Extérieur',form.away)+'<p class="analysis-source-note"><a href="https://sportscore.com/" target="_blank" rel="noopener noreferrer">Powered by SportScore</a>. Historique descriptif ; aucune statistique absente n’est estimée.</p></section>';
 }
 function renderSportScoreContext(m){
- const context=m?.sportscore_context;if(!context)return '';
+ const context=m?.sportscore_context||{};
+ const sportScoreDetail=m?.verified_statistics?.fixture_detail||m?.sportscore_live?.match||{};
  const rowsOf=(value,keys)=>{if(Array.isArray(value))return value;for(const key of keys){if(Array.isArray(value?.[key]))return value[key];if(Array.isArray(value?.data?.[key]))return value.data[key];}if(Array.isArray(value?.data))return value.data;return [];};
  const teamRows=(title,value)=>{const rows=rowsOf(value,['matches','fixtures','events','results']);if(!rows.length)return '';return '<div class="market"><strong>'+esc(title)+' · '+rows.length+' rencontre(s) répertoriée(s)</strong>'+rows.slice(0,8).map(row=>{const date=row.date||row.start_time||row.kickoff||row.utcDate||'';const home=row.home?.name||row.home_team?.name||row.home||row.team1?.name||'';const away=row.away?.name||row.away_team?.name||row.away||row.team2?.name||'';const score=row.score||row.result||((row.home_score!==undefined&&row.away_score!==undefined)?row.home_score+'–'+row.away_score:'');return '<p class="hint">'+esc(date?String(date).slice(0,10):'Date non communiquée')+' · '+esc(home||row.opponent||row.team||'Rencontre')+(away?' — '+esc(away):'')+(score?' · '+esc(typeof score==='object'?JSON.stringify(score):score):'')+'</p>';}).join('')+'</div>';};
  const competition=context.competition||{};
