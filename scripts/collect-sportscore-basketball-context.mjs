@@ -3,7 +3,7 @@ import fs from "node:fs/promises";
 const API="https://sportscore.com";
 const FIXTURES="data/sportscore-basketball-cache.json";
 const CACHE="data/sportscore-basketball-context-cache.json";
-const MAX_TEAMS=16,MAX_SEARCHES=24,MAX_COMPETITIONS=6,MAX_H2H=12;
+const MAX_TEAMS=24,MAX_SEARCHES=36,MAX_COMPETITIONS=8,MAX_H2H=12;
 const TTL=24*60*60*1000,now=new Date();
 const read=async(path,fallback)=>{try{return JSON.parse(await fs.readFile(path,"utf8"));}catch{return fallback;}};
 const write=async(path,value)=>{await fs.mkdir("data",{recursive:true});await fs.writeFile(path,JSON.stringify(value)+"\n");};
@@ -39,7 +39,7 @@ async function resolve(name){
  catch(e){errors++;console.warn("SportScore basketball search:",name,String(e).slice(0,100));if([403,429].includes(e.status))stopped=true;return null;}
 }
 for(const [name,known]of [...teams].slice(0,MAX_SEARCHES)){if(known||stopped)continue;const found=await resolve(name);if(found)teams.set(name,found);if([...teams.values()].filter(Boolean).length>=MAX_TEAMS)break;}
-for(const [name,known]of [...competitions].slice(0,6)){if(known||stopped)continue;const found=await resolve(name);if(found)competitions.set(name,found);if([...competitions.values()].filter(Boolean).length>=MAX_COMPETITIONS)break;}
+for(const [name,known]of [...competitions].slice(0,8)){if(known||stopped)continue;const found=await resolve(name);if(found)competitions.set(name,found);if([...competitions.values()].filter(Boolean).length>=MAX_COMPETITIONS)break;}
 for(const m of [...matches,...seedMatches]){m.sportscore_home_team_slug||=teams.get(m.home)||null;m.sportscore_away_team_slug||=teams.get(m.away)||null;m.sportscore_competition_slug||=competitions.get(m.competition)||null;}
 const scheduleRows=payload=>{if(Array.isArray(payload))return payload;for(const value of [payload?.matches,payload?.fixtures,payload?.events,payload?.results,payload?.data?.matches,payload?.data?.fixtures,payload?.data?.events,payload?.data?.results,payload?.data,payload?.items])if(Array.isArray(value))return value;return [];};
 const scheduleFixture=row=>{
