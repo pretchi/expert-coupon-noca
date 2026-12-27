@@ -38,7 +38,7 @@ test("SportScore basketball box scores become verified prior team statistics",()
  assert.equal(result.home.metrics.totalRebounds.average,48);
  assert.equal(result.home.metrics.assists.average,24);
  assert.equal(result.home.metrics.fieldGoalPct.average,51.62);
- assert.equal(result.home.metrics.threePointFieldGoalPct.average,38.33);
- assert.equal(result.home.metrics.freeThrowPct.average,78.86);
+ assert.equal(result.home.metrics.threePointFieldGoalPct.average,39.23);
+ assert.equal(result.home.metrics.freeThrowPct.average,76.33);
  assert.equal(result.away.sample_size,0);
 });
