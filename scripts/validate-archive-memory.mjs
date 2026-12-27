@@ -57,7 +57,7 @@ for (const [sport, row] of sportRows) {
 }
 if (!Array.isArray(research.retrieval_index)) fail("archive research retrieval index is missing");
 // The retrieval index is deduplicated and intentionally capped (currently 5,000 rows).
-const retrievalLimit = Math.max(1, Number(intelligence.retrieval_index_policy?.maximum_records || 5000));
+const retrievalLimit = Math.max(1, Number(research.retrieval_index_policy?.maximum_records || 5000));
 const expectedRetrievalRows = Math.min(sportArchiveTotal, retrievalLimit);
 if (research.retrieval_index.length !== expectedRetrievalRows) fail("bounded retrieval index count differs from unique archived records");
 
