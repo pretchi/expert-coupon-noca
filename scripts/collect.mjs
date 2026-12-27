@@ -22,7 +22,7 @@ const leagues = [
 const api = "https://www.thesportsdb.com/api/v1/json/123";
 const ROTATION_SLOT_MS = 4 * 60 * 60 * 1000;
 const rotationSlot = Math.floor(Date.now() / ROTATION_SLOT_MS);
-const THESPORTSDB_LEAGUES_PER_CYCLE = 4;
+const THESPORTSDB_LEAGUES_PER_CYCLE = 8;
 const thesportsdbOffset = (rotationSlot * THESPORTSDB_LEAGUES_PER_CYCLE) % leagues.length;
 const thesportsdbLeaguesThisCycle = leagues.slice(thesportsdbOffset)
   .concat(leagues.slice(0, thesportsdbOffset))
@@ -212,7 +212,7 @@ const espnLeagues = [
   ["uefa.nations", "UEFA Nations League"], ["fifa.world", "FIFA World Cup"]
 ];
 const espnBase = "https://site.api.espn.com/apis/site/v2/sports/soccer";
-const ESPN_FOOTBALL_LEAGUES_PER_CYCLE = 6;
+const ESPN_FOOTBALL_LEAGUES_PER_CYCLE = 12;
 const espnLeagueOffset = (rotationSlot * ESPN_FOOTBALL_LEAGUES_PER_CYCLE) % espnLeagues.length;
 const espnLeaguesThisCycle = espnLeagues.slice(espnLeagueOffset).concat(espnLeagues.slice(0, espnLeagueOffset)).slice(0, ESPN_FOOTBALL_LEAGUES_PER_CYCLE);
 const now = new Date();
