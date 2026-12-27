@@ -2108,5 +2108,21 @@ $('refresh').addEventListener('click',load);$('close').addEventListener('click',
 @media(min-width:651px) and (max-width:900px){#matches .daymatches.analysis-squares{grid-template-columns:repeat(3,minmax(0,1fr))!important}}
 @media(max-width:380px){#matches .home-analysis-tile{padding:7px!important;gap:4px!important}#matches .home-analysis-team .team-crest,#matches .home-team-fallback{width:29px!important;height:29px!important;min-width:29px!important;max-width:29px!important;flex-basis:29px!important}#matches .home-analysis-team strong{font-size:10px!important}}
 #matches .daymatches.analysis-squares[hidden]{display:none!important}
+
+/* Correctif mobile : une rencontre par ligne et équipes côte à côte */
+@media(max-width:650px){
+  .analysis-squares{grid-template-columns:minmax(0,1fr)!important}
+  .analysis-squares .analysis-tile{width:100%!important;aspect-ratio:1/1!important}
+  .analysis-squares .analysis-tile-teams{
+    display:grid!important;
+    grid-template-columns:minmax(0,1fr) auto minmax(0,1fr)!important;
+    align-items:center!important;
+    justify-items:center!important;
+    gap:6px!important;
+    width:100%!important;
+  }
+  .analysis-squares .analysis-tile-teams strong{min-width:0!important;text-align:center!important;overflow-wrap:anywhere!important}
+  .analysis-squares .analysis-tile-teams i{white-space:nowrap!important}
+}
 </style>
 </body></html>
