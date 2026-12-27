@@ -351,6 +351,18 @@ body:before{
 .live-home-empty{grid-column:1/-1;padding:16px;border:1px dashed #315273;border-radius:12px;color:var(--muted);font-size:13px;text-align:center}
 .live-home-status{color:#8ff0c4;font-weight:850}
 @media(max-width:650px){.live-home{padding:13px}.live-home-grid{grid-template-columns:1fr}.live-home-head h3{font-size:18px}}
+
+/* Valeurs statistiques et pourcentages : lecture renforcée sur mobile */
+dialog#modal .prediction-grid b,
+dialog#modal .prediction-score-chip b,
+dialog#modal .prediction-panel b,
+dialog#modal .predictionbox b,
+dialog#modal .predictionbox strong,
+dialog#modal .market strong,
+dialog#modal .detailgrid strong,
+dialog#modal .prediction-form-row strong,
+dialog#modal .analysis-evidence-item strong{font-weight:1000!important;-webkit-text-stroke:.35px currentColor;letter-spacing:.01em}
+dialog#modal .prediction-score-chip{font-weight:850}
 </style><style id="mobile-only-optimization">
 /* Expert Coupon — interface pensée d'abord pour téléphone */
 *{box-sizing:border-box}
