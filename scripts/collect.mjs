@@ -573,9 +573,16 @@ function canonicalTeam(name) {
      const ownNumber = Number(ownScore), opponentNumber = Number(opponentScore);
      const result = Number.isFinite(ownNumber) && Number.isFinite(opponentNumber) && String(ownScore).trim() !== "" && String(opponentScore).trim() !== ""
        ? (ownNumber > opponentNumber ? "win" : ownNumber < opponentNumber ? "loss" : "draw") : "unknown";
-     return { date: match.date, opponent, competition: match.competition, own_score: ownScore ?? null,
-       opponent_score: opponentScore ?? null, result, sets: match.sportscore_match_data?.periods || match.sportscore_match_data?.sets || null,
-       source: "SportScore", source_url: "https://sportscore.com/", external_id: match.sportscore_match_id || match.id,\n       sets: match.sportscore_match_data?.periods || match.sportscore_match_data?.sets || null,\n       statistics: match.sportscore_match_data?.statistics || match.sportscore_match_data?.stats || null,\n       point_by_point: match.sportscore_match_data?.point_by_point || null, events: match.sportscore_match_data?.events || null };
+     return {
+       date: match.date, opponent, competition: match.competition,
+       own_score: ownScore ?? null, opponent_score: opponentScore ?? null, result,
+       sets: match.sportscore_match_data?.periods || match.sportscore_match_data?.sets || null,
+       statistics: match.sportscore_match_data?.statistics || match.sportscore_match_data?.stats || null,
+       point_by_point: match.sportscore_match_data?.point_by_point || null,
+       events: match.sportscore_match_data?.events || null,
+       source: "SportScore", source_url: "https://sportscore.com/",
+       external_id: match.sportscore_match_id || match.id
+     };
    });
  }
  for (const fixture of all) {
