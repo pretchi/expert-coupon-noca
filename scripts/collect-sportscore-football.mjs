@@ -108,7 +108,40 @@ try {
     const t=Date.parse(m.date||"");
     return Number.isFinite(t)&&t>=now.getTime()-6*3600000&&t<=end.getTime()+86400000;
   }).sort((a,b)=>Date.parse(a.date)-Date.parse(b.date)).slice(0,3000);
-  const cache={generated_at:now.toISOString(),provider:"SportScore",endpoint:"/api/v1/fixtures/ by UTC date",requests_made:requests,raw_records_received:received,count:matches.length,matches};
+  // Fetch a small, quota-conscious sample of full match dossiers. The public
+  // SportScore detail endpoint can expose team statistics/lineups/timeline.
+  const detailCache = await readJson("data/sportscore-football-details-cache.json", { details: {} });
+  const details = detailCache.details && typeof detailCache.details === "object" ? detailCache.details : {};
+  let detailRequests = 0;
+  for (const match of matches.filter(row => row.sportscore_match_id && !details[String(row.sportscore_match_id)]).slice(0, 15)) {
+    const id = String(match.sportscore_match_id);
+    try {
+      const payload = await fetchJson(API + "/api/widget/match/?sport=football&id=" + encodeURIComponent(id) + "&src=expert-coupon-noca");
+      const detail = payload?.match || payload?.data?.match || payload?.data || payload;
+      if (!detail || typeof detail !== "object" || Array.isArray(detail)) continue;
+      const allowed = /^(id|match_id|home|away|home_team|away_team|home_stats|away_stats|home_statistics|away_statistics|team_statistics|statistics|stats|match_statistics|score|scores|events|timeline|lineups|players|status|competition|league|venue|duration|periods|halves|start_time|date|kickoff)$/i;
+      details[id] = Object.fromEntries(Object.entries(detail).filter(([key,value]) =>
+        allowed.test(key) && value !== undefined && value !== null &&
+        (typeof value !== "object" || JSON.stringify(value).length <= 50000)));
+      match.sportscore_match_data = details[id];
+      match.sportscore_detail_fetched_at = now.toISOString();
+      detailRequests++;
+    } catch (error) {
+      status.detail_errors = [...(status.detail_errors || []), { id, error: String(error).slice(0, 180) }];
+      if (error.status === 403 || error.status === 429) {
+        status.blocked_until_manual_review = true;
+        status.state = "blocked_until_manual_review";
+        break;
+      }
+      break;
+    }
+  }
+  detailCache.generated_at = now.toISOString();
+  detailCache.details = details;
+  await writeJson("data/sportscore-football-details-cache.json", detailCache);
+  status.details_cached = Object.keys(details).length;
+  status.detail_requests_made = detailRequests;
+  const cache={generated_at:now.toISOString(),provider:"SportScore",endpoint:"/api/v1/fixtures/ by UTC date",requests_made:requests + detailRequests,raw_records_received:received,count:matches.length,matches};
   await writeJson(CACHE,cache);
   status={...status,provider:"SportScore Football",state:matches.length?"completed":"no_matches_normalized",blocked_until_manual_review:false,requests_made:requests,rows_received:received,fixtures_saved:matches.length,fixtures_in_window:matches.filter(m=>Date.parse(m.date)>=now.getTime()&&Date.parse(m.date)<=end.getTime()).length,checked_at:now.toISOString(),error:null};
   await writeJson(STATUS,status);
