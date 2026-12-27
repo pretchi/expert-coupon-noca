@@ -62,7 +62,7 @@ const statNumber = (raw, metric) => {
   if (raw === null || raw === undefined || raw === "") return null;
   if (typeof raw === "number") return Number.isFinite(raw) ? raw : null;
   const text = String(raw).trim().replace(/,/g, "");
-  const ratio = text.match(/^(\\d+(?:\\.\\d+)?)\\s*\\/\\s*(\\d+(?:\\.\\d+)?)$/);
+  const ratio = text.match(/^(\d+(?:\.\d+)?)\s*\/\s*(\d+(?:\.\d+)?)$/);
   if (ratio && ["fieldGoalPct","threePointFieldGoalPct","freeThrowPct"].includes(metric)) {
     const made = Number(ratio[1]), attempted = Number(ratio[2]);
     return attempted > 0 ? Number((made / attempted * 100).toFixed(2)) : null;
