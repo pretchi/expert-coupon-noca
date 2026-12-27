@@ -1524,15 +1524,16 @@ async function appendAgentContext(prompt,match){
  }catch(error){console.warn('Mémoire agents non transmise à Ollama:',error);return prompt;}
 }
 // Appel direct du navigateur vers l'API officielle xAI.
-const GROK_API_KEY='COLLE_TA_CLE_XAI_ICI';
+let GROK_API_KEY=localStorage.getItem('ec_xai_api_key')||'';
 let grokStatsBusy=false;
 async function requestGrokStats(match){
  const button=$('askGrokStats'),state=$('grokStatsStatus'),output=$('grokStatsResult'),sources=$('grokStatsSources');
  if(grokStatsBusy||!match)return;
- if(!GROK_API_KEY||GROK_API_KEY==='COLLE_TA_CLE_XAI_ICI'){
-  state.textContent='Clé GROK à configurer dans index.html.';
-  output.textContent='Remplace COLLE_TA_CLE_XAI_ICI par ta clé API xAI.';
-  return;
+ if(!GROK_API_KEY){
+  GROK_API_KEY=window.prompt('Entre ta clé API GROK (xAI) :')||'';
+  if(!GROK_API_KEY.trim()){state.textContent='Clé GROK non renseignée.';return;}
+  GROK_API_KEY=GROK_API_KEY.trim();
+  localStorage.setItem('ec_xai_api_key',GROK_API_KEY);
  }
  grokStatsBusy=true;button.disabled=true;state.textContent='GROK recherche les statistiques de cette rencontre…';output.textContent='';sources.replaceChildren();
  try{
