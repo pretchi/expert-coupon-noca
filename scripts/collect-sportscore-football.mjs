@@ -150,10 +150,12 @@ try {
       return !saved || !Number.isFinite(refreshed) || now.getTime() - refreshed >= DETAIL_REFRESH_MS;
     })
     .slice(0, MAX_DETAIL_FIXTURES_PER_RUN);
+  console.log("SportScore football detail candidates:", detailCandidates.length, "from", matches.length, "cached fixtures.");
   for (const match of detailCandidates) {
     const id = String(match.sportscore_match_id);
     try {
-      const payload = await fetchJson(API + "/api/widget/match/?sport=football&id=" + encodeURIComponent(id) + "&src=expert-coupon-noca");
+      const lookup = /^\\d+$/.test(id) ? "id" : "slug";
+      const payload = await fetchJson(API + "/api/widget/match/?sport=football&" + lookup + "=" + encodeURIComponent(id) + "&src=expert-coupon-noca");
       const detail = payload?.match || payload?.data?.match || payload?.data || payload;
       if (!detail || typeof detail !== "object" || Array.isArray(detail)) continue;
       const allowed = /^(id|match_id|home|away|home_team|away_team|home_stats|away_stats|home_statistics|away_statistics|team_statistics|team_stats|statistics|stats|match_statistics|match_stats|player_statistics|player_stats|players|events|incidents|timeline|lineups|home_xi|away_xi|home_formation|away_formation|home_ht_score|away_ht_score|referee|round|score|scores|status|competition|league|venue|duration|periods|halves|first_half|second_half|start_time|date|kickoff|predictions|prediction|forecasts|forecast|prediction_markets|probabilities|home_team_slug|away_team_slug|competition_slug|league_slug|slug)$/i;
@@ -165,6 +167,7 @@ try {
       match.sportscore_detail_fetched_at = now.toISOString();
       detailRequests++;
     } catch (error) {
+      console.warn("SportScore football match detail skipped:", id, String(error).slice(0, 140));
       status.detail_errors = [...(status.detail_errors || []), { id, error: String(error).slice(0, 180) }];
       if (error.status === 403 || error.status === 429) {
         status.blocked_until_manual_review = true;
