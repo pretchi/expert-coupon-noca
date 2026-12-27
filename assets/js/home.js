@@ -1144,17 +1144,17 @@ function loadTeamAnalysis(m){
 }
 
 async function refreshDataBank(){
- const ids=['bankFootball','bankBasketball','bankArchive','bankTeams','bankObservations','bankBasketHistory'];
+ const ids=['bankFootball','bankBasketball','bankObservations'];
  const fmt=value=>Number.isFinite(Number(value))?new Intl.NumberFormat('fr-FR').format(Number(value)):'—';
  try{
   const response=await fetch('./data/system-status.json',{headers:{accept:'application/json'},cache:'no-store'});
   if(!response.ok)throw Error('Rapport indisponible');
   const report=await response.json(),m=report.metrics||{},a=report.archive_research?.coverage||{};
-  const values=[m.sport_counts?.football,m.sport_counts?.basketball,m.verified_archived_results,m.archive_teams_profiled,m.source_observations,a.basketball_historical_results];
+  const values=[m.sport_counts?.football,m.sport_counts?.basketball,m.source_observations];
   ids.forEach((id,index)=>{const node=$(id);if(node)node.textContent=fmt(values[index]);});
   const stamp=report.generated_at?new Intl.DateTimeFormat('fr-FR',{day:'2-digit',month:'short',hour:'2-digit',minute:'2-digit',timeZone:'Africa/Algiers'}).format(new Date(report.generated_at)):'date non communiquée';
   $('bankUpdated').textContent='Cycle vérifié · '+stamp;
-  $('bankNote').textContent=(m.queued_deep_review_tasks??0)+' missions approfondies restent en attente de preuves. Les références historiques basketball sont conservées séparément ; elles ne deviennent pas automatiquement des analyses de rencontres.';
+  $('bankNote').textContent=(m.queued_deep_review_tasks??0)+' missions de collecte et de vérification restent en attente de preuves pour les nouvelles rencontres.';
  }catch(error){$('bankUpdated').textContent='Rapport temporairement indisponible';$('bankNote').textContent='La banque interne reste conservée. Les chiffres seront affichés au prochain chargement réussi du rapport.';}
 }
 async function refreshSimulationData(){
