@@ -76,7 +76,8 @@ function allEvents(caches) {
   const events = [];
   for (const cache of caches) {
     for (const event of Object.values(cache?.events || {})) {
-      const source = event?.source || sourceFromUrl(event?.source_url);
+      const declaredSource = String(event?.source || "").trim();
+      const source = declaredSource && declaredSource.toLowerCase() !== "unknown" ? declaredSource : sourceFromUrl(event?.source_url);
       events.push({ ...event, ...(source ? { source } : {}) });
     }
   }
