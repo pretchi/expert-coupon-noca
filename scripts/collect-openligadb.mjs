@@ -163,6 +163,16 @@ const allTargets = [...selected.values()].sort((a, b) =>
 );
 // OpenLigaDB is a supplemental source: leave its budget unused rather than fill it with unknown / amateur competitions.
 const targets = allTargets.filter(league => competitionPriority(league) < 30).slice(0, MAX_LEAGUE_REQUESTS);
+runStatus.catalogue_coverage = {
+  checked: true,
+  supported_competitions_in_catalogue: targets.map(league => ({
+    name: league.leagueName,
+    shortcut: league.leagueShortcut,
+    season: league.leagueSeason,
+    sport: league.sport
+  })),
+  note: "Only listed catalogue competitions are confirmed as covered; absence means unsupported or not selected."
+};
 
 const collected = [];
 const failures = [];
