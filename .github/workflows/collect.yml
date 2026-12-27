@@ -30,7 +30,7 @@ on:
       - "scripts/match-time-policy.mjs"
       - ".github/workflows/collect.yml"
   schedule:
-    - cron: "17 */4 * * *"
+    - cron: "17 * * * *"
   workflow_dispatch:
 
 permissions:
@@ -80,6 +80,8 @@ jobs:
           node --check scripts/collect.mjs
           node --check scripts/archive.mjs
           node --check scripts/match-time-policy.mjs
+          node --check scripts/calendar-organizer.mjs
+          node --check scripts/build-public-match-details.mjs
           node --check scripts/collect-diversified-sources.mjs
           node --check scripts/collect-sportscore-football.mjs
           node --check scripts/collect-sportapi.mjs
