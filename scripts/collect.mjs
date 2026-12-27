@@ -212,7 +212,8 @@ const espnLeagues = [
   ["uefa.nations", "UEFA Nations League"], ["fifa.world", "FIFA World Cup"]
 ];
 const espnBase = "https://site.api.espn.com/apis/site/v2/sports/soccer";
-const ESPN_FOOTBALL_LEAGUES_PER_CYCLE = 12;
+// ESPN's public scoreboard has no API-key quota. Query every configured football league each cycle; rotating here silently hid 8 of 20 competitions for four hours.
+const ESPN_FOOTBALL_LEAGUES_PER_CYCLE = espnLeagues.length;
 const espnLeagueOffset = (rotationSlot * ESPN_FOOTBALL_LEAGUES_PER_CYCLE) % espnLeagues.length;
 const espnLeaguesThisCycle = espnLeagues.slice(espnLeagueOffset).concat(espnLeagues.slice(0, espnLeagueOffset)).slice(0, ESPN_FOOTBALL_LEAGUES_PER_CYCLE);
 const now = new Date();
