@@ -1,11 +1,11 @@
 {
-  "generated_at": "2026-12-27T06:11:13.083Z",
+  "generated_at": "2026-12-27T20:10:23.683Z",
   "execution_mode": "deterministic_lightweight_audits_not_autonomous_llm",
   "summary": {
     "matches_reviewed": 704,
     "source_observations_added": 838,
     "source_observations_total": 12000,
-    "anomalies_detected": 0,
+    "anomalies_detected": 17,
     "missing_sports": [],
     "top_source": "ESPN",
     "top_source_share_percent": 72.4,
@@ -22,7 +22,7 @@
     {
       "id": "fixture-sanity-agent",
       "status": "completed",
-      "anomalies": 0
+      "anomalies": 17
     },
     {
       "id": "coverage-agent",
@@ -41,7 +41,7 @@
       "status": "completed",
       "verified_finished": 3498,
       "rejected_unconfirmed": 789,
-      "generated_at": "2026-12-27T06:10:53.645Z"
+      "generated_at": "2026-12-27T20:09:27.583Z"
     }
   ],
   "source_counts": {
@@ -93,5 +93,108 @@
     "Ligue 1": 5,
     "French Ligue 1": 5
   },
-  "anomalies": []
+  "anomalies": [
+    {
+      "match_id": "sportapi-basketball:29466",
+      "type": "past_upcoming_status",
+      "severity": "high",
+      "age_hours": 14.2
+    },
+    {
+      "match_id": "sportapi-football:19444070",
+      "type": "past_upcoming_status",
+      "severity": "high",
+      "age_hours": 13.2
+    },
+    {
+      "match_id": "sportapi-football:19444071",
+      "type": "past_upcoming_status",
+      "severity": "high",
+      "age_hours": 11.2
+    },
+    {
+      "match_id": "sportapi-football:19456575",
+      "type": "past_upcoming_status",
+      "severity": "high",
+      "age_hours": 8.7
+    },
+    {
+      "match_id": "sportapi-football:19444067",
+      "type": "past_upcoming_status",
+      "severity": "high",
+      "age_hours": 8.2
+    },
+    {
+      "match_id": "espn-401878299",
+      "type": "past_upcoming_status",
+      "severity": "high",
+      "age_hours": 8.2
+    },
+    {
+      "match_id": "sportapi-football:19444055",
+      "type": "past_upcoming_status",
+      "severity": "high",
+      "age_hours": 7.7
+    },
+    {
+      "match_id": "espn-401878901",
+      "type": "past_upcoming_status",
+      "severity": "high",
+      "age_hours": 7.7
+    },
+    {
+      "match_id": "openligadb-86690",
+      "type": "past_upcoming_status",
+      "severity": "high",
+      "age_hours": 6.2
+    },
+    {
+      "match_id": "football-data-org:560706",
+      "type": "past_upcoming_status",
+      "severity": "high",
+      "age_hours": 6.2
+    },
+    {
+      "match_id": "sportapi-football:19456576",
+      "type": "past_upcoming_status",
+      "severity": "high",
+      "age_hours": 6.2
+    },
+    {
+      "match_id": "sportapi-football:19456577",
+      "type": "past_upcoming_status",
+      "severity": "high",
+      "age_hours": 6.2
+    },
+    {
+      "match_id": "sportapi-football:19456578",
+      "type": "past_upcoming_status",
+      "severity": "high",
+      "age_hours": 6.2
+    },
+    {
+      "match_id": "sportapi-football:19456579",
+      "type": "past_upcoming_status",
+      "severity": "high",
+      "age_hours": 6.2
+    },
+    {
+      "match_id": "sportapi-football:19456580",
+      "type": "past_upcoming_status",
+      "severity": "high",
+      "age_hours": 6.2
+    },
+    {
+      "match_id": "sportapi-football:19456581",
+      "type": "past_upcoming_status",
+      "severity": "high",
+      "age_hours": 6.2
+    },
+    {
+      "match_id": "espn-401878736",
+      "type": "past_upcoming_status",
+      "severity": "high",
+      "age_hours": 6.2
+    }
+  ]
 }

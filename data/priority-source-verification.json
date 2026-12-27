@@ -1,1038 +1,32 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-27T06:11:16.022Z",
+  "generated_at": "2026-12-27T20:10:27.102Z",
   "window_hours": 72,
   "execution_mode": "deterministic_source_provenance_audit_no_page_content_claims",
   "limitations": "Contrôle des URL, identifiants externes, horodatages et domaines fournisseurs. Les références secondaires dont la filiation amont n’est pas établie sont exclues du décompte indépendant. Ce rapport ne prétend pas vérifier le contenu des pages, les compositions ou les blessures.",
   "summary": {
-    "priority_matches_checked": 638,
-    "provenance_multi_source": 46,
-    "single_source_review": 522,
-    "insufficient_provenance": 70,
-    "invalid_source_records": 206
+    "priority_matches_checked": 601,
+    "provenance_multi_source": 26,
+    "single_source_review": 503,
+    "insufficient_provenance": 72,
+    "invalid_source_records": 221
   },
   "matches": [
-    {
-      "match_id": "sportapi-football:19444070",
-      "sport": "football",
-      "home": "Melbourne City",
-      "away": "Auckland",
-      "kickoff_utc": "2026-12-27T07:00:00.000Z",
-      "status": "single_source_review",
-      "independent_source_count": 1,
-      "providers": [
-        "sportapi.ai"
-      ],
-      "valid_source_records": 1,
-      "invalid_source_records": 0,
-      "latest_verified_at": "2026-12-27T00:20:10.902Z",
-      "evidence": [
-        {
-          "source": "SportAPI.ai",
-          "provider": "sportapi.ai",
-          "source_url": "https://sportapi.ai/",
-          "external_id": "19444070",
-          "verified_at": "2026-12-27T00:20:10.902Z"
-        }
-      ],
-      "invalid_records": []
-    },
-    {
-      "match_id": "sportapi-football:19444071",
-      "sport": "football",
-      "home": "Adelaide United",
-      "away": "Central Coast Mariners",
-      "kickoff_utc": "2026-12-27T09:00:00.000Z",
-      "status": "single_source_review",
-      "independent_source_count": 1,
-      "providers": [
-        "sportapi.ai"
-      ],
-      "valid_source_records": 1,
-      "invalid_source_records": 0,
-      "latest_verified_at": "2026-12-27T00:20:10.902Z",
-      "evidence": [
-        {
-          "source": "SportAPI.ai",
-          "provider": "sportapi.ai",
-          "source_url": "https://sportapi.ai/",
-          "external_id": "19444071",
-          "verified_at": "2026-12-27T00:20:10.902Z"
-        }
-      ],
-      "invalid_records": []
-    },
-    {
-      "match_id": "sportapi-football:19456575",
-      "sport": "football",
-      "home": "Modena",
-      "away": "Palermo",
-      "kickoff_utc": "2026-12-27T11:30:00.000Z",
-      "status": "single_source_review",
-      "independent_source_count": 1,
-      "providers": [
-        "sportapi.ai"
-      ],
-      "valid_source_records": 1,
-      "invalid_source_records": 0,
-      "latest_verified_at": "2026-12-27T00:20:10.902Z",
-      "evidence": [
-        {
-          "source": "SportAPI.ai",
-          "provider": "sportapi.ai",
-          "source_url": "https://sportapi.ai/",
-          "external_id": "19456575",
-          "verified_at": "2026-12-27T00:20:10.902Z"
-        }
-      ],
-      "invalid_records": []
-    },
-    {
-      "match_id": "sportapi-football:19444067",
-      "sport": "football",
-      "home": "Hearts",
-      "away": "Hibernian",
-      "kickoff_utc": "2026-12-27T12:00:00.000Z",
-      "status": "single_source_review",
-      "independent_source_count": 1,
-      "providers": [
-        "sportapi.ai"
-      ],
-      "valid_source_records": 1,
-      "invalid_source_records": 0,
-      "latest_verified_at": "2026-12-27T00:20:10.902Z",
-      "evidence": [
-        {
-          "source": "SportAPI.ai",
-          "provider": "sportapi.ai",
-          "source_url": "https://sportapi.ai/",
-          "external_id": "19444067",
-          "verified_at": "2026-12-27T00:20:10.902Z"
-        }
-      ],
-      "invalid_records": []
-    },
-    {
-      "match_id": "espn-401878299",
-      "sport": "football",
-      "home": "Heart of Midlothian",
-      "away": "Hibernian",
-      "kickoff_utc": "2026-12-27T12:00:00.000Z",
-      "status": "provenance_multi_source",
-      "independent_source_count": 2,
-      "providers": [
-        "espn.com",
-        "thesportsdb.com"
-      ],
-      "valid_source_records": 2,
-      "invalid_source_records": 0,
-      "latest_verified_at": "2026-12-27T05:58:51.558Z",
-      "evidence": [
-        {
-          "source": "ESPN",
-          "provider": "espn.com",
-          "source_url": "https://www.espn.com/soccer/scoreboard/_/league/sco.1",
-          "external_id": "espn-401878299",
-          "verified_at": "2026-12-27T05:58:51.558Z"
-        },
-        {
-          "source": "TheSportsDB",
-          "provider": "thesportsdb.com",
-          "source_url": "https://www.thesportsdb.com/",
-          "external_id": "2494527",
-          "verified_at": "2026-12-27T05:47:19.350Z"
-        }
-      ],
-      "invalid_records": []
-    },
-    {
-      "match_id": "sportapi-football:19444055",
-      "sport": "football",
-      "home": "Anderlecht",
-      "away": "Sint-Truiden",
-      "kickoff_utc": "2026-12-27T12:30:00.000Z",
-      "status": "provenance_multi_source",
-      "independent_source_count": 2,
-      "providers": [
-        "sportapi.ai",
-        "thesportsdb.com"
-      ],
-      "valid_source_records": 2,
-      "invalid_source_records": 0,
-      "latest_verified_at": "2026-12-27T00:20:10.902Z",
-      "evidence": [
-        {
-          "source": "SportAPI.ai",
-          "provider": "sportapi.ai",
-          "source_url": "https://sportapi.ai/",
-          "external_id": "19444055",
-          "verified_at": "2026-12-27T00:20:10.902Z"
-        },
-        {
-          "source": "TheSportsDB",
-          "provider": "thesportsdb.com",
-          "source_url": "https://www.thesportsdb.com/",
-          "external_id": "2496827",
-          "verified_at": "2026-12-26T21:07:39.897Z"
-        }
-      ],
-      "invalid_records": []
-    },
-    {
-      "match_id": "espn-401878901",
-      "sport": "football",
-      "home": "Anderlecht",
-      "away": "Sint-Truidense",
-      "kickoff_utc": "2026-12-27T12:30:00.000Z",
-      "status": "single_source_review",
-      "independent_source_count": 1,
-      "providers": [
-        "espn.com"
-      ],
-      "valid_source_records": 1,
-      "invalid_source_records": 0,
-      "latest_verified_at": "2026-12-27T05:59:17.618Z",
-      "evidence": [
-        {
-          "source": "ESPN",
-          "provider": "espn.com",
-          "source_url": "https://www.espn.com/soccer/scoreboard/_/league/bel.1",
-          "external_id": "espn-401878901",
-          "verified_at": "2026-12-27T05:59:17.618Z"
-        }
-      ],
-      "invalid_records": []
-    },
-    {
-      "match_id": "espn-401878736",
-      "sport": "football",
-      "home": "Coventry City",
-      "away": "Chelsea",
-      "kickoff_utc": "2026-12-27T14:00:00.000Z",
-      "status": "single_source_review",
-      "independent_source_count": 1,
-      "providers": [
-        "espn.com"
-      ],
-      "valid_source_records": 1,
-      "invalid_source_records": 1,
-      "latest_verified_at": "2026-12-24T17:19:49.740Z",
-      "evidence": [
-        {
-          "source": "ESPN",
-          "provider": "espn.com",
-          "source_url": "https://www.espn.com/soccer/scoreboard/_/league/eng.1",
-          "external_id": "espn-401878736",
-          "verified_at": "2026-12-24T17:19:49.740Z"
-        }
-      ],
-      "invalid_records": [
-        {
-          "source": "OpenFootball",
-          "provider": "openfootball.org",
-          "source_url": "https://github.com/openfootball/football.json/blob/master/2026-27/en.1.json",
-          "external_id": "openfootball:2026-27:en.1.json:2026-12-27:coventry city:chelsea",
-          "verified_at": "2026-12-27T00:20:23.174Z",
-          "reasons": [
-            "upstream_independence_not_verified"
-          ]
-        }
-      ]
-    },
-    {
-      "match_id": "sportapi-football:19456576",
-      "sport": "football",
-      "home": "Arezzo",
-      "away": "Vicenza",
-      "kickoff_utc": "2026-12-27T14:00:00.000Z",
-      "status": "single_source_review",
-      "independent_source_count": 1,
-      "providers": [
-        "sportapi.ai"
-      ],
-      "valid_source_records": 1,
-      "invalid_source_records": 0,
-      "latest_verified_at": "2026-12-27T00:20:10.902Z",
-      "evidence": [
-        {
-          "source": "SportAPI.ai",
-          "provider": "sportapi.ai",
-          "source_url": "https://sportapi.ai/",
-          "external_id": "19456576",
-          "verified_at": "2026-12-27T00:20:10.902Z"
-        }
-      ],
-      "invalid_records": []
-    },
-    {
-      "match_id": "sportapi-football:19456577",
-      "sport": "football",
-      "home": "Catanzaro",
-      "away": "Empoli",
-      "kickoff_utc": "2026-12-27T14:00:00.000Z",
-      "status": "single_source_review",
-      "independent_source_count": 1,
-      "providers": [
-        "sportapi.ai"
-      ],
-      "valid_source_records": 1,
-      "invalid_source_records": 0,
-      "latest_verified_at": "2026-12-27T00:20:10.902Z",
-      "evidence": [
-        {
-          "source": "SportAPI.ai",
-          "provider": "sportapi.ai",
-          "source_url": "https://sportapi.ai/",
-          "external_id": "19456577",
-          "verified_at": "2026-12-27T00:20:10.902Z"
-        }
-      ],
-      "invalid_records": []
-    },
-    {
-      "match_id": "sportapi-football:19456578",
-      "sport": "football",
-      "home": "Cremonese",
-      "away": "Ascoli",
-      "kickoff_utc": "2026-12-27T14:00:00.000Z",
-      "status": "single_source_review",
-      "independent_source_count": 1,
-      "providers": [
-        "sportapi.ai"
-      ],
-      "valid_source_records": 1,
-      "invalid_source_records": 0,
-      "latest_verified_at": "2026-12-27T00:20:10.902Z",
-      "evidence": [
-        {
-          "source": "SportAPI.ai",
-          "provider": "sportapi.ai",
-          "source_url": "https://sportapi.ai/",
-          "external_id": "19456578",
-          "verified_at": "2026-12-27T00:20:10.902Z"
-        }
-      ],
-      "invalid_records": []
-    },
-    {
-      "match_id": "sportapi-football:19456579",
-      "sport": "football",
-      "home": "Mantova",
-      "away": "Padova",
-      "kickoff_utc": "2026-12-27T14:00:00.000Z",
-      "status": "single_source_review",
-      "independent_source_count": 1,
-      "providers": [
-        "sportapi.ai"
-      ],
-      "valid_source_records": 1,
-      "invalid_source_records": 0,
-      "latest_verified_at": "2026-12-27T00:20:10.902Z",
-      "evidence": [
-        {
-          "source": "SportAPI.ai",
-          "provider": "sportapi.ai",
-          "source_url": "https://sportapi.ai/",
-          "external_id": "19456579",
-          "verified_at": "2026-12-27T00:20:10.902Z"
-        }
-      ],
-      "invalid_records": []
-    },
-    {
-      "match_id": "sportapi-football:19456580",
-      "sport": "football",
-      "home": "Südtirol",
-      "away": "Carrarese",
-      "kickoff_utc": "2026-12-27T14:00:00.000Z",
-      "status": "single_source_review",
-      "independent_source_count": 1,
-      "providers": [
-        "sportapi.ai"
-      ],
-      "valid_source_records": 1,
-      "invalid_source_records": 0,
-      "latest_verified_at": "2026-12-27T00:20:10.902Z",
-      "evidence": [
-        {
-          "source": "SportAPI.ai",
-          "provider": "sportapi.ai",
-          "source_url": "https://sportapi.ai/",
-          "external_id": "19456580",
-          "verified_at": "2026-12-27T00:20:10.902Z"
-        }
-      ],
-      "invalid_records": []
-    },
-    {
-      "match_id": "sportapi-football:19456581",
-      "sport": "football",
-      "home": "Virtus Entella",
-      "away": "Benevento",
-      "kickoff_utc": "2026-12-27T14:00:00.000Z",
-      "status": "single_source_review",
-      "independent_source_count": 1,
-      "providers": [
-        "sportapi.ai"
-      ],
-      "valid_source_records": 1,
-      "invalid_source_records": 0,
-      "latest_verified_at": "2026-12-27T00:20:10.902Z",
-      "evidence": [
-        {
-          "source": "SportAPI.ai",
-          "provider": "sportapi.ai",
-          "source_url": "https://sportapi.ai/",
-          "external_id": "19456581",
-          "verified_at": "2026-12-27T00:20:10.902Z"
-        }
-      ],
-      "invalid_records": []
-    },
-    {
-      "match_id": "sportapi-football:19444056",
-      "sport": "football",
-      "home": "Racing Genk",
-      "away": "Lommel",
-      "kickoff_utc": "2026-12-27T15:00:00.000Z",
-      "status": "single_source_review",
-      "independent_source_count": 1,
-      "providers": [
-        "sportapi.ai"
-      ],
-      "valid_source_records": 1,
-      "invalid_source_records": 0,
-      "latest_verified_at": "2026-12-27T00:20:10.902Z",
-      "evidence": [
-        {
-          "source": "SportAPI.ai",
-          "provider": "sportapi.ai",
-          "source_url": "https://sportapi.ai/",
-          "external_id": "19444056",
-          "verified_at": "2026-12-27T00:20:10.902Z"
-        }
-      ],
-      "invalid_records": []
-    },
-    {
-      "match_id": "sportapi-football:19416159",
-      "sport": "football",
-      "home": "Troon",
-      "away": "Cumnock Juniors",
-      "kickoff_utc": "2026-12-27T15:00:00.000Z",
-      "status": "single_source_review",
-      "independent_source_count": 1,
-      "providers": [
-        "sportapi.ai"
-      ],
-      "valid_source_records": 1,
-      "invalid_source_records": 0,
-      "latest_verified_at": "2026-12-27T00:20:10.902Z",
-      "evidence": [
-        {
-          "source": "SportAPI.ai",
-          "provider": "sportapi.ai",
-          "source_url": "https://sportapi.ai/",
-          "external_id": "19416159",
-          "verified_at": "2026-12-27T00:20:10.902Z"
-        }
-      ],
-      "invalid_records": []
-    },
-    {
-      "match_id": "espn-401878905",
-      "sport": "football",
-      "home": "Racing Genk",
-      "away": "Lommel SK",
-      "kickoff_utc": "2026-12-27T15:00:00.000Z",
-      "status": "single_source_review",
-      "independent_source_count": 1,
-      "providers": [
-        "espn.com"
-      ],
-      "valid_source_records": 1,
-      "invalid_source_records": 0,
-      "latest_verified_at": "2026-12-27T05:59:17.618Z",
-      "evidence": [
-        {
-          "source": "ESPN",
-          "provider": "espn.com",
-          "source_url": "https://www.espn.com/soccer/scoreboard/_/league/bel.1",
-          "external_id": "espn-401878905",
-          "verified_at": "2026-12-27T05:59:17.618Z"
-        }
-      ],
-      "invalid_records": []
-    },
-    {
-      "match_id": "football-data-org:567395",
-      "sport": "football",
-      "home": "CD Santa Clara",
-      "away": "CF Estrela da Amadora",
-      "kickoff_utc": "2026-12-27T15:30:00.000Z",
-      "status": "single_source_review",
-      "independent_source_count": 1,
-      "providers": [
-        "football-data.org"
-      ],
-      "valid_source_records": 1,
-      "invalid_source_records": 0,
-      "latest_verified_at": "2026-12-27T00:19:51.737Z",
-      "evidence": [
-        {
-          "source": "football-data.org",
-          "provider": "football-data.org",
-          "source_url": "https://www.football-data.org/",
-          "external_id": "567395",
-          "verified_at": "2026-12-27T00:19:51.737Z"
-        }
-      ],
-      "invalid_records": []
-    },
-    {
-      "match_id": "espn-401885351",
-      "sport": "football",
-      "home": "Santa Clara",
-      "away": "Estrela",
-      "kickoff_utc": "2026-12-27T15:30:00.000Z",
-      "status": "provenance_multi_source",
-      "independent_source_count": 2,
-      "providers": [
-        "espn.com",
-        "sportapi.ai"
-      ],
-      "valid_source_records": 2,
-      "invalid_source_records": 0,
-      "latest_verified_at": "2026-12-27T05:47:48.558Z",
-      "evidence": [
-        {
-          "source": "ESPN",
-          "provider": "espn.com",
-          "source_url": "https://www.espn.com/soccer/scoreboard/_/league/por.1",
-          "external_id": "espn-401885351",
-          "verified_at": "2026-12-27T05:47:48.558Z"
-        },
-        {
-          "source": "SportAPI.ai",
-          "provider": "sportapi.ai",
-          "source_url": "https://sportapi.ai/",
-          "external_id": "19444059",
-          "verified_at": "2026-12-27T00:20:10.902Z"
-        }
-      ],
-      "invalid_records": []
-    },
-    {
-      "match_id": "sportapi-football:18612478",
-      "sport": "football",
-      "home": "Al Nassr",
-      "away": "Al Wasl",
-      "kickoff_utc": "2026-12-27T16:00:00.000Z",
-      "status": "single_source_review",
-      "independent_source_count": 1,
-      "providers": [
-        "sportapi.ai"
-      ],
-      "valid_source_records": 1,
-      "invalid_source_records": 0,
-      "latest_verified_at": "2026-12-27T00:20:10.902Z",
-      "evidence": [
-        {
-          "source": "SportAPI.ai",
-          "provider": "sportapi.ai",
-          "source_url": "https://sportapi.ai/",
-          "external_id": "18612478",
-          "verified_at": "2026-12-27T00:20:10.902Z"
-        }
-      ],
-      "invalid_records": []
-    },
-    {
-      "match_id": "sportapi-football:19456582",
-      "sport": "football",
-      "home": "Cesena",
-      "away": "Pisa",
-      "kickoff_utc": "2026-12-27T16:15:00.000Z",
-      "status": "single_source_review",
-      "independent_source_count": 1,
-      "providers": [
-        "sportapi.ai"
-      ],
-      "valid_source_records": 1,
-      "invalid_source_records": 0,
-      "latest_verified_at": "2026-12-27T00:20:10.902Z",
-      "evidence": [
-        {
-          "source": "SportAPI.ai",
-          "provider": "sportapi.ai",
-          "source_url": "https://sportapi.ai/",
-          "external_id": "19456582",
-          "verified_at": "2026-12-27T00:20:10.902Z"
-        }
-      ],
-      "invalid_records": []
-    },
-    {
-      "match_id": "espn-401879195",
-      "sport": "football",
-      "home": "Manchester United",
-      "away": "Nottingham Forest",
-      "kickoff_utc": "2026-12-27T16:30:00.000Z",
-      "status": "single_source_review",
-      "independent_source_count": 1,
-      "providers": [
-        "espn.com"
-      ],
-      "valid_source_records": 1,
-      "invalid_source_records": 1,
-      "latest_verified_at": "2026-12-24T17:19:49.740Z",
-      "evidence": [
-        {
-          "source": "ESPN",
-          "provider": "espn.com",
-          "source_url": "https://www.espn.com/soccer/scoreboard/_/league/eng.1",
-          "external_id": "espn-401879195",
-          "verified_at": "2026-12-24T17:19:49.740Z"
-        }
-      ],
-      "invalid_records": [
-        {
-          "source": "OpenFootball",
-          "provider": "openfootball.org",
-          "source_url": "https://github.com/openfootball/football.json/blob/master/2026-27/en.1.json",
-          "external_id": "openfootball:2026-27:en.1.json:2026-12-27:manchester united:nottingham forest",
-          "verified_at": "2026-12-27T00:20:23.174Z",
-          "reasons": [
-            "upstream_independence_not_verified"
-          ]
-        }
-      ]
-    },
-    {
-      "match_id": "sportapi-football:19444057",
-      "sport": "football",
-      "home": "Gent",
-      "away": "Antwerp",
-      "kickoff_utc": "2026-12-27T17:30:00.000Z",
-      "status": "single_source_review",
-      "independent_source_count": 1,
-      "providers": [
-        "sportapi.ai"
-      ],
-      "valid_source_records": 1,
-      "invalid_source_records": 0,
-      "latest_verified_at": "2026-12-27T00:20:10.902Z",
-      "evidence": [
-        {
-          "source": "SportAPI.ai",
-          "provider": "sportapi.ai",
-          "source_url": "https://sportapi.ai/",
-          "external_id": "19444057",
-          "verified_at": "2026-12-27T00:20:10.902Z"
-        }
-      ],
-      "invalid_records": []
-    },
-    {
-      "match_id": "espn-401878904",
-      "sport": "football",
-      "home": "KAA Gent",
-      "away": "Antwerp",
-      "kickoff_utc": "2026-12-27T17:30:00.000Z",
-      "status": "single_source_review",
-      "independent_source_count": 1,
-      "providers": [
-        "espn.com"
-      ],
-      "valid_source_records": 1,
-      "invalid_source_records": 0,
-      "latest_verified_at": "2026-12-27T05:59:17.618Z",
-      "evidence": [
-        {
-          "source": "ESPN",
-          "provider": "espn.com",
-          "source_url": "https://www.espn.com/soccer/scoreboard/_/league/bel.1",
-          "external_id": "espn-401878904",
-          "verified_at": "2026-12-27T05:59:17.618Z"
-        }
-      ],
-      "invalid_records": []
-    },
-    {
-      "match_id": "sportapi-basketball:28636",
-      "sport": "basketball",
-      "home": "Maine Celtics",
-      "away": "Capital City Go-Go",
-      "kickoff_utc": "2026-12-27T18:00:00.000Z",
-      "status": "single_source_review",
-      "independent_source_count": 1,
-      "providers": [
-        "sportapi.ai"
-      ],
-      "valid_source_records": 1,
-      "invalid_source_records": 0,
-      "latest_verified_at": "2026-12-27T00:20:10.902Z",
-      "evidence": [
-        {
-          "source": "SportAPI.ai",
-          "provider": "sportapi.ai",
-          "source_url": "https://sportapi.ai/",
-          "external_id": "28636",
-          "verified_at": "2026-12-27T00:20:10.902Z"
-        }
-      ],
-      "invalid_records": []
-    },
-    {
-      "match_id": "sportapi-basketball:28635",
-      "sport": "basketball",
-      "home": "Westchester Knicks",
-      "away": "Long Island Nets",
-      "kickoff_utc": "2026-12-27T18:00:00.000Z",
-      "status": "single_source_review",
-      "independent_source_count": 1,
-      "providers": [
-        "sportapi.ai"
-      ],
-      "valid_source_records": 1,
-      "invalid_source_records": 0,
-      "latest_verified_at": "2026-12-27T00:20:10.902Z",
-      "evidence": [
-        {
-          "source": "SportAPI.ai",
-          "provider": "sportapi.ai",
-          "source_url": "https://sportapi.ai/",
-          "external_id": "28635",
-          "verified_at": "2026-12-27T00:20:10.902Z"
-        }
-      ],
-      "invalid_records": []
-    },
-    {
-      "match_id": "sportapi-football:19444058",
-      "sport": "football",
-      "home": "Mechelen",
-      "away": "Zulte Waregem",
-      "kickoff_utc": "2026-12-27T18:15:00.000Z",
-      "status": "single_source_review",
-      "independent_source_count": 1,
-      "providers": [
-        "sportapi.ai"
-      ],
-      "valid_source_records": 1,
-      "invalid_source_records": 0,
-      "latest_verified_at": "2026-12-27T00:20:10.902Z",
-      "evidence": [
-        {
-          "source": "SportAPI.ai",
-          "provider": "sportapi.ai",
-          "source_url": "https://sportapi.ai/",
-          "external_id": "19444058",
-          "verified_at": "2026-12-27T00:20:10.902Z"
-        }
-      ],
-      "invalid_records": []
-    },
-    {
-      "match_id": "espn-401878900",
-      "sport": "football",
-      "home": "KV Mechelen",
-      "away": "Zulte-Waregem",
-      "kickoff_utc": "2026-12-27T18:15:00.000Z",
-      "status": "single_source_review",
-      "independent_source_count": 1,
-      "providers": [
-        "espn.com"
-      ],
-      "valid_source_records": 1,
-      "invalid_source_records": 0,
-      "latest_verified_at": "2026-12-27T05:59:17.618Z",
-      "evidence": [
-        {
-          "source": "ESPN",
-          "provider": "espn.com",
-          "source_url": "https://www.espn.com/soccer/scoreboard/_/league/bel.1",
-          "external_id": "espn-401878900",
-          "verified_at": "2026-12-27T05:59:17.618Z"
-        }
-      ],
-      "invalid_records": []
-    },
-    {
-      "match_id": "sportapi-football:19456583",
-      "sport": "football",
-      "home": "Sampdoria",
-      "away": "Hellas Verona",
-      "kickoff_utc": "2026-12-27T18:30:00.000Z",
-      "status": "single_source_review",
-      "independent_source_count": 1,
-      "providers": [
-        "sportapi.ai"
-      ],
-      "valid_source_records": 1,
-      "invalid_source_records": 0,
-      "latest_verified_at": "2026-12-27T00:20:10.902Z",
-      "evidence": [
-        {
-          "source": "SportAPI.ai",
-          "provider": "sportapi.ai",
-          "source_url": "https://sportapi.ai/",
-          "external_id": "19456583",
-          "verified_at": "2026-12-27T00:20:10.902Z"
-        }
-      ],
-      "invalid_records": []
-    },
-    {
-      "match_id": "espn-401878735",
-      "sport": "football",
-      "home": "Crystal Palace",
-      "away": "Arsenal",
-      "kickoff_utc": "2026-12-27T19:00:00.000Z",
-      "status": "single_source_review",
-      "independent_source_count": 1,
-      "providers": [
-        "espn.com"
-      ],
-      "valid_source_records": 1,
-      "invalid_source_records": 1,
-      "latest_verified_at": "2026-12-24T17:19:49.740Z",
-      "evidence": [
-        {
-          "source": "ESPN",
-          "provider": "espn.com",
-          "source_url": "https://www.espn.com/soccer/scoreboard/_/league/eng.1",
-          "external_id": "espn-401878735",
-          "verified_at": "2026-12-24T17:19:49.740Z"
-        }
-      ],
-      "invalid_records": [
-        {
-          "source": "OpenFootball",
-          "provider": "openfootball.org",
-          "source_url": "https://github.com/openfootball/football.json/blob/master/2026-27/en.1.json",
-          "external_id": "openfootball:2026-27:en.1.json:2026-12-27:crystal palace:arsenal",
-          "verified_at": "2026-12-27T00:20:23.174Z",
-          "reasons": [
-            "upstream_independence_not_verified"
-          ]
-        }
-      ]
-    },
-    {
-      "match_id": "sportapi-basketball:28637",
-      "sport": "basketball",
-      "home": "Noblesville Boom",
-      "away": "Motor City Cruise",
-      "kickoff_utc": "2026-12-27T19:00:00.000Z",
-      "status": "single_source_review",
-      "independent_source_count": 1,
-      "providers": [
-        "sportapi.ai"
-      ],
-      "valid_source_records": 1,
-      "invalid_source_records": 0,
-      "latest_verified_at": "2026-12-27T00:20:10.902Z",
-      "evidence": [
-        {
-          "source": "SportAPI.ai",
-          "provider": "sportapi.ai",
-          "source_url": "https://sportapi.ai/",
-          "external_id": "28637",
-          "verified_at": "2026-12-27T00:20:10.902Z"
-        }
-      ],
-      "invalid_records": []
-    },
-    {
-      "match_id": "espn-basketball-401925784",
-      "sport": "basketball",
-      "home": "Duquesne Dukes",
-      "away": "Cleary University Cougars",
-      "kickoff_utc": "2026-12-27T19:00:00.000Z",
-      "status": "provenance_multi_source",
-      "independent_source_count": 2,
-      "providers": [
-        "espn.com",
-        "sportapi.ai"
-      ],
-      "valid_source_records": 2,
-      "invalid_source_records": 0,
-      "latest_verified_at": "2026-12-27T05:59:43.459Z",
-      "evidence": [
-        {
-          "source": "ESPN",
-          "provider": "espn.com",
-          "source_url": "https://www.espn.com/basketball/scoreboard/_/league/mens-college-basketball",
-          "external_id": "espn-basketball-401925784",
-          "verified_at": "2026-12-27T05:59:43.459Z"
-        },
-        {
-          "source": "SportAPI.ai",
-          "provider": "sportapi.ai",
-          "source_url": "https://sportapi.ai/",
-          "external_id": "12445",
-          "verified_at": "2026-12-27T00:20:10.902Z"
-        }
-      ],
-      "invalid_records": []
-    },
-    {
-      "match_id": "sportapi-basketball:24438",
-      "sport": "basketball",
-      "home": "LSU Tigers Women",
-      "away": "Alcorn State Lady Braves Women",
-      "kickoff_utc": "2026-12-27T20:00:00.000Z",
-      "status": "single_source_review",
-      "independent_source_count": 1,
-      "providers": [
-        "sportapi.ai"
-      ],
-      "valid_source_records": 1,
-      "invalid_source_records": 0,
-      "latest_verified_at": "2026-12-27T00:20:10.902Z",
-      "evidence": [
-        {
-          "source": "SportAPI.ai",
-          "provider": "sportapi.ai",
-          "source_url": "https://sportapi.ai/",
-          "external_id": "24438",
-          "verified_at": "2026-12-27T00:20:10.902Z"
-        }
-      ],
-      "invalid_records": []
-    },
-    {
-      "match_id": "sportapi-basketball:24439",
-      "sport": "basketball",
-      "home": "Ole Miss Rebels Women",
-      "away": "Mississippi Valley State Devilettes Women",
-      "kickoff_utc": "2026-12-27T20:00:00.000Z",
-      "status": "single_source_review",
-      "independent_source_count": 1,
-      "providers": [
-        "sportapi.ai"
-      ],
-      "valid_source_records": 1,
-      "invalid_source_records": 0,
-      "latest_verified_at": "2026-12-27T00:20:10.902Z",
-      "evidence": [
-        {
-          "source": "SportAPI.ai",
-          "provider": "sportapi.ai",
-          "source_url": "https://sportapi.ai/",
-          "external_id": "24439",
-          "verified_at": "2026-12-27T00:20:10.902Z"
-        }
-      ],
-      "invalid_records": []
-    },
-    {
-      "match_id": "sportapi-basketball:28638",
-      "sport": "basketball",
-      "home": "Grand Rapids Gold",
-      "away": "Osceola Magic",
-      "kickoff_utc": "2026-12-27T20:00:00.000Z",
-      "status": "single_source_review",
-      "independent_source_count": 1,
-      "providers": [
-        "sportapi.ai"
-      ],
-      "valid_source_records": 1,
-      "invalid_source_records": 0,
-      "latest_verified_at": "2026-12-27T00:20:10.902Z",
-      "evidence": [
-        {
-          "source": "SportAPI.ai",
-          "provider": "sportapi.ai",
-          "source_url": "https://sportapi.ai/",
-          "external_id": "28638",
-          "verified_at": "2026-12-27T00:20:10.902Z"
-        }
-      ],
-      "invalid_records": []
-    },
-    {
-      "match_id": "sportapi-basketball:28639",
-      "sport": "basketball",
-      "home": "Delaware Blue Coats",
-      "away": "Wisconsin Herd",
-      "kickoff_utc": "2026-12-27T20:00:00.000Z",
-      "status": "single_source_review",
-      "independent_source_count": 1,
-      "providers": [
-        "sportapi.ai"
-      ],
-      "valid_source_records": 1,
-      "invalid_source_records": 0,
-      "latest_verified_at": "2026-12-27T00:20:10.902Z",
-      "evidence": [
-        {
-          "source": "SportAPI.ai",
-          "provider": "sportapi.ai",
-          "source_url": "https://sportapi.ai/",
-          "external_id": "28639",
-          "verified_at": "2026-12-27T00:20:10.902Z"
-        }
-      ],
-      "invalid_records": []
-    },
-    {
-      "match_id": "espn-basketball-401911260",
-      "sport": "basketball",
-      "home": "Saint Louis Billikens",
-      "away": "Missouri Baptist Spartans",
-      "kickoff_utc": "2026-12-27T20:00:00.000Z",
-      "status": "provenance_multi_source",
-      "independent_source_count": 2,
-      "providers": [
-        "espn.com",
-        "sportapi.ai"
-      ],
-      "valid_source_records": 2,
-      "invalid_source_records": 0,
-      "latest_verified_at": "2026-12-27T05:59:43.459Z",
-      "evidence": [
-        {
-          "source": "ESPN",
-          "provider": "espn.com",
-          "source_url": "https://www.espn.com/basketball/scoreboard/_/league/mens-college-basketball",
-          "external_id": "espn-basketball-401911260",
-          "verified_at": "2026-12-27T05:59:43.459Z"
-        },
-        {
-          "source": "SportAPI.ai",
-          "provider": "sportapi.ai",
-          "source_url": "https://sportapi.ai/",
-          "external_id": "12446",
-          "verified_at": "2026-12-27T00:20:10.902Z"
-        }
-      ],
-      "invalid_records": []
-    },
     {
       "match_id": "espn-basketball-401910195",
       "sport": "basketball",
       "home": "Houston Rockets",
       "away": "Oklahoma City Thunder",
       "kickoff_utc": "2026-12-27T20:30:00.000Z",
-      "status": "provenance_multi_source",
-      "independent_source_count": 2,
+      "status": "single_source_review",
+      "independent_source_count": 1,
       "providers": [
-        "espn.com",
         "sportapi.ai"
       ],
-      "valid_source_records": 2,
-      "invalid_source_records": 4,
+      "valid_source_records": 1,
+      "invalid_source_records": 5,
       "latest_verified_at": "2026-12-27T00:20:10.902Z",
       "evidence": [
-        {
-          "source": "ESPN",
-          "provider": "espn.com",
-          "source_url": "https://www.espn.com/basketball/scoreboard/_/league/nba",
-          "external_id": "espn-basketball-401910195",
-          "verified_at": "2026-12-24T17:24:25.748Z"
-        },
         {
           "source": "SportAPI.ai",
           "provider": "sportapi.ai",
@@ -1042,6 +36,16 @@
         }
       ],
       "invalid_records": [
+        {
+          "source": "ESPN",
+          "provider": "espn.com",
+          "source_url": "https://www.espn.com/basketball/scoreboard/_/league/nba",
+          "external_id": "espn-basketball-401910195",
+          "verified_at": "2026-12-24T17:24:25.748Z",
+          "reasons": [
+            "source_record_stale"
+          ]
+        },
         {
           "source": "Sporting Events",
           "provider": "sporting-events.org",
@@ -1256,23 +260,15 @@
       "home": "Cleveland Cavaliers",
       "away": "Washington Wizards",
       "kickoff_utc": "2026-12-27T23:00:00.000Z",
-      "status": "provenance_multi_source",
-      "independent_source_count": 2,
+      "status": "single_source_review",
+      "independent_source_count": 1,
       "providers": [
-        "espn.com",
         "sportapi.ai"
       ],
-      "valid_source_records": 2,
-      "invalid_source_records": 4,
+      "valid_source_records": 1,
+      "invalid_source_records": 5,
       "latest_verified_at": "2026-12-27T00:20:10.902Z",
       "evidence": [
-        {
-          "source": "ESPN",
-          "provider": "espn.com",
-          "source_url": "https://www.espn.com/basketball/scoreboard/_/league/nba",
-          "external_id": "espn-basketball-401910196",
-          "verified_at": "2026-12-24T17:24:25.748Z"
-        },
         {
           "source": "SportAPI.ai",
           "provider": "sportapi.ai",
@@ -1282,6 +278,16 @@
         }
       ],
       "invalid_records": [
+        {
+          "source": "ESPN",
+          "provider": "espn.com",
+          "source_url": "https://www.espn.com/basketball/scoreboard/_/league/nba",
+          "external_id": "espn-basketball-401910196",
+          "verified_at": "2026-12-24T17:24:25.748Z",
+          "reasons": [
+            "source_record_stale"
+          ]
+        },
         {
           "source": "Sporting Events",
           "provider": "sporting-events.org",
@@ -1386,23 +392,15 @@
       "home": "New York Knicks",
       "away": "Brooklyn Nets",
       "kickoff_utc": "2026-12-27T23:00:00.000Z",
-      "status": "provenance_multi_source",
-      "independent_source_count": 2,
+      "status": "single_source_review",
+      "independent_source_count": 1,
       "providers": [
-        "espn.com",
         "sportapi.ai"
       ],
-      "valid_source_records": 2,
-      "invalid_source_records": 4,
+      "valid_source_records": 1,
+      "invalid_source_records": 5,
       "latest_verified_at": "2026-12-27T00:20:10.902Z",
       "evidence": [
-        {
-          "source": "ESPN",
-          "provider": "espn.com",
-          "source_url": "https://www.espn.com/basketball/scoreboard/_/league/nba",
-          "external_id": "espn-basketball-401910198",
-          "verified_at": "2026-12-24T17:24:25.748Z"
-        },
         {
           "source": "SportAPI.ai",
           "provider": "sportapi.ai",
@@ -1412,6 +410,16 @@
         }
       ],
       "invalid_records": [
+        {
+          "source": "ESPN",
+          "provider": "espn.com",
+          "source_url": "https://www.espn.com/basketball/scoreboard/_/league/nba",
+          "external_id": "espn-basketball-401910198",
+          "verified_at": "2026-12-24T17:24:25.748Z",
+          "reasons": [
+            "source_record_stale"
+          ]
+        },
         {
           "source": "Sporting Events",
           "provider": "sporting-events.org",
@@ -1460,23 +468,15 @@
       "home": "Orlando Magic",
       "away": "Milwaukee Bucks",
       "kickoff_utc": "2026-12-27T23:00:00.000Z",
-      "status": "provenance_multi_source",
-      "independent_source_count": 2,
+      "status": "single_source_review",
+      "independent_source_count": 1,
       "providers": [
-        "espn.com",
         "sportapi.ai"
       ],
-      "valid_source_records": 2,
-      "invalid_source_records": 4,
+      "valid_source_records": 1,
+      "invalid_source_records": 5,
       "latest_verified_at": "2026-12-27T00:20:10.902Z",
       "evidence": [
-        {
-          "source": "ESPN",
-          "provider": "espn.com",
-          "source_url": "https://www.espn.com/basketball/scoreboard/_/league/nba",
-          "external_id": "espn-basketball-401910199",
-          "verified_at": "2026-12-24T17:24:25.748Z"
-        },
         {
           "source": "SportAPI.ai",
           "provider": "sportapi.ai",
@@ -1486,6 +486,16 @@
         }
       ],
       "invalid_records": [
+        {
+          "source": "ESPN",
+          "provider": "espn.com",
+          "source_url": "https://www.espn.com/basketball/scoreboard/_/league/nba",
+          "external_id": "espn-basketball-401910199",
+          "verified_at": "2026-12-24T17:24:25.748Z",
+          "reasons": [
+            "source_record_stale"
+          ]
+        },
         {
           "source": "Sporting Events",
           "provider": "sporting-events.org",
@@ -1534,23 +544,15 @@
       "home": "Sacramento Kings",
       "away": "Utah Jazz",
       "kickoff_utc": "2026-12-27T23:00:00.000Z",
-      "status": "provenance_multi_source",
-      "independent_source_count": 2,
+      "status": "single_source_review",
+      "independent_source_count": 1,
       "providers": [
-        "espn.com",
         "sportapi.ai"
       ],
-      "valid_source_records": 2,
-      "invalid_source_records": 4,
+      "valid_source_records": 1,
+      "invalid_source_records": 5,
       "latest_verified_at": "2026-12-27T00:20:10.902Z",
       "evidence": [
-        {
-          "source": "ESPN",
-          "provider": "espn.com",
-          "source_url": "https://www.espn.com/basketball/scoreboard/_/league/nba",
-          "external_id": "espn-basketball-401910200",
-          "verified_at": "2026-12-24T17:24:25.748Z"
-        },
         {
           "source": "SportAPI.ai",
           "provider": "sportapi.ai",
@@ -1560,6 +562,16 @@
         }
       ],
       "invalid_records": [
+        {
+          "source": "ESPN",
+          "provider": "espn.com",
+          "source_url": "https://www.espn.com/basketball/scoreboard/_/league/nba",
+          "external_id": "espn-basketball-401910200",
+          "verified_at": "2026-12-24T17:24:25.748Z",
+          "reasons": [
+            "source_record_stale"
+          ]
+        },
         {
           "source": "Sporting Events",
           "provider": "sporting-events.org",
@@ -1608,23 +620,15 @@
       "home": "Detroit Pistons",
       "away": "Portland Trail Blazers",
       "kickoff_utc": "2026-12-28T00:00:00.000Z",
-      "status": "provenance_multi_source",
-      "independent_source_count": 2,
+      "status": "single_source_review",
+      "independent_source_count": 1,
       "providers": [
-        "espn.com",
         "sportapi.ai"
       ],
-      "valid_source_records": 2,
-      "invalid_source_records": 4,
+      "valid_source_records": 1,
+      "invalid_source_records": 5,
       "latest_verified_at": "2026-12-27T00:20:10.902Z",
       "evidence": [
-        {
-          "source": "ESPN",
-          "provider": "espn.com",
-          "source_url": "https://www.espn.com/basketball/scoreboard/_/league/nba",
-          "external_id": "espn-basketball-401910201",
-          "verified_at": "2026-12-24T17:24:25.748Z"
-        },
         {
           "source": "SportAPI.ai",
           "provider": "sportapi.ai",
@@ -1634,6 +638,16 @@
         }
       ],
       "invalid_records": [
+        {
+          "source": "ESPN",
+          "provider": "espn.com",
+          "source_url": "https://www.espn.com/basketball/scoreboard/_/league/nba",
+          "external_id": "espn-basketball-401910201",
+          "verified_at": "2026-12-24T17:24:25.748Z",
+          "reasons": [
+            "source_record_stale"
+          ]
+        },
         {
           "source": "Sporting Events",
           "provider": "sporting-events.org",
@@ -1682,23 +696,15 @@
       "home": "San Antonio Spurs",
       "away": "Atlanta Hawks",
       "kickoff_utc": "2026-12-28T00:00:00.000Z",
-      "status": "provenance_multi_source",
-      "independent_source_count": 2,
+      "status": "single_source_review",
+      "independent_source_count": 1,
       "providers": [
-        "espn.com",
         "sportapi.ai"
       ],
-      "valid_source_records": 2,
-      "invalid_source_records": 4,
+      "valid_source_records": 1,
+      "invalid_source_records": 5,
       "latest_verified_at": "2026-12-27T00:20:10.902Z",
       "evidence": [
-        {
-          "source": "ESPN",
-          "provider": "espn.com",
-          "source_url": "https://www.espn.com/basketball/scoreboard/_/league/nba",
-          "external_id": "espn-basketball-401910202",
-          "verified_at": "2026-12-24T17:24:25.748Z"
-        },
         {
           "source": "SportAPI.ai",
           "provider": "sportapi.ai",
@@ -1708,6 +714,16 @@
         }
       ],
       "invalid_records": [
+        {
+          "source": "ESPN",
+          "provider": "espn.com",
+          "source_url": "https://www.espn.com/basketball/scoreboard/_/league/nba",
+          "external_id": "espn-basketball-401910202",
+          "verified_at": "2026-12-24T17:24:25.748Z",
+          "reasons": [
+            "source_record_stale"
+          ]
+        },
         {
           "source": "Sporting Events",
           "provider": "sporting-events.org",
@@ -1781,23 +797,15 @@
       "home": "Denver Nuggets",
       "away": "Indiana Pacers",
       "kickoff_utc": "2026-12-28T01:00:00.000Z",
-      "status": "provenance_multi_source",
-      "independent_source_count": 2,
+      "status": "single_source_review",
+      "independent_source_count": 1,
       "providers": [
-        "espn.com",
         "sportapi.ai"
       ],
-      "valid_source_records": 2,
-      "invalid_source_records": 4,
+      "valid_source_records": 1,
+      "invalid_source_records": 5,
       "latest_verified_at": "2026-12-27T00:20:10.902Z",
       "evidence": [
-        {
-          "source": "ESPN",
-          "provider": "espn.com",
-          "source_url": "https://www.espn.com/basketball/scoreboard/_/league/nba",
-          "external_id": "espn-basketball-401910203",
-          "verified_at": "2026-12-24T17:24:25.748Z"
-        },
         {
           "source": "SportAPI.ai",
           "provider": "sportapi.ai",
@@ -1807,6 +815,16 @@
         }
       ],
       "invalid_records": [
+        {
+          "source": "ESPN",
+          "provider": "espn.com",
+          "source_url": "https://www.espn.com/basketball/scoreboard/_/league/nba",
+          "external_id": "espn-basketball-401910203",
+          "verified_at": "2026-12-24T17:24:25.748Z",
+          "reasons": [
+            "source_record_stale"
+          ]
+        },
         {
           "source": "Sporting Events",
           "provider": "sporting-events.org",
@@ -1855,23 +873,15 @@
       "home": "Golden State Warriors",
       "away": "Minnesota Timberwolves",
       "kickoff_utc": "2026-12-28T01:30:00.000Z",
-      "status": "provenance_multi_source",
-      "independent_source_count": 2,
+      "status": "single_source_review",
+      "independent_source_count": 1,
       "providers": [
-        "espn.com",
         "sportapi.ai"
       ],
-      "valid_source_records": 2,
-      "invalid_source_records": 4,
+      "valid_source_records": 1,
+      "invalid_source_records": 5,
       "latest_verified_at": "2026-12-27T00:20:10.902Z",
       "evidence": [
-        {
-          "source": "ESPN",
-          "provider": "espn.com",
-          "source_url": "https://www.espn.com/basketball/scoreboard/_/league/nba",
-          "external_id": "espn-basketball-401910204",
-          "verified_at": "2026-12-24T17:24:25.748Z"
-        },
         {
           "source": "SportAPI.ai",
           "provider": "sportapi.ai",
@@ -1881,6 +891,16 @@
         }
       ],
       "invalid_records": [
+        {
+          "source": "ESPN",
+          "provider": "espn.com",
+          "source_url": "https://www.espn.com/basketball/scoreboard/_/league/nba",
+          "external_id": "espn-basketball-401910204",
+          "verified_at": "2026-12-24T17:24:25.748Z",
+          "reasons": [
+            "source_record_stale"
+          ]
+        },
         {
           "source": "Sporting Events",
           "provider": "sporting-events.org",
@@ -1954,23 +974,15 @@
       "home": "LA Clippers",
       "away": "Philadelphia 76ers",
       "kickoff_utc": "2026-12-28T02:00:00.000Z",
-      "status": "provenance_multi_source",
-      "independent_source_count": 2,
+      "status": "single_source_review",
+      "independent_source_count": 1,
       "providers": [
-        "espn.com",
         "sportapi.ai"
       ],
-      "valid_source_records": 2,
-      "invalid_source_records": 4,
+      "valid_source_records": 1,
+      "invalid_source_records": 5,
       "latest_verified_at": "2026-12-27T00:20:10.902Z",
       "evidence": [
-        {
-          "source": "ESPN",
-          "provider": "espn.com",
-          "source_url": "https://www.espn.com/basketball/scoreboard/_/league/nba",
-          "external_id": "espn-basketball-401910205",
-          "verified_at": "2026-12-24T17:24:25.748Z"
-        },
         {
           "source": "SportAPI.ai",
           "provider": "sportapi.ai",
@@ -1980,6 +992,16 @@
         }
       ],
       "invalid_records": [
+        {
+          "source": "ESPN",
+          "provider": "espn.com",
+          "source_url": "https://www.espn.com/basketball/scoreboard/_/league/nba",
+          "external_id": "espn-basketball-401910205",
+          "verified_at": "2026-12-24T17:24:25.748Z",
+          "reasons": [
+            "source_record_stale"
+          ]
+        },
         {
           "source": "Sporting Events",
           "provider": "sporting-events.org",
@@ -2028,23 +1050,15 @@
       "home": "Los Angeles Lakers",
       "away": "Memphis Grizzlies",
       "kickoff_utc": "2026-12-28T02:00:00.000Z",
-      "status": "provenance_multi_source",
-      "independent_source_count": 2,
+      "status": "single_source_review",
+      "independent_source_count": 1,
       "providers": [
-        "espn.com",
         "sportapi.ai"
       ],
-      "valid_source_records": 2,
-      "invalid_source_records": 4,
+      "valid_source_records": 1,
+      "invalid_source_records": 5,
       "latest_verified_at": "2026-12-27T00:20:10.902Z",
       "evidence": [
-        {
-          "source": "ESPN",
-          "provider": "espn.com",
-          "source_url": "https://www.espn.com/basketball/scoreboard/_/league/nba",
-          "external_id": "espn-basketball-401910206",
-          "verified_at": "2026-12-24T17:24:25.748Z"
-        },
         {
           "source": "SportAPI.ai",
           "provider": "sportapi.ai",
@@ -2054,6 +1068,16 @@
         }
       ],
       "invalid_records": [
+        {
+          "source": "ESPN",
+          "provider": "espn.com",
+          "source_url": "https://www.espn.com/basketball/scoreboard/_/league/nba",
+          "external_id": "espn-basketball-401910206",
+          "verified_at": "2026-12-24T17:24:25.748Z",
+          "reasons": [
+            "source_record_stale"
+          ]
+        },
         {
           "source": "Sporting Events",
           "provider": "sporting-events.org",
@@ -3426,23 +2450,15 @@
       "home": "Gil Vicente",
       "away": "Arouca",
       "kickoff_utc": "2026-12-28T18:45:00.000Z",
-      "status": "provenance_multi_source",
-      "independent_source_count": 2,
+      "status": "single_source_review",
+      "independent_source_count": 1,
       "providers": [
-        "espn.com",
         "sportapi.ai"
       ],
-      "valid_source_records": 2,
-      "invalid_source_records": 1,
+      "valid_source_records": 1,
+      "invalid_source_records": 2,
       "latest_verified_at": "2026-12-27T00:20:10.902Z",
       "evidence": [
-        {
-          "source": "ESPN",
-          "provider": "espn.com",
-          "source_url": "https://www.espn.com/soccer/scoreboard/_/league/por.1",
-          "external_id": "espn-401885355",
-          "verified_at": "2026-12-24T17:23:21.652Z"
-        },
         {
           "source": "SportAPI.ai",
           "provider": "sportapi.ai",
@@ -3452,6 +2468,16 @@
         }
       ],
       "invalid_records": [
+        {
+          "source": "ESPN",
+          "provider": "espn.com",
+          "source_url": "https://www.espn.com/soccer/scoreboard/_/league/por.1",
+          "external_id": "espn-401885355",
+          "verified_at": "2026-12-24T17:23:21.652Z",
+          "reasons": [
+            "source_record_stale"
+          ]
+        },
         {
           "source": "OpenFootball",
           "provider": "openfootball.org",
@@ -5373,15 +4399,13 @@
       "home": "CR Témouchent",
       "away": "USM Alger",
       "kickoff_utc": "2026-12-29T16:45:00.000Z",
-      "status": "provenance_multi_source",
-      "independent_source_count": 3,
+      "status": "single_source_review",
+      "independent_source_count": 1,
       "providers": [
-        "algerie-foot.com",
-        "mediafootdz.dz",
         "thesportsdb.com"
       ],
-      "valid_source_records": 3,
-      "invalid_source_records": 0,
+      "valid_source_records": 1,
+      "invalid_source_records": 2,
       "latest_verified_at": "2026-12-27T00:20:23.342Z",
       "evidence": [
         {
@@ -5390,23 +4414,30 @@
           "source_url": "https://www.thesportsdb.com/",
           "external_id": "2558965",
           "verified_at": "2026-12-27T00:20:23.342Z"
-        },
+        }
+      ],
+      "invalid_records": [
         {
           "source": "MediaFootDZ",
           "provider": "mediafootdz.dz",
           "source_url": "https://mediafootdz.dz/ligue-1-mobilis-usma-mca-le-derby-algerois-officiellement-fixe-voici-le-programme-complet-des-matchs-en-retard/",
           "external_id": "mediafootdz:lfp-alg-2026-12-29-crt-usma",
-          "verified_at": "2026-12-24T13:52:00.000Z"
+          "verified_at": "2026-12-24T13:52:00.000Z",
+          "reasons": [
+            "source_record_stale"
+          ]
         },
         {
           "source": "Algerie-foot.com",
           "provider": "algerie-foot.com",
           "source_url": "https://algerie-foot.com/fr/la-ligue-professionnelle-fixe-les-dates/",
           "external_id": "algerie-foot:lfp-alg-2026-12-29-crt-usma",
-          "verified_at": "2026-12-24T13:52:00.000Z"
+          "verified_at": "2026-12-24T13:52:00.000Z",
+          "reasons": [
+            "source_record_stale"
+          ]
         }
-      ],
-      "invalid_records": []
+      ]
     },
     {
       "match_id": "espn-basketball-401918095",
@@ -5725,32 +4756,35 @@
       "home": "MC Alger",
       "away": "JS Saoura",
       "kickoff_utc": "2026-12-29T20:00:00+01:00",
-      "status": "provenance_multi_source",
-      "independent_source_count": 2,
-      "providers": [
-        "algerie-foot.com",
-        "mediafootdz.dz"
-      ],
-      "valid_source_records": 2,
-      "invalid_source_records": 0,
-      "latest_verified_at": "2026-12-24T13:52:00.000Z",
-      "evidence": [
+      "status": "insufficient_provenance",
+      "independent_source_count": 0,
+      "providers": [],
+      "valid_source_records": 0,
+      "invalid_source_records": 2,
+      "latest_verified_at": null,
+      "evidence": [],
+      "invalid_records": [
         {
           "source": "MediaFootDZ",
           "provider": "mediafootdz.dz",
           "source_url": "https://mediafootdz.dz/ligue-1-mobilis-usma-mca-le-derby-algerois-officiellement-fixe-voici-le-programme-complet-des-matchs-en-retard/",
           "external_id": "mediafootdz:lfp-alg-2026-12-29-mca-jss",
-          "verified_at": "2026-12-24T13:52:00.000Z"
+          "verified_at": "2026-12-24T13:52:00.000Z",
+          "reasons": [
+            "source_record_stale"
+          ]
         },
         {
           "source": "Algerie-foot.com",
           "provider": "algerie-foot.com",
           "source_url": "https://algerie-foot.com/fr/la-ligue-professionnelle-fixe-les-dates/",
           "external_id": "algerie-foot:lfp-alg-2026-12-29-mca-jss",
-          "verified_at": "2026-12-24T13:52:00.000Z"
+          "verified_at": "2026-12-24T13:52:00.000Z",
+          "reasons": [
+            "source_record_stale"
+          ]
         }
-      ],
-      "invalid_records": []
+      ]
     },
     {
       "match_id": "openligadb-86704",
@@ -8541,32 +7575,35 @@
       "home": "CR Belouizdad",
       "away": "CS Constantine",
       "kickoff_utc": "2026-12-30T20:00:00+01:00",
-      "status": "provenance_multi_source",
-      "independent_source_count": 2,
-      "providers": [
-        "algerie-foot.com",
-        "mediafootdz.dz"
-      ],
-      "valid_source_records": 2,
-      "invalid_source_records": 0,
-      "latest_verified_at": "2026-12-24T13:52:00.000Z",
-      "evidence": [
+      "status": "insufficient_provenance",
+      "independent_source_count": 0,
+      "providers": [],
+      "valid_source_records": 0,
+      "invalid_source_records": 2,
+      "latest_verified_at": null,
+      "evidence": [],
+      "invalid_records": [
         {
           "source": "MediaFootDZ",
           "provider": "mediafootdz.dz",
           "source_url": "https://mediafootdz.dz/ligue-1-mobilis-usma-mca-le-derby-algerois-officiellement-fixe-voici-le-programme-complet-des-matchs-en-retard/",
           "external_id": "mediafootdz:lfp-alg-2026-12-30-crb-csc",
-          "verified_at": "2026-12-24T13:52:00.000Z"
+          "verified_at": "2026-12-24T13:52:00.000Z",
+          "reasons": [
+            "source_record_stale"
+          ]
         },
         {
           "source": "Algerie-foot.com",
           "provider": "algerie-foot.com",
           "source_url": "https://algerie-foot.com/fr/la-ligue-professionnelle-fixe-les-dates/",
           "external_id": "algerie-foot:lfp-alg-2026-12-30-crb-csc",
-          "verified_at": "2026-12-24T13:52:00.000Z"
+          "verified_at": "2026-12-24T13:52:00.000Z",
+          "reasons": [
+            "source_record_stale"
+          ]
         }
-      ],
-      "invalid_records": []
+      ]
     },
     {
       "match_id": "espn-401879191",
