@@ -10,9 +10,7 @@ on:
       - "scripts/calendar-organizer.mjs"
       - "data/system-status.json"
       - "data/calendar.json"
-      - "data/matches-manifest.json"
-      - "data/matches-shards/**"
-      - "scripts/restore-matches.mjs"
+      - "data/match-details/**"
       - "data/sportscore-football-cache.json"
       - "data/basketball-simulation-lab.json"
       - "data/match-statistics.json"
@@ -76,13 +74,8 @@ jobs:
             coupon.html
             sportscore.html
             scripts/validate-site.mjs
-            scripts/build-public-match-details.mjs
-            data/matches.json
-            data/matches-manifest.json
-            data/matches-shards/
-            scripts/restore-matches.mjs
+            data/match-details/
             data/calendar.json
-            data/matches.json
             data/simulation-lab.json
             data/prediction-ledger.json
             data/system-status.json
@@ -92,21 +85,10 @@ jobs:
             data/espn-event-statistics-summary.json
             data/agent-execution-errors.json
             data/basketball-simulation-lab.json
-            data/match-statistics.json
             data/ollama-agent-memory.json
-            assets/ec-features.css
-            assets/ec-features.js
-            assets/expert-coupon-theme.css
-            assets/ec-gold-refine.css
-            assets/ec-professional.css
-            assets/ec-navigation.css
-            assets/ec-navigation.js
-            assets/ec-marketplace.css
-            assets/ec-marketplace.js
+            assets/
             sw.js
             manifest.webmanifest
-      - name: Restore active fixtures from preserved shards
-        run: node scripts/restore-matches.mjs
       - name: Configure Pages
         uses: actions/configure-pages@v5
       - name: Validate inline JavaScript
@@ -118,9 +100,12 @@ jobs:
           mkdir -p _site/data
           cp index.html calendar.html live.html analysis.html status.html local-ai.html coupon.html sportscore.html _site/
           mkdir -p _site/assets
-          cp assets/ec-features.css assets/ec-features.js assets/expert-coupon-theme.css assets/ec-gold-refine.css assets/ec-professional.css assets/ec-navigation.css assets/ec-navigation.js assets/ec-marketplace.css assets/ec-marketplace.js _site/assets/
+          cp -R assets/. _site/assets/
           cp sw.js manifest.webmanifest _site/
-          cp data/matches.json data/calendar.json data/simulation-lab.json data/system-status.json data/match-statistics.json _site/data/
+          cp data/calendar.json data/simulation-lab.json data/system-status.json _site/data/
+          test -d data/match-details
+          find data/match-details -maxdepth 1 -type f -name '*.json' -print -quit | grep -q .
+          cp -R data/match-details _site/data/
           if [ -f data/sportscore-football-cache.json ]; then cp data/sportscore-football-cache.json _site/data/; fi
           if [ -f data/prediction-ledger.json ]; then cp data/prediction-ledger.json _site/data/; fi
           if [ -f data/team-badges.json ]; then cp data/team-badges.json _site/data/; fi
@@ -132,8 +117,7 @@ jobs:
           done
           if [ -f data/basketball-simulation-lab.json ]; then cp data/basketball-simulation-lab.json _site/data/; fi
           if [ -f data/ollama-agent-memory.json ]; then cp data/ollama-agent-memory.json _site/data/; fi
-          node --input-type=module -e 'import fs from "node:fs"; const p="_site/data/matches.json"; const d=JSON.parse(fs.readFileSync(p,"utf8")); const active=new Set(["football","basketball"]); const norm=v=>String(v||"").normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().replace(/\b(fc|cf|sc|afc|club)\b/g," ").replace(/[^a-z0-9]+/g," ").trim(); const blocked=new Set(["","tbd","tbc","tba","unknown","home team","away team"]); d.matches=(Array.isArray(d.matches)?d.matches:[]).filter(m=>{const sport=String(m.sport||"").trim().toLowerCase(),home=norm(m.home),away=norm(m.away);return active.has(sport)&&!blocked.has(home)&&!blocked.has(away)&&home!==away;}); d.count=d.matches.length; d.sports_covered=[...new Set(d.matches.map(m=>String(m.sport).toLowerCase()))].sort(); d.additional_competitions_checked=(d.additional_competitions_checked||[]).filter(x=>active.has(String(x.sport||"").toLowerCase())); const slugs=new Set(d.additional_competitions_checked.map(x=>x.slug)); d.additional_sport_diagnostics=Object.fromEntries(Object.entries(d.additional_sport_diagnostics||{}).filter(([k])=>slugs.has(k))); delete d.cricket_series_checked; delete d.cricket_fixtures_collected; fs.writeFileSync(p,JSON.stringify(d,null,2)+"\n");'
-          node scripts/build-public-match-details.mjs _site/data
+          test ! -e _site/data/matches.json
           touch _site/.nojekyll
       - name: Upload public site
         uses: actions/upload-pages-artifact@v3
