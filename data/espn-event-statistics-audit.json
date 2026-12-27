@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "audited_at": "2026-12-27T03:05:56.748Z",
+  "audited_at": "2026-12-27T03:08:07.770Z",
   "purpose": "One-sample internal validation only; no odds, no prediction inputs, no public publication.",
   "provider": "ESPN public event summary",
   "status": "sample_received_with_statistics",
@@ -8,14 +8,14 @@
   "sample": {
     "sport": "basketball",
     "slug": "mens-college-basketball",
-    "event_id": "401920513",
-    "match_id": "espn-basketball-401926137",
-    "upcoming_match": "Rutgers Scarlet Knights - Delaware State Hornets",
-    "historical_team": "Rutgers Scarlet Knights",
-    "historical_opponent": "Notre Dame Fighting Irish",
+    "event_id": "401929192",
+    "match_id": "espn-basketball-401906875",
+    "upcoming_match": "Texas Longhorns - East Texas A&M Lions",
+    "historical_team": "East Texas A&M Lions",
+    "historical_opponent": "Oregon State Beavers",
     "historical_competition": "NCAA Men's Basketball",
-    "historical_date": "2026-11-18T19:00:00.000Z",
-    "source_url": "https://site.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/summary?event=401920513"
+    "historical_date": "2026-11-17T02:30:00.000Z",
+    "source_url": "https://site.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/summary?event=401929192"
   },
   "available_team_statistics": [
     "assists",
@@ -72,7 +72,7 @@
   "notes": [],
   "player_group_shapes": [
     {
-      "team": "Rutgers Scarlet Knights",
+      "team": "East Texas A&M Lions",
       "keys": [
         "displayOrder",
         "statistics",
@@ -90,13 +90,13 @@
             "names",
             "totals"
           ],
-          "athletes_count": 16,
+          "athletes_count": 15,
           "statistics_count": 0
         }
       ]
     },
     {
-      "team": "Notre Dame Fighting Irish",
+      "team": "Oregon State Beavers",
       "keys": [
         "displayOrder",
         "statistics",
@@ -114,7 +114,7 @@
             "names",
             "totals"
           ],
-          "athletes_count": 16,
+          "athletes_count": 13,
           "statistics_count": 0
         }
       ]
@@ -124,7 +124,7 @@
   "leader_player_count": 6,
   "leader_group_shapes": [
     {
-      "team": "Notre Dame Fighting Irish",
+      "team": "Oregon State Beavers",
       "categories": [
         {
           "name": "Points",
@@ -141,7 +141,7 @@
       ]
     },
     {
-      "team": "Rutgers Scarlet Knights",
+      "team": "East Texas A&M Lions",
       "categories": [
         {
           "name": "Points",
