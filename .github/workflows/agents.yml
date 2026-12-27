@@ -4,6 +4,7 @@ on:
   push:
     branches: [main]
     paths:
+      - ".github/workflows/agents.yml"
       - "scripts/coordinate-agents.mjs"
       - "scripts/calendar-organizer.mjs"
       - "scripts/knowledge-store.mjs"
