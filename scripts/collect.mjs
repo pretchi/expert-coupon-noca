@@ -754,7 +754,26 @@ for (const rawIncoming of [...previousMatches, ...all]) {
         sum + (/^(id|source|source_url|source_urls|sources|verified_at|date)$/i.test(key) ? 0 : count(child)), 0);
       return 1;
     };
-    return count(value) + (Array.isArray(value.source_records) ? value.source_records.length * 5 : 0);
+    const statisticalFields = ["statistics","recent_results","sportapi_recent_statistics","event_statistics",
+      "player_statistics","match_statistics","basketball_analysis","tennis_analysis","team_statistics"];
+    const verifiedStats = statisticalFields.reduce((sum,key) => sum + count(value[key]) * 12, 0);
+    return count(value) + verifiedStats + (Array.isArray(value.source_records) ? value.source_records.length * 2 : 0);
+  };
+  const mergeEvidence = (left, right) => {
+    if (left === undefined || left === null || left === "") return right;
+    if (right === undefined || right === null || right === "") return left;
+    if (Array.isArray(left) && Array.isArray(right)) {
+      const rows = [...left, ...right];
+      return [...new Map(rows.map(row => [JSON.stringify(row), row])).values()];
+    }
+    if (left && right && typeof left === "object" && typeof right === "object" &&
+        !Array.isArray(left) && !Array.isArray(right)) {
+      const result = { ...left };
+      for (const [key,value] of Object.entries(right)) result[key] = key in result
+        ? mergeEvidence(result[key], value) : value;
+      return result;
+    }
+    return right;
   };
   const incomingRichness = richness(incoming), currentRichness = richness(current);
   const preferred = incomingRichness > currentRichness ||
@@ -798,7 +817,17 @@ for (const rawIncoming of [...previousMatches, ...all]) {
     espn_home_logo: current.espn_home_logo || incoming.espn_home_logo || null,
     espn_away_logo: current.espn_away_logo || incoming.espn_away_logo || null,
     home_sportapi_logo: current.home_sportapi_logo || incoming.home_sportapi_logo || null,
-    away_sportapi_logo: current.away_sportapi_logo || incoming.away_sportapi_logo || null
+    away_sportapi_logo: current.away_sportapi_logo || incoming.away_sportapi_logo || null,
+    // Preserve the richest verified statistical dossier when duplicate fixtures merge.
+    statistics: mergeEvidence(current.statistics, incoming.statistics),
+    recent_results: mergeEvidence(current.recent_results, incoming.recent_results),
+    sportapi_recent_statistics: mergeEvidence(current.sportapi_recent_statistics, incoming.sportapi_recent_statistics),
+    event_statistics: mergeEvidence(current.event_statistics, incoming.event_statistics),
+    player_statistics: mergeEvidence(current.player_statistics, incoming.player_statistics),
+    match_statistics: mergeEvidence(current.match_statistics, incoming.match_statistics),
+    basketball_analysis: mergeEvidence(current.basketball_analysis, incoming.basketball_analysis),
+    tennis_analysis: mergeEvidence(current.tennis_analysis, incoming.tennis_analysis),
+    sportscore_match_data: mergeEvidence(current.sportscore_match_data, incoming.sportscore_match_data)
   };
   unique.delete(existingKey);
   unique.set(identity, merged);
