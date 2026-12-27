@@ -48,7 +48,7 @@ function isFinished(match) {
 }
 function compactStatistics(match) {
   const result = {};
-  const allowed = /^(home_score|away_score|home_sets|away_sets|score|scores|periods|sets|statistics|stats|point_by_point|points|events|duration|round|stage|surface|court|venue|stadium|competition|league|tournament|home_team|away_team|home|away|players|home_player|away_player|status|match_status|start_time|kickoff|datetime|date|time|id|match_id|slug|winner|winner_id|home_id|away_id|home_team_id|away_team_id)$/i;
+  const allowed = /^(home_score|away_score|home_sets|away_sets|score|scores|periods|sets|statistics|stats|point_by_point|points|events|timeline|lineups|duration|round|stage|surface|court|venue|stadium|competition|league|tournament|home_team|away_team|home|away|players|home_player|away_player|player_statistics|match_statistics|home_stats|away_stats|serve|return|aces|double_faults|first_serve|break_points|winners|unforced_errors|status|match_status|start_time|kickoff|datetime|date|time|id|match_id|slug|winner|winner_id|home_id|away_id|home_team_id|away_team_id)$/i;
   for (const [key, value] of Object.entries(match)) {
     if (!allowed.test(key) || value === undefined || value === null) continue;
     if (typeof value === "string" || typeof value === "number" || typeof value === "boolean" || Array.isArray(value) || (typeof value === "object" && value)) {
@@ -137,6 +137,67 @@ if (status.blocked_until_manual_review) {
 } else {
   console.log("SportScore Tennis skipped: four-hour request slot already used.");
 }
+
+
+ // The public match-detail endpoint is also free under /api/widget/.
+ // Fetch details only for completed matches, at most 20 new records per four-hour slot.
+ if (!status.blocked_until_manual_review && status.details_attempt_slot !== slot) {
+   status = { ...status, details_attempt_slot: slot, details_requests_made: 0 };
+   await writeJson(statusPath, status);
+   const detailCachePath = "data/sportscore-tennis-details-cache.json";
+   const detailCache = await readJson(detailCachePath, { generated_at: null, details: {} });
+   const details = detailCache.details && typeof detailCache.details === "object" ? detailCache.details : {};
+   const candidates = (Array.isArray(cache.matches) ? cache.matches : [])
+     .filter(match => match.sportscore_match_id && !details[String(match.sportscore_match_id)])
+     .slice(0, 20);
+   for (const [index, match] of candidates.entries()) {
+     if (index > 0) await new Promise(resolve => setTimeout(resolve, 300));
+     const id = String(match.sportscore_match_id);
+     try {
+       const url = "https://sportscore.com/api/widget/match/?sport=tennis&id=" + encodeURIComponent(id) + "&src=expert-coupon-noca";
+       const response = await fetch(url, {
+         headers: { accept: "application/json", "user-agent": "ExpertCoupon/1.0 (free API; attribution: SportScore)" },
+         signal: AbortSignal.timeout(10000)
+       });
+       status.details_requests_made = Number(status.details_requests_made || 0) + 1;
+       status.requests_made = 1 + status.details_requests_made;
+       if (response.status === 429 || response.status === 403) {
+         status.state = "blocked_until_manual_review";
+         status.blocked_until_manual_review = true;
+         status.http_status = response.status;
+         status.completed_at = new Date().toISOString();
+         await writeJson(statusPath, status);
+         console.log("SportScore tennis detail requests paused after HTTP " + response.status + "; no retry.");
+         break;
+       }
+       if (!response.ok) {
+         status.detail_errors = [...(status.detail_errors || []), { id, error: "HTTP " + response.status }];
+         await writeJson(statusPath, status);
+         break;
+       }
+       const payload = await response.json();
+       const detail = payload?.match || payload?.data?.match || payload?.data || payload;
+       if (!detail || typeof detail !== "object" || Array.isArray(detail)) continue;
+       details[id] = compactStatistics(detail);
+       detailCache.generated_at = new Date().toISOString();
+       detailCache.details = details;
+       await writeJson(detailCachePath, detailCache);
+       const target = cache.matches.find(row => String(row.sportscore_match_id) === id);
+       if (target) {
+         target.sportscore_match_data = { ...(target.sportscore_match_data || {}), ...details[id] };
+         target.sportscore_detail_fetched_at = new Date().toISOString();
+       }
+       await writeJson(cachePath, cache);
+       await writeJson(statusPath, status);
+     } catch (error) {
+       status.detail_errors = [...(status.detail_errors || []), { id, error: String(error).slice(0, 180) }];
+       await writeJson(statusPath, status);
+       break;
+     }
+   }
+   status = { ...status, state: status.blocked_until_manual_review ? status.state : "completed", details_cached: Object.keys(details).length, completed_at: new Date().toISOString() };
+   await writeJson(statusPath, status);
+ }
 
 const matches = Array.isArray(cache.matches) ? cache.matches : [];
 console.log("SportScore Tennis cached finished results available:", matches.length);
