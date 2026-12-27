@@ -44,6 +44,16 @@ if (status.schema_version !== 1 || !Array.isArray(status.agents) || !Array.isArr
   throw new Error("data/system-status.json has an invalid schema.");
 }
 console.log("Validated general system status:", status.overall_status, "-", status.agents.length, "agents.");
+const marketplaceCss = fs.readFileSync("assets/ec-marketplace.css", "utf8");
+const marketplaceScript = fs.readFileSync("assets/ec-marketplace.js", "utf8");
+new vm.Script(marketplaceScript, { filename: "assets/ec-marketplace.js" });
+if (!home.includes('assets/ec-marketplace.css') || !home.includes('assets/ec-marketplace.js') ||
+    !marketplaceCss.includes('.ec-marketplace{') ||
+    !marketplaceScript.includes("data/calendar.json") ||
+    !marketplaceScript.includes("ec-market-competition")) {
+  throw new Error("The sports marketplace layout is not fully connected.");
+}
+console.log("Validated sports marketplace layout and competition navigation.");
 const featureScript = fs.readFileSync("assets/ec-features.js", "utf8");
 new vm.Script(featureScript, { filename: "assets/ec-features.js" });
 const serviceWorker = fs.readFileSync("sw.js", "utf8");
