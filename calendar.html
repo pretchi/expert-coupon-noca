@@ -361,6 +361,45 @@ dialog#matchDialog .market strong{font-size:14px!important;font-weight:950!impor
 dialog#matchDialog .market label,
 dialog#matchDialog .market .market-kicker{font-size:11px!important;font-weight:950!important;letter-spacing:.02em}
 dialog#matchDialog .market small{font-size:11px!important;font-weight:750!important}
+
+/* Fiche complète : toutes les cases statistiques, pas seulement les marchés */
+dialog#matchDialog .dossier-body .detailgrid > *,
+dialog#matchDialog .dossier-body .prediction-grid > *,
+dialog#matchDialog .dossier-body .predictionbox .marketlist > *,
+dialog#matchDialog .dossier-body .predictionbox .market,
+dialog#matchDialog .dossier-body .predictionbox .analysisnote > *,
+dialog#matchDialog .dossier-body .predictionbox table td,
+dialog#matchDialog .dossier-body .predictionbox table th,
+dialog#matchDialog .dossier-body .predictionbox .stat,
+dialog#matchDialog .dossier-body .predictionbox [class*="stat"],
+dialog#matchDialog .dossier-body .predictionbox [class*="metric"],
+dialog#matchDialog .dossier-body .predictionbox [class*="value"],
+dialog#matchDialog .dossier-body .predictionbox [class*="score"],
+dialog#matchDialog .dossier-body .predictionbox [class*="prob"],
+dialog#matchDialog .dossier-body .predictionbox [class*="feature"]{
+  font-weight:850!important;
+  -webkit-text-stroke:.2px currentColor;
+}
+dialog#matchDialog .dossier-body .detailgrid strong,
+dialog#matchDialog .dossier-body .prediction-grid strong,
+dialog#matchDialog .dossier-body .prediction-grid b,
+dialog#matchDialog .dossier-body .predictionbox strong,
+dialog#matchDialog .dossier-body .predictionbox b,
+dialog#matchDialog .dossier-body .analysisnote strong,
+dialog#matchDialog .dossier-body .analysisnote b{
+  font-weight:1000!important;
+  -webkit-text-stroke:.4px currentColor;
+}
+dialog#matchDialog .dossier-body .detailgrid > *,
+dialog#matchDialog .dossier-body .prediction-grid > *,
+dialog#matchDialog .dossier-body .predictionbox [class*="stat"],
+dialog#matchDialog .dossier-body .predictionbox [class*="metric"],
+dialog#matchDialog .dossier-body .predictionbox [class*="value"],
+dialog#matchDialog .dossier-body .predictionbox [class*="score"],
+dialog#matchDialog .dossier-body .predictionbox [class*="prob"]{
+  min-width:0!important;max-width:100%!important;
+  overflow-wrap:anywhere!important;word-break:normal!important;
+}
 </style>
 <style id="all-rubrics-analysis-style-calendar">
 /* Même fiche lisible que la rubrique Analyses */
