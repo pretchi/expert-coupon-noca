@@ -229,10 +229,8 @@ for (const match of matches) {
   // Apply the same expiry rules as the archive pipeline: an unconfirmed fixture
   // disappears 3h after kickoff; a source-confirmed live match may remain up to 12h.
   const started = /^(live|live_now|started|match_started|in|in_progress|inprogress|in_play|playing|playing_now|1h|2h|3h|4h|ht|half_time|halftime|break|1st_half|first_half|2nd_half|second_half|extra_time|overtime|penalties|q[1-4]|quarter_[1-4]|period_[1-4]|1st_period|2nd_period|3rd_period|4th_period|1st_quarter|2nd_quarter|3rd_quarter|4th_quarter)$/.test(fixtureStatus);
-  // A kickoff already passed is never shown as an upcoming match.
-  // Keep it only when a provider explicitly confirms that it is still live.
-  if (timestamp < Date.now() && !started) continue;
-  if (started && timestamp < Date.now() - 12 * 60 * 60 * 1000) continue;
+  // The calendar contains future scheduled fixtures only. Live events belong to a separate live view.
+  if (timestamp <= Date.now() || started) continue;
   if (key < currentLocalDateKey) continue;
   const time = parts(date, { hour: "2-digit", minute: "2-digit", hourCycle: "h23" });
   if (!dayMap.has(key)) dayMap.set(key, []);
