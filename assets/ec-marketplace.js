@@ -79,7 +79,7 @@ const init=()=>{
    if(!cm.has(ck))cm.set(ck,{key:ck,name:competition,sport,count:0,country,flag});cm.get(ck).count++;
    for(const side of ['home','away']){
     const name=String(m[side]||'').trim();if(!name)continue;
-    const tk=key(sport,name);if(!tm.has(tk))tm.set(tk,{key:tk,name,sport,country:String(m[side+'_country']||country),flag:String(m[side+'_flag']||''),sportLabel:sport==='football'?'Football':sport==='basketball'?'Basketball':sport==='tennis'?'Tennis':sport||'Sport'});
+    const tk=key(sport,name);if(!tm.has(tk))tm.set(tk,{key:tk,name,sport,country:String(m[side+'_country']||country),flag:String(m[side+'_flag']||''),sportLabel:sport==='football'?'Football':sport==='basketball'?'Basketball':sport||'Sport'});
    }
   }
   competitions=[...cm.values()];teams=[...tm.values()].sort((a,b)=>a.name.localeCompare(b.name,'fr'));
