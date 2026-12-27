@@ -58,7 +58,7 @@ const compact = (raw) => {
   const finished=/(finished|full.time|final|completed|ended|^ft$)/.test(rawStatus);
   const kickoff=Date.parse(date);
   const status=live?"live":finished?"finished":kickoff>=now.getTime()?"upcoming":"unknown";
-  if(!["live","upcoming"].includes(status)) return null;
+  if(status!=="upcoming") return null;
   const score=first(m.score,m.scores,m.result,raw?.score,raw?.scores,raw?.result);
   return {
     id:"sportscore-football:"+String(id),sport:"football",home,away,date,competition,
@@ -126,7 +126,7 @@ try {
   }
   const matches=[...merged.values()].filter(m=>{
     const t=Date.parse(m.date||"");
-    return Number.isFinite(t)&&t>=now.getTime()-6*3600000&&t<=end.getTime()+86400000;
+    return m.sport==="football"&&m.status==="upcoming"&&Number.isFinite(t)&&t>now.getTime()&&t<=end.getTime()+86400000;
   }).sort((a,b)=>Date.parse(a.date)-Date.parse(b.date)).slice(0,3000);
   // Fetch a small, quota-conscious sample of full match dossiers. The public
   // SportScore detail endpoint can expose team statistics/lineups/timeline.
