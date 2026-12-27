@@ -362,10 +362,9 @@ async function appendAdditionalSportEvents(events, league) {
   const rows = [];
   for (const event of events || []) {
     diagnostics.events_seen++;
- {
-      const competition = event.competitions?.[0] || null;
-      if (competition) diagnostics.competitions_seen++;
-      rows.push({ event, competition, division: null });
+    const competition = event.competitions?.[0] || null;
+    if (competition) diagnostics.competitions_seen++;
+    rows.push({ event, competition, division: null });
   }
   for (const row of rows) {
     const { event, competition, division } = row;
