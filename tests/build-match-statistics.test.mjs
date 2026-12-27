@@ -111,17 +111,34 @@ test("integrates verified SportScore football detail statistics with sample size
 });
 
  
-test("infers ESPN provenance from the verified source URL when cache rows omit source",()=>{
- const now=Date.parse("2026-12-26T12:00:00Z");
- const matches={matches:[{id:"espn-source",sport:"football",home:"Carlisle United",away:"Hartlepool United",date:"2026-12-27T18:00:00Z"}]};
+test("recovers ESPN provenance for Carlisle and Altrincham from their event URLs",()=>{
+ const now=Date.parse("2026-12-27T12:00:00Z");
+ const matches={matches:[
+  {id:"sportapi-football:19467680",sport:"football",home:"Carlisle United",away:"Hartlepool United",date:"2026-12-28T15:00:00Z"},
+  {id:"sportapi-football:19467679",sport:"football",home:"Altrincham",away:"Barrow",date:"2026-12-28T15:00:00Z"}
+ ]};
  const cache={provider:"ESPN public event summaries",events:{
-  e1:{event_id:"401889127",sport:"football",status:"available",date:"2026-12-20T15:00:00Z",
+  carlisle:{event_id:"401889131",sport:"football",status:"available",date:"2026-12-20T15:00:00Z",
+   retrieved_at:"2026-12-25T19:00:00Z",
+   source_url:"https://site.api.espn.com/apis/site/v2/sports/soccer/eng.5/summary?event=401889131",
+   teams:[{name:"Carlisle United",statistics:[{name:"firstHalfGoals",value:1}]}]},
+  hartlepool:{event_id:"401889129",sport:"football",status:"available",date:"2026-12-19T15:00:00Z",
+   retrieved_at:"2026-12-25T19:00:00Z",
+   source_url:"https://site.api.espn.com/apis/site/v2/sports/soccer/eng.5/summary?event=401889129",
+   teams:[{name:"Hartlepool United",statistics:[{name:"firstHalfGoals",value:0}]}]},
+  altrincham:{event_id:"401889127",sport:"football",status:"available",date:"2026-12-20T15:00:00Z",
    retrieved_at:"2026-12-25T19:00:00Z",
    source_url:"https://site.api.espn.com/apis/site/v2/sports/soccer/eng.5/summary?event=401889127",
-   teams:[{name:"Carlisle United",statistics:[{name:"firstHalfGoals",value:1}]}]}
+   teams:[{name:"Altrincham",statistics:[{name:"firstHalfGoals",value:1}]}]},
+  barrow:{event_id:"401889137",sport:"football",status:"available",date:"2026-12-19T15:00:00Z",
+   retrieved_at:"2026-12-25T19:00:00Z",
+   source_url:"https://site.api.espn.com/apis/site/v2/sports/soccer/eng.5/summary?event=401889137",
+   teams:[{name:"Barrow",statistics:[{name:"firstHalfGoals",value:0}]}]}
  }};
- const result=buildMatchStatistics(matches,cache,now).fixtures["espn-source"];
- assert.deepEqual(result.home.sources,["ESPN"]);
- assert.deepEqual(result.sources_used,["ESPN"]);
- assert.equal(result.home.metrics.firstHalfGoals.average,1);
+ const fixtures=buildMatchStatistics(matches,cache,now).fixtures;
+ for(const id of ["sportapi-football:19467680","sportapi-football:19467679"]){
+  assert.deepEqual(fixtures[id].home.sources,["ESPN"]);
+  assert.deepEqual(fixtures[id].away.sources,["ESPN"]);
+  assert.deepEqual(fixtures[id].sources_used,["ESPN"]);
+ }
 });
