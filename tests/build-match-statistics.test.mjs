@@ -1,5 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
 import { buildMatchStatistics } from "../scripts/build-match-statistics.mjs";
 
 test("aggregates only prior verified team events and preserves metric sample sizes",()=>{
@@ -108,4 +109,50 @@ test("integrates verified SportScore football detail statistics with sample size
  assert.equal(result.away.metrics.wonCorners.average,2);
  assert.equal(result.home.metrics.possessionPct.average,58);
  assert.ok(result.sources_used.includes("SportScore"));
+});
+
+
+test("resolves placeholder provenance from the verified provider URL for the three calendar fixtures",()=>{
+ const now=Date.parse("2026-12-27T23:00:00Z");
+ const fixtures=[
+  {id:"sportapi-football:19467744",home:"Sydney",away:"Macarthur",date:"2026-12-28T08:00:00Z",source:"SportAPI.ai",
+   urls:["https://sportapi.ai/api/fixtures/19196445/stats","https://sportapi.ai/api/fixtures/19259954/stats"]},
+  {id:"sportapi-football:19467680",home:"Carlisle United",away:"Hartlepool United",date:"2026-12-28T15:00:00Z",source:"ESPN",
+   urls:["https://site.api.espn.com/apis/site/v2/sports/soccer/eng.5/summary?event=401889131","https://site.api.espn.com/apis/site/v2/sports/soccer/eng.5/summary?event=401889129"]},
+  {id:"sportapi-football:19467679",home:"Altrincham",away:"Barrow",date:"2026-12-28T15:00:00Z",source:"ESPN",
+   urls:["https://site.api.espn.com/apis/site/v2/sports/soccer/eng.5/summary?event=401889127","https://site.api.espn.com/apis/site/v2/sports/soccer/eng.5/summary?event=401889137"]}
+ ];
+ const events={};
+ for(const fixture of fixtures){
+  for(const [index,team] of [fixture.home,fixture.away].entries()){
+   const id=fixture.id+"-"+index;
+   events[id]={event_id:id,sport:"football",status:"available",date:"2026-12-20T12:00:00Z",
+    retrieved_at:"2026-12-27T22:00:00Z",source:"unknown",source_url:fixture.urls[index],
+    teams:[{name:team,statistics:[{name:"totalShots",value:10+index}]}]};
+  }
+ }
+ const result=buildMatchStatistics({matches:fixtures},{events},now).fixtures;
+ for(const fixture of fixtures){
+  assert.deepEqual(result[fixture.id].sources_used,[fixture.source]);
+  assert.deepEqual(result[fixture.id].home.sources,[fixture.source]);
+  assert.deepEqual(result[fixture.id].away.sources,[fixture.source]);
+ }
+});
+
+test("calendar verified_statistics mirrors the statistics fixture for the three audited matches",()=>{
+ const calendar=JSON.parse(readFileSync(new URL("../data/calendar.json",import.meta.url),"utf8"));
+ const statistics=JSON.parse(readFileSync(new URL("../data/match-statistics.json",import.meta.url),"utf8"));
+ const ids=["sportapi-football:19467744","sportapi-football:19467680","sportapi-football:19467679"];
+ const matches=(calendar.days||[]).flatMap(day=>day.matches||[]);
+ for(const id of ids){
+  const match=matches.find(row=>String(row.id)===id);
+  assert.ok(match,"calendar match exists: "+id);
+  const fixture=statistics.fixtures?.[id];
+  assert.ok(fixture,"statistics fixture exists: "+id);
+  assert.equal(fixture.match_id,id);
+  assert.equal(match.verified_statistics?.match_id,id);
+  assert.deepEqual(match.verified_statistics,fixture);
+  assert.equal(match.verified_statistics.home.sample_size,fixture.home.sample_size);
+  assert.equal(match.verified_statistics.away.sample_size,fixture.away.sample_size);
+ }
 });
