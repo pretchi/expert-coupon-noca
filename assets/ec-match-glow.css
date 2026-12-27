@@ -244,3 +244,40 @@ dialog#modal .team-badge{width:82px!important;height:82px!important;border-radiu
  .compact-match .teamname{font-size:14px!important}
  .compact-match .team-crest{width:34px!important;height:34px!important;min-width:34px!important;max-width:34px!important;flex-basis:34px!important}
 }
+
+
+/* V6 — correction forcée des tailles dans les cartes de rencontres mobiles */
+@media(max-width:820px){
+  html body #matches .match.compact-match .teams .teamhead .team-crest,
+  html body .daymatches .match.compact-match .teams .teamhead .team-crest{
+    width:54px!important;height:54px!important;min-width:54px!important;max-width:54px!important;
+    flex:0 0 54px!important;object-fit:contain!important;
+  }
+  html body #matches .match.compact-match .teams .teamhead .teamname,
+  html body .daymatches .match.compact-match .teams .teamhead .teamname{
+    display:block!important;font-size:19px!important;font-weight:950!important;
+    line-height:1.15!important;letter-spacing:-.025em!important;
+    text-align:center!important;overflow-wrap:anywhere!important;
+  }
+  html body #matches .match.compact-match .teams .team .flag,
+  html body .daymatches .match.compact-match .teams .team .flag{
+    font-size:34px!important;line-height:1!important;
+  }
+  html body #matches .match.compact-match .teams,
+  html body .daymatches .match.compact-match .teams{
+    grid-template-columns:minmax(0,1fr) 38px minmax(0,1fr)!important;
+    gap:5px!important;min-height:104px!important;
+  }
+  html body #matches .match.compact-match .teams .team,
+  html body .daymatches .match.compact-match .teams .team{
+    min-width:0!important;width:100%!important;
+  }
+}
+@media(max-width:390px){
+  html body #matches .match.compact-match .teams .teamhead .team-crest,
+  html body .daymatches .match.compact-match .teams .teamhead .team-crest{
+    width:48px!important;height:48px!important;min-width:48px!important;max-width:48px!important;flex-basis:48px!important;
+  }
+  html body #matches .match.compact-match .teams .teamhead .teamname,
+  html body .daymatches .match.compact-match .teams .teamhead .teamname{font-size:17px!important}
+}
