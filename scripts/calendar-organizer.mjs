@@ -174,7 +174,7 @@ function deduplicateMatches(items) {
   return merged;
 }
 
-const ACTIVE_SPORTS = new Set(["football", "basketball", "tennis"]);
+const ACTIVE_SPORTS = new Set(["football", "basketball"]);
 const matches = deduplicateMatches(rawMatches).filter(match => {
   const sport = String(match.sport ?? "").trim().toLowerCase();
   const home = normalizeTeam(match.home), away = normalizeTeam(match.away);
@@ -226,8 +226,14 @@ for (const match of matches) {
   const date = new Date(timestamp);
   const p = parts(date, { year: "numeric", month: "2-digit", day: "2-digit" });
   const key = `${p.year}-${p.month}-${p.day}`;
-  // Keep every match of the current Algerian day until its source marks it finished.
-  // A kickoff time passing is not proof that the match has ended.
+  // Apply the same expiry rules as the archive pipeline: an unconfirmed fixture
+  // disappears 3h after kickoff; a source-confirmed live match may remain up to 12h.
+  const fixtureStatus = String(match.status || "").trim().toLowerCase().replace(/[.\\s-]+/g, "_");
+  const terminal = /^(finished|final|full_time|ft|completed|ended|post|after_extra_time|cancelled|canceled|abandoned)$/.test(fixtureStatus);
+  if (terminal) continue;
+  const started = /^(live|live_now|started|match_started|in|in_progress|inprogress|in_play|playing|playing_now|1h|2h|3h|4h|ht|half_time|halftime|break|1st_half|first_half|2nd_half|second_half|extra_time|overtime|penalties|q[1-4]|quarter_[1-4]|period_[1-4]|1st_period|2nd_period|3rd_period|4th_period|1st_quarter|2nd_quarter|3rd_quarter|4th_quarter)$/.test(fixtureStatus);
+  const graceHours = started ? 12 : 3;
+  if (timestamp < Date.now() - graceHours * 60 * 60 * 1000) continue;
   if (key < currentLocalDateKey) continue;
   const time = parts(date, { hour: "2-digit", minute: "2-digit", hourCycle: "h23" });
   if (!dayMap.has(key)) dayMap.set(key, []);
