@@ -172,7 +172,7 @@ function deduplicateMatches(items) {
   return merged;
 }
 
-const ACTIVE_SPORTS = new Set(["football", "basketball"]);
+const ACTIVE_SPORTS = new Set(["football", "basketball", "tennis"]);
 const matches = deduplicateMatches(rawMatches).filter(match => {
   const sport = String(match.sport ?? "").trim().toLowerCase();
   const home = normalizeTeam(match.home), away = normalizeTeam(match.away);
