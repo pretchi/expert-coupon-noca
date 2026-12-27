@@ -3,6 +3,7 @@ import { isHttpUrl, isValidFootballResult, isValidBasketballResult } from "./ana
 import { isBasketballResultFromCompetition } from "./basketball-validation.mjs";
 import { buildFootballPredictionMarkets } from "./prediction-markets.mjs";
 import { buildBasketballPredictionMarkets } from "./basketball-prediction-markets.mjs";
+// Reads the freshly rebuilt match-knowledge database after the knowledge-base agent.
 
 const matchesFile = "data/matches.json";
 const boardFile = "data/agent-board.json";
