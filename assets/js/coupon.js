@@ -5,6 +5,7 @@ const $=id=>document.getElementById(id);
 const state={rows:[],selections:[],loading:false,validated:false};
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const fmtDate=v=>{const d=new Date(v);return Number.isFinite(+d)?new Intl.DateTimeFormat('fr-FR',{dateStyle:'medium',timeStyle:'short',timeZone:'Africa/Algiers'}).format(d):'Date indisponible'};
+const matchDate=m=>m?.date||m?.kickoff_utc||m?.kickoff||m?.start_time||null;
 const pct=v=>v===null||v===undefined||v===''?'—':Number.isFinite(Number(v))?Number(v).toFixed(1)+' %':'Non disponible';
 const choiceMetric=c=>c.probability!==null&&c.probability!==undefined?pct(c.probability):'Écart projeté : '+Math.abs(Number(c.projectionMargin)||0).toFixed(1)+' pts';
 const rate=v=>{const n=Number(v);return Number.isFinite(n)?(n>1?n/100:n):null};
@@ -39,8 +40,8 @@ function analysisRows(md,sd,bd){
   else if(m.analysis_status==='available'||m.analysis?.status==='available'||m.sport_analysis?.status==='available')rows.set(String(m.id),{match:m,prediction:m.analysis||m.sport_analysis||{},kind:m.sport||'sport'});
  }
  const now=Date.now();
- return [...rows.values()].filter(r=>String(r.match.status||'').toLowerCase()==='upcoming'&&Number.isFinite(Date.parse(r.match.date))&&Date.parse(r.match.date)>now)
-  .sort((a,b)=>Date.parse(a.match.date)-Date.parse(b.match.date)).map(r=>({...r,options:optionsFor(r)}));
+ return [...rows.values()].filter(r=>String(r.match.status||'').toLowerCase()==='upcoming'&&Number.isFinite(Date.parse(matchDate(r.match)))&&Date.parse(matchDate(r.match))>now)
+  .sort((a,b)=>Date.parse(matchDate(a.match))-Date.parse(matchDate(b.match))).map(r=>({...r,options:optionsFor(r)}));
 }
 function sources(r){
  const a=[...(r.prediction?.evidence?.source_urls||[]),...(r.match.source_urls||[]),...(r.match.source_records||[]).map(x=>x.source_url)];
@@ -54,7 +55,7 @@ function teamBadge(m,side){
  try{const u=new URL(String(url));const host=u.hostname.toLowerCase();if(u.protocol==='https:'&&(host==='espncdn.com'||host.endsWith('.espncdn.com')||host==='thesportsdb.com'||host.endsWith('.thesportsdb.com')||host==='sportapi.ai'||host.endsWith('.sportapi.ai')||host==='github.io'||host.endsWith('.github.io')))safe=u.href;}catch{}
  return safe?'<span class="coupon-team-logo"><img class="team-crest" src="'+esc(safe)+'" alt="Logo '+esc(name)+'" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.hidden=true;this.nextElementSibling.hidden=false"><span class="team-crest crest-fallback" aria-hidden="true" hidden>'+esc(initials)+'</span></span>':'<span class="team-crest crest-fallback" aria-hidden="true">'+esc(initials)+'</span>';
 }
-function fixtureCard(m,statusText,footerText,extraHtml=''){const date=fmtDate(m.date);return '<article class="match compact-match coupon-match"><div class="matchtop"><div class="compact-competition"><span class="competition">'+esc(m.competition||m.sport||'Sport')+'</span></div><span class="compact-status">'+esc(statusText)+'</span></div><div class="teams"><div class="team"><span class="teamhead">'+teamBadge(m,'home')+'<span class="teamname">'+esc(m.home)+'</span></span><span class="teamcountry">Pays à confirmer</span></div><div class="vs">VS</div><div class="team"><span class="teamhead">'+teamBadge(m,'away')+'<span class="teamname">'+esc(m.away)+'</span></span><span class="teamcountry">Pays à confirmer</span></div></div><div class="matchmeta"><span class="matchtime">'+esc(date)+'</span></div><div class="compact-footer"><span class="compact-date">'+esc(footerText)+'</span></div>'+extraHtml+'</article>';}
+function fixtureCard(m,statusText,footerText,extraHtml=''){const date=fmtDate(matchDate(m));return '<article class="match compact-match coupon-match"><div class="matchtop"><div class="compact-competition"><span class="competition">'+esc(m.competition||m.sport||'Sport')+'</span></div><span class="compact-status">'+esc(statusText)+'</span></div><div class="teams"><div class="team"><span class="teamhead">'+teamBadge(m,'home')+'<span class="teamname">'+esc(m.home)+'</span></span><span class="teamcountry">Pays à confirmer</span></div><div class="vs">VS</div><div class="team"><span class="teamhead">'+teamBadge(m,'away')+'<span class="teamname">'+esc(m.away)+'</span></span><span class="teamcountry">Pays à confirmer</span></div></div><div class="matchmeta"><span class="matchtime">'+esc(date)+'</span></div><div class="compact-footer"><span class="compact-date">'+esc(footerText)+'</span></div>'+extraHtml+'</article>';}
 function renderAnalyses(){
  $('analysisCount').textContent=state.rows.length;
  const usable=state.rows.filter(r=>r.options.length);
@@ -74,7 +75,7 @@ function renderCoupon(){
  $('clear').disabled=state.validated;
  $('coupon').innerHTML=state.selections.length?state.selections.map((s,i)=>{
   const m=s.match,src=sources(s);
-  return fixtureCard(m,String(m.sport||s.kind).toUpperCase(),(m.competition||'')+' · '+fmtDate(m.date),'<div class="coupon-match-extra"><div class="selection-actions"><button data-remove="'+i+'" '+(state.validated?'disabled':'')+' aria-label="Retirer cette sélection">Retirer</button></div><div class="market">'+esc(s.choice.market)+' : '+esc(s.choice.selection)+'</div><div class="between"><b>'+choiceMetric(s.choice)+'</b></div><label class="edit-choice">Modifier la sélection <select data-choice="'+i+'" '+(state.validated?'disabled':'')+'>'+s.options.map((o,j)=>'<option value="'+j+'" '+(o===s.choice?'selected':'')+'>'+esc(o.market+' · '+o.selection+(o.probability!=null?' · '+pct(o.probability):' · projection '+Math.abs(Number(o.projectionMargin)||0).toFixed(1)+' pts'))+'</option>').join('')+'</select></label><p class="meta">Confiance du modèle : '+esc(s.prediction?.confidence||'non précisée')+'</p><p class="note">'+esc(s.choice.detail||'Marché issu de l’analyse publiée.')+' '+esc(evidenceText(s))+(src.length?' · Sources : '+src.map((u,j)=>'<a href="'+esc(u)+'" target="_blank" rel="noopener noreferrer">Source '+(j+1)+'</a>').join(' · '):'')+'</p></div>');
+  return fixtureCard(m,String(m.sport||s.kind).toUpperCase(),(m.competition||'')+' · '+fmtDate(matchDate(m)),'<div class="coupon-match-extra"><div class="selection-actions"><button data-remove="'+i+'" '+(state.validated?'disabled':'')+' aria-label="Retirer cette sélection">Retirer</button></div><div class="market">'+esc(s.choice.market)+' : '+esc(s.choice.selection)+'</div><div class="between"><b>'+choiceMetric(s.choice)+'</b></div><label class="edit-choice">Modifier la sélection <select data-choice="'+i+'" '+(state.validated?'disabled':'')+'>'+s.options.map((o,j)=>'<option value="'+j+'" '+(o===s.choice?'selected':'')+'>'+esc(o.market+' · '+o.selection+(o.probability!=null?' · '+pct(o.probability):' · projection '+Math.abs(Number(o.projectionMargin)||0).toFixed(1)+' pts'))+'</option>').join('')+'</select></label><p class="meta">Confiance du modèle : '+esc(s.prediction?.confidence||'non précisée')+'</p><p class="note">'+esc(s.choice.detail||'Marché issu de l’analyse publiée.')+' '+esc(evidenceText(s))+(src.length?' · Sources : '+src.map((u,j)=>'<a href="'+esc(u)+'" target="_blank" rel="noopener noreferrer">Source '+(j+1)+'</a>').join(' · '):'')+'</p></div>');
  }).join(''):'<div class="empty">Aucune sélection dans le coupon pour le moment.</div>';
 
 }
