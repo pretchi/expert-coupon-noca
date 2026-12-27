@@ -1,0 +1,123 @@
+/* EXPERT COUPON — noyau visuel progressif
+   3 couches : TOKENS / BASE / COMPOSANTS.
+   Les anciens CSS restent temporairement chargés pendant la migration.
+*/
+
+/* 1. TOKENS */
+:root{
+  color-scheme:dark;
+  --ec-bg:#0b0a08;
+  --ec-surface:#15130f;
+  --ec-surface-raised:#1d1912;
+  --ec-line:rgba(215,185,112,.24);
+  --ec-gold:#d9b96f;
+  --ec-gold-light:#f1dfb2;
+  --ec-champagne:#c9ad78;
+  --ec-text:#f4efe4;
+  --ec-muted:#b5aa95;
+  --ec-radius-sm:10px;
+  --ec-radius-md:15px;
+  --ec-radius-lg:20px;
+  --ec-shadow:0 12px 32px rgba(0,0,0,.34);
+  --ec-shadow-gold:0 10px 28px rgba(0,0,0,.38),0 0 22px rgba(217,185,111,.09);
+}
+
+/* 2. BASE */
+html{background:var(--ec-bg);color-scheme:dark}
+body{background:var(--ec-bg);color:var(--ec-text)}
+button,input,select,textarea{font:inherit}
+img{max-width:100%}
+:focus-visible{outline:2px solid var(--ec-gold-light);outline-offset:3px}
+
+/* 3. COMPOSANTS — hero, cartes de match, navigation */
+body .hero,
+body .hero-premium,
+body .hero-card,
+body .banner{
+  color:var(--ec-text)!important;
+  border:1px solid var(--ec-line)!important;
+  border-left:4px solid var(--ec-gold)!important;
+  border-radius:var(--ec-radius-lg)!important;
+  background:
+    radial-gradient(ellipse at 88% 12%,rgba(217,185,111,.17),transparent 38%),
+    linear-gradient(135deg,#262116 0%,#17140f 58%,#0e0d0a 100%)!important;
+  box-shadow:var(--ec-shadow)!important;
+}
+body .hero h1,body .hero h2,
+body .hero-premium h1,body .hero-premium h2,
+body .hero-card h1,body .hero-card h2{
+  color:var(--ec-gold-light)!important;
+  text-shadow:none!important;
+}
+body .hero p,body .hero-premium p,body .hero-card p{color:var(--ec-muted)!important}
+
+/* Match cards — palette or/champagne, sans bleu/turquoise */
+.matches .match.compact-match,
+.daymatches .match.compact-match,
+#matches .home-analysis-tile{
+  color:var(--ec-text)!important;
+  border:1px solid rgba(217,185,111,.42)!important;
+  border-radius:var(--ec-radius-md)!important;
+  background:
+    radial-gradient(ellipse at 8% 0%,rgba(217,185,111,.12),transparent 48%),
+    linear-gradient(145deg,#211c13 0%,#12100c 72%,#0b0a08 100%)!important;
+  box-shadow:var(--ec-shadow-gold)!important;
+}
+.matches .match.compact-match:before,
+.daymatches .match.compact-match:before{
+  background:linear-gradient(90deg,transparent,var(--ec-champagne),var(--ec-gold-light),transparent)!important;
+  box-shadow:0 0 14px rgba(217,185,111,.25)!important;
+}
+.matches .match.compact-match .teamname,
+.daymatches .match.compact-match .teamname,
+#matches .home-analysis-team strong{
+  color:var(--ec-text)!important;
+  line-height:1.25;
+  overflow-wrap:break-word;
+  word-break:normal;
+}
+.matches .match.compact-match .matchtime,
+.matches .match.compact-match .details,
+.daymatches .match.compact-match .matchtime,
+.daymatches .match.compact-match .details{
+  color:#21190e!important;
+  border-color:var(--ec-gold-light)!important;
+  background:linear-gradient(120deg,#f1dfb2,#c9a65d)!important;
+  box-shadow:none!important;
+}
+.matches .match.compact-match .matchmeta span,
+.daymatches .match.compact-match .matchmeta span{
+  color:var(--ec-gold-light)!important;
+  border-color:var(--ec-line)!important;
+  background:#17130d!important;
+}
+.matches .match.compact-match.priority,
+.daymatches .match.compact-match.priority{
+  border-color:var(--ec-gold)!important;
+  background:radial-gradient(ellipse at 50% 0%,rgba(217,185,111,.2),transparent 55%),linear-gradient(145deg,#292113,#100e0a 75%)!important;
+}
+
+/* Navigation */
+body .site-nav,
+body .mainnav{
+  border:1px solid var(--ec-line)!important;
+  border-radius:var(--ec-radius-md)!important;
+  background:linear-gradient(145deg,#1c1912,#100f0c)!important;
+  box-shadow:var(--ec-shadow)!important;
+}
+body .site-nav a,
+body .mainnav a{
+  color:var(--ec-muted)!important;
+  border-radius:var(--ec-radius-sm)!important;
+}
+body .site-nav a:hover,body .site-nav a.active,body .site-nav a.navactive,
+body .mainnav a:hover,body .mainnav a.active,body .mainnav a.navactive{
+  color:#21190e!important;
+  background:linear-gradient(120deg,#f1dfb2,#c9a65d)!important;
+  border-color:var(--ec-gold)!important;
+}
+
+@media(max-width:650px){
+  body .hero,body .hero-premium,body .hero-card,body .banner{border-radius:16px!important}
+  .matches .match.compact-match,.daymatches .match.compact-match{border-radius:14px!important}
+}
