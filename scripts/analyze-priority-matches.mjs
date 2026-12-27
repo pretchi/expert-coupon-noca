@@ -1,4 +1,5 @@
 import fs from "node:fs/promises";
+import { readIndexedJson } from "./indexed-match-store.mjs";
 import { isHttpUrl, isValidFootballResult, isValidBasketballResult } from "./analysis-validation.mjs";
 import { isBasketballResultFromCompetition } from "./basketball-validation.mjs";
 import { buildFootballPredictionMarkets } from "./prediction-markets.mjs";
@@ -12,7 +13,7 @@ const board = JSON.parse(await fs.readFile(boardFile, "utf8"));
 let archiveResearch = { generated_at: null, coverage: {}, teams: {}, head_to_head: {} };
 try { archiveResearch = JSON.parse(await fs.readFile("data/archive-research.json", "utf8")); } catch {}
 let knowledgeDatabase = { sport_history: { basketball: { results: {} } } };
-try { knowledgeDatabase = JSON.parse(await fs.readFile("data/match-knowledge.json", "utf8")); } catch {}
+try { knowledgeDatabase = await readIndexedJson("data/match-knowledge.json"); } catch {}
 const basketballHistoricalRows = Object.values(knowledgeDatabase.sport_history?.basketball?.results || {});
 const matches = Array.isArray(input.matches) ? input.matches : [];
 // Analyser toutes les rencontres de football à venir dans les 14 prochains jours,
