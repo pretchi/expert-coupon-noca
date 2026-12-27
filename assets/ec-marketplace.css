@@ -61,3 +61,6 @@
 .ec-market-fav-toggle{cursor:pointer}
 .ec-market-team-search:focus-visible,.ec-market-fav-toggle:focus-visible{outline:2px solid #e6c477;outline-offset:2px}
 @media(max-width:820px){.ec-market-team-list{display:flex;max-height:none;overflow-x:auto;overflow-y:hidden;padding-bottom:4px}.ec-market-team-row{flex:none;width:210px}.ec-market-sidebar{min-width:0}.ec-market-team-search{max-width:100%}}
+
+.ec-market-team-favorites{display:grid;gap:5px;margin-bottom:7px}
+@media(max-width:820px){.ec-market-team-favorites{display:flex;overflow-x:auto;gap:6px;padding-bottom:4px}.ec-market-team-favorites .ec-market-team-row{flex:none;width:210px}}
