@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "checked_at": "2026-12-26T21:22:11.649Z",
+  "checked_at": "2026-12-27T00:19:51.490Z",
   "policy": "Quota telemetry is read from normal API responses; only Tavily /usage is polled because it does not consume search credits. No blind quota probes and no paid-overage calls.",
   "providers": {
     "sportapi": {
@@ -75,12 +75,12 @@
       "blocked_until_manual_review": false,
       "note": "No Tavily search will be sent until free-only quota and no-overage mode are confirmed.",
       "allow_search": false,
-      "observed_at": "2026-12-26T21:22:11.649Z"
+      "observed_at": "2026-12-27T00:19:51.490Z"
     },
     "api_sports": {
       "name": "API-Sports",
       "state": "blocked_account_suspended",
-      "checked_at": "2026-12-26T21:20:44.987Z",
+      "checked_at": "2026-12-27T00:18:37.146Z",
       "last_request_at": null,
       "requests_made": 0,
       "http_status": null,
@@ -92,8 +92,8 @@
     "espn": {
       "name": "ESPN",
       "state": "completed",
-      "checked_at": "2026-12-26T21:19:08.426Z",
-      "last_request_at": "2026-12-26T21:18:52.021Z",
+      "checked_at": "2026-12-26T21:22:28.232Z",
+      "last_request_at": "2026-12-26T21:22:12.080Z",
       "requests_made": 13,
       "http_status": null,
       "quota": null,
