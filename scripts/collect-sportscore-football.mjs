@@ -114,7 +114,7 @@ try {
   let teamMap=new Map((Array.isArray(cache.german_team_slugs)?cache.german_team_slugs:[]).map(t=>[t.slug,t]));
 
   let standingsRequests=0,teamsDiscovered=teamMap.size,teamRequests=0,teamRows=0;
-  if (status.standings_cycle !== cycle) {
+  if (status.standings_cycle !== cycle || status.standings_schema !== "competition-slugs-v2") {
     teamMap=new Map();
     for (const [competition,slug] of competitions) {
       const url=API+"standings/?sport=football&slug="+encodeURIComponent(slug)+"&src=expert-coupon-noca";
@@ -130,6 +130,8 @@ try {
       }
     }
     status.standings_cycle=cycle;
+    status.standings_schema="competition-slugs-v2";
+    status.team_batch_cycle=null;
     status.team_cursor=0;
     status.german_team_slugs=[...teamMap.values()];
     teamsDiscovered=teamMap.size;
