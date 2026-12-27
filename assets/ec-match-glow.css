@@ -281,3 +281,44 @@ dialog#modal .team-badge{width:82px!important;height:82px!important;border-radiu
   html body #matches .match.compact-match .teams .teamhead .teamname,
   html body .daymatches .match.compact-match .teams .teamhead .teamname{font-size:17px!important}
 }
+
+
+/* V7 — équipes et vrais écussons très visibles sur téléphone */
+@media(max-width:820px){
+ html body #matches .match.compact-match .teams .teamhead .team-crest,
+ html body .daymatches .match.compact-match .teams .teamhead .team-crest{
+   width:68px!important;height:68px!important;min-width:68px!important;max-width:68px!important;
+   flex:0 0 68px!important;object-fit:contain!important;
+   filter:drop-shadow(0 4px 10px #000d) drop-shadow(0 0 7px #398fff66)!important;
+ }
+ html body #matches .match.compact-match .teams .teamhead .teamname,
+ html body .daymatches .match.compact-match .teams .teamhead .teamname{
+   font-size:22px!important;font-weight:1000!important;line-height:1.12!important;
+   letter-spacing:-.035em!important;color:#fff!important;text-shadow:0 1px 12px #398fff44!important;
+ }
+ html body #matches .match.compact-match .teams .team .flag,
+ html body .daymatches .match.compact-match .teams .team .flag{
+   font-size:43px!important;line-height:1!important;filter:drop-shadow(0 3px 7px #000b)!important;
+ }
+ html body #matches .match.compact-match .teams,
+ html body .daymatches .match.compact-match .teams{
+   min-height:138px!important;margin-top:17px!important;margin-bottom:16px!important;
+   grid-template-columns:minmax(0,1fr) 34px minmax(0,1fr)!important;gap:4px!important;
+ }
+ html body #matches .match.compact-match .teams .team,
+ html body .daymatches .match.compact-match .teams .team{
+   gap:4px!important;justify-content:center!important;
+ }
+ html body #matches .match.compact-match .teams .teamcountry,
+ html body .daymatches .match.compact-match .teams .teamcountry{
+   font-size:11px!important;font-weight:700!important;color:#b9d5f5!important;
+ }
+}
+@media(max-width:390px){
+ html body #matches .match.compact-match .teams .teamhead .team-crest,
+ html body .daymatches .match.compact-match .teams .teamhead .team-crest{
+   width:60px!important;height:60px!important;min-width:60px!important;max-width:60px!important;flex-basis:60px!important;
+ }
+ html body #matches .match.compact-match .teams .teamhead .teamname,
+ html body .daymatches .match.compact-match .teams .teamhead .teamname{font-size:19px!important}
+}
