@@ -104,16 +104,19 @@ try{
   const aRank=a.status==="upcoming"?0:1,bRank=b.status==="upcoming"?0:1;
   return aRank-bRank||Date.parse(a.date)-Date.parse(b.date);
  }).filter(m=>{const saved=details[String(m.sportscore_match_id)];const stamp=Date.parse(saved?._expert_coupon_retrieved_at||"");return !saved||!Number.isFinite(stamp)||now.getTime()-stamp>=DETAIL_REFRESH_MS;}).slice(0,MAX_DETAILS);
+ const statusCounts=matches.reduce((acc,m)=>(acc[m.status]=(acc[m.status]||0)+1,acc),{});
+ console.log("SportScore basketball detail candidates:",candidates.length,"status counts:",JSON.stringify(statusCounts));
  for(const match of candidates){
   const id=String(match.sportscore_match_id);
   try{
-   const payload=await fetchJson(API+"/api/widget/match/?sport=basketball&id="+encodeURIComponent(id)+"&src=expert-coupon-noca");
+   const lookup=/^\\d+$/.test(id)?"id":"slug";
+   const payload=await fetchJson(API+"/api/widget/match/?sport=basketball&"+lookup+"="+encodeURIComponent(id)+"&src=expert-coupon-noca");
    const detail=payload?.match||payload?.data?.match||payload?.data||payload;
    if(!detail||typeof detail!=="object"||Array.isArray(detail))continue;
    const allowed=/^(id|match_id|home|away|home_team|away_team|home_stats|away_stats|home_statistics|away_statistics|team_statistics|team_stats|statistics|stats|boxscore|box_score|match_statistics|match_stats|player_statistics|player_stats|players|events|timeline|lineups|score|scores|status|competition|league|venue|periods|quarters|start_time|date|kickoff|predictions|prediction)$/i;
    details[id]={...Object.fromEntries(Object.entries(detail).filter(([key,value])=>allowed.test(key)&&value!==undefined&&value!==null&&(typeof value!=="object"||JSON.stringify(value).length<=50000))),_expert_coupon_retrieved_at:now.toISOString()};
    match.sportscore_match_data=details[id];match.sportscore_detail_fetched_at=now.toISOString();detailRequests++;
-  }catch(error){status.detail_errors=[...(status.detail_errors||[]),{id,error:String(error).slice(0,180)}];if(error.status===403||error.status===429){status.blocked_until_manual_review=true;break;}break;}
+  }catch(error){console.warn("SportScore basketball match detail skipped:",id,String(error).slice(0,140));status.detail_errors=[...(status.detail_errors||[]),{id,error:String(error).slice(0,180)}];if(error.status===403||error.status===429){status.blocked_until_manual_review=true;break;}break;}
  }
  await write(DETAILS,{generated_at:now.toISOString(),details});
  await write(CACHE,{generated_at:now.toISOString(),provider:"SportScore",endpoint:"/api/v1/fixtures/ by UTC date",requests_made:requests+detailRequests,raw_records_received:received,count:matches.length,matches});
