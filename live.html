@@ -63,7 +63,7 @@ body{margin:0!important;padding:0!important;max-width:none!important;background:
 </style>
 <style id="ec-gold-unified-live">body{background:#0a0907!important;color:#f7f0df!important}h1,h2,h3,h4,strong,b{color:#f7f0df!important}.live-header,.live-nav{background:linear-gradient(135deg,#211b11,#12100b)!important;border-color:rgba(205,170,103,.3)!important}.live-hero{background:radial-gradient(ellipse at center top,rgba(212,175,55,.13),transparent 65%)!important}.live-hero h1 span,.live-kicker,.live-section-title,.live-league,.live-brand span{color:#e6c477!important}.live-card,.live-empty,.live-sport-tag{background:linear-gradient(145deg,#211c13,#15120d)!important;border-color:rgba(205,170,103,.3)!important;color:#f7f0df!important}.live-filter{background:linear-gradient(145deg,#302718,#1c1710)!important;border-color:rgba(205,170,103,.3)!important;color:#e9dcc0!important}.live-filter.active{background:linear-gradient(115deg,#f0d99e,#c49a50)!important;color:#21190c!important}.live-footer{border-color:rgba(205,170,103,.24)!important}</style>
 <link rel="stylesheet" href="./assets/ec-gold-refine.css?v=1">
-<link rel="stylesheet" href="./assets/ec-navigation.css?v=1">
+<link rel="stylesheet" href="./assets/ec-navigation.css?v=2">
 <link rel="stylesheet" href="./assets/ec-match-glow.css?v=11">
 <style id="live-square-cards">
 .live-grid{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:10px!important;align-items:stretch}
@@ -125,6 +125,6 @@ document.querySelectorAll("[data-status]").forEach(b=>b.addEventListener("click"
 async function loadLive(){try{const r=await fetch("https://sportscore.com/api/widget/matches/?sport=football&limit=50&src=expert-coupon-noca",{cache:"no-store"});if(!r.ok)throw Error("HTTP "+r.status);const d=await r.json();const raw=Array.isArray(d.matches)?d.matches:Array.isArray(d.data?.matches)?d.data.matches:[];matches=raw.map(normalize).filter(m=>m.home&&m.away);render();document.getElementById("liveUpdated").textContent="Mis à jour à "+new Date().toLocaleTimeString("fr-DZ",{hour:"2-digit",minute:"2-digit",timeZone:"Africa/Algiers"})+" · actualisation 60 s";}catch(e){root.innerHTML='<div class="live-empty">Le flux SportScore est momentanément indisponible. Nouvelle tentative automatique dans 60 secondes.</div>';document.getElementById("liveUpdated").textContent="Source momentanément indisponible";}}
 loadLive();setInterval(loadLive,60000);
 </script>
-<script src="./assets/ec-navigation.js?v=1" defer></script>
+<script src="./assets/ec-navigation.js?v=2" defer></script>
 </body>
 </html>
