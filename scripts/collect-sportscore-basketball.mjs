@@ -88,6 +88,7 @@ try{
   const date=new Date(start.getTime()+day*86400000).toISOString().slice(0,10);
   const payload=await fetchJson(API+"/api/v1/fixtures/?sport=basketball&date="+date+"&limit=500&src=expert-coupon-noca");
   requests++;const rows=rowsFrom(payload);received+=rows.length;
+  if(day===0)status.response_sample={top_level_keys:Object.keys(payload||{}).slice(0,30),row_keys:Object.keys(rows[0]||{}).slice(0,40),sample:{time:rows[0]?.time,status:rows[0]?.status,status_text:rows[0]?.status_text,home:rows[0]?.home,away:rows[0]?.away,url:rows[0]?.url,home_slug:rows[0]?.home_slug,away_slug:rows[0]?.away_slug,competition:rows[0]?.competition,competition_slug:rows[0]?.competition_slug}};
   for(const row of rows){const match=compact(row);if(!match)continue;const kickoff=Date.parse(match.date);if(kickoff>=now.getTime()-7*86400000&&kickoff<=end.getTime()+86400000)collected.push(match);}
  }
  const merged=new Map();
