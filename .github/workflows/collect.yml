@@ -223,6 +223,7 @@ jobs:
             data/source-registry.json; do
             if [ -f "$file" ]; then git add -f "$file"; fi
           done
+          if [ -d data/matches-shards ]; then git add -f data/matches-shards/; fi
           if [ -d data/archive ]; then git add -f data/archive/; fi
           if [ -d data/team-logos ]; then git add -f data/team-logos/; fi
           if [ -d data/match-details ]; then git add -f data/match-details/; fi
