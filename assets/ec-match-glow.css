@@ -513,3 +513,98 @@ dialog#modal .team-badge{width:82px!important;height:82px!important;border-radiu
  .match.compact-match .teamname,.match-card.compact-match .teamname,.live-card .live-team-name{font-size:11px!important}
  .match.compact-match .teams,.match-card.compact-match .teams{min-height:98px!important}
 }
+
+
+/* V10 — copie du gabarit visuel des rencontres de calendar.html */
+.match.compact-match,.match-card.compact-match,.live-card{
+ box-sizing:border-box!important;min-width:0!important;min-height:0!important;
+ margin:9px!important;padding:0!important;display:flex!important;flex-direction:column!important;gap:0!important;
+ overflow:hidden!important;border:1px solid #263d59!important;border-radius:16px!important;
+ background:linear-gradient(145deg,#12233a,#0d1929)!important;color:#edf4ff!important;
+ box-shadow:0 8px 24px #0003!important;transition:border-color .18s,transform .18s,background .18s!important;
+}
+.match.compact-match:hover,.match-card.compact-match:hover,.live-card:hover{
+ transform:translateY(-2px)!important;border-color:#3985d0!important;
+ background:linear-gradient(145deg,#142f4d,#0a192d)!important;
+}
+.match.compact-match .matchtop,.match-card.compact-match .matchtop,.live-card .matchtop,.live-card .live-card-top{
+ display:flex!important;align-items:center!important;justify-content:space-between!important;gap:8px!important;
+ min-height:24px!important;margin:0 0 5px!important;padding:13px 14px 0!important;
+}
+.match.compact-match .compact-competition,.match-card.compact-match .competition,
+.live-card .live-league{
+ min-width:0!important;color:#c5d9f0!important;font-size:11px!important;font-weight:800!important;
+}
+.match.compact-match .compact-status,.match-card.compact-match .status,.live-card .live-state{
+ flex:none!important;padding:3px 7px!important;border:1px solid #31536d!important;border-radius:20px!important;
+ background:#0a192b!important;color:#a9d3ff!important;font-size:9px!important;font-weight:850!important;white-space:nowrap!important;
+}
+.match.compact-match .teams,.match-card.compact-match .teams,.live-card .teams{
+ display:grid!important;grid-template-columns:minmax(0,1fr) 28px minmax(0,1fr)!important;
+ align-items:center!important;gap:7px!important;margin:13px 10px 10px!important;
+}
+.match.compact-match .team,.match-card.compact-match .team,.live-card .team{
+ display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;
+ gap:4px!important;min-width:0!important;color:#edf4ff!important;text-align:center!important;font-size:12px!important;
+}
+.match.compact-match .teamhead,.match-card.compact-match .teamhead{
+ display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;
+ gap:7px!important;min-width:0!important;
+}
+.match.compact-match .team-crest,.match-card.compact-match .team-crest,.live-card .team-crest{
+ display:block!important;width:36px!important;height:36px!important;min-width:36px!important;max-width:36px!important;
+ flex:0 0 36px!important;object-fit:contain!important;object-position:center!important;
+}
+.match.compact-match .crest-fallback,.match-card.compact-match .crest-fallback,.live-card .crest-fallback{
+ display:grid!important;place-items:center!important;width:36px!important;height:36px!important;
+ border:1px solid #35516e!important;border-radius:50%!important;background:#1c3552!important;
+ color:#cfe2fa!important;font-size:11px!important;font-weight:900!important;
+}
+.match.compact-match .teamname,.match-card.compact-match .teamname,.live-card .teamname{
+ display:block!important;max-width:100%!important;color:#edf4ff!important;font-size:12px!important;
+ font-weight:850!important;line-height:1.2!important;text-align:center!important;overflow-wrap:anywhere!important;
+}
+.match.compact-match .vs,.match-card.compact-match .vs,.live-card .vs{
+ display:grid!important;place-items:center!important;min-width:28px!important;min-height:28px!important;
+ margin:auto!important;color:#7890ac!important;font-size:10px!important;font-weight:900!important;
+}
+.match.compact-match .matchmeta,.match-card.compact-match .card-meta,.live-card .card-meta{
+ display:flex!important;align-items:center!important;justify-content:center!important;gap:6px!important;
+ flex-wrap:wrap!important;margin:0 10px 9px!important;color:#91a3ba!important;font-size:11px!important;
+}
+.match.compact-match .matchtime,.match-card.compact-match .kickoff,.live-card .kickoff{
+ color:#42d392!important;font-size:12px!important;font-weight:900!important;
+}
+.match.compact-match .compact-footer,.match-card.compact-match .compact-footer,.live-card .compact-footer,.live-card .live-card-foot{
+ display:flex!important;align-items:center!important;justify-content:space-between!important;gap:8px!important;
+ flex:none!important;margin:0!important;padding:9px 12px!important;border-top:1px solid #203b59!important;
+ background:#09182a!important;color:#a9bdd5!important;
+}
+.match.compact-match .compact-date,.match-card.compact-match .compact-date,.live-card .compact-date{
+ color:#a9bdd5!important;font-size:10px!important;font-weight:700!important;
+}
+.match.compact-match .details,.match-card.compact-match .action,.match-card.compact-match .action.primary,
+.live-card .action{
+ display:inline-flex!important;align-items:center!important;justify-content:center!important;
+ min-height:29px!important;padding:7px 9px!important;border:1px solid #286b5c!important;border-radius:9px!important;
+ background:#0b2b27!important;color:#8ff0c4!important;font-size:10px!important;font-weight:800!important;white-space:nowrap!important;
+}
+.match-card.compact-match .match-open{display:block!important;width:100%!important;padding:0 0 0!important;border:0!important;background:transparent!important;color:inherit!important;font:inherit!important;text-align:inherit!important}
+.match-card.compact-match .match-open:focus-visible{outline:2px solid #42d392!important;outline-offset:-3px!important}
+.match-card.compact-match .tile-signal,.match-card.compact-match .analysis-gem-note{font-size:10px!important;color:#a9bdd5!important;text-align:center!important;padding:2px 10px!important}
+.live-card .live-teams{display:block!important;min-height:0!important;padding:0!important}
+.live-card .live-team{display:contents!important}
+.live-card .live-team-name{display:none!important}
+.live-card .live-score{display:none!important}
+.live-card .live-ball{display:none!important}
+@media(max-width:650px){
+ .match.compact-match .teams,.match-card.compact-match .teams,.live-card .teams{grid-template-columns:minmax(0,1fr) 28px minmax(0,1fr)!important;gap:5px!important}
+ .match.compact-match .team-crest,.match-card.compact-match .team-crest,.live-card .team-crest,
+ .match.compact-match .crest-fallback,.match-card.compact-match .crest-fallback,.live-card .crest-fallback{
+  width:36px!important;height:36px!important;min-width:36px!important;max-width:36px!important;flex-basis:36px!important;
+ }
+}
+@media(max-width:390px){
+ .match.compact-match .teamname,.match-card.compact-match .teamname,.live-card .teamname{font-size:11px!important}
+ .match.compact-match .compact-footer,.match-card.compact-match .compact-footer,.live-card .compact-footer{align-items:center!important;flex-direction:row!important}
+}
