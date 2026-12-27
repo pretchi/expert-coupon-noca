@@ -94,9 +94,11 @@ try {
     runStatus.http_status = 429;
     runStatus.auto_reactivate_at = new Date(now.getTime() + 4 * 60 * 60 * 1000 + 5000).toISOString();
     runStatus.state = "failed";
+    runStatus.completed_at = new Date().toISOString();
   } else {
     runStatus.state = "failed";
     runStatus.error = String(error).slice(0, 240);
+    runStatus.completed_at = new Date().toISOString();
   }
   await fs.writeFile(statusPath, JSON.stringify(runStatus, null, 2) + "\n");
   console.warn("OpenLigaDB skipped safely:", String(error).slice(0, 180));
