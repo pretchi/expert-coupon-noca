@@ -90,7 +90,7 @@ jobs:
           cp sw.js manifest.webmanifest _site/
           cp data/calendar.json data/simulation-lab.json data/system-status.json _site/data/
           test -d data/match-details
-          find data/match-details -maxdepth 1 -type f -name '*.json' -print -quit | grep -q .
+          find data/match-details -type f -name '*.json' -print -quit | grep -q .
           cp -R data/match-details _site/data/
           if [ -f data/prediction-ledger.json ]; then cp data/prediction-ledger.json _site/data/; fi
           if [ -d data/team-logos ]; then cp -R data/team-logos _site/data/; fi
