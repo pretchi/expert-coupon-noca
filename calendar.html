@@ -485,4 +485,29 @@ hr{border-color:rgba(205,170,103,.22)!important}
 </dialog>
 <script src="./assets/js/calendar.js?v=9" defer></script>
 <script src="./assets/ec-navigation.js?v=2" defer></script>
+
+<style id="statistics-strong-readable">
+/* Toutes les valeurs statistiques : plus grasses, légèrement agrandies et contenues dans leur case */
+dialog#matchDialog .detailgrid strong,
+dialog#matchDialog .predictionbox strong,
+dialog#matchDialog .predictionbox b,
+dialog#matchDialog .analysisnote strong,
+dialog#matchDialog .analysisnote b,
+dialog#matchDialog .market strong,
+dialog#matchDialog .prediction-grid b,
+dialog#matchDialog .prediction-score-chip,
+dialog#matchDialog .prediction-score-chip b,
+dialog#matchDialog .prediction-form-row strong,
+dialog#matchDialog .analysis-evidence-item strong,
+dialog#matchDialog #dialogEventStatsPanel strong,
+dialog#matchDialog #dialogPlayerStatsPanel strong{font-size:clamp(13px,3.5vw,16px)!important;font-weight:1000!important;-webkit-text-stroke:.4px currentColor;line-height:1.3;overflow-wrap:anywhere;word-break:normal;min-width:0;max-width:100%}
+dialog#matchDialog .detailgrid>div,
+dialog#matchDialog .predictionbox>*,
+dialog#matchDialog .analysisnote,
+dialog#matchDialog .market,
+dialog#matchDialog .prediction-grid>div{min-width:0;max-width:100%;overflow-wrap:anywhere}
+dialog#matchDialog .detailgrid small,
+dialog#matchDialog .predictionbox small,
+dialog#matchDialog .analysisnote small{font-size:10px!important;font-weight:850!important;line-height:1.3}
+</style>
 </body></html>
