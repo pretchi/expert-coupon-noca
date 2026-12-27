@@ -43,7 +43,7 @@ function matchDate(match) {
   return null;
 }
 function isFinished(match) {
-  const status = String(first(match.status, match.match_status, match.state, match.status_text, match.status_detail, "")).toLowerCase().replace(/[.\\s-]+/g, "_");
+  const status = String(first(match.status, match.match_status, match.state, match.status_text, match.status_detail, "")).toLowerCase().replace(/[.\s-]+/g, "_");
   return /^(finished|finish|final|full_time|ft|completed|ended|match_finished|after_extra_time|retired|walkover|wo)$/.test(status);
 }
 function compactStatistics(match) {
