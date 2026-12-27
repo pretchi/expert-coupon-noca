@@ -846,7 +846,7 @@ function sourceConfirmationMarkup(m){
  const count=sourceConfirmationCount(m);
  return count>=2?count+' sources distinctes':count===1?'1 source · à recouper':'Source non confirmée';
 }
-function matchCard(m,i){return '<article class="match compact-match '+(priorityScore(m)>=4?'priority':'')+'" data-compact-match="'+i+'" tabindex="0" role="button" aria-label="Ouvrir les détails de '+esc(m.home)+' contre '+esc(m.away)+'"><div class="matchtop"><div class="compact-competition">'+competitionMarkup(m)+'</div><span class="compact-status '+esc(m.status||'unknown')+'">'+esc(({upcoming:'À venir',live:'En direct',finished:'Terminée'})[m.status]||'Statut inconnu')+'</span></div><div class="teams">'+teamMarkup(m.home,m.home_country,m.home_flag,'home',m.home_logo||m.home_badge_url)+'<div class="vs">VS</div>'+teamMarkup(m.away,m.away_country,m.away_flag,'away',m.away_logo||m.away_badge_url)+'</div><div class="matchmeta"><span class="matchtime">'+esc(matchDateFormatter.format(new Date(m.date))+' · '+timeLabel(m.date))+'</span><span>· '+esc(m.venue||'Lieu non communiqué')+'</span></div><div class="compact-footer"><span class="compact-date">'+esc(sourceConfirmationMarkup(m))+'</span><button type="button" class="details" data-detail="'+i+'">Détails du match <span aria-hidden="true">↗</span></button></div></article>';}
+function matchCard(m,i){return '<article class="match-card compact-match tile '+(priorityScore(m)>=4?'priority':'')+'" data-compact-match="'+i+'" tabindex="0" role="button" aria-label="Ouvrir les détails de '+esc(m.home)+' contre '+esc(m.away)+'"><div class="match-open"><div class="matchtop"><div class="competition">'+competitionMarkup(m)+'</div><span class="status">'+esc(({upcoming:'À venir',live:'En direct',finished:'Terminée'})[m.status]||'Statut inconnu')+'</span></div><div class="teams">'+teamMarkup(m.home,m.home_country,m.home_flag,'home',m.home_logo||m.home_badge_url)+'<div class="vs">VS</div>'+teamMarkup(m.away,m.away_country,m.away_flag,'away',m.away_logo||m.away_badge_url)+'</div><div class="card-meta"><b class="kickoff">'+esc(matchDateFormatter.format(new Date(m.date))+' · '+timeLabel(m.date))+'</b><span>· '+esc(m.venue||'Lieu non communiqué')+'</span></div></div><div class="compact-footer"><span class="compact-date">'+esc(sourceConfirmationMarkup(m))+'</span><button type="button" class="action" data-detail="'+i+'">Ouvrir la rencontre ↗</button></div></article>';}
 
 function footballEvidenceMarkup(m){
  const h=m?.statistics?.home||{},a=m?.statistics?.away||{},h2h=m?.head_to_head||{};
@@ -1938,4 +1938,30 @@ $('refresh').addEventListener('click',load);$('close').addEventListener('click',
 </style>
 <section id="ec-feature-center" class="ec-features" aria-label="Centre intelligent Expert Coupon"></section><script src="./assets/ec-features.js?v=1" defer></script><link rel="stylesheet" href="./assets/ec-marketplace.css?v=3">
 <script src="./assets/ec-navigation.js?v=1" defer></script><script src="./assets/ec-marketplace.js?v=1" defer></script>
+
+<style id="home-match-cards-analysis-parity">
+/* Accueil : mêmes proportions et composition que les cartes de la rubrique Analyses */
+.tile.match-card.compact-match{aspect-ratio:auto!important;min-height:0!important;height:auto!important;padding:0!important;border-radius:16px!important;display:flex!important;flex-direction:column!important;justify-content:space-between!important;gap:0!important;overflow:hidden!important;background:linear-gradient(145deg,#12233a,#0d1929)!important;border:1px solid #263d59!important;box-shadow:0 8px 24px #0003!important;color:#edf5ff!important}
+.tile.match-card.compact-match:hover{border-color:#3985d0!important;background:linear-gradient(145deg,#142f4d,#0a192d)!important}
+.tile.match-card .match-open{display:block;width:100%;padding:13px 14px 11px;background:transparent;color:inherit;text-align:inherit;font:inherit}
+.tile.match-card .matchtop{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:5px}
+.tile.match-card .competition{display:flex;align-items:center;gap:6px;min-width:0;font-size:11px;color:#c5d9f0!important;font-weight:800}
+.tile.match-card .competition-name{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.tile.match-card .status{flex:none;padding:3px 7px;border:1px solid #31536d!important;border-radius:20px;color:#a9d3ff!important;background:#0a192b!important;font-size:9px;font-weight:850}
+.tile.match-card .teams{display:grid;grid-template-columns:minmax(0,1fr) 28px minmax(0,1fr);align-items:center;gap:7px;margin:13px 0 10px}
+.tile.match-card .team{display:flex;flex-direction:column;align-items:center;text-align:center;gap:5px;min-width:0;color:#edf5ff!important;font-weight:800}
+.tile.match-card .teamhead{display:flex;align-items:center;justify-content:center;gap:6px;min-width:0}
+.tile.match-card .teamhead .teamname{font-size:12px;font-weight:850;line-height:1.2;overflow-wrap:anywhere;color:#edf5ff!important}
+.tile.match-card .team-crest{width:36px;height:36px;min-width:36px;object-fit:contain;flex:none}
+.tile.match-card .flag{font-size:17px;line-height:1.2;flex:none}
+.tile.match-card .teamcountry{display:block;margin:3px 0 0;color:#9bb0c8!important;font-size:9px;font-weight:600;text-align:center}
+.tile.match-card .vs{text-align:center;color:#7890ac!important;font-size:10px;font-weight:900}
+.tile.match-card .card-meta{display:flex;justify-content:center;gap:6px;flex-wrap:wrap;margin:12px 0 9px;color:#9bb0c8!important;font-size:11px}
+.tile.match-card .kickoff{font-size:12px;color:#67e6ae!important;font-weight:900}
+.tile.match-card .compact-footer{display:flex;align-items:center;justify-content:space-between;gap:8px;border-top:1px solid #203b59!important;padding:9px 12px;background:#09182a!important}
+.tile.match-card .compact-date{font-size:10px;color:#a9bdd5!important;font-weight:700}
+.tile.match-card .action{font-size:10px;padding:7px 9px;border:1px solid #286b5c!important;border-radius:9px;background:#0b2b27!important;color:#8ff0c4!important;font-weight:850;white-space:nowrap}
+@media(max-width:390px){.tile.match-card .team-crest{width:29px;height:29px;min-width:29px}.tile.match-card .teamhead .teamname{font-size:11px}.tile.match-card .compact-footer{align-items:center;flex-direction:row}}
+</style>
+
 </body></html>
