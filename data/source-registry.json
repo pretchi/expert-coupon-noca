@@ -683,7 +683,7 @@
       "api_key_required": true,
       "request_policy": "One limited validation request first; no retry on HTTP 429, quota exhaustion or provider error. Respect the user's free-tier/no-overage constraint.",
       "publication_review": "Do not activate ingestion or publish provider data until endpoint response, competition coverage, free-tier limits, attribution and reuse terms are checked. Fixtures only; never collect odds or bookmaker promotions.",
-      "last_checked": "2026-12-27T06:02:36.776Z",
+      "last_checked": "2026-12-27T06:04:21.375Z",
       "block_reason": "Provider reports account suspended; do not retry until manually reviewed.",
       "priority_order": 18,
       "integration_order": 18,
@@ -972,9 +972,9 @@
         "URL copiée d'une fiche existante; ne constitue pas une validation indépendante."
       ],
       "first_seen": "2026-12-24T14:02:26.084Z",
-      "last_seen": "2026-12-27T06:03:05.867Z",
+      "last_seen": "2026-12-27T06:05:09.818Z",
       "last_verified": "2026-12-27T00:20:23.342Z",
-      "discovery_count": 6834,
+      "discovery_count": 6891,
       "status": "active",
       "registration_note": "Source déjà répertoriée ; points d'accès et usages observés mis à jour automatiquement."
     },
@@ -1105,9 +1105,9 @@
         "URL copiée d'une fiche existante; ne constitue pas une validation indépendante."
       ],
       "first_seen": "2026-12-26T00:01:26.291Z",
-      "last_seen": "2026-12-27T06:03:05.867Z",
+      "last_seen": "2026-12-27T06:05:09.818Z",
       "last_verified": "2026-12-27T05:59:33.715Z",
-      "discovery_count": 72040,
+      "discovery_count": 72991,
       "status": "discovered_pending_review",
       "registration_note": "Source découverte automatiquement ; vérifier la couverture, les limites, les conditions et les droits de réutilisation avant activation."
     },
@@ -1320,9 +1320,9 @@
         "URL copiée d'une fiche existante; ne constitue pas une validation indépendante."
       ],
       "first_seen": "2026-12-24T17:26:04.375Z",
-      "last_seen": "2026-12-27T06:03:05.867Z",
+      "last_seen": "2026-12-27T06:05:09.818Z",
       "last_verified": "2026-12-27T06:00:15.642Z",
-      "discovery_count": 2651576,
+      "discovery_count": 2652353,
       "status": "active",
       "registration_note": "Source déjà répertoriée ; points d'accès et usages observés mis à jour automatiquement."
     },
@@ -1541,9 +1541,9 @@
         "espn-401875134"
       ],
       "first_seen": "2026-12-24T04:27:23.851Z",
-      "last_seen": "2026-12-27T06:03:05.867Z",
+      "last_seen": "2026-12-27T06:05:09.818Z",
       "last_verified": "2026-12-27T05:59:45.016Z",
-      "discovery_count": 2302431,
+      "discovery_count": 2310139,
       "status": "active",
       "registration_note": "Source déjà répertoriée ; points d'accès et usages observés mis à jour automatiquement.",
       "discovered_by": [
@@ -1756,9 +1756,9 @@
         "URL copiée d'une fiche existante; ne constitue pas une validation indépendante."
       ],
       "first_seen": "2026-12-26T06:21:38.590Z",
-      "last_seen": "2026-12-27T06:03:05.867Z",
+      "last_seen": "2026-12-27T06:05:09.818Z",
       "last_verified": "2026-12-27T05:47:00.256Z",
-      "discovery_count": 63213,
+      "discovery_count": 64547,
       "status": "waiting_for_free_api_key",
       "registration_note": "Source déjà répertoriée ; points d'accès et usages observés mis à jour automatiquement."
     },
@@ -1917,9 +1917,9 @@
         "URL copiée d'une fiche existante; ne constitue pas une validation indépendante."
       ],
       "first_seen": "2026-12-25T21:49:36.423Z",
-      "last_seen": "2026-12-27T06:03:05.867Z",
+      "last_seen": "2026-12-27T06:05:09.818Z",
       "last_verified": "2026-12-27T05:59:06.160Z",
-      "discovery_count": 27360,
+      "discovery_count": 27659,
       "status": "active",
       "registration_note": "Source déjà répertoriée ; points d'accès et usages observés mis à jour automatiquement."
     },
@@ -1960,9 +1960,9 @@
         "URL copiée d'une fiche existante; ne constitue pas une validation indépendante."
       ],
       "first_seen": "2026-12-24T14:02:26.084Z",
-      "last_seen": "2026-12-27T06:03:05.867Z",
+      "last_seen": "2026-12-27T06:05:09.818Z",
       "last_verified": "2026-12-27T00:20:23.342Z",
-      "discovery_count": 7618,
+      "discovery_count": 7677,
       "status": "active",
       "registration_note": "Source déjà répertoriée ; points d'accès et usages observés mis à jour automatiquement."
     },
@@ -2060,8 +2060,10 @@
         "site.api.espn.com/apis/site/v2/sports/soccer/eng.2/summary",
         "site.api.espn.com/apis/site/v2/sports/soccer/eng.2/teams/{id}/schedule",
         "site.api.espn.com/apis/site/v2/sports/soccer/eng.5/teams/{id}/schedule",
+        "site.api.espn.com/apis/site/v2/sports/soccer/esp.1/summary",
         "site.api.espn.com/apis/site/v2/sports/soccer/esp.1/teams/{id}/schedule",
         "site.api.espn.com/apis/site/v2/sports/soccer/fra.1/teams/{id}/schedule",
+        "site.api.espn.com/apis/site/v2/sports/soccer/ita.1/summary",
         "site.api.espn.com/apis/site/v2/sports/soccer/ita.1/teams/{id}/schedule",
         "site.api.espn.com/apis/site/v2/sports/soccer/ita.2/teams/{id}/schedule",
         "site.api.espn.com/apis/site/v2/sports/soccer/ksa.1/summary",
@@ -2275,9 +2277,9 @@
         "espn-401879191"
       ],
       "first_seen": "2026-12-24T04:27:23.851Z",
-      "last_seen": "2026-12-27T06:03:05.867Z",
+      "last_seen": "2026-12-27T06:05:09.818Z",
       "last_verified": "2026-12-27T06:02:51.883Z",
-      "discovery_count": 727661,
+      "discovery_count": 732701,
       "status": "active",
       "registration_note": "Source déjà répertoriée ; points d'accès et usages observés mis à jour automatiquement.",
       "discovered_by": [],
@@ -2452,9 +2454,9 @@
         "URL copiée d'une fiche existante; ne constitue pas une validation indépendante."
       ],
       "first_seen": "2026-12-26T06:21:38.590Z",
-      "last_seen": "2026-12-27T06:03:05.867Z",
+      "last_seen": "2026-12-27T06:05:09.818Z",
       "last_verified": "2026-12-27T05:59:45.015Z",
-      "discovery_count": 559392,
+      "discovery_count": 562219,
       "status": "active",
       "registration_note": "Source déjà répertoriée ; points d'accès et usages observés mis à jour automatiquement."
     },
@@ -3095,9 +3097,9 @@
         "URL copiée d'une fiche existante; ne constitue pas une validation indépendante."
       ],
       "first_seen": "2026-12-25T21:49:36.423Z",
-      "last_seen": "2026-12-27T06:03:05.867Z",
+      "last_seen": "2026-12-27T06:05:09.818Z",
       "last_verified": "2026-12-27T05:59:33.715Z",
-      "discovery_count": 270427,
+      "discovery_count": 271624,
       "status": "active",
       "registration_note": "Source déjà répertoriée ; points d'accès et usages observés mis à jour automatiquement."
     },
@@ -3166,9 +3168,9 @@
         "sportapi-football:19444055"
       ],
       "first_seen": "2026-12-24T04:27:23.851Z",
-      "last_seen": "2026-12-27T06:03:05.867Z",
+      "last_seen": "2026-12-27T06:05:09.818Z",
       "last_verified": "2026-12-27T05:59:06.159Z",
-      "discovery_count": 21536,
+      "discovery_count": 21613,
       "status": "active",
       "registration_note": "Source déjà répertoriée ; points d'accès et usages observés mis à jour automatiquement.",
       "discovered_by": [
@@ -3179,7 +3181,7 @@
       ]
     }
   ],
-  "updated_at": "2026-12-27T06:03:05.867Z",
+  "updated_at": "2026-12-27T06:05:09.818Z",
   "discovery_summary": {
     "domains_catalogued": 14,
     "newly_discovered_pending_review": 3,

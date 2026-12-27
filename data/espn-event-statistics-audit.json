@@ -1,14 +1,139 @@
 {
   "schema_version": 1,
-  "audited_at": "2026-12-27T06:02:40.067Z",
+  "audited_at": "2026-12-27T06:04:25.190Z",
   "purpose": "One-sample internal validation only; no odds, no prediction inputs, no public publication.",
   "provider": "ESPN public event summary",
-  "status": "no_eligible_event_sample",
-  "requests_made": 0,
-  "sample": null,
-  "available_team_statistics": [],
-  "available_player_statistics": [],
-  "notes": [
-    "Aucun résultat ESPN récent avec identifiant numérique et compétition reconnue dans les dossiers des matchs prioritaires."
-  ]
+  "status": "sample_received_with_statistics",
+  "requests_made": 1,
+  "sample": {
+    "sport": "football",
+    "slug": "eng.1",
+    "event_id": "401878732",
+    "match_id": "espn-401879192",
+    "upcoming_match": "Everton - Manchester City",
+    "historical_team": "Manchester City",
+    "historical_opponent": "Newcastle United",
+    "historical_competition": "English Premier League",
+    "historical_date": "2026-12-26T20:00:00.000Z",
+    "source_url": "https://site.api.espn.com/apis/site/v2/sports/soccer/eng.1/summary?event=401878732"
+  },
+  "available_team_statistics": [
+    "accurateCrosses",
+    "accurateLongBalls",
+    "accuratePasses",
+    "blockedShots",
+    "crossPct",
+    "effectiveClearance",
+    "effectiveTackles",
+    "foulsCommitted",
+    "interceptions",
+    "longballPct",
+    "offsides",
+    "passPct",
+    "penaltyKickGoals",
+    "penaltyKickShots",
+    "possessionPct",
+    "redCards",
+    "saves",
+    "shotPct",
+    "shotsOnTarget",
+    "tacklePct",
+    "totalClearance",
+    "totalCrosses",
+    "totalLongBalls",
+    "totalPasses",
+    "totalShots",
+    "totalTackles",
+    "wonCorners",
+    "yellowCards"
+  ],
+  "available_player_statistics": [
+    "accuratePasses",
+    "bigChanceCreated",
+    "defensiveInterventions",
+    "duelsWon",
+    "effectiveTackles",
+    "expectedGoals",
+    "expectedGoalsConceded",
+    "saves",
+    "shotsOnGoalAgainst",
+    "shotsOnTarget",
+    "totalPasses",
+    "totalShots"
+  ],
+  "notes": [],
+  "player_group_shapes": [],
+  "leader_group_count": 2,
+  "leader_player_count": 8,
+  "leader_group_shapes": [
+    {
+      "team": "Newcastle United",
+      "categories": [
+        {
+          "name": "Total Shots",
+          "leaders": 1
+        },
+        {
+          "name": "Accurate Passes",
+          "leaders": 1
+        },
+        {
+          "name": "Defensive Interventions",
+          "leaders": 1
+        },
+        {
+          "name": "Saves",
+          "leaders": 1
+        }
+      ]
+    },
+    {
+      "team": "Manchester City",
+      "categories": [
+        {
+          "name": "Total Shots",
+          "leaders": 1
+        },
+        {
+          "name": "Accurate Passes",
+          "leaders": 1
+        },
+        {
+          "name": "Defensive Interventions",
+          "leaders": 1
+        },
+        {
+          "name": "Saves",
+          "leaders": 1
+        }
+      ]
+    }
+  ],
+  "payload_sections": [
+    "article",
+    "boxscore",
+    "broadcasts",
+    "commentary",
+    "format",
+    "gameInfo",
+    "hasOdds",
+    "header",
+    "keyEvents",
+    "lastFiveGames",
+    "leaders",
+    "meta",
+    "news",
+    "odds",
+    "pickcenter",
+    "rosters",
+    "seasonseries",
+    "standings",
+    "videos",
+    "wallclockAvailable"
+  ],
+  "boxscore_sections": [
+    "teams"
+  ],
+  "teams_in_boxscore": 2,
+  "player_groups_in_boxscore": 0
 }
