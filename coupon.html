@@ -203,9 +203,9 @@ function renderCoupon(){
 async function load(){
  if(state.loading)return;state.loading=true;$('connection').textContent='Actualisation des analyses…';$('build').disabled=true;
  try{
-  const urls=['./data/matches.json','./data/simulation-lab.json','./data/basketball-simulation-lab.json'],res=await Promise.all(urls.map(u=>fetch(u,{cache:'no-store'})));
-  if(!res[0].ok||!res[1].ok)throw new Error('Fichiers principaux des analyses indisponibles');
-  const md=await res[0].json(),sd=await res[1].json(),bd=res[2].ok?await res[2].json():{};
+  const urls=['./data/calendar.json','./data/simulation-lab.json','./data/basketball-simulation-lab.json'],res=await Promise.all(urls.map(u=>fetch(u,{cache:'no-store'})));
+  if(!res[0].ok||!res[1].ok)throw new Error('Calendrier ou fichiers des analyses indisponibles');
+  const calendar=await res[0].json(),md=Array.isArray(calendar.matches)?calendar.matches:Array.isArray(calendar.days)?calendar.days.flatMap(day=>Array.isArray(day.matches)?day.matches:[]):[],sd=await res[1].json(),bd=res[2].ok?await res[2].json():{};
   state.rows=analysisRows(md,sd,bd);
   $('connection').textContent='Analyses actualisées · '+new Date().toLocaleTimeString('fr-FR',{hour:'2-digit',minute:'2-digit'});
   renderAnalyses();
