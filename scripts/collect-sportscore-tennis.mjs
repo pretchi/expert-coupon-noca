@@ -147,6 +147,10 @@ if (status.blocked_until_manual_review) {
    const detailCachePath = "data/sportscore-tennis-details-cache.json";
    const detailCache = await readJson(detailCachePath, { generated_at: null, details: {} });
    const details = detailCache.details && typeof detailCache.details === "object" ? detailCache.details : {};
+   for (const match of (Array.isArray(cache.matches) ? cache.matches : [])) {
+     const saved = details[String(match.sportscore_match_id || "")];
+     if (saved) match.sportscore_match_data = { ...(match.sportscore_match_data || {}), ...saved };
+   }
    const candidates = (Array.isArray(cache.matches) ? cache.matches : [])
      .filter(match => match.sportscore_match_id && !details[String(match.sportscore_match_id)])
      .slice(0, 20);
