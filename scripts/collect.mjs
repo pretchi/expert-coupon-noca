@@ -909,20 +909,6 @@ const saveBadge = (sport,team) => {
     else if(badgeByName.get(mapKey)?.url!==record.url) badgeByName.set(mapKey,null);
   }
 };
-for(const [index,league] of badgeLeagues.entries()){
-  if(index>0) await sleep(900);
-  try{
-    const url=`https://site.api.espn.com/apis/site/v2/sports/${league.sport}/${league.slug}/teams?limit=1000`;
-    const response=await fetch(url,{headers:{accept:"application/json","user-agent":"ExpertCoupon-team-badge-collector/1.0"},signal:AbortSignal.timeout(8000)});
-    if(!response.ok) throw new Error("HTTP "+response.status);
-    const payload=await response.json();
-    const entries=payload.sports?.flatMap(item=>item.leagues||[])?.flatMap(item=>item.teams||[])
-      || payload.leagues?.flatMap(item=>item.teams||[]) || payload.teams || [];
-    for(const entry of entries) saveBadge(league.sport,entry.team||entry);
-  }catch(error){
-    console.warn(`ESPN team directory skipped ${league.slug}: ${String(error)}`);
-  }
-}
 for(const match of matches){
   for(const side of ["home","away"]){
     if(match[side+"_logo"]) continue;
