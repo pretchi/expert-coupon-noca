@@ -81,14 +81,23 @@ for (const match of matches) {
   const homeSlug = slug(match.sportscore_home_team_slug || match.sportscore_match_data?.home_team?.slug);
   const awaySlug = slug(match.sportscore_away_team_slug || match.sportscore_match_data?.away_team?.slug);
   const competitionSlug = slug(match.sportscore_competition_slug || match.sportscore_match_data?.competition?.slug || match.sportscore_match_data?.league?.slug);
-  match.sportscore_context = {
-    provider: "SportScore",
-    retrieved_at: now.toISOString(),
-    home_team_schedule: homeSlug ? cache.team_schedules[homeSlug]?.data || null : null,
-    away_team_schedule: awaySlug ? cache.team_schedules[awaySlug]?.data || null : null,
-    competition: competitionSlug ? cache.competitions[competitionSlug] || null : null
-  };
+  const homeSchedule = homeSlug ? cache.team_schedules[homeSlug]?.data || null : null;
+  const awaySchedule = awaySlug ? cache.team_schedules[awaySlug]?.data || null : null;
+  const competitionData = competitionSlug ? cache.competitions[competitionSlug] || null : null;
+  if (homeSchedule || awaySchedule || (competitionData && Object.keys(competitionData).some(key => key !== "retrieved_at"))) {
+    match.sportscore_context = {
+      provider: "SportScore",
+      retrieved_at: now.toISOString(),
+      home_team_schedule: homeSchedule,
+      away_team_schedule: awaySchedule,
+      competition: competitionData
+    };
+  } else {
+    delete match.sportscore_context;
+  }
 }
+for (const key of Object.keys(cache.team_schedules)) if (!teamSlugs.has(key)) delete cache.team_schedules[key];
+for (const key of Object.keys(cache.competitions)) if (!competitionSlugs.has(key)) delete cache.competitions[key];
 cache.generated_at = now.toISOString();
 cache.status = stopped ? "paused_after_provider_refusal" : "completed";
 cache.last_run = { requests, errors, team_slugs_seen: teamSlugs.size, competitions_seen: competitionSlugs.size };
