@@ -681,7 +681,7 @@ dialog#modal .predictionbox a{color:#245b69!important}
 </div>
 </dialog><script>
 (()=>{'use strict';
-const API='./data/calendar.json';let all=[],sportScoreMatches=[],sport='all',status='all',selectedDay='all',searchQuery='',homeWindowSignature='';
+const API='./data/calendar.json';let all=[],sport='all',status='all',selectedDay='all',searchQuery='',homeWindowSignature='';
 async function applyTeamBadges(rows){
  // home_badge_url/away_badge_url are the canonical logos already resolved by calendar-organizer:
  // SportAPI.ai exact team ID first, then an exact team-name + sport catalog match.
@@ -1712,15 +1712,6 @@ function loadTeamAnalysis(m){
  box.innerHTML='<strong>Collecte en attente.</strong><p class="hint" style="margin:6px 0 0">Les résultats récents vérifiés ne sont pas encore disponibles pour cette rencontre. Le site attend une collecte depuis ses sources autorisées ; aucune donnée ne sera inventée ni récupérée depuis un fournisseur non validé.</p>';
 }
 
-window.addEventListener('expert-coupon:sportscore-matches',event=>{
- const rows=Array.isArray(event.detail)?event.detail:[];
- sportScoreMatches=rows.filter(valid);
- const base=all.filter(match=>!String(match.id||'').startsWith('sportscore-'));
- all=base.concat(sportScoreMatches);
- if(all.length){try{localStorage.setItem(CACHE_KEY,JSON.stringify({matches:all,generated_at:new Date().toISOString()}));}catch(error){}}
- render();
-});
-
 async function refreshDataBank(){
  const ids=['bankFootball','bankBasketball','bankArchive','bankTeams','bankObservations','bankBasketHistory'];
  const fmt=value=>Number.isFinite(Number(value))?new Intl.NumberFormat('fr-FR').format(Number(value)):'—';
@@ -1783,7 +1774,7 @@ async function load(){
   const rows=Array.isArray(data.matches)?data.matches
    :Array.isArray(data.days)?data.days.flatMap(day=>Array.isArray(day.matches)?day.matches:[]):null;
   if(!Array.isArray(rows))throw Error('Format calendrier invalide');
-  all=rows.filter(valid).concat(sportScoreMatches);
+  all=rows.filter(valid);
   await applyTeamBadges(all);
   detailCache.clear();
   detailPending.clear();
