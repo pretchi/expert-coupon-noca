@@ -5,6 +5,7 @@ on:
     branches: [main]
     paths:
       - "scripts/archive.mjs"
+      - "scripts/match-time-policy.mjs"
       - "scripts/restore-matches.mjs"
       - "scripts/split-matches.mjs"
       - ".github/workflows/archive.yml"
