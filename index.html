@@ -877,6 +877,7 @@ dialog#modal .dossier-foot{
   <section class="predictionbox" id="formSection"><h4>Forme récente et comparaison</h4><p class="hint">Résultats terminés, bilans et indicateurs par équipe lorsque les données sont disponibles.</p><div id="liveAnalysis" class="analysisnote">Chargement des données sportives…</div></section>
   <section class="predictionbox" id="h2hSection"><h4>Confrontations directes</h4><p class="hint">Historique confirmé par identifiant ; contexte descriptif, jamais injecté dans les probabilités.</p><div id="headToHeadPanel" class="analysisnote">Vérification des confrontations…</div></section>
   <section class="predictionbox" id="eventSection"><h4>Statistiques détaillées et événements</h4><p class="hint">Tirs, tirs cadrés, corners, cartons, fautes, touches, coups francs, possession et buts par mi-temps, uniquement si vérifiés.</p><div id="eventStatsPanel" class="analysisnote"></div></section>
+  <section class="predictionbox" id="grokStatsSection"><h4>Statistiques du match avec GROK</h4><p class="hint">Recherche externe déclenchée uniquement à ta demande pour cette rencontre. GROK ne fait aucun pronostic.</p><button type="button" class="secondary" id="askGrokStats">Demander les statistiques à GROK</button><p class="hint" id="grokStatsStatus" aria-live="polite">GROK en attente.</p><pre id="grokStatsResult"></pre><div id="grokStatsSources" class="hint"></div></section>
   <section class="predictionbox" id="localAiBox"><h4>Joueurs, buteurs et passeurs</h4><p class="hint">Joueurs identifiés, buts, passes décisives et minutes si la source fournit ces données.</p><div id="playerStatsPanel" class="analysisnote"><p class="hint">Chargement des données individuelles vérifiées…</p></div>
    <h4 style="margin-top:16px">Interprétation par IA locale</h4><p class="hint">L’IA reformule les données disponibles ; elle ne peut pas ajouter de statistiques.</p><button type="button" class="primary" id="instantDiagnostic">Afficher le diagnostic instantané</button><pre id="instantResult"></pre><div class="dossier-divider"></div><button type="button" class="secondary" id="askLocalAi">Demander une analyse à l’IA locale</button><p class="hint" id="localAiStatus" aria-live="polite">IA locale en attente.</p><pre id="localAiResult"></pre>
   </section>
@@ -1522,6 +1523,30 @@ async function appendAgentContext(prompt,match){
    '\\nRÈGLES : les indicateurs de présence ne donnent pas le contenu des preuves. N’invente pas les résultats, chiffres, compositions ou blessures. Si une preuve manque, dis-le. Les statistiques historiques fournies sont des moyennes descriptives, avec leur taille d’échantillon. Ne les présente pas comme des garanties ni comme des données en direct. Les résultats terminés vérifiés servent à contrôler les anciens diagnostics et à contextualiser les tendances, sans être confondus avec la forme actuelle. Tiens compte des échanges entre agents, mais signale tout désaccord ou toute preuve manquante. Les cotes ne sont jamais une preuve sportive.';
  }catch(error){console.warn('Mémoire agents non transmise à Ollama:',error);return prompt;}
 }
+const GROK_STATS_API='https://expert-coupon-noca.vercel.app/api/grok-stats';
+let grokStatsBusy=false;
+async function requestGrokStats(match){
+ const button=$('askGrokStats'),state=$('grokStatsStatus'),output=$('grokStatsResult'),sources=$('grokStatsSources');
+ if(grokStatsBusy||!match)return;
+ grokStatsBusy=true;button.disabled=true;state.textContent='Recherche des statistiques de cette rencontre…';output.textContent='';sources.replaceChildren();
+ try{
+  const payload={sport:String(match.sport||''),competition:String(match.competition||''),home:String(match.home||''),away:String(match.away||''),date:String(match.date||''),country:String(match.country||''),venue:String(match.venue||'')};
+  const response=await fetch(GROK_STATS_API,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload),signal:AbortSignal.timeout(90000)});
+  const data=await response.json().catch(()=>({}));
+  if(!response.ok||!data.success)throw new Error(data.error||('Erreur HTTP '+response.status));
+  output.textContent=data.analysis||'Aucune statistique exploitable reçue.';
+  const citations=Array.isArray(data.citations)?data.citations:[];
+  for(const item of citations.slice(0,8)){
+   const url=typeof item==='string'?item:item.url;
+   if(!url||!/^https?:\\/\\//i.test(url))continue;
+   const a=document.createElement('a');a.href=url;a.target='_blank';a.rel='noopener noreferrer';a.textContent=(item.title||url);a.style.display='block';sources.appendChild(a);
+  }
+  state.textContent='Recherche terminée · '+citations.length+' source(s) fournie(s).';
+ }catch(error){
+  state.textContent='Statistiques GROK indisponibles.';
+  output.textContent=error?.name==='TimeoutError'?'La recherche a dépassé le délai autorisé.':error instanceof Error?error.message:String(error);
+ }finally{grokStatsBusy=false;button.disabled=false;}
+}
 async function requestLocalAi(match){
  const button=$('askLocalAi'),state=$('localAiStatus'),output=$('localAiResult');
  if(localAiBusy||!match)return;
@@ -2049,6 +2074,7 @@ $('calendarDays').addEventListener('click',e=>{const b=e.target.closest('[data-d
 $('filters').addEventListener('click',e=>{const b=e.target.closest('[data-status]');if(b){status=b.dataset.status;visibleMatchLimit=MATCHES_PER_BATCH;document.querySelectorAll('.filter').forEach(x=>x.classList.toggle('active',x===b));render();}});
 $('instantDiagnostic').addEventListener('click',()=>{const match=all.find(item=>String(item.id??(item.home+'-'+item.away+'-'+item.date))===$('modal').dataset.matchId);showInstantDiagnostic(match);});
 $('askLocalAi').addEventListener('click',()=>{const match=all.find(item=>String(item.id??(item.home+'-'+item.away+'-'+item.date))===$('modal').dataset.matchId);requestLocalAi(match);});
+$('askGrokStats').addEventListener('click',()=>{const match=all.find(item=>String(item.id??(item.home+'-'+item.away+'-'+item.date))===$('modal').dataset.matchId);requestGrokStats(match);});
 $('refresh').addEventListener('click',load);$('close').addEventListener('click',()=>{const modal=$('modal');matchOpenRequest++;if(modal.open)modal.close();else modal.removeAttribute('open');modal.style.display='';modal.style.position='';modal.style.inset='';modal.style.zIndex='';delete modal.dataset.matchId;});/* Chargements effectués au démarrage : aucune reconstruction différée au passage d'une rubrique pendant le défilement. */load();refreshSimulationData();refreshBasketballSimulationData();refreshDataBank();setInterval(()=>{const signature=filtered().map(m=>String(m.id)).join('|');if(signature!==homeWindowSignature)render();},60000);
 })();
 
