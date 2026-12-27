@@ -5,6 +5,8 @@ const CACHE = "data/sportscore-football-cache.json";
 const STATUS = "data/sportscore-football-status.json";
 const now = new Date();
 const WINDOW_DAYS = 7;
+const DETAIL_REFRESH_MS = 12 * 60 * 60 * 1000;
+const MAX_DETAIL_FIXTURES_PER_RUN = 30;
 const first = (...values) => values.find(v => v !== undefined && v !== null && v !== "");
 const label = value => {
   if (typeof value === "string" || typeof value === "number") return String(value).trim();
@@ -12,7 +14,7 @@ const label = value => {
   return "";
 };
 const readJson = async (path,fallback) => { try { return JSON.parse(await fs.readFile(path,"utf8")); } catch { return fallback; } };
-const writeJson = async (path,value) => { await fs.mkdir("data",{recursive:true}); await fs.writeFile(path,JSON.stringify(value,null,2)+"\\n"); };
+const writeJson = async (path,value) => { await fs.mkdir("data",{recursive:true}); await fs.writeFile(path,JSON.stringify(value,null,2)+"\n"); };
 const rowsFrom = p => {
   if (Array.isArray(p)) return p;
   for (const v of [p?.matches,p?.fixtures,p?.events,p?.results,p?.data?.matches,p?.data?.fixtures,p?.data?.events,p?.data?.results,p?.data,p?.items]) if (Array.isArray(v)) return v;
@@ -112,18 +114,35 @@ try {
   // SportScore detail endpoint can expose team statistics/lineups/timeline.
   const detailCache = await readJson("data/sportscore-football-details-cache.json", { details: {} });
   const details = detailCache.details && typeof detailCache.details === "object" ? detailCache.details : {};
-  for (const match of matches) { const saved = details[String(match.sportscore_match_id || "")]; if (saved) match.sportscore_match_data = saved; }
+  for (const match of matches) {
+    const saved = details[String(match.sportscore_match_id || "")];
+    if (saved) match.sportscore_match_data = saved;
+  }
+  // Keep only detail records for the active rolling calendar; this prevents
+  // the provider cache from growing forever while preserving current dossiers.
+  const activeIds = new Set(matches.map(row => String(row.sportscore_match_id || "")).filter(Boolean));
+  for (const id of Object.keys(details)) if (!activeIds.has(id)) delete details[id];
   let detailRequests = 0;
-  for (const match of matches.filter(row => row.sportscore_match_id && !details[String(row.sportscore_match_id)]).slice(0, 15)) {
+  const detailCandidates = matches
+    .filter(row => row.status === "upcoming" && Date.parse(row.date) > now.getTime() && row.sportscore_match_id)
+    .sort((a,b) => Date.parse(a.date) - Date.parse(b.date))
+    .filter(row => {
+      const saved = details[String(row.sportscore_match_id)];
+      const refreshed = Date.parse(saved?._expert_coupon_retrieved_at || "");
+      return !saved || !Number.isFinite(refreshed) || now.getTime() - refreshed >= DETAIL_REFRESH_MS;
+    })
+    .slice(0, MAX_DETAIL_FIXTURES_PER_RUN);
+  for (const match of detailCandidates) {
     const id = String(match.sportscore_match_id);
     try {
       const payload = await fetchJson(API + "/api/widget/match/?sport=football&id=" + encodeURIComponent(id) + "&src=expert-coupon-noca");
       const detail = payload?.match || payload?.data?.match || payload?.data || payload;
       if (!detail || typeof detail !== "object" || Array.isArray(detail)) continue;
-      const allowed = /^(id|match_id|home|away|home_team|away_team|home_stats|away_stats|home_statistics|away_statistics|team_statistics|statistics|stats|match_statistics|score|scores|events|timeline|lineups|players|status|competition|league|venue|duration|periods|halves|start_time|date|kickoff)$/i;
+      const allowed = /^(id|match_id|home|away|home_team|away_team|home_stats|away_stats|home_statistics|away_statistics|team_statistics|team_stats|statistics|stats|match_statistics|match_stats|player_statistics|player_stats|players|events|timeline|lineups|score|scores|status|competition|league|venue|duration|periods|halves|first_half|second_half|start_time|date|kickoff|predictions|prediction|forecasts|forecast|prediction_markets|probabilities)$/i;
       details[id] = Object.fromEntries(Object.entries(detail).filter(([key,value]) =>
         allowed.test(key) && value !== undefined && value !== null &&
         (typeof value !== "object" || JSON.stringify(value).length <= 50000)));
+      details[id]._expert_coupon_retrieved_at = now.toISOString();
       match.sportscore_match_data = details[id];
       match.sportscore_detail_fetched_at = now.toISOString();
       detailRequests++;
