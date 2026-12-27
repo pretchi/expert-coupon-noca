@@ -27,3 +27,23 @@ test("does not create fixture data without a matching team or usable source",()=
  assert.equal(result.fixtures.x.home.sample_size,0);
  assert.deepEqual(result.fixtures.x.home.metrics,{});
 });
+
+test("combines verified SportAPI team statistics with ESPN without inventing missing metrics",()=>{
+ const now=Date.parse("2026-12-26T12:00:00Z");
+ const matches={matches:[{id:"multi",sport:"football",home:"Team A",away:"Team B",date:"2026-12-27T18:00:00Z"}]};
+ const sportApi={events:{
+  a:{event_id:"api-a",sport:"football",status:"available",date:"2026-12-20T10:00:00Z",
+   retrieved_at:"2026-12-26T10:00:00Z",source:"SportAPI.ai",source_url:"https://sportapi.ai/api/fixtures/1/stats",
+   teams:[{name:"Team A",statistics:[{name:"shots_on_target",value:6},{name:"corners",value:7}]}]},
+  b:{event_id:"api-b",sport:"football",status:"available",date:"2026-12-21T10:00:00Z",
+   retrieved_at:"2026-12-26T10:00:00Z",source:"SportAPI.ai",source_url:"https://sportapi.ai/api/fixtures/2/stats",
+   teams:[{name:"Team B",statistics:[{name:"total_shots",value:11},{name:"fouls",value:9}]}]}
+ }};
+ const result=buildMatchStatistics(matches,{events:{}},now,[sportApi]).fixtures.multi;
+ assert.equal(result.home.metrics.shotsOnTarget.average,6);
+ assert.equal(result.home.metrics.wonCorners.average,7);
+ assert.equal(result.away.metrics.totalShots.average,11);
+ assert.equal(result.away.metrics.foulsCommitted.average,9);
+ assert.deepEqual(result.home.sources,["SportAPI.ai"]);
+ assert.equal(result.away.metrics.yellowCards,undefined);
+});
