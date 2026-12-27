@@ -17,6 +17,8 @@ test("football and basketball fixtures leave the upcoming pool after six hours w
   assert.equal(isBeyondUpcomingGrace(now - 7 * hour, now, "football"), true);
   assert.equal(isBeyondUpcomingGrace(now - 7 * hour, now, "basketball"), true);
   assert.equal(isBeyondUpcomingGrace(now - 5 * hour, now, "football"), false);
+  assert.equal(isBeyondUpcomingGrace(now - 6 * hour, now, "football"), false);
+  assert.equal(isBeyondUpcomingGrace(now - 6 * hour - 1, now, "football"), true);
 });
 
 test("longer-format sports keep longer grace windows", () => {
