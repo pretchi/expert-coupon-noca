@@ -1,1 +1,10 @@
-{"provider":"SportScore","schema_version":1,"team_schedules":{},"competitions":{},"head_to_head":{},"generated_at":"2026-12-27T21:52:29.923Z","status":"completed","last_run":{"requests":0,"errors":0,"team_slugs_seen":0,"competitions_seen":0}}
+{
+  "provider": "SportScore",
+  "schema_version": 1,
+  "status": "paused_after_provider_refusal",
+  "pause_reason": "HTTP 429 during official team-schedule collection; no automatic retry",
+  "team_schedules": {},
+  "competitions": {},
+  "head_to_head": {},
+  "generated_at": "2026-12-27T22:00:00Z"
+}
