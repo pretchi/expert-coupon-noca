@@ -246,22 +246,23 @@ for (const match of matches) {
     home_badge_url: resolvedTeamLogo(match, "home"),
     away_badge_url: resolvedTeamLogo(match, "away"),
     verified_statistics: matchStatistics.fixtures?.[String(match.id)] || null,
+    sportscore_context: match.sportscore_context || null,
     competition: match.competition ?? "",
     status: match.status ?? "unknown",
     venue: match.venue ?? null,
     source: match.source ?? null,
     source_url: match.source_url ?? null,
     ...sourceEvidence(match),
-    information_level: (match.statistics || match.recent_results || match.prediction || match.basketball_analysis || match.player_statistics || match.match_statistics) ? "enriched" : "fixture_only",
+    information_level: (match.statistics || match.recent_results || match.prediction || match.basketball_analysis || match.player_statistics || match.match_statistics || match.sportscore_context) ? "enriched" : "fixture_only",
     available_information: [
       "rencontre",
       "date_heure",
       ...(match.competition ? ["competition"] : []),
       ...(match.venue ? ["lieu"] : []),
       ...(match.source || match.source_url || (match.source_records || []).length ? ["source"] : []),
-      ...(match.statistics || match.recent_results || match.prediction || match.basketball_analysis || match.player_statistics || match.match_statistics ? ["donnees_sportives"] : [])
+      ...(match.statistics || match.recent_results || match.prediction || match.basketball_analysis || match.player_statistics || match.match_statistics || match.sportscore_context ? ["donnees_sportives"] : [])
     ],
-    analysis_status: (match.statistics || match.recent_results || match.prediction || match.basketball_analysis || match.player_statistics || match.match_statistics) ? "available_or_partial" : "waiting_for_verified_data",
+    analysis_status: (match.statistics || match.recent_results || match.prediction || match.basketball_analysis || match.player_statistics || match.match_statistics || match.sportscore_context) ? "available_or_partial" : "waiting_for_verified_data",
     date: date.toISOString(),
     ...(match.prediction?.status === "available" ? {
       prediction: {
