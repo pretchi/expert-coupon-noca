@@ -82,6 +82,10 @@ jobs:
       # SportScore tennis uses only free /api/widget/ results and match details; no live polling.
       # Run independent quota-limited providers first; the main collector
       # merges their matches.json records instead of overwriting them.
+      - name: Collect worldwide SportScore football fixtures (free API)
+        timeout-minutes: 3
+        continue-on-error: true
+        run: node scripts/collect-sportscore-football.mjs
       - name: Check and collect optional Football-Data.org Free fixtures
         timeout-minutes: 3
         if: env.SPORTAPI_ONLY != 'true'
