@@ -88,6 +88,7 @@ jobs:
           node --check scripts/track-prediction-outcomes.mjs
           node --check scripts/build-learning-memory.mjs
           node --check scripts/build-ollama-agent-memory.mjs
+          node --check scripts/indexed-match-store.mjs
           node --check scripts/build-match-statistics.mjs
           node --check scripts/build-knowledge-base.mjs
           node --test tests/*.test.mjs
