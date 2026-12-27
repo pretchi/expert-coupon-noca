@@ -46,3 +46,24 @@ test("handles high-volume count statistics without invalid probabilities",()=>{
   assert.ok(Math.abs(row.over_percent+row.under_percent-100)<0.11);
  }
 });
+
+
+test("exposes verified context metrics and derived efficiency rates without treating percentages as counts",()=>{
+ const result=buildEventPredictionMarkets(
+  {sample_size:5,source_count:2,source_urls:["https://espn.com/home"],latest_event:"2026-12-20",
+   metrics:{possessionPct:{average:56.2,sample_size:5},totalShots:{average:14,sample_size:5},
+    shotsOnTarget:{average:6,sample_size:5},totalPasses:{average:420,sample_size:5},
+    accuratePasses:{average:350,sample_size:5},totalTackles:{average:18,sample_size:5},
+    effectiveTackles:{average:12,sample_size:5}}},
+  {sample_size:4,source_count:1,source_urls:["https://espn.com/away"],
+   metrics:{possessionPct:{average:43.8,sample_size:4},totalShots:{average:9,sample_size:4},
+    shotsOnTarget:{average:3,sample_size:4}}}
+ );
+ assert.equal(result.team_profiles.home.metrics.possessionPct.average,56.2);
+ assert.equal(result.team_profiles.home.derived_rates.shots_on_target_pct,42.9);
+ assert.equal(result.team_profiles.home.derived_rates.pass_accuracy_pct,83.3);
+ assert.equal(result.team_profiles.home.derived_rates.tackle_success_pct,66.7);
+ assert.equal(result.team_profiles.away.metrics.possessionPct.average,43.8);
+ assert.equal(result.location_data.available,false);
+ assert.ok(!result.markets.some(x=>x.key==="possessionPct"));
+});
