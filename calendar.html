@@ -340,6 +340,18 @@ dialog#matchDialog.inline-details .dossier-nav{position:static}
 #matchDialog.dialog-fallback-open{position:fixed;inset:5vh auto auto 50%;transform:translateX(-50%);z-index:9999}
 @media(max-width:480px){.match-card .compact-footer{align-items:flex-start}.match-card .actions{gap:5px}.match-card .details-action,.match-card .action.primary{font-size:10px;padding:8px 9px}}
 
+
+/* Valeurs statistiques et pourcentages : lecture renforcée sur mobile */
+dialog#matchDialog .prediction-grid b,
+dialog#matchDialog .prediction-score-chip b,
+dialog#matchDialog .prediction-panel b,
+dialog#matchDialog .predictionbox b,
+dialog#matchDialog .predictionbox strong,
+dialog#matchDialog .market strong,
+dialog#matchDialog .detailgrid strong,
+dialog#matchDialog .prediction-form-row strong,
+dialog#matchDialog .analysis-evidence-item strong{font-weight:1000!important;-webkit-text-stroke:.35px currentColor;letter-spacing:.01em}
+dialog#matchDialog .prediction-score-chip{font-weight:850}
 </style>
 <style id="all-rubrics-analysis-style-calendar">
 /* Même fiche lisible que la rubrique Analyses */
