@@ -88,7 +88,7 @@ async function load(){
     evidence:{home_recent_matches:verified.home?.sample_size??0,away_recent_matches:verified.away?.sample_size??0,
       source_count:m.independent_source_count??m.source_records?.length??1,source_urls:[m.source_url||'https://sportscore.com/']}
    };
-   if(existing)existing.p={...existing.p,markets:{...(existing.p.markets||{}),event_statistics:existing.p.markets?.event_statistics||eventPrediction.markets}};
+   if(existing)existing.p={...existing.p,markets:{...(existing.p.markets||{}),event_statistics:existing.p.markets?.event_statistics?.length?existing.p.markets.event_statistics:eventPrediction.markets}};
    else rows.set(id,{m,p:fallbackPrediction,kind});
   }
   // Toute rencontre disposant déjà d'une prédiction publiée et calculée est répertoriée ici.
