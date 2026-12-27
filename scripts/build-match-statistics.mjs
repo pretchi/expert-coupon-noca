@@ -13,7 +13,7 @@ const sourceName = event => {
   const declared = String(event?.source || "").trim();
   if (declared && declared.toLowerCase() !== "unknown") return declared;
   try {
-    const host = new URL(String(event?.source_url || "")).hostname.toLowerCase().replace(/^www\\./, "");
+    const host = new URL(String(event?.source_url || "")).hostname.toLowerCase().replace(/^www[.]/, "");
     if (host === "site.api.espn.com" || host.endsWith(".espn.com")) return "ESPN";
     if (host === "sportapi.ai" || host.endsWith(".sportapi.ai")) return "SportAPI.ai";
     if (host === "sportscore.com" || host.endsWith(".sportscore.com")) return "SportScore";
