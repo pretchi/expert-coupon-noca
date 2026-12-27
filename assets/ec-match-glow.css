@@ -608,3 +608,13 @@ dialog#modal .team-badge{width:82px!important;height:82px!important;border-radiu
  .match.compact-match .teamname,.match-card.compact-match .teamname,.live-card .teamname{font-size:11px!important}
  .match.compact-match .compact-footer,.match-card.compact-match .compact-footer,.live-card .compact-footer{align-items:center!important;flex-direction:row!important}
 }
+
+
+/* V11 — alignement précis des écussons et noms sur teamHtml() du calendrier */
+.match.compact-match .teamhead,.match-card.compact-match .teamhead,.live-card .teamhead{
+ display:flex!important;flex-direction:row!important;align-items:center!important;justify-content:center!important;
+ gap:7px!important;min-width:0!important;width:100%!important;
+}
+.match.compact-match .teamcountry,.match-card.compact-match .teamcountry,.live-card .teamcountry{
+ display:block!important;margin-top:3px!important;color:#91a3ba!important;font-size:9px!important;line-height:1.2!important;text-align:center!important;
+}
