@@ -1,0 +1,29 @@
+name: Data storage regression tests
+
+on:
+  pull_request:
+    paths:
+      - "scripts/knowledge-store.mjs"
+      - "scripts/split-matches.mjs"
+      - "scripts/compact-generated-data.mjs"
+      - "tests/**"
+      - ".github/workflows/data-storage-tests.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  storage-tests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Syntax checks
+        run: |
+          node --check scripts/knowledge-store.mjs
+          node --check scripts/split-matches.mjs
+          node --check scripts/compact-generated-data.mjs
+      - name: Run repository regression tests
+        run: node --test tests/*.test.mjs
