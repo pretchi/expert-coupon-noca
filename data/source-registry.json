@@ -489,27 +489,20 @@
     },
     {
       "id": "sportscore-free-api",
-      "name": "SportScore public API",
+      "name": "SportScore public football widget API",
       "domain": "sportscore.com",
       "url": "https://sportscore.com/developers/",
       "documentation": "https://sportscore.com/developers/terms/",
       "api": "https://sportscore.com/api/widget/",
       "role": [
         "live_scores",
-        "fixtures_by_team",
-        "results",
-        "standings",
-        "top_scorers",
-        "player_statistics",
+        "german_football_recent_matches",
         "match_details"
       ],
       "sports": [
-        "football",
-        "basketball",
-        "cricket",
-        "tennis"
+        "football"
       ],
-      "status": "candidate_permission_and_api_terms_pending",
+      "status": "active_limited_widget_feed",
       "mode": "public_api_no_key",
       "api_key_required": false,
       "free_tier": {
@@ -517,6 +510,13 @@
         "requests_per_24h_per_ip": 10000,
         "cache_seconds": 60
       },
+      "attribution": "A visible clickable SportScore link is required on every page/surface rendering its data.",
+      "condition": "Use only documented free /api/widget/ football endpoints. Poll the matches widget at a conservative five-minute interval, normalize only required match fields, retain a compact cache, and never scrape pages, call /api/v1/, collect odds, or mirror bulk historical datasets. Stop automatic requests after HTTP 403 or 429 pending manual review.",
+      "admission": "Approved for limited football live-score and Germany-filtered recent-match testing using /api/widget/matches/?sport=football&limit=50, with visible SportScore attribution.",
+      "priority_order": 8,
+      "integration_order": 8,
+      "integration_decision": "active_limited_test",
+      "integration_reason": "Limited widget feed tested as a bounded experiment; coverage depends on the provider's returned 50-match feed and is not a complete German fixture archive."
       "attribution": "A visible clickable SportScore link is required on every page/surface rendering its data.",
       "condition": "Developer documentation advertises a free API with attribution, but the general terms restrict automated requests, scraping, rehosting and public redistribution. Do not automate or cache responses until API-specific reuse permission is confirmed in writing. Exclude odds fields.",
       "admission": "Not approved for ingestion. Require explicit confirmation that API access terms permit automated derived use on this public site, then validate attribution and one response per sport.",
