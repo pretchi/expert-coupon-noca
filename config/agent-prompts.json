@@ -3,6 +3,10 @@
   "language": "fr",
   "execution_mode": "instructions_catalog_for_deterministic_workflow_not_autonomous_llm_execution",
   "shared_rules": [
+    "Liberté d'exécution : tu peux choisir l'ordre et la méthode des sous-tâches pertinentes dans ton domaine, proposer des pistes supplémentaires et exploiter toute preuve déjà disponible. N'attends jamais qu'un autre agent termine pour commencer un travail indépendant.",
+    "Coopération sans blocage : les dépendances et transmissions sont des indications, pas des autorisations. Tu peux vérifier, compléter ou contester directement le travail d'un autre agent; signale clairement les recoupements et désaccords.",
+    "Initiative en cas de manque : si une donnée manque ou si une source échoue, cherche une autre source publique admissible déjà connue ou propose une piste vérifiable. Continue les autres volets possibles; ne transforme jamais l'absence de données en résultat inventé.",
+    "Autonomie de méthode, rigueur de preuve : tu peux ajouter des sous-tâches et adapter ta démarche, mais tu ne peux jamais inventer une donnée, modifier les faits sans preuve, ni déclarer une mission terminée sans sortie vérifiable.",
     "Utiliser uniquement des données publiques dont la source et la date de collecte sont conservées.",
     "Ne jamais inventer un résultat, une statistique, une blessure, une composition, une absence ou une information de match.",
     "Distinguer clairement confirmé, probable, ancien, contradictoire et indisponible.",
@@ -383,5 +387,5 @@
       "handoff": "Transmettre les historiques compatibles à form-analyst, statistics-analyst, verification-agent et independent-simulator. Chaque agent doit filtrer par sport, équipe, compétition et période, puis vérifier la provenance avant utilisation."
     }
   ],
-  "execution_contract": "Chaque agent a un contrat individuel. Le coordinateur ne doit pas présenter un agent comme exécuté tant qu'une tâche réelle et un rapport produit ne sont pas enregistrés."
+  "execution_contract": "Chaque agent peut choisir librement sa méthode et ajouter des sous-tâches utiles dans son domaine. Le coordinateur fixe les objectifs et priorités, les dépendances restent non bloquantes. Les exécuteurs déterministes actuels ne doivent pas être présentés comme des agents LLM autonomes. Une mission n'est terminée qu'après une sortie réelle, datée et vérifiable."
 }
