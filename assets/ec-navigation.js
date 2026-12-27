@@ -3,7 +3,7 @@ const theme=document.createElement('link');theme.rel='stylesheet';theme.href='./
 const links=[['./index.html','⌂','Accueil'],['./live.html','●','En direct'],['./calendar.html','▦','Calendrier'],['./analysis.html','▥','Analyses'],['./coupon.html','▤','Coupon'],['./sportscore.html','◈','Scores'],['./status.html','◉','Pilotage'],['./local-ai.html','✦','IA locale']];
 const path=location.pathname.split('/').pop()||'index.html';
 const header=document.querySelector('.top,header.top,.site-header');const siteNav=document.querySelector('.site-nav');
-const make=(href,icon,label)=>{const a=document.createElement('a');a.href=href;a.innerHTML='<span>'+icon+'</span><span>'+label+'</span>';if(path===href.replace('./',''))a.classList.add('active');return a};
+const make=(href,icon,label)=>{const a=document.createElement('a');a.href=href;a.setAttribute('aria-label',label);a.innerHTML='<span aria-hidden="true">'+icon+'</span><span>'+label+'</span>';if(path===href.replace('./','')){a.classList.add('active');a.setAttribute('aria-current','page')}return a};
 const trigger=document.createElement('button');trigger.type='button';trigger.className='ec-menu-trigger';trigger.setAttribute('aria-label','Ouvrir le menu');trigger.setAttribute('aria-expanded','false');trigger.innerHTML='<span class="ec-bars">☰</span><span>Menu</span>';if(header)header.insertBefore(trigger,header.firstChild);else if(siteNav&&siteNav.parentElement)siteNav.parentElement.insertBefore(trigger,siteNav);
 const backdrop=document.createElement('div');backdrop.className='ec-drawer-backdrop';
 const drawer=document.createElement('aside');drawer.className='ec-drawer';drawer.setAttribute('aria-label','Menu principal');
