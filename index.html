@@ -613,7 +613,7 @@ dialog#modal .predictionbox a{color:#245b69!important}
 </section>
 <nav class="workspace-nav" aria-label="Accès rapide au travail"><a href="./analysis.html"><b>01</b><span>Analyses vérifiées</span></a><a href="./calendar.html"><b>02</b><span>Toutes les rencontres à venir</span></a><a href="./live.html"><b>03</b><span>Rencontres en direct</span></a><a href="./status.html"><b>05</b><span>Pilotage du système</span></a></nav>
 <div class="workspace-kicker">01 · CHOISIR LE SPORT</div>
-<nav class="toolbar" id="sports"><button class="tab active" data-sport="all">🌐 Tous</button><button class="tab" data-sport="football">⚽ Football</button><button class="tab" data-sport="basketball">🏀 Basket</button></nav>
+<nav class="toolbar" id="sports"><button class="tab active" data-sport="all">🌐 Tous</button><button class="tab" data-sport="football">⚽ Football</button><button class="tab" data-sport="basketball">🏀 Basket</button><button class="tab" data-sport="tennis">🎾 Tennis</button></nav>
 <section class="match-search" id="matchSearch" aria-label="Recherche de rencontres">
 <div class="workspace-kicker">02 · RECHERCHER UN MATCH</div>
 <label for="matchSearchInput">Chercher par équipe, compétition, pays, sport ou date</label>
@@ -681,7 +681,7 @@ dialog#modal .predictionbox a{color:#245b69!important}
 </div>
 </dialog><script>
 (()=>{'use strict';
-const API='./data/calendar.json';let all=[],sport='all',status='all',selectedDay='all',searchQuery='',homeWindowSignature='';
+const API='./data/calendar.json';let all=[],sportScoreMatches=[],sport='all',status='all',selectedDay='all',searchQuery='',homeWindowSignature='';
 async function applyTeamBadges(rows){
  // home_badge_url/away_badge_url are the canonical logos already resolved by calendar-organizer:
  // SportAPI.ai exact team ID first, then an exact team-name + sport catalog match.
@@ -1712,6 +1712,15 @@ function loadTeamAnalysis(m){
  box.innerHTML='<strong>Collecte en attente.</strong><p class="hint" style="margin:6px 0 0">Les résultats récents vérifiés ne sont pas encore disponibles pour cette rencontre. Le site attend une collecte depuis ses sources autorisées ; aucune donnée ne sera inventée ni récupérée depuis un fournisseur non validé.</p>';
 }
 
+window.addEventListener('expert-coupon:sportscore-matches',event=>{
+ const rows=Array.isArray(event.detail)?event.detail:[];
+ sportScoreMatches=rows.filter(valid);
+ const base=all.filter(match=>!String(match.id||'').startsWith('sportscore-'));
+ all=base.concat(sportScoreMatches);
+ if(all.length){try{localStorage.setItem(CACHE_KEY,JSON.stringify({matches:all,generated_at:new Date().toISOString()}));}catch(error){}}
+ render();
+});
+
 async function refreshDataBank(){
  const ids=['bankFootball','bankBasketball','bankArchive','bankTeams','bankObservations','bankBasketHistory'];
  const fmt=value=>Number.isFinite(Number(value))?new Intl.NumberFormat('fr-FR').format(Number(value)):'—';
@@ -1774,7 +1783,7 @@ async function load(){
   const rows=Array.isArray(data.matches)?data.matches
    :Array.isArray(data.days)?data.days.flatMap(day=>Array.isArray(day.matches)?day.matches:[]):null;
   if(!Array.isArray(rows))throw Error('Format calendrier invalide');
-  all=rows.filter(valid);
+  all=rows.filter(valid).concat(sportScoreMatches);
   await applyTeamBadges(all);
   detailCache.clear();
   detailPending.clear();
