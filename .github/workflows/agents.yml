@@ -31,6 +31,9 @@ on:
       - "tests/**"
   schedule:
     - cron: "13 */2 * * *"
+  workflow_run:
+    workflows: ["Collect sports fixtures"]
+    types: [completed]
   workflow_dispatch:
 
 permissions:
