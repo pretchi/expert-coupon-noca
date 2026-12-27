@@ -1,4 +1,5 @@
 import fs from "node:fs/promises";
+import { isBeyondUpcomingGrace, staleUpcomingGraceHours } from "./match-time-policy.mjs";
 const now = new Date(), nowIso = now.toISOString();
 const matchesData = JSON.parse(await fs.readFile("data/matches.json","utf8"));
 const ACTIVE_SPORTS = new Set(["football", "basketball"]);
@@ -47,9 +48,9 @@ for(const m of matches){
   anomalies.push({match_id:m.id,type:"generic_team_name",severity:"review",teams,note:"Vérifier la source officielle; aucune correction automatique."});
  if(m.status==="live"&&age!==null&&age>6)
   anomalies.push({match_id:m.id,type:"stale_live_status",severity:"high",age_hours:Math.round(age*10)/10,note:"Résultat non confirmé; ne pas convertir automatiquement en terminé."});
- if(m.status==="upcoming"&&age!==null&&age>6)
-  anomalies.push({match_id:m.id,type:"past_upcoming_status",severity:"high",age_hours:Math.round(age*10)/10});
- if(m.status==="unknown"&&age!==null&&age>6&&/horaire passé/i.test(String(m.status_detail||"")))
+ if(m.status==="upcoming"&&isBeyondUpcomingGrace(kickoff,now.getTime(),m.sport))
+  anomalies.push({match_id:m.id,type:"past_upcoming_status",severity:"high",age_hours:Math.round(age*10)/10,grace_hours:staleUpcomingGraceHours(m.sport)});
+ if(m.status==="unknown"&&isBeyondUpcomingGrace(kickoff,now.getTime(),m.sport)&&/horaire passé/i.test(String(m.status_detail||"")))
   anomalies.push({match_id:m.id,type:"past_unconfirmed_status",severity:"review",age_hours:Math.round(age*10)/10,
    note:"Le coup d'envoi est passé; le résultat reste non confirmé et la rencontre n'est pas présentée comme à venir."});
  if(teams[0]&&teams[1]&&teams[0].toLowerCase()===teams[1].toLowerCase())
