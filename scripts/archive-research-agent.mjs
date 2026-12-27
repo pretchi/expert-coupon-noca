@@ -183,13 +183,18 @@ for (const team of Object.values(teams)) {
   team.goals_for = team.sports.includes("football") ? team.score_for : null;
   team.goals_against = team.sports.includes("football") ? team.score_against : null;
 }
+// Keep the searchable index bounded. The complete year-by-year archives remain
+// untouched and can rebuild this index; the latest 5,000 records cover active retrieval.
+retrievalIndex.sort((a,b) => Date.parse(b.date || "") - Date.parse(a.date || ""));
+const boundedRetrievalIndex = retrievalIndex.slice(0, 5000);
 const output = {
   schema_version: 1, agent_id: "archive-research-agent", generated_at: now,
   execution_mode: "deterministic_archive_research_not_autonomous_llm",
   policy: "Seules les rencontres explicitement terminées, avec score final et source horodatée, alimentent les historiques. Les statuts incertains sont exclus. Aucune statistique absente n'est estimée.",
   archive: { generated_at: index.generated_at || null, total_archived: Number(index.total_archived || 0), years: index.years || [] },
   coverage, sports, sport_coverage: sportCoverage, competitions, source_counts: sourceCounts, teams, head_to_head: headToHead,
-  retrieval_index: retrievalIndex,
+  retrieval_index: boundedRetrievalIndex,
+  retrieval_index_policy: { maximum_records: 5000, ordering: "newest_first", full_history_preserved_in_year_archives: true },
   scorers: Object.values(scorerCounts).sort((a,b) => b.goals - a.goals).slice(0, 500)
 };
 await fs.writeFile("data/archive-research.json", JSON.stringify(output, null, 2) + "\n");
