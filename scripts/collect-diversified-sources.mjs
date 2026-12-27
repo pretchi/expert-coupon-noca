@@ -32,7 +32,6 @@ async function collectSportingEvents(existingFixtures) {
     status = { ...status, last_attempt_slot: slot, last_attempt_at: now.toISOString(), state: "request_started", requests_made: 0 };
     const feeds = [
       ["football", "https://sporting-events.org/data/football.json"],
-      ["basketball", "https://sporting-events.org/data/nba.json"]
     ];
     const events = [];
     const errors = [];
@@ -75,7 +74,7 @@ async function collectSportingEvents(existingFixtures) {
   };
   if (usableCache) for (const event of cache.events || []) {
     const sport = event._sport;
-    if (!["football", "basketball"].includes(sport) || event.status !== "scheduled") continue;
+    if (sport !== "football" || event.status !== "scheduled") continue;
     const home = String(event.home_team || event.homeTeam || event.home || "").trim();
     const away = String(event.away_team || event.awayTeam || event.away || "").trim();
     const rawDate = String(event.date_utc || event.scheduled_at || event.datetime || event.date || "");
@@ -133,8 +132,6 @@ async function collectSportsEvents24() {
   const combos=[
     ["football","DZ",1],["football","GB",1],["football","ES",1],["football","FR",1],
     ["football","DE",1],["football","IT",1],["football","PT",1],["football","BR",1],
-    ["basketball","US",2],["basketball","ES",2],["basketball","FR",2],
-    ["basketball","DE",2],["basketball","IT",2],["basketball","TR",2],["basketball","AU",2]
   ];
   const monthUsed=status.month===month?Number(status.records_this_month||0):0;
   // 15 requests/month maximum, 25 records/request: 375-record safety ceiling.
@@ -186,7 +183,7 @@ async function collectSportsEvents24() {
     }
     await writeJson(statusPath,status);
   }
-  return (cache.events||[]).filter(event=>["football","basketball"].includes(event.sport)
+  return (cache.events||[]).filter(event=>event.sport==="football"
     &&validTeam(event.home)&&validTeam(event.away)&&new Date(event.date)>now);
 }
 
