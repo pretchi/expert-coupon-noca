@@ -45,8 +45,13 @@ for (const day of days) {
     if (String(detail.sport || "").toLowerCase() !== "football") {
       throw new Error("Out-of-scope sport in public detail shard: " + detail.sport);
     }
-    const eventMarkets = matchStatistics.fixtures?.[String(detail.id)]?.event_prediction_markets;
-    const row = eventMarkets ? { ...detail, event_prediction_markets: eventMarkets } : detail;
+    const verifiedStatistics = matchStatistics.fixtures?.[String(detail.id)];
+    const eventMarkets = verifiedStatistics?.event_prediction_markets;
+    const row = {
+      ...detail,
+      ...(verifiedStatistics ? { verified_statistics: verifiedStatistics } : {}),
+      ...(eventMarkets ? { event_prediction_markets: eventMarkets } : {})
+    };
     const fileKey = Buffer.from(String(detail.id), "utf8").toString("base64url");
     const content = JSON.stringify(row) + "\n";
     await fs.writeFile(path.join(dayDir, fileKey + ".json"), content);
