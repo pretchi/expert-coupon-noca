@@ -305,8 +305,8 @@ for (const [index, [slug, label]] of espnLeaguesThisCycle.entries()) {
     if (!Array.isArray(payload.events)) throw new Error("Unexpected ESPN events payload");
     await appendEspnEvents(payload.events, label, slug);
 
-    // ESPN publishes each league's official fixture calendar. Fetch two rotating
-    // dates per cycle; previous fixtures remain available between refreshes.
+    // ESPN publishes each league's official fixture calendar. Fetch every available
+    // date in the rolling seven-day window for each selected competition.
     const calendar = payload.leagues?.[0]?.calendar;
     if (Array.isArray(calendar)) {
       const availableDays = [...new Set(calendar
