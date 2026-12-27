@@ -61,6 +61,44 @@ const linesFor = expected => {
 };
 const validMetric = value => value && Number.isFinite(Number(value.average)) &&
   Number(value.average)>=0 && Number(value.sample_size)>0;
+const PROFILE_METRICS = [
+  ["possessionPct","Possession (%)"],["passPct","Précision des passes (%)"],
+  ["longballPct","Précision des ballons longs (%)"],["totalShots","Tirs"],
+  ["shotsOnTarget","Tirs cadrés"],["blockedShots","Tirs bloqués"],
+  ["wonCorners","Corners"],["foulsCommitted","Fautes"],
+  ["yellowCards","Cartons jaunes"],["redCards","Cartons rouges"],
+  ["offsides","Hors-jeu"],["saves","Arrêts"],
+  ["totalTackles","Tacles"],["effectiveTackles","Tacles réussis"],
+  ["interceptions","Interceptions"],["totalPasses","Passes tentées"],
+  ["accuratePasses","Passes réussies"],["totalCrosses","Centres"],
+  ["accurateCrosses","Centres réussis"],["totalClearance","Dégagements"],
+  ["totalLongBalls","Ballons longs"],["accurateLongBalls","Ballons longs réussis"],
+  ["penaltyKickShots","Penalties tentés"],["penaltyKickGoals","Buts sur penalty"],
+  ["firstHalfGoals","Buts en première mi-temps"],["secondHalfGoals","Buts en deuxième mi-temps"]
+];
+const buildTeamProfile = stats => {
+  const metrics = {};
+  for (const [key,label] of PROFILE_METRICS) {
+    const item=stats?.metrics?.[key];
+    if (validMetric(item)) metrics[key]={label,average:Number(item.average),sample_size:Number(item.sample_size)};
+  }
+  const rate=(made,total)=> {
+    const a=stats?.metrics?.[made],b=stats?.metrics?.[total];
+    if(!validMetric(a)||!validMetric(b)||Number(b.average)<=0)return null;
+    return Number((Number(a.average)/Number(b.average)*100).toFixed(1));
+  };
+  const derived_rates={
+    shots_on_target_pct:rate("shotsOnTarget","totalShots"),
+    pass_accuracy_pct:rate("accuratePasses","totalPasses"),
+    cross_accuracy_pct:rate("accurateCrosses","totalCrosses"),
+    long_ball_accuracy_pct:rate("accurateLongBalls","totalLongBalls"),
+    tackle_success_pct:rate("effectiveTackles","totalTackles")
+  };
+  for(const [key,value] of Object.entries(derived_rates)) if(value===null) delete derived_rates[key];
+  return {sample_size:Number(stats?.sample_size||0),metrics,derived_rates,
+    latest_event:stats?.latest_event||null,source_count:Number(stats?.source_count||0),
+    source_urls:[...(stats?.source_urls||[])]};
+};
 const marketLines = (lambda,lines) => lines.map(line=>{
   const over=overProbability(lambda,line);
   return {line,over_percent:over,under_percent:Number((100-over).toFixed(1))};
@@ -96,6 +134,8 @@ export function buildEventPredictionMarkets(homeStats,awayStats) {
   const weakest=samples.length?Math.min(...samples):0;
   return {
     markets,
+    team_profiles:{home:buildTeamProfile(homeStats),away:buildTeamProfile(awayStats)},
+    location_data:{available:false,reason:"Aucune coordonnée d’action vérifiée n’est fournie par les statistiques agrégées actuelles; aucune position n’est inventée."},
     confidence:confidenceFor(weakest),
     missing_metrics:missing,
     source_urls:sourceUrls,
