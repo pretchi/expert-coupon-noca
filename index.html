@@ -848,9 +848,11 @@ function sourceConfirmationMarkup(m){
 }
 function matchCard(m,i){
  const info=competitionInfo(m),state=({upcoming:'À venir',live:'En direct',finished:'Terminée'})[m.status]||'Statut inconnu';
- const source=sourceConfirmationMarkup(m);
- const venue=m.venue?' · '+m.venue:'';
- return '<button type="button" class="analysis-tile home-analysis-tile" data-compact-match="'+i+'" aria-label="Ouvrir les détails de '+esc(m.home)+' contre '+esc(m.away)+'"><span class="analysis-tile-top"><span>'+esc(info.flag||'🏟️')+' '+esc(m.competition||m.sport)+'</span><b>'+esc(matchDateFormatter.format(new Date(m.date))+' · '+timeLabel(m.date))+'</b></span><span class="analysis-tile-teams"><strong>'+esc(m.home)+'</strong><i>VS</i><strong>'+esc(m.away)+'</strong></span><span class="analysis-tile-signal">'+esc(state)+'</span><span class="analysis-tile-bottom"><span>'+source+'</span><small>Ouvrir la fiche'+esc(venue)+'</small></span></button>';
+ const source=sourceConfirmationMarkup(m),venue=m.venue?' · '+m.venue:'';
+ const crest=(url,name,flag,country)=>{const logo=teamCrestMarkup(url,name);return logo||'<span class="home-team-fallback" title="'+esc(country||'Pays non confirmé')+'">'+esc(flag||'🌐')+'</span>';};
+ const home=crest(m.home_logo||m.home_sportapi_logo||m.home_badge_url,m.home,m.home_flag,m.home_country);
+ const away=crest(m.away_logo||m.away_sportapi_logo||m.away_badge_url,m.away,m.away_flag,m.away_country);
+ return '<button type="button" class="analysis-tile home-analysis-tile" data-compact-match="'+i+'" aria-label="Ouvrir les détails de '+esc(m.home)+' contre '+esc(m.away)+'"><span class="analysis-tile-top"><span>'+esc(info.flag||'🏟️')+' '+esc(m.competition||m.sport)+'</span><b>'+esc(matchDateFormatter.format(new Date(m.date))+' · '+timeLabel(m.date))+'</b></span><span class="analysis-tile-teams home-analysis-teams"><span class="home-analysis-team">'+home+'<strong>'+esc(m.home)+'</strong></span><i>VS</i><span class="home-analysis-team">'+away+'<strong>'+esc(m.away)+'</strong></span></span><span class="analysis-tile-signal">'+esc(state)+'</span><span class="analysis-tile-bottom"><span>'+source+'</span><small>Ouvrir la fiche'+esc(venue)+'</small></span></button>';
 }
 
 function footballEvidenceMarkup(m){
@@ -1947,4 +1949,16 @@ $('refresh').addEventListener('click',load);$('close').addEventListener('click',
 
 
 <style id="home-analysis-tile-collapse-fix">.daymatches.analysis-squares[hidden]{display:none!important}</style>
+<style id="home-analysis-card-exact-style">
+#matches .analysis-squares{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;align-items:stretch!important;gap:10px!important;width:100%!important}
+#matches .analysis-tile{box-sizing:border-box!important;display:flex!important;aspect-ratio:1/1!important;width:100%!important;height:auto!important;min-width:0!important;min-height:0!important;max-width:none!important;justify-self:stretch!important;cursor:pointer!important;touch-action:manipulation}
+#matches .analysis-tile:focus-visible{outline:2px solid #ffd45d!important;outline-offset:3px!important}
+#matches .home-analysis-teams{display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;gap:5px!important;text-align:center!important}
+#matches .home-analysis-team{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;min-width:0;width:100%}
+#matches .home-analysis-team strong{font-size:clamp(11px,1.2vw,14px);line-height:1.15;overflow-wrap:anywhere}
+#matches .home-team-fallback{display:flex;align-items:center;justify-content:center;width:34px;height:34px;font-size:25px;line-height:1}
+#matches .home-analysis-team .team-crest{display:block;width:34px;height:34px;min-width:34px;max-width:34px;object-fit:contain;object-position:center;border:0;border-radius:0;padding:0;background:transparent;filter:none}
+@media(max-width:900px){#matches .analysis-squares{grid-template-columns:repeat(3,minmax(0,1fr))!important}}
+@media(max-width:650px){#matches .analysis-squares{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:8px!important}#matches .analysis-tile{padding:9px!important;gap:5px!important}#matches .home-analysis-team strong{font-size:clamp(10px,2.8vw,13px)!important}#matches .home-analysis-team .team-crest{width:29px;height:29px;min-width:29px;max-width:29px}}
+</style>
 </body></html>
