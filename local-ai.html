@@ -90,7 +90,7 @@ hr{border-color:rgba(205,170,103,.22)!important}
 <script>
 const $=id=>document.getElementById(id),esc=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const fmt=v=>{const d=new Date(v);return Number.isFinite(+d)?new Intl.DateTimeFormat("fr-FR",{dateStyle:"short",timeStyle:"short",timeZone:"Africa/Algiers"}).format(d):"—"};
-let endpoint=(()=>{try{return localStorage.getItem("ec_local_relay_url")||"http://127.0.0.1:5000"}catch{return "http://127.0.0.1:5000"}})(),lastMs=null;
+let endpoint=(()=>{try{return localStorage.getItem("ec_local_relay_url")||"http://127.0.0.1:5000"}catch{return "http://127.0.0.1:5000"}})(),lastMs=null,relayCheckBusy=false;
 function tag(status){const map={completed:["Terminé","ok"],in_progress:["En cours","ok"],queued:["En attente","warn"],review_required:["À vérifier","warn"],operational:["Opérationnel","ok"],attention_required:["Attention","warn"]};return map[status]||[status||"Inconnu","warn"]}
 function setModel(id,infoId,available,detail){$(id).className="tag "+(available?"ok":"warn");$(id).textContent=available?"Disponible":"Non confirmé";$(infoId).textContent=detail}
 async function loadReports(){
@@ -107,9 +107,11 @@ async function loadReports(){
 }
 
 async function checkRelay(){
- const started=performance.now();
+ if(relayCheckBusy)return;
+ relayCheckBusy=true;
+ const started=performance.now(),controller=new AbortController(),timeout=setTimeout(()=>controller.abort(),5000);
  try{
-  const r=await fetch(endpoint.replace(/\/$/,"")+"/health",{cache:"no-store"});
+  const r=await fetch(endpoint.replace(/\/$/,"")+"/health",{cache:"no-store",signal:controller.signal});
   const data=await r.json().catch(()=>({}));
   if(!r.ok)throw Error(data.error||"HTTP "+r.status);
   lastMs=Math.round(performance.now()-started);
@@ -125,12 +127,12 @@ async function checkRelay(){
   $("relayPill").className="pill bad";$("relayPill").textContent="● Relais local inaccessible";
   $("relayState").textContent="Hors ligne";$("ollamaState").textContent="Non vérifié";$("modelName").textContent="—";$("responseTime").textContent="—";
   setModel("qwenState","qwenInfo",false,"État impossible à vérifier sans connexion au relais.");setModel("llamaState","llamaInfo",false,"État impossible à vérifier sans connexion au relais.");
-  $("testResult").textContent="Connexion impossible : "+e.message+". Vérifie que le serveur Flask tourne dans Termux et que le navigateur autorise l’accès à 127.0.0.1.";
- }
+  $("testResult").textContent="Connexion impossible : "+(e.name==="AbortError"?"délai dépassé":e.message)+". Vérifie que le serveur Flask tourne dans Termux et que le navigateur autorise l’accès à 127.0.0.1.";
+ }finally{clearTimeout(timeout);relayCheckBusy=false;}
 }
 $("refresh").addEventListener("click",async()=>{await Promise.all([loadReports(),checkRelay()]).catch(e=>{$("issues").textContent="Rapports indisponibles : "+e.message})});
 $("saveEndpoint").addEventListener("click",async()=>{const v=$("relayUrl").value.trim().replace(/\/$/,"");if(!/^https?:\/\//i.test(v)){ $("testResult").textContent="Adresse invalide.";return}endpoint=v;try{localStorage.setItem("ec_local_relay_url",v)}catch{}await checkRelay()});
-$("testAi").addEventListener("click",async()=>{const btn=$("testAi");btn.disabled=true;$("testResult").textContent="Test demandé au modèle local…";try{const r=await fetch(endpoint.replace(/\/$/,"")+"/analyze",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({match:"Réponds uniquement par OK. N'ajoute aucune autre phrase.",mode:"interpret"})});const d=await r.json().catch(()=>({}));if(!r.ok||!d.success)throw Error(d.error||"Réponse IA indisponible (HTTP "+r.status+")");$("testResult").textContent="Réponse du modèle : "+d.analysis;}catch(e){$("testResult").textContent="Test impossible : "+e.message;}finally{btn.disabled=false}});
+$("testAi").addEventListener("click",async()=>{const btn=$("testAi"),controller=new AbortController(),timeout=setTimeout(()=>controller.abort(),45000);btn.disabled=true;$("testResult").textContent="Test demandé au modèle local…";try{const r=await fetch(endpoint.replace(/\/$/,"")+"/analyze",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({match:"Réponds uniquement par OK. N'ajoute aucune autre phrase.",mode:"interpret"}),signal:controller.signal});const d=await r.json().catch(()=>({}));if(!r.ok||!d.success)throw Error(d.error||"Réponse IA indisponible (HTTP "+r.status+")");$("testResult").textContent="Réponse du modèle : "+d.analysis;}catch(e){$("testResult").textContent="Test impossible : "+(e.name==="AbortError"?"délai dépassé":e.message);}finally{clearTimeout(timeout);btn.disabled=false}});
 $("relayUrl").value=endpoint;
 Promise.all([loadReports(),checkRelay()]).catch(e=>{$("issues").textContent="Rapports indisponibles : "+e.message});
 setInterval(checkRelay,30000);
