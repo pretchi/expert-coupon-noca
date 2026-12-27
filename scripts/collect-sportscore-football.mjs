@@ -44,7 +44,7 @@ const compact = m => {
   const country = label(first(m.country,m.country_name,m.competition_country,m.league_country,m.competition?.country,m.league?.country));
   const status = label(first(m.status,m.match_status,m.state,m.status_text,m.status_detail)) || (isLive(m) ? "live" : "unknown");
   const score = first(m.score,m.scores);
-  const scoreText = typeof score === "string" ? score.match(/(\\d+)\\s*[-:]\\s*(\\d+)/) : null;
+  const scoreText = typeof score === "string" ? score.match(/(\d+)\s*[-:]\s*(\d+)/) : null;
   return {
     id: "sportscore-football:" + String(id), sport:"football", home, away, competition,
     country: country || (isGerman(m) ? "Germany" : null), date, status,
