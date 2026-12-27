@@ -764,7 +764,7 @@ function detail(m){
   element.textContent='';
   if(logo){
    const img=document.createElement('img');
-   img.src=logo;img.alt='';img.loading='lazy';img.decoding='async';
+   img.src=logo;img.alt='Logo de '+(name||'équipe');img.loading='lazy';img.decoding='async';
    img.referrerPolicy='no-referrer';
    img.onerror=()=>{element.textContent=initials(name);};
    element.appendChild(img);
