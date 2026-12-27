@@ -89,97 +89,22 @@ jobs:
           node --check scripts/collect-diversified-sources.mjs
           node --check scripts/collect-sportscore-football.mjs
           node --check scripts/collect-sportscore-context.mjs
-          node --check scripts/collect-sportscore-basketball.mjs
-          node --check scripts/collect-sportscore-basketball-context.mjs
           node --check scripts/collect-sportapi.mjs
           node --check scripts/collect-sportapi-team-statistics.mjs
           node --check scripts/collect-espn-event-statistics.mjs
           node --check scripts/enrich-match-historical-results.mjs
           node --check scripts/knowledge-store.mjs
-      # Run independent quota-limited providers first; the main collector
-      # merges their matches.json records instead of overwriting them.
-      - name: Collect worldwide SportScore football fixtures (free API)
-        timeout-minutes: 10
+      # Football calendar only: SportScore is the sole active fixture provider.
+      - name: Collect SportScore worldwide football fixtures and match dossiers
+        timeout-minutes: 12
         continue-on-error: true
         run: node scripts/collect-sportscore-football.mjs
-      - name: Collect SportScore basketball fixtures and box scores
-        timeout-minutes: 10
-        continue-on-error: true
-        run: node scripts/collect-sportscore-basketball.mjs
-      - name: Collect SportScore basketball team schedules, standings, leaders and H2H
-        timeout-minutes: 8
-        continue-on-error: true
-        run: node scripts/collect-sportscore-basketball-context.mjs
-      - name: Collect SportScore team schedules, standings, scorers and assists
-        timeout-minutes: 5
+      - name: Collect SportScore football schedules, standings, scorers, assists and H2H
+        timeout-minutes: 4
         continue-on-error: true
         run: node scripts/collect-sportscore-context.mjs
-      - name: Check and collect optional Football-Data.org Free fixtures
-        timeout-minutes: 3
-        if: env.SPORTAPI_ONLY != 'true'
-        continue-on-error: true
-        env:
-          FOOTBALL_DATA_API_KEY: ${{ secrets.FOOTBALL_DATA_API_KEY }}
-        run: |
-          node --check scripts/collect-football-data-org.mjs
-          node scripts/collect-football-data-org.mjs
-      - name: Check and collect optional BALLDONTLIE free NBA fixtures
-        timeout-minutes: 3
-        if: env.SPORTAPI_ONLY != 'true'
-        continue-on-error: true
-        env:
-          BALLDONTLIE_API_KEY: ${{ secrets.BALLDONTLIE_API_KEY }}
-        run: |
-          node --check scripts/collect-balldontlie.mjs
-          node scripts/collect-balldontlie.mjs
-      - name: Check OpenLigaDB collector syntax
-        if: env.SPORTAPI_ONLY != 'true'
-        run: node --check scripts/collect-openligadb.mjs
-      - name: Collect OpenLigaDB fixtures, results and supported competitions
-        timeout-minutes: 3
-        if: env.SPORTAPI_ONLY != 'true'
-        continue-on-error: true
-        run: node scripts/collect-openligadb.mjs
-      - name: Collect SportAPI.ai free football and basketball fixtures
-        timeout-minutes: 3
-        continue-on-error: true
-        env:
-          SPORTAPI_API_KEY: ${{ secrets.SPORTAPI_API_KEY }}
-        run: node scripts/collect-sportapi.mjs
-      - name: Collect public fixtures
-        timeout-minutes: 8
-        run: node scripts/collect.mjs
-      - name: Collect verified SportAPI recent team statistics (free quota guarded)
-        timeout-minutes: 3
-        continue-on-error: true
-        env:
-          SPORTAPI_API_KEY: ${{ secrets.SPORTAPI_API_KEY }}
-        run: node scripts/collect-sportapi-team-statistics.mjs
-      # Attach verified box-score statistics from recent completed games to upcoming fixtures.
-      - name: Collect recent ESPN event statistics
-        timeout-minutes: 3
-        continue-on-error: true
-        run: node scripts/collect-espn-event-statistics.mjs
-      - name: Build verified recent-match statistics for upcoming fixtures
-        run: |
-          node --check scripts/build-match-statistics.mjs
-          node scripts/build-match-statistics.mjs
-      - name: Discover distant fixture calendars with Tavily (optional, quota-limited)
-        timeout-minutes: 3
-        if: env.SPORTAPI_ONLY != 'true'
-        continue-on-error: true
-        env:
-          TAVILY_API_KEY: ${{ secrets.TAVILY_API_KEY }}
-          TAVILY_FREE_QUOTA_CONFIRMED: ${{ vars.TAVILY_FREE_QUOTA_CONFIRMED }}
-        run: node scripts/collect-tavily-discovery.mjs
-      - name: Check external sports collector syntax
-        run: node --check scripts/collect-external-sports-data.mjs
-      - name: Collect licensed historical and detailed sports datasets
-        timeout-minutes: 3
-        continue-on-error: true
-        run: node scripts/collect-external-sports-data.mjs
-      - name: Attach free archived results to upcoming team histories
-        run: node scripts/enrich-match-historical-results.mjs
+      - name: Publish only future SportScore football fixtures
+        run: node scripts/publish-sportscore-football.mjs
       - name: Validate merged sports data
         run: node scripts/validate-data.mjs
       - name: Archive finished fixtures and expire stale live labels
