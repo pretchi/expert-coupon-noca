@@ -31,13 +31,13 @@ function rowsFrom(payload) {
   return [];
 }
 function matchDate(match) {
+  if (match.date && match.time && !String(match.date).includes("T")) {
+    const parsed = new Date(String(match.date).slice(0, 10) + "T" + String(match.time).replace(/Z$/i, ""));
+    if (Number.isFinite(parsed.getTime())) return parsed;
+  }
   for (const raw of [match.start_time, match.kickoff, match.datetime, match.date_time, match.date]) {
     if (!raw) continue;
     const parsed = new Date(raw);
-    if (Number.isFinite(parsed.getTime())) return parsed;
-  }
-  if (match.date && match.time) {
-    const parsed = new Date(String(match.date).slice(0, 10) + "T" + String(match.time).replace(/Z$/i, ""));
     if (Number.isFinite(parsed.getTime())) return parsed;
   }
   return null;
