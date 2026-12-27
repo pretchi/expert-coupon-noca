@@ -6,11 +6,12 @@ on:
       - "scripts/collect-sportscore-football.mjs"
       - ".github/workflows/sportscore-football.yml"
   schedule:
-    - cron: "*/5 * * * *"
+    - cron: "23 */4 * * *"
   workflow_dispatch:
 
 permissions:
   contents: write
+  actions: write
 
 concurrency:
   group: sportscore-football-refresh
@@ -43,3 +44,4 @@ jobs:
           git commit -m "Refresh SportScore football live and Germany data"
           git pull --rebase origin main
           git push origin HEAD:main
+          gh workflow run collect.yml --ref main
