@@ -14,6 +14,7 @@ on:
       - "scripts/collect-sportapi.mjs"
       - "scripts/collect-sportapi-team-statistics.mjs"
       - "scripts/collect-espn-event-statistics.mjs"
+      - "scripts/prune-espn-event-statistics.mjs"
       - "scripts/compact-generated-data.mjs"
       - "scripts/build-knowledge-base.mjs"
       - "scripts/knowledge-store.mjs"
@@ -162,6 +163,8 @@ jobs:
         run: node scripts/build-public-match-details.mjs
       - name: Validate organized calendar
         run: node -e "const c=require('./data/calendar.json'); if(!Array.isArray(c.days)||c.scheduled_matches+c.unscheduled_count!==c.total_matches) process.exit(1); console.log(c.scheduled_matches,'fixtures organized across',c.days.length,'days')"
+      - name: Remove ESPN statistics no longer referenced by upcoming matches
+        run: node scripts/prune-espn-event-statistics.mjs
       - name: Compact active fixture data for faster downloads
         run: node scripts/compact-matches.mjs
       - name: Compact generated JSON and enforce the 90 MiB safety ceiling
