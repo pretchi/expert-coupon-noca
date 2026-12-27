@@ -112,6 +112,7 @@ try {
   // SportScore detail endpoint can expose team statistics/lineups/timeline.
   const detailCache = await readJson("data/sportscore-football-details-cache.json", { details: {} });
   const details = detailCache.details && typeof detailCache.details === "object" ? detailCache.details : {};
+  for (const match of matches) { const saved = details[String(match.sportscore_match_id || "")]; if (saved) match.sportscore_match_data = saved; }
   let detailRequests = 0;
   for (const match of matches.filter(row => row.sportscore_match_id && !details[String(row.sportscore_match_id)]).slice(0, 15)) {
     const id = String(match.sportscore_match_id);
