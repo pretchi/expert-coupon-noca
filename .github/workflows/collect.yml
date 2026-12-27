@@ -6,7 +6,6 @@ on:
     paths:
       - "scripts/collect.mjs"
       - "scripts/collect-diversified-sources.mjs"
-      - "scripts/collect-sportscore-tennis.mjs"
       - "scripts/collect-sportscore-football.mjs"
       - "scripts/collect-football-data-org.mjs"
       - "scripts/collect-external-sports-data.mjs"
@@ -82,14 +81,12 @@ jobs:
           node --check scripts/archive.mjs
           node --check scripts/match-time-policy.mjs
           node --check scripts/collect-diversified-sources.mjs
-          node --check scripts/collect-sportscore-tennis.mjs
           node --check scripts/collect-sportscore-football.mjs
           node --check scripts/collect-sportapi.mjs
           node --check scripts/collect-sportapi-team-statistics.mjs
           node --check scripts/collect-espn-event-statistics.mjs
           node --check scripts/enrich-match-historical-results.mjs
           node --check scripts/knowledge-store.mjs
-      # SportScore tennis uses only free /api/widget/ results and match details; no live polling.
       # Run independent quota-limited providers first; the main collector
       # merges their matches.json records instead of overwriting them.
       - name: Collect worldwide SportScore football fixtures (free API)
