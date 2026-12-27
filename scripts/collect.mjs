@@ -761,7 +761,8 @@ for (const rawIncoming of [...previousMatches, ...all]) {
     player_statistics: mergeEvidence(current.player_statistics, incoming.player_statistics),
     match_statistics: mergeEvidence(current.match_statistics, incoming.match_statistics),
     basketball_analysis: mergeEvidence(current.basketball_analysis, incoming.basketball_analysis),
-    sportscore_match_data: mergeEvidence(current.sportscore_match_data, incoming.sportscore_match_data)
+    sportscore_match_data: mergeEvidence(current.sportscore_match_data, incoming.sportscore_match_data),
+    sportscore_context: mergeEvidence(current.sportscore_context, incoming.sportscore_context)
   };
   unique.delete(existingKey);
   unique.set(identity, merged);
