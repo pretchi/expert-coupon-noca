@@ -100,13 +100,40 @@ for (const league of catalogue) {
   });
 }
 
-const allTargets = [...selected.values()]
-  .sort((a, b) => a.sport.localeCompare(b.sport) || a.leagueName.localeCompare(b.leagueName));
-const cycleOffset = allTargets.length
-  ? (collectionSlot * MAX_LEAGUE_REQUESTS) % allTargets.length
-  : 0;
-const rotatedTargets = allTargets.slice(cycleOffset).concat(allTargets.slice(0, cycleOffset));
-const targets = rotatedTargets.slice(0, MAX_LEAGUE_REQUESTS);
+// Do not let alphabetical rotation spend the 12-request budget on arbitrary
+// user-created / regional leagues while missing major competitions. Rank known
+// professional competitions first; keep the cap and request spacing unchanged.
+const competitionPriority = league => {
+  const name = String(league.leagueName || "").normalize("NFKD")
+    .replace(/[\\u0300-\\u036f]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, " ").trim();
+  const shortcut = String(league.leagueShortcut || "").toLowerCase();
+  if (/^(1 )?bundesliga$/.test(name) || shortcut === "bl1") return 1;
+  if (/^2 bundesliga$/.test(name) || shortcut === "bl2") return 2;
+  if (/^3 liga$/.test(name) || shortcut === "bl3") return 3;
+  if (/dfb pokal|german cup/.test(name) || shortcut === "dfb") return 4;
+  if (/premier league/.test(name) && /england|2026 2027/.test(name)) return 5;
+  if (/champions league/.test(name)) return 6;
+  if (/europa league/.test(name)) return 7;
+  if (/serie a/.test(name)) return 8;
+  if (/la liga|primera division/.test(name)) return 9;
+  if (/ligue 1/.test(name)) return 10;
+  if (/eredivisie/.test(name)) return 11;
+  if (/pro league|jupiler/.test(name)) return 12;
+  if (/primeira liga/.test(name)) return 13;
+  if (/super lig/.test(name)) return 14;
+  if (/mls|major league soccer/.test(name)) return 15;
+  if (/liga mx/.test(name)) return 16;
+  if (/serie b|2 bundesliga|segunda division|ligue 2/.test(name)) return 20;
+  if (/nations league/.test(name)) return 30;
+  if (/oberliga|regionalliga|kreisliga|bezirksliga|verbandsliga|landesliga|junior|youth|u[0-9]+|test|dummy|moisty|\bmb tl\b/.test(name)) return 500;
+  return 100;
+};
+const allTargets = [...selected.values()].sort((a, b) =>
+  competitionPriority(a) - competitionPriority(b) ||
+  a.sport.localeCompare(b.sport) ||
+  a.leagueName.localeCompare(b.leagueName)
+);
+const targets = allTargets.slice(0, MAX_LEAGUE_REQUESTS);
 
 const collected = [];
 const failures = [];
