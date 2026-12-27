@@ -77,6 +77,7 @@ jobs:
           node --check scripts/collect-espn-event-statistics.mjs
           node --check scripts/enrich-match-historical-results.mjs
           node --check scripts/knowledge-store.mjs
+      # SportScore tennis uses only free /api/widget/ results and match details; no live polling.
       # Run independent quota-limited providers first; the main collector
       # merges their matches.json records instead of overwriting them.
       - name: Check and collect optional Football-Data.org Free fixtures
