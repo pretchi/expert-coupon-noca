@@ -11,9 +11,9 @@ const normalize = value => String(value || "").normalize("NFKD").toLowerCase()
 const validUrl = value => { try { return ["http:", "https:"].includes(new URL(String(value)).protocol); } catch { return false; } };
 const sourceName = event => {
   const explicit = String(event?.source || "").trim();
-  if (explicit && !/^(unknown|n\\/a|none)$/i.test(explicit)) return explicit;
+  if (explicit && !/^(unknown|n\/a|none)$/i.test(explicit)) return explicit;
   try {
-    const host = new URL(String(event?.source_url || "")).hostname.toLowerCase().replace(/^www\\./, "");
+    const host = new URL(String(event?.source_url || "")).hostname.toLowerCase().replace(/^www\./, "");
     if (host === "site.api.espn.com" || host.endsWith(".espn.com")) return "ESPN";
     if (host === "sportapi.ai" || host.endsWith(".sportapi.ai")) return "SportAPI.ai";
     if (host === "sportscore.com" || host.endsWith(".sportscore.com")) return "SportScore";
