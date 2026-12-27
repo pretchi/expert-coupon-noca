@@ -4,7 +4,7 @@
 const $=id=>document.getElementById(id);
 const state={rows:[],selections:[],loading:false,validated:false};
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const fmtDate=v=>{const d=new Date(v);return Number.isFinite(+d)?new Intl.DateTimeFormat('fr-FR',{day:'2-digit',month:'short',hour:'2-digit',minute:'2-digit',timeZone:'Africa/Algiers'}).format(d):'Date indisponible'};
+const fmtDate=v=>{const d=new Date(v);return Number.isFinite(+d)?new Intl.DateTimeFormat('fr-FR',{dateStyle:'medium',timeStyle:'short',timeZone:'Africa/Algiers'}).format(d):'Date indisponible'};
 const pct=v=>v===null||v===undefined||v===''?'—':Number.isFinite(Number(v))?Number(v).toFixed(1)+' %':'Non disponible';
 const choiceMetric=c=>c.probability!==null&&c.probability!==undefined?pct(c.probability):'Écart projeté : '+Math.abs(Number(c.projectionMargin)||0).toFixed(1)+' pts';
 const rate=v=>{const n=Number(v);return Number.isFinite(n)?(n>1?n/100:n):null};
@@ -47,8 +47,14 @@ function sources(r){
  return [...new Set(a.filter(u=>typeof u==='string'&&(u.startsWith('https://')||u.startsWith('http://'))))].slice(0,4);
 }
 function evidenceText(r){const p=r.prediction||{},e=p.evidence||{},s=p.sample||{};const home=s.home??e.home_recent_matches,away=s.away??e.away_recent_matches;const sample=home!=null||away!=null?'Échantillon : '+(home??'—')+' / '+(away??'—')+' matchs récents.':'Échantillon non communiqué.';const reason=p.note||p.message||p.projection?.method||p.model||'Motif détaillé non publié.';const limits=(p.limitations||[]).slice(0,2);return sample+' '+reason+(limits.length?' Limites : '+limits.join(' · '):'');}
-function teamBadge(name){const initials=String(name||"?").trim().split(/\s+/).slice(0,2).map(x=>x[0]||"").join("").toUpperCase();return '<span class="team-crest crest-fallback">'+esc(initials)+'</span>';}
-function fixtureCard(m,statusText,footerText,extraHtml=''){const date=fmtDate(m.date);return '<article class="match compact-match coupon-match"><div class="matchtop"><div class="compact-competition"><span class="competition">'+esc(m.competition||m.sport||'Sport')+'</span></div><span class="compact-status">'+esc(statusText)+'</span></div><div class="teams"><div class="team"><span class="teamhead">'+teamBadge(m.home)+'<span class="teamname">'+esc(m.home)+'</span></span><span class="teamcountry">Pays à confirmer</span></div><div class="vs">VS</div><div class="team"><span class="teamhead">'+teamBadge(m.away)+'<span class="teamname">'+esc(m.away)+'</span></span><span class="teamcountry">Pays à confirmer</span></div></div><div class="matchmeta"><span class="matchtime">'+esc(date)+'</span></div><div class="compact-footer"><span class="compact-date">'+esc(footerText)+'</span></div>'+extraHtml+'</article>';}
+function teamBadge(m,side){
+ const name=m[side]||'Équipe',initials=String(name).trim().split(/\s+/).slice(0,2).map(x=>x[0]||'').join('').toUpperCase();
+ const url=m[side+'_badge_url']||m[side+'_logo']||m[side+'_sportapi_logo']||m[side+'_team']?.logo_url||m[side+'_team']?.logo||'';
+ let safe='';
+ try{const u=new URL(String(url));const host=u.hostname.toLowerCase();if(u.protocol==='https:'&&(host==='espncdn.com'||host.endsWith('.espncdn.com')||host==='thesportsdb.com'||host.endsWith('.thesportsdb.com')||host==='sportapi.ai'||host.endsWith('.sportapi.ai')||host==='github.io'||host.endsWith('.github.io')))safe=u.href;}catch{}
+ return safe?'<img class="team-crest" src="'+esc(safe)+'" alt="Logo '+esc(name)+'" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.outerHTML=\'<span class=\\\"team-crest crest-fallback\\\">'+esc(initials)+'</span>\'">':'<span class="team-crest crest-fallback" aria-hidden="true">'+esc(initials)+'</span>';
+}
+function fixtureCard(m,statusText,footerText,extraHtml=''){const date=fmtDate(m.date);return '<article class="match compact-match coupon-match"><div class="matchtop"><div class="compact-competition"><span class="competition">'+esc(m.competition||m.sport||'Sport')+'</span></div><span class="compact-status">'+esc(statusText)+'</span></div><div class="teams"><div class="team"><span class="teamhead">'+teamBadge(m,'home')+'<span class="teamname">'+esc(m.home)+'</span></span><span class="teamcountry">Pays à confirmer</span></div><div class="vs">VS</div><div class="team"><span class="teamhead">'+teamBadge(m,'away')+'<span class="teamname">'+esc(m.away)+'</span></span><span class="teamcountry">Pays à confirmer</span></div></div><div class="matchmeta"><span class="matchtime">'+esc(date)+'</span></div><div class="compact-footer"><span class="compact-date">'+esc(footerText)+'</span></div>'+extraHtml+'</article>';}
 function renderAnalyses(){
  $('analysisCount').textContent=state.rows.length;
  const usable=state.rows.filter(r=>r.options.length);
@@ -70,8 +76,7 @@ function renderCoupon(){
   const m=s.match,src=sources(s);
   return fixtureCard(m,String(m.sport||s.kind).toUpperCase(),(m.competition||'')+' · '+fmtDate(m.date),'<div class="coupon-match-extra"><div class="selection-actions"><button data-remove="'+i+'" '+(state.validated?'disabled':'')+' aria-label="Retirer cette sélection">Retirer</button></div><div class="market">'+esc(s.choice.market)+' : '+esc(s.choice.selection)+'</div><div class="between"><b>'+choiceMetric(s.choice)+'</b></div><label class="edit-choice">Modifier la sélection <select data-choice="'+i+'" '+(state.validated?'disabled':'')+'>'+s.options.map((o,j)=>'<option value="'+j+'" '+(o===s.choice?'selected':'')+'>'+esc(o.market+' · '+o.selection+(o.probability!=null?' · '+pct(o.probability):' · projection '+Math.abs(Number(o.projectionMargin)||0).toFixed(1)+' pts'))+'</option>').join('')+'</select></label><p class="meta">Confiance du modèle : '+esc(s.prediction?.confidence||'non précisée')+'</p><p class="note">'+esc(s.choice.detail||'Marché issu de l’analyse publiée.')+' '+esc(evidenceText(s))+(src.length?' · Sources : '+src.map((u,j)=>'<a href="'+esc(u)+'" target="_blank" rel="noopener noreferrer">Source '+(j+1)+'</a>').join(' · '):'')+'</p></div>');
  }).join(''):'<div class="empty">Aucune sélection dans le coupon pour le moment.</div>';
- $('coupon').querySelectorAll('[data-remove]').forEach(b=>b.addEventListener('click',()=>{if(state.validated)return;state.selections.splice(Number(b.dataset.remove),1);renderCoupon();}));
- $('coupon').querySelectorAll('[data-choice]').forEach(sel=>sel.addEventListener('change',()=>{if(state.validated)return;const item=state.selections[Number(sel.dataset.choice)];if(item)item.choice=item.options[Number(sel.value)];renderCoupon();}));
+
 }
 async function load(){
  if(state.loading)return;state.loading=true;$('connection').textContent='Actualisation des analyses…';$('build').disabled=true;
@@ -85,6 +90,16 @@ async function load(){
  }catch(e){$('connection').textContent='Lecture impossible : '+e.message;$('analyses').innerHTML='<div class="empty">Impossible de lire les données d’Analyses. Aucune sélection n’a été créée.</div>';}
  finally{state.loading=false;}
 }
+$('coupon').addEventListener('click',event=>{
+ const button=event.target.closest('[data-remove]');if(!button||state.validated)return;
+ event.preventDefault();event.stopPropagation();const index=Number(button.dataset.remove);
+ if(Number.isInteger(index)&&index>=0&&index<state.selections.length){state.selections.splice(index,1);renderCoupon();}
+});
+$('coupon').addEventListener('change',event=>{
+ const select=event.target.closest('[data-choice]');if(!select||state.validated)return;
+ const index=Number(select.dataset.choice),item=state.selections[index],choice=item?.options?.[Number(select.value)];
+ if(item&&choice){item.choice=choice;renderCoupon();}
+});
 $('matchLimit').addEventListener('input',e=>$('rangeValue').textContent=e.target.value);
 function candidateRank(r){
  const confidence=String(r.prediction?.confidence||'').toLowerCase();
