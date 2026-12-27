@@ -1,6 +1,5 @@
 import fs from "node:fs/promises";
 import { collectDiversifiedSources } from "./collect-diversified-sources.mjs";
-import { sportScoreTennisResults } from "./collect-sportscore-tennis.mjs";
 
 const SPORTAPI_ONLY = process.env.SPORTAPI_ONLY === "true";
 
@@ -56,12 +55,11 @@ if (SPORTAPI_ONLY) {
   await fs.mkdir("data", { recursive: true });
   await fs.writeFile(thesportsdbStatusPath, JSON.stringify(thesportsdbStatus, null, 2) + "\n");
 }
-const allowedSports = new Set(["football", "basketball", "tennis"]);
+const allowedSports = new Set(["football", "basketball"]);
 const sportAliases = new Map([
   ["soccer", "football"],
   ["football", "football"],
   ["basketball", "basketball"],
-  ["tennis", "tennis"],
 ]);
 const all = [];
 const errors = [];
@@ -545,7 +543,6 @@ let cricketFixturesCollected = 0;
 const diversifiedFixtures = SPORTAPI_ONLY ? [] : await collectDiversifiedSources(all);
 if (SPORTAPI_ONLY) console.log("Secondary fixture-provider requests disabled; SportAPI.ai remains the sole fixture API.");
 all.push(...diversifiedFixtures);
-all.push(...sportScoreTennisResults);
 
 // SportScore supplies a date-based worldwide fixture calendar. Merge all
 // verified upcoming/live fixtures, not only German teams or the live widget.
@@ -687,12 +684,8 @@ function findExisting(match) {
     if (!Number.isFinite(existingTime)) continue;
     const sameTeams = canonicalTeam(item.home) === canonicalTeam(match.home)
       && canonicalTeam(item.away) === canonicalTeam(match.away);
-    const sameTennisPlayers = match.sport === "tennis" &&
-      ((canonicalTeam(item.home) === canonicalTeam(match.home) && canonicalTeam(item.away) === canonicalTeam(match.away)) ||
-       (canonicalTeam(item.home) === canonicalTeam(match.away) && canonicalTeam(item.away) === canonicalTeam(match.home)));
     if (key === identity && Math.abs(existingTime - timestamp) <= 36 * 60 * 60 * 1000) return key;
-    // Tennis player order may differ between providers; compare the pair without direction.
-    if ((sameTeams || sameTennisPlayers) && Math.abs(existingTime - timestamp) <= 12 * 60 * 60 * 1000) return key;
+    if (sameTeams && Math.abs(existingTime - timestamp) <= 12 * 60 * 60 * 1000) return key;
   }
   return null;
 }
@@ -755,7 +748,7 @@ for (const rawIncoming of [...previousMatches, ...all]) {
       return 1;
     };
     const statisticalFields = ["statistics","recent_results","sportapi_recent_statistics","event_statistics",
-      "player_statistics","match_statistics","basketball_analysis","tennis_analysis","team_statistics"];
+      "player_statistics","match_statistics","basketball_analysis","team_statistics"];
     const verifiedStats = statisticalFields.reduce((sum,key) => sum + count(value[key]) * 12, 0);
     return count(value) + verifiedStats + (Array.isArray(value.source_records) ? value.source_records.length * 2 : 0);
   };
@@ -826,7 +819,6 @@ for (const rawIncoming of [...previousMatches, ...all]) {
     player_statistics: mergeEvidence(current.player_statistics, incoming.player_statistics),
     match_statistics: mergeEvidence(current.match_statistics, incoming.match_statistics),
     basketball_analysis: mergeEvidence(current.basketball_analysis, incoming.basketball_analysis),
-    tennis_analysis: mergeEvidence(current.tennis_analysis, incoming.tennis_analysis),
     sportscore_match_data: mergeEvidence(current.sportscore_match_data, incoming.sportscore_match_data)
   };
   unique.delete(existingKey);
