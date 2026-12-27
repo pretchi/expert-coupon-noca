@@ -113,6 +113,21 @@ const scheduleRows = payload => {
   for (const value of [payload?.matches,payload?.fixtures,payload?.events,payload?.results,payload?.data?.matches,payload?.data?.fixtures,payload?.data?.events,payload?.data?.results,payload?.data,payload?.items]) if (Array.isArray(value)) return value;
   return [];
 };
+const compactSchedule = payload => ({matches:scheduleRows(payload).slice(0,12).map(row=>({
+  date:first(row.time,row.start_time,row.date,row.kickoff),
+  home:label(first(row.home,row.home_name,row.home_team?.name,row.home_team_name)),
+  away:label(first(row.away,row.away_name,row.away_team?.name,row.away_team_name)),
+  home_score:first(row.home_score,row.score?.home),away_score:first(row.away_score,row.score?.away),
+  score:row.score||null,status:row.status||row.status_text||null,
+  competition:label(first(row.competition?.name,row.competition,row.league?.name,row.league)),
+  url:row.url||null
+})).filter(row=>row.home&&row.away)});
+const compactRows = (payload,keys,limit) => {
+  if(Array.isArray(payload))return payload.slice(0,limit);
+  for(const key of keys)if(Array.isArray(payload?.[key]))return payload[key].slice(0,limit);
+  for(const key of ["data","results","items"])if(payload?.[key])return compactRows(payload[key],keys,limit);
+  return [];
+};
 const scheduleFixture = row => {
   const match = row?.match || row?.fixture || row?.event || row;
   const home = label(first(match.home,match.home_name,match.home_team?.name,match.home_team_name));
@@ -204,17 +219,23 @@ for (const match of [...matches, ...seedMatches]) {
   const homeSlug = slug(match.sportscore_home_team_slug || match.sportscore_match_data?.home_team?.slug);
   const awaySlug = slug(match.sportscore_away_team_slug || match.sportscore_match_data?.away_team?.slug);
   const competitionSlug = slug(match.sportscore_competition_slug || match.sportscore_match_data?.competition?.slug || match.sportscore_match_data?.league?.slug);
-  const homeSchedule = homeSlug ? cache.team_schedules[homeSlug]?.data || null : null;
-  const awaySchedule = awaySlug ? cache.team_schedules[awaySlug]?.data || null : null;
-  const competitionData = competitionSlug ? cache.competitions[competitionSlug] || null : null;
+  const homeScheduleRaw = homeSlug ? cache.team_schedules[homeSlug]?.data || null : null;
+  const awayScheduleRaw = awaySlug ? cache.team_schedules[awaySlug]?.data || null : null;
+  const competitionRaw = competitionSlug ? cache.competitions[competitionSlug] || null : null;
+  const competitionData = competitionRaw ? {
+    standings:{standings:compactRows(competitionRaw.standings,["standings","table","rows","teams"],20)},
+    top_scorers:compactRows(competitionRaw.top_scorers,["players","scorers","top_scorers","rows"],12),
+    top_assists:compactRows(competitionRaw.top_assists,["players","assists","rows"],12)
+  } : null;
   const h2hKey = homeSlug && awaySlug ? [homeSlug, awaySlug].sort().join("|") : null;
-  const headToHead = h2hKey ? cache.head_to_head[h2hKey]?.data || null : null;
-  if (homeSchedule || awaySchedule || headToHead || (competitionData && Object.keys(competitionData).some(key => key !== "retrieved_at"))) {
+  const h2hRaw = h2hKey ? cache.head_to_head[h2hKey]?.data || null : null;
+  const headToHead = h2hRaw ? {matches:compactRows(h2hRaw,["matches","results","rows"],10)} : null;
+  if (homeScheduleRaw || awayScheduleRaw || h2hRaw || (competitionRaw && Object.keys(competitionRaw).some(key => key !== "retrieved_at"))) {
     match.sportscore_context = {
       provider: "SportScore",
       retrieved_at: now.toISOString(),
-      home_team_schedule: homeSchedule,
-      away_team_schedule: awaySchedule,
+      home_team_schedule: homeScheduleRaw ? compactSchedule(homeScheduleRaw) : null,
+      away_team_schedule: awayScheduleRaw ? compactSchedule(awayScheduleRaw) : null,
       head_to_head: headToHead,
       competition: competitionData
     };
