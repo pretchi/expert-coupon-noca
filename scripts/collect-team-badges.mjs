@@ -2,9 +2,9 @@ import fs from "node:fs/promises";
 
 const leagues = [
   ...[
-    "eng.1","eng.2","sco.1","ger.1","ita.1","fra.1","esp.1","ned.1","bel.1",
-    "uefa.champions","uefa.europa","usa.1","mex.1","bra.1","arg.1","por.1",
-    "tur.1","ksa.1","uefa.nations","fifa.world"
+    "eng.1","eng.2","eng.3","eng.4","sco.1","sco.2","ger.1","ger.2","ita.1","ita.2","fra.1","fra.2","esp.1","esp.2","ned.1","ned.2","bel.1","bel.2",
+    "uefa.champions","uefa.europa","uefa.europa.conf","uefa.nations","uefa.womens.champions","usa.1","usa.2","usa.nwsl","mex.1","mex.2","bra.1","bra.2","arg.1","arg.2","por.1","por.2",
+    "tur.1","tur.2","ksa.1","jpn.1","aus.1","fifa.world"
   ].map(slug => ({ sport: "soccer", dataSport: "football", slug })),
   { sport: "basketball", dataSport: "basketball", slug: "nba" },
   { sport: "basketball", dataSport: "basketball", slug: "mens-college-basketball" }
