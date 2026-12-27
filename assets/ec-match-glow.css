@@ -197,3 +197,50 @@ dialog#modal .team-badge{width:82px!important;height:82px!important;border-radiu
  .compact-match .teamname{font-size:13.5px!important}
  .compact-match .team-crest{width:21px!important;height:21px!important;min-width:21px!important;max-width:21px!important;flex-basis:21px!important}
 }
+
+
+/* V5 — identité sportive mobile : cartes plus courtes, équipes mises en scène */
+.matches .match.compact-match,.daymatches .match.compact-match{
+  padding:14px 15px!important;min-height:0!important;height:auto!important;gap:0!important;
+  border:1px solid #287fff!important;border-radius:17px!important;
+  background:radial-gradient(ellipse at 50% -18%,#167bff4d,transparent 58%),linear-gradient(155deg,#101f36 0%,#091426 58%,#050b16 100%)!important;
+  box-shadow:0 8px 24px #0009,0 0 0 1px #167bff25,inset 0 1px 0 #d9eaff20!important;
+}
+.matches .match.compact-match:before,.daymatches .match.compact-match:before{
+  height:3px!important;background:linear-gradient(90deg,transparent,#4b9dff 22%,#9bd0ff 50%,#287fff 78%,transparent)!important;
+  box-shadow:0 0 17px #278bff99!important;
+}
+.compact-match .matchtop{min-height:26px!important;align-items:center!important;padding-bottom:9px!important;border-bottom:1px solid #ffffff16!important}
+.compact-match .competition{font-size:13px!important;font-weight:850!important;letter-spacing:.01em!important;color:#eaf3ff!important}
+.compact-match .competition-flag{font-size:17px!important}
+.compact-match .compact-status{font-size:10px!important;font-weight:850!important;padding:5px 9px!important;border:1px solid #388fff!important;border-radius:999px!important;background:#0b2342!important;color:#c6e2ff!important}
+.compact-match .teams{display:grid!important;grid-template-columns:minmax(0,1fr) 42px minmax(0,1fr)!important;align-items:center!important;gap:8px!important;margin:15px 0 13px!important;min-height:88px!important}
+.compact-match .team{display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;min-width:0!important;text-align:center!important;font-size:16px!important;line-height:1.2!important;font-weight:800!important}
+.compact-match .teamhead{display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;gap:7px!important;width:100%!important;min-width:0!important}
+.compact-match .teamname{display:block!important;font-size:16px!important;font-weight:900!important;line-height:1.18!important;letter-spacing:-.02em!important;text-align:center!important;overflow-wrap:anywhere!important;color:#f4f8ff!important}
+.compact-match .team-crest{display:block!important;width:40px!important;height:40px!important;min-width:40px!important;max-width:40px!important;flex:0 0 40px!important;object-fit:contain!important;filter:drop-shadow(0 3px 7px #0009)!important}
+.compact-match .flag{font-size:25px!important;line-height:1!important}
+.compact-match .teamcountry{font-size:10px!important;margin-top:5px!important;color:#9fb8d8!important}
+.compact-match .vs{display:grid!important;place-items:center!important;width:34px!important;height:34px!important;margin:auto!important;border:1px solid #388fff88!important;border-radius:11px!important;background:linear-gradient(145deg,#173d6b,#0b1e39)!important;color:#c7e3ff!important;font-size:12px!important;font-weight:1000!important;box-shadow:0 0 18px #167bff35!important}
+.compact-match .matchmeta{display:flex!important;justify-content:center!important;margin:0 0 10px!important}
+.compact-match .matchmeta span{font-size:10px!important;font-weight:750!important;padding:5px 10px!important;border:1px solid #287fff65!important;border-radius:999px!important;background:#081a31!important;color:#b8d7fb!important}
+.compact-match .compact-footer{display:flex!important;align-items:center!important;justify-content:space-between!important;gap:10px!important;padding-top:10px!important;border-top:1px solid #287fff55!important}
+.compact-match .compact-date{font-size:11px!important;font-weight:800!important;color:#b6cce8!important}
+.compact-match .details{align-self:auto!important;padding:8px 12px!important;border:1px solid #80baff!important;border-radius:10px!important;background:linear-gradient(120deg,#b8ddff,#388fff)!important;color:#061326!important;font-size:11px!important;font-weight:950!important;box-shadow:0 0 16px #168bff45!important}
+.compact-match .details:hover{filter:brightness(1.08)!important}
+.compact-match.priority{border-color:#56a5ff!important;background:radial-gradient(ellipse at 50% -18%,#287fff66,transparent 58%),linear-gradient(155deg,#142c4b,#091426 62%,#050b16)!important}
+@media(max-width:650px){
+ .matches,.daymatches{grid-template-columns:minmax(0,1fr)!important;gap:10px!important}
+ .matches .match.compact-match,.daymatches .match.compact-match{padding:13px 14px!important}
+ .compact-match .teams{min-height:82px!important;margin:13px 0 11px!important;grid-template-columns:minmax(0,1fr) 38px minmax(0,1fr)!important;gap:6px!important}
+ .compact-match .teamname{font-size:16px!important;line-height:1.18!important}
+ .compact-match .team-crest{width:38px!important;height:38px!important;min-width:38px!important;max-width:38px!important;flex-basis:38px!important}
+ .compact-match .teamcountry{font-size:10px!important}
+ .compact-match .compact-footer{align-items:center!important;flex-direction:row!important}
+ .compact-match .compact-date{font-size:10px!important}
+ .compact-match .details{font-size:10px!important;padding:8px 10px!important}
+}
+@media(max-width:390px){
+ .compact-match .teamname{font-size:14px!important}
+ .compact-match .team-crest{width:34px!important;height:34px!important;min-width:34px!important;max-width:34px!important;flex-basis:34px!important}
+}
