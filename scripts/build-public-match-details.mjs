@@ -1,5 +1,6 @@
 import fs from "node:fs/promises";
 import path from "node:path";
+import { preserveUnchangedTimestamps, writeTextIfChanged } from "./indexed-match-store.mjs";
 
 const dataDir = process.argv[2] || "data";
 const matchesPath = path.join(dataDir, "matches.json");
@@ -23,8 +24,8 @@ for (const match of matches) {
 }
 
 const outputDir = path.join(dataDir, "match-details");
-await fs.rm(outputDir, { recursive: true, force: true });
 await fs.mkdir(outputDir, { recursive: true });
+const expectedFiles = new Set();
 
 let written = 0;
 let missing = 0;
