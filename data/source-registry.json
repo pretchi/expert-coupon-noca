@@ -517,13 +517,6 @@
       "integration_order": 8,
       "integration_decision": "active_limited_test",
       "integration_reason": "Limited widget feed tested as a bounded experiment; coverage depends on the provider's returned 50-match feed and is not a complete German fixture archive."
-      "attribution": "A visible clickable SportScore link is required on every page/surface rendering its data.",
-      "condition": "Developer documentation advertises a free API with attribution, but the general terms restrict automated requests, scraping, rehosting and public redistribution. Do not automate or cache responses until API-specific reuse permission is confirmed in writing. Exclude odds fields.",
-      "admission": "Not approved for ingestion. Require explicit confirmation that API access terms permit automated derived use on this public site, then validate attribution and one response per sport.",
-      "priority_order": 16,
-      "integration_order": 16,
-      "integration_decision": "blocked_permission_review",
-      "integration_reason": "Automated requests/rehosting require explicit API-specific permission."
     },
     {
       "id": "forecast-zone-season-priors",
