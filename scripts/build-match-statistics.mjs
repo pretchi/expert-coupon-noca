@@ -10,7 +10,7 @@ const normalize = value => String(value || "").normalize("NFKD").toLowerCase()
   .replace(/\p{M}/gu, "").replace(/[^a-z0-9]+/g, "");
 const validUrl = value => { try { return ["http:", "https:"].includes(new URL(String(value)).protocol); } catch { return false; } };
 const METRICS = {
-  football: ["totalShots","shotsOnTarget","wonCorners","foulsCommitted","yellowCards","redCards","offsides","saves","possessionPct","totalTackles","interceptions","blockedShots","totalPasses","accuratePasses","passPct","totalCrosses","accurateCrosses","totalClearance","effectiveTackles","totalLongBalls","accurateLongBalls","longballPct","penaltyKickShots","penaltyKickGoals","firstHalfGoals","secondHalfGoals"],
+  football: ["totalShots","shotsOnTarget","shotPct","crossPct","tacklePct","effectiveClearance","wonCorners","foulsCommitted","yellowCards","redCards","offsides","saves","possessionPct","totalTackles","interceptions","blockedShots","totalPasses","accuratePasses","passPct","totalCrosses","accurateCrosses","totalClearance","effectiveTackles","totalLongBalls","accurateLongBalls","longballPct","penaltyKickShots","penaltyKickGoals","firstHalfGoals","secondHalfGoals"],
   basketball: ["fieldGoalPct","threePointFieldGoalPct","freeThrowPct","totalRebounds","offensiveRebounds","defensiveRebounds","assists","steals","blocks","turnovers","pointsInPaint","fastBreakPoints","fouls"]
 };
 const ALIASES = new Map(Object.entries({
@@ -30,6 +30,10 @@ const ALIASES = new Map(Object.entries({
   accuratePasses:["accuratepasses","passesaccurate","passes_completed"],
   passPct:["passpct","pass_accuracy","passes_accuracy"],
   longballPct:["longballpct","long_ball_accuracy","longballs_accuracy"],
+  shotPct:["shotpct","shot_accuracy","shots_on_target_pct"],
+  crossPct:["crosspct","cross_accuracy"],
+  tacklePct:["tacklepct","tackle_accuracy"],
+  effectiveClearance:["effectiveclearance","effective_clearances"],
   totalCrosses:["totalcrosses","crosses"],
   accurateCrosses:["accuratecrosses","crossesaccurate"],
   totalClearance:["totalclearance","clearances"],
@@ -50,7 +54,13 @@ const ALIASES = new Map(Object.entries({
   fastBreakPoints:["fastbreakpoints","pts_fastbreak"],
   fouls:["fouls","pf"]
 }).flatMap(([canonical, aliases]) => aliases.map(alias => [normalize(alias), canonical])));
-const canonicalMetric = (name, sport) => normalize(name) === "fouls" ? (sport === "football" ? "foulsCommitted" : "fouls") : ALIASES.get(normalize(name)) || (METRICS.football.includes(name) || METRICS.basketball.includes(name) ? name : null);
+const canonicalMetric = (name, sport) => {
+  const raw = String(name || "");
+  const key = normalize(raw);
+  if (!key) return null;
+  if (key === "fouls") return sport === "football" ? "foulsCommitted" : "fouls";
+  return ALIASES.get(key) || (METRICS.football.includes(raw) || METRICS.basketball.includes(raw) ? raw : key);
+};
 
 function allEvents(caches) {
   const events = [];
@@ -124,7 +134,12 @@ export function buildMatchStatistics(matchesData, cache, now = Date.now(), addit
       rows.sort((a,b) => Date.parse(b.event.date)-Date.parse(a.event.date));
       const selected = rows; // Use every verified prior event; no artificial sample-size cap.
       const averages = {};
-      for (const key of metricNames) {
+      const allMetricNames = new Set(metricNames);
+      for (const row of selected) for (const stat of row.team.statistics || []) {
+        const key = canonicalMetric(stat.name || stat.label, fixture.sport);
+        if (key) allMetricNames.add(key);
+      }
+      for (const key of allMetricNames) {
         const values = selected.flatMap(row => (row.team.statistics || [])
           .filter(s => canonicalMetric(s.name || s.label, fixture.sport) === key)
           .map(s => s.value ?? Number(s.display_value))
