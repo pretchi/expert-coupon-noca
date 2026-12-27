@@ -267,7 +267,7 @@ const intelligence = {
   retrieval_index_policy: { maximum_records: 5000, full_history_preserved_in_year_archives: true },
   external_reference_catalogue: externalReferenceCatalogue,
   external_team_profiles: Object.fromEntries(Object.entries(externalTeamProfiles).map(([key, profile]) => [key, { ...profile, last_results: (profile.last_results || []).slice(0, 10) }])),
-  external_cricket_matches: cricketRows.map(row => ({
+  external_cricket_matches: cricketRows.sort((a,b)=>Date.parse(b.date)-Date.parse(a.date)).slice(0,200).map(row => ({
     sport: "cricket", date: row.date, teams: row.teams, gender: row.gender || null,
     match_type: row.match_type || null, competition: row.competition || null,
     venue: row.venue || null, city: row.city || null, outcome: row.outcome || null,
