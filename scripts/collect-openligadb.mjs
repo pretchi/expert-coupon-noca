@@ -11,12 +11,19 @@ const excludedName = /test|dummy|spende|private|tipp|meine liga|selbsteinschaetz
 const MAX_LEAGUE_REQUESTS = 12;
 const REQUEST_SPACING_MS = 1100;
 const COLLECTION_SLOT_MS = 4 * 60 * 60 * 1000;
+const COLLECTION_TIMEOUT_MS = 150000;
+const collectionDeadline = now.getTime() + COLLECTION_TIMEOUT_MS;
 const collectionSlot = Math.floor(now.getTime() / COLLECTION_SLOT_MS);
 const statusPath = "data/openligadb-status.json";
 const sleep = ms => new Promise(resolve => setTimeout(resolve, ms));
 
 let previousStatus = {};
 try { previousStatus = JSON.parse(await fs.readFile(statusPath, "utf8")); } catch {}
+if (previousStatus.state === "request_started") {
+  previousStatus = { ...previousStatus, state: "failed", error: "La collecte précédente s'est interrompue avant son état final.", completed_at: now.toISOString() };
+  await fs.mkdir("data", { recursive: true });
+  await fs.writeFile(statusPath, JSON.stringify(previousStatus, null, 2) + "\n");
+}
 if (previousStatus.blocked_until_manual_review) {
   console.log("OpenLigaDB blocked until quota/access conditions are manually re-verified.");
   process.exit(0);
@@ -46,13 +53,16 @@ let runStatus = {
 await fs.mkdir("data", { recursive: true });
 await fs.writeFile(statusPath, JSON.stringify(runStatus, null, 2) + "\n");
 
+try {
 async function getJson(path) {
+  const remainingMs = collectionDeadline - Date.now();
+  if (remainingMs <= 0) throw new Error("OpenLigaDB collection deadline exceeded");
   const response = await fetch(`${API}${path}`, {
     headers: {
       accept: "application/json",
       "user-agent": "ExpertCoupon/1.0 (free public fixture collector; contact via GitHub)"
     },
-    signal: AbortSignal.timeout(8000)
+    signal: AbortSignal.timeout(Math.min(8000, remainingMs))
   });
   if (response.status === 429) throw new Error("OpenLigaDB HTTP 429; stop this source for this cycle without retry");
   if (!response.ok) throw new Error(`OpenLigaDB HTTP ${response.status} for ${path}`);
@@ -74,11 +84,20 @@ try {
     runStatus.state = "skipped_for_this_cycle";
     runStatus.error = String(error).slice(0, 240);
   }
+  runStatus.state = "failed";
+  runStatus.error = String(error).slice(0, 240);
+  runStatus.completed_at = new Date().toISOString();
   await fs.writeFile(statusPath, JSON.stringify(runStatus, null, 2) + "\n");
-  console.warn("OpenLigaDB skipped safely:", String(error).slice(0, 180));
-  process.exit(0);
+  console.warn("OpenLigaDB collection failed safely:", String(error).slice(0, 180));
+  process.exit(1);
 }
-if (!Array.isArray(catalogue)) throw new Error("OpenLigaDB league catalogue is not an array");
+if (!Array.isArray(catalogue)) {
+  runStatus.state = "failed";
+  runStatus.error = "OpenLigaDB league catalogue is not an array";
+  runStatus.completed_at = new Date().toISOString();
+  await fs.writeFile(statusPath, JSON.stringify(runStatus, null, 2) + "\n");
+  process.exit(1);
+}
 
 const selected = new Map();
 for (const league of catalogue) {
@@ -135,6 +154,14 @@ const allTargets = [...selected.values()].sort((a, b) =>
 );
 // OpenLigaDB is a supplemental source: leave its budget unused rather than fill it with unknown / amateur competitions.
 const targets = allTargets.filter(league => competitionPriority(league) < 30).slice(0, MAX_LEAGUE_REQUESTS);
+const coverageTargets = [
+  { competition: "National League", matches: [...selected.values()].filter(league => /^national league(?: england)?(?: \\d{4} \\d{4})?$/.test(league.leagueName.normalize("NFKD").replace(/[\\u0300-\\u036f]/g, "").toLowerCase().trim())) },
+  { competition: "Australian A-League Men", matches: [...selected.values()].filter(league => /a[- ]league(?: men)?/.test(league.leagueName.normalize("NFKD").replace(/[\\u0300-\\u036f]/g, "").toLowerCase())) }
+].map(item => ({
+  competition: item.competition,
+  catalogue_matches: item.matches.map(({ leagueName, leagueShortcut, leagueSeason }) => ({ leagueName, leagueShortcut, leagueSeason })),
+  status: item.matches.length ? (item.matches.some(match => targets.some(target => target.leagueShortcut === match.leagueShortcut && target.leagueSeason === match.leagueSeason)) ? "selected_for_collection" : "available_not_selected") : "not_in_catalogue"
+}));
 
 const collected = [];
 const failures = [];
@@ -233,11 +260,12 @@ const snapshot = {
   catalogue_count: catalogue.length,
   supported_catalogue_count: catalogue.filter(item => supportedSports.has(Number(item.sport?.sportId))).length,
   selected_competitions: targets,
+  competition_coverage: coverageTargets,
   requests_made: requestsMade,
   competition_limit_per_run: MAX_LEAGUE_REQUESTS,
   total_request_limit_per_run: targets.length + 1,
   collection_slot: collectionSlot,
-  rotation_offset: cycleOffset,
+  rotation_offset: 0,
   matches_count: collected.length,
   current_cycle_matches: collected.length,
   retained_finished_history: retainedHistory.length,
@@ -249,12 +277,14 @@ await fs.mkdir("data", { recursive: true });
 await fs.writeFile("data/openligadb-data.json", JSON.stringify(snapshot, null, 2) + "\n");
 runStatus = {
   ...runStatus,
-  state: runStatus.blocked_until_manual_review ? "blocked_until_manual_review" : "completed",
+  state: failures.length ? "failed" : "success",
   requests_made: requestsMade,
+  competition_coverage: coverageTargets,
   competitions_selected: targets.length,
   matches_retrieved: collected.length,
   failures: failures.length,
-  completed_at: new Date().toISOString()
+  completed_at: new Date().toISOString(),
+  ...(failures.length ? { error: failures.map(item => item.error).join("; ").slice(0, 500) } : {})
 };
 await fs.writeFile(statusPath, JSON.stringify(runStatus, null, 2) + "\n");
 
@@ -311,3 +341,9 @@ current.openligadb_summary = {
 };
 await fs.writeFile("data/matches.json", JSON.stringify(current, null, 2) + "\n");
 console.log(`OpenLigaDB: ${catalogue.length} leagues catalogued; ${targets.length} competitions requested; ${collected.length} matches retrieved; ${added} added; ${enriched} cross-source matches enriched; ${failures.length} errors.`);
+} catch (error) {
+  runStatus = { ...runStatus, state: "failed", error: String(error).slice(0, 500), completed_at: new Date().toISOString() };
+  await fs.writeFile(statusPath, JSON.stringify(runStatus, null, 2) + "\n");
+  console.error("OpenLigaDB collector failed:", String(error).slice(0, 300));
+  process.exitCode = 1;
+}
