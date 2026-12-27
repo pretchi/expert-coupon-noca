@@ -640,6 +640,7 @@ dialog#modal .predictionbox a{color:#245b69!important}
 @media(max-width:650px){dialog#modal .predictionbox p,dialog#modal .predictionbox li,dialog#modal .predictionbox span,dialog#modal .predictionbox summary{font-size:14px!important}}
 </style>
 <link rel="stylesheet" href="./assets/css/site.css?v=1">
+<link rel="stylesheet" href="./assets/ec-professional.css?v=2">
 
 <style id="ec-gold-unified">
 :root{color-scheme:dark!important;--ec-bg:#0a0907!important;--ec-paper:#17130d!important;--ec-ink:#f7f0df!important;--ec-muted:#b9aa8d!important;--ec-line:#514126!important;--ec-navy:#21190f!important;--ec-teal:#c49a50!important;--ec-teal-soft:rgba(196,154,80,.14)!important;--ec-gold:#e6c477!important;--ec-shadow:0 12px 30px rgba(0,0,0,.3)!important}
@@ -1046,8 +1047,21 @@ dialog#modal .dossier-foot{
 .site-clock strong{font-size:16px;font-weight:900;letter-spacing:.7px}
 @media(max-width:680px){.site-clock{justify-content:center;padding:6px 10px}.site-clock strong{font-size:14px}}
 </style>
-<section id="ec-feature-center" class="ec-features" aria-label="Centre intelligent Expert Coupon"></section><script src="./assets/ec-features.js?v=1" defer></script>
-<script src="./assets/ec-navigation.js?v=2" defer></script><script src="./assets/ec-marketplace.js?v=1" defer></script>
+<section id="ec-feature-center" class="ec-features" aria-label="Centre intelligent Expert Coupon"></section><script>
+(function(){
+ const jobs=[
+  './assets/ec-features.js?v=2',
+  './assets/ec-navigation.js?v=3',
+  './assets/ec-marketplace.js?v=2'
+ ];
+ function start(){
+  const loadNext=()=>{const src=jobs.shift();if(!src)return;const script=document.createElement('script');script.src=src;script.defer=true;script.onload=()=>{if(jobs.length)loadNext()};document.head.appendChild(script)};
+  loadNext();
+ }
+ if('requestIdleCallback' in window)requestIdleCallback(start,{timeout:1800});
+ else window.addEventListener('load',()=>setTimeout(start,900),{once:true});
+})();
+</script>
 
 
 
