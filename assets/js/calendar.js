@@ -596,9 +596,11 @@ function renderEventStatistics(m){
   return '<div class="analysis-evidence-item"><strong>'+esc(name)+'</strong><small>'+esc(team)+' · '+esc(fields)+'</small></div>';
  }).join('')+'</div>':'<p class="analysis-source-note"><strong>Statistiques individuelles des joueurs :</strong> indisponibles dans les résumés consultés pour cette rencontre. Aucun joueur ni buteur potentiel ne sera inventé.</p>';
  const firstRecentEvent=recentSections.flatMap(section=>section.results||[]).map(row=>row.event_statistics).find(Boolean)||null;
- const sourceNames=[...new Set([...roots.map(root=>root.source||root.provider),...sportApiRows.map(row=>row.source),...recentEventRows.map(row=>row.source)].filter(Boolean))];
+ const verifiedSourceNames=['home','away'].flatMap(side=>[...(verified[side]?.sources||[]),...Object.values(verified[side]?.metrics||{}).flatMap(metric=>metric?.sources||[])]).concat(verified.sources_used||[]);
+ const sourceNames=[...new Set([...roots.map(root=>root.source||root.provider),...sportApiRows.map(row=>row.source),...recentEventRows.map(row=>row.source),...verifiedSourceNames].filter(Boolean).map(value=>String(value).toLowerCase()==='unknown'?'non vérifié':value))];
  const source=sourceNames.join(' · ')||m.event_statistics?.source||m.statistics?.source||firstRecentEvent?.source||null;
- const sourceUrl=roots.map(root=>root.source_url||root.url).find(url=>typeof url==='string'&&(url.startsWith('https://')||url.startsWith('http://')))||sportApiRows.find(row=>row.source_url)?.source_url||m.event_statistics?.source_url||m.statistics?.source_url||firstRecentEvent?.source_url||null;
+ const verifiedSourceUrl=['home','away'].flatMap(side=>Object.values(verified[side]?.metrics||{}).flatMap(metric=>metric?.source_urls||[]))[0]||null;
+ const sourceUrl=roots.map(root=>root.source_url||root.url).find(url=>typeof url==='string'&&(url.startsWith('https://')||url.startsWith('http://')))||sportApiRows.find(row=>row.source_url)?.source_url||m.event_statistics?.source_url||m.statistics?.source_url||firstRecentEvent?.source_url||verifiedSourceUrl;
  const sourceLink=sourceUrl?' · <a href="'+esc(sourceUrl)+'" target="_blank" rel="noopener noreferrer" style="color:var(--green)">Ouvrir la source statistique ↗</a>':'';
  const statPredictionDefs=m.sport==='basketball'
   ?[['Rebonds totaux','total_rebounds'],['Rebonds offensifs','offensive_rebounds'],['Rebonds défensifs','defensive_rebounds'],['Passes décisives','assists'],['Interceptions','steals'],['Contres','blocks'],['Pertes de balle','turnovers'],['Points dans la raquette','points_in_paint'],['Points en contre-attaque','fast_break_points'],['Fautes','fouls']]
