@@ -1,6 +1,6 @@
 {
   "provider": "SportScore Football",
-  "state": "no_matches_normalized",
+  "state": "completed",
   "requests_made": 8,
   "blocked_until_manual_review": false,
   "response_sample": {
@@ -35,13 +35,30 @@
       "country_slug",
       "country_logo"
     ],
-    "nested_match_keys": []
+    "sample": {
+      "time": "2026-12-27T00:30:00+00:00",
+      "status": "finished",
+      "status_text": "Finished",
+      "home": "Persija Jakarta (w)",
+      "away": "Dewa United FC (W)",
+      "url": "/football/match/team-318q66hkl4vqo9j-vs-persija-jakarta-w/4jwq2ghgv400m0v/",
+      "home_slug": "persija-jakarta-w",
+      "away_slug": "dewa-united-fc-w",
+      "competition": "Indonesian Women's Liga 1",
+      "competition_slug": "indonesian-womens-liga-1"
+    }
   },
   "details_cached": 0,
   "detail_requests_made": 0,
   "rows_received": 1124,
-  "fixtures_saved": 0,
-  "fixtures_in_window": 0,
-  "checked_at": "2026-12-27T21:52:24.857Z",
-  "error": null
+  "fixtures_saved": 923,
+  "fixtures_in_window": 723,
+  "checked_at": "2026-12-27T22:08:11.305Z",
+  "error": null,
+  "detail_errors": [
+    {
+      "id": "vjxm8ghkg5l6r6o",
+      "error": "Error: HTTP 404"
+    }
+  ]
 }
