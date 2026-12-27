@@ -5,6 +5,8 @@ on:
     branches: [main]
     paths:
       - "scripts/archive.mjs"
+      - "scripts/restore-matches.mjs"
+      - "scripts/split-matches.mjs"
       - ".github/workflows/archive.yml"
   workflow_dispatch:
 
