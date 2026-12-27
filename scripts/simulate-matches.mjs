@@ -95,7 +95,12 @@ const weightedMean = values => {
 };
 const venueRate = (rows, field, venue, fallback) => {
   const selected = rows.filter(row => String(row.venue || "").toLowerCase() === venue);
-  return selected.length >= 2 ? weightedMean(selected.map(row => Number(row[field]))) : fallback;
+  if (selected.length < 2 || !Number.isFinite(fallback)) return fallback;
+  const venueMean = weightedMean(selected.map(row => Number(row[field])));
+  if (!Number.isFinite(venueMean)) return fallback;
+  // Shrink small venue-only samples toward the team's full recent form to limit overreaction.
+  const venueWeight = selected.length / (selected.length + 4);
+  return venueMean * venueWeight + fallback * (1 - venueWeight);
 };
 const poisson = (lambda, limit = 9) => {
   const values = [Math.exp(-lambda)];
@@ -222,7 +227,7 @@ for (const fixture of candidates) {
     kickoff: fixture.date, home: fixture.home, away: fixture.away,
     generated_at: nowIso, agent: "independent-match-simulator-v1",
     independence: { bookmaker_data_used: false, other_agent_predictions_used: false,
-      inputs: ["recent_verified_team_results", "home_away_split", "recency_weighting",
+      inputs: ["recent_verified_team_results", "home_away_split", "recency_weighting", "small_sample_venue_shrinkage",
         ...(eventMarketResult.markets.length ? ["verified_recent_event_statistics_for_event_markets"] : [])],
       contextual_evidence_not_used_for_probabilities: ["verified_head_to_head"] },
     contextual_evidence: {
@@ -234,7 +239,7 @@ for (const fixture of candidates) {
         influence_on_probabilities: false
       }
     },
-    model: "recency_weighted_independent_poisson_goals_v1",
+    model: "recency_weighted_venue_shrunk_independent_poisson_goals_v2",
     expected_goals: { home: Math.round(lambdaHome * 100) / 100, away: Math.round(lambdaAway * 100) / 100 },
     markets: {
       result_1x2: outcomes.map(item => ({ ...item, probability_percent: round(item.probability) })),
