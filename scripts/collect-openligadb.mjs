@@ -155,8 +155,8 @@ const allTargets = [...selected.values()].sort((a, b) =>
 // OpenLigaDB is a supplemental source: leave its budget unused rather than fill it with unknown / amateur competitions.
 const targets = allTargets.filter(league => competitionPriority(league) < 30).slice(0, MAX_LEAGUE_REQUESTS);
 const coverageTargets = [
-  { competition: "National League", matches: [...selected.values()].filter(league => /^national league(?: england)?(?: \\d{4} \\d{4})?$/.test(league.leagueName.normalize("NFKD").replace(/[\\u0300-\\u036f]/g, "").toLowerCase().trim())) },
-  { competition: "Australian A-League Men", matches: [...selected.values()].filter(league => /a[- ]league(?: men)?/.test(league.leagueName.normalize("NFKD").replace(/[\\u0300-\\u036f]/g, "").toLowerCase())) }
+  { competition: "National League", matches: [...selected.values()].filter(league => /^national league(?: england)?(?: \d{4} \d{4})?$/.test(league.leagueName.normalize("NFKD").replace(/[\u0300-\u036f]/g, "").toLowerCase().trim())) },
+  { competition: "Australian A-League Men", matches: [...selected.values()].filter(league => /a[- ]league(?: men)?/.test(league.leagueName.normalize("NFKD").replace(/[\u0300-\u036f]/g, "").toLowerCase())) }
 ].map(item => ({
   competition: item.competition,
   catalogue_matches: item.matches.map(({ leagueName, leagueShortcut, leagueSeason }) => ({ leagueName, leagueShortcut, leagueSeason })),
