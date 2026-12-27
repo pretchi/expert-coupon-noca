@@ -154,7 +154,7 @@ try {
   for (const match of detailCandidates) {
     const id = String(match.sportscore_match_id);
     try {
-      const lookup = /^\\d+$/.test(id) ? "id" : "slug";
+      const lookup = /^\d+$/.test(id) ? "id" : "slug";
       const payload = await fetchJson(API + "/api/widget/match/?sport=football&" + lookup + "=" + encodeURIComponent(id) + "&src=expert-coupon-noca");
       const detail = payload?.match || payload?.data?.match || payload?.data || payload;
       if (!detail || typeof detail !== "object" || Array.isArray(detail)) continue;
