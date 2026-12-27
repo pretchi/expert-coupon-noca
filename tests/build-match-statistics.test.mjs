@@ -47,3 +47,21 @@ test("combines verified SportAPI team statistics with ESPN without inventing mis
  assert.deepEqual(result.home.sources,["SportAPI.ai"]);
  assert.equal(result.away.metrics.yellowCards,undefined);
 });
+
+
+test("keeps every verified historical event instead of truncating statistics to five matches",()=>{
+ const now=Date.parse("2026-12-26T12:00:00Z");
+ const matches={matches:[{id:"all",sport:"football",home:"Team A",away:"Team B",date:"2026-12-27T18:00:00Z"}]};
+ const events={};
+ for(let i=1;i<=9;i++){
+  const day=String(20-i).padStart(2,"0");
+  events["e"+i]={event_id:"e"+i,sport:"football",status:"available",
+   date:`2026-12-${day}T10:00:00Z`,retrieved_at:"2026-12-26T10:00:00Z",
+   source:"verified",source_url:`https://example.com/e${i}`,
+   teams:[{name:"Team A",statistics:[{name:"totalShots",value:i}]}]};
+ }
+ const result=buildMatchStatistics(matches,{events},now).fixtures.all.home;
+ assert.equal(result.sample_size,9);
+ assert.equal(result.metrics.totalShots.sample_size,9);
+ assert.equal(result.metrics.totalShots.average,5);
+});
