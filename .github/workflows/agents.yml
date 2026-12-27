@@ -75,9 +75,6 @@ jobs:
           node --check scripts/simulate-matches.mjs
           node --check scripts/event-prediction-markets.mjs
           node --check scripts/prediction-markets.mjs
-          node --check scripts/basketball-prediction-markets.mjs
-          node --check scripts/simulate-basketball.mjs
-          node --check scripts/basketball-validation.mjs
           node --check scripts/analyze-priority-matches.mjs
           node --check scripts/analysis-validation.mjs
           node --check scripts/run-agent-step.mjs
@@ -149,8 +146,6 @@ jobs:
         run: node scripts/run-agent-step.mjs "match-statistics" "Aggregate verified ESPN, SportAPI and SportScore team statistics for upcoming fixtures" "scripts/build-match-statistics.mjs"
       - name: Analyze all upcoming football matches using the refreshed verified history
         run: node scripts/run-agent-step.mjs "recent-form-analysis" "Analyze upcoming football fixtures with the refreshed verified team history" "scripts/analyze-priority-matches.mjs"
-      - name: Run independent basketball simulations from verified internal history
-        run: node scripts/run-agent-step.mjs "basketball-simulation" "Run independent basketball simulations from verified internal history" "scripts/simulate-basketball.mjs"
       - name: Validate internal archive memory and simulator retrieval data
         run: node scripts/run-agent-step.mjs "archive-memory-validation" "Validate internal archive memory and simulator retrieval data" "scripts/validate-archive-memory.mjs"
       - name: Run independent sports-only match simulations using refreshed archive memory
