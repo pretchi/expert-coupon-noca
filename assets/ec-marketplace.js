@@ -29,7 +29,8 @@ const init=()=>{
  favoriteTeams=load('ec-favorite-teams').map(v=>String(v));
  const save=()=>{try{localStorage.setItem('ec-favorite-competitions',JSON.stringify(favoriteCompetitions));localStorage.setItem('ec-favorite-teams',JSON.stringify(favoriteTeams))}catch{}};
  const visibleSport=x=>activeSport==='all'||x.sport===activeSport;
- const chooseSearch=value=>{
+ const chooseSearch=(value,sport)=>{
+  if(sport&&activeSport!==sport){const tab=[...sports.querySelectorAll('[data-sport]')].find(x=>x.dataset.sport===sport);if(tab)tab.click()}
   if(!input)return;input.value=value;input.dispatchEvent(new Event('input',{bubbles:true}));
   document.getElementById('matches-heading')?.scrollIntoView({behavior:'smooth',block:'start'});
  };
@@ -52,13 +53,13 @@ const init=()=>{
  compList.addEventListener('click',e=>{
   const fav=e.target.closest('[data-competition-favorite]');
   if(fav){const k=fav.dataset.competitionFavorite;favoriteCompetitions=favoriteCompetitions.includes(k)?favoriteCompetitions.filter(x=>x!==k):[...favoriteCompetitions,k];save();renderCompetitions();return}
-  const b=e.target.closest('[data-competition]');if(b)chooseSearch(b.dataset.competition);
+  const b=e.target.closest('[data-competition]');if(b)chooseSearch(b.dataset.competition,b.dataset.sport);
  });
  compFavList.addEventListener('click',e=>{const b=e.target.closest('[data-competition]');if(b)chooseSearch(b.dataset.competition)});
  teamList.addEventListener('click',e=>{
   const fav=e.target.closest('[data-team-favorite]');
   if(fav){const k=fav.dataset.teamFavorite;favoriteTeams=favoriteTeams.includes(k)?favoriteTeams.filter(x=>x!==k):[...favoriteTeams,k];save();renderTeamList();return}
-  const b=e.target.closest('[data-team]');if(b)chooseSearch(b.dataset.team);
+  const b=e.target.closest('[data-team]');if(b)chooseSearch(b.dataset.team,b.dataset.sport);
  });
  fetch('./data/calendar.json',{cache:'no-store'}).then(r=>{if(!r.ok)throw Error('calendar');return r.json()}).then(data=>{
   const cm=new Map(),tm=new Map();
