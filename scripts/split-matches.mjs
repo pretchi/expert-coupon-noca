@@ -27,6 +27,12 @@ for (const match of matches) {
   bytes += size;
 }
 if (chunk.length || !chunks.length) chunks.push(chunk);
+const writeIfChanged = async (target, content) => {
+  try { if (await fs.readFile(target, "utf8") === content) return false; }
+  catch (error) { if (error.code !== "ENOENT") throw error; }
+  await fs.writeFile(target, content);
+  return true;
+};
 const names = [];
 for (let i = 0; i < chunks.length; i++) {
   const name = "matches-" + String(i).padStart(4, "0") + ".json";
