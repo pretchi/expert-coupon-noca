@@ -89,3 +89,38 @@
  .ec-market-sports-panel #sports .tab:first-child{grid-column:1/-1}
 }
 @media(max-width:360px){.ec-market-sports-panel{padding:12px}.ec-market-sports-heading p{font-size:10px}}
+
+
+/* Organisation restaurée : sports > compétitions > favoris, puis rencontres */
+.ec-market-sidebar{display:flex;flex-direction:column;gap:0}
+.ec-market-sidebar>.ec-market-sports-panel{order:0;margin:0 0 15px;padding:13px;border-radius:14px;background:linear-gradient(145deg,#1b1710,#100e0a);box-shadow:none}
+.ec-market-sidebar>.ec-market-sports-panel .ec-market-sports-heading{margin-bottom:10px}
+.ec-market-sidebar>.ec-market-sports-panel .ec-market-sports-heading h2{font-size:17px}
+.ec-market-sidebar>.ec-market-sports-panel .ec-market-sports-heading p{font-size:10px}
+.ec-market-sidebar>.ec-market-sports-panel .ec-market-sports-mark{display:none}
+.ec-market-sidebar>.ec-market-sports-panel #sports{display:grid!important;grid-template-columns:1fr 1fr!important;gap:6px}
+.ec-market-sidebar>.ec-market-sports-panel #sports .tab{min-height:39px;padding:8px 5px;font-size:10px}
+.ec-market-sidebar>.ec-market-sports-panel #sports .tab:first-child{grid-column:1/-1}
+.ec-market-sidebar>.ec-market-side-sub{margin:0;padding:12px 3px 7px;border-top:1px solid rgba(217,185,111,.18);color:#d2b879;font-size:10px;letter-spacing:.12em}
+.ec-market-sidebar>.ec-market-competition-list,.ec-market-sidebar>.ec-market-favorites,.ec-market-sidebar>.ec-market-team-favorites,.ec-market-sidebar>.ec-market-team-list{margin-bottom:7px}
+.ec-market-sidebar>.ec-market-competition-list{display:grid;gap:5px}
+.ec-market-sidebar>.ec-market-team-list{max-height:250px}
+.ec-market-sidebar>.ec-side-links{margin-top:12px}
+.ec-market-main>.ec-market-side-sub{padding:0 0 9px;border-bottom:1px solid rgba(217,185,111,.22);font-size:10px}
+@media(max-width:820px){
+ .ec-marketplace{display:flex;flex-direction:column;gap:14px}
+ .ec-market-sidebar{width:100%;padding:12px;border-radius:15px}
+ .ec-market-sidebar>.ec-market-sports-panel{padding:12px;margin-bottom:8px}
+ .ec-market-sidebar>.ec-market-sports-panel .ec-market-sports-heading{margin-bottom:9px}
+ .ec-market-sidebar>.ec-market-sports-panel .ec-market-sports-heading h2{font-size:17px}
+ .ec-market-sidebar>.ec-market-sports-panel #sports{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;overflow:visible;padding:0}
+ .ec-market-sidebar>.ec-market-sports-panel #sports .tab{width:100%;min-width:0;min-height:42px}
+ .ec-market-sidebar>.ec-market-competition-list{display:grid;grid-template-columns:1fr;max-height:260px;overflow-y:auto;overflow-x:hidden;padding:0 2px 5px}
+ .ec-market-sidebar>.ec-market-competition-list .ec-market-competition{width:100%;min-width:0;max-width:none}
+ .ec-market-sidebar>.ec-market-favorites,.ec-market-sidebar>.ec-market-team-favorites{display:grid;grid-template-columns:1fr;overflow:visible}
+ .ec-market-sidebar>.ec-market-favorites .ec-market-favorite{width:100%;min-width:0}
+ .ec-market-sidebar>.ec-market-team-list{display:grid;grid-template-columns:1fr;max-height:230px;overflow-y:auto;overflow-x:hidden}
+ .ec-market-sidebar>.ec-market-team-list .ec-market-team-row{width:100%;min-width:0}
+ .ec-market-sidebar>.ec-market-team-favorites .ec-market-team-row{width:100%;min-width:0}
+ .ec-market-main{width:100%}
+}
