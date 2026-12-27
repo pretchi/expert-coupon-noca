@@ -336,7 +336,9 @@ function detail(m){
  setDialogBadge($('dialogAwayBadge'),'away',m.away);
  $('dialogKickoff').textContent=fmt(m.date);
  const basketball=m.sport==='basketball'?m.basketball_analysis:null;
- const hasStats=m.sport==='basketball'?!!(basketball?.home?.sample_size&&basketball?.away?.sample_size):!!((m.statistics&&typeof m.statistics==='object'&&Object.keys(m.statistics).length)||m.home_record||m.away_record);
+ const verified=m.verified_statistics||{},verifiedHome=verified.home||{},verifiedAway=verified.away||{};
+ const verifiedMetric=(side,key)=>{const metric=verified[side]?.metrics?.[key];return Number(metric?.sample_size)>0&&Number.isFinite(Number(metric?.average));};
+ const hasStats=m.sport==='basketball'?!!(basketball?.home?.sample_size&&basketball?.away?.sample_size):!!((m.statistics&&typeof m.statistics==='object'&&Object.keys(m.statistics).length)||m.home_record||m.away_record||Number(verifiedHome.sample_size)>0||Number(verifiedAway.sample_size)>0);
  const hasForm=m.sport==='basketball'?!!(basketball?.home?.last5?.sample_size||basketball?.away?.last5?.sample_size):!!(m.home_form||m.away_form||m.recent_form);
  const hasH2H=!!(m.head_to_head||m.h2h||m.sportscore_context?.head_to_head);
  const checks=[
@@ -347,7 +349,7 @@ function detail(m){
   ['Statistiques récentes',hasStats],
   ['Forme récente',hasForm],
   ['Confrontations directes',hasH2H],
-  ...(m.sport==='football'?[['Tirs cadrés récents',!!(m.statistics?.home?.shots_on_target_per_match!==undefined&&m.statistics?.away?.shots_on_target_per_match!==undefined)],['Corners récents',!!(m.statistics?.home?.corners_per_match!==undefined&&m.statistics?.away?.corners_per_match!==undefined)]]:[])
+  ...(m.sport==='football'?[['Tirs cadrés récents',!!((m.statistics?.home?.shots_on_target_per_match!==undefined&&m.statistics?.away?.shots_on_target_per_match!==undefined)||(verifiedMetric('home','shotsOnTarget')&&verifiedMetric('away','shotsOnTarget')))],['Corners récents',!!((m.statistics?.home?.corners_per_match!==undefined&&m.statistics?.away?.corners_per_match!==undefined)||(verifiedMetric('home','wonCorners')&&verifiedMetric('away','wonCorners')))]]:[])
  ];
  const missing=checks.filter(x=>!x[1]).map(x=>x[0]);
  $('dialogState').textContent=hasStats||hasForm||hasH2H?'Données à recouper':'Diagnostic limité';
@@ -383,8 +385,8 @@ function detail(m){
  const preferred=markets[0];
  const evidenceReady=hasStats||hasForm;
  if(m.sport==='football'){
-  markets.find(x=>x[0].startsWith('Tirs cadrés'))[1]=(m.statistics?.home?.shots_on_target_per_match!==undefined&&m.statistics?.away?.shots_on_target_per_match!==undefined)?'Statistiques disponibles — à recouper':'En attente de statistiques vérifiées';
-  markets.find(x=>x[0].startsWith('Corners'))[1]=(m.statistics?.home?.corners_per_match!==undefined&&m.statistics?.away?.corners_per_match!==undefined)?'Statistiques disponibles — à recouper':'En attente de statistiques vérifiées';
+  markets.find(x=>x[0].startsWith('Tirs cadrés'))[1]=((m.statistics?.home?.shots_on_target_per_match!==undefined&&m.statistics?.away?.shots_on_target_per_match!==undefined)||(verifiedMetric('home','shotsOnTarget')&&verifiedMetric('away','shotsOnTarget')))?'Statistiques disponibles — à recouper':'En attente de statistiques vérifiées';
+  markets.find(x=>x[0].startsWith('Corners'))[1]=((m.statistics?.home?.corners_per_match!==undefined&&m.statistics?.away?.corners_per_match!==undefined)||(verifiedMetric('home','wonCorners')&&verifiedMetric('away','wonCorners')))?'Statistiques disponibles — à recouper':'En attente de statistiques vérifiées';
  }
  $('dialogMarketChoice').innerHTML='<div class="market featured"><span class="market-kicker">MARCHÉ À PRIVILÉGIER POUR L’ANALYSE</span><strong>'+esc(preferred[0])+'</strong><small>'+esc(preferred[1])+'</small><p class="hint" style="margin:7px 0 0">'+esc(preferred[2])+'</p><p style="margin:9px 0 0;color:var(--amber);font-size:12px"><strong>'+(evidenceReady?'À confirmer avec les statistiques disponibles.':'Aucune statistique de forme dans cette fiche : ne pas transformer ce marché en pari conseillé.')+'</strong></p></div>';
  const independent=simulationByMatch.get(String(m.id));
