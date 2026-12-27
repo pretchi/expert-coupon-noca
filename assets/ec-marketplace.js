@@ -6,7 +6,9 @@ const init=()=>{
  if(!sports||!search||!matches||sports.closest('.ec-marketplace'))return;
  const shell=document.createElement('section');shell.className='ec-marketplace';shell.setAttribute('aria-label','Explorer les sports et les rencontres');
  const sidebar=document.createElement('aside');sidebar.className='ec-market-sidebar';sidebar.setAttribute('aria-label','Sports, compétitions et favoris');
- sidebar.innerHTML='<h2 class="ec-market-side-title"><span>EXPLORER LES SPORTS</span><span aria-hidden="true">⌄</span></h2><div class="ec-market-side-sub">Disciplines</div>';
+ sidebar.innerHTML='<h2 class="ec-market-side-title"><span>FILTRES & FAVORIS</span><span aria-hidden="true">⌄</span></h2>';
+ const sportsPanel=document.createElement('section');sportsPanel.className='ec-market-sports-panel';sportsPanel.setAttribute('aria-label','Explorer les sports');
+ sportsPanel.innerHTML='<div class="ec-market-sports-heading"><div><span class="ec-market-eyebrow">CHOISIR UNE DISCIPLINE</span><h2>Explorer les sports</h2><p>Filtre les rencontres par sport pour afficher les événements correspondants.</p></div><span class="ec-market-sports-mark" aria-hidden="true">◎</span></div>';
  const compTitle=document.createElement('div');compTitle.className='ec-market-side-sub';compTitle.textContent='Compétitions disponibles';
  const compList=document.createElement('div');compList.className='ec-market-competition-list';compList.innerHTML='<div class="ec-market-competition-empty">Chargement des compétitions vérifiées…</div>';
  const compFavTitle=document.createElement('div');compFavTitle.className='ec-market-side-sub';compFavTitle.textContent='Compétitions favorites';
@@ -18,9 +20,10 @@ const init=()=>{
  const teamList=document.createElement('div');teamList.className='ec-market-team-list';teamList.innerHTML='<div class="ec-market-competition-empty">Chargement des équipes…</div>';
  const links=document.createElement('div');links.className='ec-side-links';links.innerHTML='<a href="./calendar.html">▦ Calendrier complet</a><a href="./live.html">● Rencontres en direct</a><a href="./analysis.html">▥ Analyses disponibles</a>';
  const main=document.createElement('div');main.className='ec-market-main';
- sports.parentElement.insertBefore(shell,sports);shell.append(sidebar,main);sidebar.append(sports,compTitle,compList,compFavTitle,compFavList,teamTitle,teamFavList,addTeamTitle,teamSearch,teamList,links);
+ sports.parentElement.insertBefore(shell,sports);shell.append(sidebar,main);sidebar.append(compTitle,compList,compFavTitle,compFavList,teamTitle,teamFavList,addTeamTitle,teamSearch,teamList,links);
+ main.appendChild(sportsPanel);sportsPanel.appendChild(sports);
  [search,filters,dashboard,stats,heading,days,matchesHeading,matches,bank].forEach(el=>{if(el)main.appendChild(el)});
- const title=document.createElement('div');title.className='ec-market-side-sub';title.textContent='Espace des rencontres';main.insertBefore(title,search);
+ const title=document.createElement('div');title.className='ec-market-side-sub';title.textContent='RECHERCHE & RENCONTRES';main.insertBefore(title,search);
  const input=document.getElementById('matchSearchInput');
  const esc=v=>String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
  const key=(sport,name)=>String(sport||'').toLowerCase()+'::'+String(name||'').trim().toLocaleLowerCase('fr');
