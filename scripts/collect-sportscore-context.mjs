@@ -3,11 +3,11 @@ import fs from "node:fs/promises";
 const API = "https://sportscore.com";
 const CACHE_PATH = "data/sportscore-context-cache.json";
 const FIXTURE_PATH = "data/sportscore-football-cache.json";
-const MAX_TEAM_SCHEDULES = 16;
-const MAX_TEAM_SEARCHES = 24;
-const MAX_COMPETITION_SEARCHES = 6;
+const MAX_TEAM_SCHEDULES = 24;
+const MAX_TEAM_SEARCHES = 36;
+const MAX_COMPETITION_SEARCHES = 8;
 const MAX_H2H = 12;
-const MAX_COMPETITIONS = 6;
+const MAX_COMPETITIONS = 8;
 const TTL_MS = 24 * 60 * 60 * 1000;
 const now = new Date();
 const read = async (path, fallback) => {
