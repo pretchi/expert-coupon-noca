@@ -174,7 +174,12 @@ try {
   status.detail_requests_made = detailRequests;
   const cache={generated_at:now.toISOString(),provider:"SportScore",endpoint:"/api/v1/fixtures/ by UTC date",requests_made:requests + detailRequests,raw_records_received:received,count:matches.length,matches};
   await writeJson(CACHE,cache);
-  status={...status,provider:"SportScore Football",state:matches.length?"completed":"no_matches_normalized",blocked_until_manual_review:false,requests_made:requests,rows_received:received,fixtures_saved:matches.length,fixtures_in_window:matches.filter(m=>Date.parse(m.date)>=now.getTime()&&Date.parse(m.date)<=end.getTime()).length,checked_at:now.toISOString(),error:null};
+  status={...status,provider:"SportScore Football",
+    state:status.blocked_until_manual_review?"blocked_until_manual_review":matches.length?"completed":"no_matches_normalized",
+    blocked_until_manual_review:Boolean(status.blocked_until_manual_review),
+    requests_made:requests,rows_received:received,fixtures_saved:matches.length,
+    fixtures_in_window:matches.filter(m=>Date.parse(m.date)>=now.getTime()&&Date.parse(m.date)<=end.getTime()).length,
+    checked_at:now.toISOString(),error:status.blocked_until_manual_review?(status.detail_errors||[]).at(-1)?.error||"SportScore detail endpoint refused access":null};
   await writeJson(STATUS,status);
   console.log("SportScore football: "+received+" raw fixtures across "+requests+" daily calls; "+matches.length+" cached; "+status.fixtures_in_window+" upcoming within seven days.");
 } catch(error) {
