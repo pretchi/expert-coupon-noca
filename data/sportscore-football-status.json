@@ -1,13 +1,13 @@
 {
   "provider": "SportScore Football",
-  "state": "completed",
-  "requests_made": 0,
+  "state": "no_matches_normalized",
+  "requests_made": 8,
   "blocked_until_manual_review": false,
   "http_status": 200,
-  "rows_received": 50,
+  "rows_received": 1124,
   "live_matches_saved": 0,
   "german_matches_saved": 0,
-  "checked_at": "2026-12-27T03:00:11.957Z",
+  "checked_at": "2026-12-27T21:18:03.505Z",
   "error": null,
   "standings_errors": [],
   "standings_cycle": 124884,
@@ -20,5 +20,43 @@
   "team_rows_received": 0,
   "team_batch_cycle": 124884,
   "standings_schema": "probe-v3",
-  "team_probe_cycle": 124884
-}
+  "team_probe_cycle": 124884,
+  "response_sample": {
+    "top_level_keys": [
+      "sport",
+      "date",
+      "count",
+      "matches"
+    ],
+    "row_keys": [
+      "home",
+      "away",
+      "home_logo",
+      "away_logo",
+      "home_score",
+      "away_score",
+      "home_shootout_score",
+      "away_shootout_score",
+      "status",
+      "status_text",
+      "coverage_mlive",
+      "live_minute",
+      "time",
+      "competition",
+      "competition_logo",
+      "url",
+      "home_slug",
+      "away_slug",
+      "competition_slug",
+      "competition_popular",
+      "country",
+      "country_slug",
+      "country_logo"
+    ],
+    "nested_match_keys": []
+  },
+  "details_cached": 0,
+  "detail_requests_made": 0,
+  "fixtures_saved": 0,
+  "fixtures_in_window": 0
+}\n
