@@ -163,7 +163,7 @@ for (const fixture of candidates) {
         agent:"independent-event-statistics-simulator-v1",
         model:"verified_event_statistics_poisson_v1",
         markets:{event_statistics:eventMarketResult.markets},
-        event_market_coverage:{confidence:eventMarketResult.confidence,missing_metrics:eventMarketResult.missing_metrics,source_urls:eventMarketResult.source_urls},
+        event_market_coverage:{confidence:eventMarketResult.confidence,missing_metrics:eventMarketResult.missing_metrics,source_urls:eventMarketResult.source_urls,team_profiles:eventMarketResult.team_profiles,location_data:eventMarketResult.location_data},
         evidence:{home_recent_matches:homeRows.length,away_recent_matches:awayRows.length,
           home_event_sample:eventStatistics?.home?.sample_size||0,away_event_sample:eventStatistics?.away?.sample_size||0,
           event_statistics_generated_at:eventStatistics?.generated_at||null},
@@ -272,6 +272,8 @@ for (const fixture of candidates) {
       ],
       event_statistics: eventMarketResult.markets
     },
+    statistical_profile: eventMarketResult.team_profiles,
+    location_data: eventMarketResult.location_data,
     evidence: { home_recent_matches: homeRows.length, away_recent_matches: awayRows.length,
       minimum_sample: sample, source_urls: sourceUrls, source_count: sourceUrls.length, source_domain_count: sourceDomains.length,
       home_confirmed_archive_sample: homeArchived, away_confirmed_archive_sample: awayArchived,
