@@ -25,7 +25,7 @@ const textOf = v => String(v ?? "").toLowerCase();
 const isLive = m => {
   if (m.is_live === true || m.live === true || m.in_play === true) return true;
   const s = textOf(first(m.status,m.match_status,m.state,m.status_text,m.status_detail));
-  return /(live|in.play|1st.half|2nd.half|half.time|halftime|extra.time|penalt|period [1-9]|quarter [1-4])/.test(s);
+  return /^(ht|1h|2h|q[1-4])$/.test(s.trim()) || /(live|in.play|1st.half|2nd.half|half.time|halftime|extra.time|penalt|period [1-9]|quarter [1-4])/.test(s);
 };
 const isGerman = m => {
   const c = [m.country,m.country_name,m.competition_country,m.league_country,m.tournament_country,m.competition?.country,m.league?.country,m.tournament?.country]
@@ -44,12 +44,13 @@ const compact = m => {
   const country = label(first(m.country,m.country_name,m.competition_country,m.league_country,m.competition?.country,m.league?.country));
   const status = label(first(m.status,m.match_status,m.state,m.status_text,m.status_detail)) || (isLive(m) ? "live" : "unknown");
   const score = first(m.score,m.scores);
+  const scoreText = typeof score === "string" ? score.match(/(\\d+)\\s*[-:]\\s*(\\d+)/) : null;
   return {
     id: "sportscore-football:" + String(id), sport:"football", home, away, competition,
     country: country || (isGerman(m) ? "Germany" : null), date, status,
     live: isLive(m),
-    home_score: first(m.home_score,m.score_home,m.homeScore,score?.home,score?.home_score) ?? null,
-    away_score: first(m.away_score,m.score_away,m.awayScore,score?.away,score?.away_score) ?? null,
+    home_score: first(m.home_score,m.score_home,m.homeScore,score?.home,score?.home_score,scoreText?.[1]) ?? null,
+    away_score: first(m.away_score,m.score_away,m.awayScore,score?.away,score?.away_score,scoreText?.[2]) ?? null,
     venue: label(first(m.venue,m.stadium)) || null,
     sportscore_match_id: String(id),
     source:"SportScore", source_url:"https://sportscore.com/",
@@ -62,6 +63,10 @@ let old = {generated_at:null,live_matches:[],german_matches:[]};
 try { old = JSON.parse(await fs.readFile(CACHE,"utf8")); } catch {}
 let status = {provider:"SportScore Football",state:"not_checked",requests_made:0};
 try { status = {...status,...JSON.parse(await fs.readFile(STATUS,"utf8"))}; } catch {}
+if (status.blocked_until_manual_review) {
+  console.log("SportScore football paused after a previous 403/429; manual review required before another request.");
+  process.exit(0);
+}
 try {
   const response = await fetch(API,{headers:{accept:"application/json","user-agent":"ExpertCoupon/1.0 (SportScore widget; attribution: SportScore)"},signal:timeout});
   if (response.status === 403 || response.status === 429) {
