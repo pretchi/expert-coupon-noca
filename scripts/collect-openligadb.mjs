@@ -173,15 +173,41 @@ const allTargets = [...selected.values()].sort((a, b) =>
 );
 // OpenLigaDB is a supplemental source: leave its budget unused rather than fill it with unknown / amateur competitions.
 const targets = allTargets.filter(league => competitionPriority(league) < 30).slice(0, MAX_LEAGUE_REQUESTS);
+let coverageMatches = { matches: [] };
+try { coverageMatches = JSON.parse(await fs.readFile("data/matches.json", "utf8")); } catch {}
+const normalizeCompetition = value => String(value || "").normalize("NFKD")
+  .replace(/[\\u0300-\\u036f]/g, "").toLowerCase()
+  .replace(/\\b20\\d{2}(?:\\s*\\/\\s*20\\d{2})?\\b/g, "")
+  .replace(/[^a-z0-9]+/g, " ").trim();
+const upcomingCompetitions = new Map();
+for (const match of (Array.isArray(coverageMatches.matches) ? coverageMatches.matches : [])) {
+  const kickoff = Date.parse(match.date || "");
+  const competition = String(match.competition || "").trim();
+  if (!competition || !supportedSports.has(Number(match.sport === "basketball" ? 13 : match.sport === "football" ? 1 : 0)) ||
+      !Number.isFinite(kickoff) || kickoff < now.getTime() || kickoff > now.getTime() + 14 * 86400000) continue;
+  const key = match.sport + "|" + normalizeCompetition(competition);
+  const entry = upcomingCompetitions.get(key) || { sport: match.sport, competition, fixture_ids: [] };
+  entry.fixture_ids.push(String(match.id || ""));
+  upcomingCompetitions.set(key, entry);
+}
+const competitionCoverage = [...upcomingCompetitions.values()].map(item => {
+  const key = normalizeCompetition(item.competition);
+  const catalogued = catalogue.find(league => league.sport === item.sport && normalizeCompetition(league.leagueName) === key);
+  const selected = catalogued && targets.some(league => league.leagueShortcut === catalogued.leagueShortcut &&
+    league.leagueSeason === catalogued.leagueSeason && league.sport === catalogued.sport);
+  return {
+    sport: item.sport, competition: item.competition, fixture_ids: item.fixture_ids,
+    catalogued: !!catalogued, catalogue_name: catalogued?.leagueName || null,
+    selected_for_this_cycle: !!selected
+  };
+});
 runStatus.catalogue_coverage = {
   checked: true,
   supported_competitions_in_catalogue: targets.map(league => ({
-    name: league.leagueName,
-    shortcut: league.leagueShortcut,
-    season: league.leagueSeason,
-    sport: league.sport
+    name: league.leagueName, shortcut: league.leagueShortcut, season: league.leagueSeason, sport: league.sport
   })),
-  note: "Only listed catalogue competitions are confirmed as covered; absence means unsupported or not selected."
+  upcoming_fixture_competitions: competitionCoverage,
+  note: "A competition is confirmed covered only when its normalized name is present in the live OpenLigaDB catalogue; selected_for_this_cycle indicates whether its season is included in this run."
 };
 
 const collected = [];
@@ -281,6 +307,7 @@ const snapshot = {
   catalogue_count: catalogue.length,
   supported_catalogue_count: catalogue.filter(item => supportedSports.has(Number(item.sport?.sportId))).length,
   selected_competitions: targets,
+  competition_coverage: competitionCoverage,
   requests_made: requestsMade,
   competition_limit_per_run: MAX_LEAGUE_REQUESTS,
   total_request_limit_per_run: targets.length + 1,
@@ -303,6 +330,7 @@ runStatus = {
   failures: failures.length,
   supported_catalogue_count: snapshot.supported_catalogue_count,
   selected_competitions: targets.map(league => ({ name: league.leagueName, shortcut: league.leagueShortcut, season: league.leagueSeason, sport: league.sport })),
+  competition_coverage: competitionCoverage,
   completed_at: new Date().toISOString()
 };
 await fs.writeFile(statusPath, JSON.stringify(runStatus, null, 2) + "\n");
