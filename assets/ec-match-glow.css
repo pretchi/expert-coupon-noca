@@ -122,3 +122,54 @@ dialog#modal a{color:#8afff3!important}
  dialog#modal .match-hero{margin:8px!important;padding:18px 12px!important}
  dialog#modal .team-badge{width:58px!important;height:58px!important}
 }
+
+
+/* V3 — noir profond + bleu électrique uniquement (aucun accent vert/turquoise) */
+:root{--ec-glow:#55aaff;--ec-copy:#edf5ff;--ec-muted:#9fb6d2}
+.match,.match.priority{color:#edf5ff!important;border-color:#268cff!important;background:radial-gradient(ellipse at 8% 0%,#168bff55 0,transparent 52%),radial-gradient(ellipse at 100% 100%,#123bff40 0,transparent 56%),linear-gradient(145deg,#102039,#07111f 58%,#040914)!important;box-shadow:0 0 0 1px #268cff45,0 10px 28px #000b,0 0 30px #087dff55,inset 0 1px 0 #d6eaff28!important}
+.matches .match.compact-match,.daymatches .match.compact-match,.matches .match.compact-match.priority,.daymatches .match.compact-match.priority{border:1px solid #268cff!important;background:radial-gradient(ellipse at 8% 0%,#168bff66 0,transparent 52%),radial-gradient(ellipse at 100% 100%,#123bff48 0,transparent 56%),linear-gradient(145deg,#102039,#07111f 58%,#040914)!important;box-shadow:0 0 0 1px #268cff50,0 10px 28px #000b,0 0 32px #087dff65,inset 0 1px 0 #d6eaff28!important}
+.matches .match.compact-match:before,.daymatches .match.compact-match:before{background:linear-gradient(90deg,transparent,#75bdff 28%,#167bff 72%,transparent)!important;box-shadow:0 0 18px #268cffb5!important}
+.matches .match.compact-match:hover,.daymatches .match.compact-match:hover,.match:hover{border-color:#8bc8ff!important;box-shadow:0 0 0 1px #55aaff77,0 14px 34px #000c,0 0 38px #087dff75!important}
+.matchtop,.matchmeta,.matchbottom,.vs,.compact-date{color:#a9bfd9!important}
+.competition{color:#e5f1ff!important}
+.matchmeta span,.compact-match .compact-status{border:1px solid #268cff75!important;background:#091a30!important;color:#b9dcff!important}
+.matchtime,.daychip.active,.compact-match .details,.details{color:#04101f!important;border:1px solid #91caff!important;background:linear-gradient(120deg,#b8ddff,#388fff)!important;box-shadow:0 0 18px #168bff70!important}
+.prioritytag{color:#a8d3ff!important;border:1px solid #388fff80!important;background:#168bff22!important}
+.matchbottom,.compact-match .compact-footer{border-top:1px solid #268cff65!important}
+.details:hover,.compact-match .details:hover{box-shadow:0 0 25px #168bffb0!important}
+.dayheading{color:#edf5ff!important;border:1px solid #268cff65!important;background:linear-gradient(100deg,#102039,#080f1d)!important}
+.dayheading:hover{border-color:#65b5ff!important;background:linear-gradient(100deg,#142b4a,#0a1426)!important}
+.dayheading .day-chevron{color:#75bdff!important}
+.daychip{color:#d9eaff!important;border-color:#268cff55!important;background:#091629!important}
+.empty{color:#edf5ff!important;border-color:#268cff70!important;background:linear-gradient(145deg,#102039,#070d19)!important}
+.empty p{color:#9fb6d2!important}
+#modal,dialog#modal,dialog#modal[open]{color:#edf5ff!important;border:1px solid #388fff!important;background:radial-gradient(ellipse at 90% 0%,#087dff55,transparent 42%),linear-gradient(160deg,#0b1930,#030812 76%)!important;box-shadow:0 28px 100px #000e,0 0 0 1px #268cff55,0 0 48px #087dff55!important}
+#modal::backdrop{background:#000000df!important;backdrop-filter:blur(5px)}
+dialog#modal .dossier-shell{color:#edf5ff!important;background:transparent!important}
+dialog#modal .dossier-toolbar,dialog#modal .dossier-nav{background:#08162af2!important;border-color:#268cff70!important}
+dialog#modal .dossier-brand strong,#modal h2,#modal h3,#modal h4,dialog#modal .team-identity strong,dialog#modal .prediction-feature>h4,dialog#modal .predictionbox h4,dialog#modal .detailgrid strong{color:#f2f8ff!important}
+dialog#modal .dossier-brand small,dialog#modal .team-identity small,dialog#modal #modalSub{color:#a9bfd9!important}
+dialog#modal .dossier-mark,dialog#modal .versus-center span{background:linear-gradient(135deg,#b8ddff,#388fff)!important;color:#04101f!important;box-shadow:0 0 22px #168bff85!important}
+dialog#modal #analysisState,dialog#modal .statepill{border:1px solid #388fff90!important;background:#0b2850!important;color:#b8ddff!important}
+dialog#modal .dossier-toolbar .close,#modal .close{border:1px solid #388fff90!important;background:#0b1d35!important;color:#b8ddff!important}
+dialog#modal .match-hero{border:1px solid #388fff90!important;border-radius:16px!important;background:radial-gradient(ellipse at 50% 0%,#087dff70,transparent 58%),radial-gradient(ellipse at 100% 100%,#123bff50,transparent 52%),linear-gradient(130deg,#102747,#071426 75%)!important;box-shadow:inset 0 1px 0 #d6eaff2b,0 0 32px #087dff55!important}
+dialog#modal .match-hero:after{border-color:#75bdff80!important;box-shadow:0 0 0 28px #268cff2c,0 0 0 58px #168bff20!important}
+dialog#modal .match-hero-top span{border-color:#388fff90!important;background:#081a30dd!important;color:#d9eaff!important}
+dialog#modal .team-badge{border-color:#55aaff!important;background:linear-gradient(145deg,#1c4775,#0b1d35)!important;color:#c4e2ff!important;box-shadow:0 0 22px #087dff70!important}
+dialog#modal .match-info{background:#09172a!important;border-block:1px solid #268cff70!important}
+dialog#modal .match-info summary{color:#edf5ff!important}
+dialog#modal .match-info summary:after{color:#75bdff!important}
+dialog#modal .detailgrid div,dialog#modal .prediction-feature,dialog#modal .predictionbox,dialog#modal .dossier-body>.predictionbox,dialog#modal .prediction-form-row,dialog#modal .market,dialog#modal .analysisnote,#modal .detailgrid div,#modal .analysisnote,#modal .market{color:#e5f1ff!important;border:1px solid #388fff75!important;border-radius:14px!important;background:radial-gradient(ellipse at 0% 0%,#087dff25,transparent 60%),linear-gradient(145deg,#10213b,#081426 78%)!important;box-shadow:0 7px 24px #0007,0 0 22px #087dff30!important}
+dialog#modal .predictionbox h4{border-bottom-color:#388fff70!important}
+dialog#modal .predictionbox h4:before{background:linear-gradient(#b8ddff,#167bff)!important;box-shadow:0 0 12px #168bffb0!important}
+dialog#modal .dossier-nav a,dialog#modal .predictionlinks a{color:#c4e2ff!important;border-color:#388fff80!important;background:#0b1d35!important}
+dialog#modal .dossier-nav a:active,dialog#modal .predictionlinks a:hover{color:#04101f!important;background:#91caff!important}
+dialog#modal .hint,dialog#modal .prediction-note,dialog#modal .prediction-wait,dialog#modal .prediction-form-row small,dialog#modal .market small{color:#a9bfd9!important}
+dialog#modal .prediction-panel{color:#e5f1ff!important}
+dialog#modal .prediction-confidence{background:#0b2850!important;color:#b8ddff!important}
+dialog#modal .prediction-lead{border:1px solid #388fff90!important;background:linear-gradient(120deg,#12345c,#0b1d35)!important}
+dialog#modal .prediction-lead span,dialog#modal .prediction-lead small{color:#a9c9eb!important}
+dialog#modal .prediction-lead strong{color:#d5eaff!important}
+dialog#modal a{color:#91caff!important}
+#modal button.primary,#modal .primary{color:#04101f!important;background:linear-gradient(120deg,#b8ddff,#388fff)!important}
+@media(max-width:650px){dialog#modal .match-hero{margin:8px!important;padding:18px 12px!important}}
