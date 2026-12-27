@@ -991,9 +991,18 @@ function sourceConfirmationMarkup(m){
  const count=sourceConfirmationCount(m);
  return count>=2?count+' sources distinctes':count===1?'1 source · à recouper':'Source non confirmée';
 }
+function hasVerifiedStatValue(value,key=''){
+ if(value===null||value===undefined)return false;
+ const statKey=/(goal|but|point|shot|tir|corner|carton|card|foul|faute|possession|rebound|assist|pass|save|tackle|offside|xg|expected|average|per_match|percent|rate|score|run|wicket|ace|break|set|serve|return|block|steal|turnover|free_throw|three_point)/i.test(key);
+ if(typeof value==='number')return statKey&&Number.isFinite(value);
+ if(typeof value==='string')return statKey&&value.trim()!==''&&Number.isFinite(Number(value));
+ if(Array.isArray(value))return value.some(item=>hasVerifiedStatValue(item,key));
+ if(typeof value==='object')return Object.entries(value).some(([childKey,childValue])=>hasVerifiedStatValue(childValue,childKey));
+ return false;
+}
 function matchDataIndicators(m){
- const stats=m?.statistics||{},basket=m?.basketball_analysis||{},event=Array.isArray(m?.event_statistics)?m.event_statistics:[];
- const hasStats=Number(stats.home?.sample_size||0)>0||Number(stats.away?.sample_size||0)>0||Number(basket.home?.sample_size||basket.sample?.home||0)>0||Number(basket.away?.sample_size||basket.sample?.away||0)>0||event.length>0||Number(m?.event_statistics?.home?.sample_size||0)>0||Number(m?.event_statistics?.away?.sample_size||0)>0||(m?.recent_results||[]).some(x=>(x.results||[]).length>0);
+ const stats=m?.statistics||{},basket=m?.basketball_analysis||{},event=m?.event_statistics;
+ const hasStats=hasVerifiedStatValue(stats)||hasVerifiedStatValue(basket)||hasVerifiedStatValue(event);
  const simulation=typeof findFootballSimulation==='function'?findFootballSimulation(m):null;
  const eventMarkets=Array.isArray(m?.event_prediction_markets?.markets)&&m.event_prediction_markets.markets.length>0;
  const hasPrediction=!!simulation||m?.prediction?.status==='available'||basket.status==='available'||eventMarkets;
