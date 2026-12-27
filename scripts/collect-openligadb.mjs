@@ -19,7 +19,14 @@ const sleep = ms => new Promise(resolve => setTimeout(resolve, ms));
 let previousStatus = {};
 try { previousStatus = JSON.parse(await fs.readFile(statusPath, "utf8")); } catch {}
 const finishStaleAttempt = async reason => {
-  if (previousStatus.state !== "request_started") return;
+  const staleStates = ["request_started", "quota_wait", "timeout", "skipped_for_this_cycle"];
+  if (!staleStates.includes(previousStatus.state)) {
+    if (previousStatus.state === "completed") {
+      previousStatus.state = "success";
+      try { await fs.writeFile(statusPath, JSON.stringify(previousStatus, null, 2) + "\n"); } catch {}
+    }
+    return;
+  }
   previousStatus.state = "failed";
   previousStatus.error = reason;
   previousStatus.completed_at = now.toISOString();
