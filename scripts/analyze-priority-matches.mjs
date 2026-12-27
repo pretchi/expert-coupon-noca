@@ -15,9 +15,9 @@ let knowledgeDatabase = { sport_history: { basketball: { results: {} } } };
 try { knowledgeDatabase = JSON.parse(await fs.readFile("data/match-knowledge.json", "utf8")); } catch {}
 const basketballHistoricalRows = Object.values(knowledgeDatabase.sport_history?.basketball?.results || {});
 const matches = Array.isArray(input.matches) ? input.matches : [];
-// Analyser toutes les rencontres de football à venir dans les 7 prochains jours,
+// Analyser toutes les rencontres de football à venir dans les 14 prochains jours,
  // pas uniquement les quelques matchs placés dans la file prioritaire.
-const analysisWindowEnd = Date.now() + 168 * 60 * 60 * 1000;
+const analysisWindowEnd = Date.now() + 336 * 60 * 60 * 1000;
 const selected = matches.filter(match => {
   const kickoff = Date.parse(match.date || "");
   return match.sport === "football" &&
@@ -557,7 +557,7 @@ const basketballLeagueSlugs = new Map([
   ["NCAA Men's Basketball", "mens-college-basketball"]
 ]);
 const basketballWindowStart = Date.parse(retrievedAt);
-const basketballWindowEnd = basketballWindowStart + 168 * 60 * 60 * 1000;
+const basketballWindowEnd = basketballWindowStart + 336 * 60 * 60 * 1000;
 const basketballSelected = matches.filter(match =>
   match.sport === "basketball" &&
   Number.isFinite(Date.parse(match.date)) &&
@@ -915,8 +915,8 @@ await fs.writeFile(matchesFile, JSON.stringify({
   analysis_collection: {
     provider: "ESPN public team schedules",
     selected_matches: selected.length,
-    analysis_window_hours: 168,
-    selection_policy: "Toutes les rencontres des 7 prochains jours, par ordre de coup d'envoi",
+    analysis_window_hours: 336,
+    selection_policy: "Toutes les rencontres des 14 prochains jours, par ordre de coup d'envoi",
     archive_research_used: archiveResearchFresh,
     archive_research_generated_at: archiveResearchFresh ? archiveResearch.generated_at : null,
     verified_archive_team_profiles: archiveProfiles.size,
