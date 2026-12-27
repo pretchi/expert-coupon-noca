@@ -1,3 +1,4 @@
+import { recoverAbandonedOpenLigaStatus } from "./openligadb-status.mjs";
 import { assessOpenLigaCompetitionCoverage } from "./openligadb-coverage.mjs";
 import fs from "node:fs/promises";
 
@@ -33,7 +34,13 @@ if (previousStatus.auto_reactivate_at && Date.parse(previousStatus.auto_reactiva
   delete previousStatus.auto_reactivate_at; delete previousStatus.block_reason;
 }
 if (previousStatus.last_attempt_slot === collectionSlot) {
-  console.log("OpenLigaDB skipped: this four-hour collection slot has already used its request budget.");
+  const recoveredStatus = recoverAbandonedOpenLigaStatus(previousStatus, now.getTime(), 150000);
+  if (recoveredStatus) {
+    await fs.writeFile(statusPath, JSON.stringify(recoveredStatus, null, 2) + "\n");
+    console.warn("OpenLigaDB: abandoned request_started status recovered as failed; no extra request is sent in this slot.");
+  } else {
+    console.log("OpenLigaDB skipped: this four-hour collection slot has already used its request budget.");
+  }
   process.exit(0);
 }
 let runStatus = {
