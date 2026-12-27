@@ -1369,24 +1369,19 @@ function render(){
 }
 const detailCache=new Map();
 const detailPending=new Map();
+function matchDetailFileKey(id){return btoa(String(id)).replaceAll("+","-").replaceAll("/","_").replaceAll("=","");}
 async function loadMatchDetails(match){
  const day=dayKey(match.date),id=String(match.id);
- let rows=detailCache.get(day);
- if(!rows){
-  let pending=detailPending.get(day);
-  if(!pending){
-   pending=fetch('./data/match-details/'+day+'.json',{headers:{accept:'application/json'},cache:'default'})
-    .then(response=>{if(!response.ok)throw Error('Détails indisponibles · HTTP '+response.status);return response.json();})
-    .then(payload=>{
-     const byId=new Map((Array.isArray(payload.matches)?payload.matches:[]).map(item=>[String(item.id),item]));
-     detailCache.set(day,byId);
-     return byId;
-    });
-   detailPending.set(day,pending);
-  }
-  try{rows=await pending;}finally{if(detailPending.get(day)===pending)detailPending.delete(day);}
+ if(detailCache.has(id))return detailCache.get(id);
+ let pending=detailPending.get(id);
+ if(!pending){
+  const fileKey=matchDetailFileKey(id);
+  pending=fetch('./data/match-details/'+day+'/'+fileKey+'.json',{headers:{accept:'application/json'},cache:'default'})
+   .then(response=>{if(!response.ok)throw Error('Détails indisponibles · HTTP '+response.status);return response.json();})
+   .then(detail=>{detailCache.set(id,detail);return detail;});
+  detailPending.set(id,pending);
  }
- return rows.get(id)||null;
+ try{return await pending;}finally{if(detailPending.get(id)===pending)detailPending.delete(id);}
 }
 let matchOpenRequest=0;
 async function toggleMatchDetails(m){
