@@ -35,7 +35,7 @@ const label = value => {
   if (value && typeof value === "object") return String(first(value.name,value.display_name,value.title,value.short_name,value.team_name,"")).trim();
   return "";
 };
-const rowsFrom = p => Array.isArray(p) ? p : [p?.matches,p?.data?.matches,p?.data,p?.results,p?.standings?.overall,p?.standings,p?.table,p?.teams].find(Array.isArray) || [];
+const rowsFrom = p => Array.isArray(p) ? p : [p?.matches,p?.fixtures,p?.events,p?.results,p?.data?.matches,p?.data?.fixtures,p?.data?.events,p?.data,p?.standings?.overall,p?.standings,p?.table,p?.teams].find(Array.isArray) || [];
 const textOf = v => String(v ?? "").toLowerCase();
 const dateOf = m => {
   for (const v of [m.start_time,m.kickoff,m.datetime,m.date_time,m.date]) {
@@ -137,7 +137,8 @@ try {
 
   const allTeams=[...(status.german_team_slugs||[])];
   const cursor=Number(status.team_cursor||0);
-  const batch=allTeams.slice(cursor,cursor+120);
+  const batch=status.team_batch_cycle===cycle?[]:allTeams.slice(cursor,cursor+120);
+  status.team_batch_cycle=cycle;
   for (const team of batch) {
     try {
       const url=API+"team/?sport=football&slug="+encodeURIComponent(team.slug)+"&limit=30&src=expert-coupon-noca";
