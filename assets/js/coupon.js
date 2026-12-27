@@ -2,7 +2,7 @@
 (() => {
 'use strict';
 const $=id=>document.getElementById(id);
-const state={rows:[],selections:[],loading:false,validated:false};
+const state={rows:[],selections:[],loading:false,validated:false,checkedIds:new Set(),confirmedLimit:null};
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const fmtDate=v=>{const d=new Date(v);return Number.isFinite(+d)?new Intl.DateTimeFormat('fr-FR',{dateStyle:'medium',timeStyle:'short',timeZone:'Africa/Algiers'}).format(d):'Date indisponible'};
 const matchDate=m=>m?.date||m?.kickoff_utc||m?.kickoff||m?.start_time||null;
@@ -64,9 +64,11 @@ function renderAnalyses(){
  $('eligibleLabel').textContent=state.rows.length+' match(s)';
  $('analyses').innerHTML=state.rows.length?state.rows.map(r=>{
   const m=r.match,opts=r.options;
-  return fixtureCard(m,String(m.sport||r.kind).toUpperCase(),(opts.length?opts.length+' marché(s) publiés':'Aucun marché exploitable')+' · Confiance : '+String(r.prediction?.confidence||'non précisée'),'<div class="coupon-match-extra"><p class="'+(opts.length?'market':'warning')+'">'+(opts.length?opts.length+' marché(s) publiés':'Analyse recensée, aucun marché exploitable')+'</p><p class="note">'+esc(evidenceText(r))+'</p></div>');
+  return fixtureCard(m,String(m.sport||r.kind).toUpperCase(),(opts.length?opts.length+' marché(s) publiés':'Aucun marché exploitable')+' · Confiance : '+String(r.prediction?.confidence||'non précisée'),'<div class="coupon-match-extra"><label style="display:flex;align-items:center;gap:9px;padding:9px 0;font-weight:800;color:var(--green)"><input type="checkbox" data-pick-match="'+esc(m.id||'')+'" '+(state.checkedIds.has(String(m.id||''))?'checked':'')+' '+(!opts.length?'disabled':'')+' style="width:20px;height:20px;accent-color:#c49a50"> Ajouter ce match au coupon</label><p class="'+(opts.length?'market':'warning')+'">'+(opts.length?opts.length+' marché(s) publiés':'Analyse recensée, aucun marché exploitable')+'</p><p class="note">'+esc(evidenceText(r))+'</p></div>');
  }).join(''):'<div class="empty">Aucun match futur avec analyse disponible n’est recensé.</div>';
- $('build').disabled=!usable.length;
+ $('build').disabled=!usable.length||state.confirmedLimit===null;
+ $('addChecked').textContent='Ajouter les matchs cochés ('+state.checkedIds.size+')';
+ $('addChecked').disabled=!state.checkedIds.size||state.confirmedLimit===null||state.validated;
 }
 function renderCoupon(){
  $('couponCount').textContent=state.selections.length;
@@ -104,7 +106,9 @@ $('coupon').addEventListener('change',event=>{
  const index=Number(select.dataset.choice),item=state.selections[index],choice=item?.options?.[Number(select.value)];
  if(item&&choice){item.choice=choice;renderCoupon();}
 });
-$('matchLimit').addEventListener('input',e=>$('rangeValue').textContent=e.target.value);
+$('matchLimit').addEventListener('input',e=>{$('rangeValue').textContent=e.target.value;state.confirmedLimit=null;$('limitState').textContent='À confirmer';$('build').disabled=true;$('addChecked').disabled=true;});
+$('confirmLimit').addEventListener('click',()=>{state.confirmedLimit=Math.min(50,Math.max(1,Number($('matchLimit').value)||1));$('limitState').textContent='Nombre confirmé : '+state.confirmedLimit+' match(s)';renderAnalyses();});
+$('analyses').addEventListener('change',event=>{const box=event.target.closest('[data-pick-match]');if(!box)return;const id=String(box.dataset.pickMatch);if(box.checked)state.checkedIds.add(id);else state.checkedIds.delete(id);$('addChecked').textContent='Ajouter les matchs cochés ('+state.checkedIds.size+')';$('addChecked').disabled=!state.checkedIds.size||state.confirmedLimit===null||state.validated;});
 function candidateRank(r){
  const confidence=String(r.prediction?.confidence||'').toLowerCase();
  const level=/élevée|high|forte/.test(confidence)?3:/modérée|moderate/.test(confidence)?2:/limitée|limited/.test(confidence)?1:0;
@@ -112,7 +116,8 @@ function candidateRank(r){
  return level*10+signal;
 }
 $('build').addEventListener('click',()=>{
- const limit=Math.min(50,Math.max(1,Number($('matchLimit').value)||1));
+ if(state.confirmedLimit===null)return;
+ const limit=state.confirmedLimit;
  const groups=new Map();
  for(const row of state.rows.filter(r=>r.options.length)){
   const item={...row,choice:row.options[0]},sport=String(row.match.sport||row.kind||'autre');
@@ -127,6 +132,14 @@ $('build').addEventListener('click',()=>{
   for(let i=buckets.length-1;i>=0;i--)if(!buckets[i].items.length)buckets.splice(i,1);
  }
  state.validated=false;state.selections=candidates;renderCoupon();
+});
+$('addChecked').addEventListener('click',()=>{
+ if(state.confirmedLimit===null||state.validated)return;
+ const chosen=state.rows.filter(r=>state.checkedIds.has(String(r.match.id||''))&&r.options.length).slice(0,state.confirmedLimit);
+ state.validated=false;
+ state.selections=chosen.map(row=>({...row,choice:row.options[0]}));
+ renderCoupon();
+ if(state.checkedIds.size>state.confirmedLimit){$('coupon').insertAdjacentHTML('afterbegin','<div class="empty">La limite confirmée est de '+state.confirmedLimit+' matchs : seuls les '+state.confirmedLimit+' premiers matchs cochés ont été ajoutés.</div>');}
 });
 $('refresh').addEventListener('click',load);
 $('clear').addEventListener('click',()=>{if(state.validated)return;state.selections=[];renderCoupon();});
