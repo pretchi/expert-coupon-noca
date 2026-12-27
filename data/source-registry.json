@@ -401,6 +401,28 @@
       "schedule": "once per UTC day; free-tier request quota guarded",
       "api_key_required": true,
       "publication_review": "Use only the provider's €0 Free tier; preserve attribution and respect its competition coverage and request limits. Never retry after quota or access errors."
+    },
+    {
+      "id": "sportscore-tennis-widget",
+      "name": "SportScore public widget API — Tennis",
+      "domain": "sportscore.com",
+      "role": [
+        "recent_results",
+        "match_scores",
+        "set_scores",
+        "available_match_details",
+        "historical_match_reference"
+      ],
+      "sports": [
+        "tennis"
+      ],
+      "mode": "scheduled_collector",
+      "status": "active",
+      "schedule": "One request maximum per four-hour slot; cached; completed matches only; no live feed",
+      "api_key_required": false,
+      "data_license": "Free public /api/widget/ API under SportScore API terms; attribution required",
+      "attribution": "Powered by SportScore · https://sportscore.com/",
+      "publication_review": "Use only documented /api/widget/ endpoints covered by the free terms. No /api/v1/ endpoint use. Do not ingest or display live matches. Pause automatically on HTTP 403/429; no retries within a slot. Cache normalized match data, retain provenance and visible attribution. Current widget matches endpoint exposes live/recent data, not a guaranteed complete future tennis schedule."
     }
   ],
   "candidate_sources": [
