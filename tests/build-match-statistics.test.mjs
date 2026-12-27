@@ -109,3 +109,19 @@ test("integrates verified SportScore football detail statistics with sample size
  assert.equal(result.home.metrics.possessionPct.average,58);
  assert.ok(result.sources_used.includes("SportScore"));
 });
+
+ 
+test("infers ESPN provenance from the verified source URL when cache rows omit source",()=>{
+ const now=Date.parse("2026-12-26T12:00:00Z");
+ const matches={matches:[{id:"espn-source",sport:"football",home:"Carlisle United",away:"Hartlepool United",date:"2026-12-27T18:00:00Z"}]};
+ const cache={provider:"ESPN public event summaries",events:{
+  e1:{event_id:"401889127",sport:"football",status:"available",date:"2026-12-20T15:00:00Z",
+   retrieved_at:"2026-12-25T19:00:00Z",
+   source_url:"https://site.api.espn.com/apis/site/v2/sports/soccer/eng.5/summary?event=401889127",
+   teams:[{name:"Carlisle United",statistics:[{name:"firstHalfGoals",value:1}]}]}
+ }};
+ const result=buildMatchStatistics(matches,cache,now).fixtures["espn-source"];
+ assert.deepEqual(result.home.sources,["ESPN"]);
+ assert.deepEqual(result.sources_used,["ESPN"]);
+ assert.equal(result.home.metrics.firstHalfGoals.average,1);
+});
