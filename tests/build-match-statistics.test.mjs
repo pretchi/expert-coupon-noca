@@ -65,3 +65,21 @@ test("keeps every verified historical event instead of truncating statistics to 
  assert.equal(result.metrics.totalShots.sample_size,9);
  assert.equal(result.metrics.totalShots.average,5);
 });
+
+test("keeps every additional numeric source metric in the profile instead of filtering unknown names",()=>{
+ const now=Date.parse("2026-12-26T12:00:00Z");
+ const matches={matches:[{id:"all-metrics",sport:"football",home:"Team A",away:"Team B",date:"2026-12-27T18:00:00Z"}]};
+ const cache={events:{
+  e1:{sport:"football",status:"available",date:"2026-12-20T10:00:00Z",retrieved_at:"2026-12-26T10:00:00Z",
+   source:"ESPN",source_url:"https://example.com/e1",
+   teams:[{name:"Team A",statistics:[
+    {name:"totalShots",value:12},{name:"shotPct",value:0.5},
+    {name:"effectiveClearance",value:17},{name:"bigChanceCreated",value:4}
+   ]}]}
+ }};
+ const result=buildMatchStatistics(matches,cache,now).fixtures["all-metrics"];
+ assert.equal(result.home.metrics.shotPct.average,0.5);
+ assert.equal(result.home.metrics.effectiveClearance.average,17);
+ assert.equal(result.home.metrics.bigchancecreated.average,4);
+ assert.equal(result.event_prediction_markets.team_profiles.home.metrics.bigchancecreated.average,4);
+});
