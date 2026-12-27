@@ -1,23 +1,23 @@
 {
-  "generated_at": "2026-12-27T05:44:44.122Z",
+  "generated_at": "2026-12-27T05:50:32.564Z",
   "execution_mode": "deterministic_lightweight_audits_not_autonomous_llm",
   "summary": {
-    "matches_reviewed": 587,
-    "source_observations_added": 696,
+    "matches_reviewed": 656,
+    "source_observations_added": 773,
     "source_observations_total": 12000,
     "anomalies_detected": 0,
     "missing_sports": [],
     "top_source": "ESPN",
-    "top_source_share_percent": 68,
-    "archive_total": 4456,
-    "archive_generated_at": "2026-12-27T03:02:49.374Z",
-    "archive_verified_results": 3491
+    "top_source_share_percent": 69.8,
+    "archive_total": 4464,
+    "archive_generated_at": "2026-12-27T05:48:52.711Z",
+    "archive_verified_results": 3498
   },
   "agents": [
     {
       "id": "source-provenance-agent",
       "status": "completed",
-      "items_added": 696
+      "items_added": 773
     },
     {
       "id": "fixture-sanity-agent",
@@ -33,50 +33,50 @@
     {
       "id": "archive-watch-agent",
       "status": "completed",
-      "archive_total": 4456,
-      "generated_at": "2026-12-27T03:02:49.374Z"
+      "archive_total": 4464,
+      "generated_at": "2026-12-27T05:48:52.711Z"
     },
     {
       "id": "archive-research-agent",
       "status": "completed",
-      "verified_finished": 3491,
-      "rejected_unconfirmed": 792,
-      "generated_at": "2026-12-27T05:44:35.645Z"
+      "verified_finished": 3498,
+      "rejected_unconfirmed": 791,
+      "generated_at": "2026-12-27T05:50:20.770Z"
     }
   ],
   "source_counts": {
-    "ESPN": 399,
-    "Sporting Events": 51,
-    "BALLDONTLIE": 51,
-    "SportAPI.ai": 150,
-    "TheSportsDB": 5,
-    "OpenLigaDB": 3,
+    "SportAPI.ai": 148,
+    "ESPN": 458,
+    "TheSportsDB": 8,
+    "OpenLigaDB": 21,
     "football-data.org": 67,
-    "OpenFootball": 7,
+    "OpenFootball": 8,
+    "Sporting Events": 56,
+    "BALLDONTLIE": 50,
     "MediaFootDZ": 3,
     "Algerie-foot.com": 3
   },
   "sport_counts": {
-    "basketball": 422,
-    "football": 165
+    "basketball": 470,
+    "football": 186
   },
   "competition_counts": {
-    "NBA": 57,
-    "NBL": 2,
+    "NBL": 1,
     "Australian A-League Men": 3,
     "Italian Serie B": 9,
     "Scottish Premiership": 2,
     "Belgian Pro League": 8,
-    "Premier League 2026/2027": 3,
+    "Premier League 2026/2027": 20,
     "Premier League": 21,
     "English Premier League": 3,
     "Highland / Lowland": 2,
     "Primeira Liga": 8,
-    "Portuguese Primeira Liga": 6,
+    "Portuguese Primeira Liga": 10,
     "AFC Champions League Elite": 1,
     "NBA G League": 12,
-    "NCAA Men's Basketball": 312,
+    "NCAA Men's Basketball": 362,
     "NCAA Division I Women's Basketball": 29,
+    "NBA": 56,
     "National League": 9,
     "National League N / S": 23,
     "Nigerian Premier League": 10,
