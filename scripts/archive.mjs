@@ -1,5 +1,5 @@
 import fs from "node:fs/promises";
-import { isBeyondUpcomingGrace } from "./match-time-policy.mjs";
+import { isBeyondUpcomingGrace, isBeyondLiveGrace } from "./match-time-policy.mjs";
 
 const now = new Date();
 const inputPath = "data/matches.json";
@@ -28,14 +28,15 @@ for (const original of active) {
   // Source-confirmed started matches leave active fixtures immediately. A stale kickoff is archived
   // only after a sport-specific grace period and remains explicitly unconfirmed, never "finished".
   const safelyPast = isBeyondUpcomingGrace(kickoff, now.getTime(), match.sport) && !explicitlyStarted;
-  if (!explicitlyFinished && !explicitlyStarted && !safelyPast) {
+  const staleLive = explicitlyStarted && isBeyondLiveGrace(kickoff, now.getTime(), match.sport);
+  if (!explicitlyFinished && !safelyPast && !staleLive) {
     keep.push(match);
     continue;
   }
   const year = new Date(match.date).getUTCFullYear();
   const entry = {
     ...match,
-    archive_status: explicitlyFinished ? "finished" : explicitlyStarted ? "in_progress" : "past_result_unconfirmed",
+    archive_status: explicitlyFinished ? "finished" : staleLive ? "past_live_unconfirmed" : "past_result_unconfirmed",
     archived_at: now.toISOString()
   };
   if (!moved.has(year)) moved.set(year, []);
