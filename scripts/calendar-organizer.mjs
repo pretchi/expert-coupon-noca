@@ -207,8 +207,8 @@ const currentLocalDateKey = `${todayParts.year}-${todayParts.month}-${todayParts
 for (const match of matches) {
   // Keep scheduled fixtures even when providers use different pre-match status labels.
   // Only terminal records are excluded; missing provenance is reported, not hidden.
-  const fixtureStatus = String(match.status || "").trim().toLowerCase().replace(/[ -]+/g, "_");
-  if (["finished", "final", "completed", "cancelled", "canceled", "abandoned", "postponed_indefinitely"].includes(fixtureStatus)) continue;
+  const fixtureStatus = String(match.status || "").trim().toLowerCase().replace(/[.\s-]+/g, "_");
+  if (["finished", "final", "full_time", "ft", "completed", "ended", "post", "after_extra_time", "cancelled", "canceled", "abandoned", "postponed_indefinitely"].includes(fixtureStatus)) continue;
   const timestamp = Date.parse(match.date);
   if (!Number.isFinite(timestamp)) {
     unscheduled.push({
@@ -228,9 +228,6 @@ for (const match of matches) {
   const key = `${p.year}-${p.month}-${p.day}`;
   // Apply the same expiry rules as the archive pipeline: an unconfirmed fixture
   // disappears 3h after kickoff; a source-confirmed live match may remain up to 12h.
-  const fixtureStatus = String(match.status || "").trim().toLowerCase().replace(/[.\\s-]+/g, "_");
-  const terminal = /^(finished|final|full_time|ft|completed|ended|post|after_extra_time|cancelled|canceled|abandoned)$/.test(fixtureStatus);
-  if (terminal) continue;
   const started = /^(live|live_now|started|match_started|in|in_progress|inprogress|in_play|playing|playing_now|1h|2h|3h|4h|ht|half_time|halftime|break|1st_half|first_half|2nd_half|second_half|extra_time|overtime|penalties|q[1-4]|quarter_[1-4]|period_[1-4]|1st_period|2nd_period|3rd_period|4th_period|1st_quarter|2nd_quarter|3rd_quarter|4th_quarter)$/.test(fixtureStatus);
   // A kickoff already passed is never shown as an upcoming match.
   // Keep it only when a provider explicitly confirms that it is still live.
