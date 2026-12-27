@@ -13,6 +13,8 @@ on:
       - "scripts/build-learning-memory.mjs"
       - "scripts/build-ollama-agent-memory.mjs"
       - "scripts/compact-archive-retention.mjs"
+      - "scripts/restore-matches.mjs"
+      - "scripts/split-matches.mjs"
       - "scripts/build-match-statistics.mjs"
       - "scripts/collect-espn-event-statistics.mjs"
       - "scripts/build-public-match-details.mjs"
@@ -53,6 +55,8 @@ jobs:
         uses: actions/setup-node@v4
         with:
           node-version: 22
+      - name: Restore active fixtures from preserved shards
+        run: node scripts/restore-matches.mjs
       - name: Initialize isolated agent execution report
         run: node -e "require('fs').writeFileSync('data/agent-execution-errors.json', JSON.stringify({schema_version:1,generated_at:new Date().toISOString(),executions:[]},null,2)+'\\n')"
       - name: Validate scripts and run focused evidence tests
@@ -190,6 +194,8 @@ jobs:
           node -e "const b=require('./data/agent-board.json'); const o=require('./data/brain-orders.json'); const s=require('./data/system-status.json'); if(!Array.isArray(b.messages)||!Array.isArray(b.agents)||!b.coordinator||!Array.isArray(o.orders)||!b.brain_director||s.schema_version!==1||!Array.isArray(s.issues)) process.exit(1); console.log(b.agents.length,'agents,',b.messages.length,'messages,',o.orders.length,'brain orders,',s.issues.length,'system issues')"
       - name: Compact active fixture data for faster downloads
         run: node scripts/run-agent-step.mjs "compact-matches" "Compact active fixture data for faster downloads" "scripts/compact-matches.mjs"
+      - name: Split active fixtures into preserved GitHub-safe shards
+        run: node scripts/split-matches.mjs
       - name: Compact generated JSON and enforce the 90 MiB safety ceiling
         run: node scripts/compact-generated-data.mjs
       - name: Commit daily agent reports
@@ -199,7 +205,7 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           if [ -d data/match-details ]; then git add -f data/match-details/; fi
-          git add -f data/api-football-audit.json data/espn-event-statistics-audit.json data/espn-event-statistics.json data/espn-event-statistics-summary.json data/matches.json data/agent-board.json data/agent-reports.json data/calendar.json data/source-registry.json data/archive-research.json data/archive-study.json data/archive-intelligence.json data/external-sports-knowledge.json data/openfootball-world-algeria-status.json data/source-observations.json data/agent-health.json data/agent-execution-errors.json data/brain-orders.json data/system-status.json data/priority-source-verification.json data/simulation-lab.json data/basketball-simulation-lab.json data/prediction-ledger.json data/learning-memory.json data/ollama-agent-memory.json data/match-statistics.json data/match-knowledge.json data/match-knowledge-fixtures/ data/archive/
+          git add -f data/api-football-audit.json data/espn-event-statistics-audit.json data/espn-event-statistics.json data/espn-event-statistics-summary.json data/matches-manifest.json data/matches-shards/ data/agent-board.json data/agent-reports.json data/calendar.json data/source-registry.json data/archive-research.json data/archive-study.json data/archive-intelligence.json data/external-sports-knowledge.json data/openfootball-world-algeria-status.json data/source-observations.json data/agent-health.json data/agent-execution-errors.json data/brain-orders.json data/system-status.json data/priority-source-verification.json data/simulation-lab.json data/basketball-simulation-lab.json data/prediction-ledger.json data/learning-memory.json data/ollama-agent-memory.json data/match-statistics.json data/match-knowledge.json data/match-knowledge-fixtures/ data/archive/
           for file in data/openai-review.json data/openai-review-status.json data/grok-review.json data/grok-review-status.json data/groq-review.json data/groq-review-status.json data/sambanova-review.json data/sambanova-review-status.json; do
             if [ -f "$file" ]; then git add -f "$file"; fi
           done
