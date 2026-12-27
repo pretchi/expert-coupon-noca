@@ -128,8 +128,9 @@ function hasFullVerifiedStatistics(m){
 }
 function hasCompleteVerifiedStats(m){
  const v=m.verified_statistics||{},s=m.statistics||{};
- const sideReady=x=>Number(x?.sample_size)>0&&x.metrics&&typeof x.metrics==='object'&&!Array.isArray(x.metrics)&&Object.keys(x.metrics).length>0&&((Array.isArray(x.sources)&&x.sources.length>0)||(Array.isArray(x.source_urls)&&x.source_urls.some(u=>/^https?:\\/\\//i.test(u))));
- const verifiedReady=sideReady(v.home)&&sideReady(v.away)&&((Array.isArray(v.source_urls)&&v.source_urls.some(u=>/^https?:\\/\\//i.test(u)))||(Array.isArray(v.sources_used)&&v.sources_used.length>0))&&!!(v.generated_at||v.verified_at);
+ const hasSource=x=>(Array.isArray(x?.sources)&&x.sources.length>0)||(Array.isArray(x?.source_urls)&&x.source_urls.some(u=>String(u).startsWith('http')));
+ const sideReady=x=>Number(x?.sample_size)>0&&x.metrics&&typeof x.metrics==='object'&&!Array.isArray(x.metrics)&&Object.keys(x.metrics).length>0&&hasSource(x);
+ const verifiedReady=sideReady(v.home)&&sideReady(v.away)&&hasSource(v)&&!!(v.generated_at||v.verified_at);
  const statisticsReady=sideReady(s.home)&&sideReady(s.away)&&!!s.source&&!!s.verified_at;
  return verifiedReady||statisticsReady;
 }
