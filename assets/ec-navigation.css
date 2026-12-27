@@ -27,3 +27,7 @@
 }
 @media(min-width:701px){.ec-menu-trigger{margin-right:4px}}
 @media(prefers-reduced-motion:reduce){.ec-drawer,.ec-drawer-backdrop{transition:none}}
+
+
+/* Accessibilité : focus clavier renforcé, sans modifier l'état normal des composants. */
+:where(a,button,input,select,textarea,[tabindex]):focus-visible{outline:3px solid #e6c477!important;outline-offset:3px!important;box-shadow:0 0 0 2px #080b10!important}
