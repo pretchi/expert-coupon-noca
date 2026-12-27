@@ -247,7 +247,3 @@ jobs:
           done
           echo "Could not publish daily agent reports after 10 attempts."
           exit 1
-      - name: Deploy public site after agent reports are published
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: gh workflow run pages.yml --ref main
