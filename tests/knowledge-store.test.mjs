@@ -46,3 +46,36 @@ test("reads legacy inline fixtures together with existing shards", async () => {
     await fs.rm(root, { recursive: true, force: true });
   }
 });
+
+
+test("stores large knowledge collections outside the lightweight index", async () => {
+  const root = await fs.mkdtemp(path.join(os.tmpdir(), "expert-coupon-sections-"));
+  const dataDir = path.join(root, "data");
+  try {
+    const database = {
+      version: 1,
+      fixtures: { match: { id: "match" } },
+      teams: { alpha: { name: "Alpha", results: [{ score: 2 }] } },
+      results: { "alpha|event": { score_for: 2 } },
+      sources: { "example.test": { urls: ["https://example.test"] } },
+      external_sports: { football: { rows: [{ id: "row-1" }] } }
+    };
+    await writeKnowledgeDatabase(database, { dataDir, shardCount: 4 });
+    const index = JSON.parse(await fs.readFile(path.join(dataDir, "match-knowledge.json"), "utf8"));
+    for (const key of ["fixtures", "teams", "results", "sources", "external_sports"]) {
+      assert.equal(Object.hasOwn(index, key), false, key + " must be stored outside the index");
+    }
+    const restored = await readKnowledgeDatabase({ dataDir });
+    for (const key of ["fixtures", "teams", "results", "sources", "external_sports"]) {
+      assert.deepEqual(restored[key], database[key], key + " round trip");
+    }
+    const sectionDir = path.join(dataDir, "match-knowledge-sections", "teams");
+    const shard = (await fs.readdir(sectionDir)).find(name => name.endsWith(".json"));
+    const shardPath = path.join(sectionDir, shard);
+    const before = await fs.readFile(shardPath, "utf8");
+    await writeKnowledgeDatabase(database, { dataDir, shardCount: 4 });
+    assert.equal(await fs.readFile(shardPath, "utf8"), before, "unchanged shard bytes must be preserved");
+  } finally {
+    await fs.rm(root, { recursive: true, force: true });
+  }
+});
