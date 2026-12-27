@@ -16,6 +16,8 @@ on:
       - "scripts/collect-espn-event-statistics.mjs"
       - "scripts/prune-espn-event-statistics.mjs"
       - "scripts/compact-generated-data.mjs"
+      - "scripts/restore-matches.mjs"
+      - "scripts/split-matches.mjs"
       - "scripts/build-knowledge-base.mjs"
       - "scripts/knowledge-store.mjs"
       - "scripts/enrich-match-historical-results.mjs"
@@ -52,6 +54,8 @@ jobs:
         uses: actions/setup-node@v4
         with:
           node-version: 22
+      - name: Restore active fixtures from preserved shards
+        run: node scripts/restore-matches.mjs
       - name: Check registered API secrets (values never exposed)
         env:
           TAVILY_API_KEY: ${{ secrets.TAVILY_API_KEY }}
@@ -167,6 +171,8 @@ jobs:
         run: node scripts/prune-espn-event-statistics.mjs
       - name: Compact active fixture data for faster downloads
         run: node scripts/compact-matches.mjs
+      - name: Split active fixtures into preserved GitHub-safe shards
+        run: node scripts/split-matches.mjs
       - name: Compact generated JSON and enforce the 90 MiB safety ceiling
         run: node scripts/compact-generated-data.mjs
       - name: Commit collected sports data and calendar safely
