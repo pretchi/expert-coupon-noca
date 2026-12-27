@@ -23,6 +23,10 @@ on:
       - "data/team-logos/**"
       - "data/basketball-simulation-lab.json"
       - "data/ollama-agent-memory.json"
+      - "assets/ec-features.css"
+      - "assets/ec-features.js"
+      - "sw.js"
+      - "manifest.webmanifest"
       - ".github/workflows/pages.yml"
   workflow_run:
     workflows: ["Collect official team badges", "Collect sports fixtures"]
@@ -76,6 +80,10 @@ jobs:
             data/basketball-simulation-lab.json
             data/match-statistics.json
             data/ollama-agent-memory.json
+            assets/ec-features.css
+            assets/ec-features.js
+            sw.js
+            manifest.webmanifest
       - name: Configure Pages
         uses: actions/configure-pages@v5
       - name: Validate inline JavaScript
@@ -86,6 +94,9 @@ jobs:
           rm -rf _site
           mkdir -p _site/data
           cp index.html calendar.html live.html analysis.html status.html local-ai.html _site/
+          mkdir -p _site/assets
+          cp assets/ec-features.css assets/ec-features.js _site/assets/
+          cp sw.js manifest.webmanifest _site/
           cp data/matches.json data/calendar.json data/simulation-lab.json data/system-status.json data/match-statistics.json _site/data/
           if [ -f data/sportscore-football-cache.json ]; then cp data/sportscore-football-cache.json _site/data/; fi
           if [ -f data/prediction-ledger.json ]; then cp data/prediction-ledger.json _site/data/; fi
