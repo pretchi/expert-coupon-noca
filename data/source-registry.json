@@ -423,6 +423,37 @@
       "data_license": "Free public /api/widget/ API under SportScore API terms; attribution required",
       "attribution": "Powered by SportScore · https://sportscore.com/",
       "publication_review": "Use only documented /api/widget/ endpoints covered by the free terms. No /api/v1/ endpoint use. Collect completed matches only; fetch up to 20 missing match details per four-hour slot with 300 ms spacing. No live matches or bookmaker odds. Pause automatically on HTTP 403/429; no retries. Cache normalized match data, retain provenance and visible attribution. The widget matches endpoint does not guarantee a complete future tennis schedule."
+    },
+    {
+      "id": "sportscore-football-basketball-api",
+      "name": "SportScore",
+      "domain": "sportscore.com",
+      "role": [
+        "fixtures",
+        "team_schedules",
+        "recent_results",
+        "head_to_head",
+        "league_standings",
+        "top_scorers",
+        "assists",
+        "team_leaders",
+        "player_leaders",
+        "match_details",
+        "lineups",
+        "incidents",
+        "basketball_box_scores",
+        "team_statistics"
+      ],
+      "sports": [
+        "football",
+        "basketball"
+      ],
+      "mode": "scheduled_collector",
+      "status": "active",
+      "schedule": "hourly; bounded request budget with provider refusal circuit-breaker",
+      "api_key_required": false,
+      "attribution": "Powered by SportScore — https://sportscore.com/",
+      "publication_review": "Preserve visible SportScore attribution on every page using its data. Use factual fixtures, team schedules, standings, player/team statistics and match details only. Respect provider terms and request limits; stop automatic requests after HTTP 403/429 until manual review. SportScore's website AI Predictor is not exposed as a documented public REST endpoint; do not fabricate or scrape undocumented prediction values."
     }
   ],
   "candidate_sources": [
