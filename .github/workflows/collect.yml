@@ -6,6 +6,7 @@ on:
     paths:
       - "scripts/collect.mjs"
       - "scripts/collect-diversified-sources.mjs"
+      - "scripts/collect-sportscore-tennis.mjs"
       - "scripts/collect-football-data-org.mjs"
       - "scripts/collect-external-sports-data.mjs"
       - "scripts/collect-balldontlie.mjs"
@@ -70,6 +71,7 @@ jobs:
         run: |
           node --check scripts/collect.mjs
           node --check scripts/collect-diversified-sources.mjs
+          node --check scripts/collect-sportscore-tennis.mjs
           node --check scripts/collect-sportapi.mjs
           node --check scripts/collect-sportapi-team-statistics.mjs
           node --check scripts/collect-espn-event-statistics.mjs
