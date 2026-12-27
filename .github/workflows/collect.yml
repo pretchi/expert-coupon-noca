@@ -14,6 +14,7 @@ on:
       - "scripts/collect-sportapi.mjs"
       - "scripts/collect-sportapi-team-statistics.mjs"
       - "scripts/collect-espn-event-statistics.mjs"
+      - "scripts/build-match-statistics.mjs"
       - "scripts/prune-espn-event-statistics.mjs"
       - "scripts/compact-generated-data.mjs"
       - "scripts/restore-matches.mjs"
@@ -137,6 +138,10 @@ jobs:
         timeout-minutes: 3
         continue-on-error: true
         run: node scripts/collect-espn-event-statistics.mjs
+      - name: Build verified recent-match statistics for upcoming fixtures
+        run: |
+          node --check scripts/build-match-statistics.mjs
+          node scripts/build-match-statistics.mjs
       - name: Discover distant fixture calendars with Tavily (optional, quota-limited)
         timeout-minutes: 3
         if: env.SPORTAPI_ONLY != 'true'
