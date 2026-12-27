@@ -54,6 +54,22 @@ for (const file of ["coupon.html", "sportscore.html"]) {
   console.log("Validated", checked, "inline JavaScript block(s) in", file + ".");
 }
 
+const coupon = fs.readFileSync("coupon.html", "utf8");
+if (!coupon.includes("./data/calendar.json") || coupon.includes("./data/matches.json")) {
+  throw new Error("The coupon page must read the compact public calendar, not the monolithic match file.");
+}
+for (const file of [...publicPages, "coupon.html", "sportscore.html"]) {
+  const html = fs.readFileSync(file, "utf8");
+  for (const match of html.matchAll(/(?:src|href)=["']\.\/(assets\/[^"'?#]+)["']/gi)) {
+    if (!fs.existsSync(match[1])) throw new Error("Missing local asset referenced by " + file + ": " + match[1]);
+  }
+}
+const worker = fs.readFileSync("sw.js", "utf8");
+if (!worker.includes("SHELL_PATHS.has(url.pathname)") || worker.includes("SHELL.some(p=>u.pathname.endsWith(p.replace('./','')))")) {
+  throw new Error("Service worker must cache only explicitly listed shell files, never arbitrary data responses.");
+}
+console.log("Validated Coupon data source, all local assets and bounded offline caching.");
+ 
 const status = JSON.parse(fs.readFileSync("data/system-status.json", "utf8"));
 if (status.schema_version !== 1 || !Array.isArray(status.agents) || !Array.isArray(status.issues)) {
   throw new Error("data/system-status.json has an invalid schema.");
