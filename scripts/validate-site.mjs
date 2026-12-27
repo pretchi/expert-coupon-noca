@@ -1,7 +1,7 @@
 import fs from "node:fs";
 import vm from "node:vm";
 
-const publicPages = ["index.html", "calendar.html", "analysis.html", "status.html", "local-ai.html"];
+const publicPages = ["index.html", "calendar.html", "analysis.html", "status.html", "local-ai.html", "live.html"];
 const expectedNavigation = publicPages.map(page => "./" + page);
 let total = 0;
 
