@@ -325,6 +325,21 @@ dialog#matchDialog.inline-details .dossier-nav{position:static}
 .filter-help{margin:9px 0 0;color:#91a3ba;font-size:10px;line-height:1.45}
 @media(max-width:360px){.date-time-filter{padding:10px}.filter-title strong{font-size:12px}.date-parts,.time-parts{gap:5px}.filter-select{padding:7px 5px;font-size:12px}}
 
+
+/* Correctifs interaction et repérage des rencontres documentées */
+.match-card.evidence-match{border:1px solid #2f9b78!important;box-shadow:0 0 0 1px #2f9b7830,0 10px 28px #0004}
+.match-card.evidence-match .matchtop{padding-left:2px}
+.calendar-evidence-badges{display:flex;justify-content:center;flex-wrap:wrap;gap:6px;margin:10px 0 1px}
+.calendar-data-badge{display:inline-flex;align-items:center;border-radius:999px;padding:4px 8px;font-size:9px;font-weight:900;letter-spacing:.06em}
+.calendar-data-badge.prediction{color:#063b2a;background:#8ce8bd;border:1px solid #45c58e}
+.calendar-data-badge.stats{color:#12375b;background:#a8d2ff;border:1px solid #70b4f5}
+.match-card .actions{display:flex;gap:6px;align-items:center;flex-wrap:wrap;justify-content:flex-end}
+.match-card .details-action{color:#dcecff;border:1px solid #426487;background:#142b45;font-weight:800}
+.match-card .details-action:active{transform:scale(.98)}
+#matchDialog[open]{display:block}
+#matchDialog.dialog-fallback-open{position:fixed;inset:5vh auto auto 50%;transform:translateX(-50%);z-index:9999}
+@media(max-width:480px){.match-card .compact-footer{align-items:flex-start}.match-card .actions{gap:5px}.match-card .details-action,.match-card .action.primary{font-size:10px;padding:8px 9px}}
+
 </style>
 <style id="all-rubrics-analysis-style-calendar">
 /* Même fiche lisible que la rubrique Analyses */
