@@ -152,7 +152,7 @@ export function buildMatchStatistics(matchesData, cache, now = Date.now(), addit
       event_prediction_markets: buildEventPredictionMarkets(home, away),
       generated_at: new Date(now).toISOString(),
       sources_used: [...new Set([...home.sources, ...away.sources, ...(fixtureDetail ? ["SportScore"] : [])])],
-      policy: "Moyennes descriptives des cinq derniers événements vérifiés disponibles avant le coup d'envoi; ESPN et SportAPI.ai sont combinés lorsqu'ils fournissent des statistiques réelles. Aucune valeur n'est extrapolée."
+      policy: "Moyennes descriptives des cinq derniers événements vérifiés disponibles avant le coup d'envoi; ESPN, SportAPI.ai et les box scores SportScore sont combinés lorsqu'ils fournissent des statistiques réelles. Les pourcentages de tir sont calculés uniquement à partir des réussites et tentatives publiées par la source. Aucune valeur n'est extrapolée."
     };
   }
   return {schema_version:1,generated_at:new Date(now).toISOString(),provider:"ESPN + SportAPI.ai + SportScore when verified data exists",fixtures:output};
