@@ -105,7 +105,7 @@ for (const league of catalogue) {
 // professional competitions first; keep the cap and request spacing unchanged.
 const competitionPriority = league => {
   const name = String(league.leagueName || "").normalize("NFKD")
-    .replace(/[\\u0300-\\u036f]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, " ").trim();
+    .replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, " ").trim();
   const shortcut = String(league.leagueShortcut || "").toLowerCase();
   if (/^(1 )?bundesliga$/.test(name) || shortcut === "bl1") return 1;
   if (/^2 bundesliga$/.test(name) || shortcut === "bl2") return 2;
