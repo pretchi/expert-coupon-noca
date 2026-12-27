@@ -94,7 +94,7 @@ if (status.last_attempt_date === today && status.state !== "quota_reset_ready" &
 // Resume pending logos from the saved match list, without repeating fixture requests.
 const incoming = [];
 const errors = [];
-let footballRows = 0, basketballRows = 0;
+let footballRows = 0;
 const resumeLogoOnly = status.last_attempt_date === today && !status.team_logo_collection_completed;
 if (!resumeLogoOnly) {
   status = { ...status, last_attempt_date: today, last_attempt_at: now.toISOString(),
@@ -151,9 +151,8 @@ const request = async (url) => {
 
 const fixtureWindowEnd = now.getTime() + 7 * 24 * 60 * 60 * 1000;
 const finishedRecheckCutoff = now.getTime() - 14 * 24 * 60 * 60 * 1000;
-const shouldKeepFixture = (status, kickoff) => status === "live" ||
-  (status === "upcoming" && kickoff >= now.getTime() && kickoff <= fixtureWindowEnd) ||
-  (status === "finished" && kickoff >= finishedRecheckCutoff);
+const shouldKeepFixture = (status, kickoff) =>
+  status === "upcoming" && kickoff > now.getTime() && kickoff <= fixtureWindowEnd;
 const toState = (raw, live) => {
   const value = String(raw || "").toUpperCase();
   if (live || ["LIVE", "IN_PLAY", "Q1", "Q2", "Q3", "Q4", "H1", "H2", "HT", "OT"].includes(value)) return "live";
@@ -206,43 +205,7 @@ try {
       throw error; // Stop the cycle after any failed request; never retry.
     }
 
-    try {
-      const payload = await request(`${API}/basketball/games/date/${day}?tz=UTC`);
-      if (!Array.isArray(payload.data)) throw new Error("Basketball games data[] missing");
-      for (const item of payload.data) {
-        const home = String(item.home?.name || "").trim();
-        const away = String(item.away?.name || "").trim();
-        const kickoff = new Date(item.start || "");
-        if (!item.id || !home || !away || !Number.isFinite(kickoff.getTime())) continue;
-        const matchStatus = toState(item.status, item.live);
-        if (!shouldKeepFixture(matchStatus, kickoff.getTime())) continue;
-        const externalId = String(item.id);
-        incoming.push({
-          id: "sportapi-basketball:" + externalId, external_id: externalId, sport: "basketball",
-          home, away, home_team_id: item.home?.id ? String(item.home.id) : null,
-          away_team_id: item.away?.id ? String(item.away.id) : null,
-          sportapi_home_team_id: item.home?.id ? String(item.home.id) : null,
-          sportapi_away_team_id: item.away?.id ? String(item.away.id) : null,
-          date: kickoff.toISOString(),
-          competition: String(item.league?.name || "Basketball"),
-          status: matchStatus, venue: item.venue || null,
-          source: "SportAPI.ai", source_url: "https://sportapi.ai/",
-          sources: ["SportAPI.ai"],
-          source_records: [{ source: "SportAPI.ai", source_url: "https://sportapi.ai/",
-            external_id: externalId, home_team_id: item.home?.id ? String(item.home.id) : null,
-            away_team_id: item.away?.id ? String(item.away.id) : null,
-            verified_at: now.toISOString(), role: "free_tier_fixture_result_source" }],
-          verified_at: now.toISOString(),
-          ...(Number.isFinite(Number(item.home?.score)) && item.home?.score !== null &&
-             Number.isFinite(Number(item.away?.score)) && item.away?.score !== null
-            ? { score: { full_time: { home: Number(item.home.score), away: Number(item.away.score) } } } : {})
-        });
-        basketballRows++;
-      }
-    } catch (error) {
-      errors.push({ sport: "basketball", date: day, error: String(error).slice(0, 220) });
-      throw error;
-    }
+
   }
 } catch (error) {
   const manualBlock = [401, 403].includes(error.status);
@@ -458,7 +421,7 @@ data.matches = matches;
 data.count = matches.length;
 data.generated_at = now.toISOString();
 data.sources = [...new Set([...(data.sources || []), "SportAPI.ai"])];
-data.sportapi_summary = { football_received: footballRows, basketball_received: basketballRows,
+data.sportapi_summary = { football_received: footballRows,
   accepted: incoming.length, added, enriched, requests_made: status.requests_made, free_tier: true };
 await write(matchesPath, data);
 
@@ -468,7 +431,7 @@ if (registry && Array.isArray(registry.sources)) {
   if (source) {
     source.status = "active";
     source.integration_decision = "integrated_free_tier_validated";
-    source.integration_reason = "Free-tier football and basketball fixture responses validated by the scheduled collector.";
+    source.integration_reason = "Free-tier football fixture responses validated by the scheduled collector.";
     source.last_verified = now.toISOString();
   }
   await write(registryPath, registry);
@@ -477,7 +440,6 @@ status = { ...status,
   state: status.blocked_until_manual_review ? "blocked_until_manual_review"
     : status.auto_reactivate_at ? "quota_wait" : "completed",
   football_fixtures_received: resumeLogoOnly ? (status.football_fixtures_received || 0) : footballRows,
-  basketball_games_received: resumeLogoOnly ? (status.basketball_games_received || 0) : basketballRows,
   accepted: resumeLogoOnly ? (status.accepted || 0) : incoming.length,
   fixtures_added: resumeLogoOnly ? (status.fixtures_added || 0) : added,
   existing_fixtures_enriched: resumeLogoOnly ? (status.existing_fixtures_enriched || 0) : enriched,
