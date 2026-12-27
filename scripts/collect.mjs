@@ -55,7 +55,7 @@ if (SPORTAPI_ONLY) {
   await fs.mkdir("data", { recursive: true });
   await fs.writeFile(thesportsdbStatusPath, JSON.stringify(thesportsdbStatus, null, 2) + "\n");
 }
-const allowedSports = new Set(["football", "basketball"]);
+const allowedSports = new Set(["football"]);
 const sportAliases = new Map([
   ["soccer", "football"],
   ["football", "football"],
@@ -344,12 +344,8 @@ for (const [index, [slug, label]] of espnLeaguesThisCycle.entries()) {
 }
 
 
-// Additional ESPN public scoreboards: basketball only; tennis is paused.
-// These are fixture-only records; no odds or promotional data are requested.
-const additionalEspnLeagues = [
-  { sport: "basketball", slug: "nba", label: "NBA" },
-  { sport: "basketball", slug: "mens-college-basketball", label: "NCAA Men's Basketball" },
-];
+// Football-only calendar: basketball and tennis scoreboards are disabled.
+const additionalEspnLeagues = [];
 const additionalSportCounts = Object.fromEntries(additionalEspnLeagues.map(league => [league.slug, 0]));
 // Keep explicit rejection counters so an empty sport is diagnosable rather than silently unexplained.
 const additionalSportDiagnostics = Object.fromEntries(additionalEspnLeagues.map(league => [league.slug, {
@@ -666,6 +662,7 @@ function fixtureStatusRank(value) {
   return 0;
 }
 for (const rawIncoming of [...previousMatches, ...all]) {
+  if (String(rawIncoming.sport || "").toLowerCase() !== "football") continue;
   if (isGenericTeamName(rawIncoming.home) || isGenericTeamName(rawIncoming.away)) {
     skipped.push({ id: rawIncoming.id || null, sport: rawIncoming.sport || "unknown",
       competition: rawIncoming.competition || null,
@@ -800,9 +797,9 @@ const matches = [...unique.values()].filter(match => {
   const kickoff = Date.parse(match.date || "");
   if (!Number.isFinite(kickoff)) return false;
   const state = String(match.status || "").toLowerCase().replace(/[.\s-]+/g, "_");
-  if (/^(live|live_now|started|match_started|in|in_progress|inprogress|in_play|playing|playing_now|1h|2h|ht|half_time|halftime|q[1-4]|quarter_[1-4]|period_[1-4])$/.test(state)) return true;
-  if (/^(finished|final|full_time|ft|completed|ended|post|after_extra_time)$/.test(state)) return kickoff >= finishedCutoff;
-  return kickoff >= collectionNow && kickoff <= collectionEnd;
+  if (/^(live|live_now|started|match_started|in|in_progress|inprogress|in_play|playing|playing_now|1h|2h|ht|half_time|halftime|q[1-4]|quarter_[1-4]|period_[1-4])$/.test(state)) return false;
+  if (/^(finished|final|full_time|ft|completed|ended|post|after_extra_time)$/.test(state)) return false;
+  return kickoff > collectionNow && kickoff <= collectionEnd;
 }).sort((a, b) => Date.parse(a.date) - Date.parse(b.date));
 // Country metadata. Domestic leagues identify the club country; international
 // competitions use explicit team mappings. Unknown teams are never guessed.
