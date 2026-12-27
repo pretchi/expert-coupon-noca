@@ -357,7 +357,8 @@
         "Signaler les archives vides ou périmées.",
         "Ne jamais transformer un résultat non confirmé en résultat terminé."
       ],
-      "handoff": "Transmettre les anomalies au coordinateur."
+      "handoff": "Transmettre les anomalies au coordinateur.",
+      "status": "paused"
     },
     {
       "id": "archive-research-agent",
@@ -384,7 +385,8 @@
         "Transmettre les résultats confirmés à la mémoire sportive centrale pour consultation par les spécialistes et le simulateur.",
         "Signaler les sports, saisons et marchés sans couverture suffisante."
       ],
-      "handoff": "Transmettre les historiques compatibles à form-analyst, statistics-analyst, verification-agent et independent-simulator. Chaque agent doit filtrer par sport, équipe, compétition et période, puis vérifier la provenance avant utilisation."
+      "handoff": "Transmettre les historiques compatibles à form-analyst, statistics-analyst, verification-agent et independent-simulator. Chaque agent doit filtrer par sport, équipe, compétition et période, puis vérifier la provenance avant utilisation.",
+      "status": "paused"
     }
   ],
   "execution_contract": "Chaque agent peut choisir librement sa méthode et ajouter des sous-tâches utiles dans son domaine. Le coordinateur fixe les objectifs et priorités, les dépendances restent non bloquantes. Les exécuteurs déterministes actuels ne doivent pas être présentés comme des agents LLM autonomes. Une mission n'est terminée qu'après une sortie réelle, datée et vérifiable."
