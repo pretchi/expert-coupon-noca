@@ -83,3 +83,29 @@ test("keeps every additional numeric source metric in the profile instead of fil
  assert.equal(result.home.metrics.bigchancecreated.average,4);
  assert.equal(result.event_prediction_markets.team_profiles.home.metrics.bigchancecreated.average,4);
 });
+
+test("integrates verified SportScore football detail statistics with sample sizes and provenance",()=>{
+ const now=Date.parse("2026-12-26T12:00:00Z");
+ const matches={matches:[{id:"upcoming",sport:"football",home:"Team A",away:"Team B",date:"2026-12-27T18:00:00Z"}]};
+ const details={details:{
+  "finished-1":{
+   home:"Team A",away:"Team B",date:"2026-12-20T18:00:00Z",status:"finished",
+   _expert_coupon_retrieved_at:"2026-12-21T10:00:00Z",
+   statistics:[
+    {name:"Total Shots",home:14,away:8},
+    {name:"Shots on Target",home:6,away:3},
+    {name:"Corners",home:7,away:2},
+    {name:"Possession",home:"58%",away:"42%"}
+   ]
+  }
+ }};
+ const result=buildMatchStatistics(matches,{events:{}},now,[],[],details).fixtures.upcoming;
+ assert.equal(result.home.sample_size,1);
+ assert.equal(result.home.metrics.totalShots.average,14);
+ assert.equal(result.home.metrics.totalShots.sample_size,1);
+ assert.deepEqual(result.home.metrics.totalShots.sources,["SportScore"]);
+ assert.ok(result.home.metrics.totalShots.source_urls.includes("https://sportscore.com/"));
+ assert.equal(result.away.metrics.wonCorners.average,2);
+ assert.equal(result.home.metrics.possessionPct.average,58);
+ assert.ok(result.sources_used.includes("SportScore"));
+});
