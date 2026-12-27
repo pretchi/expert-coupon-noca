@@ -45,7 +45,9 @@ const sportRows = Object.entries(research.sport_coverage || {});
 const sportArchiveTotal = sportRows.reduce((sum, [, row]) => sum + Number(row.archived_records || 0), 0);
 const sportVerifiedTotal = sportRows.reduce((sum, [, row]) => sum + Number(row.verified_finished || 0), 0);
 if (!sportRows.length) fail("per-sport archive coverage is missing");
-if (sportArchiveTotal !== Number(index.total_archived || 0)) fail("per-sport archive totals do not match the archive index");
+// The archive index counts raw rows; research deduplicates repeated event IDs.
+if (sportArchiveTotal > Number(index.total_archived || 0)) fail("unique per-sport archive totals exceed the raw archive index");
+if (sportArchiveTotal > Number(coverage.archive_records_read || 0)) fail("unique per-sport archive totals exceed records read");
 if (sportVerifiedTotal !== Number(coverage.verified_finished || 0)) fail("per-sport verified totals do not match overall coverage");
 for (const [sport, row] of sportRows) {
   if (Number(row.verified_finished || 0) > Number(row.explicitly_finished || 0) ||
@@ -54,7 +56,10 @@ for (const [sport, row] of sportRows) {
   }
 }
 if (!Array.isArray(research.retrieval_index)) fail("archive research retrieval index is missing");
-if (research.retrieval_index.length !== Number(coverage.archive_records_read || 0)) fail("retrieval index count differs from records read");
+// The retrieval index is deduplicated and intentionally capped (currently 5,000 rows).
+const retrievalLimit = Math.max(1, Number(intelligence.retrieval_index_policy?.maximum_records || 5000));
+const expectedRetrievalRows = Math.min(sportArchiveTotal, retrievalLimit);
+if (research.retrieval_index.length !== expectedRetrievalRows) fail("bounded retrieval index count differs from unique archived records");
 
 let usableTeamResults = 0;
 for (const [teamKey, team] of Object.entries(research.teams || {})) {
