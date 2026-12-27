@@ -52,46 +52,6 @@ for (const [index, league] of leagues.entries()) {
       }
     }
 
-    // Also load the league's complete team catalogue, not only teams playing today.
-    // This supplies exact ESPN fallback badges for future fixtures across the season.
-    try {
-      const teamsUrl = `https://site.api.espn.com/apis/site/v2/sports/${league.sport}/${league.slug}/teams?limit=1000`;
-      const teamsResponse = await fetch(teamsUrl, {
-        headers: { accept: "application/json", "user-agent": "ExpertCoupon-team-badges/1.0" },
-        signal: AbortSignal.timeout(10000)
-      });
-      if (!teamsResponse.ok) throw new Error(`HTTP ${teamsResponse.status}`);
-      const teamsPayload = await teamsResponse.json();
-      const listedTeams = (teamsPayload.sports || [])
-        .flatMap(sport => sport.leagues || [])
-        .flatMap(item => item.teams || [])
-        .map(item => item.team || item)
-        .filter(Boolean);
-      for (const team of listedTeams) {
-        const logo = team.logo || team.logos?.find(item => item?.href)?.href || null;
-        if (!logo) continue;
-        let parsed;
-        try { parsed = new URL(logo); } catch { continue; }
-        if (parsed.protocol !== "https:" || !parsed.hostname.endsWith("espncdn.com")) continue;
-        const names = [...new Set([
-          team.displayName,
-          team.location && team.name ? `${team.location} ${team.name}` : null,
-          team.shortDisplayName,
-          team.name
-        ].filter(value => typeof value === "string" && value.trim()))];
-        if (!names.length) continue;
-        teams.push({
-          sport: league.dataSport,
-          league: league.slug,
-          team_id: team.id ? String(team.id) : null,
-          names,
-          logo: parsed.href
-        });
-      }
-    } catch (error) {
-      errors.push({ sport: league.dataSport, league: league.slug, endpoint: "teams", error: String(error) });
-      console.warn(`Catalogue complet ESPN indisponible pour ${league.slug}: ${error}`);
-    }
   } catch (error) {
     errors.push({ sport: league.dataSport, league: league.slug, error: String(error) });
     console.warn(`Tableau ESPN indisponible pour ${league.slug}: ${error}`);
