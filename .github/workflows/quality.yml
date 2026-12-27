@@ -25,6 +25,8 @@ jobs:
         uses: actions/setup-node@v4
         with:
           node-version: 22
+      - name: Restore active fixtures from preserved shards
+        run: node scripts/restore-matches.mjs
       - name: Check whitespace and patch integrity
         run: git diff --check origin/main...HEAD
       - name: Check JavaScript syntax without calling APIs
