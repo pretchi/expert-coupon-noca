@@ -203,9 +203,10 @@ const todayParts = parts(new Date(), { year: "numeric", month: "2-digit", day: "
 const currentLocalDateKey = `${todayParts.year}-${todayParts.month}-${todayParts.day}`;
 
 for (const match of matches) {
-  // Keep valid upcoming fixtures even when their source URL is not attached yet.
-  // Missing provenance must be reported, not used to hide an otherwise valid match.
-  if (String(match.status || "").toLowerCase() !== "upcoming") continue;
+  // Keep scheduled fixtures even when providers use different pre-match status labels.
+  // Only terminal records are excluded; missing provenance is reported, not hidden.
+  const fixtureStatus = String(match.status || "").trim().toLowerCase().replace(/[ -]+/g, "_");
+  if (["finished", "final", "completed", "cancelled", "canceled", "abandoned", "postponed_indefinitely"].includes(fixtureStatus)) continue;
   const timestamp = Date.parse(match.date);
   if (!Number.isFinite(timestamp)) {
     unscheduled.push({
