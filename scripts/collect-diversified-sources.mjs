@@ -84,7 +84,7 @@ async function collectSportingEvents(existingFixtures) {
     if (!validTeam(home) || !validTeam(away) || home.toLowerCase() === away.toLowerCase()
       || !/^\d{4}-\d{2}-\d{2}$/.test(date) || !/^([01]\d|2[0-3]):[0-5]\d$/.test(time)) { rejected++; continue; }
     const kickoff = new Date(date + "T" + time + ":00Z");
-    if (!Number.isFinite(kickoff.getTime()) || kickoff <= now || kickoff.getTime() > now.getTime() + 48 * HOUR) { rejected++; continue; }
+    if (!Number.isFinite(kickoff.getTime()) || kickoff <= now || kickoff.getTime() > now.getTime() + 7 * 24 * HOUR) { rejected++; continue; }
     const sourceUrl = sport === "basketball" ? "https://sporting-events.org/data/nba/" : "https://sporting-events.org/data/";
     const eventUrl = String(event.url || "").startsWith("https://sporting-events.org/event/") ? event.url : sourceUrl;
     const ext = `sporting-events:${sport}:${event.match ?? event.id ?? norm(home)+"-"+norm(away)}:${date}`;
@@ -163,7 +163,7 @@ async function collectSportsEvents24() {
         const sportValue=String(event.sport||event.sport_name||sport).toLowerCase();
         const normalizedSport=/basket/.test(sportValue)?"basketball":/football|soccer/.test(sportValue)?"football":sport;
         if(!id||!validTeam(home)||!validTeam(away)||home.toLowerCase()===away.toLowerCase()||!Number.isFinite(date.getTime()))return null;
-        if(date<=now||date.getTime()>now.getTime()+48*HOUR)return null;
+        if(date<=now||date.getTime()>now.getTime()+7*24*HOUR)return null;
         return {id:"sportsevents24:"+normalizedSport+":"+id,sport:normalizedSport,home,away,date:date.toISOString(),
           competition:String(event.tournament_name||event.tournament||event.competition||event.league||"SportsEvents24"),
           status:"upcoming",venue:event.venue||event.city||null,source:"SportsEvents24",
