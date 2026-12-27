@@ -51,6 +51,8 @@ export async function readIndexedJson(filePath, { idsByCollection = null } = {})
 }
 
 export async function writeIndexedJson(filePath, payload, configs) {
+  let previousPayload = null;
+  try { previousPayload = await readIndexedJson(filePath); } catch {}
   const output = structuredClone(payload);
   const directory = path.basename(filePath, path.extname(filePath)) + "-details";
   const rootDir = path.join(path.dirname(filePath), directory);
@@ -67,13 +69,17 @@ export async function writeIndexedJson(filePath, payload, configs) {
     const entries = kind === "array"
       ? source.map((value, index) => [String(config.key?.(value, index) ?? value?.id ?? value?.match_id ?? index), value])
       : Object.entries(source);
+    const previousCollection = getAt(previousPayload || {}, field);
+    const previousById = Array.isArray(previousCollection)
+      ? new Map(previousCollection.map((value, index) => [String(config.key?.(value, index) ?? value?.id ?? value?.match_id ?? index), value]))
+      : previousCollection && typeof previousCollection === "object" ? previousCollection : {};
     const seen = new Set();
     const normalized = entries.map(([rawKey, value], index) => {
       let key = String(rawKey || "");
       if (!key) key = "record-" + index;
       if (seen.has(key)) key += "#" + index;
       seen.add(key);
-      return [key, value];
+      return [key, preserveUnchangedTimestamps(value, previousById[key])];
     });
     const chunkSize = Math.max(1, Number(config.chunkSize) || 100);
     const shards = [];
