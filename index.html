@@ -1246,7 +1246,11 @@ function renderAnalysisShelf(base){
   return outcomes.length>0||(Number.isFinite(Number(goals.home))&&Number.isFinite(Number(goals.away)));
  };
  const analyzed=(base||[]).filter(m=>{
-  if(!m||String(m.status||'').toLowerCase()!=='upcoming'||!Number.isFinite(Date.parse(m.date))||Date.parse(m.date)<=now)return false;
+  if(!m||String(m.status||'').toLowerCase()!=='upcoming'||!Number.isFinite(Date.parse(m.date)))return false;
+  const kickoff=Date.parse(m.date),matchDay=dayKey(m.date),todayKey=dayKey(now);
+  const matchStatus=String(m.match_status||m.event_status||m.fixture_status||'').toLowerCase();
+  if(['finished','complete','completed','final','ft','ended','after extra time','after penalties'].includes(matchStatus))return false;
+  if(kickoff<=now&&matchDay!==todayKey)return false;
   if(m.sport==='football')return hasSimulation(m)||m.prediction?.status==='available';
   if(m.sport==='basketball')return m.basketball_analysis?.status==='available'&&!!m.basketball_analysis?.projection;
   return m.analysis_status==='available'||m.analysis?.status==='available'||m.sport_analysis?.status==='available';
