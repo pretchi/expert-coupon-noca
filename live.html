@@ -104,7 +104,7 @@ function normalize(m){
  const live=m.is_live===true||m.live===true||m.in_play===true||/live|in.play|1st.half|2nd.half|half.time|halftime|extra.time|penalt|period [1-9]|quarter [1-4]|^(ht|1h|2h|q[1-4])$/.test(st);
  const finished=m.finished===true||m.is_finished===true||/finished|complete|full.time|^ft$|ended/.test(st);
  const ht=val(m.home_team,m.home,m.team_home,m.competitors?.[0]),at=val(m.away_team,m.away,m.team_away,m.competitors?.[1]);
- const image=v=>{if(typeof v==="string"&&/^https?:\\/\\//i.test(v))return v;if(v&&typeof v==="object")return val(v.logo_url,v.logo,v.image_url,v.image,v.crest_url,v.crest,v.badge_url,v.badge,v.photo_url,v.team_logo,v.team?.logo_url,v.team?.logo)||null;return null;};
+ const image=v=>{if(typeof v==="string"&&/^https?:\/\//i.test(v))return v;if(v&&typeof v==="object")return val(v.logo_url,v.logo,v.image_url,v.image,v.crest_url,v.crest,v.badge_url,v.badge,v.photo_url,v.team_logo,v.team?.logo_url,v.team?.logo)||null;return null;};
  const homeLogo=val(m.home_team_logo,m.home_logo,m.team_home_logo,m.home_crest,m.home_badge,image(ht),image(m.competitors?.[0]))||null;
  const awayLogo=val(m.away_team_logo,m.away_logo,m.team_away_logo,m.away_crest,m.away_badge,image(at),image(m.competitors?.[1]))||null;
  return {sport:"football",league:name(val(m.competition,m.league,m.tournament,m.event_name))||"Football",home:name(ht),away:name(at),homeLogo,awayLogo,date:val(m.start_time,m.kickoff,m.datetime,m.date_time,m.date),status:live?"live":finished?"finished":"upcoming",period:val(m.minute,m.elapsed,m.time_status,m.status_text),homeScore:val(m.home_score,m.score_home,m.homeScore,m.score?.home,m.scores?.home)??null,awayScore:val(m.away_score,m.score_away,m.awayScore,m.score?.away,m.scores?.away)??null};
