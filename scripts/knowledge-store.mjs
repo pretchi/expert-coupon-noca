@@ -1,5 +1,6 @@
 import fs from "node:fs/promises";
 import path from "node:path";
+import { readIndexedJson, writeIndexedJson } from "./indexed-match-store.mjs";
 
 const DEFAULT_SHARD_COUNT = 32;
 const FIXTURE_PATTERN = /^fixtures-\\d{2}\\.json$/;
