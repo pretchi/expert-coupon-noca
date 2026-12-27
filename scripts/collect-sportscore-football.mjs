@@ -19,31 +19,37 @@ const rowsFrom = p => {
   return [];
 };
 const dateOf = m => {
-  for (const v of [m.start_time,m.kickoff,m.datetime,m.date_time,m.utcDate,m.match_date,m.date,m.time]) {
+  for (const v of [m.start_time,m.kickoff,m.kickoff_at,m.scheduled_at,m.start_at,m.start,m.datetime,m.date_time,m.utcDate,m.date_utc,m.match_date,m.match_time,m.time,m.date]) {
     if (!v) continue;
-    const d = new Date(v);
+    const d = new Date(typeof v === "number" ? (v < 100000000000 ? v * 1000 : v) : v);
     if (Number.isFinite(d.getTime())) return d.toISOString();
   }
   return null;
 };
-const teamName = (m,side) => label(first(
-  m[side],m[side+"_team"],m[side+"Team"],m["team_"+side],m[side+"_participant"],
-  m[side+"_competitor"],m[side+"_name"],m[side]?.name
-));
-const compact = (m) => {
+const teamName = (m,side) => {
+  const teams=m.teams||m.participants||m.competitors||{};
+  return label(first(
+    m[side],m[side+"_team"],m[side+"Team"],m["team_"+side],m[side+"_participant"],
+    m[side+"_competitor"],m[side+"_name"],m[side]?.name,
+    teams[side],teams[side+"_team"],teams[side+"Team"],
+    Array.isArray(teams)?teams[side==="home"?0:1]:undefined
+  ));
+};
+const compact = (raw) => {
+  const m=raw?.match||raw?.fixture||raw?.event||raw;
   const home=teamName(m,"home"), away=teamName(m,"away");
-  const id=first(m.id,m.match_id,m.fixture_id,m.event_id,m.slug,m.match?.id);
-  const date=dateOf(m);
+  const id=first(m.id,m.match_id,m.fixture_id,m.event_id,m.slug,raw?.id,raw?.match_id,raw?.fixture_id); 
+  const date=dateOf(m)||dateOf(raw);
   if(!home||!away||home===away||!id||!date) return null;
-  const competition=label(first(m.competition,m.league,m.tournament,m.event_name,m.competition_name,m.league_name,m.competition?.name,m.league?.name)) || "Football";
-  const country=label(first(m.country,m.country_name,m.competition_country,m.league_country,m.competition?.country,m.league?.country));
-  const rawStatus=String(first(m.status,m.match_status,m.state,m.status_text,m.status_detail,"upcoming")).toLowerCase();
+  const competition=label(first(m.competition,m.league,m.tournament,m.event_name,m.competition_name,m.league_name,m.competition?.name,m.league?.name,raw?.competition,raw?.league,raw?.competition?.name,raw?.league?.name)) || "Football";
+  const country=label(first(m.country,m.country_name,m.competition_country,m.league_country,m.competition?.country,m.league?.country,raw?.country,raw?.competition?.country));
+  const rawStatus=String(first(m.status,m.match_status,m.state,m.status_text,m.status_detail,raw?.status,raw?.match_status,"upcoming")).toLowerCase();
   const live=m.is_live===true||m.live===true||m.in_play===true||/(live|in.play|1st.half|2nd.half|half.time|halftime|extra.time|penalt)/.test(rawStatus);
   const finished=/(finished|full.time|final|completed|ended|^ft$)/.test(rawStatus);
   const kickoff=Date.parse(date);
   const status=live?"live":finished?"finished":kickoff>=now.getTime()?"upcoming":"unknown";
   if(!["live","upcoming"].includes(status)) return null;
-  const score=first(m.score,m.scores,m.result);
+  const score=first(m.score,m.scores,m.result,raw?.score,raw?.scores,raw?.result);
   return {
     id:"sportscore-football:"+String(id),sport:"football",home,away,date,competition,
     ...(country?{country}:{}),status,live,
@@ -83,6 +89,7 @@ try {
     const url=API+"/api/v1/fixtures/?sport=football&date="+date+"&limit=500&src=expert-coupon-noca";
     const payload=await fetchJson(url); requests++;
     const rows=rowsFrom(payload); received+=rows.length;
+  if (day===0) status.response_sample={top_level_keys:Object.keys(payload||{}).slice(0,30),row_keys:Object.keys(rows[0]||{}).slice(0,40),nested_match_keys:Object.keys(rows[0]?.match||rows[0]?.fixture||rows[0]?.event||{}).slice(0,40)};
     for(const row of rows){
       const match=compact(row);
       if(!match) continue;
@@ -103,7 +110,7 @@ try {
   }).sort((a,b)=>Date.parse(a.date)-Date.parse(b.date)).slice(0,3000);
   const cache={generated_at:now.toISOString(),provider:"SportScore",endpoint:"/api/v1/fixtures/ by UTC date",requests_made:requests,raw_records_received:received,count:matches.length,matches};
   await writeJson(CACHE,cache);
-  status={...status,provider:"SportScore Football",state:"completed",blocked_until_manual_review:false,requests_made:requests,rows_received:received,fixtures_saved:matches.length,fixtures_in_window:matches.filter(m=>Date.parse(m.date)>=now.getTime()&&Date.parse(m.date)<=end.getTime()).length,checked_at:now.toISOString(),error:null};
+  status={...status,provider:"SportScore Football",state:matches.length?"completed":"no_matches_normalized",blocked_until_manual_review:false,requests_made:requests,rows_received:received,fixtures_saved:matches.length,fixtures_in_window:matches.filter(m=>Date.parse(m.date)>=now.getTime()&&Date.parse(m.date)<=end.getTime()).length,checked_at:now.toISOString(),error:null};
   await writeJson(STATUS,status);
   console.log("SportScore football: "+received+" raw fixtures across "+requests+" daily calls; "+matches.length+" cached; "+status.fixtures_in_window+" upcoming within seven days.");
 } catch(error) {
