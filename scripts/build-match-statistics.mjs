@@ -17,6 +17,7 @@ const sourceName = event => {
     if (host === "site.api.espn.com" || host.endsWith(".espn.com")) return "ESPN";
     if (host === "sportapi.ai" || host.endsWith(".sportapi.ai")) return "SportAPI.ai";
     if (host === "sportscore.com" || host.endsWith(".sportscore.com")) return "SportScore";
+    if (host === "api.openligadb.de" || host.endsWith(".openligadb.de")) return "OpenLigaDB";
   } catch {}
   return "non vérifié";
 };
