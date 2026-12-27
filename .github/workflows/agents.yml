@@ -104,8 +104,6 @@ jobs:
         run: node scripts/run-agent-step.mjs "calendar-organizer" "Organize upcoming fixtures before priority assignment" "scripts/calendar-organizer.mjs"
       - name: Build priority queue from earliest kickoffs
         run: node scripts/run-agent-step.mjs "calendar-priority" "Build priority queue from earliest kickoffs" "scripts/coordinate-agents.mjs"
-      - name: Collect recent team results for priority fixtures
-        run: node scripts/run-agent-step.mjs "recent-form-analysis" "Collect recent team results for priority fixtures" "scripts/analyze-priority-matches.mjs"
       - name: Audit one recent ESPN event for detailed team and player statistics
         continue-on-error: true
         run: node scripts/run-agent-step.mjs "espn-event-statistics-audit" "Audit one recent ESPN event for detailed team and player statistics" "scripts/audit-espn-event-statistics.mjs"
@@ -151,6 +149,8 @@ jobs:
         run: node scripts/run-agent-step.mjs "archive-study" "Audit archive quality and build the retrieval index" "scripts/archive-study-agent.mjs"
       - name: Build the reusable sports knowledge base
         run: node scripts/run-agent-step.mjs "knowledge-base" "Build the reusable sports knowledge base" "scripts/build-knowledge-base.mjs"
+      - name: Analyze all upcoming football matches using the refreshed verified history
+        run: node scripts/run-agent-step.mjs "recent-form-analysis" "Analyze upcoming football fixtures with the refreshed verified team history" "scripts/analyze-priority-matches.mjs"
       - name: Run independent basketball simulations from verified internal history
         run: node scripts/run-agent-step.mjs "basketball-simulation" "Run independent basketball simulations from verified internal history" "scripts/simulate-basketball.mjs"
       - name: Validate internal archive memory and simulator retrieval data
