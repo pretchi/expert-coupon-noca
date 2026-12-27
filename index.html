@@ -372,6 +372,37 @@ dialog#modal .market strong{font-size:14px!important;font-weight:950!important;-
 dialog#modal .market label,
 dialog#modal .market .market-kicker{font-size:11px!important;font-weight:950!important;letter-spacing:.02em}
 dialog#modal .market small{font-size:11px!important;font-weight:750!important}
+
+/* Toute l'affiche du match : libellés et données statistiques plus gras */
+dialog#modal .dossier-body .predictionbox p,
+dialog#modal .dossier-body .predictionbox span,
+dialog#modal .dossier-body .predictionbox li,
+dialog#modal .dossier-body .predictionbox small,
+dialog#modal .dossier-body .predictionbox label,
+dialog#modal .dossier-body .predictionbox td,
+dialog#modal .dossier-body .predictionbox th,
+dialog#modal .dossier-body .predictionbox div,
+dialog#modal .dossier-body .analysisnote p,
+dialog#modal .dossier-body .analysisnote span,
+dialog#modal .dossier-body .analysisnote li,
+dialog#modal .dossier-body .analysisnote small{
+  font-weight:800!important;
+  -webkit-text-stroke:.15px currentColor;
+}
+dialog#modal .dossier-body .predictionbox strong,
+dialog#modal .dossier-body .predictionbox b,
+dialog#modal .dossier-body .analysisnote strong,
+dialog#modal .dossier-body .analysisnote b{
+  font-weight:1000!important;
+  -webkit-text-stroke:.4px currentColor;
+}
+dialog#modal .dossier-body .predictionbox p,
+dialog#modal .dossier-body .predictionbox li,
+dialog#modal .dossier-body .analysisnote p,
+dialog#modal .dossier-body .analysisnote li{
+  font-size:clamp(13px,3.6vw,15px)!important;
+  line-height:1.5!important;
+}
 </style><style id="mobile-only-optimization">
 /* Expert Coupon — interface pensée d'abord pour téléphone */
 *{box-sizing:border-box}
