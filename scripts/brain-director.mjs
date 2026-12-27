@@ -110,20 +110,7 @@ add("independent-simulator", "simulate_independent_match_outcomes", "critical",
   targetIds, "scripts/simulate-matches.mjs + scripts/simulate-basketball.mjs",
   simulationCount > 0 ? "completed" : "queued",
   "Simulation horodatée, probabilités par marché documenté, échantillon et sources; aucune entrée bookmaker.");
-const archiveAt = archive.generated_at || summary.archive_generated_at;
-add("archive-watch-agent", "check_archive_freshness", "normal",
-  "Contrôler la fraîcheur de l'archive et les rencontres terminées.",
-  [], "scripts/archive.mjs", freshHours(archiveAt, 36) ? "completed" : "review_required",
-  "Index d'archive horodaté et cohérent.");
-const archiveResearchFresh = freshHours(archiveResearch.generated_at, 36);
-const confirmedArchiveScores = Number(archiveResearch.coverage?.verified_finished || archiveResearch.coverage?.confirmed_score_records || 0);
-const archiveMemoryReady = archiveResearchFresh &&
-  Number(archiveResearch.coverage?.archive_records_read || archiveResearch.coverage?.archive_entries || 0) > 0;
-add("archive-research-agent", "study_and_index_verified_historical_archives", "high",
-  "Étudier les archives terminées, extraire les résultats prouvés et préparer une mémoire historique réutilisable par le simulateur.",
-  [], "scripts/archive-research-agent.mjs",
-  archiveMemoryReady ? "completed" : "review_required",
-  "Index interne horodaté par sport, équipe, compétition et confrontation. Scores confirmés avec provenance : " + confirmedArchiveScores + ".");
+// Les agents ne lancent plus de missions de surveillance ou de recherche d'archives.
 const counts = Object.fromEntries(["completed", "in_progress", "queued", "review_required"].map(status =>
   [status, orders.filter(order => order.status === status).length]));
 const output = {
