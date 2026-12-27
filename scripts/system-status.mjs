@@ -150,9 +150,9 @@ const report = {
   schema_version: 1, generated_at: nowIso, timezone: "Africa/Algiers",
   overall_status: issues.some(issue => issue.severity === "critical" || issue.severity === "high") ? "attention_required" : "operational",
   automation: {
-    collector: "scheduled_every_4_hours",
-    coordinator: "runs_after_successful_collection",
-    publication: "runs_after_successful_collection_and_successful_coordination",
+    collector: "scheduled_hourly_at_minute_17",
+    coordinator: "scheduled_every_2_hours_at_minute_13_and_after_successful_collection",
+    publication: "after_successful_collection_and_successful_coordination",
     sequence: ["Collecte des rencontres", "Contrôle et coordination des agents", "Cerveau central et état général", "Publication GitHub Pages"],
     api_policy: "APIs facultatives uniquement avec quota gratuit confirmé; aucune facturation autorisée."
   },
