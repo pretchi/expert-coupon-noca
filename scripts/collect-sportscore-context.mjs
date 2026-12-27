@@ -225,7 +225,7 @@ for (const match of [...matches, ...seedMatches]) {
   const competitionData = competitionRaw ? {
     standings:{standings:compactRows(competitionRaw.standings,["standings","table","rows","teams"],20)},
     top_scorers:compactRows(competitionRaw.top_scorers,["players","scorers","top_scorers","rows"],12),
-    top_assists:compactRows(competitionRaw.top_assists,["players","assists","rows"],12)
+    top_assists:compactRows(competitionRaw.top_assists,["players","assists","top_assists","rows"],12)
   } : null;
   const h2hKey = homeSlug && awaySlug ? [homeSlug, awaySlug].sort().join("|") : null;
   const h2hRaw = h2hKey ? cache.head_to_head[h2hKey]?.data || null : null;
