@@ -316,7 +316,7 @@ dialog#matchDialog.inline-details .dossier-nav{position:static}
 
 .date-time-filter{margin:0 0 13px;padding:13px;border:1px solid #294969;border-radius:14px;background:linear-gradient(145deg,#102641,#09182b);box-shadow:0 8px 22px #0003}
 .filter-title{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:11px}.filter-title strong{font-size:13px;color:#f4c64f}.filter-title span{font-size:10px;color:#9eb4cf}
-.date-parts{display:grid;grid-template-columns:1fr 1.2fr 1.2fr;gap:7px;margin-bottom:9px}
+.date-parts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px;margin-bottom:9px}
 .time-parts{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 .date-parts label,.time-parts label{display:flex;flex-direction:column;gap:5px;color:#a9bdd5;font-size:10px;font-weight:800}
 .filter-select{width:100%;min-width:0;min-height:40px;padding:8px;border:1px solid #315273;border-radius:9px;background:#071629;color:#f5f8ff;font:inherit;font-size:13px}
@@ -359,7 +359,8 @@ dialog#matchDialog .predictionbox a{color:#245b69!important}
 <section class="date-time-filter" aria-label="Filtrer les rencontres par date et heure">
  <div class="filter-title"><strong>📅 Choisir une date et une heure</strong><span>Heure d’Algérie</span></div>
  <div class="date-parts">
-  <label>Jour<select id="filterDay" class="filter-select"></select></label>
+  <label>Jour de<select id="filterStartDay" class="filter-select"></select></label>
+  <label>Jour à<select id="filterEndDay" class="filter-select"></select></label>
   <label>Mois<select id="filterMonth" class="filter-select"></select></label>
   <label>Année<select id="filterYear" class="filter-select"></select></label>
  </div>
@@ -433,13 +434,17 @@ function localDateAndMinutes(match){
 function passesDateTimeFilter(match){
  if(!dateTimeFilter)return true;
  const local=localDateAndMinutes(match);if(!local)return false;
- return local.date===dateTimeFilter.date&&local.minutes>=dateTimeFilter.start&&local.minutes<=dateTimeFilter.end;
+ if(local.date<dateTimeFilter.startDate||local.date>dateTimeFilter.endDate)return false;
+ if(local.date===dateTimeFilter.startDate&&local.minutes<dateTimeFilter.start)return false;
+ if(local.date===dateTimeFilter.endDate&&local.minutes>dateTimeFilter.end)return false;
+ return true;
 }
 function setupDateTimeControls(){
  const nowParts=new Intl.DateTimeFormat('en-GB',{timeZone:'Africa/Algiers',year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).formatToParts(new Date());
  const part=k=>nowParts.find(x=>x.type===k)?.value||'00';
  const fill=(id,values,selected)=>{$(id).innerHTML=values.map(([v,l])=>'<option value="'+v+'"'+(v===selected?' selected':'')+'>'+l+'</option>').join('');};
- fill('filterDay',Array.from({length:31},(_,i)=>{const v=String(i+1).padStart(2,'0');return [v,v];}),part('day'));
+ const days=Array.from({length:31},(_,i)=>{const v=String(i+1).padStart(2,'0');return [v,v];});
+ fill('filterStartDay',days,part('day'));fill('filterEndDay',days,part('day'));
  fill('filterMonth',Array.from({length:12},(_,i)=>{const v=String(i+1).padStart(2,'0');return [v,v];}),part('month'));
  const year=Number(part('year'));fill('filterYear',Array.from({length:8},(_,i)=>{const v=String(year-1+i);return [v,v];}),String(year));
  const hours=Array.from({length:24},(_,i)=>{const v=String(i).padStart(2,'0');return [v,v];});
@@ -447,17 +452,19 @@ function setupDateTimeControls(){
  fill('filterStartHour',hours,'00');fill('filterStartMinute',minutes,'00');fill('filterEndHour',hours,'23');fill('filterEndMinute',minutes,'59');
 }
 function applyDateTimeFilter(){
- const day=$('filterDay').value,month=$('filterMonth').value,year=$('filterYear').value;
- const date=year+'-'+month+'-'+day,check=new Date(date+'T12:00:00Z');
- if(check.getUTCFullYear()!==Number(year)||check.getUTCMonth()+1!==Number(month)||check.getUTCDate()!==Number(day)){
-  $('dateTimeFilterStatus').textContent='Cette date n’existe pas. Vérifie le jour et le mois.';return;
+ const startDay=$('filterStartDay').value,endDay=$('filterEndDay').value,month=$('filterMonth').value,year=$('filterYear').value;
+ const startDate=year+'-'+month+'-'+startDay,endDate=year+'-'+month+'-'+endDay;
+ const validDate=value=>{const [y,mo,d]=value.split('-').map(Number),check=new Date(Date.UTC(y,mo-1,d));return check.getUTCFullYear()===y&&check.getUTCMonth()+1===mo&&check.getUTCDate()===d;};
+ if(!validDate(startDate)||!validDate(endDate)){
+  $('dateTimeFilterStatus').textContent='Un des jours choisis n’existe pas dans ce mois. Vérifie les dates.';return;
  }
+ if(startDate>endDate){$('dateTimeFilterStatus').textContent='Le jour de fin doit être égal ou après le jour de début.';return;}
  const start=Number($('filterStartHour').value)*60+Number($('filterStartMinute').value);
  const end=Number($('filterEndHour').value)*60+Number($('filterEndMinute').value);
  if(end<start){$('dateTimeFilterStatus').textContent='L’heure de fin doit être après l’heure de début.';return;}
- dateTimeFilter={date,start,end};selected='all';render();
+ dateTimeFilter={startDate,endDate,start,end};selected='all';render();
  const fmt=n=>String(Math.floor(n/60)).padStart(2,'0')+':'+String(n%60).padStart(2,'0');
- $('dateTimeFilterStatus').textContent='Filtre actif : '+day+'/'+month+'/'+year+' · de '+fmt(start)+' à '+fmt(end)+' (heure d’Algérie).';
+ $('dateTimeFilterStatus').textContent='Filtre actif : du '+startDay+'/'+month+'/'+year+' au '+endDay+'/'+month+'/'+year+' · de '+fmt(start)+' à '+fmt(end)+' (heure d’Algérie).';
 }
 
 function initials(name){return String(name||'?').trim().split(/\s+/).filter(Boolean).slice(0,2).map(x=>x[0]).join('').toUpperCase();}
