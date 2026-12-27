@@ -21,7 +21,7 @@ Plateforme sportive multi-sports : football, basketball, cricket et tennis.
 
 ## Collecte automatique
 Le workflow `.github/workflows/collect.yml` s'exécute toutes les 4 heures. Le workflow `.github/workflows/agents.yml` démarre après chaque collecte réussie. Il peut aussi être lancé manuellement depuis **Actions → Collect sports fixtures → Run workflow**.
-Les fichiers produits comprennent `data/matches.json`, `data/agent-board.json`, `data/brain-orders.json`, `data/agent-health.json` et `data/system-status.json`. Le tableau de pilotage est disponible dans `status.html`.
+Les fichiers produits comprennent `data/matches-manifest.json`, `data/matches-shards/`, `data/agent-board.json`, `data/brain-orders.json`, `data/agent-health.json` et `data/system-status.json`. Le tableau de pilotage est disponible dans `status.html`.
 
 ## Publication du site
 Dans **Settings → Pages → Build and deployment**, sélectionner **GitHub Actions** comme source. Le workflow `.github/workflows/pages.yml` publie ensuite le site.
