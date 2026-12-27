@@ -418,11 +418,11 @@
       ],
       "mode": "scheduled_collector",
       "status": "active",
-      "schedule": "One request maximum per four-hour slot; cached; completed matches only; no live feed",
+      "schedule": "One tennis matches request per four-hour slot plus up to 20 missing completed-match detail requests; cached; no live feed",
       "api_key_required": false,
       "data_license": "Free public /api/widget/ API under SportScore API terms; attribution required",
       "attribution": "Powered by SportScore · https://sportscore.com/",
-      "publication_review": "Use only documented /api/widget/ endpoints covered by the free terms. No /api/v1/ endpoint use. Do not ingest or display live matches. Pause automatically on HTTP 403/429; no retries within a slot. Cache normalized match data, retain provenance and visible attribution. Current widget matches endpoint exposes live/recent data, not a guaranteed complete future tennis schedule."
+      "publication_review": "Use only documented /api/widget/ endpoints covered by the free terms. No /api/v1/ endpoint use. Collect completed matches only; fetch up to 20 missing match details per four-hour slot with 300 ms spacing. No live matches or bookmaker odds. Pause automatically on HTTP 403/429; no retries. Cache normalized match data, retain provenance and visible attribution. The widget matches endpoint does not guarantee a complete future tennis schedule."
     }
   ],
   "candidate_sources": [
