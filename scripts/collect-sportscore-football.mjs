@@ -8,25 +8,25 @@ const cycle = Math.floor(now.getTime() / (4 * 60 * 60 * 1000));
 const timeout = ms => AbortSignal.timeout(ms);
 
 const competitions = [
-  ["Bundesliga","gy0or5jhg6qwzv3"],["German Bundesliga Cup","56ypq3nhze2md7o"],
-  ["DFB Pokal","l965mkyhn0r1ge4"],["DFL Supercup","z318q66hjyqo9jd"],
-  ["German Bundesliga 2","kn54qllhjzqvy9d"],["German 3.Liga","d23xmvkh4pqg8ny"],
-  ["German Frauen Bundesliga","jednm9whgoryox8"],["German Bundesliga 5","8y39mp1hjoemojx"],
-  ["German Women's Bundesliga II","j1l4rjnhz53m7vx"],["German Junioren Bundesliga Cup","8y39mp1h18mojxg"],
-  ["Fußball-Landesliga","e4wyrn4hvgnq86p"],["GER JBH","9dn1m1ghp6ymoep"],
-  ["GER Reg W","9dn1m1ghpw9moep"],["GMR U19","9k82rekh3lerepz"],
-  ["GR CUP W","e4wyrn4hx55q86p"],["Ger-V","kn54qllhjyoqvy9"],
-  ["GerS","vl7oqdehlz8r510"],["German Audi Cup","gpxwrxlh9pryk0j"],
-  ["German Bavaria League","p4jwq2gh792m0ve"],["German Bayern State Premier League","8y39mp1h52lmojx"],
-  ["German Berlin Cup","56ypq3nhwjkmd7o"],["German Landespokal","j1l4rjnhx8xm7vx"],
-  ["German NOFV-Oberliga","l965mkyh46dr1ge"],["German Oberliga Niedersachsen","z318q66h059qo9j"],
-  ["German Oberliga Westfalen","kdj2ryohjv4q1zp"],["German Regionalliga","4zp5rzghx5q82w1"],
-  ["German Regionalliga Play-off","gpxwrxlh189ryk0"],["German Schleswig Holstein Liga","kjw2r09hx4prz84"],
-  ["German Super Cup Women","v2y8m4zh6dkql07"],["German U17 Youth League","j1l4rjnhk9m7vx5"],
-  ["German U19 Cup","gpxwrxlh9edryk0"],["German U19 Youth League","p4jwq2gh7gm0veo"],
-  ["German Winter Cup","kdj2ryohj6nq1zp"],["German Women's Cup","9k82rekh34repzj"],
-  ["German Women's League Cup","9dn1m1gh8jmoepl"],["Germany BC","kn54qllhj3oqvy9"],
-  ["GermanyY U19 P","l965mkyhz4kr1ge"],["Telekom Cup","e4wyrn4hvkq86pv"]
+  ["Bundesliga","bundesliga"],["German Bundesliga Cup","german-bundesliga-cup"],
+  ["DFB Pokal","dfb-pokal"],["DFL Supercup","dfl-supercup"],
+  ["German Bundesliga 2","german-bundesliga-2"],["German 3.Liga","german-3liga"],
+  ["German Frauen Bundesliga","german-frauen-bundesliga"],["German Bundesliga 5","german-bundesliga-5"],
+  ["German Women's Bundesliga II","german-womens-bundesliga-ii"],["German Junioren Bundesliga Cup","german-junioren-bundesliga-cup"],
+  ["Fußball-Landesliga","fuball-landesliga"],["GER JBH","ger-jbh"],
+  ["GER Reg W","ger-reg-w"],["GMR U19","gmr-u19"],
+  ["GR CUP W","gr-cup-w"],["Ger-V","ger-v"],
+  ["GerS","gers"],["German Audi Cup","german-audi-cup"],
+  ["German Bavaria League","german-bavaria-league"],["German Bayern State Premier League","german-bayern-state-premier-league"],
+  ["German Berlin Cup","german-berlin-cup"],["German Landespokal","german-landespokal"],
+  ["German NOFV-Oberliga","german-nofv-oberliga"],["German Oberliga Niedersachsen","german-oberliga-niedersachsen"],
+  ["German Oberliga Westfalen","german-oberliga-westfalen"],["German Regionalliga","german-regionalliga"],
+  ["German Regionalliga Play-off","german-regionalliga-play-off"],["German Schleswig Holstein Liga","german-schleswig-holstein-liga"],
+  ["German Super Cup Women","german-super-cup-women"],["German U17 Youth League","german-u17-youth-league"],
+  ["German U19 Cup","german-u19-cup"],["German U19 Youth League","german-u19-youth-league"],
+  ["German Winter Cup","german-winter-cup"],["German Women's Cup","german-womens-cup"],
+  ["German Women's League Cup","german-womens-league-cup"],["Germany BC","germany-bc"],
+  ["GermanyY U19 P","germanyy-u19-p"],["Telekom Cup","telekom-cup"]
 ];
 
 const first = (...values) => values.find(v => v !== undefined && v !== null && v !== "");
