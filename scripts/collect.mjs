@@ -547,26 +547,29 @@ if (SPORTAPI_ONLY) console.log("Secondary fixture-provider requests disabled; Sp
 all.push(...diversifiedFixtures);
 all.push(...sportScoreTennisResults);
 
-// SportScore football cache: Germany-filtered recent matches are merged into
-// the central calendar; live scores remain on the dedicated live page.
-let sportScoreGermanMatches = [];
+// SportScore supplies a date-based worldwide fixture calendar. Merge all
+// verified upcoming/live fixtures, not only German teams or the live widget.
+let sportScoreFootballMatches = [];
 try {
   const sportScoreCache = JSON.parse(await fs.readFile("data/sportscore-football-cache.json", "utf8"));
-  sportScoreGermanMatches = Array.isArray(sportScoreCache.german_matches) ? sportScoreCache.german_matches : [];
+  sportScoreFootballMatches = Array.isArray(sportScoreCache.matches) ? sportScoreCache.matches : [];
 } catch {}
-all.push(...sportScoreGermanMatches.map(match => ({
+all.push(...sportScoreFootballMatches.map(match => ({
   ...match,
-  sources: ["SportScore"],
-  source_records: [{
-    source: "SportScore",
-    source_url: "https://sportscore.com/",
-    external_id: String(match.sportscore_match_id || match.id || ""),
-    verified_at: match.verified_at || new Date().toISOString(),
-    role: "german_football_recent_matches",
-    attribution: "Powered by SportScore"
-  }]
+  sources: [...new Set([...(match.sources || []), "SportScore"])],
+  source_records: [
+    ...(match.source_records || []).filter(row => row.source !== "SportScore"),
+    {
+      source: "SportScore",
+      source_url: "https://sportscore.com/",
+      external_id: String(match.sportscore_match_id || match.id || ""),
+      verified_at: match.verified_at || new Date().toISOString(),
+      role: "global_football_fixtures",
+      attribution: "Powered by SportScore"
+    }
+  ]
 })));
-console.log("SportScore German football cache merged:", sportScoreGermanMatches.length);
+console.log("SportScore global football fixtures merged:", sportScoreFootballMatches.length);
 
 
 // Conservative aliases for known source naming differences. Avoid broad
