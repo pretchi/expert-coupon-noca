@@ -5,7 +5,7 @@ const CACHE = "data/sportscore-basketball-cache.json";
 const DETAILS = "data/sportscore-basketball-details-cache.json";
 const STATUS = "data/sportscore-basketball-status.json";
 const now = new Date();
-const WINDOW_DAYS = 7;
+const WINDOW_DAYS = 14;
 const DETAIL_REFRESH_MS = 12 * 60 * 60 * 1000;
 const MAX_DETAILS = 30;
 const first = (...values) => values.find(value => value !== undefined && value !== null && value !== "");
@@ -50,7 +50,7 @@ const compact = raw => {
   const finished=/(finished|full.time|final|completed|ended|^ft$)/.test(rawStatus);
   const kickoff=Date.parse(date);
   const status=live?"live":finished?"finished":kickoff>=now.getTime()?"upcoming":"unknown";
-  if(!["live","upcoming"].includes(status))return null;
+  if(!["live","upcoming","finished"].includes(status))return null;
   const score=first(m.score,m.scores,m.result,raw?.score,raw?.scores,raw?.result);
   const homeTeam=teamObject(m,"home"),awayTeam=teamObject(m,"away");
   return {
@@ -77,7 +77,7 @@ await fs.mkdir("data",{recursive:true});
 let status=await read(STATUS,{provider:"SportScore Basketball",state:"not_checked",requests_made:0,blocked_until_manual_review:false});
 const old=await read(CACHE,{matches:[]});
 if(status.blocked_until_manual_review){console.log("SportScore basketball paused after previous refusal.");process.exit(0);}
-const start=new Date(Date.UTC(now.getUTCFullYear(),now.getUTCMonth(),now.getUTCDate()));
+const start=new Date(Date.UTC(now.getUTCFullYear(),now.getUTCMonth(),now.getUTCDate())-7*86400000);
 const end=new Date(start.getTime()+WINDOW_DAYS*86400000);
 const collected=[];let requests=0,received=0;
 try{
@@ -85,18 +85,21 @@ try{
   const date=new Date(start.getTime()+day*86400000).toISOString().slice(0,10);
   const payload=await fetchJson(API+"/api/v1/fixtures/?sport=basketball&date="+date+"&limit=500&src=expert-coupon-noca");
   requests++;const rows=rowsFrom(payload);received+=rows.length;
-  for(const row of rows){const match=compact(row);if(!match)continue;const kickoff=Date.parse(match.date);if(kickoff>=now.getTime()&&kickoff<=end.getTime()+86400000)collected.push(match);}
+  for(const row of rows){const match=compact(row);if(!match)continue;const kickoff=Date.parse(match.date);if(kickoff>=now.getTime()-7*86400000&&kickoff<=end.getTime()+86400000)collected.push(match);}
  }
  const merged=new Map();
  for(const match of [...(Array.isArray(old.matches)?old.matches:[]),...collected])merged.set(String(match.sportscore_match_id||match.id),match);
- const matches=[...merged.values()].filter(m=>{const t=Date.parse(m.date||"");return Number.isFinite(t)&&t>=now.getTime()-6*3600000&&t<=end.getTime()+86400000;}).sort((a,b)=>Date.parse(a.date)-Date.parse(b.date)).slice(0,3000);
+ const matches=[...merged.values()].filter(m=>{const t=Date.parse(m.date||"");return Number.isFinite(t)&&t>=now.getTime()-7*86400000&&t<=end.getTime()+86400000;}).sort((a,b)=>Date.parse(a.date)-Date.parse(b.date)).slice(0,3000);
  const detailCache=await read(DETAILS,{details:{}});
  const details=detailCache.details&&typeof detailCache.details==="object"?detailCache.details:{};
  const activeIds=new Set(matches.map(m=>String(m.sportscore_match_id||"")).filter(Boolean));
  for(const id of Object.keys(details))if(!activeIds.has(id))delete details[id];
  for(const match of matches){const saved=details[String(match.sportscore_match_id||"")];if(saved)match.sportscore_match_data=saved;}
  let detailRequests=0;
- const candidates=matches.filter(m=>m.status==="upcoming"&&Date.parse(m.date)>now.getTime()&&m.sportscore_match_id).sort((a,b)=>Date.parse(a.date)-Date.parse(b.date)).filter(m=>{const saved=details[String(m.sportscore_match_id)];const stamp=Date.parse(saved?._expert_coupon_retrieved_at||"");return !saved||!Number.isFinite(stamp)||now.getTime()-stamp>=DETAIL_REFRESH_MS;}).slice(0,MAX_DETAILS);
+ const candidates=matches.filter(m=>m.sportscore_match_id&&((m.status==="upcoming"&&Date.parse(m.date)>now.getTime())||(m.status==="finished"&&Date.parse(m.date)>=now.getTime()-7*86400000))).sort((a,b)=>{
+  const aRank=a.status==="upcoming"?0:1,bRank=b.status==="upcoming"?0:1;
+  return aRank-bRank||Date.parse(a.date)-Date.parse(b.date);
+ }).filter(m=>{const saved=details[String(m.sportscore_match_id)];const stamp=Date.parse(saved?._expert_coupon_retrieved_at||"");return !saved||!Number.isFinite(stamp)||now.getTime()-stamp>=DETAIL_REFRESH_MS;}).slice(0,MAX_DETAILS);
  for(const match of candidates){
   const id=String(match.sportscore_match_id);
   try{
