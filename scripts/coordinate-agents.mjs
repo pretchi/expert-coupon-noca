@@ -188,9 +188,6 @@ for (const agent of (promptCatalog.agents || [])) {
     " Règles : données historiques seulement; rapprocher équipe/sport/format/date avant usage; conserver licence, source et retrieved_at; ne jamais présenter comme composition ou statistique confirmée du match à venir. " +
     "Cricsheet fournit des résumés dérivés des livraisons récentes; EloCross couvre uniquement les sélections nationales; nflverse fournit des statistiques hebdomadaires de joueurs NFL, par match."
   );
-  addMessage("archive-research-agent", agent.id, "shared_verified_archive_knowledge", null,
-    "Mémoire historique interne : data/archive-research.json pour les résultats canoniques de clubs; data/archive-intelligence.json pour les profils nationaux séparés par sport/niveau, les références cricket et les statistiques NFL. Couverture : " + JSON.stringify(archiveSummary) +
-    " Résultats vérifiés récents pour comparaison et apprentissage : " + (recentVerifiedResults || "aucun résultat récent validé") + ". Filtrer par sport, niveau, équipe, compétition et date; conserver source, URL, licence et taille d’échantillon. Ne jamais mélanger une sélection nationale avec un club ni assimiler l’historique à une composition actuelle.");
 }
 
 for (const item of priorityQueue) {
