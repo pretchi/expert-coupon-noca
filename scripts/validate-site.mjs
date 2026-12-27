@@ -103,9 +103,12 @@ if (!professionalCss.includes("@media(max-width:700px)") || !professionalCss.inc
     !navigationScript.includes("ec-professional.css") || !navigationScript.includes("else if(siteNav&&siteNav.parentElement)")) {
   throw new Error("Professional responsive theme or accessible navigation fallback is incomplete.");
 }
-if (!fs.readFileSync("analysis.html", "utf8").includes("Jusqu’à 14 sélections") ||
-    !fs.readFileSync("analysis.html", "utf8").includes("slice(0,14)")) {
-  throw new Error("The best-pronostics list must be limited to 14 verified selections.");
+const analysisPage = fs.readFileSync("analysis.html", "utf8");
+const analysisScript = fs.readFileSync("assets/js/analysis.js", "utf8");
+if (!analysisPage.includes("Jusqu’à 14 sélections") ||
+    !analysisPage.includes("assets/js/analysis.js") ||
+    !analysisScript.includes(".slice(0,14)")) {
+  throw new Error("The best-pronostics page must load its external script and limit the ranking to 14 verified selections.");
 }
 console.log("Validated unified responsive theme, navigation fallback and 14-selection ranking.");
 const featureScript = fs.readFileSync("assets/ec-features.js", "utf8");
