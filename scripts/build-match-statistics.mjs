@@ -62,10 +62,23 @@ const canonicalMetric = (name, sport) => {
   return ALIASES.get(key) || (METRICS.football.includes(raw) || METRICS.basketball.includes(raw) ? raw : key);
 };
 
+function sourceFromUrl(rawUrl) {
+  try {
+    const host = new URL(rawUrl).hostname.toLowerCase();
+    if (host === "site.api.espn.com" || host.endsWith(".espn.com")) return "ESPN";
+    if (host === "sportapi.ai" || host.endsWith(".sportapi.ai")) return "SportAPI.ai";
+    if (host === "sportscore.com" || host.endsWith(".sportscore.com")) return "SportScore";
+    if (host === "api.openligadb.de" || host.endsWith(".openligadb.de")) return "OpenLigaDB";
+  } catch {}
+  return null;
+}
 function allEvents(caches) {
   const events = [];
   for (const cache of caches) {
-    for (const event of Object.values(cache?.events || {})) events.push(event);
+    for (const event of Object.values(cache?.events || {})) {
+      const source = event?.source || sourceFromUrl(event?.source_url);
+      events.push({ ...event, ...(source ? { source } : {}) });
+    }
   }
   return events;
 }
@@ -227,7 +240,7 @@ export function buildMatchStatistics(matchesData, cache, now = Date.now(), addit
           averages[key] = {
             average: Number((values.reduce((a,b)=>a+b,0)/values.length).toFixed(2)),
             sample_size: values.length,
-            sources: [...new Set(contributing.map(row => row.event.source || "unknown"))],
+            sources: [...new Set(contributing.map(row => row.event.source || "non vérifié"))],
             source_urls: [...new Set(contributing.map(row => row.event.source_url).filter(validUrl))].slice(0,10)
           };
         }
@@ -236,7 +249,7 @@ export function buildMatchStatistics(matchesData, cache, now = Date.now(), addit
         sample_size: selected.length,
         metrics: averages,
         latest_event: selected[0]?.event.date || null,
-        sources: [...new Set(selected.map(row => row.event.source || "unknown"))],
+        sources: [...new Set(selected.map(row => row.event.source || "non vérifié"))],
         source_count: new Set(selected.map(row=>row.event.source_url)).size,
         source_urls: [...new Set(selected.map(row=>row.event.source_url))].slice(0,5)
       };
