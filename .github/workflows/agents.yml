@@ -135,8 +135,8 @@ jobs:
         run: node scripts/run-agent-step.mjs "match-statistics" "Aggregate verified ESPN, SportAPI and SportScore team statistics for upcoming fixtures" "scripts/build-match-statistics.mjs"
       - name: Analyze all upcoming football matches using the refreshed verified history
         run: node scripts/run-agent-step.mjs "recent-form-analysis" "Analyze upcoming football fixtures with the refreshed verified team history" "scripts/analyze-priority-matches.mjs"
-      - name: Run independent sports-only match simulations using refreshed archive memory
-        run: node scripts/run-agent-step.mjs "match-simulation" "Run independent sports-only match simulations using refreshed archive memory" "scripts/simulate-matches.mjs"
+      - name: Run independent sports-only match simulations using verified sports evidence
+        run: node scripts/run-agent-step.mjs "match-simulation" "Run independent sports-only match simulations using verified sports evidence" "scripts/simulate-matches.mjs"
       - name: Rebuild public match dossiers after statistics and predictions are complete
         run: node scripts/run-agent-step.mjs "public-match-details" "Publish the latest verified statistics and predictions into every public match dossier" "scripts/build-public-match-details.mjs"
       - name: Refresh public calendar after statistics and predictions are complete
