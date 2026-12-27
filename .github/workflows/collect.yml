@@ -7,6 +7,7 @@ on:
       - "scripts/collect.mjs"
       - "scripts/collect-diversified-sources.mjs"
       - "scripts/collect-sportscore-football.mjs"
+      - "scripts/collect-sportscore-context.mjs"
       - "scripts/collect-football-data-org.mjs"
       - "scripts/collect-external-sports-data.mjs"
       - "scripts/collect-balldontlie.mjs"
@@ -84,6 +85,7 @@ jobs:
           node --check scripts/build-public-match-details.mjs
           node --check scripts/collect-diversified-sources.mjs
           node --check scripts/collect-sportscore-football.mjs
+          node --check scripts/collect-sportscore-context.mjs
           node --check scripts/collect-sportapi.mjs
           node --check scripts/collect-sportapi-team-statistics.mjs
           node --check scripts/collect-espn-event-statistics.mjs
@@ -95,6 +97,10 @@ jobs:
         timeout-minutes: 3
         continue-on-error: true
         run: node scripts/collect-sportscore-football.mjs
+      - name: Collect SportScore team schedules, standings, scorers and assists
+        timeout-minutes: 3
+        continue-on-error: true
+        run: node scripts/collect-sportscore-context.mjs
       - name: Check and collect optional Football-Data.org Free fixtures
         timeout-minutes: 3
         if: env.SPORTAPI_ONLY != 'true'
