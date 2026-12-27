@@ -219,10 +219,18 @@ export function buildMatchStatistics(matchesData, cache, now = Date.now(), addit
           .filter(s => canonicalMetric(s.name || s.label, fixture.sport) === key)
           .map(s => s.value ?? Number(s.display_value))
           .filter(v => typeof v === "number" && Number.isFinite(v)));
-        if (values.length) averages[key] = {
-          average: Number((values.reduce((a,b)=>a+b,0)/values.length).toFixed(2)),
-          sample_size: values.length
-        };
+        if (values.length) {
+          const contributing = selected.filter(row => (row.team.statistics || []).some(stat =>
+            canonicalMetric(stat.name || stat.label, fixture.sport) === key &&
+            typeof (stat.value ?? Number(stat.display_value)) === "number" &&
+            Number.isFinite(stat.value ?? Number(stat.display_value))));
+          averages[key] = {
+            average: Number((values.reduce((a,b)=>a+b,0)/values.length).toFixed(2)),
+            sample_size: values.length,
+            sources: [...new Set(contributing.map(row => row.event.source || "unknown"))],
+            source_urls: [...new Set(contributing.map(row => row.event.source_url).filter(validUrl))].slice(0,10)
+          };
+        }
       }
       return {
         sample_size: selected.length,
