@@ -1,23 +1,23 @@
 {
-  "generated_at": "2026-12-27T00:22:45.339Z",
+  "generated_at": "2026-12-27T00:26:49.916Z",
   "execution_mode": "deterministic_lightweight_audits_not_autonomous_llm",
   "summary": {
-    "matches_reviewed": 334,
-    "source_observations_added": 413,
+    "matches_reviewed": 565,
+    "source_observations_added": 678,
     "source_observations_total": 12000,
     "anomalies_detected": 0,
     "missing_sports": [],
-    "top_source": "SportAPI.ai",
-    "top_source_share_percent": 45.8,
+    "top_source": "ESPN",
+    "top_source_share_percent": 66.5,
     "archive_total": 4454,
-    "archive_generated_at": "2026-12-27T00:21:37.456Z",
+    "archive_generated_at": "2026-12-27T00:25:26.600Z",
     "archive_verified_results": 3491
   },
   "agents": [
     {
       "id": "source-provenance-agent",
       "status": "completed",
-      "items_added": 413
+      "items_added": 678
     },
     {
       "id": "fixture-sanity-agent",
@@ -28,25 +28,25 @@
       "id": "coverage-agent",
       "status": "completed",
       "missing_sports": [],
-      "top_source": "SportAPI.ai"
+      "top_source": "ESPN"
     },
     {
       "id": "archive-watch-agent",
       "status": "completed",
       "archive_total": 4454,
-      "generated_at": "2026-12-27T00:21:37.456Z"
+      "generated_at": "2026-12-27T00:25:26.600Z"
     },
     {
       "id": "archive-research-agent",
       "status": "completed",
       "verified_finished": 3491,
       "rejected_unconfirmed": 793,
-      "generated_at": "2026-12-27T00:22:35.345Z"
+      "generated_at": "2026-12-27T00:26:39.384Z"
     }
   ],
   "source_counts": {
-    "ESPN": 111,
-    "Sporting Events": 23,
+    "ESPN": 376,
+    "Sporting Events": 47,
     "BALLDONTLIE": 52,
     "SportAPI.ai": 153,
     "TheSportsDB": 5,
@@ -57,7 +57,7 @@
     "Algerie-foot.com": 3
   },
   "sport_counts": {
-    "basketball": 168,
+    "basketball": 399,
     "football": 166
   },
   "competition_counts": {
@@ -76,7 +76,7 @@
     "Portuguese Primeira Liga": 6,
     "AFC Champions League Elite": 1,
     "NBA G League": 12,
-    "NCAA Men's Basketball": 62,
+    "NCAA Men's Basketball": 293,
     "NCAA Division I Women's Basketball": 29,
     "National League": 9,
     "National League N / S": 23,

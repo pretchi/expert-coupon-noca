@@ -1,14 +1,186 @@
 {
   "schema_version": 1,
-  "audited_at": "2026-12-27T00:22:30.323Z",
+  "audited_at": "2026-12-27T00:26:30.550Z",
   "purpose": "One-sample internal validation only; no odds, no prediction inputs, no public publication.",
   "provider": "ESPN public event summary",
-  "status": "no_eligible_event_sample",
-  "requests_made": 0,
-  "sample": null,
-  "available_team_statistics": [],
-  "available_player_statistics": [],
-  "notes": [
-    "Aucun résultat ESPN récent avec identifiant numérique et compétition reconnue dans les dossiers des matchs prioritaires."
-  ]
+  "status": "sample_received_with_statistics",
+  "requests_made": 1,
+  "sample": {
+    "sport": "basketball",
+    "slug": "mens-college-basketball",
+    "event_id": "401909518",
+    "match_id": "espn-basketball-401923451",
+    "upcoming_match": "UMass Lowell River Hawks - Emerson Lions",
+    "historical_team": "UMass Lowell River Hawks",
+    "historical_opponent": "Georgetown Hoyas",
+    "historical_competition": "NCAA Men's Basketball",
+    "historical_date": "2026-12-02T23:30:00.000Z",
+    "source_url": "https://site.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/summary?event=401909518"
+  },
+  "available_team_statistics": [
+    "assists",
+    "blocks",
+    "defensiveRebounds",
+    "fastBreakPoints",
+    "fieldGoalPct",
+    "fieldGoalsMade-fieldGoalsAttempted",
+    "flagrantFouls",
+    "fouls",
+    "freeThrowPct",
+    "freeThrowsMade-freeThrowsAttempted",
+    "largestLead",
+    "leadChanges",
+    "leadPercentage",
+    "offensiveRebounds",
+    "pointsInPaint",
+    "steals",
+    "teamTurnovers",
+    "technicalFouls",
+    "threePointFieldGoalPct",
+    "threePointFieldGoalsMade-threePointFieldGoalsAttempted",
+    "totalRebounds",
+    "totalTechnicalFouls",
+    "totalTurnovers",
+    "turnoverPoints",
+    "turnovers"
+  ],
+  "available_player_statistics": [
+    "3PT",
+    "AST",
+    "BLK",
+    "DREB",
+    "FG",
+    "FT",
+    "MIN",
+    "OREB",
+    "PF",
+    "PTS",
+    "REB",
+    "STL",
+    "TO",
+    "assistTurnoverRatio",
+    "assists",
+    "defensiveRebounds",
+    "fieldGoals",
+    "freeThrows",
+    "minutes",
+    "offensiveRebounds",
+    "points",
+    "rebounds",
+    "turnovers"
+  ],
+  "notes": [],
+  "player_group_shapes": [
+    {
+      "team": "UMass Lowell River Hawks",
+      "keys": [
+        "displayOrder",
+        "statistics",
+        "team"
+      ],
+      "statistics_count": 1,
+      "category_shapes": [
+        {
+          "name": null,
+          "keys": [
+            "athletes",
+            "descriptions",
+            "keys",
+            "labels",
+            "names",
+            "totals"
+          ],
+          "athletes_count": 12,
+          "statistics_count": 0
+        }
+      ]
+    },
+    {
+      "team": "Georgetown Hoyas",
+      "keys": [
+        "displayOrder",
+        "statistics",
+        "team"
+      ],
+      "statistics_count": 1,
+      "category_shapes": [
+        {
+          "name": null,
+          "keys": [
+            "athletes",
+            "descriptions",
+            "keys",
+            "labels",
+            "names",
+            "totals"
+          ],
+          "athletes_count": 15,
+          "statistics_count": 0
+        }
+      ]
+    }
+  ],
+  "leader_group_count": 2,
+  "leader_player_count": 6,
+  "leader_group_shapes": [
+    {
+      "team": "Georgetown Hoyas",
+      "categories": [
+        {
+          "name": "Points",
+          "leaders": 1
+        },
+        {
+          "name": "Assists",
+          "leaders": 1
+        },
+        {
+          "name": "Rebounds",
+          "leaders": 1
+        }
+      ]
+    },
+    {
+      "team": "UMass Lowell River Hawks",
+      "categories": [
+        {
+          "name": "Points",
+          "leaders": 1
+        },
+        {
+          "name": "Assists",
+          "leaders": 1
+        },
+        {
+          "name": "Rebounds",
+          "leaders": 1
+        }
+      ]
+    }
+  ],
+  "payload_sections": [
+    "againstTheSpread",
+    "article",
+    "boxscore",
+    "broadcasts",
+    "format",
+    "gameInfo",
+    "header",
+    "leaders",
+    "meta",
+    "news",
+    "odds",
+    "pickcenter",
+    "plays",
+    "standings",
+    "videos",
+    "wallclockAvailable",
+    "winprobability"
+  ],
+  "boxscore_sections": [
+    "players",
+    "teams"
+  ],
+  "teams_in_boxscore": 2,
+  "player_groups_in_boxscore": 2
 }
