@@ -1,0 +1,37 @@
+/* Expert Coupon — harmonie noire & lumière cyan : styles uniquement */
+:root{--ec-glow:#55f0d9;--ec-copy:#f1f7f6;--ec-muted:#9aa9a7}
+.matches,.daymatches{gap:12px!important}
+.match{color:var(--ec-copy)!important;border:1px solid rgba(91,235,218,.18)!important;border-radius:18px!important;background:linear-gradient(145deg,#111719 0%,#090c0e 72%,#07090a 100%)!important;box-shadow:0 10px 28px #0007,inset 0 1px 0 #ffffff09!important;transition:border-color .2s ease,box-shadow .2s ease,transform .2s ease}
+.match:hover{border-color:#55f0d98c!important;box-shadow:0 12px 32px #0008,0 0 22px #2ddcc617!important}
+.match.priority{border-color:#55f0d994!important;background:radial-gradient(ellipse at 100% 0%,#26c5b121,transparent 48%),linear-gradient(145deg,#101a1a,#080b0c 78%)!important}
+.matchtop,.matchmeta,.matchbottom,.vs{color:var(--ec-muted)!important}
+.competition{color:#e2f6f2!important}
+.matchmeta span{border:1px solid #ffffff13!important;background:#070b0c!important;color:#aebbb8!important}
+.matchtime{color:#071412!important;border:1px solid #55f0d9b3!important;background:linear-gradient(120deg,#8bffeb,#36d9c2)!important;box-shadow:0 0 16px #37e0c12b}
+.prioritytag{color:#8dffeb!important;border:1px solid #55f0d952!important;background:#28beaa1f!important}
+.matchbottom{border-top:1px solid #ffffff17!important}
+.details{color:var(--ec-glow)!important;border-radius:9px!important;padding:7px 11px!important;background:#37dcc614!important}
+.details:hover{background:#37dcc629!important}
+.dayheading{color:#eef8f6!important;border:1px solid #55f0d931!important;border-radius:13px!important;background:linear-gradient(100deg,#10191a,#090d0e)!important}
+.dayheading:hover{border-color:#55f0d97a!important;background:linear-gradient(100deg,#142323,#0b1112)!important}
+.dayheading .day-chevron{color:var(--ec-glow)!important}
+.daychip{color:#dce8e5!important;border-color:#ffffff1a!important;background:#0a0e10!important}
+.daychip.active{color:#071412!important;border-color:var(--ec-glow)!important;background:linear-gradient(120deg,#8bffeb,#36d9c2)!important;box-shadow:0 0 18px #37e0c122}
+.empty{color:var(--ec-copy)!important;border-color:#55f0d940!important;background:linear-gradient(145deg,#101718,#080b0c)!important}
+.empty p{color:var(--ec-muted)!important}
+#modal{color:var(--ec-copy)!important;border:1px solid #55f0d957!important;border-radius:22px!important;background:radial-gradient(ellipse at 100% 0%,#26c5b11a,transparent 42%),linear-gradient(155deg,#111819,#080b0d 72%)!important;box-shadow:0 28px 90px #000c,0 0 34px #37dcc614!important}
+#modal::backdrop{background:#000000dc!important;backdrop-filter:blur(5px)}
+#modal h2,#modal h3,#modal h4{color:#f1fbf8!important}
+#modal .analysishead{border-bottom:1px solid #55f0d929;padding-bottom:9px}
+#modal .statepill{color:#a6fff0!important;border-color:#55f0d961!important;background:#37dcc617!important}
+#modal .analysisnote,#modal .market,#modal .detailgrid div{color:#dce8e5!important;border:1px solid #ffffff13!important;border-radius:12px!important;background:linear-gradient(145deg,#111719,#0a0e10)!important}
+#modal .market.featured{border-color:#55f0d97a!important;background:linear-gradient(120deg,#196e634d,#0d1516)!important}
+#modal .market .market-kicker{color:var(--ec-glow)!important}
+#modal .market small,#modal .detailgrid small{color:var(--ec-muted)!important}
+#modal .predictionbox{border-top-color:#55f0d933!important}
+#modal .predictionlinks a{color:#a6fff0!important;border-color:#55f0d933!important;background:#0a1112!important}
+#modal .predictionlinks a:hover{border-color:var(--ec-glow)!important;box-shadow:0 0 15px #37dcc61a}
+#modal .close{color:#a6fff0!important;border:1px solid #55f0d940!important;background:#0b1415!important}
+#modal button.primary,#modal .primary{color:#061311!important;background:linear-gradient(120deg,#8bffeb,#36d9c2)!important}
+@media(max-width:650px){.match{padding:15px!important;border-radius:16px!important}#modal{padding:18px!important;border-radius:18px!important}}
+@media(prefers-reduced-motion:reduce){.match{transition:none!important}}
