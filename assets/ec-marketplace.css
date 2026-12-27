@@ -64,3 +64,28 @@
 
 .ec-market-team-favorites{display:grid;gap:5px;margin-bottom:7px}
 @media(max-width:820px){.ec-market-team-favorites{display:flex;overflow-x:auto;gap:6px;padding-bottom:4px}.ec-market-team-favorites .ec-market-team-row{flex:none;width:210px}}
+
+/* Refonte de la zone Explorer les sports : choix clair, prioritaire et responsive */
+.ec-market-sports-panel{margin:0 0 16px;padding:20px;border:1px solid rgba(217,185,111,.28);border-radius:20px;background:radial-gradient(ellipse at 92% 0%,rgba(205,170,103,.13),transparent 42%),linear-gradient(145deg,#201a10,#100e0a 72%);box-shadow:0 14px 34px rgba(0,0,0,.28)}
+.ec-market-sports-heading{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-bottom:16px}
+.ec-market-eyebrow{color:#c9a65f;font-size:9px;font-weight:950;letter-spacing:.19em}
+.ec-market-sports-heading h2{margin:5px 0 4px;color:#f4e7c8;font-size:clamp(18px,2.5vw,23px);font-weight:900;letter-spacing:-.025em}
+.ec-market-sports-heading p{margin:0;color:#a99b80;font-size:12px;line-height:1.5}
+.ec-market-sports-mark{display:grid;place-items:center;flex:none;width:48px;height:48px;border:1px solid rgba(217,185,111,.32);border-radius:15px;background:#d9b96f12;color:#e6c477;font-size:27px}
+.ec-market-sports-panel #sports{display:grid!important;grid-template-columns:repeat(5,minmax(0,1fr));gap:9px;margin:0!important;padding:0!important}
+.ec-market-sports-panel #sports .tab{display:flex;align-items:center;justify-content:center;gap:7px;min-width:0;min-height:54px;padding:12px 10px;border:1px solid rgba(217,185,111,.22)!important;border-radius:13px!important;background:linear-gradient(145deg,#2a2317,#17130e)!important;color:#e4d7bd!important;text-align:center;font-size:12px;font-weight:850;white-space:normal;transition:border-color .18s ease,transform .18s ease,background .18s ease}
+.ec-market-sports-panel #sports .tab:hover{transform:translateY(-2px);border-color:rgba(230,196,119,.65)!important}
+.ec-market-sports-panel #sports .tab.active{border-color:#e5c477!important;background:linear-gradient(120deg,#f0d99e,#bd934c)!important;color:#21190c!important;box-shadow:0 7px 18px rgba(190,148,73,.2)!important}
+.ec-market-sports-panel #sports .tab:focus-visible{outline:2px solid #f0d99e;outline-offset:3px}
+.ec-market-sidebar .ec-market-side-title{margin-bottom:16px;padding-bottom:12px;border-bottom:1px solid rgba(217,185,111,.2);font-size:10px}
+.ec-market-main .ec-market-side-sub{margin:0 0 8px;color:#b69a62;font-size:9px;letter-spacing:.16em}
+@media(max-width:820px){
+ .ec-market-sports-panel{padding:15px;border-radius:16px}
+ .ec-market-sports-heading{margin-bottom:12px}
+ .ec-market-sports-heading p{max-width:290px;font-size:11px}
+ .ec-market-sports-mark{width:40px;height:40px;font-size:22px}
+ .ec-market-sports-panel #sports{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:7px}
+ .ec-market-sports-panel #sports .tab{min-height:48px;padding:10px 7px;font-size:11px}
+ .ec-market-sports-panel #sports .tab:first-child{grid-column:1/-1}
+}
+@media(max-width:360px){.ec-market-sports-panel{padding:12px}.ec-market-sports-heading p{font-size:10px}}
