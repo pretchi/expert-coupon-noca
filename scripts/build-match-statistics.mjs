@@ -16,7 +16,7 @@ const METRICS = {
 export function buildMatchStatistics(matchesData, cache, now = Date.now()) {
   const fixtures = (Array.isArray(matchesData?.matches) ? matchesData.matches : [])
     .filter(m => m?.id != null && METRICS[m.sport] && Number.isFinite(Date.parse(m.date)) &&
-      Date.parse(m.date) > now && Date.parse(m.date) <= now + 72 * 3600000);
+      Date.parse(m.date) > now && Date.parse(m.date) <= now + 14 * 24 * 3600000);
   const events = Object.values(cache?.events || {}).filter(e => e?.status === "available" &&
     METRICS[e.sport] && Number.isFinite(Date.parse(e.date)) &&
     Number.isFinite(Date.parse(e.retrieved_at)) && Date.parse(e.retrieved_at) <= now &&
@@ -60,7 +60,7 @@ export function buildMatchStatistics(matchesData, cache, now = Date.now()) {
       home, away,
       event_prediction_markets: buildEventPredictionMarkets(home, away),
       generated_at: new Date(now).toISOString(),
-      policy: "Moyennes descriptives des cinq derniers événements ESPN disponibles avant le coup d'envoi; aucune valeur n'est extrapolée."
+      policy: "Moyennes descriptives des cinq derniers événements ESPN disponibles avant le coup d'envoi, pour les rencontres des 14 prochains jours; aucune valeur n'est extrapolée."
     };
   }
   return {schema_version:1,generated_at:new Date(now).toISOString(),provider:"ESPN public event summaries",fixtures:output};
