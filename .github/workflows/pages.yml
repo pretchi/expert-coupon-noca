@@ -6,32 +6,19 @@ on:
     paths:
       - "*.html"
       - "scripts/validate-site.mjs"
-      - "scripts/build-public-match-details.mjs"
-      - "scripts/calendar-organizer.mjs"
       - "data/system-status.json"
       - "data/calendar.json"
       - "data/match-details/**"
-      - "data/sportscore-football-cache.json"
       - "data/basketball-simulation-lab.json"
       - "data/match-statistics.json"
       - "data/prediction-ledger.json"
       - "data/espn-event-statistics-summary.json"
       - "data/agent-execution-errors.json"
       - "data/simulation-lab.json"
-      - "data/team-badges.json"
-      - "data/sportapi-team-logos.json"
       - "data/team-logos/**"
       - "data/basketball-simulation-lab.json"
       - "data/ollama-agent-memory.json"
-      - "assets/ec-features.css"
-      - "assets/ec-features.js"
-      - "assets/expert-coupon-theme.css"
-      - "assets/ec-gold-refine.css"
-      - "assets/ec-professional.css"
-      - "assets/ec-navigation.css"
-      - "assets/ec-navigation.js"
-      - "assets/ec-marketplace.css"
-      - "assets/ec-marketplace.js"
+      - "assets/**"
       - "sw.js"
       - "manifest.webmanifest"
       - ".github/workflows/pages.yml"
@@ -79,12 +66,11 @@ jobs:
             data/simulation-lab.json
             data/prediction-ledger.json
             data/system-status.json
-            data/team-badges.json
-            data/sportapi-team-logos.json
             data/team-logos/
             data/espn-event-statistics-summary.json
             data/agent-execution-errors.json
             data/basketball-simulation-lab.json
+            data/match-statistics.json
             data/ollama-agent-memory.json
             assets/
             sw.js
@@ -106,16 +92,14 @@ jobs:
           test -d data/match-details
           find data/match-details -maxdepth 1 -type f -name '*.json' -print -quit | grep -q .
           cp -R data/match-details _site/data/
-          if [ -f data/sportscore-football-cache.json ]; then cp data/sportscore-football-cache.json _site/data/; fi
           if [ -f data/prediction-ledger.json ]; then cp data/prediction-ledger.json _site/data/; fi
-          if [ -f data/team-badges.json ]; then cp data/team-badges.json _site/data/; fi
-          if [ -f data/sportapi-team-logos.json ]; then cp data/sportapi-team-logos.json _site/data/; fi
           if [ -d data/team-logos ]; then cp -R data/team-logos _site/data/; fi
           # Publish only aggregate, secret-free diagnostics consumed by the public status dashboard.
           for file in data/espn-event-statistics-summary.json data/agent-execution-errors.json; do
             if [ -f "$file" ]; then cp "$file" _site/data/; fi
           done
           if [ -f data/basketball-simulation-lab.json ]; then cp data/basketball-simulation-lab.json _site/data/; fi
+          if [ -f data/match-statistics.json ]; then cp data/match-statistics.json _site/data/; fi
           if [ -f data/ollama-agent-memory.json ]; then cp data/ollama-agent-memory.json _site/data/; fi
           test ! -e _site/data/matches.json
           touch _site/.nojekyll
