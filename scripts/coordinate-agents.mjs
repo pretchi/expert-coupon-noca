@@ -3,10 +3,6 @@ import fs from "node:fs/promises";
 const input = JSON.parse(await fs.readFile("data/matches.json", "utf8"));
 let externalSports = { generated_at: null, team_results: [], cricket_match_summaries: [], nfl_reference: { status: "not_loaded" }, sources: {} };
 try { externalSports = JSON.parse(await fs.readFile("data/external-sports-knowledge.json", "utf8")); } catch {}
-let archiveResearch = { generated_at: null, coverage: {}, teams: {} };
-try { archiveResearch = JSON.parse(await fs.readFile("data/archive-research.json", "utf8")); } catch {}
-let archiveIntelligence = { generated_at: null, external_team_profiles: {}, external_cricket_matches: [], external_player_statistics: {} };
-try { archiveIntelligence = JSON.parse(await fs.readFile("data/archive-intelligence.json", "utf8")); } catch {}
 let prioritySourceVerification = { generated_at: null, matches: [] };
 try { prioritySourceVerification = JSON.parse(await fs.readFile("data/priority-source-verification.json", "utf8")); } catch {}
 const matches = Array.isArray(input.matches) ? input.matches : [];
@@ -161,23 +157,6 @@ const externalSummary = {
   nfl_weekly_player_stat_rows: (externalSports.nfl_player_stats || []).length,
   nflverse_status: externalSports.nfl_reference?.status || "not_loaded",
   sources: externalSports.sources || {}
-};
-const recentVerifiedResults = (archiveResearch.retrieval_index || [])
-  .filter(item => item?.verified_result === true && Number.isFinite(Date.parse(item.date || "")))
-  .sort((a, b) => Date.parse(b.date) - Date.parse(a.date))
-  .slice(0, 12)
-  .map(item => String(item.date).slice(0, 10) + " " + item.sport + ": " + item.home + " " + item.home_score + "–" + item.away_score + " " + item.away + " [" + (item.source || "source vérifiée") + "]")
-  .join("; ");
-const archiveSummary = {
-  generated_at: archiveResearch.generated_at || null,
-  verified_finished: Number(archiveResearch.coverage?.verified_finished || 0),
-  teams_profiled: Object.keys(archiveResearch.teams || {}).length,
-  sports: archiveResearch.sports || {},
-  sport_coverage: archiveResearch.sport_coverage || {},
-  external_memory_generated_at: archiveIntelligence.generated_at || null,
-  external_national_team_profiles: Object.keys(archiveIntelligence.external_team_profiles || {}).length,
-  external_cricket_matches: (archiveIntelligence.external_cricket_matches || []).length,
-  external_nfl_player_rows: Number(archiveIntelligence.external_player_statistics?.rows || 0)
 };
 for (const agent of (promptCatalog.agents || [])) {
   if (agent.status === "paused") continue;
