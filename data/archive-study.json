@@ -1,17 +1,17 @@
 {
   "schema_version": 1,
   "agent_id": "archive-research-agent",
-  "generated_at": "2026-12-27T20:41:23.510Z",
+  "generated_at": "2026-12-27T23:14:06.183Z",
   "execution_mode": "deterministic_archive_coverage_and_prediction_audit_not_autonomous_llm",
   "archive_consistency": {
-    "index_generated_at": "2026-12-27T20:19:17.470Z",
-    "research_generated_at": "2026-12-27T20:41:22.825Z",
-    "total_in_index": 4481,
+    "index_generated_at": "2026-12-27T22:10:54.993Z",
+    "research_generated_at": "2026-12-27T23:14:05.018Z",
+    "total_in_index": 5388,
     "total_years": 3,
     "years": [
       {
         "year": 2026,
-        "count": 3399
+        "count": 4306
       },
       {
         "year": 2025,
@@ -24,35 +24,35 @@
     ]
   },
   "coverage": {
-    "records_read": 4481,
-    "explicitly_finished": 3675,
-    "verified_finished": 3498,
-    "confirmed_score_records": 3498,
-    "finished_without_confirmed_score": 177,
-    "teams_profiled": 458,
-    "competitions_indexed": 44,
-    "head_to_head_pairs": 2433,
+    "records_read": 5388,
+    "explicitly_finished": 4583,
+    "verified_finished": 4396,
+    "confirmed_score_records": 4396,
+    "finished_without_confirmed_score": 187,
+    "teams_profiled": 1839,
+    "competitions_indexed": 172,
+    "head_to_head_pairs": 3331,
     "records_with_goal_events": 3327,
     "sports": [
       {
-        "sport": "football",
-        "archived_records": 4461,
-        "explicitly_finished": 3662,
-        "verified_finished": 3498,
-        "rejected_unconfirmed": 799,
-        "rejected_without_source": 0,
-        "rejected_without_score": 164,
-        "verified_coverage_percent": 78.4
-      },
-      {
         "sport": "basketball",
-        "archived_records": 14,
-        "explicitly_finished": 13,
-        "verified_finished": 0,
+        "archived_records": 914,
+        "explicitly_finished": 913,
+        "verified_finished": 898,
         "rejected_unconfirmed": 1,
         "rejected_without_source": 0,
-        "rejected_without_score": 13,
-        "verified_coverage_percent": 0
+        "rejected_without_score": 15,
+        "verified_coverage_percent": 98.2
+      },
+      {
+        "sport": "football",
+        "archived_records": 4467,
+        "explicitly_finished": 3670,
+        "verified_finished": 3498,
+        "rejected_unconfirmed": 797,
+        "rejected_without_source": 0,
+        "rejected_without_score": 172,
+        "verified_coverage_percent": 78.3
       },
       {
         "sport": "cricket",
@@ -67,7 +67,7 @@
     ]
   },
   "external_reference_catalogue": {
-    "generated_at": "2026-12-27T20:09:28.200Z",
+    "generated_at": "2026-12-27T23:12:38.595Z",
     "policy": "Références historiques externes séparées de l'archive canonique. Elles ne deviennent pas des résultats de club ni des scores finaux vérifiés sans contrôle d'identité, de date et de source.",
     "team_result_records": 24995,
     "verified_team_result_records": 24995,
@@ -172,7 +172,7 @@
         "url": "https://elocross.com/soccer/matches.csv",
         "license": "CC0-1.0",
         "scope": "national teams only",
-        "retrieved_at": "2026-12-27T20:09:28.200Z"
+        "retrieved_at": "2026-12-27T23:12:38.595Z"
       },
       "elocross-rugby": {
         "status": "collected",
@@ -188,7 +188,7 @@
         "url": "https://elocross.com/basketball/matches.csv",
         "license": "CC-BY-SA-4.0",
         "scope": "national teams only",
-        "retrieved_at": "2026-12-27T20:09:28.200Z"
+        "retrieved_at": "2026-12-27T23:12:38.595Z"
       },
       "elocross-volleyball": {
         "status": "collected",
@@ -244,11 +244,12 @@
   },
   "source_coverage": {
     "source_counts": {
-      "OpenLigaDB": 3498
+      "OpenLigaDB": 3498,
+      "SportScore": 898
     },
-    "source_domains": 1,
+    "source_domains": 2,
     "dominant_source": "OpenLigaDB",
-    "dominant_source_share_percent": 100
+    "dominant_source_share_percent": 79.6
   },
   "prediction_evaluation": {
     "pending_predictions": 1976,
@@ -256,7 +257,7 @@
     "accuracy_percent": null,
     "mean_brier_score_1x2": null,
     "mean_log_loss": null,
-    "last_reconciliation_at": "2026-12-27T20:38:27.187Z",
+    "last_reconciliation_at": "2026-12-27T20:41:42.804Z",
     "note": "Aucune prédiction réglée à ce cycle; aucune performance ne peut être revendiquée."
   },
   "findings": [

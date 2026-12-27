@@ -17,5 +17,18 @@
       "file": "data/archive/matches-2024.json",
       "count": 42
     }
-  ]
+  ],
+  "retention_policy": {
+    "generated_at": "2026-12-27T23:14:05.816Z",
+    "full_detail_days": 14,
+    "compact_statistics_days": 90,
+    "older_than_90_days": "Only verified result, teams, sport, date, competition and source proof remain; no match is deleted.",
+    "retention": {
+      "full_detail_under_14_days": 1092,
+      "compact_15_to_90_days": 1284,
+      "result_summary_over_90_days": 3012,
+      "unchanged_live_or_unconfirmed": 0,
+      "files_updated": 0
+    }
+  }
 }
