@@ -9,6 +9,7 @@ on:
       - "scripts/collect-sportscore-football.mjs"
       - "scripts/collect-sportscore-context.mjs"
       - "scripts/collect-sportscore-basketball.mjs"
+      - "scripts/collect-sportscore-basketball-context.mjs"
       - "scripts/collect-football-data-org.mjs"
       - "scripts/collect-external-sports-data.mjs"
       - "scripts/collect-balldontlie.mjs"
@@ -88,6 +89,7 @@ jobs:
           node --check scripts/collect-sportscore-football.mjs
           node --check scripts/collect-sportscore-context.mjs
           node --check scripts/collect-sportscore-basketball.mjs
+          node --check scripts/collect-sportscore-basketball-context.mjs
           node --check scripts/collect-sportapi.mjs
           node --check scripts/collect-sportapi-team-statistics.mjs
           node --check scripts/collect-espn-event-statistics.mjs
@@ -103,6 +105,10 @@ jobs:
         timeout-minutes: 10
         continue-on-error: true
         run: node scripts/collect-sportscore-basketball.mjs
+      - name: Collect SportScore basketball team schedules, standings, leaders and H2H
+        timeout-minutes: 8
+        continue-on-error: true
+        run: node scripts/collect-sportscore-basketball-context.mjs
       - name: Collect SportScore team schedules, standings, scorers and assists
         timeout-minutes: 5
         continue-on-error: true
@@ -214,6 +220,7 @@ jobs:
             data/sportscore-basketball-cache.json \
             data/sportscore-basketball-details-cache.json \
             data/sportscore-basketball-status.json \
+            data/sportscore-basketball-context-cache.json \
             data/team-badges.json \
             data/sporting-events-cache.json \
             data/sporting-events-status.json \
