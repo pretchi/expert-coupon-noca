@@ -317,7 +317,7 @@ async function load(){
   // Déduplication multi-source : identifiants d'événement communs, puis sport + équipes + compétition + horaire.
   // La compétition évite de fusionner deux affiches distinctes entre les mêmes clubs.
   const clusters=[];
-  const analysisNow=Date.now(),analysisWindowEnd=analysisNow+48*60*60*1000;
+  const analysisNow=Date.now(),analysisWindowEnd=analysisNow+72*60*60*1000;
   const candidates=[...rows.values()].filter(({m})=>{const kickoff=Date.parse(m.date);return Number.isFinite(kickoff)&&kickoff>=analysisNow&&kickoff<=analysisWindowEnd;}).sort((a,b)=>Date.parse(a.m.date)-Date.parse(b.m.date));
   for(const row of candidates){
    const sport=normalizeSport(row.m.sport||row.kind),kickoff=Date.parse(row.m.date);
