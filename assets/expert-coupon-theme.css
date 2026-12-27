@@ -368,3 +368,187 @@ a,button,input,select,textarea{scroll-margin-top:16px}
   .hero h1,.hero h2{font-size:27px!important}
   .filter-title{flex-direction:column;gap:4px}
 }
+
+
+/* EXPERT COUPON — SIGNATURE OR / NOIR / CHAMPAGNE
+   Palette premium chaleureuse : suppression des bleus et cyan.
+   Couche de finition visuelle uniquement, sans toucher aux fonctions. */
+:root{
+  color-scheme:dark;
+  --bg:#100e0a;
+  --panel:#1b1710;
+  --panel2:#262015;
+  --line:#514126;
+  --muted:#b9aa8d;
+  --text:#f7f0df;
+  --green:#d8b66b;
+  --blue:#d8b66b;
+  --amber:#e8c982;
+  --red:#d98272;
+  --ec-bg:#100e0a;
+  --ec-surface:#1b1710;
+  --ec-surface2:#262015;
+  --ec-line:#514126;
+  --gold:#e6c477;
+  --electric:#e6c477;
+  --ec-ink:#f7f0df;
+  --ec-muted:#b9aa8d;
+  --ec-rule:rgba(205,170,103,.23);
+  --ec-rule-strong:rgba(230,196,119,.55);
+  --ec-panel:linear-gradient(145deg,#211c13,#15120d);
+  --ec-panel-raised:linear-gradient(145deg,#2b2418,#19150f);
+}
+html{background:#100e0a!important}
+body{
+  color:#f7f0df!important;
+  background:
+    radial-gradient(ellipse at 8% -12%,rgba(183,139,57,.17),transparent 38%),
+    radial-gradient(ellipse at 94% 12%,rgba(225,190,113,.10),transparent 30%),
+    linear-gradient(180deg,#17130d 0%,#100e0a 58%,#0b0907 100%)!important;
+}
+a{color:#e7c77e!important}
+a:hover{color:#fff0c7!important}
+h1,h2,h3,h4{color:#fbf4e5!important}
+small,.muted,.meta,.hint{color:#b9aa8d!important}
+.top,.site-header,header.top,.wrap>header.top,.wrap>header:not(.report-toolbar){
+  border-color:rgba(218,181,105,.32)!important;
+  border-bottom-color:rgba(230,196,119,.58)!important;
+  background:linear-gradient(125deg,rgba(38,31,20,.98),rgba(19,16,11,.98))!important;
+  box-shadow:0 16px 42px rgba(0,0,0,.38),inset 0 1px rgba(255,241,207,.045)!important;
+}
+.wrap>header.top:after,.wrap>header:not(.report-toolbar):after{background:#e6c477!important;box-shadow:0 0 16px rgba(230,196,119,.45)!important}
+.brand,.brand h1{color:#fff5df!important}
+.brand h1 span,.brand span{color:#e6c477!important}
+.logo{
+  color:#21190c!important;
+  background:linear-gradient(145deg,#f2d99b,#bd9142)!important;
+  border-color:rgba(255,239,195,.55)!important;
+  box-shadow:0 0 26px rgba(207,164,79,.22)!important;
+}
+.site-nav{
+  background:linear-gradient(90deg,rgba(35,29,19,.98),rgba(18,15,11,.98))!important;
+  border-color:rgba(205,170,103,.28)!important;
+  border-left-color:#d9b66a!important;
+}
+.site-nav a,nav a{color:#d8c8a8!important}
+.site-nav a:hover,nav a:hover{
+  color:#fff4d8!important;background:rgba(203,164,87,.13)!important;
+}
+.site-nav a.active,.site-nav a.navactive,nav a.active{
+  color:#fff0c6!important;
+  background:linear-gradient(120deg,rgba(139,101,39,.40),rgba(75,55,26,.52))!important;
+  border-color:rgba(230,196,119,.52)!important;
+  box-shadow:inset 0 -2px #e6c477!important;
+}
+.hero,.hero-premium{
+  border-color:rgba(230,196,119,.48)!important;
+  border-left-color:#e6c477!important;
+  background:
+    radial-gradient(ellipse at 82% 42%,rgba(184,139,58,.22),transparent 43%),
+    radial-gradient(ellipse at 10% 100%,rgba(235,211,157,.09),transparent 38%),
+    linear-gradient(116deg,#2a2114 0%,#211a10 58%,#15120d 100%)!important;
+  box-shadow:0 22px 58px rgba(0,0,0,.38),inset 0 1px rgba(255,244,215,.06)!important;
+}
+.hero:after,.hero-premium:after{border-color:rgba(230,196,119,.16)!important}
+.eyebrow,.hero .eyebrow,.hero-copy .eyebrow{color:#edcf8c!important}
+.hero p{color:#d5c7a9!important}
+.section,.panel,.section.panel,.stat,.metric,.stat-card,.match,.card,.selection,.empty,.widget,
+.live-home-card,.agent-card,.report-card,.source-card,.prediction-card,.coupon-card,.tile,
+.market,.item,.box,dialog,.day{
+  background:var(--ec-panel)!important;
+  border-color:var(--ec-rule)!important;
+  box-shadow:0 12px 30px rgba(0,0,0,.27),inset 0 1px rgba(255,245,220,.025)!important;
+}
+.section,.panel,.section.panel{border-top-color:rgba(230,196,119,.46)!important}
+.section>h2:before,.panel>h2:before,.sectionhead h3:before,
+.dossier-body h4:before,.detail h3:before{
+  background:#e6c477!important;box-shadow:0 0 12px rgba(230,196,119,.24)!important;
+}
+.section>h2,.panel>h2,.sectionhead h3{border-bottom-color:var(--ec-rule)!important}
+.stat,.metric,.stat-card{border-bottom-color:rgba(230,196,119,.52)!important}
+.stat strong,.stat b,.metric strong,.range-value{color:#f0d28d!important}
+.match,.report-card,.source-card,.prediction-card,.coupon-card,.live-home-card,.agent-card,.selection,.tile{
+  border-left-color:rgba(230,196,119,.48)!important;
+  background:var(--ec-panel-raised)!important;
+}
+.match.priority,.market.featured{
+  border-color:rgba(230,196,119,.56)!important;
+  background:linear-gradient(145deg,#302719,#1c1710)!important;
+}
+.match:hover,.card:hover,.tile:hover,.live-home-card:hover,.report-card:hover,.coupon-card:hover,.selection:hover{
+  border-color:rgba(230,196,119,.58)!important;
+  border-left-color:#e6c477!important;
+  box-shadow:0 16px 34px rgba(0,0,0,.38),0 0 0 1px rgba(230,196,119,.08)!important;
+}
+.competition,.matchmeta,.matchtop{color:#d7c8aa!important}
+.matchmeta span{background:rgba(8,7,5,.45)!important;border-color:rgba(205,170,103,.19)!important}
+.vs,.prioritytag,.matchtime,.dayheading,.daychip.active,.matchtop .statuslabel{
+  color:#f2d797!important;background:rgba(132,98,42,.20)!important;
+  border-color:rgba(230,196,119,.38)!important;
+}
+.status{
+  color:#f0d18d!important;background:rgba(127,93,38,.22)!important;
+  border-color:rgba(230,196,119,.38)!important;
+}
+.details,.market .market-kicker,.tile-signal{color:#e4c47f!important}
+.notice,.note,.analysisnote{
+  background:rgba(36,29,18,.84)!important;
+  border-color:rgba(205,170,103,.25)!important;
+  border-left-color:#e6c477!important;color:#e3d5b8!important;
+}
+.toolbar,.controls,.filter-actions,.calendar-tools,.days,.calendarbar,.sport-filter{
+  background:rgba(24,20,13,.86)!important;border-color:var(--ec-rule)!important;
+}
+.tab,.filter,.control,.daychip,.days button,.sport-filter button{
+  background:linear-gradient(145deg,#302718,#1c1710)!important;
+  border-color:rgba(205,170,103,.30)!important;color:#e9dcc0!important;
+}
+.tab.active,.filter.active,.days button.active,.daychip.active{
+  color:#21190c!important;
+  background:linear-gradient(115deg,#f0d99e,#c49a50)!important;
+  border-color:#f2dca6!important;box-shadow:0 5px 18px rgba(188,143,59,.18)!important;
+}
+button.primary,.primary,.btn-primary,a.button,.hero-cta{
+  background:linear-gradient(110deg,#f1d99e 0%,#c49a50 100%)!important;
+  color:#21190c!important;border:1px solid rgba(255,239,195,.60)!important;
+  box-shadow:0 8px 23px rgba(188,143,59,.20)!important;
+}
+button, .btn{border-color:rgba(205,170,103,.30)!important}
+input,select,textarea{
+  border-color:rgba(205,170,103,.32)!important;
+  background:#14110c!important;color:#fbf4e5!important;
+}
+input:focus,select:focus,textarea:focus{
+  border-color:#e6c477!important;box-shadow:0 0 0 3px rgba(230,196,119,.14)!important;
+}
+.match-search{background:linear-gradient(125deg,#241e14,#15120d)!important;border-color:var(--ec-rule)!important}
+.match-search input{background:#100e0a!important;border-color:rgba(205,170,103,.32)!important}
+.dayheading{
+  background:linear-gradient(100deg,#302719,#1c1710)!important;
+  border-color:rgba(205,170,103,.34)!important;border-left-color:#e6c477!important;
+  color:#fbf4e5!important;
+}
+.dayheading:hover{border-color:#e6c477!important;background:linear-gradient(100deg,#3b301e,#241c11)!important}
+.site-clock{
+  border-color:rgba(230,196,119,.46)!important;
+  background:linear-gradient(110deg,rgba(75,55,25,.42),rgba(25,20,13,.92))!important;
+}
+.site-clock span{color:#e6c477!important}
+.site-clock strong{color:#fff2d1!important}
+table{border-color:var(--ec-rule)!important}
+thead th{background:#302719!important;color:#f0d28d!important}
+td,th{border-color:var(--ec-rule)!important}
+tbody tr:nth-child(even){background:rgba(230,196,119,.035)!important}
+.predictionlinks a{color:#e6c477!important}
+.market,.model,.agent,.order,.detailgrid>div,.marketlist>div{
+  background:rgba(13,11,8,.55)!important;border-color:var(--ec-rule)!important;
+}
+dialog{background:#17130d!important;border-color:var(--ec-rule-strong)!important}
+.dossier-nav a{border-color:var(--ec-rule)!important;color:#e6c477!important}
+footer,.footer{border-top-color:var(--ec-rule)!important;color:#b9aa8d!important}
+:focus-visible{outline-color:#e6c477!important}
+/* neutralise les anciens accents bleus restants */
+[style*="#55a8ff"],[style*="#65b4ff"],[style*="#82bdff"]{color:#e6c477!important}
+@media(max-width:760px){
+  .site-nav{border-left-color:#e6c477!important}
+}
