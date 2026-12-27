@@ -10,7 +10,9 @@ on:
       - "scripts/calendar-organizer.mjs"
       - "data/system-status.json"
       - "data/calendar.json"
-      - "data/matches.json"
+      - "data/matches-manifest.json"
+      - "data/matches-shards/**"
+      - "scripts/restore-matches.mjs"
       - "data/sportscore-football-cache.json"
       - "data/basketball-simulation-lab.json"
       - "data/match-statistics.json"
@@ -75,7 +77,9 @@ jobs:
             sportscore.html
             scripts/validate-site.mjs
             scripts/build-public-match-details.mjs
-            data/matches.json
+            data/matches-manifest.json
+            data/matches-shards/
+            scripts/restore-matches.mjs
             data/calendar.json
             data/matches.json
             data/simulation-lab.json
@@ -100,6 +104,8 @@ jobs:
             assets/ec-marketplace.js
             sw.js
             manifest.webmanifest
+      - name: Restore active fixtures from preserved shards
+        run: node scripts/restore-matches.mjs
       - name: Configure Pages
         uses: actions/configure-pages@v5
       - name: Validate inline JavaScript
