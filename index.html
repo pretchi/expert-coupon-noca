@@ -310,6 +310,21 @@ body:before{
 /* Blasons à taille fixe, sans modifier la mise en page d'origine des cartes. */
 .compact-match .team-crest{display:block;width:18px;height:18px;min-width:18px;max-width:18px;flex:0 0 18px;object-fit:contain;object-position:center;border:0;border-radius:0;padding:0;background:transparent;filter:none}
 @media(max-width:420px){.compact-match .team-crest{width:16px;height:16px;min-width:16px;max-width:16px;flex-basis:16px}}
+
+/* Rubrique En direct intégrée à l'accueil */
+.live-home{margin:22px 0;padding:18px;border:1px solid #28517a;border-radius:18px;background:linear-gradient(145deg,#102641,#081629);box-shadow:0 10px 28px #0003}
+.live-home-head{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:13px}
+.live-home-head h3{margin:0;font-size:20px}.live-home-head p{margin:5px 0 0;color:var(--muted);font-size:12px}
+.live-home-link{color:#a9d5ff;text-decoration:none;font-size:12px;font-weight:800}
+.live-home-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.live-home-card{min-width:0;padding:13px;border:1px solid #24415f;border-radius:13px;background:#091629}
+.live-home-card .live-meta{display:flex;justify-content:space-between;gap:8px;color:var(--muted);font-size:11px;margin-bottom:10px}
+.live-home-card .live-teams{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:8px;align-items:center;font-weight:800}
+.live-home-card .live-teams span:last-child{text-align:right}
+.live-home-score{font-size:19px;white-space:nowrap;color:#fff}
+.live-home-empty{grid-column:1/-1;padding:16px;border:1px dashed #315273;border-radius:12px;color:var(--muted);font-size:13px;text-align:center}
+.live-home-status{color:#8ff0c4;font-weight:850}
+@media(max-width:650px){.live-home{padding:13px}.live-home-grid{grid-template-columns:1fr}.live-home-head h3{font-size:18px}}
 </style><style id="mobile-only-optimization">
 /* Expert Coupon — interface pensée d'abord pour téléphone */
 *{box-sizing:border-box}
@@ -611,7 +626,10 @@ dialog#modal .predictionbox a{color:#245b69!important}
 <div class="hero-artwork" aria-hidden="true"><div class="stadium-ring"></div><div class="stadium-ring ring-two"></div><div class="hero-number">10</div><div class="hero-ball">⚽</div><div class="hero-sidecard"><span>EXPERT INSIGHT</span><strong>SPORT<br>INTELLIGENCE</strong><small>FOOTBALL · BASKETBALL</small></div></div>
 <div class="hero-foot"><span>EXPERT COUPON / 2026</span><span>DES DONNÉES. DES PREUVES. PAS DE PROMESSES.</span></div>
 </section>
-<p><a href="./live.html">🔴 Voir les matchs en direct</a></p>
+<section class="live-home" aria-labelledby="liveHomeTitle">
+ <div class="live-home-head"><div><h3 id="liveHomeTitle">🔴 En direct</h3><p id="liveHomeUpdated">Scores en direct · chargement…</p></div><a class="live-home-link" href="./live.html">Tous les détails ↗</a></div>
+ <div class="live-home-grid" id="liveHomeMatches"><div class="live-home-empty">Récupération des rencontres en cours…</div></div>
+</section>
 <nav class="workspace-nav" aria-label="Accès rapide au travail"><a href="./analysis.html"><b>01</b><span>Analyses vérifiées</span></a><a href="./calendar.html"><b>02</b><span>Toutes les rencontres à venir</span></a><a href="./status.html"><b>05</b><span>Pilotage du système</span></a></nav>
 <div class="workspace-kicker">01 · CHOISIR LE SPORT</div>
 <nav class="toolbar" id="sports"><button class="tab active" data-sport="all">🌐 Tous</button><button class="tab" data-sport="football">⚽ Football</button><button class="tab" data-sport="basketball">🏀 Basket</button><button class="tab" data-sport="tennis">🎾 Tennis</button></nav>
@@ -1827,6 +1845,33 @@ $('filters').addEventListener('click',e=>{const b=e.target.closest('[data-status
 $('instantDiagnostic').addEventListener('click',()=>{const match=all.find(item=>String(item.id??(item.home+'-'+item.away+'-'+item.date))===$('modal').dataset.matchId);showInstantDiagnostic(match);});
 $('askLocalAi').addEventListener('click',()=>{const match=all.find(item=>String(item.id??(item.home+'-'+item.away+'-'+item.date))===$('modal').dataset.matchId);requestLocalAi(match);});
 $('refresh').addEventListener('click',load);$('close').addEventListener('click',()=>{const modal=$('modal');matchOpenRequest++;if(modal.open)modal.close();else modal.removeAttribute('open');modal.style.display='';modal.style.position='';modal.style.inset='';modal.style.zIndex='';delete modal.dataset.matchId;});/* Chargements effectués au démarrage : aucune reconstruction différée au passage d'une rubrique pendant le défilement. */load();refreshSimulationData();refreshBasketballSimulationData();refreshDataBank();setInterval(()=>{const signature=filtered().map(m=>String(m.id)).join('|');if(signature!==homeWindowSignature)render();},60000);
+})();
+
+/* Rubrique En direct de l'accueil — données SportScore, sans inventer de scores */
+(function(){
+ const root=document.getElementById('liveHomeMatches');
+ const stamp=document.getElementById('liveHomeUpdated');
+ if(!root||!stamp)return;
+ const escLive=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+ const first=(...v)=>v.find(x=>x!==undefined&&x!==null&&x!=='');
+ const label=v=>typeof v==='string'||typeof v==='number'?String(v):v&&typeof v==='object'?String(first(v.name,v.display_name,v.title,v.short_name,'')):'';
+ function normalize(m){
+  const st=String(first(m.status,m.match_status,m.state,m.status_text,'')).toLowerCase();
+  const live=m.is_live===true||m.live===true||m.in_play===true||/live|in.play|1st.half|2nd.half|half.time|halftime|extra.time|penalt|period [1-9]|quarter [1-4]|^(ht|1h|2h|q[1-4])$/.test(st);
+  return {home:label(first(m.home_team,m.home,m.team_home,m.competitors?.[0])),away:label(first(m.away_team,m.away,m.team_away,m.competitors?.[1])),league:label(first(m.competition,m.league,m.tournament,m.event_name))||'Football',status:st,live,hs:first(m.home_score,m.score_home,m.homeScore,m.score?.home,m.scores?.home),as:first(m.away_score,m.score_away,m.awayScore,m.score?.away,m.scores?.away)};
+ }
+ async function refresh(){
+  try{
+   const response=await fetch('https://sportscore.com/api/widget/matches/?sport=football&limit=50&src=expert-coupon-noca',{cache:'no-store'});
+   if(!response.ok)throw Error('Flux indisponible');
+   const data=await response.json();
+   const rows=(Array.isArray(data.matches)?data.matches:Array.isArray(data.data?.matches)?data.data.matches:[]).map(normalize).filter(m=>m.home&&m.away&&m.live).slice(0,8);
+   if(!rows.length){root.innerHTML='<div class="live-home-empty">Aucune rencontre en cours retournée actuellement par la source.</div>';}
+   else root.innerHTML=rows.map(m=>'<article class="live-home-card"><div class="live-meta"><span>'+escLive(m.league)+'</span><span class="live-home-status">● EN DIRECT</span></div><div class="live-teams"><span>'+escLive(m.home)+'</span><b class="live-home-score">'+(m.hs!==undefined&&m.hs!==null&&m.as!==undefined&&m.as!==null?escLive(m.hs)+' – '+escLive(m.as):'—')+'</b><span>'+escLive(m.away)+'</span></div></article>').join('');
+   stamp.textContent='Dernière vérification : '+new Date().toLocaleTimeString('fr-DZ',{timeZone:'Africa/Algiers'})+' · actualisation chaque minute';
+  }catch(error){root.innerHTML='<div class="live-home-empty">Flux direct momentanément indisponible. Nouvelle tentative automatique.</div>';stamp.textContent='Source SportScore temporairement inaccessible';}
+ }
+ refresh();setInterval(refresh,60000);
 })();
 </script>
 </body></html>
