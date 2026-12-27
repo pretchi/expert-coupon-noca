@@ -1,8 +1,9 @@
 export function staleUpcomingGraceHours(sport) {
   const value = String(sport || "").trim().toLowerCase();
   if (value === "cricket") return 36;
-  if (value === "football" || value === "basketball") return 3;
-  return 12;
+  if (value === "football" || value === "basketball") return 6;
+  if (value === "tennis") return 12;
+  return 24;
 }
 
 export function staleLiveGraceHours(sport) {
