@@ -1,4 +1,4 @@
-const CACHE='expert-coupon-shell-v3';
+const CACHE='expert-coupon-shell-v4';
 const SHELL=[
   './','./index.html','./calendar.html','./analysis.html','./status.html',
   './local-ai.html','./live.html','./coupon.html','./sportscore.html',
@@ -10,7 +10,6 @@ const SHELL=[
   './manifest.webmanifest'
 ];
 const SHELL_PATHS=new Set(SHELL.map(path=>new URL(path,self.registration.scope).pathname));
-const SHELL_PATHS=new Set(SHELL.map(path=>new URL(path,self.location.origin).pathname));
 self.addEventListener('install',event=>event.waitUntil(
   caches.open(CACHE).then(cache=>cache.addAll(SHELL)).then(()=>self.skipWaiting())
 ));
