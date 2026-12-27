@@ -85,7 +85,16 @@ async function loadSportScoreDetails(m){
  const result={match,fixture_id:String(id),source:'SportScore',source_url:'https://sportscore.com/'};
  sportScoreDetailCache.set(detailKey,result);sportScoreDetailCache.set(key,result);return result;
 }
-function matchCard(m){const id=matchId(m),source=m.source_confirmation_level==='multi_source'?(m.independent_source_count||2)+' sources vérifiées':(m.source||'Source à vérifier');return '<article class="match compact-match match-card" data-match-card="'+esc(id)+'"><button class="match-open" data-open-match="'+esc(id)+'" type="button" aria-label="Ouvrir le match '+esc(m.home)+' contre '+esc(m.away)+'"><div class="matchtop"><div class="competition"><span>'+esc(competitionFlag(m))+'</span><span class="competition-name">'+esc(m.competition||m.sport||'Sport')+'</span></div><span class="status">À VENIR</span></div><div class="teams"><div class="team">'+teamHtml(m,'home')+'</div><div class="vs">VS</div><div class="team">'+teamHtml(m,'away')+'</div></div><div class="card-meta"><span class="kickoff">📅 '+esc(Number.isFinite(Date.parse(m.kickoff_utc||m.date))?dateFmt.format(new Date(m.kickoff_utc||m.date)):'Date à confirmer')+'</span><span>·</span><span>◷ '+esc(m.kickoff_local||'Heure à confirmer')+'</span></div></button><div class="compact-footer"><span class="compact-date">'+esc(source)+'</span><div class="actions"><button class="action primary" data-analyze="'+esc(id)+'" type="button">Analyser avec IA</button></div></div><pre class="ai-result" data-card-result="'+esc(id)+'"></pre></article>';}
+function matchCard(m){
+ const id=matchId(m),source=m.source_confirmation_level==='multi_source'?(m.independent_source_count||2)+' sources vérifiées':(m.source||'Source à vérifier');
+ const sim=simulationByMatch.get(String(m.id))||basketballLab.get(id);
+ const eventMarkets=m.event_prediction_markets?.markets||m.basketball_analysis?.markets?.event_statistics||[];
+ const hasPrediction=!!sim||m.prediction?.status==='available'||m.basketball_analysis?.status==='available'||eventMarkets.length>0;
+ const hasStats=!!(m.statistics&&Object.keys(m.statistics).length||m.event_statistics||m.match_statistics||m.recent_results?.some(x=>(x.results||[]).length)||m.basketball_analysis?.home?.sample_size&&m.basketball_analysis?.away?.sample_size);
+ const markers=(hasPrediction?'<span class="calendar-data-badge prediction">PRONOSTICS</span>':'')+(hasStats?'<span class="calendar-data-badge stats">STATISTIQUES</span>':'');
+ const priority=hasPrediction||hasStats?' data-evidence-match="true"':'';
+ return '<article class="match compact-match match-card'+(hasPrediction||hasStats?' evidence-match':'')+'" data-match-card="'+esc(id)+'"'+priority+'><button class="match-open" data-open-match="'+esc(id)+'" type="button" aria-label="Ouvrir le dossier du match '+esc(m.home)+' contre '+esc(m.away)+'"><div class="matchtop"><div class="competition"><span>'+esc(competitionFlag(m))+'</span><span class="competition-name">'+esc(m.competition||m.sport||'Sport')+'</span></div><span class="status">À VENIR</span></div><div class="teams"><div class="team">'+teamHtml(m,'home')+'</div><div class="vs">VS</div><div class="team">'+teamHtml(m,'away')+'</div></div><div class="card-meta"><span class="kickoff">📅 '+esc(Number.isFinite(Date.parse(m.kickoff_utc||m.date))?dateFmt.format(new Date(m.kickoff_utc||m.date)):'Date à confirmer')+'</span><span>·</span><span>◷ '+esc(m.kickoff_local||'Heure à confirmer')+'</span></div>'+(markers?'<div class="calendar-evidence-badges">'+markers+'</div>':'')+'</button><div class="compact-footer"><span class="compact-date">'+esc(source)+'</span><div class="actions"><button class="action details-action" data-open-match="'+esc(id)+'" type="button">Détails du match</button><button class="action primary" data-analyze="'+esc(id)+'" type="button">Analyser avec IA</button></div></div><pre class="ai-result" data-card-result="'+esc(id)+'"></pre></article>';
+}
 function render(){const futureDays=(data.days||[]).map(day=>({...day,matches:(day.matches||[]).filter(m=>String(m.status||'').toLowerCase()==='upcoming'&&/^https?:\/\//i.test(m.source_url||'')&&Number.isFinite(Date.parse(m.kickoff_utc||m.date))&&['football','basketball'].includes(String(m.sport||'').toLowerCase())&&(sportSelected==='all'||m.sport===sportSelected)&&passesDateTimeFilter(m)&&(!searchQuery||normalize([m.home,m.away,m.competition,m.sport,m.home_country,m.away_country].join(' ')).includes(normalize(searchQuery)))).sort((a,b)=>Date.parse(a.kickoff_utc||a.date)-Date.parse(b.kickoff_utc||b.date))})).filter(d=>d.matches.length);const total=futureDays.reduce((n,d)=>n+d.matches.length,0);const days=selected==='all'?futureDays:futureDays.filter(d=>d.date===selected);$('total').textContent=total;$('scheduled').textContent=total;$('daysCount').textContent=futureDays.length;$('shownCount').textContent=total+' match(s)';$('days').innerHTML='<button class="'+(selected==='all'?'active':'')+'" data-day="all">Toutes · '+total+'</button>'+futureDays.map(d=>'<button class="'+(selected===d.date?'active':'')+'" data-day="'+d.date+'">'+esc(d.title)+' · '+d.matches.length+'</button>').join('');$('calendar').innerHTML=days.map(d=>'<section class="day"><button class="dayhead" type="button" data-toggle-day="'+d.date+'" aria-expanded="'+(!collapsedDays.has(d.date))+'"><strong>📅 '+esc(dayTitle(d))+'</strong><span class="muted">'+d.matches.length+' rencontre(s) <span class="chevron">⌄</span></span></button><div class="day-fixtures" id="day-'+d.date+'" '+(collapsedDays.has(d.date)?'hidden':'')+'>'+d.matches.map(matchCard).join('')+'</div></section>').join('')||'<div class="empty">Aucune rencontre ne correspond aux filtres sélectionnés.</div>';}
 function matchDetailFileKey(id){return btoa(String(id)).replaceAll("+","-").replaceAll("/","_").replaceAll("=","");}
 async function loadDetails(m){const day=String(m.day_key||m.kickoff_utc||m.date||'').slice(0,10),id=matchId(m);if(detailCache.has(id))return detailCache.get(id);let pending=detailPending.get(id);if(!pending){const fileKey=matchDetailFileKey(id);pending=fetch('./data/match-details/'+day+'/'+fileKey+'.json',{cache:'default'}).then(async r=>{if(r.ok)return r.json();if(r.status!==404)throw Error('Détails statistiques non publiés pour cette rencontre.');const legacy=await fetch('./data/match-details/'+day+'.json',{cache:'default'});if(!legacy.ok)throw Error('Détails statistiques non publiés pour cette journée.');const payload=await legacy.json(),detail=(payload.matches||[]).find(x=>String(x.id)===id);if(!detail)throw Error('Dossier statistique introuvable pour cette rencontre.');return detail;}).then(detail=>{detailCache.set(id,detail);return detail;});detailPending.set(id,pending);}try{return await pending;}finally{if(detailPending.get(id)===pending)detailPending.delete(id);}}
@@ -658,14 +667,22 @@ async function openDetails(m){
  if(!m)return;
  const request=++dialogOpenRequest;
  activeMatch=m;activeDetails=null;
- showDialog(m,null);
+ try{
+  showDialog(m,null);
+ }catch(error){
+  const modal=$('matchDialog');
+  modal.setAttribute('open','');
+  modal.classList.add('dialog-fallback-open');
+ }
+ const modal=$('matchDialog');
+ if(!modal.open){try{modal.showModal();}catch{modal.setAttribute('open','');}}
  try{
   const details=await loadDetails(m);
-  if(request!==dialogOpenRequest||!$('matchDialog').open)return;
+  if(request!==dialogOpenRequest||!modal.open)return;
   activeDetails=details||null;
   let sportscore=null;
   try{sportscore=await loadSportScoreDetails(m);}catch(error){sportscore={error:error.message||'SportScore indisponible'};}
-  if(request!==dialogOpenRequest||!$('matchDialog').open)return;
+  if(request!==dialogOpenRequest||!modal.open)return;
   const merged={...m,date:m.date||m.kickoff_utc,...(details||{}),...(sportscore?{sportscore_live:sportscore}:{sportscore_live:{not_found:true}})};
   activeDetails=merged;
   if(merged.sport==='basketball'&&!merged.basketball_analysis)merged.basketball_analysis=basketballLab.get(matchId(merged))||null;
@@ -673,6 +690,10 @@ async function openDetails(m){
   detail(merged);
  }catch(error){
   if(request!==dialogOpenRequest)return;
+  const status=$('dialogState');
+  if(status)status.textContent='Fiche partielle · détails statistiques non chargés';
+  const note=$('dialogDiagnostic');
+  if(note)note.insertAdjacentHTML('beforeend','<p class="hint">Les détails complémentaires ne sont pas publiés pour cette rencontre. Les informations du calendrier restent affichées.</p>');
  }
 }
 
