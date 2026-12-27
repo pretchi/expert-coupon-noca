@@ -1,9 +1,9 @@
 const normalizeCompetition = value => String(value || "")
   .normalize("NFKD")
-  .replace(/[\\u0300-\\u036f]/g, "")
+  .replace(/[\u0300-\u036f]/g, "")
   .toLowerCase()
-  .replace(/\\b20\\d{2}(?:\\s*[/–-]\\s*20?\\d{2})?\\b/g, " ")
-  .replace(/\\b(football|soccer|league|liga)\\b/g, word => word === "league" || word === "liga" ? "league" : word)
+  .replace(/\b20\d{2}(?:\s*[/–-]\s*20?\d{2})?\b/g, " ")
+  .replace(/\b(football|soccer|league|liga)\b/g, word => word === "league" || word === "liga" ? "league" : word)
   .replace(/[^a-z0-9]+/g, " ")
   .trim();
 
