@@ -17,6 +17,7 @@ const basketballHistoricalRows = Object.values(knowledgeDatabase.sport_history?.
 const matches = Array.isArray(input.matches) ? input.matches : [];
 // Analyser toutes les rencontres de football à venir dans les 14 prochains jours,
  // pas uniquement les quelques matchs placés dans la file prioritaire.
+// Keep specialist analysis aligned with the 14-day collection and public dossier window.
 const analysisWindowEnd = Date.now() + 336 * 60 * 60 * 1000;
 const selected = matches.filter(match => {
   const kickoff = Date.parse(match.date || "");
