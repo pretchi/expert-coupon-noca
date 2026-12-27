@@ -36,7 +36,7 @@ on:
       - "manifest.webmanifest"
       - ".github/workflows/pages.yml"
   workflow_run:
-    workflows: ["Collect official team badges", "Collect sports fixtures"]
+    workflows: ["Collect official team badges", "Collect sports fixtures", "Recurring sports agent coordination"]
     types: [completed]
     branches: [main]
   workflow_dispatch:
