@@ -579,7 +579,8 @@ function canonicalTeam(name) {
    });
  }
  for (const fixture of all) {
-   if (String(fixture.sport || "").toLowerCase() !== "tennis" || Date.parse(fixture.date || "") <= Date.now()) continue;
+   const fixtureKickoff = Date.parse(fixture.date || "");
+   if (String(fixture.sport || "").toLowerCase() !== "tennis" || !Number.isFinite(fixtureKickoff) || fixtureKickoff <= Date.now()) continue;
    const homeHistory = tennisPlayerHistory(fixture.home);
    const awayHistory = tennisPlayerHistory(fixture.away);
    if (!homeHistory.length && !awayHistory.length) continue;
