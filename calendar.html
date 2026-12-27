@@ -828,7 +828,7 @@ function renderHeadToHead(m){
 }
 
 function renderSportScoreLive(m){
- const data=m.sportscore_live?.match;if(!data)return '<section class="analysisnote" style="margin-top:10px"><strong>Complément SportScore</strong><p class="hint">Recherche des données SportScore à l’ouverture de la fiche. Les statistiques ne sont affichées que si la rencontre correspond exactement.</p></section>';
+ const data=m.sportscore_live?.match;if(!data){const message=m.sportscore_live?.error|| (m.sportscore_live?.not_found?'Aucune correspondance SportScore certaine pour cette rencontre. Les données ne sont pas associées pour éviter toute erreur.':'Recherche des données SportScore à l’ouverture de la fiche.');return '<section class="analysisnote" style="margin-top:10px"><strong>Complément SportScore</strong><p class="hint">'+esc(message)+'</p><p class="analysis-source-note"><a href="https://sportscore.com/" target="_blank" rel="noopener noreferrer">Powered by SportScore</a></p></section>';}
  const rows=[],stats=data.stats;
  if(Array.isArray(stats))stats.forEach((s,i)=>{if(!s||typeof s!=='object')return;const label=s.name||s.type||s.label||s.stat||('Statistique '+(i+1));const h=s.home??s.home_value??s.homeValue??s.local??s.team1,a=s.away??s.away_value??s.awayValue??s.visitor??s.team2;const value=(h!==undefined||a!==undefined)?String(h??'—')+' — '+String(a??'—'):JSON.stringify(s.value??s);rows.push('<div class="analysis-evidence-item"><strong>'+esc(label)+'</strong><small>'+esc(value)+'</small></div>');});
  else if(stats&&typeof stats==='object')Object.entries(stats).forEach(([k,v])=>rows.push('<div class="analysis-evidence-item"><strong>'+esc(k.replace(/[_-]+/g,' '))+'</strong><small>'+esc(typeof v==='object'?JSON.stringify(v):v)+'</small></div>'));
@@ -1073,7 +1073,7 @@ async function openDetails(m){
   let sportscore=null;
   try{sportscore=await loadSportScoreDetails(m);}catch(error){sportscore={error:error.message||'SportScore indisponible'};}
   if(request!==dialogOpenRequest||!$('matchDialog').open)return;
-  const merged={...m,date:m.date||m.kickoff_utc,...(details||{}),...(sportscore?{sportscore_live:sportscore}:{})};
+  const merged={...m,date:m.date||m.kickoff_utc,...(details||{}),...(sportscore?{sportscore_live:sportscore}:{sportscore_live:{not_found:true}})};
   activeDetails=merged;
   if(merged.sport==='basketball'&&!merged.basketball_analysis)merged.basketball_analysis=basketballLab.get(matchId(merged))||null;
   activeMatch=merged;
