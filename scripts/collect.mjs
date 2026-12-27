@@ -661,10 +661,12 @@ function findExisting(match) {
     if (!Number.isFinite(existingTime)) continue;
     const sameTeams = canonicalTeam(item.home) === canonicalTeam(match.home)
       && canonicalTeam(item.away) === canonicalTeam(match.away);
+    const sameTennisPlayers = match.sport === "tennis" &&
+      ((canonicalTeam(item.home) === canonicalTeam(match.home) && canonicalTeam(item.away) === canonicalTeam(match.away)) ||
+       (canonicalTeam(item.home) === canonicalTeam(match.away) && canonicalTeam(item.away) === canonicalTeam(match.home)));
     if (key === identity && Math.abs(existingTime - timestamp) <= 36 * 60 * 60 * 1000) return key;
-    // Different providers may label the same competition differently. Merge
-    // same-direction team pairs within 12 hours, then retain the specific league name.
-    if (sameTeams && Math.abs(existingTime - timestamp) <= 12 * 60 * 60 * 1000) return key;
+    // Tennis player order may differ between providers; compare the pair without direction.
+    if ((sameTeams || sameTennisPlayers) && Math.abs(existingTime - timestamp) <= 12 * 60 * 60 * 1000) return key;
   }
   return null;
 }
@@ -718,7 +720,19 @@ for (const rawIncoming of [...previousMatches, ...all]) {
   const current = unique.get(existingKey);
   const incomingTime = Date.parse(incoming.verified_at || incoming.date || 0);
   const currentTime = Date.parse(current.verified_at || current.date || 0);
-  const preferred = Number.isFinite(incomingTime) && (!Number.isFinite(currentTime) || incomingTime >= currentTime)
+  const richness = value => {
+    const count = item => {
+      if (item === null || item === undefined || item === "") return 0;
+      if (Array.isArray(item)) return item.reduce((sum, child) => sum + count(child), 0) + (item.length ? 1 : 0);
+      if (typeof item === "object") return Object.entries(item).reduce((sum, [key, child]) =>
+        sum + (/^(id|source|source_url|source_urls|sources|verified_at|date)$/i.test(key) ? 0 : count(child)), 0);
+      return 1;
+    };
+    return count(value) + (Array.isArray(value.source_records) ? value.source_records.length * 5 : 0);
+  };
+  const incomingRichness = richness(incoming), currentRichness = richness(current);
+  const preferred = incomingRichness > currentRichness ||
+    (incomingRichness === currentRichness && Number.isFinite(incomingTime) && (!Number.isFinite(currentTime) || incomingTime >= currentTime))
     ? incoming : current;
   const records = [...(current.source_records || []), ...incomingRecords];
   const dedupedRecords = [...new Map(records.map(record => [
