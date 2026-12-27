@@ -102,18 +102,20 @@ hr{border-color:rgba(205,170,103,.22)!important}
  <div class="between"><h2>Nombre de matchs souhaité</h2><span id="rangeValue" class="range-value">10</span></div>
  <input id="matchLimit" type="range" min="1" max="50" step="1" value="10" aria-label="Nombre de matchs du coupon">
  <div class="range-labels"><span>1 match</span><span>Maximum : 50 matchs</span></div>
+ <div class="controls"><button id="confirmLimit" type="button">Confirmer le nombre</button><span id="limitState" class="note">Nombre non confirmé</span></div>
  <div class="stats">
   <div class="stat"><span class="muted">Analyses recensées</span><b id="analysisCount">—</b></div>
   <div class="stat"><span class="muted">Marchés exploitables</span><b id="marketCount">—</b></div>
   <div class="stat"><span class="muted">Dans le coupon</span><b id="couponCount">0</b></div>
  </div>
  <div class="controls">
-  <button id="build" class="primary" disabled>Construire le coupon</button>
+  <button id="build" class="primary" disabled>Construire automatiquement</button>
+  <button id="addChecked" disabled>Ajouter les matchs cochés (0)</button>
   <button id="refresh">Actualiser les analyses</button>
   <button id="clear">Vider le coupon</button>
   <button id="validate" class="primary" disabled>Valider le coupon</button>
  </div>
- <p class="note">Le curseur règle le nombre maximal de rencontres. Une seule sélection automatique est retenue par match. Le constructeur ne transforme pas une simple statistique ou une projection en pari lorsqu'aucun marché probabilisé n'est publié.</p>
+ <p class="note">Confirme le nombre choisi avec le bouton prévu. Tu peux ensuite cocher les matchs à ajouter manuellement ou construire automatiquement. Une seule sélection est retenue par match. Le constructeur ne transforme pas une simple statistique ou une projection en pari lorsqu'aucun marché probabilisé n'est publié.</p>
 </section>
 
 <section class="panel">
