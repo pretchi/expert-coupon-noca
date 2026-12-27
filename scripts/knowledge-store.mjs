@@ -119,5 +119,5 @@ export async function writeKnowledgeDatabase(database, {
   const largestShardBytes = sizes.length ? Math.max(...sizes) : 0;
   console.log("Knowledge base stored:", Object.keys(database?.fixtures || {}).length,
     "fixtures and", LARGE_SECTIONS.length, "sharded collections; largest shard", largestShardBytes, "bytes.");
-  return { fixtureCount: Object.keys(database?.fixtures || {}).length, sectionCount: LARGE_SECTIONS.length, largestShardBytes };
+  return { fixtureCount: Object.keys(database?.fixtures || {}).length, shardCount: fixtureNames.length, sectionCount: LARGE_SECTIONS.length, largestShardBytes };
 }
