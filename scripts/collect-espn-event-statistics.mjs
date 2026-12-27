@@ -22,7 +22,11 @@ const footballSlugs = new Map([
   ["Champions League 2026/2027","uefa.champions"],["UEFA Europa League","uefa.europa"],
   ["Europa League 2026/27","uefa.europa"],["MLS","usa.1"],["Liga MX","mex.1"],
   ["Brazilian Serie A","bra.1"],["Argentine Primera División","arg.1"],
-  ["Portuguese Primeira Liga","por.1"],["Turkish Süper Lig","tur.1"],["Saudi Pro League","ksa.1"]
+  ["Portuguese Primeira Liga","por.1"],["Turkish Süper Lig","tur.1"],["Saudi Pro League","ksa.1"],
+  ["Australian A-League Men","aus.1"],["Italian Serie B","ita.2"],["National League","eng.5"],
+  ["English League Championship","eng.2"],["Championship","eng.2"],["Scottish Premier League","sco.1"],
+  ["Premier League","eng.1"],["Ligue 1","fra.1"],["Serie A","ita.1"],
+  ["Primera Division","esp.1"],["Primeira Liga","por.1"]
 ]);
 const basketballSlugs = new Map([["NBA","nba"],["NCAA Men's Basketball","mens-college-basketball"]]);
 
@@ -68,8 +72,14 @@ for (const match of matches) {
     if (!/^\d+$/.test(eventId) || !Number.isFinite(playedAt) || playedAt >= kickoff ||
         String(result.source || "").toLowerCase() !== "espn") continue;
     const key = [match.sport, slug, eventId].join("|");
-    if (cache.events[key]?.status === "available" || cache.events[key]?.status === "no_statistics" ||
-        cache.events[key]?.status === "not_found" || cache.events[key]?.status === "blocked_http_429") continue;
+    const previousEvent = cache.events[key];
+    const previousAt = Date.parse(previousEvent?.retrieved_at || "");
+    const ageHours = Number.isFinite(previousAt) ? (nowMs - previousAt) / 3600000 : Infinity;
+    // Recheck temporary gaps periodically; never retry an exhausted endpoint in a tight loop.
+    if (previousEvent?.status === "available") continue;
+    if (previousEvent?.status === "no_statistics" && ageHours < 24 * 7) continue;
+    if (previousEvent?.status === "not_found" && ageHours < 24 * 30) continue;
+    if (previousEvent?.status === "blocked_http_429" && ageHours < 6) continue;
     if (key === auditEventKey) continue;
     const previous = candidates.get(key);
     const item = {
@@ -218,7 +228,15 @@ let notFound = 0;
 const requestedBySport = { football: 0, basketball: 0 };
 const succeededBySport = { football: 0, basketball: 0 };
 const notFoundBySport = { football: 0, basketball: 0 };
-let blocked = Boolean(cache.blocked);
+const globalBlockedAt = Date.parse(cache.blocked_at || "");
+const globalBlockedAgeHours = Number.isFinite(globalBlockedAt) ? (nowMs - globalBlockedAt) / 3600000 : Infinity;
+// A 429 pauses this provider for six hours, not forever. No immediate retry is made.
+let blocked = Boolean(cache.blocked) && globalBlockedAgeHours < 6;
+if (!blocked && cache.blocked) {
+  cache.blocked = false;
+  cache.blocked_reason = null;
+  cache.unblocked_at = now.toISOString();
+}
 const errors = [];
 for (const item of queue) {
   if (requests >= maxRequests || blocked) break;
