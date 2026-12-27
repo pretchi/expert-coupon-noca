@@ -12,6 +12,8 @@ on:
       - "scripts/build-ollama-agent-memory.mjs"
       - "scripts/compact-archive-retention.mjs"
       - "scripts/build-match-statistics.mjs"
+      - "scripts/collect-espn-event-statistics.mjs"
+      - "scripts/build-public-match-details.mjs"
       - "scripts/simulate-matches.mjs"
       - "scripts/analyze-priority-matches.mjs"
       - "scripts/event-prediction-markets.mjs"
@@ -154,10 +156,16 @@ jobs:
         run: node scripts/run-agent-step.mjs "recent-form-analysis" "Analyze upcoming football fixtures with the refreshed verified team history" "scripts/analyze-priority-matches.mjs"
       - name: Run independent basketball simulations from verified internal history
         run: node scripts/run-agent-step.mjs "basketball-simulation" "Run independent basketball simulations from verified internal history" "scripts/simulate-basketball.mjs"
+      - name: Collect detailed ESPN statistics after refreshing team histories
+        run: node scripts/run-agent-step.mjs "espn-event-statistics-final" "Collect verified event and player statistics using the newly refreshed team histories" "scripts/collect-espn-event-statistics.mjs"
+      - name: Rebuild detailed statistics for every upcoming match in the 14-day window
+        run: node scripts/run-agent-step.mjs "match-statistics-final" "Aggregate verified event statistics for all upcoming fixtures in the 14-day window" "scripts/build-match-statistics.mjs"
       - name: Validate internal archive memory and simulator retrieval data
         run: node scripts/run-agent-step.mjs "archive-memory-validation" "Validate internal archive memory and simulator retrieval data" "scripts/validate-archive-memory.mjs"
       - name: Run independent sports-only match simulations using refreshed archive memory
         run: node scripts/run-agent-step.mjs "match-simulation" "Run independent sports-only match simulations using refreshed archive memory" "scripts/simulate-matches.mjs"
+      - name: Rebuild public match dossiers after statistics and predictions are complete
+        run: node scripts/run-agent-step.mjs "public-match-details" "Publish the latest verified statistics and predictions into every public match dossier" "scripts/build-public-match-details.mjs"
       - name: Reconcile predictions with verified final scores
         run: node scripts/run-agent-step.mjs "prediction-outcomes" "Reconcile predictions with verified final scores" "scripts/track-prediction-outcomes.mjs"
       - name: Build durable learning memory from verified prediction outcomes
@@ -192,6 +200,7 @@ jobs:
           set -euo pipefail
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          if [ -d data/match-details ]; then git add -f data/match-details/; fi
           git add -f data/api-football-audit.json data/espn-event-statistics-audit.json data/espn-event-statistics.json data/espn-event-statistics-summary.json data/matches.json data/agent-board.json data/agent-reports.json data/calendar.json data/source-registry.json data/archive-research.json data/archive-study.json data/archive-intelligence.json data/external-sports-knowledge.json data/openfootball-world-algeria-status.json data/source-observations.json data/agent-health.json data/agent-execution-errors.json data/brain-orders.json data/system-status.json data/priority-source-verification.json data/simulation-lab.json data/basketball-simulation-lab.json data/prediction-ledger.json data/learning-memory.json data/ollama-agent-memory.json data/match-statistics.json data/match-knowledge.json data/match-knowledge-fixtures/ data/archive/
           for file in data/openai-review.json data/openai-review-status.json data/grok-review.json data/grok-review-status.json data/groq-review.json data/groq-review-status.json data/sambanova-review.json data/sambanova-review-status.json; do
             if [ -f "$file" ]; then git add -f "$file"; fi
