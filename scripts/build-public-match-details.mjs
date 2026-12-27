@@ -34,7 +34,8 @@ for (const day of days) {
   if (!/^\d{4}-\d{2}-\d{2}$/.test(date)) {
     throw new Error("Invalid calendar day key: " + date);
   }
-  const rows = [];
+  const dayDir = path.join(outputDir, date);
+  await fs.mkdir(dayDir, { recursive: true });
   for (const calendarMatch of (Array.isArray(day.matches) ? day.matches : [])) {
     const detail = byId.get(String(calendarMatch.id || ""));
     if (!detail) {
@@ -45,21 +46,15 @@ for (const day of days) {
       throw new Error("Out-of-scope sport in public detail shard: " + detail.sport);
     }
     const eventMarkets = matchStatistics.fixtures?.[String(detail.id)]?.event_prediction_markets;
-    rows.push(eventMarkets ? { ...detail, event_prediction_markets: eventMarkets } : detail);
+    const row = eventMarkets ? { ...detail, event_prediction_markets: eventMarkets } : detail;
+    const fileKey = Buffer.from(String(detail.id), "utf8").toString("base64url");
+    const content = JSON.stringify(row) + "\n";
+    await fs.writeFile(path.join(dayDir, fileKey + ".json"), content);
+    totalBytes += Buffer.byteLength(content);
+    written++;
   }
-  if (!rows.length) continue;
-  const content = JSON.stringify({
-    date,
-    generated_at: matchesPayload.generated_at || calendar.generated_at || null,
-    count: rows.length,
-    matches: rows
-  }) + "\n";
-  const filePath = path.join(outputDir, date + ".json");
-  await fs.writeFile(filePath, content);
-  totalBytes += Buffer.byteLength(content);
-  written += rows.length;
 }
 if (missing) {
-  throw new Error("Public detail shards are incomplete: " + missing + " calendar fixtures have no detailed record.");
+  throw new Error("Public detail files are incomplete: " + missing + " calendar fixtures have no detailed record.");
 }
-console.log("Built", days.length, "daily detail shards for", written, "fixtures;", totalBytes, "bytes total.");
+console.log("Built", written, "individual public match-detail files across", days.length, "days;", totalBytes, "bytes total.");
