@@ -22,8 +22,8 @@ async function walk(dir) {
       catch (error) { throw new Error("Refusing to compact invalid JSON " + file + ": " + error.message); }
       const output = JSON.stringify(parsed) + "\n";
       const after = Buffer.byteLength(output);
-      await fs.writeFile(file, output);
-      compacted.push({ file, before, after });
+      if (output !== raw) await fs.writeFile(file, output);
+      compacted.push({ file, before, after, changed: output !== raw });
       if (after >= maxBytes) oversized.push({ file, bytes: after });
     }
   }
@@ -31,10 +31,10 @@ async function walk(dir) {
 
 await walk(root);
 for (const row of compacted) {
-  console.log("COMPACT", row.file, row.before + " -> " + row.after, "bytes");
+  if (row.changed) console.log("COMPACT", row.file, row.before + " -> " + row.after, "bytes");
 }
 if (oversized.length) {
   for (const row of oversized) console.error("OVERSIZED", row.file, row.bytes, "bytes; split into preserved shards before publishing.");
   throw new Error("At least one JSON file remains at or above the 90 MiB internal ceiling. No data was deleted.");
 }
-console.log("SIZE CHECK OK:", compacted.length, "JSON files compacted; every JSON file is below 90 MiB.");
+console.log("SIZE CHECK OK:", compacted.length, "JSON files checked;", compacted.filter(row => row.changed).length, "rewritten; every JSON file is below 90 MiB.");
