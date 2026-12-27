@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-27T20:10:37.963Z",
+  "generated_at": "2026-12-27T20:13:49.315Z",
   "executions": [
     {
       "agent_id": "check-api-keys",
@@ -10,9 +10,9 @@
       "exit_code": 0,
       "timed_out": false,
       "timeout_ms": 240000,
-      "started_at": "2026-12-27T20:09:01.214Z",
-      "completed_at": "2026-12-27T20:09:01.239Z",
-      "duration_ms": 25,
+      "started_at": "2026-12-27T20:12:50.143Z",
+      "completed_at": "2026-12-27T20:12:50.195Z",
+      "duration_ms": 51,
       "error": null
     },
     {
@@ -23,9 +23,9 @@
       "exit_code": 0,
       "timed_out": false,
       "timeout_ms": 240000,
-      "started_at": "2026-12-27T20:09:01.273Z",
-      "completed_at": "2026-12-27T20:09:01.299Z",
-      "duration_ms": 25,
+      "started_at": "2026-12-27T20:12:50.250Z",
+      "completed_at": "2026-12-27T20:12:50.289Z",
+      "duration_ms": 39,
       "error": null
     },
     {
@@ -36,9 +36,9 @@
       "exit_code": 0,
       "timed_out": false,
       "timeout_ms": 240000,
-      "started_at": "2026-12-27T20:09:01.338Z",
-      "completed_at": "2026-12-27T20:09:03.394Z",
-      "duration_ms": 2056,
+      "started_at": "2026-12-27T20:12:50.341Z",
+      "completed_at": "2026-12-27T20:12:54.453Z",
+      "duration_ms": 4112,
       "error": null
     },
     {
@@ -49,48 +49,9 @@
       "exit_code": 0,
       "timed_out": false,
       "timeout_ms": 240000,
-      "started_at": "2026-12-27T20:09:03.431Z",
-      "completed_at": "2026-12-27T20:09:04.667Z",
-      "duration_ms": 1236,
-      "error": null
-    },
-    {
-      "agent_id": "espn-event-statistics-audit",
-      "label": "Audit one recent ESPN event for detailed team and player statistics",
-      "script": "scripts/audit-espn-event-statistics.mjs",
-      "status": "completed",
-      "exit_code": 0,
-      "timed_out": false,
-      "timeout_ms": 240000,
-      "started_at": "2026-12-27T20:09:04.706Z",
-      "completed_at": "2026-12-27T20:09:06.137Z",
-      "duration_ms": 1431,
-      "error": null
-    },
-    {
-      "agent_id": "espn-event-statistics-collection",
-      "label": "Collect verified team and player statistics from recent ESPN event summaries",
-      "script": "scripts/collect-espn-event-statistics.mjs",
-      "status": "completed",
-      "exit_code": 0,
-      "timed_out": false,
-      "timeout_ms": 240000,
-      "started_at": "2026-12-27T20:09:06.174Z",
-      "completed_at": "2026-12-27T20:09:21.508Z",
-      "duration_ms": 15334,
-      "error": null
-    },
-    {
-      "agent_id": "match-statistics",
-      "label": "Aggregate recent verified ESPN team statistics for upcoming fixtures",
-      "script": "scripts/build-match-statistics.mjs",
-      "status": "completed",
-      "exit_code": 0,
-      "timed_out": false,
-      "timeout_ms": 240000,
-      "started_at": "2026-12-27T20:09:21.544Z",
-      "completed_at": "2026-12-27T20:09:25.702Z",
-      "duration_ms": 4157,
+      "started_at": "2026-12-27T20:12:54.506Z",
+      "completed_at": "2026-12-27T20:12:56.978Z",
+      "duration_ms": 2472,
       "error": null
     },
     {
@@ -101,9 +62,9 @@
       "exit_code": 0,
       "timed_out": false,
       "timeout_ms": 240000,
-      "started_at": "2026-12-27T20:09:25.742Z",
-      "completed_at": "2026-12-27T20:09:25.770Z",
-      "duration_ms": 28,
+      "started_at": "2026-12-27T20:12:57.026Z",
+      "completed_at": "2026-12-27T20:12:57.067Z",
+      "duration_ms": 41,
       "error": null
     },
     {
@@ -114,9 +75,9 @@
       "exit_code": 0,
       "timed_out": false,
       "timeout_ms": 240000,
-      "started_at": "2026-12-27T20:09:25.807Z",
-      "completed_at": "2026-12-27T20:09:25.834Z",
-      "duration_ms": 26,
+      "started_at": "2026-12-27T20:12:57.116Z",
+      "completed_at": "2026-12-27T20:12:57.155Z",
+      "duration_ms": 38,
       "error": null
     },
     {
@@ -127,9 +88,9 @@
       "exit_code": 0,
       "timed_out": false,
       "timeout_ms": 240000,
-      "started_at": "2026-12-27T20:09:25.874Z",
-      "completed_at": "2026-12-27T20:09:25.901Z",
-      "duration_ms": 27,
+      "started_at": "2026-12-27T20:12:57.204Z",
+      "completed_at": "2026-12-27T20:12:57.248Z",
+      "duration_ms": 44,
       "error": null
     },
     {
@@ -140,9 +101,9 @@
       "exit_code": 0,
       "timed_out": false,
       "timeout_ms": 240000,
-      "started_at": "2026-12-27T20:09:25.939Z",
-      "completed_at": "2026-12-27T20:09:27.523Z",
-      "duration_ms": 1584,
+      "started_at": "2026-12-27T20:12:57.309Z",
+      "completed_at": "2026-12-27T20:12:59.299Z",
+      "duration_ms": 1989,
       "error": null
     },
     {
@@ -153,9 +114,9 @@
       "exit_code": 0,
       "timed_out": false,
       "timeout_ms": 240000,
-      "started_at": "2026-12-27T20:09:27.561Z",
-      "completed_at": "2026-12-27T20:09:27.912Z",
-      "duration_ms": 352,
+      "started_at": "2026-12-27T20:12:59.352Z",
+      "completed_at": "2026-12-27T20:12:59.917Z",
+      "duration_ms": 565,
       "error": null
     },
     {
@@ -166,22 +127,9 @@
       "exit_code": 0,
       "timed_out": false,
       "timeout_ms": 240000,
-      "started_at": "2026-12-27T20:09:27.950Z",
-      "completed_at": "2026-12-27T20:09:28.137Z",
-      "duration_ms": 186,
-      "error": null
-    },
-    {
-      "agent_id": "external-sports-collection",
-      "label": "Refresh free external multi-sport historical references",
-      "script": "scripts/collect-external-sports-data.mjs",
-      "status": "completed",
-      "exit_code": 0,
-      "timed_out": false,
-      "timeout_ms": 240000,
-      "started_at": "2026-12-27T20:09:28.176Z",
-      "completed_at": "2026-12-27T20:09:29.325Z",
-      "duration_ms": 1149,
+      "started_at": "2026-12-27T20:12:59.963Z",
+      "completed_at": "2026-12-27T20:13:00.127Z",
+      "duration_ms": 164,
       "error": null
     },
     {
@@ -192,9 +140,9 @@
       "exit_code": 0,
       "timed_out": false,
       "timeout_ms": 240000,
-      "started_at": "2026-12-27T20:09:29.656Z",
-      "completed_at": "2026-12-27T20:09:30.491Z",
-      "duration_ms": 835,
+      "started_at": "2026-12-27T20:13:00.174Z",
+      "completed_at": "2026-12-27T20:13:01.031Z",
+      "duration_ms": 856,
       "error": null
     },
     {
@@ -205,9 +153,22 @@
       "exit_code": 0,
       "timed_out": false,
       "timeout_ms": 240000,
-      "started_at": "2026-12-27T20:09:30.835Z",
-      "completed_at": "2026-12-27T20:09:34.782Z",
-      "duration_ms": 3947,
+      "started_at": "2026-12-27T20:13:01.079Z",
+      "completed_at": "2026-12-27T20:13:06.292Z",
+      "duration_ms": 5213,
+      "error": null
+    },
+    {
+      "agent_id": "match-statistics",
+      "label": "Aggregate existing verified ESPN team statistics for upcoming fixtures",
+      "script": "scripts/build-match-statistics.mjs",
+      "status": "completed",
+      "exit_code": 0,
+      "timed_out": false,
+      "timeout_ms": 240000,
+      "started_at": "2026-12-27T20:13:06.340Z",
+      "completed_at": "2026-12-27T20:13:08.950Z",
+      "duration_ms": 2610,
       "error": null
     },
     {
@@ -218,9 +179,9 @@
       "exit_code": 0,
       "timed_out": false,
       "timeout_ms": 240000,
-      "started_at": "2026-12-27T20:09:34.823Z",
-      "completed_at": "2026-12-27T20:09:54.250Z",
-      "duration_ms": 19427,
+      "started_at": "2026-12-27T20:13:08.995Z",
+      "completed_at": "2026-12-27T20:13:18.470Z",
+      "duration_ms": 9474,
       "error": null
     },
     {
@@ -231,35 +192,9 @@
       "exit_code": 0,
       "timed_out": false,
       "timeout_ms": 240000,
-      "started_at": "2026-12-27T20:09:54.293Z",
-      "completed_at": "2026-12-27T20:09:54.937Z",
-      "duration_ms": 643,
-      "error": null
-    },
-    {
-      "agent_id": "espn-event-statistics-final",
-      "label": "Collect verified event and player statistics using the newly refreshed team histories",
-      "script": "scripts/collect-espn-event-statistics.mjs",
-      "status": "completed",
-      "exit_code": 0,
-      "timed_out": false,
-      "timeout_ms": 240000,
-      "started_at": "2026-12-27T20:09:54.983Z",
-      "completed_at": "2026-12-27T20:10:10.336Z",
-      "duration_ms": 15353,
-      "error": null
-    },
-    {
-      "agent_id": "match-statistics-final",
-      "label": "Aggregate verified event statistics for all upcoming fixtures in the 14-day window",
-      "script": "scripts/build-match-statistics.mjs",
-      "status": "completed",
-      "exit_code": 0,
-      "timed_out": false,
-      "timeout_ms": 240000,
-      "started_at": "2026-12-27T20:10:10.371Z",
-      "completed_at": "2026-12-27T20:10:14.644Z",
-      "duration_ms": 4272,
+      "started_at": "2026-12-27T20:13:18.515Z",
+      "completed_at": "2026-12-27T20:13:20.951Z",
+      "duration_ms": 2436,
       "error": null
     },
     {
@@ -270,9 +205,9 @@
       "exit_code": 0,
       "timed_out": false,
       "timeout_ms": 240000,
-      "started_at": "2026-12-27T20:10:16.691Z",
-      "completed_at": "2026-12-27T20:10:17.055Z",
-      "duration_ms": 364,
+      "started_at": "2026-12-27T20:13:20.999Z",
+      "completed_at": "2026-12-27T20:13:21.584Z",
+      "duration_ms": 585,
       "error": null
     },
     {
@@ -283,9 +218,9 @@
       "exit_code": 0,
       "timed_out": false,
       "timeout_ms": 240000,
-      "started_at": "2026-12-27T20:10:17.089Z",
-      "completed_at": "2026-12-27T20:10:20.589Z",
-      "duration_ms": 3500,
+      "started_at": "2026-12-27T20:13:21.631Z",
+      "completed_at": "2026-12-27T20:13:26.826Z",
+      "duration_ms": 5195,
       "error": null
     },
     {
@@ -296,9 +231,9 @@
       "exit_code": 0,
       "timed_out": false,
       "timeout_ms": 240000,
-      "started_at": "2026-12-27T20:10:20.624Z",
-      "completed_at": "2026-12-27T20:10:23.135Z",
-      "duration_ms": 2511,
+      "started_at": "2026-12-27T20:13:26.878Z",
+      "completed_at": "2026-12-27T20:13:29.974Z",
+      "duration_ms": 3096,
       "error": null
     },
     {
@@ -309,9 +244,9 @@
       "exit_code": 0,
       "timed_out": false,
       "timeout_ms": 240000,
-      "started_at": "2026-12-27T20:10:23.172Z",
-      "completed_at": "2026-12-27T20:10:23.557Z",
-      "duration_ms": 385,
+      "started_at": "2026-12-27T20:13:30.020Z",
+      "completed_at": "2026-12-27T20:13:30.573Z",
+      "duration_ms": 553,
       "error": null
     },
     {
@@ -322,9 +257,9 @@
       "exit_code": 0,
       "timed_out": false,
       "timeout_ms": 240000,
-      "started_at": "2026-12-27T20:10:23.591Z",
-      "completed_at": "2026-12-27T20:10:23.630Z",
-      "duration_ms": 39,
+      "started_at": "2026-12-27T20:13:30.619Z",
+      "completed_at": "2026-12-27T20:13:30.676Z",
+      "duration_ms": 57,
       "error": null
     },
     {
@@ -335,9 +270,9 @@
       "exit_code": 0,
       "timed_out": false,
       "timeout_ms": 240000,
-      "started_at": "2026-12-27T20:10:23.664Z",
-      "completed_at": "2026-12-27T20:10:25.269Z",
-      "duration_ms": 1605,
+      "started_at": "2026-12-27T20:13:30.725Z",
+      "completed_at": "2026-12-27T20:13:32.852Z",
+      "duration_ms": 2127,
       "error": null
     },
     {
@@ -348,9 +283,9 @@
       "exit_code": 0,
       "timed_out": false,
       "timeout_ms": 240000,
-      "started_at": "2026-12-27T20:10:25.306Z",
-      "completed_at": "2026-12-27T20:10:27.047Z",
-      "duration_ms": 1741,
+      "started_at": "2026-12-27T20:13:32.899Z",
+      "completed_at": "2026-12-27T20:13:35.328Z",
+      "duration_ms": 2429,
       "error": null
     },
     {
@@ -361,9 +296,9 @@
       "exit_code": 0,
       "timed_out": false,
       "timeout_ms": 240000,
-      "started_at": "2026-12-27T20:10:27.083Z",
-      "completed_at": "2026-12-27T20:10:28.686Z",
-      "duration_ms": 1603,
+      "started_at": "2026-12-27T20:13:35.377Z",
+      "completed_at": "2026-12-27T20:13:37.375Z",
+      "duration_ms": 1998,
       "error": null
     },
     {
@@ -374,9 +309,9 @@
       "exit_code": 0,
       "timed_out": false,
       "timeout_ms": 240000,
-      "started_at": "2026-12-27T20:10:28.724Z",
-      "completed_at": "2026-12-27T20:10:30.727Z",
-      "duration_ms": 2003,
+      "started_at": "2026-12-27T20:13:37.422Z",
+      "completed_at": "2026-12-27T20:13:40.247Z",
+      "duration_ms": 2825,
       "error": null
     },
     {
@@ -387,9 +322,9 @@
       "exit_code": 0,
       "timed_out": false,
       "timeout_ms": 240000,
-      "started_at": "2026-12-27T20:10:30.762Z",
-      "completed_at": "2026-12-27T20:10:32.648Z",
-      "duration_ms": 1886,
+      "started_at": "2026-12-27T20:13:40.293Z",
+      "completed_at": "2026-12-27T20:13:42.835Z",
+      "duration_ms": 2542,
       "error": null
     },
     {
@@ -400,9 +335,9 @@
       "exit_code": 0,
       "timed_out": false,
       "timeout_ms": 240000,
-      "started_at": "2026-12-27T20:10:32.684Z",
-      "completed_at": "2026-12-27T20:10:34.376Z",
-      "duration_ms": 1692,
+      "started_at": "2026-12-27T20:13:42.881Z",
+      "completed_at": "2026-12-27T20:13:45.281Z",
+      "duration_ms": 2400,
       "error": null
     },
     {
@@ -413,9 +348,9 @@
       "exit_code": 0,
       "timed_out": false,
       "timeout_ms": 240000,
-      "started_at": "2026-12-27T20:10:34.411Z",
-      "completed_at": "2026-12-27T20:10:34.587Z",
-      "duration_ms": 175,
+      "started_at": "2026-12-27T20:13:45.328Z",
+      "completed_at": "2026-12-27T20:13:45.546Z",
+      "duration_ms": 218,
       "error": null
     },
     {
@@ -426,9 +361,9 @@
       "exit_code": 0,
       "timed_out": false,
       "timeout_ms": 240000,
-      "started_at": "2026-12-27T20:10:34.708Z",
-      "completed_at": "2026-12-27T20:10:37.962Z",
-      "duration_ms": 3253,
+      "started_at": "2026-12-27T20:13:45.711Z",
+      "completed_at": "2026-12-27T20:13:49.314Z",
+      "duration_ms": 3603,
       "error": null
     }
   ]
