@@ -59,9 +59,9 @@ const priorityById = new Map(priorityQueue.map((item, index) => [String(item.mat
   hours_until_kickoff: Math.round((item.kickoff - now.getTime()) / 3600000 * 10) / 10
 }]));
 
-// Le coordinateur central agit comme cerveau d'orchestration : il attribue les missions,
-// fixe leur ordre et conserve les dépendances. Les missions restent "queued" tant qu'un
-// collecteur réel n'a pas fourni de preuves ; une affectation n'est jamais une analyse terminée.
+// Le coordinateur fixe les objectifs et les priorités, pas un parcours obligatoire.
+// Les dépendances sont des transmissions recommandées : chaque agent travaille dès que
+// ses propres preuves sont disponibles, sans attendre les autres agents.
 const hasVerifiedBasketballAnalysis = match => Boolean(
   match?.sport === "basketball" &&
   match.basketball_analysis?.status === "available" &&
@@ -70,9 +70,8 @@ const hasVerifiedBasketballAnalysis = match => Boolean(
   Number.isFinite(Number(match.basketball_analysis.projection?.total_points))
 );
 const taskQueue = [];
-// Une mission ne peut être terminée que si ses propres preuves existent ET
-// si toutes ses dépendances sont déjà terminées dans ce même cycle.
-const completedTaskIds = new Set();
+// L'état d'une mission dépend uniquement de ses propres preuves.
+ // Les dépendances restent visibles pour les transmissions, jamais comme verrou d'exécution.
 const specialistBySport = {
   football: "football-specialist",
   basketball: "basketball-specialist",
@@ -105,12 +104,8 @@ for (const item of priorityQueue) {
               ? ["provenance_multi_source", "single_source_review"].includes(sourceVerificationByMatch.get(matchId)?.status)
               : false;
     const taskId = `deep-${matchId}-${stage.task}`;
-    const dependenciesReady = stage.depends_on.every(name =>
-      completedTaskIds.has(`deep-${matchId}-${name}`)
-    );
-    const completed = evidenceReady && dependenciesReady;
+    const completed = evidenceReady;
     const verificationStatus = sourceVerificationByMatch.get(matchId)?.status || "insufficient_provenance";
-    if (completed) completedTaskIds.add(taskId);
     taskQueue.push({
       task_id: taskId,
       match_id: matchId,
@@ -120,6 +115,9 @@ for (const item of priorityQueue) {
       assigned_agent: stage.agent,
       task: stage.task,
       depends_on: stage.depends_on.map(name => `deep-${matchId}-${name}`),
+      dependency_policy: "advisory_non_blocking",
+      can_execute_independently: true,
+      waiting_for_own_evidence: !evidenceReady,
       status: completed ? "completed" : "queued",
       verification_level: stage.task === "verify_sources_and_facts"
         ? (verificationStatus === "provenance_multi_source" ? "multi_source" :
@@ -328,7 +326,7 @@ const board = {
   schema_version: 1,
   generated_at: generatedAt,
   workflow: "daily-agent-coordination",
-  communication: "Le coordinateur central est le cerveau d'orchestration : il priorise, affecte les missions, impose les dépendances et consolide les retours. Chaque cycle diffuse la banque externe partagée à tous les agents via shared_external_sports_knowledge. Les scripts exécutent des contrôles déterministes ; ils ne sont pas des agents LLM autonomes.",
+  communication: "Le coordinateur central fixe les objectifs, priorités et contrôles de preuve; les dépendances sont indicatives et ne bloquent jamais un agent disposant de ses propres données. Les agents peuvent choisir leur méthode, explorer des pistes pertinentes dans leur domaine et transmettre directement leurs découvertes. Chaque cycle diffuse la banque externe partagée. Les scripts actuels restent des exécuteurs déterministes, pas des agents LLM autonomes.",
   agents: promptCatalog.agents,
   agent_execution_mode: promptCatalog.execution_mode,
   shared_agent_rules: promptCatalog.shared_rules,
@@ -337,11 +335,11 @@ const board = {
   orchestration: {
     brain: "central-coordinator",
     policy: "Rencontres des 48 prochaines heures uniquement, classées par prochain coup d'envoi.",
-    pipeline: ["spécialiste du sport : collecte", "form-analyst : forme récente", "statistics-analyst : comparaison statistique", "independent-simulator : simulation autonome publiée avant débat", "contrôle humain facultatif des compositions sur le site", "verification-agent : contrôle des preuves et confrontation", "central-coordinator : décision finale"],
+    pipeline: ["spécialiste du sport, form-analyst, statistics-analyst et independent-simulator : travaux indépendants et parallèles", "verification-agent : contrôle indépendant dès que des éléments sont disponibles", "central-coordinator : synthèse des rapports disponibles; les transmissions ne sont pas des verrous"],
     queued_tasks: taskQueue.filter(task => task.status === "queued").length,
     completed_tasks: taskQueue.filter(task => task.status === "completed").length,
     review_required_tasks: taskQueue.filter(task => task.status === "review_required").length,
-    rule: "Une tâche ne peut être déclarée terminée sans résultat exploitable, source et date de vérification."
+    rule: "Une tâche ne peut être déclarée terminée sans résultat exploitable, source et date de vérification. Les dépendances sont informatives; aucun agent n'attend la fin d'un autre pour avancer sur ses propres preuves."
   },
   coordinator: decisions,
   sport_summaries: sportSummaries,
