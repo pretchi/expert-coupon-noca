@@ -57,7 +57,8 @@ let runStatus = {
 await fs.mkdir("data", { recursive: true });
 await fs.writeFile(statusPath, JSON.stringify(runStatus, null, 2) + "\n");
 const runTimeout = setTimeout(async () => {
-  runStatus.state = "timeout";
+  runStatus.state = "failed";
+  runStatus.failure_type = "timeout";
   runStatus.error = "OpenLigaDB collection exceeded the 120-second run limit.";
   runStatus.completed_at = new Date().toISOString();
   try { await fs.writeFile(statusPath, JSON.stringify(runStatus, null, 2) + "\n"); } catch {}
@@ -65,7 +66,8 @@ const runTimeout = setTimeout(async () => {
   process.exit(1);
 }, RUN_TIMEOUT_MS);
 const persistFailure = async error => {
-  runStatus.state = /AbortError|TimeoutError|timed out|timeout/i.test(String(error)) ? "timeout" : "failed";
+  runStatus.state = "failed";
+  runStatus.failure_type = /AbortError|TimeoutError|timed out|timeout/i.test(String(error)) ? "timeout" : "exception";
   runStatus.error = String(error).slice(0, 240);
   runStatus.completed_at = new Date().toISOString();
   clearTimeout(runTimeout);
@@ -100,7 +102,8 @@ try {
     runStatus.http_status = 429;
     runStatus.auto_reactivate_at = new Date(now.getTime() + 4 * 60 * 60 * 1000 + 5000).toISOString();
   }
-  runStatus.state = /AbortError|TimeoutError|timed out|timeout/i.test(String(error)) ? "timeout" : "failed";
+  runStatus.state = "failed";
+  runStatus.failure_type = /AbortError|TimeoutError|timed out|timeout/i.test(String(error)) ? "timeout" : "exception";
   runStatus.error = String(error).slice(0, 240);
   runStatus.completed_at = new Date().toISOString();
   clearTimeout(runTimeout);
