@@ -149,7 +149,7 @@ try {
       const payload = await fetchJson(API + "/api/widget/match/?sport=football&id=" + encodeURIComponent(id) + "&src=expert-coupon-noca");
       const detail = payload?.match || payload?.data?.match || payload?.data || payload;
       if (!detail || typeof detail !== "object" || Array.isArray(detail)) continue;
-      const allowed = /^(id|match_id|home|away|home_team|away_team|home_stats|away_stats|home_statistics|away_statistics|team_statistics|team_stats|statistics|stats|match_statistics|match_stats|player_statistics|player_stats|players|events|timeline|lineups|score|scores|status|competition|league|venue|duration|periods|halves|first_half|second_half|start_time|date|kickoff|predictions|prediction|forecasts|forecast|prediction_markets|probabilities|home_team_slug|away_team_slug|competition_slug|league_slug|slug)$/i;
+      const allowed = /^(id|match_id|home|away|home_team|away_team|home_stats|away_stats|home_statistics|away_statistics|team_statistics|team_stats|statistics|stats|match_statistics|match_stats|player_statistics|player_stats|players|events|incidents|timeline|lineups|home_xi|away_xi|home_formation|away_formation|home_ht_score|away_ht_score|referee|round|score|scores|status|competition|league|venue|duration|periods|halves|first_half|second_half|start_time|date|kickoff|predictions|prediction|forecasts|forecast|prediction_markets|probabilities|home_team_slug|away_team_slug|competition_slug|league_slug|slug)$/i;
       details[id] = Object.fromEntries(Object.entries(detail).filter(([key,value]) =>
         allowed.test(key) && value !== undefined && value !== null &&
         (typeof value !== "object" || JSON.stringify(value).length <= 50000)));
