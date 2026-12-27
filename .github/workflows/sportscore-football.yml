@@ -1,0 +1,39 @@
+name: SportScore football refresh
+
+on:
+  schedule:
+    - cron: "*/5 * * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: expert-coupon-data-writers
+  cancel-in-progress: false
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 10
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Validate collector
+        run: node --check scripts/collect-sportscore-football.mjs
+      - name: Fetch permitted SportScore football widget
+        run: node scripts/collect-sportscore-football.mjs
+      - name: Publish compact cache and status
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+users.noreply.github.com"
+          git add -f data/sportscore-football-cache.json data/sportscore-football-status.json
+          if git diff --cached --quiet; then exit 0; fi
+          git commit -m "Refresh SportScore football live and Germany data"
+          git pull --rebase origin main
+          git push origin HEAD:main
