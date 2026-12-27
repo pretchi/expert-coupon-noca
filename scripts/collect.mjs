@@ -554,6 +554,29 @@ all.push(...sportScoreFootballMatches.map(match => ({
 })));
 console.log("SportScore global football fixtures merged:", sportScoreFootballMatches.length);
 
+// SportScore basketball fixtures and box-score dossiers are merged independently.
+let sportScoreBasketballMatches = [];
+try {
+  const sportScoreCache = JSON.parse(await fs.readFile("data/sportscore-basketball-cache.json", "utf8"));
+  sportScoreBasketballMatches = Array.isArray(sportScoreCache.matches) ? sportScoreCache.matches : [];
+} catch {}
+all.push(...sportScoreBasketballMatches.map(match => ({
+  ...match,
+  sources: [...new Set([...(match.sources || []), "SportScore"])],
+  source_records: [
+    ...(match.source_records || []).filter(row => row.source !== "SportScore"),
+    {
+      source: "SportScore",
+      source_url: "https://sportscore.com/",
+      external_id: String(match.sportscore_match_id || match.id || ""),
+      verified_at: match.verified_at || new Date().toISOString(),
+      role: "global_basketball_fixtures",
+      attribution: "Powered by SportScore"
+    }
+  ]
+})));
+console.log("SportScore global basketball fixtures merged:", sportScoreBasketballMatches.length);
+
 
 // Conservative aliases for known source naming differences. Avoid broad
 // suffix stripping that could accidentally merge distinct clubs.
