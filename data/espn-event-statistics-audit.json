@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "audited_at": "2026-12-27T03:00:14.363Z",
+  "audited_at": "2026-12-27T03:04:02.915Z",
   "purpose": "One-sample internal validation only; no odds, no prediction inputs, no public publication.",
   "provider": "ESPN public event summary",
   "status": "sample_received_with_statistics",
@@ -8,14 +8,14 @@
   "sample": {
     "sport": "basketball",
     "slug": "mens-college-basketball",
-    "event_id": "401921875",
-    "match_id": "espn-basketball-401926140",
-    "upcoming_match": "UCLA Bruins - San Diego State Aztecs",
-    "historical_team": "UCLA Bruins",
-    "historical_opponent": "Oregon Ducks",
+    "event_id": "401926814",
+    "match_id": "espn-basketball-401922521",
+    "upcoming_match": "Indiana State Sycamores - Drake Bulldogs",
+    "historical_team": "Drake Bulldogs",
+    "historical_opponent": "Charleston Cougars",
     "historical_competition": "NCAA Men's Basketball",
-    "historical_date": "2026-12-02T03:00:00.000Z",
-    "source_url": "https://site.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/summary?event=401921875"
+    "historical_date": "2026-11-20T00:30:00.000Z",
+    "source_url": "https://site.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/summary?event=401926814"
   },
   "available_team_statistics": [
     "assists",
@@ -72,31 +72,7 @@
   "notes": [],
   "player_group_shapes": [
     {
-      "team": "Oregon Ducks",
-      "keys": [
-        "displayOrder",
-        "statistics",
-        "team"
-      ],
-      "statistics_count": 1,
-      "category_shapes": [
-        {
-          "name": null,
-          "keys": [
-            "athletes",
-            "descriptions",
-            "keys",
-            "labels",
-            "names",
-            "totals"
-          ],
-          "athletes_count": 16,
-          "statistics_count": 0
-        }
-      ]
-    },
-    {
-      "team": "UCLA Bruins",
+      "team": "Charleston Cougars",
       "keys": [
         "displayOrder",
         "statistics",
@@ -118,13 +94,37 @@
           "statistics_count": 0
         }
       ]
+    },
+    {
+      "team": "Drake Bulldogs",
+      "keys": [
+        "displayOrder",
+        "statistics",
+        "team"
+      ],
+      "statistics_count": 1,
+      "category_shapes": [
+        {
+          "name": null,
+          "keys": [
+            "athletes",
+            "descriptions",
+            "keys",
+            "labels",
+            "names",
+            "totals"
+          ],
+          "athletes_count": 14,
+          "statistics_count": 0
+        }
+      ]
     }
   ],
   "leader_group_count": 2,
   "leader_player_count": 6,
   "leader_group_shapes": [
     {
-      "team": "UCLA Bruins",
+      "team": "Drake Bulldogs",
       "categories": [
         {
           "name": "Points",
@@ -141,7 +141,7 @@
       ]
     },
     {
-      "team": "Oregon Ducks",
+      "team": "Charleston Cougars",
       "categories": [
         {
           "name": "Points",
