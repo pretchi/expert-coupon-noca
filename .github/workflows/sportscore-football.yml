@@ -34,6 +34,8 @@ jobs:
       - name: Fetch permitted SportScore football widget
         run: node scripts/collect-sportscore-football.mjs
       - name: Publish compact cache and status
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
