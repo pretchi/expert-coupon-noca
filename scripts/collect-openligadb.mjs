@@ -11,6 +11,7 @@ const excludedName = /test|dummy|spende|private|tipp|meine liga|selbsteinschaetz
 const MAX_LEAGUE_REQUESTS = 12;
 const REQUEST_SPACING_MS = 1100;
 const COLLECTION_SLOT_MS = 4 * 60 * 60 * 1000;
+const RUN_TIMEOUT_MS = 120000;
 const collectionSlot = Math.floor(now.getTime() / COLLECTION_SLOT_MS);
 const statusPath = "data/openligadb-status.json";
 const sleep = ms => new Promise(resolve => setTimeout(resolve, ms));
@@ -45,6 +46,25 @@ let runStatus = {
 };
 await fs.mkdir("data", { recursive: true });
 await fs.writeFile(statusPath, JSON.stringify(runStatus, null, 2) + "\n");
+const runTimeout = setTimeout(async () => {
+  runStatus.state = "timeout";
+  runStatus.error = "OpenLigaDB collection exceeded the 120-second run limit.";
+  runStatus.completed_at = new Date().toISOString();
+  try { await fs.writeFile(statusPath, JSON.stringify(runStatus, null, 2) + "\n"); } catch {}
+  console.error(runStatus.error);
+  process.exit(1);
+}, RUN_TIMEOUT_MS);
+const persistFailure = async error => {
+  runStatus.state = /AbortError|TimeoutError|timed out|timeout/i.test(String(error)) ? "timeout" : "failed";
+  runStatus.error = String(error).slice(0, 240);
+  runStatus.completed_at = new Date().toISOString();
+  clearTimeout(runTimeout);
+  try { await fs.writeFile(statusPath, JSON.stringify(runStatus, null, 2) + "\n"); } catch {}
+  console.error("OpenLigaDB failed:", runStatus.error);
+  process.exit(1);
+};
+process.on("uncaughtException", error => { void persistFailure(error); });
+process.on("unhandledRejection", error => { void persistFailure(error); });
 
 async function getJson(path) {
   const response = await fetch(`${API}${path}`, {
@@ -78,7 +98,15 @@ try {
   console.warn("OpenLigaDB skipped safely:", String(error).slice(0, 180));
   process.exit(0);
 }
-if (!Array.isArray(catalogue)) throw new Error("OpenLigaDB league catalogue is not an array");
+if (!Array.isArray(catalogue)) {
+  runStatus.state = "failed";
+  runStatus.error = "OpenLigaDB league catalogue is not an array";
+  runStatus.completed_at = new Date().toISOString();
+  clearTimeout(runTimeout);
+  await fs.writeFile(statusPath, JSON.stringify(runStatus, null, 2) + "\n");
+  console.error(runStatus.error);
+  process.exit(1);
+}
 
 const selected = new Map();
 for (const league of catalogue) {
@@ -249,7 +277,7 @@ await fs.mkdir("data", { recursive: true });
 await fs.writeFile("data/openligadb-data.json", JSON.stringify(snapshot, null, 2) + "\n");
 runStatus = {
   ...runStatus,
-  state: runStatus.blocked_until_manual_review ? "blocked_until_manual_review" : "completed",
+  state: runStatus.state === "quota_wait" ? "quota_wait" : failures.length ? "failed" : "completed",
   requests_made: requestsMade,
   competitions_selected: targets.length,
   matches_retrieved: collected.length,
@@ -257,6 +285,7 @@ runStatus = {
   completed_at: new Date().toISOString()
 };
 await fs.writeFile(statusPath, JSON.stringify(runStatus, null, 2) + "\n");
+clearTimeout(runTimeout);
 
 let current = { matches: [] };
 try { current = JSON.parse(await fs.readFile("data/matches.json", "utf8")); } catch {}
