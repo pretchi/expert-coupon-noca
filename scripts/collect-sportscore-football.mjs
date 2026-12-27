@@ -41,7 +41,7 @@ const compact = (raw) => {
   const m=raw?.match||raw?.fixture||raw?.event||raw;
   const home=teamName(m,"home"), away=teamName(m,"away");
   const rawId=first(m.id,m.match_id,m.fixture_id,m.event_id,m.slug,m.url,raw?.id,raw?.match_id,raw?.fixture_id,raw?.url);
-  const id=rawId?String(rawId).split("?")[0].replace(/\\/+$/,"").split("/").pop():null; 
+  const id=rawId?String(rawId).split("?")[0].split("/").filter(Boolean).pop():null; 
   const date=dateOf(m)||dateOf(raw);
   if(!home||!away||home===away||!id||!date) return null;
   const teams=m.teams||m.participants||m.competitors||{};
