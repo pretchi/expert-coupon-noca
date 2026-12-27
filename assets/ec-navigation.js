@@ -1,5 +1,4 @@
 (()=>{'use strict';
-const theme=document.createElement('link');theme.rel='stylesheet';theme.href='./assets/ec-professional.css?v=1';document.head.appendChild(theme);
 const links=[['./index.html','⌂','Accueil'],['./live.html','●','En direct'],['./calendar.html','▦','Calendrier'],['./analysis.html','▥','Analyses'],['./coupon.html','▤','Coupon'],['./sportscore.html','◈','Scores'],['./status.html','◉','Pilotage'],['./local-ai.html','✦','IA locale']];
 const path=location.pathname.split('/').pop()||'index.html';
 const header=document.querySelector('.top,header.top,.site-header');const siteNav=document.querySelector('.site-nav');
