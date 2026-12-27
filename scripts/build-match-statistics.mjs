@@ -49,7 +49,7 @@ const ALIASES = new Map(Object.entries({
   fastBreakPoints:["fastbreakpoints","pts_fastbreak"],
   fouls:["fouls","pf"]
 }).flatMap(([canonical, aliases]) => aliases.map(alias => [normalize(alias), canonical])));
-const canonicalMetric = name => ALIASES.get(normalize(name)) || (METRICS.football.includes(name) || METRICS.basketball.includes(name) ? name : null);
+const canonicalMetric = (name, sport) => normalize(name) === "fouls" ? (sport === "football" ? "foulsCommitted" : "fouls") : ALIASES.get(normalize(name)) || (METRICS.football.includes(name) || METRICS.basketball.includes(name) ? name : null);
 
 function allEvents(caches) {
   const events = [];
@@ -85,7 +85,7 @@ export function buildMatchStatistics(matchesData, cache, now = Date.now(), addit
       const averages = {};
       for (const key of metricNames) {
         const values = selected.flatMap(row => (row.team.statistics || [])
-          .filter(s => canonicalMetric(s.name || s.label) === key)
+          .filter(s => canonicalMetric(s.name || s.label, fixture.sport) === key)
           .map(s => s.value ?? Number(s.display_value))
           .filter(v => typeof v === "number" && Number.isFinite(v)));
         if (values.length) averages[key] = {
