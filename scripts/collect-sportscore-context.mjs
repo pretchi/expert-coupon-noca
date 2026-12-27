@@ -32,6 +32,10 @@ async function getJson(path) {
 const fixtureCache = await read(FIXTURE_PATH, { matches: [] });
 const matches = Array.isArray(fixtureCache.matches) ? fixtureCache.matches : [];
 const cache = await read(CACHE_PATH, { provider: "SportScore", schema_version: 1, team_schedules: {}, competitions: {} });
+if (cache.status === "paused_after_provider_refusal") {
+  console.log("SportScore context paused after 403/429; no automatic retry.");
+  process.exit(0);
+}
 cache.team_schedules ||= {};
 cache.competitions ||= {};
 cache.head_to_head ||= {};
