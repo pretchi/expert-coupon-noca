@@ -5,15 +5,13 @@ const read = async (path, fallback = {}) => {
   try { return JSON.parse(await fs.readFile(path, "utf8")); }
   catch { return fallback; }
 };
-const [matchesData, board, health, registry, calendar, archive, simulation, archiveResearch, basketballSimulation] = await Promise.all([
+const [matchesData, board, health, registry, calendar, simulation, basketballSimulation] = await Promise.all([
   read("data/matches.json", { matches: [] }),
   read("data/agent-board.json", { agents: [], messages: [], task_queue: [], priority_queue: [] }),
   read("data/agent-health.json", { summary: {}, agents: [] }),
   read("data/source-registry.json", { sources: [] }),
   read("data/calendar.json", {}),
-  read("data/archive/index.json", {}),
   read("data/simulation-lab.json", { predictions: [], generated_at: null }),
-  read("data/archive-research.json", { coverage: {}, teams: {}, generated_at: null }),
   read("data/basketball-simulation-lab.json", { predictions: [], generated_at: null })
 ]);
 const now = new Date();
