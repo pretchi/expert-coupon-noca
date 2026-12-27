@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "audited_at": "2026-12-27T00:26:30.550Z",
+  "audited_at": "2026-12-27T01:30:52.508Z",
   "purpose": "One-sample internal validation only; no odds, no prediction inputs, no public publication.",
   "provider": "ESPN public event summary",
   "status": "sample_received_with_statistics",
@@ -8,14 +8,14 @@
   "sample": {
     "sport": "basketball",
     "slug": "mens-college-basketball",
-    "event_id": "401909518",
-    "match_id": "espn-basketball-401923451",
-    "upcoming_match": "UMass Lowell River Hawks - Emerson Lions",
-    "historical_team": "UMass Lowell River Hawks",
-    "historical_opponent": "Georgetown Hoyas",
+    "event_id": "401921877",
+    "match_id": "espn-basketball-401916312",
+    "upcoming_match": "Minnesota Golden Gophers - UTSA Roadrunners",
+    "historical_team": "Minnesota Golden Gophers",
+    "historical_opponent": "Michigan State Spartans",
     "historical_competition": "NCAA Men's Basketball",
     "historical_date": "2026-12-02T23:30:00.000Z",
-    "source_url": "https://site.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/summary?event=401909518"
+    "source_url": "https://site.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/summary?event=401921877"
   },
   "available_team_statistics": [
     "assists",
@@ -72,7 +72,7 @@
   "notes": [],
   "player_group_shapes": [
     {
-      "team": "UMass Lowell River Hawks",
+      "team": "Minnesota Golden Gophers",
       "keys": [
         "displayOrder",
         "statistics",
@@ -90,13 +90,13 @@
             "names",
             "totals"
           ],
-          "athletes_count": 12,
+          "athletes_count": 16,
           "statistics_count": 0
         }
       ]
     },
     {
-      "team": "Georgetown Hoyas",
+      "team": "Michigan State Spartans",
       "keys": [
         "displayOrder",
         "statistics",
@@ -124,7 +124,7 @@
   "leader_player_count": 6,
   "leader_group_shapes": [
     {
-      "team": "Georgetown Hoyas",
+      "team": "Michigan State Spartans",
       "categories": [
         {
           "name": "Points",
@@ -141,7 +141,7 @@
       ]
     },
     {
-      "team": "UMass Lowell River Hawks",
+      "team": "Minnesota Golden Gophers",
       "categories": [
         {
           "name": "Points",
