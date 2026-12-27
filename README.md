@@ -6,7 +6,7 @@ Plateforme sportive multi-sports : football, basketball, cricket et tennis.
 - **GitHub Pages** héberge le site statique.
 - **GitHub Actions** exécute la collecte toutes les 4 heures et la coordination des agents toutes les 2 heures. La publication Pages suit les mises à jour de données réussies.
 - Les rencontres actives sont conservées sans perte dans `data/matches-manifest.json` et les petits fichiers `data/matches-shards/` pour éviter les fichiers GitHub trop volumineux.
-- Les workflows reconstruisent temporairement `data/matches.json` pour les traitements internes. Le site public lit `data/calendar.json` et les dossiers quotidiens `data/match-details/`, sans télécharger la base interne complète.
+- Les workflows reconstruisent temporairement `data/matches.json` pour les traitements internes. Le site public lit `data/calendar.json` et ne télécharge que le fichier de statistiques du match ouvert dans `data/match-details/`, sans récupérer les autres rencontres de la journée.
 
 ## Source sportive gratuite
 - [TheSportsDB – documentation API](https://www.thesportsdb.com/documentation), clé publique de test `123`.
