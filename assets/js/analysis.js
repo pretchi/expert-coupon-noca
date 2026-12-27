@@ -177,8 +177,8 @@ async function load(){
   };
   const dossierSample=row=>{
    const p=row.p||{},e=p.evidence||{},s=row.m.statistics||row.m.verified_statistics||{};
-   const home=Number(p.home?.sample_size??p.sample?.home??e.home_recent_matches??s.home?.sample_size??0);
-   const away=Number(p.away?.sample_size??p.sample?.away??e.away_recent_matches??s.away?.sample_size??0);
+   const home=Math.max(Number(p.home?.sample_size||p.sample?.home||e.home_recent_matches||0),Number(s.home?.sample_size||0));
+   const away=Math.max(Number(p.away?.sample_size||p.sample?.away||e.away_recent_matches||0),Number(s.away?.sample_size||0));
    return Math.min(home,away);
   };
   const dossierScore=row=>{
