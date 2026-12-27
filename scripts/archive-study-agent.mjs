@@ -253,12 +253,20 @@ const intelligence = {
   coverage: report.coverage,
   sports: rawSports,
   source_counts: research.source_counts || {},
-  teams,
+  teams: Object.fromEntries(Object.entries(teams).map(([key, team]) => [key, {
+    ...team,
+    last_results: (team.last_results || []).slice(0, 10),
+    last_matches: (team.last_matches || []).slice(0, 10)
+  }])),
   competitions: research.competitions || {},
-  head_to_head: research.head_to_head || {},
-  retrieval_index: research.retrieval_index || [],
+  head_to_head: Object.fromEntries(Object.entries(research.head_to_head || {}).map(([key, pair]) => [key, {
+    ...pair, matches: (pair.matches || []).slice(0, 10)
+  }])),
+  // This is a compact retrieval snapshot, not a second copy of the full archive.
+  retrieval_index: (research.retrieval_index || []).slice(0, 5000),
+  retrieval_index_policy: { maximum_records: 5000, full_history_preserved_in_year_archives: true },
   external_reference_catalogue: externalReferenceCatalogue,
-  external_team_profiles: externalTeamProfiles,
+  external_team_profiles: Object.fromEntries(Object.entries(externalTeamProfiles).map(([key, profile]) => [key, { ...profile, last_results: (profile.last_results || []).slice(0, 10) }])),
   external_cricket_matches: cricketRows.map(row => ({
     sport: "cricket", date: row.date, teams: row.teams, gender: row.gender || null,
     match_type: row.match_type || null, competition: row.competition || null,
