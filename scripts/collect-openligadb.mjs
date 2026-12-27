@@ -186,8 +186,8 @@ const targets = allTargets.filter(league => competitionPriority(league) < 30).sl
 let coverageMatches = { matches: [] };
 try { coverageMatches = JSON.parse(await fs.readFile("data/matches.json", "utf8")); } catch {}
 const normalizeCompetition = value => String(value || "").normalize("NFKD")
-  .replace(/[\\u0300-\\u036f]/g, "").toLowerCase()
-  .replace(/\\b20\\d{2}(?:\\s*\\/\\s*20\\d{2})?\\b/g, "")
+  .replace(/\p{M}/gu, "").toLowerCase()
+  .replace(/\b20\d{2}(?:\s*\/\s*20\d{2})?\b/g, "")
   .replace(/[^a-z0-9]+/g, " ").trim();
 const upcomingCompetitions = new Map();
 for (const match of (Array.isArray(coverageMatches.matches) ? coverageMatches.matches : [])) {
