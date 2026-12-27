@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "checked_at": "2026-12-27T21:18:03.165Z",
+  "checked_at": "2026-12-27T21:47:29.787Z",
   "policy": "Quota telemetry is read from normal API responses; only Tavily /usage is polled because it does not consume search credits. No blind quota probes and no paid-overage calls.",
   "providers": {
     "sportapi": {
@@ -58,10 +58,10 @@
     },
     "openligadb": {
       "name": "OpenLigaDB",
-      "state": "completed",
-      "checked_at": "2026-12-27T05:47:15.509Z",
-      "last_request_at": "2026-12-27T05:47:00.256Z",
-      "requests_made": 13,
+      "state": "request_started",
+      "checked_at": null,
+      "last_request_at": "2026-12-27T21:18:05.549Z",
+      "requests_made": 0,
       "http_status": null,
       "quota": null,
       "auto_reactivate_at": null,
@@ -80,7 +80,7 @@
       "blocked_until_manual_review": false,
       "note": "No Tavily search will be sent until free-only quota and no-overage mode are confirmed.",
       "allow_search": false,
-      "observed_at": "2026-12-27T21:18:03.165Z"
+      "observed_at": "2026-12-27T21:47:29.787Z"
     },
     "api_sports": {
       "name": "API-Sports",
@@ -97,9 +97,9 @@
     "espn": {
       "name": "ESPN",
       "state": "completed",
-      "checked_at": "2026-12-27T05:59:45.016Z",
-      "last_request_at": "2026-12-27T05:58:33.647Z",
-      "requests_made": 47,
+      "checked_at": "2026-12-27T21:20:44.185Z",
+      "last_request_at": "2026-12-27T21:19:08.065Z",
+      "requests_made": 64,
       "http_status": null,
       "quota": null,
       "auto_reactivate_at": null,
@@ -109,9 +109,9 @@
     "thesportsdb": {
       "name": "TheSportsDB",
       "state": "completed",
-      "checked_at": "2026-12-27T05:47:39.215Z",
-      "last_request_at": "2026-12-27T05:47:19.186Z",
-      "requests_made": 4,
+      "checked_at": "2026-12-27T21:19:08.064Z",
+      "last_request_at": "2026-12-27T21:18:21.277Z",
+      "requests_made": 8,
       "http_status": null,
       "quota": null,
       "auto_reactivate_at": null,
