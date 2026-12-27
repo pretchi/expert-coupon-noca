@@ -1523,7 +1523,7 @@ async function appendAgentContext(prompt,match){
    resultats_recents_verifies:(memory.recent_finished_matches||[]).slice(0,8),
    echanges_agents:(memory.agent_collaboration?.messages||[]).slice(-12)
   };
-  return prompt+'\\n\\nCONTEXTE AGENTS EXPERT COUPON (résumé contrôlé, ne constitue pas des statistiques brutes) :\\n'+JSON.stringify(compact)+
+  return prompt.slice(0,8500)+'\\n\\nCONTEXTE AGENTS EXPERT COUPON (résumé contrôlé, ne constitue pas des statistiques brutes) :\\n'+JSON.stringify(compact).slice(0,4500)+
    '\\nRÈGLES : les indicateurs de présence ne donnent pas le contenu des preuves. N’invente pas les résultats, chiffres, compositions ou blessures. Si une preuve manque, dis-le. Les statistiques historiques fournies sont des moyennes descriptives, avec leur taille d’échantillon. Ne les présente pas comme des garanties ni comme des données en direct. Les résultats terminés vérifiés servent à contrôler les anciens diagnostics et à contextualiser les tendances, sans être confondus avec la forme actuelle. Tiens compte des échanges entre agents, mais signale tout désaccord ou toute preuve manquante. Les cotes ne sont jamais une preuve sportive.';
  }catch(error){console.warn('Mémoire agents non transmise à Ollama:',error);return prompt;}
 }
