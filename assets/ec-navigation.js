@@ -1,0 +1,18 @@
+(()=>{'use strict';
+const links=[['./index.html','⌂','Accueil'],['./live.html','●','En direct'],['./calendar.html','▦','Calendrier'],['./analysis.html','▥','Analyses'],['./coupon.html','▤','Coupon'],['./sportscore.html','◈','Scores'],['./status.html','◉','Pilotage'],['./local-ai.html','✦','IA locale']];
+const path=location.pathname.split('/').pop()||'index.html';
+const header=document.querySelector('.top,header.top,.site-header');
+const make=(href,icon,label)=>{const a=document.createElement('a');a.href=href;a.innerHTML='<span>'+icon+'</span><span>'+label+'</span>';if(path===href.replace('./',''))a.classList.add('active');return a};
+const trigger=document.createElement('button');trigger.type='button';trigger.className='ec-menu-trigger';trigger.setAttribute('aria-label','Ouvrir le menu');trigger.setAttribute('aria-expanded','false');trigger.innerHTML='<span class="ec-bars">☰</span><span>Menu</span>';if(header)header.insertBefore(trigger,header.firstChild);
+const backdrop=document.createElement('div');backdrop.className='ec-drawer-backdrop';
+const drawer=document.createElement('aside');drawer.className='ec-drawer';drawer.setAttribute('aria-label','Menu principal');
+const head=document.createElement('div');head.className='ec-drawer-head';head.innerHTML='<div class="ec-drawer-brand">EXPERT <span>COUPON</span></div><button type="button" class="ec-drawer-close" aria-label="Fermer le menu">✕</button>';
+const label=document.createElement('div');label.className='ec-drawer-label';label.textContent='Navigation principale';
+const drawerNav=document.createElement('nav');drawerNav.setAttribute('aria-label','Toutes les rubriques');links.forEach(x=>drawerNav.appendChild(make(...x)));
+const note=document.createElement('div');note.className='ec-drawer-note';note.textContent='Analyses indépendantes • Statistiques vérifiées • Pronostics fondés sur les données disponibles.';
+drawer.append(head,label,drawerNav,note);document.body.append(backdrop,drawer);
+const mobile=document.createElement('nav');mobile.className='ec-mobile-nav';mobile.setAttribute('aria-label','Navigation mobile');links.slice(0,5).forEach(x=>mobile.appendChild(make(...x)));document.body.appendChild(mobile);
+const close=()=>{document.body.classList.remove('ec-drawer-open');trigger.setAttribute('aria-expanded','false')};
+trigger.addEventListener('click',()=>{const open=!document.body.classList.contains('ec-drawer-open');document.body.classList.toggle('ec-drawer-open',open);trigger.setAttribute('aria-expanded',String(open))});
+backdrop.addEventListener('click',close);head.querySelector('button').addEventListener('click',close);drawerNav.addEventListener('click',e=>{if(e.target.closest('a'))close()});document.addEventListener('keydown',e=>{if(e.key==='Escape')close()});
+})();
