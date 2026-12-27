@@ -184,7 +184,8 @@ jobs:
           # Persist every generated output that downstream agent coordination consumes.
           # Without these files, a fresh workflow_run checkout would silently lose the new fixtures.
           for file in \
-            data/matches.json \
+            data/matches-manifest.json \
+            data/matches-shards/ \
             data/sportscore-football-cache.json \\
             data/sportscore-football-details-cache.json \\
             data/sportscore-football-status.json \\
