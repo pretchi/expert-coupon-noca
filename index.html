@@ -1523,25 +1523,62 @@ async function appendAgentContext(prompt,match){
    '\\nRÈGLES : les indicateurs de présence ne donnent pas le contenu des preuves. N’invente pas les résultats, chiffres, compositions ou blessures. Si une preuve manque, dis-le. Les statistiques historiques fournies sont des moyennes descriptives, avec leur taille d’échantillon. Ne les présente pas comme des garanties ni comme des données en direct. Les résultats terminés vérifiés servent à contrôler les anciens diagnostics et à contextualiser les tendances, sans être confondus avec la forme actuelle. Tiens compte des échanges entre agents, mais signale tout désaccord ou toute preuve manquante. Les cotes ne sont jamais une preuve sportive.';
  }catch(error){console.warn('Mémoire agents non transmise à Ollama:',error);return prompt;}
 }
-const GROK_STATS_API='https://expert-coupon-noca.vercel.app/api/grok-stats';
+// Appel direct du navigateur vers l'API officielle xAI.
+const GROK_API_KEY='COLLE_TA_CLE_XAI_ICI';
 let grokStatsBusy=false;
 async function requestGrokStats(match){
  const button=$('askGrokStats'),state=$('grokStatsStatus'),output=$('grokStatsResult'),sources=$('grokStatsSources');
  if(grokStatsBusy||!match)return;
- grokStatsBusy=true;button.disabled=true;state.textContent='Recherche des statistiques de cette rencontre…';output.textContent='';sources.replaceChildren();
+ if(!GROK_API_KEY||GROK_API_KEY==='COLLE_TA_CLE_XAI_ICI'){
+  state.textContent='Clé GROK à configurer dans index.html.';
+  output.textContent='Remplace COLLE_TA_CLE_XAI_ICI par ta clé API xAI.';
+  return;
+ }
+ grokStatsBusy=true;button.disabled=true;state.textContent='GROK recherche les statistiques de cette rencontre…';output.textContent='';sources.replaceChildren();
  try{
   const payload={sport:String(match.sport||''),competition:String(match.competition||''),home:String(match.home||''),away:String(match.away||''),date:String(match.date||''),country:String(match.country||''),venue:String(match.venue||'')};
-  const response=await fetch(GROK_STATS_API,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload),signal:AbortSignal.timeout(90000)});
+  const prompt=[
+   'Tu es un chercheur de statistiques sportives. Recherche uniquement des statistiques vérifiables pour CETTE rencontre. Aucun pronostic, pari ou prédiction.',
+   'Identifie précisément le match par le sport, la compétition, les équipes et la date. Ne mélange pas une autre rencontre.',
+   'Recherche selon le sport : forme récente, résultats, tirs et tirs cadrés, corners, possession, fautes, cartons, buts par mi-temps, compositions et statistiques des joueurs, buteurs et passeurs si disponibles.',
+   'Sépare les données confirmées des données indisponibles. N’invente aucun chiffre. Indique la saison ou période et les sources. Réponse concise en français.',
+   'RENCONTRE UNIQUE :',
+   'Sport : '+payload.sport,'Compétition : '+payload.competition,'Pays : '+payload.country,
+   'Domicile : '+payload.home,'Extérieur : '+payload.away,'Date : '+payload.date,'Lieu : '+payload.venue
+  ].join('\n');
+  const response=await fetch('https://api.x.ai/v1/responses',{
+   method:'POST',
+   headers:{'Content-Type':'application/json','Authorization':'Bearer '+GROK_API_KEY},
+   body:JSON.stringify({model:'grok-4.7',input:[{role:'user',content:prompt}],tools:[{type:'web_search'}],store:false,max_output_tokens:1200}),
+   signal:AbortSignal.timeout(90000)
+  });
   const data=await response.json().catch(()=>({}));
-  if(!response.ok||!data.success)throw new Error(data.error||('Erreur HTTP '+response.status));
-  output.textContent=data.analysis||'Aucune statistique exploitable reçue.';
-  const citations=Array.isArray(data.citations)?data.citations:[];
-  for(const item of citations.slice(0,8)){
-   const url=typeof item==='string'?item:item.url;
-   if(!url||!/^https?:\\/\\//i.test(url))continue;
-   const a=document.createElement('a');a.href=url;a.target='_blank';a.rel='noopener noreferrer';a.textContent=(item.title||url);a.style.display='block';sources.appendChild(a);
+  if(!response.ok)throw new Error(data?.error?.message||('Erreur API GROK HTTP '+response.status));
+  let analysis=typeof data.output_text==='string'?data.output_text.trim():'';
+  const citations=[];
+  for(const item of Array.isArray(data.output)?data.output:[]){
+   if(item.type!=='message'||!Array.isArray(item.content))continue;
+   for(const block of item.content){
+    if((block.type==='output_text'||block.type==='text')&&typeof block.text==='string'){
+     if(!analysis)analysis+=block.text;
+     for(const ann of Array.isArray(block.annotations)?block.annotations:[]){
+      const url=ann.url||ann.url_citation?.url;
+      if(url&&!citations.some(x=>x.url===url))citations.push({url,title:ann.title||ann.url_citation?.title||url});
+     }
+    }
+   }
   }
-  state.textContent='Recherche terminée · '+citations.length+' source(s) fournie(s).';
+  for(const item of Array.isArray(data.citations)?data.citations:[]){
+   const url=typeof item==='string'?item:item.url;
+   if(url&&!citations.some(x=>x.url===url))citations.push({url,title:item.title||url});
+  }
+  if(!analysis)throw new Error('GROK n’a renvoyé aucun texte exploitable.');
+  output.textContent=analysis;
+  for(const item of citations.slice(0,8)){
+   if(!/^https?:\/\//i.test(item.url))continue;
+   const a=document.createElement('a');a.href=item.url;a.target='_blank';a.rel='noopener noreferrer';a.textContent=item.title;a.style.display='block';sources.appendChild(a);
+  }
+  state.textContent='Recherche terminée · '+citations.length+' source(s).';
  }catch(error){
   state.textContent='Statistiques GROK indisponibles.';
   output.textContent=error?.name==='TimeoutError'?'La recherche a dépassé le délai autorisé.':error instanceof Error?error.message:String(error);
