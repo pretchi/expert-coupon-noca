@@ -149,7 +149,7 @@ const request = async (url) => {
   return payload;
 };
 
-const fixtureWindowEnd = now.getTime() + 48 * 60 * 60 * 1000;
+const fixtureWindowEnd = now.getTime() + 7 * 24 * 60 * 60 * 1000;
 const finishedRecheckCutoff = now.getTime() - 14 * 24 * 60 * 60 * 1000;
 const shouldKeepFixture = (status, kickoff) => status === "live" ||
   (status === "upcoming" && kickoff >= now.getTime() && kickoff <= fixtureWindowEnd) ||
@@ -163,7 +163,7 @@ const toState = (raw, live) => {
   return "unknown";
 };
 try {
-  for (let offset = 0; offset < 3; offset++) {
+  for (let offset = 0; offset < 7; offset++) {
     const day = new Date(Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate() + offset))
       .toISOString().slice(0, 10);
 
