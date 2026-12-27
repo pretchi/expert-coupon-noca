@@ -75,7 +75,7 @@ const scheduleMatches=[];
 for(const team of [...new Set([...teams.values()].filter(Boolean))].slice(0,MAX_TEAMS)){
  for(const row of scheduleRows(cache.team_schedules[team]?.data)){const fixture=scheduleFixture(row);if(fixture)scheduleMatches.push(fixture);}
 }
-const mergedFixtures=new Map([...matches,...scheduleMatches].map(m=>[String(m.sportscore_match_id||m.id),m]));
+const mergedFixtures=new Map([...scheduleMatches,...matches].map(m=>[String(m.sportscore_match_id||m.id),m]));
 matches.splice(0,matches.length,...[...mergedFixtures.values()].sort((a,b)=>Date.parse(a.date)-Date.parse(b.date)).slice(0,3000));
 if(!stopped){
  for(const comp of [...new Set([...competitions.values()].filter(Boolean))].slice(0,MAX_COMPETITIONS)){
