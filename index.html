@@ -403,6 +403,45 @@ dialog#modal .dossier-body .analysisnote li{
   font-size:clamp(13px,3.6vw,15px)!important;
   line-height:1.5!important;
 }
+
+/* Fiche complète : toutes les cases statistiques, pas seulement les marchés */
+dialog#modal .dossier-body .detailgrid > *,
+dialog#modal .dossier-body .prediction-grid > *,
+dialog#modal .dossier-body .predictionbox .marketlist > *,
+dialog#modal .dossier-body .predictionbox .market,
+dialog#modal .dossier-body .predictionbox .analysisnote > *,
+dialog#modal .dossier-body .predictionbox table td,
+dialog#modal .dossier-body .predictionbox table th,
+dialog#modal .dossier-body .predictionbox .stat,
+dialog#modal .dossier-body .predictionbox [class*="stat"],
+dialog#modal .dossier-body .predictionbox [class*="metric"],
+dialog#modal .dossier-body .predictionbox [class*="value"],
+dialog#modal .dossier-body .predictionbox [class*="score"],
+dialog#modal .dossier-body .predictionbox [class*="prob"],
+dialog#modal .dossier-body .predictionbox [class*="feature"]{
+  font-weight:850!important;
+  -webkit-text-stroke:.2px currentColor;
+}
+dialog#modal .dossier-body .detailgrid strong,
+dialog#modal .dossier-body .prediction-grid strong,
+dialog#modal .dossier-body .prediction-grid b,
+dialog#modal .dossier-body .predictionbox strong,
+dialog#modal .dossier-body .predictionbox b,
+dialog#modal .dossier-body .analysisnote strong,
+dialog#modal .dossier-body .analysisnote b{
+  font-weight:1000!important;
+  -webkit-text-stroke:.4px currentColor;
+}
+dialog#modal .dossier-body .detailgrid > *,
+dialog#modal .dossier-body .prediction-grid > *,
+dialog#modal .dossier-body .predictionbox [class*="stat"],
+dialog#modal .dossier-body .predictionbox [class*="metric"],
+dialog#modal .dossier-body .predictionbox [class*="value"],
+dialog#modal .dossier-body .predictionbox [class*="score"],
+dialog#modal .dossier-body .predictionbox [class*="prob"]{
+  min-width:0!important;max-width:100%!important;
+  overflow-wrap:anywhere!important;word-break:normal!important;
+}
 </style><style id="mobile-only-optimization">
 /* Expert Coupon — interface pensée d'abord pour téléphone */
 *{box-sizing:border-box}
