@@ -84,7 +84,7 @@ const buildTeamProfile = stats => {
   const metrics = {};
   const labels = new Map(PROFILE_METRICS);
   for (const [key,item] of Object.entries(stats?.metrics || {})) {
-    if (validMetric(item)) metrics[key]={label:labels.get(key) || key,average:Number(item.average),sample_size:Number(item.sample_size)};
+    if (validMetric(item)) metrics[key]={label:labels.get(key) || key,average:Number(item.average),sample_size:Number(item.sample_size),sources:[...(item.sources||[])],source_urls:[...(item.source_urls||[])]};
   }
   const rate=(made,total)=> {
     const a=stats?.metrics?.[made],b=stats?.metrics?.[total];
@@ -143,6 +143,6 @@ export function buildEventPredictionMarkets(homeStats,awayStats) {
     confidence:confidenceFor(weakest),
     missing_metrics:missing,
     source_urls:sourceUrls,
-    policy:"Estimations exploratoires de marchés de comptage par loi de Poisson, à partir des moyennes ESPN vérifiées disponibles; les échantillons et limites restent visibles."
+    policy:"Estimations exploratoires de marchés de comptage par loi de Poisson, à partir des statistiques vérifiées ESPN, SportAPI.ai et SportScore disponibles; les échantillons et sources restent visibles."
   };
 }
