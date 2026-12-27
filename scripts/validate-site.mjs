@@ -41,10 +41,10 @@ for (const file of publicPages) {
 
 for (const file of ["coupon.html", "sportscore.html"]) {
   const html = fs.readFileSync(file, "utf8");
-  const scripts = [...html.matchAll(/<script\\b([^>]*)>([\\s\\S]*?)<\\/script>/gi)];
+  const scripts = [...html.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script>/gi)];
   let checked = 0;
   for (const [, attributes, source] of scripts) {
-    if (/type\\s*=\\s*["']application\\/ld\\+json["']/i.test(attributes)) continue;
+    if (/type\s*=\s*["']application\/ld\+json["']/i.test(attributes)) continue;
     if (!source.trim()) continue;
     new vm.Script(source, { filename: file + ":inline-script-" + (checked + 1) });
     checked++;
