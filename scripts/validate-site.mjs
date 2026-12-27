@@ -34,9 +34,8 @@ for (const file of publicPages) {
     new vm.Script(source, { filename: file + ":inline-script-" + (checked + 1) });
     checked++;
   }
-  if (!checked) throw new Error("No inline JavaScript was found to validate in " + file);
   total += checked;
-  console.log("Validated", checked, "inline JavaScript block(s) in", file + ".");
+  console.log("Validated", checked, "inline JavaScript block(s) in", file + (checked ? "." : " (external scripts only; no inline block to check)."));
 }
 
 for (const file of ["coupon.html", "sportscore.html"]) {
