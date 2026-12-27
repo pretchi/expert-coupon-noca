@@ -215,7 +215,7 @@ const espnLeagueOffset = (rotationSlot * ESPN_FOOTBALL_LEAGUES_PER_CYCLE) % espn
 const espnLeaguesThisCycle = espnLeagues.slice(espnLeagueOffset).concat(espnLeagues.slice(0, espnLeagueOffset)).slice(0, ESPN_FOOTBALL_LEAGUES_PER_CYCLE);
 const now = new Date();
 const dateStart = now.toISOString().slice(0, 10).replaceAll("-", "");
-const future = new Date(now.getTime() + 48 * 60 * 60 * 1000);
+const future = new Date(now.getTime() + 7 * 24 * 60 * 60 * 1000);
 const dateEnd = future.toISOString().slice(0, 10).replaceAll("-", "");
 const espnStatusPath = "data/espn-status.json";
 const ESPN_COOLDOWN_MS = 4 * 60 * 60 * 1000;
@@ -718,8 +718,8 @@ for (const rawIncoming of [...previousMatches, ...all]) {
   unique.delete(existingKey);
   unique.set(identity, merged);
 }
-// Keep source requests and the final active calendar on the same lightweight 48-hour horizon.
-const COLLECTION_WINDOW_HOURS = 48;
+// Keep a rolling 7-day fixture reserve so analysis can promote replacements as matches start.
+const COLLECTION_WINDOW_HOURS = 7 * 24;
 const FINISHED_RECHECK_DAYS = 14;
 const collectionNow = Date.now();
 const collectionEnd = collectionNow + COLLECTION_WINDOW_HOURS * 60 * 60 * 1000;
@@ -913,6 +913,6 @@ await fs.writeFile("data/matches.json", JSON.stringify({
   generated_at: new Date().toISOString(),
   errors,
   skipped_events: skipped,
-  coverage_note: "Collecte active limitée aux 48 prochaines heures; les matchs en direct restent suivis et les résultats terminés des 14 derniers jours sont conservés pour archivage. Chaque rencontre doit avoir un sport source reconnu et correspondre au sport attendu de sa compétition."
+  coverage_note: "Collecte active glissante sur les 7 prochains jours pour constituer une réserve de remplacements; les matchs en direct restent suivis et les résultats terminés des 14 derniers jours sont conservés pour archivage. Chaque rencontre doit avoir un sport source reconnu et correspondre au sport attendu de sa compétition."
 }, null, 2) + "\n");
 console.log(`Wrote ${matches.length} verified fixtures across ${[...new Set(matches.map(match => match.sport))].join(", ")} from TheSportsDB + ESPN; source errors: ${errors.length}; skipped: ${skipped.length}`);
