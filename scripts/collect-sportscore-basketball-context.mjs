@@ -8,6 +8,7 @@ const TTL=24*60*60*1000,now=new Date();
 const read=async(path,fallback)=>{try{return JSON.parse(await fs.readFile(path,"utf8"));}catch{return fallback;}};
 const write=async(path,value)=>{await fs.mkdir("data",{recursive:true});await fs.writeFile(path,JSON.stringify(value)+"\n");};
 const first=(...values)=>values.find(v=>v!==undefined&&v!==null&&v!=="");
+const label=value=>typeof value==="string"||typeof value==="number"?String(value).trim():String(first(value?.name,value?.display_name,value?.title,value?.team_name,"")).trim();
 const slug=value=>/^[a-z0-9][a-z0-9-]{1,90}$/i.test(String(value||""))?String(value):null;
 const norm=value=>String(value||"").normalize("NFKD").toLowerCase().replace(/[\u0300-\u036f]/g,"").replace(/[^a-z0-9]+/g," ").trim();
 const fresh=row=>Number.isFinite(Date.parse(row?.retrieved_at||""))&&now.getTime()-Date.parse(row.retrieved_at)<TTL;
@@ -43,7 +44,7 @@ for(const m of [...matches,...seedMatches]){m.sportscore_home_team_slug||=teams.
 const scheduleRows=payload=>{if(Array.isArray(payload))return payload;for(const value of [payload?.matches,payload?.fixtures,payload?.events,payload?.results,payload?.data?.matches,payload?.data?.fixtures,payload?.data?.events,payload?.data?.results,payload?.data,payload?.items])if(Array.isArray(value))return value;return [];};
 const scheduleFixture=row=>{
  const match=row?.match||row?.fixture||row?.event||row;
- const home=first(match.home,match.home_name,match.home_team?.name,match.home_team_name),away=first(match.away,match.away_name,match.away_team?.name,match.away_team_name);
+ const home=label(first(match.home,match.home_name,match.home_team?.name,match.home_team_name)),away=label(first(match.away,match.away_name,match.away_team?.name,match.away_team_name));
  const time=first(match.time,match.start_time,match.kickoff,match.datetime,match.date_time,match.date),date=time?new Date(time):null;
  const rawId=first(match.id,match.match_id,match.fixture_id,match.slug,match.url),id=rawId?String(rawId).split("?")[0].split("/").filter(Boolean).pop():null;
  if(!home||!away||!id||!date||!Number.isFinite(date.getTime())||date.getTime()<now.getTime()-7*86400000||date.getTime()>now.getTime()+14*86400000)return null;
@@ -54,7 +55,7 @@ const scheduleFixture=row=>{
  const pageUrl=match.url?(String(match.url).startsWith("http")?String(match.url):API+(String(match.url).startsWith("/")?"":"/")+String(match.url)):API+"/";
  return {
   id:"sportscore-basketball:"+id,sport:"basketball",home:String(home),away:String(away),date:date.toISOString(),
-  competition:String(first(match.competition?.name,match.competition,match.league?.name,match.league,"Basketball")),
+  competition:label(first(match.competition?.name,match.competition,match.league?.name,match.league))||"Basketball",
   status:finished?"finished":"upcoming",sportscore_match_id:id,sportscore_match_url:pageUrl,
   sportscore_home_team_slug:first(match.home_slug,match.home_team?.slug)||null,
   sportscore_away_team_slug:first(match.away_slug,match.away_team?.slug)||null,
