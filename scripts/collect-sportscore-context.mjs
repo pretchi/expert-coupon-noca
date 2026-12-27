@@ -80,14 +80,14 @@ async function resolveSlug(name) {
     return null;
   }
 }
-for (const [name, known] of [...teamNames]) {
+for (const [name, known] of [...teamNames].slice(0, MAX_TEAM_SEARCHES)) {
   if (known || stopped) continue;
   const resolved = await resolveSlug(name);
   if (resolved) teamNames.set(name, resolved);
   if (resolved) teamSlugs.add(resolved);
   if ([...teamSlugs].length >= MAX_TEAM_SCHEDULES) break;
 }
-for (const [name, known] of [...competitionNames]) {
+for (const [name, known] of [...competitionNames].slice(0, MAX_COMPETITION_SEARCHES)) {
   if (known || stopped) continue;
   const resolved = await resolveSlug(name);
   if (resolved) competitionNames.set(name, resolved);
