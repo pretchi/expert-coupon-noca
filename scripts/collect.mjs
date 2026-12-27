@@ -1,5 +1,6 @@
 import fs from "node:fs/promises";
 import { collectDiversifiedSources } from "./collect-diversified-sources.mjs";
+import { sportScoreTennisResults } from "./collect-sportscore-tennis.mjs";
 
 const SPORTAPI_ONLY = process.env.SPORTAPI_ONLY === "true";
 
@@ -55,11 +56,12 @@ if (SPORTAPI_ONLY) {
   await fs.mkdir("data", { recursive: true });
   await fs.writeFile(thesportsdbStatusPath, JSON.stringify(thesportsdbStatus, null, 2) + "\n");
 }
-const allowedSports = new Set(["football", "basketball"]);
+const allowedSports = new Set(["football", "basketball", "tennis"]);
 const sportAliases = new Map([
   ["soccer", "football"],
   ["football", "football"],
   ["basketball", "basketball"],
+  ["tennis", "tennis"],
 ]);
 const all = [];
 const errors = [];
@@ -542,6 +544,7 @@ let cricketFixturesCollected = 0;
 const diversifiedFixtures = SPORTAPI_ONLY ? [] : await collectDiversifiedSources(all);
 if (SPORTAPI_ONLY) console.log("Secondary fixture-provider requests disabled; SportAPI.ai remains the sole fixture API.");
 all.push(...diversifiedFixtures);
+all.push(...sportScoreTennisResults);
 
 // Conservative aliases for known source naming differences. Avoid broad
 // suffix stripping that could accidentally merge distinct clubs.
@@ -572,7 +575,7 @@ try {
         id: match?.id || null,
         sport: sport || "unknown",
         competition: match?.competition || null,
-        reason: "Sport hors périmètre actif (football/basketball) ; fiche écartée du calendrier actif, archives préservées."
+        reason: "Sport hors périmètre actif ; fiche écartée du calendrier actif, archives préservées."
       });
       return false;
     });
