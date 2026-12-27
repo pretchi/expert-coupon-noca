@@ -1,7 +1,7 @@
 import fs from "node:fs/promises";
+import { isBeyondUpcomingGrace } from "./match-time-policy.mjs";
 
 const now = new Date();
-const cutoff = now.getTime() - 24 * 60 * 60 * 1000;
 const inputPath = "data/matches.json";
 const archiveDir = "data/archive";
 const payload = JSON.parse(await fs.readFile(inputPath, "utf8"));
@@ -25,9 +25,9 @@ for (const original of active) {
   const sourceStatus = String(match.status || "").toLowerCase().replace(/[.\s-]+/g, "_");
   const explicitlyFinished = /^(finished|final|full_time|ft|completed|ended|post|after_extra_time)$/.test(sourceStatus);
   const explicitlyStarted = /^(live|live_now|started|match_started|in|in_progress|inprogress|in_play|playing|playing_now|1h|2h|3h|4h|ht|half_time|halftime|break|1st_half|first_half|2nd_half|second_half|extra_time|overtime|penalties|q[1-4]|quarter_[1-4]|period_[1-4]|1st_period|2nd_period|3rd_period|4th_period|1st_quarter|2nd_quarter|3rd_quarter|4th_quarter)$/.test(sourceStatus);
-  // Any source-confirmed started match leaves active fixtures immediately and is archived,
-  // including live periods/halves. A past kickoff alone is not enough to claim it started.
-  const safelyPast = Number.isFinite(kickoff) && kickoff < cutoff && !explicitlyStarted;
+  // Source-confirmed started matches leave active fixtures immediately. A stale kickoff is archived
+  // only after a sport-specific grace period and remains explicitly unconfirmed, never "finished".
+  const safelyPast = isBeyondUpcomingGrace(kickoff, now.getTime(), match.sport) && !explicitlyStarted;
   if (!explicitlyFinished && !explicitlyStarted && !safelyPast) {
     keep.push(match);
     continue;
