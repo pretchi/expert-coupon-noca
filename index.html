@@ -1513,7 +1513,8 @@ function renderSportScoreTennisHistory(m){
   ?'<div class="sourcegroup"><h4>'+esc(label)+' · '+esc(entry.player||'Joueur')+' ('+esc(entry.sample_size||entry.matches.length)+' résultats)</h4><div class="analysis-evidence-grid">'+entry.matches.map(row=>{
     const result=row.result==='win'?'Victoire':row.result==='loss'?'Défaite':row.result==='draw'?'Égalité':'Résultat non calculé';
     const score=row.own_score!==null&&row.own_score!==undefined?String(row.own_score)+' – '+String(row.opponent_score??'—'):'Score non communiqué';
-    return '<div class="analysis-evidence-item"><strong>'+esc(result)+' · '+esc(score)+'</strong><small>'+esc(row.date?fmt(row.date):'Date non communiquée')+' · vs '+esc(row.opponent||'Adversaire non précisé')+' · '+esc(row.competition||'Tournoi non précisé')+'</small></div>';
+    const extras=[row.sets?'Sets : '+JSON.stringify(row.sets):'',row.statistics?'Statistiques : '+JSON.stringify(row.statistics):'',row.point_by_point?'Points : '+JSON.stringify(row.point_by_point):'',row.events?'Événements : '+JSON.stringify(row.events):''].filter(Boolean).join(' · ').slice(0,900);
+    return '<div class="analysis-evidence-item"><strong>'+esc(result)+' · '+esc(score)+'</strong><small>'+esc(row.date?fmt(row.date):'Date non communiquée')+' · vs '+esc(row.opponent||'Adversaire non précisé')+' · '+esc(row.competition||'Tournoi non précisé')+'</small>'+(extras?'<small>'+esc(extras)+'</small>':'')+'</div>';
    }).join('')+'</div></div>':'';
  return '<section class="prediction-panel" style="margin-top:10px"><div class="prediction-headline"><h5>HISTORIQUE RÉCENT DES JOUEURS · SPORTScore</h5><span class="prediction-confidence">Résultats vérifiés</span></div>'+side('Domicile',form.home)+side('Extérieur',form.away)+'<p class="analysis-source-note"><a href="https://sportscore.com/" target="_blank" rel="noopener noreferrer">Powered by SportScore</a>. Historique descriptif ; aucune statistique absente n’est estimée.</p></section>';
 }
