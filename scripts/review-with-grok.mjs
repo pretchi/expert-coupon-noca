@@ -52,7 +52,7 @@ try {
       Date.parse(match.date) <= now.getTime() + 48 * 60 * 60 * 1000 &&
       (match.prediction?.status === "available" || match.basketball_analysis?.status === "available"))
     .sort((a, b) => Date.parse(a.date) - Date.parse(b.date))
-    .slice(0, 3);
+    .slice(0, 1);
 
   if (!selected.length) {
     console.log("Grok review skipped: no priority fixture with sufficient existing statistical evidence in the next 48 hours.");
@@ -67,14 +67,10 @@ try {
     home: match.home,
     away: match.away,
     football: match.prediction?.status === "available" ? {
-      sample: match.prediction.sample,
-      expected_goals: match.prediction.expected_goals,
       probabilities: match.prediction.probabilities,
-      form: match.prediction.form_comparison,
       confidence: match.prediction.confidence
     } : null,
     basketball: match.basketball_analysis?.status === "available" ? {
-      sample: match.basketball_analysis.sample,
       projection: match.basketball_analysis.projection,
       confidence: match.basketball_analysis.confidence
     } : null
@@ -103,7 +99,7 @@ try {
       body: JSON.stringify({
         model: "grok-4.7",
         temperature: 0.1,
-        max_tokens: 450,
+        max_tokens: 120,
         messages: [
           {
             role: "system",
@@ -111,7 +107,7 @@ try {
           },
           {
             role: "user",
-            content: "Contrôle critique indépendant de ces données statistiques déjà collectées : " + JSON.stringify(compact)
+            content: "Contrôle très bref de ces données (un seul match). Signale uniquement une incohérence majeure, sinon réponds « RAS » : " + JSON.stringify(compact)
           }
         ]
       }),
