@@ -141,7 +141,7 @@ if (status.blocked_until_manual_review) {
 
  // The public match-detail endpoint is also free under /api/widget/.
  // Fetch details only for completed matches, at most 20 new records per four-hour slot.
- if (!status.blocked_until_manual_review && status.details_attempt_slot !== slot) {
+ if (!status.blocked_until_manual_review && status.state === "completed" && status.details_attempt_slot !== slot) {
    status = { ...status, details_attempt_slot: slot, details_requests_made: 0 };
    await writeJson(statusPath, status);
    const detailCachePath = "data/sportscore-tennis-details-cache.json";
