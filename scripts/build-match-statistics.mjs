@@ -124,6 +124,6 @@ if (process.argv[1] && import.meta.url === pathToFileURL(resolve(process.argv[1]
     read("data/sportapi-team-statistics.json",{events:{}})
   ]);
   const result=buildMatchStatistics(matches,espnCache,Date.now(),[sportApiCache]);
-  await fs.writeFile("data/match-statistics.json",JSON.stringify(result)+"\\n");
+  await fs.writeFile("data/match-statistics.json",JSON.stringify(result)+"\n");
   console.log("Multi-source match statistics:",Object.keys(result.fixtures).length,"fixtures.");
 }
