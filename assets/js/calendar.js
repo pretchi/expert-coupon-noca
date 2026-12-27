@@ -328,7 +328,7 @@ function detail(m){
  const basketball=m.sport==='basketball'?m.basketball_analysis:null;
  const hasStats=m.sport==='basketball'?!!(basketball?.home?.sample_size&&basketball?.away?.sample_size):!!((m.statistics&&typeof m.statistics==='object'&&Object.keys(m.statistics).length)||m.home_record||m.away_record);
  const hasForm=m.sport==='basketball'?!!(basketball?.home?.last5?.sample_size||basketball?.away?.last5?.sample_size):!!(m.home_form||m.away_form||m.recent_form);
- const hasH2H=!!(m.head_to_head||m.h2h);
+ const hasH2H=!!(m.head_to_head||m.h2h||m.sportscore_context?.head_to_head);
  const checks=[
   ['Affiche et calendrier',!!(m.home&&m.away&&m.date)],
   ['Source du calendrier',!!m.source],
@@ -411,8 +411,8 @@ function detail(m){
 
 function renderHeadToHead(m){
  const box=$('dialogHeadToHeadPanel');if(!box)return;
- const h=m.head_to_head||m.h2h||{};
- const rows=Array.isArray(h.matches)?h.matches:[];
+ const h=m.head_to_head||m.h2h||m.sportscore_context?.head_to_head||{};
+ const rows=Array.isArray(h.matches)?h.matches:Array.isArray(h.data?.matches)?h.data.matches:Array.isArray(h.results)?h.results:[];
  const record=h.home_team_record||h.record||{};
  const recordText=Number.isFinite(Number(record.wins))||Number.isFinite(Number(record.draws))||Number.isFinite(Number(record.losses))
   ?'<p class="hint">Bilan '+esc(m.home)+': '+esc(record.wins??'—')+' victoire(s) · '+esc(record.draws??'—')+' nul(s) · '+esc(record.losses??'—')+' défaite(s).</p>':'';
@@ -425,7 +425,7 @@ function renderHeadToHead(m){
   const score=Number.isFinite(Number(item.home_score))&&Number.isFinite(Number(item.away_score))?item.home_score+' – '+item.away_score:(item.score||'Score non communiqué');
   return '<div class="analysis-evidence-item"><strong>'+esc(item.home||m.home)+' '+esc(score)+' '+esc(item.away||m.away)+'</strong><small>'+esc(date)+' · '+esc(item.competition||'Compétition non précisée')+'</small></div>';
  }).join('');
- box.innerHTML=recordText+'<div class="analysis-evidence-grid">'+list+'</div><p class="analysis-source-note">Source : '+esc(h.source||'source non précisée')+'. '+esc(h.note||'Historique descriptif, sans influence sur les probabilités.')+'</p>';
+ box.innerHTML=recordText+'<div class="analysis-evidence-grid">'+list+'</div><p class="analysis-source-note">Source : '+esc(h.source||'SportScore')+'. '+esc(h.note||'Historique descriptif, sans influence sur les probabilités.')+'</p>';
 }
 
 function renderSportScoreTennisHistory(m){
