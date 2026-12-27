@@ -51,10 +51,20 @@ function applyDateTimeFilter(){
 }
 
 function initials(name){return String(name||'?').trim().split(/\s+/).filter(Boolean).slice(0,2).map(x=>x[0]).join('').toUpperCase();}
-function logoFor(m,side){return m[side+'_badge_url']||m[side+'_logo']||m[side+'_sportapi_logo']||'';}
+let teamLogoRegistry={};
+function logoFor(m,side){
+ const direct=m[side+'_badge_url']||m[side+'_logo']||m[side+'_sportapi_logo']||'';
+ if(direct)return direct;
+ const sport=String(m.sport||'football').toLowerCase()==='basketball'?'basketball':'football';
+ const id=m['sportapi_'+side+'_team_id']||
+  (m.source_records||[]).find(record=>record.source==='SportAPI.ai'&&record[side+'_team_id'])?.[side+'_team_id'];
+ if(!id)return '';
+ const entry=teamLogoRegistry[sport+':'+String(id)];
+ return entry&&entry.url&&entry.file&&entry.status!=='generic_logo_rejected'?entry.url:'';
+}
 function teamHtml(m,side){const name=m[side],logo=logoFor(m,side),flag=m[side+'_flag'];const image=logo?'<img class="team-crest" src="'+esc(logo)+'" alt="Logo '+esc(name)+'" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.remove()">':'<span class="crest-fallback">'+esc(initials(name))+'</span>';return '<span class="teamhead">'+image+'<span class="teamname">'+esc(name)+'</span></span><span class="teamcountry">'+(flag?esc(flag)+' ':'')+esc(m[side+'_country']||'Pays à confirmer')+'</span>';}
 function competitionFlag(m){return m.home_flag&&m.away_flag&&m.home_country===m.away_country?m.home_flag:'';}
-async function loadBadges(){return true;}
+async function loadBadges(){try{const response=await fetch('./data/sportapi-team-logos.json?v=1',{cache:'no-store'});if(!response.ok)return false;const payload=await response.json();teamLogoRegistry=payload&&payload.teams&&typeof payload.teams==='object'?payload.teams:{};return true;}catch{teamLogoRegistry={};return false;}}
 function dayTitle(day){return day.title||dateFmt.format(new Date(day.date+'T12:00:00Z'));}
 function matchId(m){return String(m.id??(m.home+'-'+m.away+'-'+m.kickoff_utc));}
 const sportScoreFixtureCache=new Map(),sportScoreDetailCache=new Map();
