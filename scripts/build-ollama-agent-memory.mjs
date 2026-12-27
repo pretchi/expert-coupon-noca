@@ -1,6 +1,7 @@
 import fs from "node:fs/promises";
 import { resolve } from "node:path";
 import { pathToFileURL } from "node:url";
+import { readIndexedJson } from "./indexed-match-store.mjs";
 
 const REPORTS_PATH = "data/agent-reports.json";
 const LEARNING_PATH = "data/learning-memory.json";
@@ -140,7 +141,7 @@ if (process.argv[1] && import.meta.url === pathToFileURL(resolve(process.argv[1]
   const [reports, learning, statistics, archive, board] = await Promise.all([
     fs.readFile(REPORTS_PATH, "utf8").then(JSON.parse),
     fs.readFile(LEARNING_PATH, "utf8").then(JSON.parse).catch(() => ({})),
-    fs.readFile(STATS_PATH, "utf8").then(JSON.parse).catch(() => ({})),
+    fs.readFile(REPORTS_PATH, "utf8").then(JSON.parse),
     fs.readFile(ARCHIVE_PATH, "utf8").then(JSON.parse).catch(() => ({})),
     fs.readFile(BOARD_PATH, "utf8").then(JSON.parse).catch(() => ({}))
   ]);
