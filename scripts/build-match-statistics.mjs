@@ -2,6 +2,7 @@ import fs from "node:fs/promises";
 import { resolve } from "node:path";
 import { pathToFileURL } from "node:url";
 import { buildEventPredictionMarkets } from "./event-prediction-markets.mjs";
+import { writeIndexedJson } from "./indexed-match-store.mjs";
 
 const read = async (path, fallback) => {
   try { return JSON.parse(await fs.readFile(path, "utf8")); } catch { return fallback; }
@@ -275,6 +276,6 @@ if (process.argv[1] && import.meta.url === pathToFileURL(resolve(process.argv[1]
     read("data/sportscore-football-details-cache.json",{details:{}})
   ]);
   const result=buildMatchStatistics(matches,espnCache,Date.now(),[sportApiCache],sportScoreCache.matches||[],sportScoreFootballDetails);
-  await fs.writeFile("data/match-statistics.json",JSON.stringify(result)+"\n");
+  await writeIndexedJson("data/match-statistics.json", result, { fixtures: { chunkSize: 40 } });
   console.log("Multi-source match statistics:",Object.keys(result.fixtures).length,"fixtures.");
 }
