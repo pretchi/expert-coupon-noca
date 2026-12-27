@@ -2,6 +2,10 @@
 // Exploratory Poisson estimates; never substitutes missing values with zero.
 const METRICS = [
   ["totalShots","Tirs totaux"],
+  ["shotPct","Précision des tirs (valeur source)"],
+  ["crossPct","Précision des centres (valeur source)"],
+  ["tacklePct","Réussite des tacles (valeur source)"],
+  ["effectiveClearance","Dégagements efficaces"],
   ["shotsOnTarget","Tirs cadrés"],
   ["wonCorners","Corners"],
   ["foulsCommitted","Fautes commises"],
@@ -78,9 +82,9 @@ const PROFILE_METRICS = [
 ];
 const buildTeamProfile = stats => {
   const metrics = {};
-  for (const [key,label] of PROFILE_METRICS) {
-    const item=stats?.metrics?.[key];
-    if (validMetric(item)) metrics[key]={label,average:Number(item.average),sample_size:Number(item.sample_size)};
+  const labels = new Map(PROFILE_METRICS);
+  for (const [key,item] of Object.entries(stats?.metrics || {})) {
+    if (validMetric(item)) metrics[key]={label:labels.get(key) || key,average:Number(item.average),sample_size:Number(item.sample_size)};
   }
   const rate=(made,total)=> {
     const a=stats?.metrics?.[made],b=stats?.metrics?.[total];
