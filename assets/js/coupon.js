@@ -74,7 +74,9 @@ function renderCoupon(){
  $('couponCount').textContent=state.selections.length;
  $('couponState').textContent=state.validated?'Validé localement':state.selections.length?'Brouillon · '+state.selections.length+' sélection(s)':'En attente';
  $('validate').disabled=!state.selections.length||state.validated;
- $('build').disabled=!state.rows.some(r=>r.options.length)||state.validated;
+ $('build').disabled=!state.rows.some(r=>r.options.length)||state.confirmedLimit===null||state.validated;
+ $('addChecked').textContent='Ajouter les matchs cochés ('+state.checkedIds.size+')';
+ $('addChecked').disabled=!state.checkedIds.size||state.confirmedLimit===null||state.validated;
  $('clear').disabled=state.validated;
  $('coupon').innerHTML=state.selections.length?state.selections.map((s,i)=>{
   const m=s.match,src=sources(s);
