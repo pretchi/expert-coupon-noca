@@ -94,17 +94,44 @@ jobs:
           node --check scripts/collect-espn-event-statistics.mjs
           node --check scripts/enrich-match-historical-results.mjs
           node --check scripts/knowledge-store.mjs
-      # Football calendar only: SportScore is the sole active fixture provider.
-      - name: Collect SportScore worldwide football fixtures and match dossiers
+      # Keep all verified football sources. ESPN remains active alongside SportScore.
+      - name: Collect worldwide SportScore football fixtures
         timeout-minutes: 12
         continue-on-error: true
         run: node scripts/collect-sportscore-football.mjs
-      - name: Collect SportScore football schedules, standings, scorers, assists and H2H
+      - name: Collect SportScore football team calendars, standings, scorers, assists and H2H
         timeout-minutes: 4
         continue-on-error: true
         run: node scripts/collect-sportscore-context.mjs
-      - name: Publish only future SportScore football fixtures
-        run: node scripts/publish-sportscore-football.mjs
+      - name: Check and collect optional Football-Data.org football fixtures
+        timeout-minutes: 3
+        continue-on-error: true
+        env:
+          FOOTBALL_DATA_API_KEY: ${{ secrets.FOOTBALL_DATA_API_KEY }}
+        run: |
+          node --check scripts/collect-football-data-org.mjs
+          node scripts/collect-football-data-org.mjs
+      - name: Collect OpenLigaDB football fixtures and results
+        timeout-minutes: 3
+        continue-on-error: true
+        run: node scripts/collect-openligadb.mjs
+      - name: Collect public football fixtures, including ESPN
+        timeout-minutes: 8
+        run: node scripts/collect.mjs
+      - name: Collect recent ESPN football event statistics
+        timeout-minutes: 3
+        continue-on-error: true
+        run: node scripts/collect-espn-event-statistics.mjs
+      - name: Build verified recent-match statistics for upcoming football fixtures
+        run: |
+          node --check scripts/build-match-statistics.mjs
+          node scripts/build-match-statistics.mjs
+      - name: Collect football historical and statistical context
+        timeout-minutes: 3
+        continue-on-error: true
+        run: node scripts/collect-external-sports-data.mjs
+      - name: Attach free archived football results to upcoming team histories
+        run: node scripts/enrich-match-historical-results.mjs
       - name: Validate merged sports data
         run: node scripts/validate-data.mjs
       - name: Archive finished fixtures and expire stale live labels
