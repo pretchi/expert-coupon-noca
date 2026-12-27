@@ -298,8 +298,8 @@ for (const fixture of candidates) {
       "Probabilités exploratoires, non garanties et non encore validées par backtest walk-forward.",
       ...(sample < 3 ? ["Historique vérifié très réduit pour au moins une équipe : les probabilités sont affichées avec une confiance très faible."] : []),
       ...(eventMarketResult.markets.length
-        ? ["Marchés événementiels exploratoires calculés à partir des moyennes ESPN vérifiées; chaque marché conserve son échantillon et sa confiance."]
-        : ["Aucun marché événementiel n'est estimé faute de moyennes statistiques ESPN vérifiées suffisantes."])
+        ? ["Marchés événementiels exploratoires calculés à partir des statistiques ESPN, SportAPI.ai et SportScore vérifiées disponibles; chaque marché conserve son échantillon et ses sources."]
+        : ["Aucun marché événementiel n'est estimé faute de statistiques vérifiées suffisantes."])
     ]
   });
   coverage.simulated++;
