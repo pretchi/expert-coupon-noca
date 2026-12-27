@@ -133,7 +133,8 @@ const allTargets = [...selected.values()].sort((a, b) =>
   a.sport.localeCompare(b.sport) ||
   a.leagueName.localeCompare(b.leagueName)
 );
-const targets = allTargets.slice(0, MAX_LEAGUE_REQUESTS);
+// OpenLigaDB is a supplemental source: leave its budget unused rather than fill it with unknown / amateur competitions.
+const targets = allTargets.filter(league => competitionPriority(league) < 30).slice(0, MAX_LEAGUE_REQUESTS);
 
 const collected = [];
 const failures = [];
