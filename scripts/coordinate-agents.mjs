@@ -47,8 +47,8 @@ const simulationFor = match => match?.sport === "basketball"
   : (simulationFresh ? simulationByMatch.get(String(match.id)) : null);
 const messages = [];
 const reports = [];
-const DEEP_REVIEW_WINDOW_HOURS = 48;
-// Seules les rencontres des 48 prochaines heures entrent dans l'analyse approfondie.
+const DEEP_REVIEW_WINDOW_HOURS = 168;
+// Les rencontres des 7 prochains jours entrent dans l'analyse approfondie pour récupérer la forme des équipes et alimenter les simulations.
 // Le calendrier général reste indépendant et conserve toutes les rencontres à venir.
 const priorityQueue = canonicalMatches
   .map(match => ({ match, kickoff: Date.parse(match.kickoff_utc || match.date) }))
