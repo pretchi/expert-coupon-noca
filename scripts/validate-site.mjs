@@ -44,6 +44,7 @@ if (status.schema_version !== 1 || !Array.isArray(status.agents) || !Array.isArr
   throw new Error("data/system-status.json has an invalid schema.");
 }
 console.log("Validated general system status:", status.overall_status, "-", status.agents.length, "agents.");
+const home = fs.readFileSync("index.html", "utf8");
 const marketplaceCss = fs.readFileSync("assets/ec-marketplace.css", "utf8");
 const marketplaceScript = fs.readFileSync("assets/ec-marketplace.js", "utf8");
 new vm.Script(marketplaceScript, { filename: "assets/ec-marketplace.js" });
@@ -60,7 +61,6 @@ const serviceWorker = fs.readFileSync("sw.js", "utf8");
 new vm.Script(serviceWorker, { filename: "sw.js" });
 const manifest = JSON.parse(fs.readFileSync("manifest.webmanifest", "utf8"));
 if (!manifest.name || !manifest.start_url || !manifest.display) throw new Error("PWA manifest is incomplete.");
-const home = fs.readFileSync("index.html", "utf8");
 if (!home.includes('id="ec-feature-center"') || !home.includes('assets/ec-features.js')) {
   throw new Error("The smart feature center is not connected to the home page.");
 }
