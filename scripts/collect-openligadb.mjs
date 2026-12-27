@@ -105,8 +105,14 @@ try {
 if (!Array.isArray(catalogue)) throw new Error("OpenLigaDB league catalogue is not an array");
 let currentMatchesPayload = { matches: [] };
 try { currentMatchesPayload = JSON.parse(await fs.readFile("data/matches.json", "utf8")); } catch {}
+let calendarPayload = { days: [] };
+try { calendarPayload = JSON.parse(await fs.readFile("data/calendar.json", "utf8")); } catch {}
+const coverageFixtures = [
+  ...(Array.isArray(currentMatchesPayload.matches) ? currentMatchesPayload.matches : []),
+  ...(Array.isArray(calendarPayload.days) ? calendarPayload.days.flatMap(day => Array.isArray(day.matches) ? day.matches : []) : [])
+];
 const requestedCompetitionCoverage = assessOpenLigaCompetitionCoverage(
-  Array.isArray(currentMatchesPayload.matches) ? currentMatchesPayload.matches : [],
+  coverageFixtures,
   catalogue,
   now.getTime()
 );
