@@ -56,8 +56,11 @@ for (const file of ["coupon.html", "sportscore.html"]) {
 }
 
 const coupon = fs.readFileSync("coupon.html", "utf8");
-if (!coupon.includes("./data/calendar.json") || coupon.includes("./data/matches.json")) {
-  throw new Error("The coupon page must read the compact public calendar, not the monolithic match file.");
+const couponScript = fs.readFileSync("assets/js/coupon.js", "utf8");
+if (!coupon.includes("assets/js/coupon.js") ||
+    !couponScript.includes("./data/calendar.json") ||
+    couponScript.includes("./data/matches.json")) {
+  throw new Error("The coupon page must load its external script and read the compact public calendar, not the monolithic match file.");
 }
 for (const file of [...publicPages, "coupon.html", "sportscore.html"]) {
   const html = fs.readFileSync(file, "utf8");
