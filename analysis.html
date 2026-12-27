@@ -317,7 +317,7 @@ async function load(){
   // Déduplication multi-source : identifiants d'événement communs, puis sport + équipes + compétition + horaire.
   // La compétition évite de fusionner deux affiches distinctes entre les mêmes clubs.
   const clusters=[];
-  const analysisNow=Date.now(),analysisWindowEnd=analysisNow+72*60*60*1000;
+  const analysisNow=Date.now(),analysisWindowEnd=analysisNow+7*24*60*60*1000;
   const candidates=[...rows.values()].filter(({m})=>{const kickoff=Date.parse(m.date);const status=normalizeKey(m.status||m.state||m.match_status||m.fixture_status||'');const closed=/\b(finished|complete|completed|final|ended|after extra time|after penalties|cancelled|canceled|postponed|abandoned|suspended|live|in progress|halftime|half time|in play)\b/.test(status);return !closed&&Number.isFinite(kickoff)&&kickoff>=analysisNow&&kickoff<=analysisWindowEnd;}).sort((a,b)=>Date.parse(a.m.date)-Date.parse(b.m.date));
   for(const row of candidates){
    const sport=normalizeSport(row.m.sport||row.kind),kickoff=Date.parse(row.m.date);
@@ -464,7 +464,7 @@ async function load(){
   });
  }catch(e){$('state').textContent='Erreur de chargement : '+e.message;$('content').innerHTML='<div class="empty">Impossible de charger les analyses publiées.</div>';}
 }
-$('close').addEventListener('click',()=>$('detail').close());load();setInterval(()=>{if(!document.hidden&&!$('detail').open)load();},90000);
+$('close').addEventListener('click',()=>$('detail').close());load();setInterval(()=>{if(!document.hidden)load();},30000);
 })();
 </script>
 <style id="analysis-match-window-gray-background">
