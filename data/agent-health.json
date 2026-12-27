@@ -1,23 +1,23 @@
 {
-  "generated_at": "2026-12-27T01:31:10.981Z",
+  "generated_at": "2026-12-27T02:31:14.225Z",
   "execution_mode": "deterministic_lightweight_audits_not_autonomous_llm",
   "summary": {
-    "matches_reviewed": 565,
-    "source_observations_added": 678,
+    "matches_reviewed": 582,
+    "source_observations_added": 691,
     "source_observations_total": 12000,
     "anomalies_detected": 0,
     "missing_sports": [],
     "top_source": "ESPN",
-    "top_source_share_percent": 66.5,
-    "archive_total": 4454,
-    "archive_generated_at": "2026-12-27T00:25:26.600Z",
+    "top_source_share_percent": 67.7,
+    "archive_total": 4456,
+    "archive_generated_at": "2026-12-27T02:29:54.695Z",
     "archive_verified_results": 3491
   },
   "agents": [
     {
       "id": "source-provenance-agent",
       "status": "completed",
-      "items_added": 678
+      "items_added": 691
     },
     {
       "id": "fixture-sanity-agent",
@@ -33,22 +33,22 @@
     {
       "id": "archive-watch-agent",
       "status": "completed",
-      "archive_total": 4454,
-      "generated_at": "2026-12-27T00:25:26.600Z"
+      "archive_total": 4456,
+      "generated_at": "2026-12-27T02:29:54.695Z"
     },
     {
       "id": "archive-research-agent",
       "status": "completed",
       "verified_finished": 3491,
-      "rejected_unconfirmed": 793,
-      "generated_at": "2026-12-27T01:31:02.239Z"
+      "rejected_unconfirmed": 792,
+      "generated_at": "2026-12-27T02:31:04.724Z"
     }
   ],
   "source_counts": {
-    "ESPN": 376,
-    "Sporting Events": 47,
-    "BALLDONTLIE": 52,
-    "SportAPI.ai": 153,
+    "ESPN": 394,
+    "Sporting Events": 50,
+    "BALLDONTLIE": 51,
+    "SportAPI.ai": 150,
     "TheSportsDB": 5,
     "OpenLigaDB": 3,
     "football-data.org": 67,
@@ -57,12 +57,11 @@
     "Algerie-foot.com": 3
   },
   "sport_counts": {
-    "basketball": 399,
-    "football": 166
+    "basketball": 417,
+    "football": 165
   },
   "competition_counts": {
-    "NBA": 53,
-    "Costa Rican Primera División": 1,
+    "NBA": 56,
     "NBL": 2,
     "Australian A-League Men": 3,
     "Italian Serie B": 9,
@@ -76,7 +75,7 @@
     "Portuguese Primeira Liga": 6,
     "AFC Champions League Elite": 1,
     "NBA G League": 12,
-    "NCAA Men's Basketball": 293,
+    "NCAA Men's Basketball": 308,
     "NCAA Division I Women's Basketball": 29,
     "National League": 9,
     "National League N / S": 23,

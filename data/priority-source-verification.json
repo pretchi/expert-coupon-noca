@@ -1,42 +1,17 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-27T01:31:11.941Z",
+  "generated_at": "2026-12-27T02:31:15.564Z",
   "window_hours": 72,
   "execution_mode": "deterministic_source_provenance_audit_no_page_content_claims",
   "limitations": "Contrôle des URL, identifiants externes, horodatages et domaines fournisseurs. Les références secondaires dont la filiation amont n’est pas établie sont exclues du décompte indépendant. Ce rapport ne prétend pas vérifier le contenu des pages, les compositions ou les blessures.",
   "summary": {
-    "priority_matches_checked": 174,
+    "priority_matches_checked": 177,
     "provenance_multi_source": 40,
-    "single_source_review": 132,
-    "insufficient_provenance": 2,
-    "invalid_source_records": 45
+    "single_source_review": 134,
+    "insufficient_provenance": 3,
+    "invalid_source_records": 47
   },
   "matches": [
-    {
-      "match_id": "sportapi-football:19939521",
-      "sport": "football",
-      "home": "Cartaginés",
-      "away": "Alajuelense",
-      "kickoff_utc": "2026-12-27T02:00:00.000Z",
-      "status": "single_source_review",
-      "independent_source_count": 1,
-      "providers": [
-        "sportapi.ai"
-      ],
-      "valid_source_records": 1,
-      "invalid_source_records": 0,
-      "latest_verified_at": "2026-12-27T00:20:10.902Z",
-      "evidence": [
-        {
-          "source": "SportAPI.ai",
-          "provider": "sportapi.ai",
-          "source_url": "https://sportapi.ai/",
-          "external_id": "19939521",
-          "verified_at": "2026-12-27T00:20:10.902Z"
-        }
-      ],
-      "invalid_records": []
-    },
     {
       "match_id": "espn-basketball-401910194",
       "sport": "basketball",
@@ -322,14 +297,14 @@
       ],
       "valid_source_records": 1,
       "invalid_source_records": 0,
-      "latest_verified_at": "2026-12-27T00:24:36.253Z",
+      "latest_verified_at": "2026-12-27T02:28:32.531Z",
       "evidence": [
         {
           "source": "ESPN",
           "provider": "espn.com",
           "source_url": "https://www.espn.com/soccer/scoreboard/_/league/bel.1",
           "external_id": "espn-401878901",
-          "verified_at": "2026-12-27T00:24:36.253Z"
+          "verified_at": "2026-12-27T02:28:32.531Z"
         }
       ],
       "invalid_records": []
@@ -583,14 +558,14 @@
       ],
       "valid_source_records": 1,
       "invalid_source_records": 0,
-      "latest_verified_at": "2026-12-27T00:24:36.253Z",
+      "latest_verified_at": "2026-12-27T02:28:32.531Z",
       "evidence": [
         {
           "source": "ESPN",
           "provider": "espn.com",
           "source_url": "https://www.espn.com/soccer/scoreboard/_/league/bel.1",
           "external_id": "espn-401878905",
-          "verified_at": "2026-12-27T00:24:36.253Z"
+          "verified_at": "2026-12-27T02:28:32.531Z"
         }
       ],
       "invalid_records": []
@@ -777,14 +752,14 @@
       ],
       "valid_source_records": 1,
       "invalid_source_records": 0,
-      "latest_verified_at": "2026-12-27T00:24:36.253Z",
+      "latest_verified_at": "2026-12-27T02:28:32.531Z",
       "evidence": [
         {
           "source": "ESPN",
           "provider": "espn.com",
           "source_url": "https://www.espn.com/soccer/scoreboard/_/league/bel.1",
           "external_id": "espn-401878904",
-          "verified_at": "2026-12-27T00:24:36.253Z"
+          "verified_at": "2026-12-27T02:28:32.531Z"
         }
       ],
       "invalid_records": []
@@ -877,14 +852,14 @@
       ],
       "valid_source_records": 1,
       "invalid_source_records": 0,
-      "latest_verified_at": "2026-12-27T00:24:36.253Z",
+      "latest_verified_at": "2026-12-27T02:28:32.531Z",
       "evidence": [
         {
           "source": "ESPN",
           "provider": "espn.com",
           "source_url": "https://www.espn.com/soccer/scoreboard/_/league/bel.1",
           "external_id": "espn-401878900",
-          "verified_at": "2026-12-27T00:24:36.253Z"
+          "verified_at": "2026-12-27T02:28:32.531Z"
         }
       ],
       "invalid_records": []
@@ -989,14 +964,14 @@
       ],
       "valid_source_records": 2,
       "invalid_source_records": 0,
-      "latest_verified_at": "2026-12-27T00:24:57.126Z",
+      "latest_verified_at": "2026-12-27T02:28:53.135Z",
       "evidence": [
         {
           "source": "ESPN",
           "provider": "espn.com",
           "source_url": "https://www.espn.com/basketball/scoreboard/_/league/mens-college-basketball",
           "external_id": "espn-basketball-401925784",
-          "verified_at": "2026-12-27T00:24:57.126Z"
+          "verified_at": "2026-12-27T02:28:53.135Z"
         },
         {
           "source": "SportAPI.ai",
@@ -1122,14 +1097,14 @@
       ],
       "valid_source_records": 2,
       "invalid_source_records": 0,
-      "latest_verified_at": "2026-12-27T00:24:57.126Z",
+      "latest_verified_at": "2026-12-27T02:28:53.135Z",
       "evidence": [
         {
           "source": "ESPN",
           "provider": "espn.com",
           "source_url": "https://www.espn.com/basketball/scoreboard/_/league/mens-college-basketball",
           "external_id": "espn-basketball-401911260",
-          "verified_at": "2026-12-27T00:24:57.126Z"
+          "verified_at": "2026-12-27T02:28:53.135Z"
         },
         {
           "source": "SportAPI.ai",
@@ -1219,14 +1194,14 @@
       ],
       "valid_source_records": 2,
       "invalid_source_records": 0,
-      "latest_verified_at": "2026-12-27T00:24:57.126Z",
+      "latest_verified_at": "2026-12-27T02:28:53.135Z",
       "evidence": [
         {
           "source": "ESPN",
           "provider": "espn.com",
           "source_url": "https://www.espn.com/basketball/scoreboard/_/league/mens-college-basketball",
           "external_id": "espn-basketball-401928799",
-          "verified_at": "2026-12-27T00:24:57.126Z"
+          "verified_at": "2026-12-27T02:28:53.135Z"
         },
         {
           "source": "SportAPI.ai",
@@ -1302,14 +1277,14 @@
       ],
       "valid_source_records": 2,
       "invalid_source_records": 0,
-      "latest_verified_at": "2026-12-27T00:24:57.126Z",
+      "latest_verified_at": "2026-12-27T02:28:53.135Z",
       "evidence": [
         {
           "source": "ESPN",
           "provider": "espn.com",
           "source_url": "https://www.espn.com/basketball/scoreboard/_/league/mens-college-basketball",
           "external_id": "espn-basketball-401920083",
-          "verified_at": "2026-12-27T00:24:57.126Z"
+          "verified_at": "2026-12-27T02:28:53.135Z"
         },
         {
           "source": "SportAPI.ai",
@@ -3246,14 +3221,14 @@
       ],
       "valid_source_records": 2,
       "invalid_source_records": 0,
-      "latest_verified_at": "2026-12-27T00:24:58.700Z",
+      "latest_verified_at": "2026-12-27T02:28:55.200Z",
       "evidence": [
         {
           "source": "ESPN",
           "provider": "espn.com",
           "source_url": "https://www.espn.com/basketball/scoreboard/_/league/mens-college-basketball",
           "external_id": "espn-basketball-401926823",
-          "verified_at": "2026-12-27T00:24:58.700Z"
+          "verified_at": "2026-12-27T02:28:55.200Z"
         },
         {
           "source": "SportAPI.ai",
@@ -3279,14 +3254,14 @@
       ],
       "valid_source_records": 2,
       "invalid_source_records": 0,
-      "latest_verified_at": "2026-12-27T00:24:58.700Z",
+      "latest_verified_at": "2026-12-27T02:28:55.200Z",
       "evidence": [
         {
           "source": "ESPN",
           "provider": "espn.com",
           "source_url": "https://www.espn.com/basketball/scoreboard/_/league/mens-college-basketball",
           "external_id": "espn-basketball-401919767",
-          "verified_at": "2026-12-27T00:24:58.700Z"
+          "verified_at": "2026-12-27T02:28:55.200Z"
         },
         {
           "source": "SportAPI.ai",
@@ -3412,14 +3387,14 @@
       ],
       "valid_source_records": 2,
       "invalid_source_records": 0,
-      "latest_verified_at": "2026-12-27T00:24:58.700Z",
+      "latest_verified_at": "2026-12-27T02:28:55.200Z",
       "evidence": [
         {
           "source": "ESPN",
           "provider": "espn.com",
           "source_url": "https://www.espn.com/basketball/scoreboard/_/league/mens-college-basketball",
           "external_id": "espn-basketball-401923267",
-          "verified_at": "2026-12-27T00:24:58.700Z"
+          "verified_at": "2026-12-27T02:28:55.200Z"
         },
         {
           "source": "SportAPI.ai",
@@ -3603,14 +3578,14 @@
       ],
       "valid_source_records": 2,
       "invalid_source_records": 0,
-      "latest_verified_at": "2026-12-27T00:24:58.700Z",
+      "latest_verified_at": "2026-12-27T02:28:55.200Z",
       "evidence": [
         {
           "source": "ESPN",
           "provider": "espn.com",
           "source_url": "https://www.espn.com/basketball/scoreboard/_/league/mens-college-basketball",
           "external_id": "espn-basketball-401927356",
-          "verified_at": "2026-12-27T00:24:58.700Z"
+          "verified_at": "2026-12-27T02:28:55.200Z"
         },
         {
           "source": "SportAPI.ai",
@@ -3636,14 +3611,14 @@
       ],
       "valid_source_records": 2,
       "invalid_source_records": 0,
-      "latest_verified_at": "2026-12-27T00:24:58.700Z",
+      "latest_verified_at": "2026-12-27T02:28:55.200Z",
       "evidence": [
         {
           "source": "ESPN",
           "provider": "espn.com",
           "source_url": "https://www.espn.com/basketball/scoreboard/_/league/mens-college-basketball",
           "external_id": "espn-basketball-401922289",
-          "verified_at": "2026-12-27T00:24:58.700Z"
+          "verified_at": "2026-12-27T02:28:55.200Z"
         },
         {
           "source": "SportAPI.ai",
@@ -3669,14 +3644,14 @@
       ],
       "valid_source_records": 2,
       "invalid_source_records": 0,
-      "latest_verified_at": "2026-12-27T00:24:58.700Z",
+      "latest_verified_at": "2026-12-27T02:28:55.200Z",
       "evidence": [
         {
           "source": "ESPN",
           "provider": "espn.com",
           "source_url": "https://www.espn.com/basketball/scoreboard/_/league/mens-college-basketball",
           "external_id": "espn-basketball-401922216",
-          "verified_at": "2026-12-27T00:24:58.700Z"
+          "verified_at": "2026-12-27T02:28:55.200Z"
         },
         {
           "source": "SportAPI.ai",
@@ -3702,14 +3677,14 @@
       ],
       "valid_source_records": 2,
       "invalid_source_records": 0,
-      "latest_verified_at": "2026-12-27T00:24:58.700Z",
+      "latest_verified_at": "2026-12-27T02:28:55.200Z",
       "evidence": [
         {
           "source": "ESPN",
           "provider": "espn.com",
           "source_url": "https://www.espn.com/basketball/scoreboard/_/league/mens-college-basketball",
           "external_id": "espn-basketball-401920884",
-          "verified_at": "2026-12-27T00:24:58.700Z"
+          "verified_at": "2026-12-27T02:28:55.200Z"
         },
         {
           "source": "SportAPI.ai",
@@ -3735,14 +3710,14 @@
       ],
       "valid_source_records": 2,
       "invalid_source_records": 0,
-      "latest_verified_at": "2026-12-27T00:24:58.700Z",
+      "latest_verified_at": "2026-12-27T02:28:55.200Z",
       "evidence": [
         {
           "source": "ESPN",
           "provider": "espn.com",
           "source_url": "https://www.espn.com/basketball/scoreboard/_/league/mens-college-basketball",
           "external_id": "espn-basketball-401911269",
-          "verified_at": "2026-12-27T00:24:58.700Z"
+          "verified_at": "2026-12-27T02:28:55.200Z"
         },
         {
           "source": "SportAPI.ai",
@@ -3843,14 +3818,14 @@
       ],
       "valid_source_records": 2,
       "invalid_source_records": 0,
-      "latest_verified_at": "2026-12-27T00:24:58.700Z",
+      "latest_verified_at": "2026-12-27T02:28:55.200Z",
       "evidence": [
         {
           "source": "ESPN",
           "provider": "espn.com",
           "source_url": "https://www.espn.com/basketball/scoreboard/_/league/mens-college-basketball",
           "external_id": "espn-basketball-401928393",
-          "verified_at": "2026-12-27T00:24:58.700Z"
+          "verified_at": "2026-12-27T02:28:55.200Z"
         },
         {
           "source": "SportAPI.ai",
@@ -3876,14 +3851,14 @@
       ],
       "valid_source_records": 2,
       "invalid_source_records": 0,
-      "latest_verified_at": "2026-12-27T00:24:58.700Z",
+      "latest_verified_at": "2026-12-27T02:28:55.200Z",
       "evidence": [
         {
           "source": "ESPN",
           "provider": "espn.com",
           "source_url": "https://www.espn.com/basketball/scoreboard/_/league/mens-college-basketball",
           "external_id": "espn-basketball-401928363",
-          "verified_at": "2026-12-27T00:24:58.700Z"
+          "verified_at": "2026-12-27T02:28:55.200Z"
         },
         {
           "source": "SportAPI.ai",
@@ -3909,14 +3884,14 @@
       ],
       "valid_source_records": 2,
       "invalid_source_records": 0,
-      "latest_verified_at": "2026-12-27T00:24:58.700Z",
+      "latest_verified_at": "2026-12-27T02:28:55.200Z",
       "evidence": [
         {
           "source": "ESPN",
           "provider": "espn.com",
           "source_url": "https://www.espn.com/basketball/scoreboard/_/league/mens-college-basketball",
           "external_id": "espn-basketball-401925716",
-          "verified_at": "2026-12-27T00:24:58.700Z"
+          "verified_at": "2026-12-27T02:28:55.200Z"
         },
         {
           "source": "SportAPI.ai",
@@ -4142,7 +4117,7 @@
       ],
       "valid_source_records": 2,
       "invalid_source_records": 0,
-      "latest_verified_at": "2026-12-27T00:24:58.700Z",
+      "latest_verified_at": "2026-12-27T02:28:55.200Z",
       "evidence": [
         {
           "source": "SportAPI.ai",
@@ -4156,7 +4131,7 @@
           "provider": "espn.com",
           "source_url": "https://www.espn.com/basketball/scoreboard/_/league/mens-college-basketball",
           "external_id": "espn-basketball-401926866",
-          "verified_at": "2026-12-27T00:24:58.700Z"
+          "verified_at": "2026-12-27T02:28:55.200Z"
         }
       ],
       "invalid_records": []
@@ -4175,7 +4150,7 @@
       ],
       "valid_source_records": 2,
       "invalid_source_records": 0,
-      "latest_verified_at": "2026-12-27T00:24:58.700Z",
+      "latest_verified_at": "2026-12-27T02:28:55.200Z",
       "evidence": [
         {
           "source": "SportAPI.ai",
@@ -4189,7 +4164,7 @@
           "provider": "espn.com",
           "source_url": "https://www.espn.com/basketball/scoreboard/_/league/mens-college-basketball",
           "external_id": "espn-basketball-401922053",
-          "verified_at": "2026-12-27T00:24:58.700Z"
+          "verified_at": "2026-12-27T02:28:55.200Z"
         }
       ],
       "invalid_records": []
@@ -4208,7 +4183,7 @@
       ],
       "valid_source_records": 2,
       "invalid_source_records": 0,
-      "latest_verified_at": "2026-12-27T00:24:58.700Z",
+      "latest_verified_at": "2026-12-27T02:28:55.200Z",
       "evidence": [
         {
           "source": "SportAPI.ai",
@@ -4222,7 +4197,7 @@
           "provider": "espn.com",
           "source_url": "https://www.espn.com/basketball/scoreboard/_/league/mens-college-basketball",
           "external_id": "espn-basketball-401917590",
-          "verified_at": "2026-12-27T00:24:58.700Z"
+          "verified_at": "2026-12-27T02:28:55.200Z"
         }
       ],
       "invalid_records": []
@@ -4241,7 +4216,7 @@
       ],
       "valid_source_records": 2,
       "invalid_source_records": 0,
-      "latest_verified_at": "2026-12-27T00:24:58.700Z",
+      "latest_verified_at": "2026-12-27T02:28:55.200Z",
       "evidence": [
         {
           "source": "SportAPI.ai",
@@ -4255,7 +4230,7 @@
           "provider": "espn.com",
           "source_url": "https://www.espn.com/basketball/scoreboard/_/league/mens-college-basketball",
           "external_id": "espn-basketball-401911388",
-          "verified_at": "2026-12-27T00:24:58.700Z"
+          "verified_at": "2026-12-27T02:28:55.200Z"
         }
       ],
       "invalid_records": []
@@ -4399,7 +4374,7 @@
       ],
       "valid_source_records": 2,
       "invalid_source_records": 0,
-      "latest_verified_at": "2026-12-27T00:24:58.700Z",
+      "latest_verified_at": "2026-12-27T02:28:55.200Z",
       "evidence": [
         {
           "source": "SportAPI.ai",
@@ -4413,7 +4388,7 @@
           "provider": "espn.com",
           "source_url": "https://www.espn.com/basketball/scoreboard/_/league/mens-college-basketball",
           "external_id": "espn-basketball-401926861",
-          "verified_at": "2026-12-27T00:24:58.700Z"
+          "verified_at": "2026-12-27T02:28:55.200Z"
         }
       ],
       "invalid_records": []
@@ -4632,7 +4607,7 @@
       ],
       "valid_source_records": 2,
       "invalid_source_records": 0,
-      "latest_verified_at": "2026-12-27T00:24:58.700Z",
+      "latest_verified_at": "2026-12-27T02:28:55.200Z",
       "evidence": [
         {
           "source": "SportAPI.ai",
@@ -4646,7 +4621,7 @@
           "provider": "espn.com",
           "source_url": "https://www.espn.com/basketball/scoreboard/_/league/mens-college-basketball",
           "external_id": "espn-basketball-401921041",
-          "verified_at": "2026-12-27T00:24:58.700Z"
+          "verified_at": "2026-12-27T02:28:55.200Z"
         }
       ],
       "invalid_records": []
@@ -4665,7 +4640,7 @@
       ],
       "valid_source_records": 2,
       "invalid_source_records": 0,
-      "latest_verified_at": "2026-12-27T00:24:58.700Z",
+      "latest_verified_at": "2026-12-27T02:28:55.200Z",
       "evidence": [
         {
           "source": "SportAPI.ai",
@@ -4679,7 +4654,7 @@
           "provider": "espn.com",
           "source_url": "https://www.espn.com/basketball/scoreboard/_/league/mens-college-basketball",
           "external_id": "espn-basketball-401911400",
-          "verified_at": "2026-12-27T00:24:58.700Z"
+          "verified_at": "2026-12-27T02:28:55.200Z"
         }
       ],
       "invalid_records": []
@@ -4698,7 +4673,7 @@
       ],
       "valid_source_records": 2,
       "invalid_source_records": 0,
-      "latest_verified_at": "2026-12-27T00:24:58.700Z",
+      "latest_verified_at": "2026-12-27T02:28:55.200Z",
       "evidence": [
         {
           "source": "SportAPI.ai",
@@ -4712,7 +4687,7 @@
           "provider": "espn.com",
           "source_url": "https://www.espn.com/basketball/scoreboard/_/league/mens-college-basketball",
           "external_id": "espn-basketball-401929454",
-          "verified_at": "2026-12-27T00:24:58.700Z"
+          "verified_at": "2026-12-27T02:28:55.200Z"
         }
       ],
       "invalid_records": []
@@ -4731,7 +4706,7 @@
       ],
       "valid_source_records": 2,
       "invalid_source_records": 0,
-      "latest_verified_at": "2026-12-27T00:24:58.700Z",
+      "latest_verified_at": "2026-12-27T02:28:55.200Z",
       "evidence": [
         {
           "source": "SportAPI.ai",
@@ -4745,7 +4720,7 @@
           "provider": "espn.com",
           "source_url": "https://www.espn.com/basketball/scoreboard/_/league/mens-college-basketball",
           "external_id": "espn-basketball-401928350",
-          "verified_at": "2026-12-27T00:24:58.700Z"
+          "verified_at": "2026-12-27T02:28:55.200Z"
         }
       ],
       "invalid_records": []
@@ -4764,7 +4739,7 @@
       ],
       "valid_source_records": 2,
       "invalid_source_records": 0,
-      "latest_verified_at": "2026-12-27T00:24:58.700Z",
+      "latest_verified_at": "2026-12-27T02:28:55.200Z",
       "evidence": [
         {
           "source": "SportAPI.ai",
@@ -4778,7 +4753,7 @@
           "provider": "espn.com",
           "source_url": "https://www.espn.com/basketball/scoreboard/_/league/mens-college-basketball",
           "external_id": "espn-basketball-401920421",
-          "verified_at": "2026-12-27T00:24:58.700Z"
+          "verified_at": "2026-12-27T02:28:55.200Z"
         }
       ],
       "invalid_records": []
@@ -4832,14 +4807,14 @@
       ],
       "valid_source_records": 1,
       "invalid_source_records": 0,
-      "latest_verified_at": "2026-12-27T00:24:58.700Z",
+      "latest_verified_at": "2026-12-27T02:28:55.200Z",
       "evidence": [
         {
           "source": "ESPN",
           "provider": "espn.com",
           "source_url": "https://www.espn.com/basketball/scoreboard/_/league/mens-college-basketball",
           "external_id": "espn-basketball-401921138",
-          "verified_at": "2026-12-27T00:24:58.700Z"
+          "verified_at": "2026-12-27T02:28:55.200Z"
         }
       ],
       "invalid_records": []
@@ -4857,14 +4832,14 @@
       ],
       "valid_source_records": 1,
       "invalid_source_records": 0,
-      "latest_verified_at": "2026-12-27T00:24:58.700Z",
+      "latest_verified_at": "2026-12-27T02:28:55.200Z",
       "evidence": [
         {
           "source": "ESPN",
           "provider": "espn.com",
           "source_url": "https://www.espn.com/basketball/scoreboard/_/league/mens-college-basketball",
           "external_id": "espn-basketball-401928803",
-          "verified_at": "2026-12-27T00:24:58.700Z"
+          "verified_at": "2026-12-27T02:28:55.200Z"
         }
       ],
       "invalid_records": []
@@ -4882,14 +4857,14 @@
       ],
       "valid_source_records": 1,
       "invalid_source_records": 0,
-      "latest_verified_at": "2026-12-27T00:24:58.700Z",
+      "latest_verified_at": "2026-12-27T02:28:55.200Z",
       "evidence": [
         {
           "source": "ESPN",
           "provider": "espn.com",
           "source_url": "https://www.espn.com/basketball/scoreboard/_/league/mens-college-basketball",
           "external_id": "espn-basketball-401917946",
-          "verified_at": "2026-12-27T00:24:58.700Z"
+          "verified_at": "2026-12-27T02:28:55.200Z"
         }
       ],
       "invalid_records": []
@@ -4907,14 +4882,14 @@
       ],
       "valid_source_records": 1,
       "invalid_source_records": 0,
-      "latest_verified_at": "2026-12-27T00:24:58.700Z",
+      "latest_verified_at": "2026-12-27T02:28:55.200Z",
       "evidence": [
         {
           "source": "ESPN",
           "provider": "espn.com",
           "source_url": "https://www.espn.com/basketball/scoreboard/_/league/mens-college-basketball",
           "external_id": "espn-basketball-401906799",
-          "verified_at": "2026-12-27T00:24:58.700Z"
+          "verified_at": "2026-12-27T02:28:55.200Z"
         }
       ],
       "invalid_records": []
@@ -4968,14 +4943,14 @@
       ],
       "valid_source_records": 1,
       "invalid_source_records": 0,
-      "latest_verified_at": "2026-12-27T00:24:58.700Z",
+      "latest_verified_at": "2026-12-27T02:28:55.200Z",
       "evidence": [
         {
           "source": "ESPN",
           "provider": "espn.com",
           "source_url": "https://www.espn.com/basketball/scoreboard/_/league/mens-college-basketball",
           "external_id": "espn-basketball-401921814",
-          "verified_at": "2026-12-27T00:24:58.700Z"
+          "verified_at": "2026-12-27T02:28:55.200Z"
         }
       ],
       "invalid_records": []
@@ -4993,14 +4968,14 @@
       ],
       "valid_source_records": 1,
       "invalid_source_records": 0,
-      "latest_verified_at": "2026-12-27T00:24:58.700Z",
+      "latest_verified_at": "2026-12-27T02:28:55.200Z",
       "evidence": [
         {
           "source": "ESPN",
           "provider": "espn.com",
           "source_url": "https://www.espn.com/basketball/scoreboard/_/league/mens-college-basketball",
           "external_id": "espn-basketball-401930569",
-          "verified_at": "2026-12-27T00:24:58.700Z"
+          "verified_at": "2026-12-27T02:28:55.200Z"
         }
       ],
       "invalid_records": []
@@ -5018,14 +4993,14 @@
       ],
       "valid_source_records": 1,
       "invalid_source_records": 0,
-      "latest_verified_at": "2026-12-27T00:24:58.700Z",
+      "latest_verified_at": "2026-12-27T02:28:55.200Z",
       "evidence": [
         {
           "source": "ESPN",
           "provider": "espn.com",
           "source_url": "https://www.espn.com/basketball/scoreboard/_/league/mens-college-basketball",
           "external_id": "espn-basketball-401927870",
-          "verified_at": "2026-12-27T00:24:58.700Z"
+          "verified_at": "2026-12-27T02:28:55.200Z"
         }
       ],
       "invalid_records": []
@@ -5043,14 +5018,14 @@
       ],
       "valid_source_records": 1,
       "invalid_source_records": 0,
-      "latest_verified_at": "2026-12-27T00:24:58.700Z",
+      "latest_verified_at": "2026-12-27T02:28:55.200Z",
       "evidence": [
         {
           "source": "ESPN",
           "provider": "espn.com",
           "source_url": "https://www.espn.com/basketball/scoreboard/_/league/mens-college-basketball",
           "external_id": "espn-basketball-401923398",
-          "verified_at": "2026-12-27T00:24:58.700Z"
+          "verified_at": "2026-12-27T02:28:55.200Z"
         }
       ],
       "invalid_records": []
@@ -5068,14 +5043,14 @@
       ],
       "valid_source_records": 1,
       "invalid_source_records": 0,
-      "latest_verified_at": "2026-12-27T00:24:58.700Z",
+      "latest_verified_at": "2026-12-27T02:28:55.200Z",
       "evidence": [
         {
           "source": "ESPN",
           "provider": "espn.com",
           "source_url": "https://www.espn.com/basketball/scoreboard/_/league/mens-college-basketball",
           "external_id": "espn-basketball-401922258",
-          "verified_at": "2026-12-27T00:24:58.700Z"
+          "verified_at": "2026-12-27T02:28:55.200Z"
         }
       ],
       "invalid_records": []
@@ -5093,14 +5068,14 @@
       ],
       "valid_source_records": 1,
       "invalid_source_records": 0,
-      "latest_verified_at": "2026-12-27T00:24:58.700Z",
+      "latest_verified_at": "2026-12-27T02:28:55.200Z",
       "evidence": [
         {
           "source": "ESPN",
           "provider": "espn.com",
           "source_url": "https://www.espn.com/basketball/scoreboard/_/league/mens-college-basketball",
           "external_id": "espn-basketball-401917959",
-          "verified_at": "2026-12-27T00:24:58.700Z"
+          "verified_at": "2026-12-27T02:28:55.200Z"
         }
       ],
       "invalid_records": []
@@ -5118,14 +5093,125 @@
       ],
       "valid_source_records": 1,
       "invalid_source_records": 0,
-      "latest_verified_at": "2026-12-27T00:24:58.700Z",
+      "latest_verified_at": "2026-12-27T02:28:55.200Z",
       "evidence": [
         {
           "source": "ESPN",
           "provider": "espn.com",
           "source_url": "https://www.espn.com/basketball/scoreboard/_/league/mens-college-basketball",
           "external_id": "espn-basketball-401906814",
-          "verified_at": "2026-12-27T00:24:58.700Z"
+          "verified_at": "2026-12-27T02:28:55.200Z"
+        }
+      ],
+      "invalid_records": []
+    },
+    {
+      "match_id": "balldontlie-nba-21718378",
+      "sport": "basketball",
+      "home": "Phoenix Suns",
+      "away": "Golden State Warriors",
+      "kickoff_utc": "2026-12-29T02:00:00.000Z",
+      "status": "insufficient_provenance",
+      "independent_source_count": 0,
+      "providers": [],
+      "valid_source_records": 0,
+      "invalid_source_records": 2,
+      "latest_verified_at": null,
+      "evidence": [],
+      "invalid_records": [
+        {
+          "source": "BALLDONTLIE",
+          "provider": "balldontlie.io",
+          "source_url": "https://api.balldontlie.io/v1/games",
+          "external_id": "21718378",
+          "verified_at": "2026-12-27T00:19:53.878Z",
+          "reasons": [
+            "upstream_independence_not_verified"
+          ]
+        },
+        {
+          "source": "Sporting Events",
+          "provider": "sporting-events.org",
+          "source_url": "https://sporting-events.org/data/nba/",
+          "external_id": "sporting-events:basketball:70:2026-12-29",
+          "verified_at": "2026-12-27T00:20:23.174Z",
+          "reasons": [
+            "upstream_independence_not_verified"
+          ]
+        }
+      ]
+    },
+    {
+      "match_id": "espn-basketball-401909749",
+      "sport": "basketball",
+      "home": "Arizona Wildcats",
+      "away": "Incarnate Word Cardinals",
+      "kickoff_utc": "2026-12-29T02:00:00.000Z",
+      "status": "single_source_review",
+      "independent_source_count": 1,
+      "providers": [
+        "espn.com"
+      ],
+      "valid_source_records": 1,
+      "invalid_source_records": 0,
+      "latest_verified_at": "2026-12-27T02:28:55.200Z",
+      "evidence": [
+        {
+          "source": "ESPN",
+          "provider": "espn.com",
+          "source_url": "https://www.espn.com/basketball/scoreboard/_/league/mens-college-basketball",
+          "external_id": "espn-basketball-401909749",
+          "verified_at": "2026-12-27T02:28:55.200Z"
+        }
+      ],
+      "invalid_records": []
+    },
+    {
+      "match_id": "espn-basketball-401922027",
+      "sport": "basketball",
+      "home": "Idaho State Bengals",
+      "away": "Northwest Indian RedHawks",
+      "kickoff_utc": "2026-12-29T02:00:00.000Z",
+      "status": "single_source_review",
+      "independent_source_count": 1,
+      "providers": [
+        "espn.com"
+      ],
+      "valid_source_records": 1,
+      "invalid_source_records": 0,
+      "latest_verified_at": "2026-12-27T02:28:55.200Z",
+      "evidence": [
+        {
+          "source": "ESPN",
+          "provider": "espn.com",
+          "source_url": "https://www.espn.com/basketball/scoreboard/_/league/mens-college-basketball",
+          "external_id": "espn-basketball-401922027",
+          "verified_at": "2026-12-27T02:28:55.200Z"
+        }
+      ],
+      "invalid_records": []
+    },
+    {
+      "match_id": "espn-basketball-401911530",
+      "sport": "basketball",
+      "home": "UC Davis Aggies",
+      "away": "Pacific Union Pioneers",
+      "kickoff_utc": "2026-12-29T02:00:00.000Z",
+      "status": "single_source_review",
+      "independent_source_count": 1,
+      "providers": [
+        "espn.com"
+      ],
+      "valid_source_records": 1,
+      "invalid_source_records": 0,
+      "latest_verified_at": "2026-12-27T02:28:55.201Z",
+      "evidence": [
+        {
+          "source": "ESPN",
+          "provider": "espn.com",
+          "source_url": "https://www.espn.com/basketball/scoreboard/_/league/mens-college-basketball",
+          "external_id": "espn-basketball-401911530",
+          "verified_at": "2026-12-27T02:28:55.201Z"
         }
       ],
       "invalid_records": []

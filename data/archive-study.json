@@ -1,17 +1,17 @@
 {
   "schema_version": 1,
   "agent_id": "archive-research-agent",
-  "generated_at": "2026-12-27T01:31:03.888Z",
+  "generated_at": "2026-12-27T02:31:06.516Z",
   "execution_mode": "deterministic_archive_coverage_and_prediction_audit_not_autonomous_llm",
   "archive_consistency": {
-    "index_generated_at": "2026-12-27T00:25:26.600Z",
-    "research_generated_at": "2026-12-27T01:31:02.239Z",
-    "total_in_index": 4454,
+    "index_generated_at": "2026-12-27T02:29:54.695Z",
+    "research_generated_at": "2026-12-27T02:31:04.724Z",
+    "total_in_index": 4456,
     "total_years": 3,
     "years": [
       {
         "year": 2026,
-        "count": 3372
+        "count": 3374
       },
       {
         "year": 2025,
@@ -24,11 +24,11 @@
     ]
   },
   "coverage": {
-    "records_read": 4454,
-    "explicitly_finished": 3661,
+    "records_read": 4456,
+    "explicitly_finished": 3664,
     "verified_finished": 3491,
     "confirmed_score_records": 3491,
-    "finished_without_confirmed_score": 170,
+    "finished_without_confirmed_score": 173,
     "teams_profiled": 458,
     "competitions_indexed": 44,
     "head_to_head_pairs": 2426,
@@ -36,12 +36,12 @@
     "sports": [
       {
         "sport": "basketball",
-        "archived_records": 10,
-        "explicitly_finished": 7,
+        "archived_records": 12,
+        "explicitly_finished": 10,
         "verified_finished": 0,
-        "rejected_unconfirmed": 3,
+        "rejected_unconfirmed": 2,
         "rejected_without_source": 0,
-        "rejected_without_score": 7,
+        "rejected_without_score": 10,
         "verified_coverage_percent": 0
       },
       {
@@ -67,7 +67,7 @@
     ]
   },
   "external_reference_catalogue": {
-    "generated_at": "2026-12-27T01:31:02.714Z",
+    "generated_at": "2026-12-27T02:31:05.293Z",
     "policy": "Références historiques externes séparées de l'archive canonique. Elles ne deviennent pas des résultats de club ni des scores finaux vérifiés sans contrôle d'identité, de date et de source.",
     "team_result_records": 24995,
     "verified_team_result_records": 24995,
@@ -172,7 +172,7 @@
         "url": "https://elocross.com/soccer/matches.csv",
         "license": "CC0-1.0",
         "scope": "national teams only",
-        "retrieved_at": "2026-12-27T01:31:02.714Z"
+        "retrieved_at": "2026-12-27T02:31:05.293Z"
       },
       "elocross-rugby": {
         "status": "collected",
@@ -188,7 +188,7 @@
         "url": "https://elocross.com/basketball/matches.csv",
         "license": "CC-BY-SA-4.0",
         "scope": "national teams only",
-        "retrieved_at": "2026-12-27T01:31:02.714Z"
+        "retrieved_at": "2026-12-27T02:31:05.293Z"
       },
       "elocross-volleyball": {
         "status": "collected",
@@ -256,7 +256,7 @@
     "accuracy_percent": null,
     "mean_brier_score_1x2": null,
     "mean_log_loss": null,
-    "last_reconciliation_at": "2026-12-27T00:26:49.340Z",
+    "last_reconciliation_at": "2026-12-27T01:31:10.596Z",
     "note": "Aucune prédiction réglée à ce cycle; aucune performance ne peut être revendiquée."
   },
   "findings": [

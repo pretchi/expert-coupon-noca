@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "audited_at": "2026-12-27T01:30:52.508Z",
+  "audited_at": "2026-12-27T02:30:52.585Z",
   "purpose": "One-sample internal validation only; no odds, no prediction inputs, no public publication.",
   "provider": "ESPN public event summary",
   "status": "sample_received_with_statistics",
@@ -8,14 +8,14 @@
   "sample": {
     "sport": "basketball",
     "slug": "mens-college-basketball",
-    "event_id": "401921877",
-    "match_id": "espn-basketball-401916312",
-    "upcoming_match": "Minnesota Golden Gophers - UTSA Roadrunners",
-    "historical_team": "Minnesota Golden Gophers",
-    "historical_opponent": "Michigan State Spartans",
+    "event_id": "401927358",
+    "match_id": "espn-basketball-401922525",
+    "upcoming_match": "Bradley Braves - Valparaiso Beacons",
+    "historical_team": "Bradley Braves",
+    "historical_opponent": "Loras Duhawks",
     "historical_competition": "NCAA Men's Basketball",
-    "historical_date": "2026-12-02T23:30:00.000Z",
-    "source_url": "https://site.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/summary?event=401921877"
+    "historical_date": "2026-12-02T01:00:00.000Z",
+    "source_url": "https://site.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/summary?event=401927358"
   },
   "available_team_statistics": [
     "assists",
@@ -72,7 +72,7 @@
   "notes": [],
   "player_group_shapes": [
     {
-      "team": "Minnesota Golden Gophers",
+      "team": "Loras Duhawks",
       "keys": [
         "displayOrder",
         "statistics",
@@ -90,13 +90,13 @@
             "names",
             "totals"
           ],
-          "athletes_count": 16,
+          "athletes_count": 23,
           "statistics_count": 0
         }
       ]
     },
     {
-      "team": "Michigan State Spartans",
+      "team": "Bradley Braves",
       "keys": [
         "displayOrder",
         "statistics",
@@ -124,7 +124,7 @@
   "leader_player_count": 6,
   "leader_group_shapes": [
     {
-      "team": "Michigan State Spartans",
+      "team": "Bradley Braves",
       "categories": [
         {
           "name": "Points",
@@ -141,7 +141,7 @@
       ]
     },
     {
-      "team": "Minnesota Golden Gophers",
+      "team": "Loras Duhawks",
       "categories": [
         {
           "name": "Points",
@@ -160,7 +160,6 @@
   ],
   "payload_sections": [
     "againstTheSpread",
-    "article",
     "boxscore",
     "broadcasts",
     "format",
