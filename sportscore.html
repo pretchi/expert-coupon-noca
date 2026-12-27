@@ -84,7 +84,7 @@ function predict(h,a){
  return{p:p.map(x=>x/t),over:over/t}
 }
 async function analyse(i,btn){
- const m=matches[i],out=btn.nextElementSibling;
+ const m=matches[i],out=btn.closest('.sportscore-match').querySelector('.analysis-output');
  if(Date.parse(m.time)<=Date.now()){out.textContent='Match déjà commencé.';return}
  btn.disabled=true;out.textContent='Vérification des résultats…';
  try{
