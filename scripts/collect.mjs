@@ -571,7 +571,7 @@ function canonicalTeam(name) {
      const ownScore = isHome ? match.home_score : match.away_score;
      const opponentScore = isHome ? match.away_score : match.home_score;
      const ownNumber = Number(ownScore), opponentNumber = Number(opponentScore);
-     const result = Number.isFinite(ownNumber) && Number.isFinite(opponentNumber) && String(ownScore).trim() !== "" && String(opponentScore).trim() !== ""
+     const result = ownScore !== null && ownScore !== undefined && opponentScore !== null && opponentScore !== undefined && Number.isFinite(ownNumber) && Number.isFinite(opponentNumber) && String(ownScore).trim() !== "" && String(opponentScore).trim() !== ""
        ? (ownNumber > opponentNumber ? "win" : ownNumber < opponentNumber ? "loss" : "draw") : "unknown";
      return {
        date: match.date, opponent, competition: match.competition,
