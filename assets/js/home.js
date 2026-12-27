@@ -158,7 +158,7 @@ function footballEvidenceMarkup(m){
  const verifiedTeam=(name,s)=>{
   const metrics=Object.entries(s?.metrics||{}).filter(([,v])=>v&&Number.isFinite(Number(v.average))&&Number(v.sample_size)>0).slice(0,15);
   if(!metrics.length)return '<div class="prediction-form-row"><strong>'+esc(name)+'</strong><small>Aucune statistique événementielle vérifiée disponible pour cette équipe.</small></div>';
-  const sourceNames=[...new Set(s.sources||[])].map(x=>x==='unknown'?'source non identifiée':x);
+  const sourceNames=[...new Set(s.sources||[])].map(x=>String(x).toLowerCase()==='unknown'?'non vérifié':x);
   const sourceUrls=[...new Set(metrics.flatMap(([,v])=>v.source_urls||[]))].slice(0,3);
   return '<div class="prediction-form-row"><strong>'+esc(name)+'</strong><small>Échantillon : '+esc(s.sample_size??0)+' matchs · Sources : '+esc(sourceNames.join(', ')||'non précisées')+'</small><div class="prediction-score-list">'+metrics.map(([key,v])=>'<span class="prediction-score-chip">'+esc(labels[key]||key)+' : <b>'+n(v.average)+'</b> · '+esc(v.sample_size)+' matchs</span>').join('')+'</div>'+(sourceUrls.length?'<small>Références : '+sourceUrls.map((url,i)=>'<a href="'+esc(url)+'" target="_blank" rel="noopener noreferrer">Source '+(i+1)+'</a>').join(' · ')+'</small>':'')+'</div>';
  };
