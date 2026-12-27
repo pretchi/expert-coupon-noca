@@ -1,5 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
 import { buildMatchStatistics } from "../scripts/build-match-statistics.mjs";
 
 test("aggregates only prior verified team events and preserves metric sample sizes",()=>{
@@ -139,7 +140,6 @@ test("resolves placeholder provenance from the verified provider URL for the thr
 });
 
 test("calendar verified_statistics mirrors the statistics fixture for the three audited matches",()=>{
- const {readFileSync}=await import("node:fs");
  const calendar=JSON.parse(readFileSync(new URL("../data/calendar.json",import.meta.url),"utf8"));
  const statistics=JSON.parse(readFileSync(new URL("../data/match-statistics.json",import.meta.url),"utf8"));
  const ids=["sportapi-football:19467744","sportapi-football:19467680","sportapi-football:19467679"];
