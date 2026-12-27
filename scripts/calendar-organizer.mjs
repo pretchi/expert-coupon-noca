@@ -203,11 +203,9 @@ const todayParts = parts(new Date(), { year: "numeric", month: "2-digit", day: "
 const currentLocalDateKey = `${todayParts.year}-${todayParts.month}-${todayParts.day}`;
 
 for (const match of matches) {
-  // À venir exige un statut futur et une preuve de source consultable.
+  // Keep valid upcoming fixtures even when their source URL is not attached yet.
+  // Missing provenance must be reported, not used to hide an otherwise valid match.
   if (String(match.status || "").toLowerCase() !== "upcoming") continue;
-  const hasSourceUrl = /^https?:\/\//i.test(match.source_url || "") ||
-    (Array.isArray(match.source_records) && match.source_records.some(item => /^https?:\/\//i.test(item?.source_url || item?.url || "")));
-  if (!hasSourceUrl) continue;
   const timestamp = Date.parse(match.date);
   if (!Number.isFinite(timestamp)) {
     unscheduled.push({
