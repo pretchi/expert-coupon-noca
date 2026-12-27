@@ -1,4 +1,5 @@
 import fs from "node:fs/promises";
+// Keep stale-fixture alerts aligned with the archive policy for each sport.
 import { isBeyondUpcomingGrace, staleUpcomingGraceHours } from "./match-time-policy.mjs";
 const now = new Date(), nowIso = now.toISOString();
 const matchesData = JSON.parse(await fs.readFile("data/matches.json","utf8"));
