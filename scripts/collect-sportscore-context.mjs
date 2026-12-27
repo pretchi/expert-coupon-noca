@@ -223,7 +223,7 @@ for (const match of [...matches, ...seedMatches]) {
 }
 for (const key of Object.keys(cache.team_schedules)) if (!teamSlugs.has(key)) delete cache.team_schedules[key];
 for (const key of Object.keys(cache.competitions)) if (!competitionSlugs.has(key)) delete cache.competitions[key];
-const activeH2H = new Set(matches.filter(row => row.status === "upcoming").map(row => {
+const activeH2H = new Set([...matches, ...seedMatches].filter(row => row.status === "upcoming").map(row => {
   const a = slug(row.sportscore_home_team_slug), b = slug(row.sportscore_away_team_slug);
   return a && b ? [a,b].sort().join("|") : null;
 }).filter(Boolean));
