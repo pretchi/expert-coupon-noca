@@ -41,7 +41,7 @@ for (const day of days) {
       missing++;
       continue;
     }
-    if (!["football", "basketball"].includes(String(detail.sport || "").toLowerCase())) {
+    if (!["football", "basketball", "tennis"].includes(String(detail.sport || "").toLowerCase())) {
       throw new Error("Out-of-scope sport in public detail shard: " + detail.sport);
     }
     const eventMarkets = matchStatistics.fixtures?.[String(detail.id)]?.event_prediction_markets;
