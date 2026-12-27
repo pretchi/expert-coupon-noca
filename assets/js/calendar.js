@@ -523,7 +523,7 @@ function renderEventStatistics(m){
    if(Array.isArray(root))continue;
    const detailed=read(root.detailed_match_statistics?.[side]?.averages,keys);
    if(detailed!==null)return detailed;
-   const sideKey=sides[side].slice(1).find(k=>root[k]&&typeof root[k]==='object');
+   const sideKey=[...sides[side].slice(1),side+'_stats',side+'_statistics'].find(k=>root[k]&&typeof root[k]==='object');
    if(sideKey){const v=read(root[sideKey],keys);if(v!==null)return v;}
    const v=read(root,keys.map(k=>k+'_'+side).concat(keys.map(k=>side+'_'+k)));
    if(v!==null)return v;
