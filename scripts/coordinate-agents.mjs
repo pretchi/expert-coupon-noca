@@ -1,8 +1,9 @@
 import fs from "node:fs/promises";
+import { readIndexedJson, readIndexedJsonIndex } from "./indexed-match-store.mjs";
 
 const input = JSON.parse(await fs.readFile("data/matches.json", "utf8"));
-let externalSports = { generated_at: null, team_results: [], cricket_match_summaries: [], nfl_reference: { status: "not_loaded" }, sources: {} };
-try { externalSports = JSON.parse(await fs.readFile("data/external-sports-knowledge.json", "utf8")); } catch {}
+let externalSports = { generated_at: null, team_results: [], cricket_match_summaries: [], nfl_player_stats: [], nfl_reference: { status: "not_loaded" }, sources: {} };
+try { externalSports = await readIndexedJsonIndex("data/external-sports-knowledge.json") || JSON.parse(await fs.readFile("data/external-sports-knowledge.json", "utf8")); } catch {}
 let prioritySourceVerification = { generated_at: null, matches: [] };
 try { prioritySourceVerification = JSON.parse(await fs.readFile("data/priority-source-verification.json", "utf8")); } catch {}
 const matches = Array.isArray(input.matches) ? input.matches : [];
@@ -26,8 +27,9 @@ const sourceVerificationByMatch = new Map((sourceVerificationFresh && Array.isAr
   ? prioritySourceVerification.matches : []).map(item => [String(item.match_id), item]));
 const sports = ["football", "basketball"];
 const promptCatalog = JSON.parse(await fs.readFile("config/agent-prompts.json", "utf8"));
+const simulationMatchIds = canonicalMatches.filter(match => Number.isFinite(Date.parse(match.date)) && Date.parse(match.date) > now.getTime() && Date.parse(match.date) <= now.getTime() + 48 * 60 * 60 * 1000).map(match => String(match.id));
 let simulationLab = { predictions: [], generated_at: null };
-try { simulationLab = JSON.parse(await fs.readFile("data/simulation-lab.json", "utf8")); } catch {}
+try { simulationLab = await readIndexedJson("data/simulation-lab.json", { idsByCollection: { predictions: simulationMatchIds } }); } catch {}
 const simulationFresh = Number.isFinite(Date.parse(simulationLab.generated_at || "")) &&
   now.getTime() - Date.parse(simulationLab.generated_at) <= 8 * 60 * 60 * 1000 &&
   now.getTime() >= Date.parse(simulationLab.generated_at) - 5 * 60 * 1000;
@@ -155,9 +157,9 @@ const addMessage = (from, to, type, matchId, content) => messages.push({
 // This is a data handoff, not a claim that an agent has independently analyzed it.
 const externalSummary = {
   generated_at: externalSports.generated_at || null,
-  national_team_results: (externalSports.team_results || []).length,
-  cricket_ball_by_ball_matches: (externalSports.cricket_match_summaries || []).length,
-  nfl_weekly_player_stat_rows: (externalSports.nfl_player_stats || []).length,
+  national_team_results: externalSports.indexed_storage?.collections?.team_results?.count ?? (externalSports.team_results || []).length,
+  cricket_ball_by_ball_matches: externalSports.indexed_storage?.collections?.cricket_match_summaries?.count ?? (externalSports.cricket_match_summaries || []).length,
+  nfl_weekly_player_stat_rows: externalSports.indexed_storage?.collections?.nfl_player_stats?.count ?? (externalSports.nfl_player_stats || []).length,
   nflverse_status: externalSports.nfl_reference?.status || "not_loaded",
   sources: externalSports.sources || {}
 };
