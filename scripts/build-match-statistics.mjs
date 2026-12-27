@@ -122,7 +122,7 @@ export function buildMatchStatistics(matchesData, cache, now = Date.now(), addit
         rows.push({event, team});
       }
       rows.sort((a,b) => Date.parse(b.event.date)-Date.parse(a.event.date));
-      const selected = rows.slice(0,5);
+      const selected = rows; // Use every verified prior event; no artificial sample-size cap.
       const averages = {};
       for (const key of metricNames) {
         const values = selected.flatMap(row => (row.team.statistics || [])
@@ -153,7 +153,7 @@ export function buildMatchStatistics(matchesData, cache, now = Date.now(), addit
       event_prediction_markets: buildEventPredictionMarkets(home, away),
       generated_at: new Date(now).toISOString(),
       sources_used: [...new Set([...home.sources, ...away.sources, ...(fixtureDetail ? ["SportScore"] : [])])],
-      policy: "Moyennes descriptives des cinq derniers événements vérifiés disponibles avant le coup d'envoi; ESPN, SportAPI.ai et les box scores SportScore sont combinés lorsqu'ils fournissent des statistiques réelles. Les pourcentages de tir sont calculés uniquement à partir des réussites et tentatives publiées par la source. Aucune valeur n'est extrapolée."
+      policy: "Moyennes descriptives de tous les événements vérifiés disponibles avant le coup d'envoi, sans plafond artificiel de matchs ni seuil minimum de statistiques; ESPN, SportAPI.ai et les box scores SportScore sont combinés lorsqu'ils fournissent des statistiques réelles. Les échantillons restent indiqués. Les pourcentages sont calculés uniquement à partir des valeurs publiées par la source. Aucune valeur n'est inventée."
     };
   }
   return {schema_version:1,generated_at:new Date(now).toISOString(),provider:"ESPN + SportAPI.ai + SportScore when verified data exists",fixtures:output};
