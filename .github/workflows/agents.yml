@@ -163,6 +163,8 @@ jobs:
         run: node scripts/run-agent-step.mjs "espn-event-statistics-final" "Collect verified event and player statistics using the newly refreshed team histories" "scripts/collect-espn-event-statistics.mjs"
       - name: Rebuild detailed statistics for every upcoming match in the 14-day window
         run: node scripts/run-agent-step.mjs "match-statistics-final" "Aggregate verified event statistics for all upcoming fixtures in the 14-day window" "scripts/build-match-statistics.mjs"
+      - name: Remove ESPN statistics no longer referenced by upcoming matches
+        run: node scripts/prune-espn-event-statistics.mjs
       - name: Validate internal archive memory and simulator retrieval data
         run: node scripts/run-agent-step.mjs "archive-memory-validation" "Validate internal archive memory and simulator retrieval data" "scripts/validate-archive-memory.mjs"
       - name: Run independent sports-only match simulations using refreshed archive memory
