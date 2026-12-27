@@ -9,6 +9,17 @@ const read = async (path, fallback) => {
 const normalize = value => String(value || "").normalize("NFKD").toLowerCase()
   .replace(/\p{M}/gu, "").replace(/[^a-z0-9]+/g, "");
 const validUrl = value => { try { return ["http:", "https:"].includes(new URL(String(value)).protocol); } catch { return false; } };
+const eventSource = event => {
+  const explicit = String(event?.source || "").trim();
+  if (explicit && !/^(unknown|n\/a|none)$/i.test(explicit)) return explicit;
+  try {
+    const host = new URL(String(event?.source_url || "")).hostname.toLowerCase();
+    if (host === "site.api.espn.com" || host.endsWith(".espn.com")) return "ESPN";
+    if (host === "sportapi.ai" || host.endsWith(".sportapi.ai")) return "SportAPI.ai";
+    if (host === "sportscore.com" || host.endsWith(".sportscore.com")) return "SportScore";
+  } catch {}
+  return "non vérifié";
+};
 const METRICS = {
   football: ["totalShots","shotsOnTarget","shotPct","crossPct","tacklePct","effectiveClearance","wonCorners","foulsCommitted","yellowCards","redCards","offsides","saves","possessionPct","totalTackles","interceptions","blockedShots","totalPasses","accuratePasses","passPct","totalCrosses","accurateCrosses","totalClearance","effectiveTackles","totalLongBalls","accurateLongBalls","longballPct","penaltyKickShots","penaltyKickGoals","firstHalfGoals","secondHalfGoals"],
   basketball: ["fieldGoalPct","threePointFieldGoalPct","freeThrowPct","totalRebounds","offensiveRebounds","defensiveRebounds","assists","steals","blocks","turnovers","pointsInPaint","fastBreakPoints","fouls"]
@@ -227,7 +238,7 @@ export function buildMatchStatistics(matchesData, cache, now = Date.now(), addit
           averages[key] = {
             average: Number((values.reduce((a,b)=>a+b,0)/values.length).toFixed(2)),
             sample_size: values.length,
-            sources: [...new Set(contributing.map(row => row.event.source || "unknown"))],
+            sources: [...new Set(contributing.map(row => eventSource(row.event)))],
             source_urls: [...new Set(contributing.map(row => row.event.source_url).filter(validUrl))].slice(0,10)
           };
         }
@@ -236,7 +247,7 @@ export function buildMatchStatistics(matchesData, cache, now = Date.now(), addit
         sample_size: selected.length,
         metrics: averages,
         latest_event: selected[0]?.event.date || null,
-        sources: [...new Set(selected.map(row => row.event.source || "unknown"))],
+        sources: [...new Set(selected.map(row => eventSource(row.event)))],
         source_count: new Set(selected.map(row=>row.event.source_url)).size,
         source_urls: [...new Set(selected.map(row=>row.event.source_url))].slice(0,5)
       };
