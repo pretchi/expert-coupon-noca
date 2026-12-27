@@ -35,10 +35,10 @@ const ALIASES = new Map(Object.entries({
   effectiveTackles:["effectivetackles","tackles_won"],
   totalLongBalls:["totallongballs","longballs"],
   accurateLongBalls:["accuratelongballs","longballsaccurate"],
-  fieldGoalPct:["fieldgoalpct","fg_pct","field_goal_pct"],
-  threePointFieldGoalPct:["threepointfieldgoalpct","tp_pct","three_point_field_goal_pct"],
-  freeThrowPct:["freethrowpct","ft_pct","free_throw_pct"],
-  totalRebounds:["totalrebounds","reb","rebounds"],
+  fieldGoalPct:["fieldgoalpct","fg_pct","field_goal_pct","field goals","fieldgoal","field_goal"],
+  threePointFieldGoalPct:["threepointfieldgoalpct","tp_pct","three_point_field_goal_pct","3-pointers","three pointers","3pt"],
+  freeThrowPct:["freethrowpct","ft_pct","free_throw_pct","free throws","free throw"],
+  totalRebounds:["totalrebounds","reb","rebounds","total rebounds"],
   offensiveRebounds:["offensiverebounds","oreb"],
   defensiveRebounds:["defensiverebounds","dreb"],
   assists:["assists","ast"],
@@ -58,9 +58,49 @@ function allEvents(caches) {
   }
   return events;
 }
-export function buildMatchStatistics(matchesData, cache, now = Date.now(), additionalCaches = []) {
+const statNumber = (raw, metric) => {
+  if (raw === null || raw === undefined || raw === "") return null;
+  if (typeof raw === "number") return Number.isFinite(raw) ? raw : null;
+  const text = String(raw).trim().replace(/,/g, "");
+  const ratio = text.match(/^(\\d+(?:\\.\\d+)?)\\s*\\/\\s*(\\d+(?:\\.\\d+)?)$/);
+  if (ratio && ["fieldGoalPct","threePointFieldGoalPct","freeThrowPct"].includes(metric)) {
+    const made = Number(ratio[1]), attempted = Number(ratio[2]);
+    return attempted > 0 ? Number((made / attempted * 100).toFixed(2)) : null;
+  }
+  const value = Number(text.replace("%",""));
+  return Number.isFinite(value) ? value : null;
+};
+export function sportScoreBasketballEvents(matches = []) {
+  const output = [];
+  for (const match of matches) {
+    if (match?.sport !== "basketball" || match.status !== "finished" || !Number.isFinite(Date.parse(match.date || ""))) continue;
+    const detail = match.sportscore_match_data || {};
+    const stats = Array.isArray(detail.stats) ? detail.stats : Array.isArray(detail.statistics) ? detail.statistics : [];
+    const retrievedAt = match.sportscore_detail_fetched_at || detail._expert_coupon_retrieved_at;
+    if (!stats.length || !Number.isFinite(Date.parse(retrievedAt || ""))) continue;
+    const teams = ["home","away"].map(side => ({
+      name: match[side],
+      statistics: stats.map(row => {
+        const name = row.label || row.name || row.type || "";
+        const metric = canonicalMetric(name, "basketball");
+        const value = statNumber(row[side] ?? row[side + "_value"] ?? row.value, metric);
+        return { name, value };
+      }).filter(row => row.name && row.value !== null)
+    })).filter(team => team.name);
+    if (!teams.length) continue;
+    output.push({
+      id: "sportscore-basketball:" + String(match.sportscore_match_id || match.id),
+      sport: "basketball", date: match.date, retrieved_at: retrievedAt,
+      status: "available", source: "SportScore",
+      source_url: match.source_url || "https://sportscore.com/",
+      teams
+    });
+  }
+  return output;
+}
+export function buildMatchStatistics(matchesData, cache, now = Date.now(), additionalCaches = [], sportScoreMatches = []) {
   const caches = [cache, ...additionalCaches];
-  const events = allEvents(caches).filter(e => e?.status === "available" &&
+  const events = [...allEvents(caches), ...sportScoreBasketballEvents(sportScoreMatches)].filter(e => e?.status === "available" &&
     METRICS[e.sport] && Number.isFinite(Date.parse(e.date)) &&
     Number.isFinite(Date.parse(e.retrieved_at)) && Date.parse(e.retrieved_at) <= now &&
     validUrl(e.source_url) && Array.isArray(e.teams));
@@ -118,12 +158,13 @@ export function buildMatchStatistics(matchesData, cache, now = Date.now(), addit
   return {schema_version:1,generated_at:new Date(now).toISOString(),provider:"ESPN + SportAPI.ai + SportScore when verified data exists",fixtures:output};
 }
 if (process.argv[1] && import.meta.url === pathToFileURL(resolve(process.argv[1])).href) {
-  const [matches,espnCache,sportApiCache] = await Promise.all([
+  const [matches,espnCache,sportApiCache,sportScoreCache] = await Promise.all([
     read("data/matches.json",{matches:[]}),
     read("data/espn-event-statistics.json",{events:{}}),
-    read("data/sportapi-team-statistics.json",{events:{}})
+    read("data/sportapi-team-statistics.json",{events:{}}),
+    read("data/sportscore-basketball-cache.json",{matches:[]})
   ]);
-  const result=buildMatchStatistics(matches,espnCache,Date.now(),[sportApiCache]);
+  const result=buildMatchStatistics(matches,espnCache,Date.now(),[sportApiCache],sportScoreCache.matches||[]);
   await fs.writeFile("data/match-statistics.json",JSON.stringify(result)+"\n");
   console.log("Multi-source match statistics:",Object.keys(result.fixtures).length,"fixtures.");
 }
