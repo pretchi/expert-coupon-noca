@@ -51,7 +51,10 @@ new vm.Script(marketplaceScript, { filename: "assets/ec-marketplace.js" });
 if (!home.includes('assets/ec-marketplace.css') || !home.includes('assets/ec-marketplace.js') ||
     !marketplaceCss.includes('.ec-marketplace{') ||
     !marketplaceScript.includes("data/calendar.json") ||
-    !marketplaceScript.includes("ec-market-competition")) {
+    !marketplaceScript.includes("ec-market-competition") ||
+    !marketplaceScript.includes("ec-favorite-teams") ||
+    !marketplaceScript.includes("data-team-favorite") ||
+    !marketplaceCss.includes(".ec-market-team-list")) {
   throw new Error("The sports marketplace layout is not fully connected.");
 }
 console.log("Validated sports marketplace layout and competition navigation.");
