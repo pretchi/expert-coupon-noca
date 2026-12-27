@@ -1,5 +1,6 @@
 import fs from "node:fs/promises";
 import { readKnowledgeDatabase, writeKnowledgeDatabase } from "./knowledge-store.mjs";
+import { readIndexedJson } from "./indexed-match-store.mjs";
 
 const matchesPath = "data/matches.json";
 const databasePath = "data/match-knowledge.json";
@@ -9,7 +10,7 @@ const matches = Array.isArray(input.matches) ? input.matches : [];
 let sourceRegistry = { discovered_sources: [] };
 try { sourceRegistry = JSON.parse(await fs.readFile(registryPath, "utf8")); } catch {}
 let externalSports = { team_results: [], cricket_match_summaries: [], nfl_reference: { status: 'not_loaded' }, sources: {} };
-try { externalSports = JSON.parse(await fs.readFile('data/external-sports-knowledge.json', 'utf8')); } catch {}
+try { externalSports = await readIndexedJson("data/external-sports-knowledge.json"); } catch {}
 let archiveResearch = { generated_at: null, coverage: {}, teams: {} };
 try { archiveResearch = JSON.parse(await fs.readFile("data/archive-research.json", "utf8")); } catch {}
 let archiveIntelligence = { external_team_profiles: {}, external_cricket_matches: [], external_player_statistics: {}, external_reference_catalogue: {} };
