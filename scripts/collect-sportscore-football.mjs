@@ -40,7 +40,8 @@ const teamName = (m,side) => {
 const compact = (raw) => {
   const m=raw?.match||raw?.fixture||raw?.event||raw;
   const home=teamName(m,"home"), away=teamName(m,"away");
-  const id=first(m.id,m.match_id,m.fixture_id,m.event_id,m.slug,raw?.id,raw?.match_id,raw?.fixture_id); 
+  const rawId=first(m.id,m.match_id,m.fixture_id,m.event_id,m.slug,m.url,raw?.id,raw?.match_id,raw?.fixture_id,raw?.url);
+  const id=rawId?String(rawId).split("?")[0].replace(/\\/+$/,"").split("/").pop():null; 
   const date=dateOf(m)||dateOf(raw);
   if(!home||!away||home===away||!id||!date) return null;
   const teams=m.teams||m.participants||m.competitors||{};
@@ -70,8 +71,10 @@ const compact = (raw) => {
     ...(awaySlug?{sportscore_away_team_slug:String(awaySlug)}:{}),
     ...(competitionSlug?{sportscore_competition_slug:String(competitionSlug)}:{}),
     source:"SportScore",sources:["SportScore"],
-    source_url:"https://sportscore.com/",source_urls:["https://sportscore.com/"],
-    source_records:[{source:"SportScore",source_url:"https://sportscore.com/",external_id:String(id),verified_at:now.toISOString(),role:"free_public_football_fixture_source",attribution:"Powered by SportScore"}],
+    sportscore_match_url:m.url?(String(m.url).startsWith("http")?String(m.url):"https://sportscore.com"+(String(m.url).startsWith("/")?"":"/")+String(m.url)):"https://sportscore.com/",
+    source_url:m.url?(String(m.url).startsWith("http")?String(m.url):"https://sportscore.com"+(String(m.url).startsWith("/")?"":"/")+String(m.url)):"https://sportscore.com/",
+    source_urls:[m.url?(String(m.url).startsWith("http")?String(m.url):"https://sportscore.com"+(String(m.url).startsWith("/")?"":"/")+String(m.url)):"https://sportscore.com/"],
+    source_records:[{source:"SportScore",source_url:m.url?(String(m.url).startsWith("http")?String(m.url):"https://sportscore.com"+(String(m.url).startsWith("/")?"":"/")+String(m.url)):"https://sportscore.com/",external_id:String(id),verified_at:now.toISOString(),role:"free_public_football_fixture_source",attribution:"Powered by SportScore"}],
     verified_at:now.toISOString()
   };
 };
