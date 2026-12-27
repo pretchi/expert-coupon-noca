@@ -494,29 +494,19 @@
       "url": "https://sportscore.com/developers/",
       "documentation": "https://sportscore.com/developers/terms/",
       "api": "https://sportscore.com/api/widget/",
-      "role": [
-        "live_scores",
-        "german_football_recent_matches",
-        "match_details"
-      ],
-      "sports": [
-        "football"
-      ],
+      "role": ["live_scores", "german_football_fixtures", "fixtures_by_team", "standings", "match_details"],
+      "sports": ["football"],
       "status": "active_limited_widget_feed",
       "mode": "public_api_no_key",
       "api_key_required": false,
-      "free_tier": {
-        "price": 0,
-        "requests_per_24h_per_ip": 10000,
-        "cache_seconds": 60
-      },
+      "free_tier": {"price": 0, "requests_per_24h_per_ip": 10000, "cache_seconds": 60},
       "attribution": "A visible clickable SportScore link is required on every page/surface rendering its data.",
-      "condition": "Use only documented free /api/widget/ football endpoints. Poll the matches widget at a conservative five-minute interval, normalize only required match fields, retain a compact cache, and never scrape pages, call /api/v1/, collect odds, or mirror bulk historical datasets. Stop automatic requests after HTTP 403 or 429 pending manual review.",
-      "admission": "Approved for limited football live-score and Germany-filtered recent-match testing using /api/widget/matches/?sport=football&limit=50, with visible SportScore attribution.",
+      "condition": "Use only documented free /api/widget/ football endpoints. Poll global live/recent matches every five minutes; query German competition standings and rotate a bounded set of German team fixtures once per four-hour cycle. Normalize only required match fields, retain a compact cache, never scrape pages, call /api/v1/, collect odds, or mirror bulk historical datasets. Stop automatic requests after HTTP 403 or 429 pending manual review.",
+      "admission": "Approved for limited football live-score and Germany competition testing using the documented matches, standings and team widgets, with visible SportScore attribution.",
       "priority_order": 8,
       "integration_order": 8,
       "integration_decision": "active_limited_test",
-      "integration_reason": "Limited widget feed tested as a bounded experiment; coverage depends on the provider's returned 50-match feed and is not a complete German fixture archive."
+      "integration_reason": "Bounded widget-feed experiment; German coverage depends on team slugs and fixtures exposed by the free endpoints, not a complete historical archive."
     },
     {
       "id": "forecast-zone-season-priors",
