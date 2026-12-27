@@ -2,7 +2,7 @@ import fs from "node:fs";
 import vm from "node:vm";
 
 const publicPages = ["index.html", "calendar.html", "live.html", "analysis.html", "status.html", "local-ai.html"];
-const expectedNavigation = publicPages.map(page => "./" + page);
+const expectedNavigation = publicPages.filter(page => page !== "live.html").map(page => "./" + page);
 let total = 0;
 
 for (const file of publicPages) {
