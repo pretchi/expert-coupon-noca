@@ -80,10 +80,10 @@ if (status.schema_version !== 1 || !Array.isArray(status.agents) || !Array.isArr
 }
 console.log("Validated general system status:", status.overall_status, "-", status.agents.length, "agents.");
 const home = fs.readFileSync("index.html", "utf8");
-const marketplaceCss = fs.readFileSync("assets/ec-marketplace.css", "utf8");
+const marketplaceCss = fs.readFileSync("assets/css/site.css", "utf8");
 const marketplaceScript = fs.readFileSync("assets/ec-marketplace.js", "utf8");
 new vm.Script(marketplaceScript, { filename: "assets/ec-marketplace.js" });
-if (!home.includes('assets/ec-marketplace.css') || !home.includes('assets/ec-marketplace.js') ||
+if (!home.includes('assets/css/site.css') || !home.includes('assets/ec-marketplace.js') ||
     !marketplaceCss.includes('.ec-marketplace{') ||
     !marketplaceScript.includes("data/calendar.json") ||
     !marketplaceScript.includes("ec-market-competition") ||
