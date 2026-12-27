@@ -559,12 +559,7 @@ const basketballLeagueSlugs = new Map([
 ]);
 const basketballWindowStart = Date.parse(retrievedAt);
 const basketballWindowEnd = basketballWindowStart + 336 * 60 * 60 * 1000;
-const basketballSelected = matches.filter(match =>
-  match.sport === "basketball" &&
-  Number.isFinite(Date.parse(match.date)) &&
-  Date.parse(match.date) >= basketballWindowStart &&
-  Date.parse(match.date) <= basketballWindowEnd
-).sort((a, b) => Date.parse(a.date) - Date.parse(b.date));
+const basketballSelected = []; // Basketball analysis disabled: Expert Coupon is football-only.
 const basketballTeams = new Map();
 for (const match of basketballSelected) {
   const slug = basketballLeagueSlugs.get(match.competition);
