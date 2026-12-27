@@ -1663,7 +1663,7 @@ async function requestLocalAi(match){
  const controller=new AbortController();
  const timeout=setTimeout(()=>controller.abort(),60000);
  try{
-  const response=await fetch((()=>{try{return(localStorage.getItem('ec_local_relay_url')||'http://127.0.0.1:5000').replace(/\\/$/,'')}catch{return'http://127.0.0.1:5000'}})()+'/analyze',{
+  const response=await fetch((()=>{try{const u=localStorage.getItem('ec_local_relay_url')||'http://127.0.0.1:5000';return u.endsWith('/')?u.slice(0,-1):u}catch{return'http://127.0.0.1:5000'}})()+'/analyze',{
    method:'POST',headers:{'Content-Type':'application/json'},
    signal:controller.signal,body:JSON.stringify({match:prompt,mode:'interpret'})
   });
