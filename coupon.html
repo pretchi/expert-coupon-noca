@@ -43,6 +43,9 @@ button:disabled{opacity:.45;cursor:not-allowed}
 .note{font-size:11px;color:var(--muted);line-height:1.6}
 .edit-choice{display:grid;gap:5px;margin:10px 0;color:var(--muted);font-size:11px;font-weight:700}.edit-choice select{width:100%;min-width:0;border:1px solid #315579;border-radius:9px;background:#091a2d;color:var(--text);padding:9px;font-size:12px}.selection-actions button:disabled{opacity:.45}.controls button:disabled{opacity:.45}
 
+.coupon-match[data-card-match]{cursor:pointer;transition:border-color .18s ease,transform .18s ease,box-shadow .18s ease}
+.coupon-match[data-card-match]:hover,.coupon-match[data-card-match]:focus-visible{border-color:#e6c477;box-shadow:0 0 0 1px #e6c47755,0 12px 28px #0008;outline:none}
+.coupon-match .team-crest{pointer-events:none}
 .warning{color:var(--amber)}
 footer{padding:12px 2px;color:var(--muted);font-size:10px}
 @media(max-width:520px){main{padding:10px 9px 32px}.stats{gap:6px}.stat{padding:8px}.stat b{font-size:17px}.match,.selection{padding:10px}}
