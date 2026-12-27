@@ -956,7 +956,7 @@ dialog#modal .dossier-foot{
 </section>
 <nav class="workspace-nav" aria-label="Accès rapide au travail"><a href="./analysis.html"><b>01</b><span>Analyses vérifiées</span></a><a href="./calendar.html"><b>02</b><span>Toutes les rencontres à venir</span></a><a href="./status.html"><b>05</b><span>Pilotage du système</span></a></nav>
 <div class="workspace-kicker">01 · CHOISIR LE SPORT</div>
-<nav class="toolbar" id="sports" aria-label="Choisir une discipline"><button class="tab active" data-sport="all">🌐 Tous les sports</button><button class="tab" data-sport="football">⚽ Football</button><button class="tab" data-sport="basketball">🏀 Basketball</button><button class="tab" data-sport="tennis">🎾 Tennis</button><button class="tab" data-sport="cricket">🏏 Cricket</button></nav>
+<nav class="toolbar" id="sports" aria-label="Choisir une discipline"><button class="tab active" data-sport="all" aria-label="Filtrer tous les sports">🌐 Tous les sports</button><button class="tab" data-sport="football" aria-label="Filtrer le football">⚽ Football</button><button class="tab" data-sport="basketball" aria-label="Filtrer le basketball">🏀 Basketball</button><button class="tab" data-sport="tennis" aria-label="Filtrer le tennis">🎾 Tennis</button><button class="tab" data-sport="cricket" aria-label="Filtrer le cricket">🏏 Cricket</button></nav>
 <section class="match-search" id="matchSearch" aria-label="Recherche de rencontres">
 <div class="workspace-kicker">02 · RECHERCHER UN MATCH</div>
 <label for="matchSearchInput">Chercher par équipe, compétition, pays, sport ou date</label>
@@ -1064,7 +1064,7 @@ function competitionInfo(m){
  const found=rules.find(([re])=>re.test(c));
  return found?{country:found[1],flag:found[2]}:{country:'',flag:''};
 }
-function teamCrestMarkup(url,name){try{const parsed=new URL(String(url||''));const host=parsed.hostname.toLowerCase();const trusted=host==='espncdn.com'||host.endsWith('.espncdn.com')||host==='thesportsdb.com'||host.endsWith('.thesportsdb.com')||host==='pretchi.github.io'||host.endsWith('.github.io')||host==='sportapi.ai'||host.endsWith('.sportapi.ai');if(parsed.protocol!=='https:'||!trusted)return '';return '<img class="team-crest" src="'+esc(parsed.href)+'" alt="" aria-label="Blason '+esc(name)+'" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.remove()">';}catch{return '';}}
+function teamCrestMarkup(url,name){try{const parsed=new URL(String(url||''));const host=parsed.hostname.toLowerCase();const trusted=host==='espncdn.com'||host.endsWith('.espncdn.com')||host==='thesportsdb.com'||host.endsWith('.thesportsdb.com')||host==='pretchi.github.io'||host.endsWith('.github.io')||host==='sportapi.ai'||host.endsWith('.sportapi.ai');if(parsed.protocol!=='https:'||!trusted)return '';return '<img class="team-crest" src="'+esc(parsed.href)+'" alt="Blason '+esc(name)+'" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.remove()">';}catch{return '';}}
 function teamMarkup(name,country,flag,align,logo){const crest=teamCrestMarkup(logo,name);const symbol=flag?'<span class="flag" role="img" aria-label="'+esc(country||'Pays non confirmé')+'" title="'+esc(country||'Pays non confirmé')+'">'+esc(flag)+'</span>':'<span class="flag flag-missing" aria-hidden="true">🌐</span>';return '<div class="team '+align+'"><span class="teamhead">'+(crest||symbol)+'<span class="teamname">'+esc(name)+'</span></span>'+(country?'<small class="teamcountry">'+esc(country)+'</small>':'<small class="teamcountry">Pays à confirmer</small>')+'</div>';}
 function competitionMarkup(m){
  const info=competitionInfo(m);
@@ -1156,7 +1156,7 @@ function matchCard(m,i){
   const fallback='<span class="home-team-fallback" title="'+esc(country||'Pays non confirmé')+'">'+esc(flag||'🌐')+'</span>';
   const value=String(url||'');
   if(!/^https:\/\/pretchi\.github\.io\/expert-coupon-noca\/data\/team-logos\/[a-z0-9._-]+\.(?:png|svg|webp)$/i.test(value))return fallback;
-  return '<img class="team-crest home-verified-crest" src="'+esc(value)+'" alt="'+esc(flag||'🌐')+'" aria-label="Logo '+esc(name)+'" loading="eager" decoding="async">';
+  return '<img class="team-crest home-verified-crest" src="'+esc(value)+'" alt="Logo '+esc(name)+'" loading="eager" decoding="async">';
  };
  const homeLogo=crest(m.home_badge_url||m.home_logo||m.home_sportapi_logo,m.home,m.home_flag,m.home_country);
  const awayLogo=crest(m.away_badge_url||m.away_logo||m.away_sportapi_logo,m.away,m.away_flag,m.away_country);
