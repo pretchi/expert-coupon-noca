@@ -1,11 +1,12 @@
 import fs from "node:fs/promises";
+import { readIndexedJson } from "./indexed-match-store.mjs";
 
 const source = JSON.parse(await fs.readFile("data/matches.json", "utf8"));
+const rawMatches = Array.isArray(source.matches) ? source.matches : [];
 let matchStatistics = { fixtures: {} };
-try { matchStatistics = JSON.parse(await fs.readFile("data/match-statistics.json", "utf8")); } catch {}
+try { matchStatistics = await readIndexedJson("data/match-statistics.json", { idsByCollection: { fixtures: rawMatches.map(match => String(match.id)) } }); } catch {}
 const promptCatalog = JSON.parse(await fs.readFile("config/agent-prompts.json", "utf8"));
 const calendarAgent = promptCatalog.agents.find(agent => agent.id === "calendar-organizer");
-const rawMatches = Array.isArray(source.matches) ? source.matches : [];
 const timeZone = "Africa/Algiers";
 const generatedAt = new Date().toISOString();
 const dayMap = new Map();
