@@ -18,6 +18,7 @@ const write = async (path, value) => {
   await fs.writeFile(path, JSON.stringify(value) + "\n");
 };
 const first = (...values) => values.find(value => value !== undefined && value !== null && value !== "");
+const label = value => typeof value === "string" || typeof value === "number" ? String(value).trim() : String(first(value?.name,value?.display_name,value?.title,value?.team_name,"")).trim();
 const slug = value => /^[a-z0-9][a-z0-9-]{1,90}$/i.test(String(value || "")) ? String(value) : null;
 const fresh = row => Number.isFinite(Date.parse(row?.retrieved_at || "")) &&
   now.getTime() - Date.parse(row.retrieved_at) < TTL_MS;
@@ -114,8 +115,8 @@ const scheduleRows = payload => {
 };
 const scheduleFixture = row => {
   const match = row?.match || row?.fixture || row?.event || row;
-  const home = first(match.home,match.home_name,match.home_team?.name,match.home_team_name);
-  const away = first(match.away,match.away_name,match.away_team?.name,match.away_team_name);
+  const home = label(first(match.home,match.home_name,match.home_team?.name,match.home_team_name));
+  const away = label(first(match.away,match.away_name,match.away_team?.name,match.away_team_name));
   const time = first(match.time,match.start_time,match.kickoff,match.datetime,match.date_time,match.date);
   const date = time ? new Date(time) : null;
   const rawId = first(match.id,match.match_id,match.fixture_id,match.slug,match.url);
@@ -126,7 +127,7 @@ const scheduleFixture = row => {
   const pageUrl = match.url ? (String(match.url).startsWith("http") ? String(match.url) : API + (String(match.url).startsWith("/") ? "" : "/") + String(match.url)) : API + "/";
   return {
     id:"sportscore-football:"+id,sport:"football",home:String(home),away:String(away),date:date.toISOString(),
-    competition:String(first(match.competition?.name,match.competition,match.league?.name,match.league,"Football")),
+    competition:label(first(match.competition?.name,match.competition,match.league?.name,match.league))||"Football",
     status:"upcoming",sportscore_match_id:id,sportscore_match_url:pageUrl,
     sportscore_home_team_slug:first(match.home_slug,match.home_team?.slug)||null,
     sportscore_away_team_slug:first(match.away_slug,match.away_team?.slug)||null,
