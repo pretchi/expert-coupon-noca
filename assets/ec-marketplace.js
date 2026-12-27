@@ -19,7 +19,7 @@ const init=()=>{
  const links=document.createElement('div');links.className='ec-side-links';links.innerHTML='<a href="./calendar.html">▦ Calendrier complet</a><a href="./live.html">● Rencontres en direct</a><a href="./analysis.html">▥ Analyses disponibles</a>';
  const main=document.createElement('div');main.className='ec-market-main';
  sports.parentElement.insertBefore(shell,sports);shell.append(sidebar,main);sidebar.append(sports,compTitle,compList,compFavTitle,compFavList,teamTitle,teamFavList,addTeamTitle,teamSearch,teamList,links);
- [search,filters,dashboard,stats,bank,heading,days,matchesHeading,matches].forEach(el=>{if(el)main.appendChild(el)});
+ [search,filters,dashboard,stats,heading,days,matchesHeading,matches,bank].forEach(el=>{if(el)main.appendChild(el)});
  const title=document.createElement('div');title.className='ec-market-side-sub';title.textContent='Espace des rencontres';main.insertBefore(title,search);
  const input=document.getElementById('matchSearchInput');
  const esc=v=>String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
