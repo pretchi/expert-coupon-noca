@@ -546,6 +546,28 @@ if (SPORTAPI_ONLY) console.log("Secondary fixture-provider requests disabled; Sp
 all.push(...diversifiedFixtures);
 all.push(...sportScoreTennisResults);
 
+// SportScore football cache: Germany-filtered recent matches are merged into
+// the central calendar; live scores remain on the dedicated live page.
+let sportScoreGermanMatches = [];
+try {
+  const sportScoreCache = JSON.parse(await fs.readFile("data/sportscore-football-cache.json", "utf8"));
+  sportScoreGermanMatches = Array.isArray(sportScoreCache.german_matches) ? sportScoreCache.german_matches : [];
+} catch {}
+all.push(...sportScoreGermanMatches.map(match => ({
+  ...match,
+  sources: ["SportScore"],
+  source_records: [{
+    source: "SportScore",
+    source_url: "https://sportscore.com/",
+    external_id: String(match.sportscore_match_id || match.id || ""),
+    verified_at: match.verified_at || new Date().toISOString(),
+    role: "german_football_recent_matches",
+    attribution: "Powered by SportScore"
+  }]
+})));
+console.log("SportScore German football cache merged:", sportScoreGermanMatches.length);
+
+
 // Conservative aliases for known source naming differences. Avoid broad
 // suffix stripping that could accidentally merge distinct clubs.
 const teamAliases = new Map([
