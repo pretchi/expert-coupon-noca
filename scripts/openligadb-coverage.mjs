@@ -9,13 +9,14 @@ const normalizeCompetition = value => String(value || "")
 
 export function assessOpenLigaCompetitionCoverage(matches = [], catalogue = [], now = Date.now()) {
   const horizon = now + 30 * 86400000;
+  const recentCutoff = now - 7 * 86400000;
   const candidates = new Map();
   for (const match of matches) {
     const kickoff = Date.parse(match?.date || "");
     const sport = String(match?.sport || "");
     const competition = String(match?.competition || match?.league || "").trim();
     if (!competition || !["football", "basketball"].includes(sport) ||
-        !Number.isFinite(kickoff) || kickoff < now || kickoff > horizon) continue;
+        !Number.isFinite(kickoff) || kickoff < recentCutoff || kickoff > horizon) continue;
     const key = sport + "|" + normalizeCompetition(competition);
     if (!candidates.has(key)) candidates.set(key, { sport, competition, fixtures: 0 });
     candidates.get(key).fixtures++;
