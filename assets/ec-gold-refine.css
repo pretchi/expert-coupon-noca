@@ -127,3 +127,159 @@ hr{border-color:rgba(205,174,111,.18)!important}
  .hero,.hero-premium{border-radius:18px!important}
  .section,.panel,.card,.match,.match-card,.tile,.ecf-card{border-radius:15px!important}
 }
+
+
+/* EXPERT COUPON — TYPOGRAPHIE & HARMONIE
+   Couche de présentation : hiérarchie, respiration et formes plus douces.
+   Aucun script, identifiant ou comportement fonctionnel n'est modifié. */
+:root{
+  --ec-radius-card:22px;
+  --ec-radius-panel:20px;
+  --ec-radius-control:14px;
+  --ec-space-section:clamp(18px,3vw,28px);
+}
+html{scroll-padding-top:18px}
+body{
+  font-family:"Avenir Next","Segoe UI",ui-rounded,"Trebuchet MS",system-ui,sans-serif!important;
+  font-size:14px;
+  line-height:1.62!important;
+  letter-spacing:.012em!important;
+  -webkit-font-smoothing:antialiased;
+  text-rendering:optimizeLegibility;
+}
+h1,h2,h3,h4,h5,h6{
+  font-family:"Avenir Next",ui-rounded,"Trebuchet MS",system-ui,sans-serif!important;
+  font-weight:850!important;
+  letter-spacing:-.038em!important;
+  line-height:1.16!important;
+  text-wrap:balance;
+}
+h1{font-size:clamp(27px,4vw,43px)!important}
+h2{font-size:clamp(22px,3vw,32px)!important}
+h3{font-size:clamp(17px,2vw,22px)!important}
+h4{font-size:15px!important}
+p{line-height:1.7}
+.wrap{width:min(1280px,calc(100% - 30px))!important;margin-inline:auto!important}
+.top,.site-header,header.top{
+  border-radius:22px!important;
+  padding:15px 20px!important;
+}
+.brand h1{font-size:clamp(16px,2vw,21px)!important;letter-spacing:.045em!important}
+.brand p,.brand small{letter-spacing:.045em!important;line-height:1.45}
+.site-nav,.mainnav{
+  gap:8px!important;
+  padding:8px!important;
+  border-radius:18px!important;
+  margin:13px 0 25px!important;
+}
+.site-nav a,.mainnav a{
+  min-height:39px;
+  display:inline-flex!important;
+  align-items:center;
+  justify-content:center;
+  padding:9px 14px!important;
+  border-radius:13px!important;
+  font-size:12px!important;
+  font-weight:750!important;
+  letter-spacing:.015em;
+}
+.hero,.hero-premium,.hero-card,.banner{
+  border-radius:26px!important;
+  padding:clamp(23px,4vw,42px)!important;
+  margin-bottom:24px!important;
+}
+.hero h1,.hero h2,.hero-premium h1,.hero-premium h2{
+  letter-spacing:-.052em!important;
+  line-height:1.04!important;
+  font-weight:900!important;
+}
+.eyebrow,.section-title,.sectionhead h3,.live-kicker{
+  font-size:10px!important;
+  font-weight:900!important;
+  letter-spacing:.16em!important;
+  text-transform:uppercase;
+}
+.section,.panel,.section.panel{
+  border-radius:var(--ec-radius-panel)!important;
+  padding:clamp(17px,2.5vw,25px)!important;
+  margin-top:var(--ec-space-section)!important;
+}
+.sectionhead,.section-header,.section-title-row{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  flex-wrap:wrap;
+  gap:10px 16px;
+  margin:22px 0 13px!important;
+}
+.card,.match,.match-card,.selection,.coupon-card,.analysis-tile,
+.report-card,.source-card,.prediction-card,.live-home-card,.agent-card,
+.tile,.widget,.sport-card,.sport-tile,.ecf-card,.live-card,.market,.day{
+  border-radius:var(--ec-radius-card)!important;
+  padding:clamp(15px,2vw,21px)!important;
+}
+.match{overflow:hidden}
+.matchtop,.matchbottom,.matchmeta{line-height:1.45}
+.matchmeta{gap:7px!important}
+.matchmeta span{border-radius:999px!important;padding:5px 9px!important}
+.teams{margin:clamp(17px,2.5vw,24px) 0!important;gap:12px!important}
+.team,.teamname,.team-name{font-weight:800!important;letter-spacing:-.018em}
+.vs{font-size:11px!important;letter-spacing:.12em}
+.stat,.metric,.stat-card{border-radius:18px!important;padding:16px!important}
+.stat strong,.metric strong{font-size:clamp(20px,3vw,27px)!important;font-weight:900!important;letter-spacing:-.04em}
+button,.btn,.tab,.filter,.control,.daychip,.days button,
+input,select,textarea,.ecf-btn{
+  border-radius:14px!important;
+  font-family:inherit!important;
+  font-weight:750!important;
+}
+button,.btn,.tab,.filter,.control,.daychip,.days button{
+  min-height:40px;
+  padding:9px 14px!important;
+}
+button.primary,.primary,.btn-primary,.ecf-btn.primary{
+  font-weight:850!important;
+  letter-spacing:.01em;
+}
+input,select,textarea{
+  min-height:43px;
+  padding:10px 13px!important;
+  font-size:13px!important;
+}
+textarea{line-height:1.6!important}
+.notice,.note,.analysisnote,.empty-state,.ecf-alert,.empty{
+  border-radius:17px!important;
+  padding:15px 17px!important;
+  line-height:1.65!important;
+}
+dialog,.dialog{
+  border-radius:25px!important;
+  padding:clamp(19px,3vw,30px)!important;
+}
+.detailgrid{gap:11px!important}
+.detailgrid>div{border-radius:15px!important;padding:14px!important}
+table{border-radius:15px;overflow:hidden}
+th,td{padding:11px 13px!important;line-height:1.5}
+footer,.footer{line-height:1.7!important;letter-spacing:.025em}
+a,button{ -webkit-tap-highlight-color:transparent }
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{
+  outline:2px solid #d9b96f!important;outline-offset:3px;
+}
+@media(max-width:650px){
+  body{font-size:13px!important}
+  .wrap{width:calc(100% - 22px)!important;padding-top:14px!important}
+  .top,.site-header,header.top{padding:12px 13px!important;border-radius:18px!important}
+  .site-nav,.mainnav{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px!important;padding:7px!important}
+  .site-nav a,.mainnav a{min-height:38px;padding:7px 4px!important;font-size:10px!important;border-radius:11px!important}
+  .hero,.hero-premium,.hero-card,.banner{border-radius:21px!important;padding:21px!important}
+  .section,.panel,.section.panel{padding:16px!important;border-radius:18px!important}
+  .card,.match,.match-card,.selection,.coupon-card,.analysis-tile,
+  .report-card,.source-card,.prediction-card,.live-home-card,.agent-card,
+  .tile,.widget,.sport-card,.sport-tile,.ecf-card,.live-card,.market,.day{
+    border-radius:18px!important;padding:15px!important;
+  }
+  .stats{gap:9px!important}
+  .stat,.metric,.stat-card{padding:12px!important;border-radius:15px!important}
+  .teams{gap:8px!important}
+  .matchbottom{gap:8px;flex-wrap:wrap}
+}
