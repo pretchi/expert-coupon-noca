@@ -43,6 +43,13 @@ const compact = (raw) => {
   const id=first(m.id,m.match_id,m.fixture_id,m.event_id,m.slug,raw?.id,raw?.match_id,raw?.fixture_id); 
   const date=dateOf(m)||dateOf(raw);
   if(!home||!away||home===away||!id||!date) return null;
+  const teams=m.teams||m.participants||m.competitors||{};
+  const homeObject=first(m.home_team,m.homeTeam,m.team_home,teams.home,teams.home_team,Array.isArray(teams)?teams[0]:null)||{};
+  const awayObject=first(m.away_team,m.awayTeam,m.team_away,teams.away,teams.away_team,Array.isArray(teams)?teams[1]:null)||{};
+  const competitionObject=first(m.competition,m.league,m.tournament,raw?.competition,raw?.league)||{};
+  const homeSlug=first(m.home_team_slug,m.home_slug,homeObject?.slug,homeObject?.team_slug);
+  const awaySlug=first(m.away_team_slug,m.away_slug,awayObject?.slug,awayObject?.team_slug);
+  const competitionSlug=first(m.competition_slug,m.league_slug,competitionObject?.slug,competitionObject?.competition_slug);
   const competition=label(first(m.competition,m.league,m.tournament,m.event_name,m.competition_name,m.league_name,m.competition?.name,m.league?.name,raw?.competition,raw?.league,raw?.competition?.name,raw?.league?.name)) || "Football";
   const country=label(first(m.country,m.country_name,m.competition_country,m.league_country,m.competition?.country,m.league?.country,raw?.country,raw?.competition?.country));
   const rawStatus=String(first(m.status,m.match_status,m.state,m.status_text,m.status_detail,raw?.status,raw?.match_status,"upcoming")).toLowerCase();
@@ -58,7 +65,11 @@ const compact = (raw) => {
     ...(first(m.home_score,m.score_home,m.homeScore,score?.home,score?.home_score)!==undefined?{home_score:first(m.home_score,m.score_home,m.homeScore,score?.home,score?.home_score)}:{}),
     ...(first(m.away_score,m.score_away,m.awayScore,score?.away,score?.away_score)!==undefined?{away_score:first(m.away_score,m.score_away,m.awayScore,score?.away,score?.away_score)}:{}),
     venue:label(first(m.venue,m.stadium,m.venue?.name))||null,
-    sportscore_match_id:String(id),source:"SportScore",sources:["SportScore"],
+    sportscore_match_id:String(id),
+    ...(homeSlug?{sportscore_home_team_slug:String(homeSlug)}:{}),
+    ...(awaySlug?{sportscore_away_team_slug:String(awaySlug)}:{}),
+    ...(competitionSlug?{sportscore_competition_slug:String(competitionSlug)}:{}),
+    source:"SportScore",sources:["SportScore"],
     source_url:"https://sportscore.com/",source_urls:["https://sportscore.com/"],
     source_records:[{source:"SportScore",source_url:"https://sportscore.com/",external_id:String(id),verified_at:now.toISOString(),role:"free_public_football_fixture_source",attribution:"Powered by SportScore"}],
     verified_at:now.toISOString()
@@ -138,7 +149,7 @@ try {
       const payload = await fetchJson(API + "/api/widget/match/?sport=football&id=" + encodeURIComponent(id) + "&src=expert-coupon-noca");
       const detail = payload?.match || payload?.data?.match || payload?.data || payload;
       if (!detail || typeof detail !== "object" || Array.isArray(detail)) continue;
-      const allowed = /^(id|match_id|home|away|home_team|away_team|home_stats|away_stats|home_statistics|away_statistics|team_statistics|team_stats|statistics|stats|match_statistics|match_stats|player_statistics|player_stats|players|events|timeline|lineups|score|scores|status|competition|league|venue|duration|periods|halves|first_half|second_half|start_time|date|kickoff|predictions|prediction|forecasts|forecast|prediction_markets|probabilities)$/i;
+      const allowed = /^(id|match_id|home|away|home_team|away_team|home_stats|away_stats|home_statistics|away_statistics|team_statistics|team_stats|statistics|stats|match_statistics|match_stats|player_statistics|player_stats|players|events|timeline|lineups|score|scores|status|competition|league|venue|duration|periods|halves|first_half|second_half|start_time|date|kickoff|predictions|prediction|forecasts|forecast|prediction_markets|probabilities|home_team_slug|away_team_slug|competition_slug|league_slug|slug)$/i;
       details[id] = Object.fromEntries(Object.entries(detail).filter(([key,value]) =>
         allowed.test(key) && value !== undefined && value !== null &&
         (typeof value !== "object" || JSON.stringify(value).length <= 50000)));
