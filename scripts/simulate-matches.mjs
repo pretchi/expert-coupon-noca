@@ -1,6 +1,7 @@
 import fs from "node:fs/promises";
 import { readKnowledgeDatabase } from "./knowledge-store.mjs";
 import { buildEventPredictionMarkets } from "./event-prediction-markets.mjs";
+import { readIndexedJson, writeIndexedJson } from "./indexed-match-store.mjs";
 
 // Independent football simulator. Deliberately reads only verified sports results;
 // bookmaker odds, bookmaker predictions and other agents' conclusions are not inputs.
@@ -8,11 +9,12 @@ const readJson = async (path, fallback) => {
   try { return JSON.parse(await fs.readFile(path, "utf8")); }
   catch { return fallback; }
 };
-const [matchesData, knowledge, archiveResearch, matchStatistics] = await Promise.all([
-  readJson("data/matches.json", { matches: [] }),
+const matchesData = await readJson("data/matches.json", { matches: [] });
+const matchIds = (matchesData.matches || []).map(match => String(match.id)).filter(Boolean);
+const [knowledge, archiveResearch, matchStatistics] = await Promise.all([
   readKnowledgeDatabase(),
   readJson("data/archive-research.json", { generated_at: null, coverage: {}, teams: {}, head_to_head: {} }),
-  readJson("data/match-statistics.json", { fixtures: {} })
+  readIndexedJson("data/match-statistics.json", { idsByCollection: { fixtures: matchIds } }).catch(() => ({ fixtures: {} }))
 ]);
 const archiveResearchAge = Date.now() - Date.parse(archiveResearch.generated_at || "");
 const archiveResearchFresh = Number.isFinite(archiveResearchAge) && archiveResearchAge >= 0 &&
@@ -332,6 +334,6 @@ const output = {
   learning_status: { outcome_tracking: "pending_integration", walk_forward_backtest: "not_yet_available",
     automatic_weight_updates: false, note: "Aucune adaptation automatique avant la mise en place d'une évaluation historique vérifiable." }
 };
-await fs.writeFile("data/simulation-lab.json", JSON.stringify(output, null, 2) + "\n");
+await writeIndexedJson("data/simulation-lab.json", output, { predictions: { chunkSize: 40, key: row => row.match_id } });
 console.log("Independent simulator:", coverage.simulated, "fixtures simulated;", coverage.insufficient_history,
   "without enough history; bookmaker inputs: 0.");
