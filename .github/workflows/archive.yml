@@ -28,6 +28,8 @@ jobs:
         uses: actions/setup-node@v4
         with:
           node-version: 22
+      - name: Restore active fixtures from preserved shards
+        run: node scripts/restore-matches.mjs
       - name: Move source-confirmed started and completed fixtures into historical archives
         run: node scripts/archive.mjs
       - name: Refresh upcoming calendar after started fixtures leave active data
@@ -40,13 +42,15 @@ jobs:
           fi
       - name: Compact active fixture data for faster downloads
         run: node scripts/compact-matches.mjs
+      - name: Split active fixtures into preserved GitHub-safe shards
+        run: node scripts/split-matches.mjs
       - name: Commit archive safely
         shell: bash
         run: |
           set -euo pipefail
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add -f data/matches.json data/calendar.json data/archive/
+          git add -f data/matches-manifest.json data/matches-shards/ data/calendar.json data/archive/
           if git diff --cached --quiet; then
             echo "No started or finished fixtures to archive."
             exit 0
