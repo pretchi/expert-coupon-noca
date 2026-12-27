@@ -1,6 +1,7 @@
 import fs from "node:fs/promises";
 import os from "node:os";
 import path from "node:path";
+import { readIndexedJson, writeIndexedJson } from "./indexed-match-store.mjs";
 import { execFile } from "node:child_process";
 import { promisify } from "node:util";
 import { gunzipSync } from "node:zlib";
@@ -8,7 +9,7 @@ import { gunzipSync } from "node:zlib";
 const execFileAsync = promisify(execFile);
 const now = new Date().toISOString();
 let previous = {};
-try { previous = JSON.parse(await fs.readFile("data/external-sports-knowledge.json", "utf8")); } catch {}
+try { previous = await readIndexedJson("data/external-sports-knowledge.json"); } catch { try { previous = JSON.parse(await fs.readFile("data/external-sports-knowledge.json", "utf8")); } catch {} }
 const out = {
   schema_version: 1,
   generated_at: now,
@@ -164,7 +165,11 @@ out.sources.nflverse = previous.sources?.nflverse
   : { status: "paused; no historical reference existed" };
 
 await fs.mkdir("data", { recursive: true });
-await fs.writeFile("data/external-sports-knowledge.json", JSON.stringify(out) + "\n");
+await writeIndexedJson("data/external-sports-knowledge.json", out, {
+  team_results: { chunkSize: 400, key: row => row.id || row.event_id || [row.sport, row.date, row.home, row.away].join("|") },
+  cricket_match_summaries: { chunkSize: 100, key: row => row.id || row.match_id || row.event_id || [row.date, row.venue, row.teams?.join("-")].join("|") },
+  nfl_player_stats: { chunkSize: 400, key: row => row.id || [row.game_id, row.player_id, row.week, row.season, row.player_name].join("|") }
+});
 console.log("External sports knowledge:", JSON.stringify({
   elo_results: out.team_results.length,
   archived_cricket_matches_retained: out.cricket_match_summaries.length,
