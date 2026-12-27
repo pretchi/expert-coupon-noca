@@ -9,12 +9,8 @@ on:
       - "scripts/collect-diversified-sources.mjs"
       - "scripts/collect-sportscore-football.mjs"
       - "scripts/collect-sportscore-context.mjs"
-      - "scripts/collect-sportscore-basketball.mjs"
-      - "scripts/collect-sportscore-basketball-context.mjs"
       - "scripts/collect-football-data-org.mjs"
       - "scripts/collect-external-sports-data.mjs"
-      - "scripts/collect-balldontlie.mjs"
-      - "scripts/collect-sportapi.mjs"
       - "scripts/collect-sportapi-team-statistics.mjs"
       - "scripts/collect-espn-event-statistics.mjs"
       - "scripts/build-match-statistics.mjs"
@@ -170,10 +166,6 @@ jobs:
             data/sportscore-football-details-cache.json \
             data/sportscore-football-status.json \
             data/sportscore-context-cache.json \
-            data/sportscore-basketball-cache.json \
-            data/sportscore-basketball-details-cache.json \
-            data/sportscore-basketball-status.json \
-            data/sportscore-basketball-context-cache.json \
             data/team-badges.json \
             data/sporting-events-cache.json \
             data/sporting-events-status.json \
@@ -196,8 +188,6 @@ jobs:
             data/tavily-discovery-status.json \
             data/secondary-fixture-evidence.json \
             data/secondary-sources-status.json \
-            data/balldontlie-data.json \
-            data/balldontlie-status.json \
             data/football-data-org-data.json \
             data/football-data-org-status.json \
             data/sportapi-status.json \
