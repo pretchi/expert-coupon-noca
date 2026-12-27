@@ -53,7 +53,7 @@ for (const match of matches) {
   if (match.competition) competitionNames.set(match.competition, competition);
 }
 let requests = 0, errors = 0, stopped = false;
-const norm = value => String(value || "").normalize("NFKD").toLowerCase().replace(/[\\u0300-\\u036f]/g, "").replace(/[^a-z0-9]+/g, " ").trim();
+const norm = value => String(value || "").normalize("NFKD").toLowerCase().replace(/[\u0300-\u036f]/g, "").replace(/[^a-z0-9]+/g, " ").trim();
 const searchRows = payload => {
   const found = [];
   const walk = (value, depth = 0) => {
