@@ -31,6 +31,10 @@ async function getJson(path) {
 }
 const fixtureCache = await read(FIXTURE_PATH, { matches: [] });
 const matches = Array.isArray(fixtureCache.matches) ? fixtureCache.matches : [];
+const sourceMatchesData = await read("data/matches.json", { matches: [] });
+const sourceMatches = Array.isArray(sourceMatchesData.matches) ? sourceMatchesData.matches : [];
+const seedMatches = sourceMatches.filter(match => match.sport === "football" && match.status === "upcoming" && Date.parse(match.date || "") > now.getTime())
+  .sort((a,b) => Date.parse(a.date) - Date.parse(b.date)).slice(0,150);
 const cache = await read(CACHE_PATH, { provider: "SportScore", schema_version: 1, team_schedules: {}, competitions: {} });
 if (cache.status === "paused_after_provider_refusal") {
   console.log("SportScore context paused after 403/429; no automatic retry.");
@@ -43,7 +47,7 @@ const teamSlugs = new Set();
 const competitionSlugs = new Set();
 const teamNames = new Map();
 const competitionNames = new Map();
-for (const match of matches) {
+for (const match of [...matches, ...seedMatches]) {
   if (match.status !== "upcoming" || Date.parse(match.date || "") <= now.getTime()) continue;
   const homeSlug = slug(first(match.sportscore_home_team_slug, match.sportscore_match_data?.home_team?.slug));
   const awaySlug = slug(first(match.sportscore_away_team_slug, match.sportscore_match_data?.away_team?.slug));
@@ -98,11 +102,40 @@ for (const [name, known] of [...competitionNames].slice(0, MAX_COMPETITION_SEARC
   if (resolved) competitionSlugs.add(resolved);
   if ([...competitionSlugs].length >= MAX_COMPETITIONS) break;
 }
-for (const match of matches) {
+for (const match of [...matches, ...seedMatches]) {
   match.sportscore_home_team_slug ||= teamNames.get(match.home) || null;
   match.sportscore_away_team_slug ||= teamNames.get(match.away) || null;
   match.sportscore_competition_slug ||= competitionNames.get(match.competition) || null;
 }
+const scheduleRows = payload => {
+  if (Array.isArray(payload)) return payload;
+  for (const value of [payload?.matches,payload?.fixtures,payload?.events,payload?.results,payload?.data?.matches,payload?.data?.fixtures,payload?.data?.events,payload?.data?.results,payload?.data,payload?.items]) if (Array.isArray(value)) return value;
+  return [];
+};
+const scheduleFixture = row => {
+  const match = row?.match || row?.fixture || row?.event || row;
+  const home = first(match.home,match.home_name,match.home_team?.name,match.home_team_name);
+  const away = first(match.away,match.away_name,match.away_team?.name,match.away_team_name);
+  const time = first(match.time,match.start_time,match.kickoff,match.datetime,match.date_time,match.date);
+  const date = time ? new Date(time) : null;
+  const rawId = first(match.id,match.match_id,match.fixture_id,match.slug,match.url);
+  const id = rawId ? String(rawId).split("?")[0].split("/").filter(Boolean).pop() : null;
+  if (!home || !away || !id || !date || !Number.isFinite(date.getTime()) || date.getTime() <= now.getTime() || date.getTime() > now.getTime()+14*86400000) return null;
+  const status = String(first(match.status,match.status_text,"upcoming")).toLowerCase();
+  if (/(live|in.play|half.time|finished|full.time|final|completed|cancelled|postponed)/.test(status)) return null;
+  const pageUrl = match.url ? (String(match.url).startsWith("http") ? String(match.url) : API + (String(match.url).startsWith("/") ? "" : "/") + String(match.url)) : API + "/";
+  return {
+    id:"sportscore-football:"+id,sport:"football",home:String(home),away:String(away),date:date.toISOString(),
+    competition:String(first(match.competition?.name,match.competition,match.league?.name,match.league,"Football")),
+    status:"upcoming",sportscore_match_id:id,sportscore_match_url:pageUrl,
+    sportscore_home_team_slug:first(match.home_slug,match.home_team?.slug)||null,
+    sportscore_away_team_slug:first(match.away_slug,match.away_team?.slug)||null,
+    sportscore_competition_slug:first(match.competition_slug,match.competition?.slug,match.league?.slug)||null,
+    source:"SportScore",sources:["SportScore"],source_url:pageUrl,source_urls:[pageUrl],
+    source_records:[{source:"SportScore",source_url:pageUrl,external_id:id,verified_at:now.toISOString(),role:"team_schedule_upcoming_fixture",attribution:"Powered by SportScore"}],
+    verified_at:now.toISOString()
+  };
+};
 for (const team of [...teamSlugs].slice(0, MAX_TEAM_SCHEDULES)) {
   if (fresh(cache.team_schedules[team])) continue;
   try {
@@ -115,6 +148,17 @@ for (const team of [...teamSlugs].slice(0, MAX_TEAM_SCHEDULES)) {
     if ([403, 429].includes(error.status)) { stopped = true; break; }
   }
 }
+// Add future fixtures discovered from SportScore's documented team schedules.
+const scheduleMatches = [];
+for (const team of [...teamSlugs].slice(0, MAX_TEAM_SCHEDULES)) {
+  const payload = cache.team_schedules[team]?.data;
+  for (const row of scheduleRows(payload)) {
+    const fixture = scheduleFixture(row);
+    if (fixture) scheduleMatches.push(fixture);
+  }
+}
+const mergedFixtures = new Map([...matches, ...scheduleMatches].map(match => [String(match.sportscore_match_id || match.id), match]));
+matches.splice(0, matches.length, ...[...mergedFixtures.values()].sort((a,b) => Date.parse(a.date)-Date.parse(b.date)).slice(0,3000));
 if (!stopped) {
   for (const competition of [...competitionSlugs].slice(0, MAX_COMPETITIONS)) {
     if (fresh(cache.competitions[competition])) continue;
@@ -137,7 +181,7 @@ if (!stopped) {
 }
 if (!stopped) {
   let h2hCount = 0;
-  for (const match of matches.filter(row => row.status === "upcoming" && Date.parse(row.date || "") > now.getTime())) {
+  for (const match of [...matches, ...seedMatches].filter(row => row.status === "upcoming" && Date.parse(row.date || "") > now.getTime())) {
     const homeSlug = slug(match.sportscore_home_team_slug), awaySlug = slug(match.sportscore_away_team_slug);
     if (!homeSlug || !awaySlug || h2hCount >= MAX_H2H) continue;
     const key = [homeSlug, awaySlug].sort().join("|");
@@ -155,7 +199,7 @@ if (!stopped) {
     }
   }
 }
-for (const match of matches) {
+for (const match of [...matches, ...seedMatches]) {
   const homeSlug = slug(match.sportscore_home_team_slug || match.sportscore_match_data?.home_team?.slug);
   const awaySlug = slug(match.sportscore_away_team_slug || match.sportscore_match_data?.away_team?.slug);
   const competitionSlug = slug(match.sportscore_competition_slug || match.sportscore_match_data?.competition?.slug || match.sportscore_match_data?.league?.slug);
@@ -188,5 +232,8 @@ cache.generated_at = now.toISOString();
 cache.status = stopped ? "paused_after_provider_refusal" : "completed";
 cache.last_run = { requests, errors, team_slugs_seen: teamSlugs.size, competitions_seen: competitionSlugs.size };
 await write(CACHE_PATH, cache);
+fixtureCache.matches = matches;
+sourceMatchesData.matches = sourceMatches;
 await write(FIXTURE_PATH, fixtureCache);
+await write("data/matches.json", sourceMatchesData);
 console.log("SportScore context:", JSON.stringify(cache.last_run), "— team schedules, standings, scorers and assists retained where slugs are supplied.");
