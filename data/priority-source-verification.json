@@ -1,15 +1,15 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-27T00:18:54.997Z",
+  "generated_at": "2026-12-27T00:22:46.285Z",
   "window_hours": 72,
   "execution_mode": "deterministic_source_provenance_audit_no_page_content_claims",
   "limitations": "Contrôle des URL, identifiants externes, horodatages et domaines fournisseurs. Les références secondaires dont la filiation amont n’est pas établie sont exclues du décompte indépendant. Ce rapport ne prétend pas vérifier le contenu des pages, les compositions ou les blessures.",
   "summary": {
-    "priority_matches_checked": 130,
+    "priority_matches_checked": 163,
     "provenance_multi_source": 31,
-    "single_source_review": 98,
-    "insufficient_provenance": 1,
-    "invalid_source_records": 32
+    "single_source_review": 132,
+    "insufficient_provenance": 0,
+    "invalid_source_records": 33
   },
   "matches": [
     {
@@ -26,7 +26,7 @@
       ],
       "valid_source_records": 2,
       "invalid_source_records": 3,
-      "latest_verified_at": "2026-12-26T06:43:23.414Z",
+      "latest_verified_at": "2026-12-27T00:20:10.902Z",
       "evidence": [
         {
           "source": "ESPN",
@@ -40,7 +40,7 @@
           "provider": "sportapi.ai",
           "source_url": "https://sportapi.ai/",
           "external_id": "1907",
-          "verified_at": "2026-12-26T06:43:23.414Z"
+          "verified_at": "2026-12-27T00:20:10.902Z"
         }
       ],
       "invalid_records": [
@@ -69,7 +69,7 @@
           "provider": "sporting-events.org",
           "source_url": "https://sporting-events.org/data/nba/",
           "external_id": "sporting-events:basketball:53:2026-12-27",
-          "verified_at": "2026-12-26T21:07:32.919Z",
+          "verified_at": "2026-12-27T00:20:23.174Z",
           "reasons": [
             "upstream_independence_not_verified"
           ]
@@ -82,20 +82,30 @@
       "home": "Dallas Mavericks",
       "away": "Phoenix Suns",
       "kickoff_utc": "2026-12-27T01:00:00.000Z",
-      "status": "insufficient_provenance",
-      "independent_source_count": 0,
-      "providers": [],
-      "valid_source_records": 0,
+      "status": "single_source_review",
+      "independent_source_count": 1,
+      "providers": [
+        "sportapi.ai"
+      ],
+      "valid_source_records": 1,
       "invalid_source_records": 1,
-      "latest_verified_at": null,
-      "evidence": [],
+      "latest_verified_at": "2026-12-27T00:20:10.902Z",
+      "evidence": [
+        {
+          "source": "SportAPI.ai",
+          "provider": "sportapi.ai",
+          "source_url": "https://sportapi.ai/",
+          "external_id": "1908",
+          "verified_at": "2026-12-27T00:20:10.902Z"
+        }
+      ],
       "invalid_records": [
         {
           "source": "Sporting Events",
           "provider": "sporting-events.org",
           "source_url": "https://sporting-events.org/data/nba/",
           "external_id": "sporting-events:basketball:54:2026-12-27",
-          "verified_at": "2026-12-26T21:07:32.919Z",
+          "verified_at": "2026-12-27T00:20:23.174Z",
           "reasons": [
             "upstream_independence_not_verified"
           ]
@@ -115,14 +125,14 @@
       ],
       "valid_source_records": 1,
       "invalid_source_records": 0,
-      "latest_verified_at": "2026-12-26T06:43:23.414Z",
+      "latest_verified_at": "2026-12-27T00:20:10.902Z",
       "evidence": [
         {
           "source": "SportAPI.ai",
           "provider": "sportapi.ai",
           "source_url": "https://sportapi.ai/",
           "external_id": "19939521",
-          "verified_at": "2026-12-26T06:43:23.414Z"
+          "verified_at": "2026-12-27T00:20:10.902Z"
         }
       ],
       "invalid_records": []
@@ -141,7 +151,7 @@
       ],
       "valid_source_records": 2,
       "invalid_source_records": 3,
-      "latest_verified_at": "2026-12-26T06:43:23.414Z",
+      "latest_verified_at": "2026-12-27T00:20:10.902Z",
       "evidence": [
         {
           "source": "ESPN",
@@ -155,7 +165,7 @@
           "provider": "sportapi.ai",
           "source_url": "https://sportapi.ai/",
           "external_id": "1909",
-          "verified_at": "2026-12-26T06:43:23.414Z"
+          "verified_at": "2026-12-27T00:20:10.902Z"
         }
       ],
       "invalid_records": [
@@ -184,7 +194,7 @@
           "provider": "sporting-events.org",
           "source_url": "https://sporting-events.org/data/nba/",
           "external_id": "sporting-events:basketball:55:2026-12-27",
-          "verified_at": "2026-12-26T21:07:32.919Z",
+          "verified_at": "2026-12-27T00:20:23.174Z",
           "reasons": [
             "upstream_independence_not_verified"
           ]
@@ -204,14 +214,14 @@
       ],
       "valid_source_records": 1,
       "invalid_source_records": 0,
-      "latest_verified_at": "2026-12-26T06:43:23.414Z",
+      "latest_verified_at": "2026-12-27T00:20:10.902Z",
       "evidence": [
         {
           "source": "SportAPI.ai",
           "provider": "sportapi.ai",
           "source_url": "https://sportapi.ai/",
           "external_id": "29465",
-          "verified_at": "2026-12-26T06:43:23.414Z"
+          "verified_at": "2026-12-27T00:20:10.902Z"
         }
       ],
       "invalid_records": []
@@ -229,14 +239,14 @@
       ],
       "valid_source_records": 1,
       "invalid_source_records": 0,
-      "latest_verified_at": "2026-12-26T06:43:23.414Z",
+      "latest_verified_at": "2026-12-27T00:20:10.902Z",
       "evidence": [
         {
           "source": "SportAPI.ai",
           "provider": "sportapi.ai",
           "source_url": "https://sportapi.ai/",
           "external_id": "29466",
-          "verified_at": "2026-12-26T06:43:23.414Z"
+          "verified_at": "2026-12-27T00:20:10.902Z"
         }
       ],
       "invalid_records": []
@@ -254,14 +264,14 @@
       ],
       "valid_source_records": 1,
       "invalid_source_records": 0,
-      "latest_verified_at": "2026-12-26T06:43:23.414Z",
+      "latest_verified_at": "2026-12-27T00:20:10.902Z",
       "evidence": [
         {
           "source": "SportAPI.ai",
           "provider": "sportapi.ai",
           "source_url": "https://sportapi.ai/",
           "external_id": "19444070",
-          "verified_at": "2026-12-26T06:43:23.414Z"
+          "verified_at": "2026-12-27T00:20:10.902Z"
         }
       ],
       "invalid_records": []
@@ -279,14 +289,14 @@
       ],
       "valid_source_records": 1,
       "invalid_source_records": 0,
-      "latest_verified_at": "2026-12-26T06:43:23.414Z",
+      "latest_verified_at": "2026-12-27T00:20:10.902Z",
       "evidence": [
         {
           "source": "SportAPI.ai",
           "provider": "sportapi.ai",
           "source_url": "https://sportapi.ai/",
           "external_id": "19444071",
-          "verified_at": "2026-12-26T06:43:23.414Z"
+          "verified_at": "2026-12-27T00:20:10.902Z"
         }
       ],
       "invalid_records": []
@@ -304,14 +314,14 @@
       ],
       "valid_source_records": 1,
       "invalid_source_records": 0,
-      "latest_verified_at": "2026-12-26T06:43:23.414Z",
+      "latest_verified_at": "2026-12-27T00:20:10.902Z",
       "evidence": [
         {
           "source": "SportAPI.ai",
           "provider": "sportapi.ai",
           "source_url": "https://sportapi.ai/",
           "external_id": "19456575",
-          "verified_at": "2026-12-26T06:43:23.414Z"
+          "verified_at": "2026-12-27T00:20:10.902Z"
         }
       ],
       "invalid_records": []
@@ -329,14 +339,14 @@
       ],
       "valid_source_records": 1,
       "invalid_source_records": 0,
-      "latest_verified_at": "2026-12-26T06:43:23.414Z",
+      "latest_verified_at": "2026-12-27T00:20:10.902Z",
       "evidence": [
         {
           "source": "SportAPI.ai",
           "provider": "sportapi.ai",
           "source_url": "https://sportapi.ai/",
           "external_id": "19444067",
-          "verified_at": "2026-12-26T06:43:23.414Z"
+          "verified_at": "2026-12-27T00:20:10.902Z"
         }
       ],
       "invalid_records": []
@@ -367,31 +377,6 @@
       "invalid_records": []
     },
     {
-      "match_id": "espn-401878901",
-      "sport": "football",
-      "home": "Anderlecht",
-      "away": "Sint-Truidense",
-      "kickoff_utc": "2026-12-27T12:30:00.000Z",
-      "status": "single_source_review",
-      "independent_source_count": 1,
-      "providers": [
-        "espn.com"
-      ],
-      "valid_source_records": 1,
-      "invalid_source_records": 0,
-      "latest_verified_at": "2026-12-24T17:22:32.864Z",
-      "evidence": [
-        {
-          "source": "ESPN",
-          "provider": "espn.com",
-          "source_url": "https://www.espn.com/soccer/scoreboard/_/league/bel.1",
-          "external_id": "espn-401878901",
-          "verified_at": "2026-12-24T17:22:32.864Z"
-        }
-      ],
-      "invalid_records": []
-    },
-    {
       "match_id": "sportapi-football:19444055",
       "sport": "football",
       "home": "Anderlecht",
@@ -405,14 +390,14 @@
       ],
       "valid_source_records": 2,
       "invalid_source_records": 0,
-      "latest_verified_at": "2026-12-26T21:07:39.897Z",
+      "latest_verified_at": "2026-12-27T00:20:10.902Z",
       "evidence": [
         {
           "source": "SportAPI.ai",
           "provider": "sportapi.ai",
           "source_url": "https://sportapi.ai/",
           "external_id": "19444055",
-          "verified_at": "2026-12-26T06:43:23.414Z"
+          "verified_at": "2026-12-27T00:20:10.902Z"
         },
         {
           "source": "TheSportsDB",
@@ -420,6 +405,31 @@
           "source_url": "https://www.thesportsdb.com/",
           "external_id": "2496827",
           "verified_at": "2026-12-26T21:07:39.897Z"
+        }
+      ],
+      "invalid_records": []
+    },
+    {
+      "match_id": "espn-401878901",
+      "sport": "football",
+      "home": "Anderlecht",
+      "away": "Sint-Truidense",
+      "kickoff_utc": "2026-12-27T12:30:00.000Z",
+      "status": "single_source_review",
+      "independent_source_count": 1,
+      "providers": [
+        "espn.com"
+      ],
+      "valid_source_records": 1,
+      "invalid_source_records": 0,
+      "latest_verified_at": "2026-12-27T00:20:55.913Z",
+      "evidence": [
+        {
+          "source": "ESPN",
+          "provider": "espn.com",
+          "source_url": "https://www.espn.com/soccer/scoreboard/_/league/bel.1",
+          "external_id": "espn-401878901",
+          "verified_at": "2026-12-27T00:20:55.913Z"
         }
       ],
       "invalid_records": []
@@ -453,7 +463,7 @@
           "provider": "openfootball.org",
           "source_url": "https://github.com/openfootball/football.json/blob/master/2026-27/en.1.json",
           "external_id": "openfootball:2026-27:en.1.json:2026-12-27:coventry city:chelsea",
-          "verified_at": "2026-12-26T06:20:02.952Z",
+          "verified_at": "2026-12-27T00:20:23.174Z",
           "reasons": [
             "upstream_independence_not_verified"
           ]
@@ -473,14 +483,14 @@
       ],
       "valid_source_records": 1,
       "invalid_source_records": 0,
-      "latest_verified_at": "2026-12-26T06:43:23.414Z",
+      "latest_verified_at": "2026-12-27T00:20:10.902Z",
       "evidence": [
         {
           "source": "SportAPI.ai",
           "provider": "sportapi.ai",
           "source_url": "https://sportapi.ai/",
           "external_id": "19456576",
-          "verified_at": "2026-12-26T06:43:23.414Z"
+          "verified_at": "2026-12-27T00:20:10.902Z"
         }
       ],
       "invalid_records": []
@@ -498,14 +508,14 @@
       ],
       "valid_source_records": 1,
       "invalid_source_records": 0,
-      "latest_verified_at": "2026-12-26T06:43:23.414Z",
+      "latest_verified_at": "2026-12-27T00:20:10.902Z",
       "evidence": [
         {
           "source": "SportAPI.ai",
           "provider": "sportapi.ai",
           "source_url": "https://sportapi.ai/",
           "external_id": "19456577",
-          "verified_at": "2026-12-26T06:43:23.414Z"
+          "verified_at": "2026-12-27T00:20:10.902Z"
         }
       ],
       "invalid_records": []
@@ -523,14 +533,14 @@
       ],
       "valid_source_records": 1,
       "invalid_source_records": 0,
-      "latest_verified_at": "2026-12-26T06:43:23.414Z",
+      "latest_verified_at": "2026-12-27T00:20:10.902Z",
       "evidence": [
         {
           "source": "SportAPI.ai",
           "provider": "sportapi.ai",
           "source_url": "https://sportapi.ai/",
           "external_id": "19456578",
-          "verified_at": "2026-12-26T06:43:23.414Z"
+          "verified_at": "2026-12-27T00:20:10.902Z"
         }
       ],
       "invalid_records": []
@@ -548,14 +558,14 @@
       ],
       "valid_source_records": 1,
       "invalid_source_records": 0,
-      "latest_verified_at": "2026-12-26T06:43:23.414Z",
+      "latest_verified_at": "2026-12-27T00:20:10.902Z",
       "evidence": [
         {
           "source": "SportAPI.ai",
           "provider": "sportapi.ai",
           "source_url": "https://sportapi.ai/",
           "external_id": "19456579",
-          "verified_at": "2026-12-26T06:43:23.414Z"
+          "verified_at": "2026-12-27T00:20:10.902Z"
         }
       ],
       "invalid_records": []
@@ -573,14 +583,14 @@
       ],
       "valid_source_records": 1,
       "invalid_source_records": 0,
-      "latest_verified_at": "2026-12-26T06:43:23.414Z",
+      "latest_verified_at": "2026-12-27T00:20:10.902Z",
       "evidence": [
         {
           "source": "SportAPI.ai",
           "provider": "sportapi.ai",
           "source_url": "https://sportapi.ai/",
           "external_id": "19456580",
-          "verified_at": "2026-12-26T06:43:23.414Z"
+          "verified_at": "2026-12-27T00:20:10.902Z"
         }
       ],
       "invalid_records": []
@@ -598,39 +608,14 @@
       ],
       "valid_source_records": 1,
       "invalid_source_records": 0,
-      "latest_verified_at": "2026-12-26T06:43:23.414Z",
+      "latest_verified_at": "2026-12-27T00:20:10.902Z",
       "evidence": [
         {
           "source": "SportAPI.ai",
           "provider": "sportapi.ai",
           "source_url": "https://sportapi.ai/",
           "external_id": "19456581",
-          "verified_at": "2026-12-26T06:43:23.414Z"
-        }
-      ],
-      "invalid_records": []
-    },
-    {
-      "match_id": "espn-401878905",
-      "sport": "football",
-      "home": "Racing Genk",
-      "away": "Lommel SK",
-      "kickoff_utc": "2026-12-27T15:00:00.000Z",
-      "status": "single_source_review",
-      "independent_source_count": 1,
-      "providers": [
-        "espn.com"
-      ],
-      "valid_source_records": 1,
-      "invalid_source_records": 0,
-      "latest_verified_at": "2026-12-24T17:22:32.864Z",
-      "evidence": [
-        {
-          "source": "ESPN",
-          "provider": "espn.com",
-          "source_url": "https://www.espn.com/soccer/scoreboard/_/league/bel.1",
-          "external_id": "espn-401878905",
-          "verified_at": "2026-12-24T17:22:32.864Z"
+          "verified_at": "2026-12-27T00:20:10.902Z"
         }
       ],
       "invalid_records": []
@@ -648,14 +633,14 @@
       ],
       "valid_source_records": 1,
       "invalid_source_records": 0,
-      "latest_verified_at": "2026-12-26T06:43:23.414Z",
+      "latest_verified_at": "2026-12-27T00:20:10.902Z",
       "evidence": [
         {
           "source": "SportAPI.ai",
           "provider": "sportapi.ai",
           "source_url": "https://sportapi.ai/",
           "external_id": "19444056",
-          "verified_at": "2026-12-26T06:43:23.414Z"
+          "verified_at": "2026-12-27T00:20:10.902Z"
         }
       ],
       "invalid_records": []
@@ -673,14 +658,39 @@
       ],
       "valid_source_records": 1,
       "invalid_source_records": 0,
-      "latest_verified_at": "2026-12-26T06:43:23.414Z",
+      "latest_verified_at": "2026-12-27T00:20:10.902Z",
       "evidence": [
         {
           "source": "SportAPI.ai",
           "provider": "sportapi.ai",
           "source_url": "https://sportapi.ai/",
           "external_id": "19416159",
-          "verified_at": "2026-12-26T06:43:23.414Z"
+          "verified_at": "2026-12-27T00:20:10.902Z"
+        }
+      ],
+      "invalid_records": []
+    },
+    {
+      "match_id": "espn-401878905",
+      "sport": "football",
+      "home": "Racing Genk",
+      "away": "Lommel SK",
+      "kickoff_utc": "2026-12-27T15:00:00.000Z",
+      "status": "single_source_review",
+      "independent_source_count": 1,
+      "providers": [
+        "espn.com"
+      ],
+      "valid_source_records": 1,
+      "invalid_source_records": 0,
+      "latest_verified_at": "2026-12-27T00:20:55.913Z",
+      "evidence": [
+        {
+          "source": "ESPN",
+          "provider": "espn.com",
+          "source_url": "https://www.espn.com/soccer/scoreboard/_/league/bel.1",
+          "external_id": "espn-401878905",
+          "verified_at": "2026-12-27T00:20:55.913Z"
         }
       ],
       "invalid_records": []
@@ -698,14 +708,14 @@
       ],
       "valid_source_records": 1,
       "invalid_source_records": 0,
-      "latest_verified_at": "2026-12-26T06:19:27.950Z",
+      "latest_verified_at": "2026-12-27T00:19:51.737Z",
       "evidence": [
         {
           "source": "football-data.org",
           "provider": "football-data.org",
           "source_url": "https://www.football-data.org/",
           "external_id": "567395",
-          "verified_at": "2026-12-26T06:19:27.950Z"
+          "verified_at": "2026-12-27T00:19:51.737Z"
         }
       ],
       "invalid_records": []
@@ -724,7 +734,7 @@
       ],
       "valid_source_records": 2,
       "invalid_source_records": 0,
-      "latest_verified_at": "2026-12-26T16:53:34.190Z",
+      "latest_verified_at": "2026-12-27T00:20:10.902Z",
       "evidence": [
         {
           "source": "ESPN",
@@ -738,7 +748,7 @@
           "provider": "sportapi.ai",
           "source_url": "https://sportapi.ai/",
           "external_id": "19444059",
-          "verified_at": "2026-12-26T06:43:23.414Z"
+          "verified_at": "2026-12-27T00:20:10.902Z"
         }
       ],
       "invalid_records": []
@@ -756,14 +766,14 @@
       ],
       "valid_source_records": 1,
       "invalid_source_records": 0,
-      "latest_verified_at": "2026-12-26T06:43:23.414Z",
+      "latest_verified_at": "2026-12-27T00:20:10.902Z",
       "evidence": [
         {
           "source": "SportAPI.ai",
           "provider": "sportapi.ai",
           "source_url": "https://sportapi.ai/",
           "external_id": "18612478",
-          "verified_at": "2026-12-26T06:43:23.414Z"
+          "verified_at": "2026-12-27T00:20:10.902Z"
         }
       ],
       "invalid_records": []
@@ -781,14 +791,14 @@
       ],
       "valid_source_records": 1,
       "invalid_source_records": 0,
-      "latest_verified_at": "2026-12-26T06:43:23.414Z",
+      "latest_verified_at": "2026-12-27T00:20:10.902Z",
       "evidence": [
         {
           "source": "SportAPI.ai",
           "provider": "sportapi.ai",
           "source_url": "https://sportapi.ai/",
           "external_id": "19456582",
-          "verified_at": "2026-12-26T06:43:23.414Z"
+          "verified_at": "2026-12-27T00:20:10.902Z"
         }
       ],
       "invalid_records": []
@@ -830,31 +840,6 @@
       ]
     },
     {
-      "match_id": "espn-401878904",
-      "sport": "football",
-      "home": "KAA Gent",
-      "away": "Antwerp",
-      "kickoff_utc": "2026-12-27T17:30:00.000Z",
-      "status": "single_source_review",
-      "independent_source_count": 1,
-      "providers": [
-        "espn.com"
-      ],
-      "valid_source_records": 1,
-      "invalid_source_records": 0,
-      "latest_verified_at": "2026-12-24T17:22:32.864Z",
-      "evidence": [
-        {
-          "source": "ESPN",
-          "provider": "espn.com",
-          "source_url": "https://www.espn.com/soccer/scoreboard/_/league/bel.1",
-          "external_id": "espn-401878904",
-          "verified_at": "2026-12-24T17:22:32.864Z"
-        }
-      ],
-      "invalid_records": []
-    },
-    {
       "match_id": "sportapi-football:19444057",
       "sport": "football",
       "home": "Gent",
@@ -867,14 +852,39 @@
       ],
       "valid_source_records": 1,
       "invalid_source_records": 0,
-      "latest_verified_at": "2026-12-26T06:43:23.414Z",
+      "latest_verified_at": "2026-12-27T00:20:10.902Z",
       "evidence": [
         {
           "source": "SportAPI.ai",
           "provider": "sportapi.ai",
           "source_url": "https://sportapi.ai/",
           "external_id": "19444057",
-          "verified_at": "2026-12-26T06:43:23.414Z"
+          "verified_at": "2026-12-27T00:20:10.902Z"
+        }
+      ],
+      "invalid_records": []
+    },
+    {
+      "match_id": "espn-401878904",
+      "sport": "football",
+      "home": "KAA Gent",
+      "away": "Antwerp",
+      "kickoff_utc": "2026-12-27T17:30:00.000Z",
+      "status": "single_source_review",
+      "independent_source_count": 1,
+      "providers": [
+        "espn.com"
+      ],
+      "valid_source_records": 1,
+      "invalid_source_records": 0,
+      "latest_verified_at": "2026-12-27T00:20:55.913Z",
+      "evidence": [
+        {
+          "source": "ESPN",
+          "provider": "espn.com",
+          "source_url": "https://www.espn.com/soccer/scoreboard/_/league/bel.1",
+          "external_id": "espn-401878904",
+          "verified_at": "2026-12-27T00:20:55.913Z"
         }
       ],
       "invalid_records": []
@@ -892,39 +902,39 @@
       ],
       "valid_source_records": 1,
       "invalid_source_records": 0,
-      "latest_verified_at": "2026-12-26T06:43:23.414Z",
+      "latest_verified_at": "2026-12-27T00:20:10.902Z",
       "evidence": [
         {
           "source": "SportAPI.ai",
           "provider": "sportapi.ai",
           "source_url": "https://sportapi.ai/",
           "external_id": "28636",
-          "verified_at": "2026-12-26T06:43:23.414Z"
+          "verified_at": "2026-12-27T00:20:10.902Z"
         }
       ],
       "invalid_records": []
     },
     {
-      "match_id": "espn-401878900",
-      "sport": "football",
-      "home": "KV Mechelen",
-      "away": "Zulte-Waregem",
-      "kickoff_utc": "2026-12-27T18:15:00.000Z",
+      "match_id": "sportapi-basketball:28635",
+      "sport": "basketball",
+      "home": "Westchester Knicks",
+      "away": "Long Island Nets",
+      "kickoff_utc": "2026-12-27T18:00:00.000Z",
       "status": "single_source_review",
       "independent_source_count": 1,
       "providers": [
-        "espn.com"
+        "sportapi.ai"
       ],
       "valid_source_records": 1,
       "invalid_source_records": 0,
-      "latest_verified_at": "2026-12-24T17:22:32.864Z",
+      "latest_verified_at": "2026-12-27T00:20:10.902Z",
       "evidence": [
         {
-          "source": "ESPN",
-          "provider": "espn.com",
-          "source_url": "https://www.espn.com/soccer/scoreboard/_/league/bel.1",
-          "external_id": "espn-401878900",
-          "verified_at": "2026-12-24T17:22:32.864Z"
+          "source": "SportAPI.ai",
+          "provider": "sportapi.ai",
+          "source_url": "https://sportapi.ai/",
+          "external_id": "28635",
+          "verified_at": "2026-12-27T00:20:10.902Z"
         }
       ],
       "invalid_records": []
@@ -942,14 +952,39 @@
       ],
       "valid_source_records": 1,
       "invalid_source_records": 0,
-      "latest_verified_at": "2026-12-26T06:43:23.414Z",
+      "latest_verified_at": "2026-12-27T00:20:10.902Z",
       "evidence": [
         {
           "source": "SportAPI.ai",
           "provider": "sportapi.ai",
           "source_url": "https://sportapi.ai/",
           "external_id": "19444058",
-          "verified_at": "2026-12-26T06:43:23.414Z"
+          "verified_at": "2026-12-27T00:20:10.902Z"
+        }
+      ],
+      "invalid_records": []
+    },
+    {
+      "match_id": "espn-401878900",
+      "sport": "football",
+      "home": "KV Mechelen",
+      "away": "Zulte-Waregem",
+      "kickoff_utc": "2026-12-27T18:15:00.000Z",
+      "status": "single_source_review",
+      "independent_source_count": 1,
+      "providers": [
+        "espn.com"
+      ],
+      "valid_source_records": 1,
+      "invalid_source_records": 0,
+      "latest_verified_at": "2026-12-27T00:20:55.913Z",
+      "evidence": [
+        {
+          "source": "ESPN",
+          "provider": "espn.com",
+          "source_url": "https://www.espn.com/soccer/scoreboard/_/league/bel.1",
+          "external_id": "espn-401878900",
+          "verified_at": "2026-12-27T00:20:55.913Z"
         }
       ],
       "invalid_records": []
@@ -967,14 +1002,14 @@
       ],
       "valid_source_records": 1,
       "invalid_source_records": 0,
-      "latest_verified_at": "2026-12-26T06:43:23.414Z",
+      "latest_verified_at": "2026-12-27T00:20:10.902Z",
       "evidence": [
         {
           "source": "SportAPI.ai",
           "provider": "sportapi.ai",
           "source_url": "https://sportapi.ai/",
           "external_id": "19456583",
-          "verified_at": "2026-12-26T06:43:23.414Z"
+          "verified_at": "2026-12-27T00:20:10.902Z"
         }
       ],
       "invalid_records": []
@@ -1016,6 +1051,31 @@
       ]
     },
     {
+      "match_id": "sportapi-basketball:28637",
+      "sport": "basketball",
+      "home": "Noblesville Boom",
+      "away": "Motor City Cruise",
+      "kickoff_utc": "2026-12-27T19:00:00.000Z",
+      "status": "single_source_review",
+      "independent_source_count": 1,
+      "providers": [
+        "sportapi.ai"
+      ],
+      "valid_source_records": 1,
+      "invalid_source_records": 0,
+      "latest_verified_at": "2026-12-27T00:20:10.902Z",
+      "evidence": [
+        {
+          "source": "SportAPI.ai",
+          "provider": "sportapi.ai",
+          "source_url": "https://sportapi.ai/",
+          "external_id": "28637",
+          "verified_at": "2026-12-27T00:20:10.902Z"
+        }
+      ],
+      "invalid_records": []
+    },
+    {
       "match_id": "espn-basketball-401925784",
       "sport": "basketball",
       "home": "Duquesne Dukes",
@@ -1029,21 +1089,21 @@
       ],
       "valid_source_records": 2,
       "invalid_source_records": 0,
-      "latest_verified_at": "2026-12-26T21:22:26.680Z",
+      "latest_verified_at": "2026-12-27T00:20:59.272Z",
       "evidence": [
         {
           "source": "ESPN",
           "provider": "espn.com",
           "source_url": "https://www.espn.com/basketball/scoreboard/_/league/mens-college-basketball",
           "external_id": "espn-basketball-401925784",
-          "verified_at": "2026-12-26T21:22:26.680Z"
+          "verified_at": "2026-12-27T00:20:59.272Z"
         },
         {
           "source": "SportAPI.ai",
           "provider": "sportapi.ai",
           "source_url": "https://sportapi.ai/",
           "external_id": "12445",
-          "verified_at": "2026-12-26T06:43:23.414Z"
+          "verified_at": "2026-12-27T00:20:10.902Z"
         }
       ],
       "invalid_records": []
@@ -1061,14 +1121,14 @@
       ],
       "valid_source_records": 1,
       "invalid_source_records": 0,
-      "latest_verified_at": "2026-12-26T06:43:23.414Z",
+      "latest_verified_at": "2026-12-27T00:20:10.902Z",
       "evidence": [
         {
           "source": "SportAPI.ai",
           "provider": "sportapi.ai",
           "source_url": "https://sportapi.ai/",
           "external_id": "24438",
-          "verified_at": "2026-12-26T06:43:23.414Z"
+          "verified_at": "2026-12-27T00:20:10.902Z"
         }
       ],
       "invalid_records": []
@@ -1086,14 +1146,14 @@
       ],
       "valid_source_records": 1,
       "invalid_source_records": 0,
-      "latest_verified_at": "2026-12-26T06:43:23.414Z",
+      "latest_verified_at": "2026-12-27T00:20:10.902Z",
       "evidence": [
         {
           "source": "SportAPI.ai",
           "provider": "sportapi.ai",
           "source_url": "https://sportapi.ai/",
           "external_id": "24439",
-          "verified_at": "2026-12-26T06:43:23.414Z"
+          "verified_at": "2026-12-27T00:20:10.902Z"
         }
       ],
       "invalid_records": []
@@ -1111,14 +1171,39 @@
       ],
       "valid_source_records": 1,
       "invalid_source_records": 0,
-      "latest_verified_at": "2026-12-26T06:43:23.414Z",
+      "latest_verified_at": "2026-12-27T00:20:10.902Z",
       "evidence": [
         {
           "source": "SportAPI.ai",
           "provider": "sportapi.ai",
           "source_url": "https://sportapi.ai/",
           "external_id": "28638",
-          "verified_at": "2026-12-26T06:43:23.414Z"
+          "verified_at": "2026-12-27T00:20:10.902Z"
+        }
+      ],
+      "invalid_records": []
+    },
+    {
+      "match_id": "sportapi-basketball:28639",
+      "sport": "basketball",
+      "home": "Delaware Blue Coats",
+      "away": "Wisconsin Herd",
+      "kickoff_utc": "2026-12-27T20:00:00.000Z",
+      "status": "single_source_review",
+      "independent_source_count": 1,
+      "providers": [
+        "sportapi.ai"
+      ],
+      "valid_source_records": 1,
+      "invalid_source_records": 0,
+      "latest_verified_at": "2026-12-27T00:20:10.902Z",
+      "evidence": [
+        {
+          "source": "SportAPI.ai",
+          "provider": "sportapi.ai",
+          "source_url": "https://sportapi.ai/",
+          "external_id": "28639",
+          "verified_at": "2026-12-27T00:20:10.902Z"
         }
       ],
       "invalid_records": []
@@ -1137,21 +1222,21 @@
       ],
       "valid_source_records": 2,
       "invalid_source_records": 0,
-      "latest_verified_at": "2026-12-26T21:22:26.680Z",
+      "latest_verified_at": "2026-12-27T00:20:59.272Z",
       "evidence": [
         {
           "source": "ESPN",
           "provider": "espn.com",
           "source_url": "https://www.espn.com/basketball/scoreboard/_/league/mens-college-basketball",
           "external_id": "espn-basketball-401911260",
-          "verified_at": "2026-12-26T21:22:26.680Z"
+          "verified_at": "2026-12-27T00:20:59.272Z"
         },
         {
           "source": "SportAPI.ai",
           "provider": "sportapi.ai",
           "source_url": "https://sportapi.ai/",
           "external_id": "12446",
-          "verified_at": "2026-12-26T06:43:23.414Z"
+          "verified_at": "2026-12-27T00:20:10.902Z"
         }
       ],
       "invalid_records": []
@@ -1170,7 +1255,7 @@
       ],
       "valid_source_records": 2,
       "invalid_source_records": 2,
-      "latest_verified_at": "2026-12-26T06:43:23.414Z",
+      "latest_verified_at": "2026-12-27T00:20:10.902Z",
       "evidence": [
         {
           "source": "ESPN",
@@ -1184,7 +1269,7 @@
           "provider": "sportapi.ai",
           "source_url": "https://sportapi.ai/",
           "external_id": "1910",
-          "verified_at": "2026-12-26T06:43:23.414Z"
+          "verified_at": "2026-12-27T00:20:10.902Z"
         }
       ],
       "invalid_records": [
@@ -1203,7 +1288,7 @@
           "provider": "balldontlie.io",
           "source_url": "https://api.balldontlie.io/v1/games",
           "external_id": "21718364",
-          "verified_at": "2026-12-26T00:00:54.219Z",
+          "verified_at": "2026-12-27T00:19:53.878Z",
           "reasons": [
             "upstream_independence_not_verified"
           ]
@@ -1224,21 +1309,21 @@
       ],
       "valid_source_records": 2,
       "invalid_source_records": 0,
-      "latest_verified_at": "2026-12-26T21:22:26.680Z",
+      "latest_verified_at": "2026-12-27T00:20:59.272Z",
       "evidence": [
         {
           "source": "ESPN",
           "provider": "espn.com",
           "source_url": "https://www.espn.com/basketball/scoreboard/_/league/mens-college-basketball",
           "external_id": "espn-basketball-401928799",
-          "verified_at": "2026-12-26T21:22:26.680Z"
+          "verified_at": "2026-12-27T00:20:59.272Z"
         },
         {
           "source": "SportAPI.ai",
           "provider": "sportapi.ai",
           "source_url": "https://sportapi.ai/",
           "external_id": "12447",
-          "verified_at": "2026-12-26T06:43:23.414Z"
+          "verified_at": "2026-12-27T00:20:10.902Z"
         }
       ],
       "invalid_records": []
@@ -1256,14 +1341,39 @@
       ],
       "valid_source_records": 1,
       "invalid_source_records": 0,
-      "latest_verified_at": "2026-12-26T06:43:23.414Z",
+      "latest_verified_at": "2026-12-27T00:20:10.902Z",
       "evidence": [
         {
           "source": "SportAPI.ai",
           "provider": "sportapi.ai",
           "source_url": "https://sportapi.ai/",
           "external_id": "28641",
-          "verified_at": "2026-12-26T06:43:23.414Z"
+          "verified_at": "2026-12-27T00:20:10.902Z"
+        }
+      ],
+      "invalid_records": []
+    },
+    {
+      "match_id": "sportapi-basketball:28640",
+      "sport": "basketball",
+      "home": "Iowa Wolves",
+      "away": "Memphis Hustle",
+      "kickoff_utc": "2026-12-27T21:00:00.000Z",
+      "status": "single_source_review",
+      "independent_source_count": 1,
+      "providers": [
+        "sportapi.ai"
+      ],
+      "valid_source_records": 1,
+      "invalid_source_records": 0,
+      "latest_verified_at": "2026-12-27T00:20:10.902Z",
+      "evidence": [
+        {
+          "source": "SportAPI.ai",
+          "provider": "sportapi.ai",
+          "source_url": "https://sportapi.ai/",
+          "external_id": "28640",
+          "verified_at": "2026-12-27T00:20:10.902Z"
         }
       ],
       "invalid_records": []
@@ -1282,21 +1392,46 @@
       ],
       "valid_source_records": 2,
       "invalid_source_records": 0,
-      "latest_verified_at": "2026-12-26T21:22:26.680Z",
+      "latest_verified_at": "2026-12-27T00:20:59.272Z",
       "evidence": [
         {
           "source": "ESPN",
           "provider": "espn.com",
           "source_url": "https://www.espn.com/basketball/scoreboard/_/league/mens-college-basketball",
           "external_id": "espn-basketball-401920083",
-          "verified_at": "2026-12-26T21:22:26.680Z"
+          "verified_at": "2026-12-27T00:20:59.272Z"
         },
         {
           "source": "SportAPI.ai",
           "provider": "sportapi.ai",
           "source_url": "https://sportapi.ai/",
           "external_id": "12448",
-          "verified_at": "2026-12-26T06:43:23.414Z"
+          "verified_at": "2026-12-27T00:20:10.902Z"
+        }
+      ],
+      "invalid_records": []
+    },
+    {
+      "match_id": "sportapi-basketball:28642",
+      "sport": "basketball",
+      "home": "Mexico City Capitanes",
+      "away": "Valley Suns",
+      "kickoff_utc": "2026-12-27T22:00:00.000Z",
+      "status": "single_source_review",
+      "independent_source_count": 1,
+      "providers": [
+        "sportapi.ai"
+      ],
+      "valid_source_records": 1,
+      "invalid_source_records": 0,
+      "latest_verified_at": "2026-12-27T00:20:10.902Z",
+      "evidence": [
+        {
+          "source": "SportAPI.ai",
+          "provider": "sportapi.ai",
+          "source_url": "https://sportapi.ai/",
+          "external_id": "28642",
+          "verified_at": "2026-12-27T00:20:10.902Z"
         }
       ],
       "invalid_records": []
@@ -1315,7 +1450,7 @@
       ],
       "valid_source_records": 2,
       "invalid_source_records": 2,
-      "latest_verified_at": "2026-12-26T06:43:23.414Z",
+      "latest_verified_at": "2026-12-27T00:20:10.902Z",
       "evidence": [
         {
           "source": "ESPN",
@@ -1329,7 +1464,7 @@
           "provider": "sportapi.ai",
           "source_url": "https://sportapi.ai/",
           "external_id": "1911",
-          "verified_at": "2026-12-26T06:43:23.414Z"
+          "verified_at": "2026-12-27T00:20:10.902Z"
         }
       ],
       "invalid_records": [
@@ -1348,7 +1483,7 @@
           "provider": "balldontlie.io",
           "source_url": "https://api.balldontlie.io/v1/games",
           "external_id": "21718365",
-          "verified_at": "2026-12-26T00:00:54.219Z",
+          "verified_at": "2026-12-27T00:19:53.878Z",
           "reasons": [
             "upstream_independence_not_verified"
           ]
@@ -1369,7 +1504,7 @@
       ],
       "valid_source_records": 2,
       "invalid_source_records": 2,
-      "latest_verified_at": "2026-12-26T06:43:23.414Z",
+      "latest_verified_at": "2026-12-27T00:20:10.902Z",
       "evidence": [
         {
           "source": "ESPN",
@@ -1383,7 +1518,7 @@
           "provider": "sportapi.ai",
           "source_url": "https://sportapi.ai/",
           "external_id": "1913",
-          "verified_at": "2026-12-26T06:43:23.414Z"
+          "verified_at": "2026-12-27T00:20:10.902Z"
         }
       ],
       "invalid_records": [
@@ -1402,7 +1537,7 @@
           "provider": "balldontlie.io",
           "source_url": "https://api.balldontlie.io/v1/games",
           "external_id": "21718367",
-          "verified_at": "2026-12-26T00:00:54.219Z",
+          "verified_at": "2026-12-27T00:19:53.878Z",
           "reasons": [
             "upstream_independence_not_verified"
           ]
@@ -1423,7 +1558,7 @@
       ],
       "valid_source_records": 2,
       "invalid_source_records": 2,
-      "latest_verified_at": "2026-12-26T06:43:23.414Z",
+      "latest_verified_at": "2026-12-27T00:20:10.902Z",
       "evidence": [
         {
           "source": "ESPN",
@@ -1437,7 +1572,7 @@
           "provider": "sportapi.ai",
           "source_url": "https://sportapi.ai/",
           "external_id": "1914",
-          "verified_at": "2026-12-26T06:43:23.414Z"
+          "verified_at": "2026-12-27T00:20:10.902Z"
         }
       ],
       "invalid_records": [
@@ -1456,7 +1591,7 @@
           "provider": "balldontlie.io",
           "source_url": "https://api.balldontlie.io/v1/games",
           "external_id": "21718368",
-          "verified_at": "2026-12-26T00:00:54.219Z",
+          "verified_at": "2026-12-27T00:19:53.878Z",
           "reasons": [
             "upstream_independence_not_verified"
           ]
@@ -1477,7 +1612,7 @@
       ],
       "valid_source_records": 2,
       "invalid_source_records": 2,
-      "latest_verified_at": "2026-12-26T06:43:23.414Z",
+      "latest_verified_at": "2026-12-27T00:20:10.902Z",
       "evidence": [
         {
           "source": "ESPN",
@@ -1491,7 +1626,7 @@
           "provider": "sportapi.ai",
           "source_url": "https://sportapi.ai/",
           "external_id": "1915",
-          "verified_at": "2026-12-26T06:43:23.414Z"
+          "verified_at": "2026-12-27T00:20:10.902Z"
         }
       ],
       "invalid_records": [
@@ -1510,7 +1645,7 @@
           "provider": "balldontlie.io",
           "source_url": "https://api.balldontlie.io/v1/games",
           "external_id": "21718369",
-          "verified_at": "2026-12-26T00:00:54.219Z",
+          "verified_at": "2026-12-27T00:19:53.878Z",
           "reasons": [
             "upstream_independence_not_verified"
           ]
@@ -1530,17 +1665,53 @@
       ],
       "valid_source_records": 1,
       "invalid_source_records": 0,
-      "latest_verified_at": "2026-12-26T06:43:23.414Z",
+      "latest_verified_at": "2026-12-27T00:20:10.902Z",
       "evidence": [
         {
           "source": "SportAPI.ai",
           "provider": "sportapi.ai",
           "source_url": "https://sportapi.ai/",
           "external_id": "28643",
-          "verified_at": "2026-12-26T06:43:23.414Z"
+          "verified_at": "2026-12-27T00:20:10.902Z"
         }
       ],
       "invalid_records": []
+    },
+    {
+      "match_id": "balldontlie-nba-21718366",
+      "sport": "basketball",
+      "home": "Miami Heat",
+      "away": "Charlotte Hornets",
+      "kickoff_utc": "2026-12-27T23:00:00.000Z",
+      "status": "single_source_review",
+      "independent_source_count": 1,
+      "providers": [
+        "sportapi.ai"
+      ],
+      "valid_source_records": 1,
+      "invalid_source_records": 1,
+      "latest_verified_at": "2026-12-27T00:20:10.902Z",
+      "evidence": [
+        {
+          "source": "SportAPI.ai",
+          "provider": "sportapi.ai",
+          "source_url": "https://sportapi.ai/",
+          "external_id": "1912",
+          "verified_at": "2026-12-27T00:20:10.902Z"
+        }
+      ],
+      "invalid_records": [
+        {
+          "source": "BALLDONTLIE",
+          "provider": "balldontlie.io",
+          "source_url": "https://api.balldontlie.io/v1/games",
+          "external_id": "21718366",
+          "verified_at": "2026-12-27T00:19:53.878Z",
+          "reasons": [
+            "upstream_independence_not_verified"
+          ]
+        }
+      ]
     },
     {
       "match_id": "espn-basketball-401910201",
@@ -1556,7 +1727,7 @@
       ],
       "valid_source_records": 2,
       "invalid_source_records": 2,
-      "latest_verified_at": "2026-12-26T06:43:23.414Z",
+      "latest_verified_at": "2026-12-27T00:20:10.902Z",
       "evidence": [
         {
           "source": "ESPN",
@@ -1570,7 +1741,7 @@
           "provider": "sportapi.ai",
           "source_url": "https://sportapi.ai/",
           "external_id": "1916",
-          "verified_at": "2026-12-26T06:43:23.414Z"
+          "verified_at": "2026-12-27T00:20:10.902Z"
         }
       ],
       "invalid_records": [
@@ -1589,7 +1760,7 @@
           "provider": "balldontlie.io",
           "source_url": "https://api.balldontlie.io/v1/games",
           "external_id": "21718370",
-          "verified_at": "2026-12-26T00:00:54.219Z",
+          "verified_at": "2026-12-27T00:19:53.878Z",
           "reasons": [
             "upstream_independence_not_verified"
           ]
@@ -1610,7 +1781,7 @@
       ],
       "valid_source_records": 2,
       "invalid_source_records": 2,
-      "latest_verified_at": "2026-12-26T06:43:23.414Z",
+      "latest_verified_at": "2026-12-27T00:20:10.902Z",
       "evidence": [
         {
           "source": "ESPN",
@@ -1624,7 +1795,7 @@
           "provider": "sportapi.ai",
           "source_url": "https://sportapi.ai/",
           "external_id": "1917",
-          "verified_at": "2026-12-26T06:43:23.414Z"
+          "verified_at": "2026-12-27T00:20:10.902Z"
         }
       ],
       "invalid_records": [
@@ -1643,7 +1814,7 @@
           "provider": "balldontlie.io",
           "source_url": "https://api.balldontlie.io/v1/games",
           "external_id": "21718371",
-          "verified_at": "2026-12-26T00:00:54.219Z",
+          "verified_at": "2026-12-27T00:19:53.878Z",
           "reasons": [
             "upstream_independence_not_verified"
           ]
@@ -1663,14 +1834,14 @@
       ],
       "valid_source_records": 1,
       "invalid_source_records": 0,
-      "latest_verified_at": "2026-12-26T06:43:23.414Z",
+      "latest_verified_at": "2026-12-27T00:20:10.902Z",
       "evidence": [
         {
           "source": "SportAPI.ai",
           "provider": "sportapi.ai",
           "source_url": "https://sportapi.ai/",
           "external_id": "28644",
-          "verified_at": "2026-12-26T06:43:23.414Z"
+          "verified_at": "2026-12-27T00:20:10.902Z"
         }
       ],
       "invalid_records": []
@@ -1689,7 +1860,7 @@
       ],
       "valid_source_records": 2,
       "invalid_source_records": 2,
-      "latest_verified_at": "2026-12-26T06:43:23.414Z",
+      "latest_verified_at": "2026-12-27T00:20:10.902Z",
       "evidence": [
         {
           "source": "ESPN",
@@ -1703,7 +1874,7 @@
           "provider": "sportapi.ai",
           "source_url": "https://sportapi.ai/",
           "external_id": "1918",
-          "verified_at": "2026-12-26T06:43:23.414Z"
+          "verified_at": "2026-12-27T00:20:10.902Z"
         }
       ],
       "invalid_records": [
@@ -1722,7 +1893,7 @@
           "provider": "balldontlie.io",
           "source_url": "https://api.balldontlie.io/v1/games",
           "external_id": "21718372",
-          "verified_at": "2026-12-26T00:00:54.219Z",
+          "verified_at": "2026-12-27T00:19:53.878Z",
           "reasons": [
             "upstream_independence_not_verified"
           ]
@@ -1743,7 +1914,7 @@
       ],
       "valid_source_records": 2,
       "invalid_source_records": 2,
-      "latest_verified_at": "2026-12-26T06:43:23.414Z",
+      "latest_verified_at": "2026-12-27T00:20:10.902Z",
       "evidence": [
         {
           "source": "ESPN",
@@ -1757,7 +1928,7 @@
           "provider": "sportapi.ai",
           "source_url": "https://sportapi.ai/",
           "external_id": "1919",
-          "verified_at": "2026-12-26T06:43:23.414Z"
+          "verified_at": "2026-12-27T00:20:10.902Z"
         }
       ],
       "invalid_records": [
@@ -1776,7 +1947,7 @@
           "provider": "balldontlie.io",
           "source_url": "https://api.balldontlie.io/v1/games",
           "external_id": "21718373",
-          "verified_at": "2026-12-26T00:00:54.219Z",
+          "verified_at": "2026-12-27T00:19:53.878Z",
           "reasons": [
             "upstream_independence_not_verified"
           ]
@@ -1797,7 +1968,7 @@
       ],
       "valid_source_records": 2,
       "invalid_source_records": 2,
-      "latest_verified_at": "2026-12-26T06:43:23.414Z",
+      "latest_verified_at": "2026-12-27T00:20:10.902Z",
       "evidence": [
         {
           "source": "ESPN",
@@ -1811,7 +1982,7 @@
           "provider": "sportapi.ai",
           "source_url": "https://sportapi.ai/",
           "external_id": "1920",
-          "verified_at": "2026-12-26T06:43:23.414Z"
+          "verified_at": "2026-12-27T00:20:10.902Z"
         }
       ],
       "invalid_records": [
@@ -1830,7 +2001,7 @@
           "provider": "balldontlie.io",
           "source_url": "https://api.balldontlie.io/v1/games",
           "external_id": "21718374",
-          "verified_at": "2026-12-26T00:00:54.219Z",
+          "verified_at": "2026-12-27T00:19:53.878Z",
           "reasons": [
             "upstream_independence_not_verified"
           ]
@@ -1851,7 +2022,7 @@
       ],
       "valid_source_records": 2,
       "invalid_source_records": 2,
-      "latest_verified_at": "2026-12-26T06:43:23.414Z",
+      "latest_verified_at": "2026-12-27T00:20:10.902Z",
       "evidence": [
         {
           "source": "ESPN",
@@ -1865,7 +2036,7 @@
           "provider": "sportapi.ai",
           "source_url": "https://sportapi.ai/",
           "external_id": "1921",
-          "verified_at": "2026-12-26T06:43:23.414Z"
+          "verified_at": "2026-12-27T00:20:10.902Z"
         }
       ],
       "invalid_records": [
@@ -1884,12 +2055,37 @@
           "provider": "balldontlie.io",
           "source_url": "https://api.balldontlie.io/v1/games",
           "external_id": "21718375",
-          "verified_at": "2026-12-26T00:00:54.219Z",
+          "verified_at": "2026-12-27T00:19:53.878Z",
           "reasons": [
             "upstream_independence_not_verified"
           ]
         }
       ]
+    },
+    {
+      "match_id": "sportapi-basketball:28645",
+      "sport": "basketball",
+      "home": "Santa Cruz Warriors",
+      "away": "Rio Grande Valley Vipers",
+      "kickoff_utc": "2026-12-28T02:00:00.000Z",
+      "status": "single_source_review",
+      "independent_source_count": 1,
+      "providers": [
+        "sportapi.ai"
+      ],
+      "valid_source_records": 1,
+      "invalid_source_records": 0,
+      "latest_verified_at": "2026-12-27T00:20:10.902Z",
+      "evidence": [
+        {
+          "source": "SportAPI.ai",
+          "provider": "sportapi.ai",
+          "source_url": "https://sportapi.ai/",
+          "external_id": "28645",
+          "verified_at": "2026-12-27T00:20:10.902Z"
+        }
+      ],
+      "invalid_records": []
     },
     {
       "match_id": "sportapi-football:19467744",
@@ -1904,14 +2100,14 @@
       ],
       "valid_source_records": 1,
       "invalid_source_records": 0,
-      "latest_verified_at": "2026-12-26T06:43:23.414Z",
+      "latest_verified_at": "2026-12-27T00:20:10.902Z",
       "evidence": [
         {
           "source": "SportAPI.ai",
           "provider": "sportapi.ai",
           "source_url": "https://sportapi.ai/",
           "external_id": "19467744",
-          "verified_at": "2026-12-26T06:43:23.414Z"
+          "verified_at": "2026-12-27T00:20:10.902Z"
         }
       ],
       "invalid_records": []
@@ -1929,14 +2125,14 @@
       ],
       "valid_source_records": 1,
       "invalid_source_records": 0,
-      "latest_verified_at": "2026-12-26T06:43:23.414Z",
+      "latest_verified_at": "2026-12-27T00:20:10.902Z",
       "evidence": [
         {
           "source": "SportAPI.ai",
           "provider": "sportapi.ai",
           "source_url": "https://sportapi.ai/",
           "external_id": "19467743",
-          "verified_at": "2026-12-26T06:43:23.414Z"
+          "verified_at": "2026-12-27T00:20:10.902Z"
         }
       ],
       "invalid_records": []
@@ -1954,14 +2150,14 @@
       ],
       "valid_source_records": 1,
       "invalid_source_records": 0,
-      "latest_verified_at": "2026-12-26T06:43:23.414Z",
+      "latest_verified_at": "2026-12-27T00:20:10.902Z",
       "evidence": [
         {
           "source": "SportAPI.ai",
           "provider": "sportapi.ai",
           "source_url": "https://sportapi.ai/",
           "external_id": "19467679",
-          "verified_at": "2026-12-26T06:43:23.414Z"
+          "verified_at": "2026-12-27T00:20:10.902Z"
         }
       ],
       "invalid_records": []
@@ -1979,14 +2175,14 @@
       ],
       "valid_source_records": 1,
       "invalid_source_records": 0,
-      "latest_verified_at": "2026-12-26T06:43:23.414Z",
+      "latest_verified_at": "2026-12-27T00:20:10.902Z",
       "evidence": [
         {
           "source": "SportAPI.ai",
           "provider": "sportapi.ai",
           "source_url": "https://sportapi.ai/",
           "external_id": "19467680",
-          "verified_at": "2026-12-26T06:43:23.414Z"
+          "verified_at": "2026-12-27T00:20:10.902Z"
         }
       ],
       "invalid_records": []
@@ -2004,14 +2200,14 @@
       ],
       "valid_source_records": 1,
       "invalid_source_records": 0,
-      "latest_verified_at": "2026-12-26T06:43:23.414Z",
+      "latest_verified_at": "2026-12-27T00:20:10.902Z",
       "evidence": [
         {
           "source": "SportAPI.ai",
           "provider": "sportapi.ai",
           "source_url": "https://sportapi.ai/",
           "external_id": "19467681",
-          "verified_at": "2026-12-26T06:43:23.414Z"
+          "verified_at": "2026-12-27T00:20:10.902Z"
         }
       ],
       "invalid_records": []
@@ -2029,14 +2225,14 @@
       ],
       "valid_source_records": 1,
       "invalid_source_records": 0,
-      "latest_verified_at": "2026-12-26T06:43:23.414Z",
+      "latest_verified_at": "2026-12-27T00:20:10.902Z",
       "evidence": [
         {
           "source": "SportAPI.ai",
           "provider": "sportapi.ai",
           "source_url": "https://sportapi.ai/",
           "external_id": "19467682",
-          "verified_at": "2026-12-26T06:43:23.414Z"
+          "verified_at": "2026-12-27T00:20:10.902Z"
         }
       ],
       "invalid_records": []
@@ -2054,14 +2250,14 @@
       ],
       "valid_source_records": 1,
       "invalid_source_records": 0,
-      "latest_verified_at": "2026-12-26T06:43:23.414Z",
+      "latest_verified_at": "2026-12-27T00:20:10.902Z",
       "evidence": [
         {
           "source": "SportAPI.ai",
           "provider": "sportapi.ai",
           "source_url": "https://sportapi.ai/",
           "external_id": "19467683",
-          "verified_at": "2026-12-26T06:43:23.414Z"
+          "verified_at": "2026-12-27T00:20:10.902Z"
         }
       ],
       "invalid_records": []
@@ -2079,14 +2275,14 @@
       ],
       "valid_source_records": 1,
       "invalid_source_records": 0,
-      "latest_verified_at": "2026-12-26T06:43:23.414Z",
+      "latest_verified_at": "2026-12-27T00:20:10.902Z",
       "evidence": [
         {
           "source": "SportAPI.ai",
           "provider": "sportapi.ai",
           "source_url": "https://sportapi.ai/",
           "external_id": "19467684",
-          "verified_at": "2026-12-26T06:43:23.414Z"
+          "verified_at": "2026-12-27T00:20:10.902Z"
         }
       ],
       "invalid_records": []
@@ -2104,14 +2300,14 @@
       ],
       "valid_source_records": 1,
       "invalid_source_records": 0,
-      "latest_verified_at": "2026-12-26T06:43:23.414Z",
+      "latest_verified_at": "2026-12-27T00:20:10.902Z",
       "evidence": [
         {
           "source": "SportAPI.ai",
           "provider": "sportapi.ai",
           "source_url": "https://sportapi.ai/",
           "external_id": "19467685",
-          "verified_at": "2026-12-26T06:43:23.414Z"
+          "verified_at": "2026-12-27T00:20:10.902Z"
         }
       ],
       "invalid_records": []
@@ -2129,14 +2325,14 @@
       ],
       "valid_source_records": 1,
       "invalid_source_records": 0,
-      "latest_verified_at": "2026-12-26T06:43:23.414Z",
+      "latest_verified_at": "2026-12-27T00:20:10.902Z",
       "evidence": [
         {
           "source": "SportAPI.ai",
           "provider": "sportapi.ai",
           "source_url": "https://sportapi.ai/",
           "external_id": "19467686",
-          "verified_at": "2026-12-26T06:43:23.414Z"
+          "verified_at": "2026-12-27T00:20:10.902Z"
         }
       ],
       "invalid_records": []
@@ -2154,14 +2350,14 @@
       ],
       "valid_source_records": 1,
       "invalid_source_records": 0,
-      "latest_verified_at": "2026-12-26T06:43:23.414Z",
+      "latest_verified_at": "2026-12-27T00:20:10.902Z",
       "evidence": [
         {
           "source": "SportAPI.ai",
           "provider": "sportapi.ai",
           "source_url": "https://sportapi.ai/",
           "external_id": "19467687",
-          "verified_at": "2026-12-26T06:43:23.414Z"
+          "verified_at": "2026-12-27T00:20:10.902Z"
         }
       ],
       "invalid_records": []
@@ -2179,14 +2375,14 @@
       ],
       "valid_source_records": 1,
       "invalid_source_records": 0,
-      "latest_verified_at": "2026-12-26T06:43:23.414Z",
+      "latest_verified_at": "2026-12-27T00:20:10.902Z",
       "evidence": [
         {
           "source": "SportAPI.ai",
           "provider": "sportapi.ai",
           "source_url": "https://sportapi.ai/",
           "external_id": "19467688",
-          "verified_at": "2026-12-26T06:43:23.414Z"
+          "verified_at": "2026-12-27T00:20:10.902Z"
         }
       ],
       "invalid_records": []
@@ -2204,14 +2400,14 @@
       ],
       "valid_source_records": 1,
       "invalid_source_records": 0,
-      "latest_verified_at": "2026-12-26T06:43:23.414Z",
+      "latest_verified_at": "2026-12-27T00:20:10.902Z",
       "evidence": [
         {
           "source": "SportAPI.ai",
           "provider": "sportapi.ai",
           "source_url": "https://sportapi.ai/",
           "external_id": "19467689",
-          "verified_at": "2026-12-26T06:43:23.414Z"
+          "verified_at": "2026-12-27T00:20:10.902Z"
         }
       ],
       "invalid_records": []
@@ -2229,14 +2425,14 @@
       ],
       "valid_source_records": 1,
       "invalid_source_records": 0,
-      "latest_verified_at": "2026-12-26T06:43:23.414Z",
+      "latest_verified_at": "2026-12-27T00:20:10.902Z",
       "evidence": [
         {
           "source": "SportAPI.ai",
           "provider": "sportapi.ai",
           "source_url": "https://sportapi.ai/",
           "external_id": "19467690",
-          "verified_at": "2026-12-26T06:43:23.414Z"
+          "verified_at": "2026-12-27T00:20:10.902Z"
         }
       ],
       "invalid_records": []
@@ -2254,14 +2450,14 @@
       ],
       "valid_source_records": 1,
       "invalid_source_records": 0,
-      "latest_verified_at": "2026-12-26T06:43:23.414Z",
+      "latest_verified_at": "2026-12-27T00:20:10.902Z",
       "evidence": [
         {
           "source": "SportAPI.ai",
           "provider": "sportapi.ai",
           "source_url": "https://sportapi.ai/",
           "external_id": "19467691",
-          "verified_at": "2026-12-26T06:43:23.414Z"
+          "verified_at": "2026-12-27T00:20:10.902Z"
         }
       ],
       "invalid_records": []
@@ -2279,14 +2475,14 @@
       ],
       "valid_source_records": 1,
       "invalid_source_records": 0,
-      "latest_verified_at": "2026-12-26T06:43:23.414Z",
+      "latest_verified_at": "2026-12-27T00:20:10.902Z",
       "evidence": [
         {
           "source": "SportAPI.ai",
           "provider": "sportapi.ai",
           "source_url": "https://sportapi.ai/",
           "external_id": "19467692",
-          "verified_at": "2026-12-26T06:43:23.414Z"
+          "verified_at": "2026-12-27T00:20:10.902Z"
         }
       ],
       "invalid_records": []
@@ -2304,14 +2500,14 @@
       ],
       "valid_source_records": 1,
       "invalid_source_records": 0,
-      "latest_verified_at": "2026-12-26T06:43:23.414Z",
+      "latest_verified_at": "2026-12-27T00:20:10.902Z",
       "evidence": [
         {
           "source": "SportAPI.ai",
           "provider": "sportapi.ai",
           "source_url": "https://sportapi.ai/",
           "external_id": "19467693",
-          "verified_at": "2026-12-26T06:43:23.414Z"
+          "verified_at": "2026-12-27T00:20:10.902Z"
         }
       ],
       "invalid_records": []
@@ -2329,14 +2525,14 @@
       ],
       "valid_source_records": 1,
       "invalid_source_records": 0,
-      "latest_verified_at": "2026-12-26T06:43:23.414Z",
+      "latest_verified_at": "2026-12-27T00:20:10.902Z",
       "evidence": [
         {
           "source": "SportAPI.ai",
           "provider": "sportapi.ai",
           "source_url": "https://sportapi.ai/",
           "external_id": "19467694",
-          "verified_at": "2026-12-26T06:43:23.414Z"
+          "verified_at": "2026-12-27T00:20:10.902Z"
         }
       ],
       "invalid_records": []
@@ -2354,14 +2550,14 @@
       ],
       "valid_source_records": 1,
       "invalid_source_records": 0,
-      "latest_verified_at": "2026-12-26T06:43:23.414Z",
+      "latest_verified_at": "2026-12-27T00:20:10.902Z",
       "evidence": [
         {
           "source": "SportAPI.ai",
           "provider": "sportapi.ai",
           "source_url": "https://sportapi.ai/",
           "external_id": "19467695",
-          "verified_at": "2026-12-26T06:43:23.414Z"
+          "verified_at": "2026-12-27T00:20:10.902Z"
         }
       ],
       "invalid_records": []
@@ -2379,14 +2575,14 @@
       ],
       "valid_source_records": 1,
       "invalid_source_records": 0,
-      "latest_verified_at": "2026-12-26T06:43:23.414Z",
+      "latest_verified_at": "2026-12-27T00:20:10.902Z",
       "evidence": [
         {
           "source": "SportAPI.ai",
           "provider": "sportapi.ai",
           "source_url": "https://sportapi.ai/",
           "external_id": "19467696",
-          "verified_at": "2026-12-26T06:43:23.414Z"
+          "verified_at": "2026-12-27T00:20:10.902Z"
         }
       ],
       "invalid_records": []
@@ -2404,14 +2600,14 @@
       ],
       "valid_source_records": 1,
       "invalid_source_records": 0,
-      "latest_verified_at": "2026-12-26T06:43:23.414Z",
+      "latest_verified_at": "2026-12-27T00:20:10.902Z",
       "evidence": [
         {
           "source": "SportAPI.ai",
           "provider": "sportapi.ai",
           "source_url": "https://sportapi.ai/",
           "external_id": "19467697",
-          "verified_at": "2026-12-26T06:43:23.414Z"
+          "verified_at": "2026-12-27T00:20:10.902Z"
         }
       ],
       "invalid_records": []
@@ -2429,14 +2625,14 @@
       ],
       "valid_source_records": 1,
       "invalid_source_records": 0,
-      "latest_verified_at": "2026-12-26T06:43:23.414Z",
+      "latest_verified_at": "2026-12-27T00:20:10.902Z",
       "evidence": [
         {
           "source": "SportAPI.ai",
           "provider": "sportapi.ai",
           "source_url": "https://sportapi.ai/",
           "external_id": "19467698",
-          "verified_at": "2026-12-26T06:43:23.414Z"
+          "verified_at": "2026-12-27T00:20:10.902Z"
         }
       ],
       "invalid_records": []
@@ -2454,14 +2650,14 @@
       ],
       "valid_source_records": 1,
       "invalid_source_records": 0,
-      "latest_verified_at": "2026-12-26T06:43:23.414Z",
+      "latest_verified_at": "2026-12-27T00:20:10.902Z",
       "evidence": [
         {
           "source": "SportAPI.ai",
           "provider": "sportapi.ai",
           "source_url": "https://sportapi.ai/",
           "external_id": "19467699",
-          "verified_at": "2026-12-26T06:43:23.414Z"
+          "verified_at": "2026-12-27T00:20:10.902Z"
         }
       ],
       "invalid_records": []
@@ -2479,14 +2675,14 @@
       ],
       "valid_source_records": 1,
       "invalid_source_records": 0,
-      "latest_verified_at": "2026-12-26T06:43:23.414Z",
+      "latest_verified_at": "2026-12-27T00:20:10.902Z",
       "evidence": [
         {
           "source": "SportAPI.ai",
           "provider": "sportapi.ai",
           "source_url": "https://sportapi.ai/",
           "external_id": "19467700",
-          "verified_at": "2026-12-26T06:43:23.414Z"
+          "verified_at": "2026-12-27T00:20:10.902Z"
         }
       ],
       "invalid_records": []
@@ -2504,14 +2700,14 @@
       ],
       "valid_source_records": 1,
       "invalid_source_records": 0,
-      "latest_verified_at": "2026-12-26T06:43:23.414Z",
+      "latest_verified_at": "2026-12-27T00:20:10.902Z",
       "evidence": [
         {
           "source": "SportAPI.ai",
           "provider": "sportapi.ai",
           "source_url": "https://sportapi.ai/",
           "external_id": "19467701",
-          "verified_at": "2026-12-26T06:43:23.414Z"
+          "verified_at": "2026-12-27T00:20:10.902Z"
         }
       ],
       "invalid_records": []
@@ -2529,14 +2725,14 @@
       ],
       "valid_source_records": 1,
       "invalid_source_records": 0,
-      "latest_verified_at": "2026-12-26T06:43:23.414Z",
+      "latest_verified_at": "2026-12-27T00:20:10.902Z",
       "evidence": [
         {
           "source": "SportAPI.ai",
           "provider": "sportapi.ai",
           "source_url": "https://sportapi.ai/",
           "external_id": "19467702",
-          "verified_at": "2026-12-26T06:43:23.414Z"
+          "verified_at": "2026-12-27T00:20:10.902Z"
         }
       ],
       "invalid_records": []
@@ -2554,14 +2750,14 @@
       ],
       "valid_source_records": 1,
       "invalid_source_records": 0,
-      "latest_verified_at": "2026-12-26T06:43:23.414Z",
+      "latest_verified_at": "2026-12-27T00:20:10.902Z",
       "evidence": [
         {
           "source": "SportAPI.ai",
           "provider": "sportapi.ai",
           "source_url": "https://sportapi.ai/",
           "external_id": "19467703",
-          "verified_at": "2026-12-26T06:43:23.414Z"
+          "verified_at": "2026-12-27T00:20:10.902Z"
         }
       ],
       "invalid_records": []
@@ -2579,14 +2775,14 @@
       ],
       "valid_source_records": 1,
       "invalid_source_records": 0,
-      "latest_verified_at": "2026-12-26T06:43:23.414Z",
+      "latest_verified_at": "2026-12-27T00:20:10.902Z",
       "evidence": [
         {
           "source": "SportAPI.ai",
           "provider": "sportapi.ai",
           "source_url": "https://sportapi.ai/",
           "external_id": "19467704",
-          "verified_at": "2026-12-26T06:43:23.414Z"
+          "verified_at": "2026-12-27T00:20:10.902Z"
         }
       ],
       "invalid_records": []
@@ -2604,14 +2800,14 @@
       ],
       "valid_source_records": 1,
       "invalid_source_records": 0,
-      "latest_verified_at": "2026-12-26T06:43:23.414Z",
+      "latest_verified_at": "2026-12-27T00:20:10.902Z",
       "evidence": [
         {
           "source": "SportAPI.ai",
           "provider": "sportapi.ai",
           "source_url": "https://sportapi.ai/",
           "external_id": "19467705",
-          "verified_at": "2026-12-26T06:43:23.414Z"
+          "verified_at": "2026-12-27T00:20:10.902Z"
         }
       ],
       "invalid_records": []
@@ -2629,14 +2825,14 @@
       ],
       "valid_source_records": 1,
       "invalid_source_records": 0,
-      "latest_verified_at": "2026-12-26T06:43:23.414Z",
+      "latest_verified_at": "2026-12-27T00:20:10.902Z",
       "evidence": [
         {
           "source": "SportAPI.ai",
           "provider": "sportapi.ai",
           "source_url": "https://sportapi.ai/",
           "external_id": "19467706",
-          "verified_at": "2026-12-26T06:43:23.414Z"
+          "verified_at": "2026-12-27T00:20:10.902Z"
         }
       ],
       "invalid_records": []
@@ -2654,14 +2850,14 @@
       ],
       "valid_source_records": 1,
       "invalid_source_records": 0,
-      "latest_verified_at": "2026-12-26T06:43:23.414Z",
+      "latest_verified_at": "2026-12-27T00:20:10.902Z",
       "evidence": [
         {
           "source": "SportAPI.ai",
           "provider": "sportapi.ai",
           "source_url": "https://sportapi.ai/",
           "external_id": "19467707",
-          "verified_at": "2026-12-26T06:43:23.414Z"
+          "verified_at": "2026-12-27T00:20:10.902Z"
         }
       ],
       "invalid_records": []
@@ -2679,14 +2875,14 @@
       ],
       "valid_source_records": 1,
       "invalid_source_records": 0,
-      "latest_verified_at": "2026-12-26T06:43:23.414Z",
+      "latest_verified_at": "2026-12-27T00:20:10.902Z",
       "evidence": [
         {
           "source": "SportAPI.ai",
           "provider": "sportapi.ai",
           "source_url": "https://sportapi.ai/",
           "external_id": "19467708",
-          "verified_at": "2026-12-26T06:43:23.414Z"
+          "verified_at": "2026-12-27T00:20:10.902Z"
         }
       ],
       "invalid_records": []
@@ -2704,14 +2900,14 @@
       ],
       "valid_source_records": 1,
       "invalid_source_records": 0,
-      "latest_verified_at": "2026-12-26T06:43:23.414Z",
+      "latest_verified_at": "2026-12-27T00:20:10.902Z",
       "evidence": [
         {
           "source": "SportAPI.ai",
           "provider": "sportapi.ai",
           "source_url": "https://sportapi.ai/",
           "external_id": "19467709",
-          "verified_at": "2026-12-26T06:43:23.414Z"
+          "verified_at": "2026-12-27T00:20:10.902Z"
         }
       ],
       "invalid_records": []
@@ -2729,14 +2925,14 @@
       ],
       "valid_source_records": 1,
       "invalid_source_records": 0,
-      "latest_verified_at": "2026-12-26T06:43:23.414Z",
+      "latest_verified_at": "2026-12-27T00:20:10.902Z",
       "evidence": [
         {
           "source": "SportAPI.ai",
           "provider": "sportapi.ai",
           "source_url": "https://sportapi.ai/",
           "external_id": "19467710",
-          "verified_at": "2026-12-26T06:43:23.414Z"
+          "verified_at": "2026-12-27T00:20:10.902Z"
         }
       ],
       "invalid_records": []
@@ -2754,14 +2950,14 @@
       ],
       "valid_source_records": 1,
       "invalid_source_records": 0,
-      "latest_verified_at": "2026-12-26T06:43:23.414Z",
+      "latest_verified_at": "2026-12-27T00:20:10.902Z",
       "evidence": [
         {
           "source": "SportAPI.ai",
           "provider": "sportapi.ai",
           "source_url": "https://sportapi.ai/",
           "external_id": "19554968",
-          "verified_at": "2026-12-26T06:43:23.414Z"
+          "verified_at": "2026-12-27T00:20:10.902Z"
         }
       ],
       "invalid_records": []
@@ -2779,14 +2975,14 @@
       ],
       "valid_source_records": 1,
       "invalid_source_records": 0,
-      "latest_verified_at": "2026-12-26T06:43:23.414Z",
+      "latest_verified_at": "2026-12-27T00:20:10.902Z",
       "evidence": [
         {
           "source": "SportAPI.ai",
           "provider": "sportapi.ai",
           "source_url": "https://sportapi.ai/",
           "external_id": "19554969",
-          "verified_at": "2026-12-26T06:43:23.414Z"
+          "verified_at": "2026-12-27T00:20:10.902Z"
         }
       ],
       "invalid_records": []
@@ -2804,14 +3000,14 @@
       ],
       "valid_source_records": 1,
       "invalid_source_records": 0,
-      "latest_verified_at": "2026-12-26T06:43:23.414Z",
+      "latest_verified_at": "2026-12-27T00:20:10.902Z",
       "evidence": [
         {
           "source": "SportAPI.ai",
           "provider": "sportapi.ai",
           "source_url": "https://sportapi.ai/",
           "external_id": "19554970",
-          "verified_at": "2026-12-26T06:43:23.414Z"
+          "verified_at": "2026-12-27T00:20:10.902Z"
         }
       ],
       "invalid_records": []
@@ -2829,14 +3025,14 @@
       ],
       "valid_source_records": 1,
       "invalid_source_records": 0,
-      "latest_verified_at": "2026-12-26T06:43:23.414Z",
+      "latest_verified_at": "2026-12-27T00:20:10.902Z",
       "evidence": [
         {
           "source": "SportAPI.ai",
           "provider": "sportapi.ai",
           "source_url": "https://sportapi.ai/",
           "external_id": "19554971",
-          "verified_at": "2026-12-26T06:43:23.414Z"
+          "verified_at": "2026-12-27T00:20:10.902Z"
         }
       ],
       "invalid_records": []
@@ -2854,14 +3050,14 @@
       ],
       "valid_source_records": 1,
       "invalid_source_records": 0,
-      "latest_verified_at": "2026-12-26T06:43:23.414Z",
+      "latest_verified_at": "2026-12-27T00:20:10.902Z",
       "evidence": [
         {
           "source": "SportAPI.ai",
           "provider": "sportapi.ai",
           "source_url": "https://sportapi.ai/",
           "external_id": "19554972",
-          "verified_at": "2026-12-26T06:43:23.414Z"
+          "verified_at": "2026-12-27T00:20:10.902Z"
         }
       ],
       "invalid_records": []
@@ -2879,14 +3075,14 @@
       ],
       "valid_source_records": 1,
       "invalid_source_records": 0,
-      "latest_verified_at": "2026-12-26T06:43:23.414Z",
+      "latest_verified_at": "2026-12-27T00:20:10.902Z",
       "evidence": [
         {
           "source": "SportAPI.ai",
           "provider": "sportapi.ai",
           "source_url": "https://sportapi.ai/",
           "external_id": "19554973",
-          "verified_at": "2026-12-26T06:43:23.414Z"
+          "verified_at": "2026-12-27T00:20:10.902Z"
         }
       ],
       "invalid_records": []
@@ -2904,14 +3100,14 @@
       ],
       "valid_source_records": 1,
       "invalid_source_records": 0,
-      "latest_verified_at": "2026-12-26T06:43:23.414Z",
+      "latest_verified_at": "2026-12-27T00:20:10.902Z",
       "evidence": [
         {
           "source": "SportAPI.ai",
           "provider": "sportapi.ai",
           "source_url": "https://sportapi.ai/",
           "external_id": "19554974",
-          "verified_at": "2026-12-26T06:43:23.414Z"
+          "verified_at": "2026-12-27T00:20:10.902Z"
         }
       ],
       "invalid_records": []
@@ -2929,14 +3125,14 @@
       ],
       "valid_source_records": 1,
       "invalid_source_records": 0,
-      "latest_verified_at": "2026-12-26T06:43:23.414Z",
+      "latest_verified_at": "2026-12-27T00:20:10.902Z",
       "evidence": [
         {
           "source": "SportAPI.ai",
           "provider": "sportapi.ai",
           "source_url": "https://sportapi.ai/",
           "external_id": "19554975",
-          "verified_at": "2026-12-26T06:43:23.414Z"
+          "verified_at": "2026-12-27T00:20:10.902Z"
         }
       ],
       "invalid_records": []
@@ -2954,14 +3150,14 @@
       ],
       "valid_source_records": 1,
       "invalid_source_records": 0,
-      "latest_verified_at": "2026-12-26T06:43:23.414Z",
+      "latest_verified_at": "2026-12-27T00:20:10.902Z",
       "evidence": [
         {
           "source": "SportAPI.ai",
           "provider": "sportapi.ai",
           "source_url": "https://sportapi.ai/",
           "external_id": "19554976",
-          "verified_at": "2026-12-26T06:43:23.414Z"
+          "verified_at": "2026-12-27T00:20:10.902Z"
         }
       ],
       "invalid_records": []
@@ -2979,14 +3175,14 @@
       ],
       "valid_source_records": 1,
       "invalid_source_records": 0,
-      "latest_verified_at": "2026-12-26T06:43:23.414Z",
+      "latest_verified_at": "2026-12-27T00:20:10.902Z",
       "evidence": [
         {
           "source": "SportAPI.ai",
           "provider": "sportapi.ai",
           "source_url": "https://sportapi.ai/",
           "external_id": "19554977",
-          "verified_at": "2026-12-26T06:43:23.414Z"
+          "verified_at": "2026-12-27T00:20:10.902Z"
         }
       ],
       "invalid_records": []
@@ -3004,14 +3200,14 @@
       ],
       "valid_source_records": 1,
       "invalid_source_records": 0,
-      "latest_verified_at": "2026-12-26T06:43:23.414Z",
+      "latest_verified_at": "2026-12-27T00:20:10.902Z",
       "evidence": [
         {
           "source": "SportAPI.ai",
           "provider": "sportapi.ai",
           "source_url": "https://sportapi.ai/",
           "external_id": "24446",
-          "verified_at": "2026-12-26T06:43:23.414Z"
+          "verified_at": "2026-12-27T00:20:10.902Z"
         }
       ],
       "invalid_records": []
@@ -3030,7 +3226,7 @@
       ],
       "valid_source_records": 2,
       "invalid_source_records": 0,
-      "latest_verified_at": "2026-12-26T21:22:28.231Z",
+      "latest_verified_at": "2026-12-27T00:20:10.902Z",
       "evidence": [
         {
           "source": "ESPN",
@@ -3044,7 +3240,7 @@
           "provider": "sportapi.ai",
           "source_url": "https://sportapi.ai/",
           "external_id": "12453",
-          "verified_at": "2026-12-26T06:43:23.414Z"
+          "verified_at": "2026-12-27T00:20:10.902Z"
         }
       ],
       "invalid_records": []
@@ -3063,7 +3259,7 @@
       ],
       "valid_source_records": 2,
       "invalid_source_records": 0,
-      "latest_verified_at": "2026-12-26T21:22:28.231Z",
+      "latest_verified_at": "2026-12-27T00:20:10.902Z",
       "evidence": [
         {
           "source": "ESPN",
@@ -3077,7 +3273,7 @@
           "provider": "sportapi.ai",
           "source_url": "https://sportapi.ai/",
           "external_id": "12458",
-          "verified_at": "2026-12-26T06:43:23.414Z"
+          "verified_at": "2026-12-27T00:20:10.902Z"
         }
       ],
       "invalid_records": []
@@ -3120,14 +3316,14 @@
       ],
       "valid_source_records": 1,
       "invalid_source_records": 0,
-      "latest_verified_at": "2026-12-26T06:19:27.950Z",
+      "latest_verified_at": "2026-12-27T00:19:51.737Z",
       "evidence": [
         {
           "source": "football-data.org",
           "provider": "football-data.org",
           "source_url": "https://www.football-data.org/",
           "external_id": "567399",
-          "verified_at": "2026-12-26T06:19:27.950Z"
+          "verified_at": "2026-12-27T00:19:51.737Z"
         }
       ],
       "invalid_records": []
@@ -3145,14 +3341,14 @@
       ],
       "valid_source_records": 1,
       "invalid_source_records": 0,
-      "latest_verified_at": "2026-12-26T06:43:23.414Z",
+      "latest_verified_at": "2026-12-27T00:20:10.902Z",
       "evidence": [
         {
           "source": "SportAPI.ai",
           "provider": "sportapi.ai",
           "source_url": "https://sportapi.ai/",
           "external_id": "19467676",
-          "verified_at": "2026-12-26T06:43:23.414Z"
+          "verified_at": "2026-12-27T00:20:10.902Z"
         }
       ],
       "invalid_records": []
@@ -3170,14 +3366,14 @@
       ],
       "valid_source_records": 1,
       "invalid_source_records": 0,
-      "latest_verified_at": "2026-12-26T06:43:23.414Z",
+      "latest_verified_at": "2026-12-27T00:20:10.902Z",
       "evidence": [
         {
           "source": "SportAPI.ai",
           "provider": "sportapi.ai",
           "source_url": "https://sportapi.ai/",
           "external_id": "24452",
-          "verified_at": "2026-12-26T06:43:23.414Z"
+          "verified_at": "2026-12-27T00:20:10.902Z"
         }
       ],
       "invalid_records": []
@@ -3196,7 +3392,7 @@
       ],
       "valid_source_records": 2,
       "invalid_source_records": 0,
-      "latest_verified_at": "2026-12-26T21:22:28.231Z",
+      "latest_verified_at": "2026-12-27T00:20:10.902Z",
       "evidence": [
         {
           "source": "ESPN",
@@ -3210,7 +3406,7 @@
           "provider": "sportapi.ai",
           "source_url": "https://sportapi.ai/",
           "external_id": "12459",
-          "verified_at": "2026-12-26T06:43:23.414Z"
+          "verified_at": "2026-12-27T00:20:10.902Z"
         }
       ],
       "invalid_records": []
@@ -3229,7 +3425,7 @@
       ],
       "valid_source_records": 2,
       "invalid_source_records": 0,
-      "latest_verified_at": "2026-12-26T06:43:23.414Z",
+      "latest_verified_at": "2026-12-27T00:20:10.902Z",
       "evidence": [
         {
           "source": "ESPN",
@@ -3243,7 +3439,7 @@
           "provider": "sportapi.ai",
           "source_url": "https://sportapi.ai/",
           "external_id": "19467677",
-          "verified_at": "2026-12-26T06:43:23.414Z"
+          "verified_at": "2026-12-27T00:20:10.902Z"
         }
       ],
       "invalid_records": []
@@ -3261,14 +3457,14 @@
       ],
       "valid_source_records": 1,
       "invalid_source_records": 0,
-      "latest_verified_at": "2026-12-26T06:43:23.414Z",
+      "latest_verified_at": "2026-12-27T00:20:10.902Z",
       "evidence": [
         {
           "source": "SportAPI.ai",
           "provider": "sportapi.ai",
           "source_url": "https://sportapi.ai/",
           "external_id": "24445",
-          "verified_at": "2026-12-26T06:43:23.414Z"
+          "verified_at": "2026-12-27T00:20:10.902Z"
         }
       ],
       "invalid_records": []
@@ -3286,14 +3482,14 @@
       ],
       "valid_source_records": 1,
       "invalid_source_records": 0,
-      "latest_verified_at": "2026-12-26T06:43:23.414Z",
+      "latest_verified_at": "2026-12-27T00:20:10.902Z",
       "evidence": [
         {
           "source": "SportAPI.ai",
           "provider": "sportapi.ai",
           "source_url": "https://sportapi.ai/",
           "external_id": "24453",
-          "verified_at": "2026-12-26T06:43:23.414Z"
+          "verified_at": "2026-12-27T00:20:10.902Z"
         }
       ],
       "invalid_records": []
@@ -3311,14 +3507,14 @@
       ],
       "valid_source_records": 1,
       "invalid_source_records": 0,
-      "latest_verified_at": "2026-12-26T06:43:23.414Z",
+      "latest_verified_at": "2026-12-27T00:20:10.902Z",
       "evidence": [
         {
           "source": "SportAPI.ai",
           "provider": "sportapi.ai",
           "source_url": "https://sportapi.ai/",
           "external_id": "24454",
-          "verified_at": "2026-12-26T06:43:23.414Z"
+          "verified_at": "2026-12-27T00:20:10.902Z"
         }
       ],
       "invalid_records": []
@@ -3336,14 +3532,14 @@
       ],
       "valid_source_records": 1,
       "invalid_source_records": 0,
-      "latest_verified_at": "2026-12-26T06:43:23.414Z",
+      "latest_verified_at": "2026-12-27T00:20:10.902Z",
       "evidence": [
         {
           "source": "SportAPI.ai",
           "provider": "sportapi.ai",
           "source_url": "https://sportapi.ai/",
           "external_id": "24455",
-          "verified_at": "2026-12-26T06:43:23.414Z"
+          "verified_at": "2026-12-27T00:20:10.902Z"
         }
       ],
       "invalid_records": []
@@ -3361,14 +3557,14 @@
       ],
       "valid_source_records": 1,
       "invalid_source_records": 0,
-      "latest_verified_at": "2026-12-26T06:43:23.414Z",
+      "latest_verified_at": "2026-12-27T00:20:10.902Z",
       "evidence": [
         {
           "source": "SportAPI.ai",
           "provider": "sportapi.ai",
           "source_url": "https://sportapi.ai/",
           "external_id": "24456",
-          "verified_at": "2026-12-26T06:43:23.414Z"
+          "verified_at": "2026-12-27T00:20:10.902Z"
         }
       ],
       "invalid_records": []
@@ -3387,7 +3583,7 @@
       ],
       "valid_source_records": 2,
       "invalid_source_records": 0,
-      "latest_verified_at": "2026-12-26T21:22:28.231Z",
+      "latest_verified_at": "2026-12-27T00:20:10.902Z",
       "evidence": [
         {
           "source": "ESPN",
@@ -3401,7 +3597,7 @@
           "provider": "sportapi.ai",
           "source_url": "https://sportapi.ai/",
           "external_id": "12451",
-          "verified_at": "2026-12-26T06:43:23.414Z"
+          "verified_at": "2026-12-27T00:20:10.902Z"
         }
       ],
       "invalid_records": []
@@ -3420,7 +3616,7 @@
       ],
       "valid_source_records": 2,
       "invalid_source_records": 0,
-      "latest_verified_at": "2026-12-26T21:22:28.231Z",
+      "latest_verified_at": "2026-12-27T00:20:10.902Z",
       "evidence": [
         {
           "source": "ESPN",
@@ -3434,7 +3630,7 @@
           "provider": "sportapi.ai",
           "source_url": "https://sportapi.ai/",
           "external_id": "12454",
-          "verified_at": "2026-12-26T06:43:23.414Z"
+          "verified_at": "2026-12-27T00:20:10.902Z"
         }
       ],
       "invalid_records": []
@@ -3453,7 +3649,7 @@
       ],
       "valid_source_records": 2,
       "invalid_source_records": 0,
-      "latest_verified_at": "2026-12-26T21:22:28.231Z",
+      "latest_verified_at": "2026-12-27T00:20:10.902Z",
       "evidence": [
         {
           "source": "ESPN",
@@ -3467,7 +3663,7 @@
           "provider": "sportapi.ai",
           "source_url": "https://sportapi.ai/",
           "external_id": "12455",
-          "verified_at": "2026-12-26T06:43:23.414Z"
+          "verified_at": "2026-12-27T00:20:10.902Z"
         }
       ],
       "invalid_records": []
@@ -3486,7 +3682,7 @@
       ],
       "valid_source_records": 2,
       "invalid_source_records": 0,
-      "latest_verified_at": "2026-12-26T21:22:28.232Z",
+      "latest_verified_at": "2026-12-27T00:20:10.902Z",
       "evidence": [
         {
           "source": "ESPN",
@@ -3500,7 +3696,7 @@
           "provider": "sportapi.ai",
           "source_url": "https://sportapi.ai/",
           "external_id": "12460",
-          "verified_at": "2026-12-26T06:43:23.414Z"
+          "verified_at": "2026-12-27T00:20:10.902Z"
         }
       ],
       "invalid_records": []
@@ -3519,7 +3715,7 @@
       ],
       "valid_source_records": 2,
       "invalid_source_records": 0,
-      "latest_verified_at": "2026-12-26T21:22:28.232Z",
+      "latest_verified_at": "2026-12-27T00:20:10.902Z",
       "evidence": [
         {
           "source": "ESPN",
@@ -3533,7 +3729,7 @@
           "provider": "sportapi.ai",
           "source_url": "https://sportapi.ai/",
           "external_id": "12461",
-          "verified_at": "2026-12-26T06:43:23.414Z"
+          "verified_at": "2026-12-27T00:20:10.902Z"
         }
       ],
       "invalid_records": []
@@ -3551,14 +3747,14 @@
       ],
       "valid_source_records": 1,
       "invalid_source_records": 0,
-      "latest_verified_at": "2026-12-26T06:43:23.414Z",
+      "latest_verified_at": "2026-12-27T00:20:10.902Z",
       "evidence": [
         {
           "source": "SportAPI.ai",
           "provider": "sportapi.ai",
           "source_url": "https://sportapi.ai/",
           "external_id": "24457",
-          "verified_at": "2026-12-26T06:43:23.414Z"
+          "verified_at": "2026-12-27T00:20:10.902Z"
         }
       ],
       "invalid_records": []
@@ -3576,14 +3772,14 @@
       ],
       "valid_source_records": 1,
       "invalid_source_records": 0,
-      "latest_verified_at": "2026-12-26T06:43:23.414Z",
+      "latest_verified_at": "2026-12-27T00:20:10.902Z",
       "evidence": [
         {
           "source": "SportAPI.ai",
           "provider": "sportapi.ai",
           "source_url": "https://sportapi.ai/",
           "external_id": "24443",
-          "verified_at": "2026-12-26T06:43:23.414Z"
+          "verified_at": "2026-12-27T00:20:10.902Z"
         }
       ],
       "invalid_records": []
@@ -3601,14 +3797,14 @@
       ],
       "valid_source_records": 1,
       "invalid_source_records": 0,
-      "latest_verified_at": "2026-12-26T06:43:23.414Z",
+      "latest_verified_at": "2026-12-27T00:20:10.902Z",
       "evidence": [
         {
           "source": "SportAPI.ai",
           "provider": "sportapi.ai",
           "source_url": "https://sportapi.ai/",
           "external_id": "24451",
-          "verified_at": "2026-12-26T06:43:23.414Z"
+          "verified_at": "2026-12-27T00:20:10.902Z"
         }
       ],
       "invalid_records": []
@@ -3627,7 +3823,7 @@
       ],
       "valid_source_records": 2,
       "invalid_source_records": 0,
-      "latest_verified_at": "2026-12-26T21:22:28.232Z",
+      "latest_verified_at": "2026-12-27T00:20:10.902Z",
       "evidence": [
         {
           "source": "ESPN",
@@ -3641,7 +3837,7 @@
           "provider": "sportapi.ai",
           "source_url": "https://sportapi.ai/",
           "external_id": "12450",
-          "verified_at": "2026-12-26T06:43:23.414Z"
+          "verified_at": "2026-12-27T00:20:10.902Z"
         }
       ],
       "invalid_records": []
@@ -3660,7 +3856,7 @@
       ],
       "valid_source_records": 2,
       "invalid_source_records": 0,
-      "latest_verified_at": "2026-12-26T21:22:28.232Z",
+      "latest_verified_at": "2026-12-27T00:20:10.902Z",
       "evidence": [
         {
           "source": "ESPN",
@@ -3674,7 +3870,7 @@
           "provider": "sportapi.ai",
           "source_url": "https://sportapi.ai/",
           "external_id": "12462",
-          "verified_at": "2026-12-26T06:43:23.414Z"
+          "verified_at": "2026-12-27T00:20:10.902Z"
         }
       ],
       "invalid_records": []
@@ -3693,7 +3889,7 @@
       ],
       "valid_source_records": 2,
       "invalid_source_records": 0,
-      "latest_verified_at": "2026-12-26T21:22:28.232Z",
+      "latest_verified_at": "2026-12-27T00:20:10.902Z",
       "evidence": [
         {
           "source": "ESPN",
@@ -3707,7 +3903,7 @@
           "provider": "sportapi.ai",
           "source_url": "https://sportapi.ai/",
           "external_id": "12463",
-          "verified_at": "2026-12-26T06:43:23.414Z"
+          "verified_at": "2026-12-27T00:20:10.902Z"
         }
       ],
       "invalid_records": []
@@ -3750,14 +3946,14 @@
       ],
       "valid_source_records": 1,
       "invalid_source_records": 0,
-      "latest_verified_at": "2026-12-26T06:19:27.950Z",
+      "latest_verified_at": "2026-12-27T00:19:51.737Z",
       "evidence": [
         {
           "source": "football-data.org",
           "provider": "football-data.org",
           "source_url": "https://www.football-data.org/",
           "external_id": "567394",
-          "verified_at": "2026-12-26T06:19:27.950Z"
+          "verified_at": "2026-12-27T00:19:51.737Z"
         }
       ],
       "invalid_records": []
@@ -3775,14 +3971,14 @@
       ],
       "valid_source_records": 1,
       "invalid_source_records": 0,
-      "latest_verified_at": "2026-12-26T06:43:23.414Z",
+      "latest_verified_at": "2026-12-27T00:20:10.902Z",
       "evidence": [
         {
           "source": "SportAPI.ai",
           "provider": "sportapi.ai",
           "source_url": "https://sportapi.ai/",
           "external_id": "19467678",
-          "verified_at": "2026-12-26T06:43:23.414Z"
+          "verified_at": "2026-12-27T00:20:10.902Z"
         }
       ],
       "invalid_records": []
@@ -3800,14 +3996,14 @@
       ],
       "valid_source_records": 1,
       "invalid_source_records": 0,
-      "latest_verified_at": "2026-12-26T06:43:23.414Z",
+      "latest_verified_at": "2026-12-27T00:20:10.902Z",
       "evidence": [
         {
           "source": "SportAPI.ai",
           "provider": "sportapi.ai",
           "source_url": "https://sportapi.ai/",
           "external_id": "24450",
-          "verified_at": "2026-12-26T06:43:23.414Z"
+          "verified_at": "2026-12-27T00:20:10.902Z"
         }
       ],
       "invalid_records": []
@@ -3825,14 +4021,664 @@
       ],
       "valid_source_records": 1,
       "invalid_source_records": 0,
-      "latest_verified_at": "2026-12-26T06:43:23.414Z",
+      "latest_verified_at": "2026-12-27T00:20:10.902Z",
       "evidence": [
         {
           "source": "SportAPI.ai",
           "provider": "sportapi.ai",
           "source_url": "https://sportapi.ai/",
           "external_id": "24458",
-          "verified_at": "2026-12-26T06:43:23.414Z"
+          "verified_at": "2026-12-27T00:20:10.902Z"
+        }
+      ],
+      "invalid_records": []
+    },
+    {
+      "match_id": "sportapi-basketball:12464",
+      "sport": "basketball",
+      "home": "UNC Wilmington Seahawks",
+      "away": "Columbia (SC) Fighting Koalas",
+      "kickoff_utc": "2026-12-28T22:00:00.000Z",
+      "status": "single_source_review",
+      "independent_source_count": 1,
+      "providers": [
+        "sportapi.ai"
+      ],
+      "valid_source_records": 1,
+      "invalid_source_records": 0,
+      "latest_verified_at": "2026-12-27T00:20:10.902Z",
+      "evidence": [
+        {
+          "source": "SportAPI.ai",
+          "provider": "sportapi.ai",
+          "source_url": "https://sportapi.ai/",
+          "external_id": "12464",
+          "verified_at": "2026-12-27T00:20:10.902Z"
+        }
+      ],
+      "invalid_records": []
+    },
+    {
+      "match_id": "sportapi-basketball:12465",
+      "sport": "basketball",
+      "home": "Longwood Lancers",
+      "away": "Lynchburg Hornets",
+      "kickoff_utc": "2026-12-28T22:00:00.000Z",
+      "status": "single_source_review",
+      "independent_source_count": 1,
+      "providers": [
+        "sportapi.ai"
+      ],
+      "valid_source_records": 1,
+      "invalid_source_records": 0,
+      "latest_verified_at": "2026-12-27T00:20:10.902Z",
+      "evidence": [
+        {
+          "source": "SportAPI.ai",
+          "provider": "sportapi.ai",
+          "source_url": "https://sportapi.ai/",
+          "external_id": "12465",
+          "verified_at": "2026-12-27T00:20:10.902Z"
+        }
+      ],
+      "invalid_records": []
+    },
+    {
+      "match_id": "sportapi-basketball:12466",
+      "sport": "basketball",
+      "home": "Portland Pilots",
+      "away": "Evergreen State Geoducks",
+      "kickoff_utc": "2026-12-28T22:00:00.000Z",
+      "status": "single_source_review",
+      "independent_source_count": 1,
+      "providers": [
+        "sportapi.ai"
+      ],
+      "valid_source_records": 1,
+      "invalid_source_records": 0,
+      "latest_verified_at": "2026-12-27T00:20:10.902Z",
+      "evidence": [
+        {
+          "source": "SportAPI.ai",
+          "provider": "sportapi.ai",
+          "source_url": "https://sportapi.ai/",
+          "external_id": "12466",
+          "verified_at": "2026-12-27T00:20:10.902Z"
+        }
+      ],
+      "invalid_records": []
+    },
+    {
+      "match_id": "sportapi-basketball:12467",
+      "sport": "basketball",
+      "home": "Old Dominion Monarchs",
+      "away": "Charleston Southern Buccaneers",
+      "kickoff_utc": "2026-12-28T22:00:00.000Z",
+      "status": "single_source_review",
+      "independent_source_count": 1,
+      "providers": [
+        "sportapi.ai"
+      ],
+      "valid_source_records": 1,
+      "invalid_source_records": 0,
+      "latest_verified_at": "2026-12-27T00:20:10.902Z",
+      "evidence": [
+        {
+          "source": "SportAPI.ai",
+          "provider": "sportapi.ai",
+          "source_url": "https://sportapi.ai/",
+          "external_id": "12467",
+          "verified_at": "2026-12-27T00:20:10.902Z"
+        }
+      ],
+      "invalid_records": []
+    },
+    {
+      "match_id": "sportapi-basketball:24449",
+      "sport": "basketball",
+      "home": "Stanford Cardinal Women",
+      "away": "Cal Poly Mustangs Women",
+      "kickoff_utc": "2026-12-28T22:00:00.000Z",
+      "status": "single_source_review",
+      "independent_source_count": 1,
+      "providers": [
+        "sportapi.ai"
+      ],
+      "valid_source_records": 1,
+      "invalid_source_records": 0,
+      "latest_verified_at": "2026-12-27T00:20:10.902Z",
+      "evidence": [
+        {
+          "source": "SportAPI.ai",
+          "provider": "sportapi.ai",
+          "source_url": "https://sportapi.ai/",
+          "external_id": "24449",
+          "verified_at": "2026-12-27T00:20:10.902Z"
+        }
+      ],
+      "invalid_records": []
+    },
+    {
+      "match_id": "sportapi-basketball:24459",
+      "sport": "basketball",
+      "home": "Monmouth Hawks Women",
+      "away": "Cheyney (PA) Wolves Women",
+      "kickoff_utc": "2026-12-28T22:00:00.000Z",
+      "status": "single_source_review",
+      "independent_source_count": 1,
+      "providers": [
+        "sportapi.ai"
+      ],
+      "valid_source_records": 1,
+      "invalid_source_records": 0,
+      "latest_verified_at": "2026-12-27T00:20:10.902Z",
+      "evidence": [
+        {
+          "source": "SportAPI.ai",
+          "provider": "sportapi.ai",
+          "source_url": "https://sportapi.ai/",
+          "external_id": "24459",
+          "verified_at": "2026-12-27T00:20:10.902Z"
+        }
+      ],
+      "invalid_records": []
+    },
+    {
+      "match_id": "sportapi-basketball:24460",
+      "sport": "basketball",
+      "home": "Florida Gulf Coast Eagles Women",
+      "away": "New College Mighty Banyans Women",
+      "kickoff_utc": "2026-12-28T22:00:00.000Z",
+      "status": "single_source_review",
+      "independent_source_count": 1,
+      "providers": [
+        "sportapi.ai"
+      ],
+      "valid_source_records": 1,
+      "invalid_source_records": 0,
+      "latest_verified_at": "2026-12-27T00:20:10.902Z",
+      "evidence": [
+        {
+          "source": "SportAPI.ai",
+          "provider": "sportapi.ai",
+          "source_url": "https://sportapi.ai/",
+          "external_id": "24460",
+          "verified_at": "2026-12-27T00:20:10.902Z"
+        }
+      ],
+      "invalid_records": []
+    },
+    {
+      "match_id": "sportapi-basketball:24461",
+      "sport": "basketball",
+      "home": "Dartmouth Big Green Women",
+      "away": "Vermont Catamounts Women",
+      "kickoff_utc": "2026-12-28T22:30:00.000Z",
+      "status": "single_source_review",
+      "independent_source_count": 1,
+      "providers": [
+        "sportapi.ai"
+      ],
+      "valid_source_records": 1,
+      "invalid_source_records": 0,
+      "latest_verified_at": "2026-12-27T00:20:10.902Z",
+      "evidence": [
+        {
+          "source": "SportAPI.ai",
+          "provider": "sportapi.ai",
+          "source_url": "https://sportapi.ai/",
+          "external_id": "24461",
+          "verified_at": "2026-12-27T00:20:10.902Z"
+        }
+      ],
+      "invalid_records": []
+    },
+    {
+      "match_id": "sportapi-basketball:12452",
+      "sport": "basketball",
+      "home": "Towson Tigers",
+      "away": "Johns Hopkins Blue Jays",
+      "kickoff_utc": "2026-12-28T23:00:00.000Z",
+      "status": "single_source_review",
+      "independent_source_count": 1,
+      "providers": [
+        "sportapi.ai"
+      ],
+      "valid_source_records": 1,
+      "invalid_source_records": 0,
+      "latest_verified_at": "2026-12-27T00:20:10.902Z",
+      "evidence": [
+        {
+          "source": "SportAPI.ai",
+          "provider": "sportapi.ai",
+          "source_url": "https://sportapi.ai/",
+          "external_id": "12452",
+          "verified_at": "2026-12-27T00:20:10.902Z"
+        }
+      ],
+      "invalid_records": []
+    },
+    {
+      "match_id": "sportapi-basketball:24440",
+      "sport": "basketball",
+      "home": "South Carolina Gamecocks Women",
+      "away": "Gardner-Webb Runnin' Bulldogs Women",
+      "kickoff_utc": "2026-12-28T23:00:00.000Z",
+      "status": "single_source_review",
+      "independent_source_count": 1,
+      "providers": [
+        "sportapi.ai"
+      ],
+      "valid_source_records": 1,
+      "invalid_source_records": 0,
+      "latest_verified_at": "2026-12-27T00:20:10.902Z",
+      "evidence": [
+        {
+          "source": "SportAPI.ai",
+          "provider": "sportapi.ai",
+          "source_url": "https://sportapi.ai/",
+          "external_id": "24440",
+          "verified_at": "2026-12-27T00:20:10.902Z"
+        }
+      ],
+      "invalid_records": []
+    },
+    {
+      "match_id": "sportapi-basketball:24448",
+      "sport": "basketball",
+      "home": "Virginia Cavaliers Women",
+      "away": "Norfolk State Spartans Women",
+      "kickoff_utc": "2026-12-28T23:00:00.000Z",
+      "status": "single_source_review",
+      "independent_source_count": 1,
+      "providers": [
+        "sportapi.ai"
+      ],
+      "valid_source_records": 1,
+      "invalid_source_records": 0,
+      "latest_verified_at": "2026-12-27T00:20:10.902Z",
+      "evidence": [
+        {
+          "source": "SportAPI.ai",
+          "provider": "sportapi.ai",
+          "source_url": "https://sportapi.ai/",
+          "external_id": "24448",
+          "verified_at": "2026-12-27T00:20:10.902Z"
+        }
+      ],
+      "invalid_records": []
+    },
+    {
+      "match_id": "sportapi-basketball:24462",
+      "sport": "basketball",
+      "home": "Duke Blue Devils Women",
+      "away": "Syracuse Orange Women",
+      "kickoff_utc": "2026-12-28T23:00:00.000Z",
+      "status": "single_source_review",
+      "independent_source_count": 1,
+      "providers": [
+        "sportapi.ai"
+      ],
+      "valid_source_records": 1,
+      "invalid_source_records": 0,
+      "latest_verified_at": "2026-12-27T00:20:10.902Z",
+      "evidence": [
+        {
+          "source": "SportAPI.ai",
+          "provider": "sportapi.ai",
+          "source_url": "https://sportapi.ai/",
+          "external_id": "24462",
+          "verified_at": "2026-12-27T00:20:10.902Z"
+        }
+      ],
+      "invalid_records": []
+    },
+    {
+      "match_id": "sportapi-basketball:24463",
+      "sport": "basketball",
+      "home": "Jacksonville Dolphins Women",
+      "away": "Fort Lauderdale Eagles Women",
+      "kickoff_utc": "2026-12-28T23:00:00.000Z",
+      "status": "single_source_review",
+      "independent_source_count": 1,
+      "providers": [
+        "sportapi.ai"
+      ],
+      "valid_source_records": 1,
+      "invalid_source_records": 0,
+      "latest_verified_at": "2026-12-27T00:20:10.902Z",
+      "evidence": [
+        {
+          "source": "SportAPI.ai",
+          "provider": "sportapi.ai",
+          "source_url": "https://sportapi.ai/",
+          "external_id": "24463",
+          "verified_at": "2026-12-27T00:20:10.902Z"
+        }
+      ],
+      "invalid_records": []
+    },
+    {
+      "match_id": "sportapi-basketball:12468",
+      "sport": "basketball",
+      "home": "Kentucky Wildcats",
+      "away": "Gardner-Webb Runnin' Bulldogs",
+      "kickoff_utc": "2026-12-29T00:00:00.000Z",
+      "status": "single_source_review",
+      "independent_source_count": 1,
+      "providers": [
+        "sportapi.ai"
+      ],
+      "valid_source_records": 1,
+      "invalid_source_records": 0,
+      "latest_verified_at": "2026-12-27T00:20:10.902Z",
+      "evidence": [
+        {
+          "source": "SportAPI.ai",
+          "provider": "sportapi.ai",
+          "source_url": "https://sportapi.ai/",
+          "external_id": "12468",
+          "verified_at": "2026-12-27T00:20:10.902Z"
+        }
+      ],
+      "invalid_records": []
+    },
+    {
+      "match_id": "sportapi-basketball:12470",
+      "sport": "basketball",
+      "home": "James Madison Dukes",
+      "away": "Notre Dame (MD) Gators",
+      "kickoff_utc": "2026-12-29T00:00:00.000Z",
+      "status": "single_source_review",
+      "independent_source_count": 1,
+      "providers": [
+        "sportapi.ai"
+      ],
+      "valid_source_records": 1,
+      "invalid_source_records": 0,
+      "latest_verified_at": "2026-12-27T00:20:10.902Z",
+      "evidence": [
+        {
+          "source": "SportAPI.ai",
+          "provider": "sportapi.ai",
+          "source_url": "https://sportapi.ai/",
+          "external_id": "12470",
+          "verified_at": "2026-12-27T00:20:10.902Z"
+        }
+      ],
+      "invalid_records": []
+    },
+    {
+      "match_id": "sportapi-basketball:12471",
+      "sport": "basketball",
+      "home": "Presbyterian Blue Hose",
+      "away": "Columbia International Rams",
+      "kickoff_utc": "2026-12-29T00:00:00.000Z",
+      "status": "single_source_review",
+      "independent_source_count": 1,
+      "providers": [
+        "sportapi.ai"
+      ],
+      "valid_source_records": 1,
+      "invalid_source_records": 0,
+      "latest_verified_at": "2026-12-27T00:20:10.902Z",
+      "evidence": [
+        {
+          "source": "SportAPI.ai",
+          "provider": "sportapi.ai",
+          "source_url": "https://sportapi.ai/",
+          "external_id": "12471",
+          "verified_at": "2026-12-27T00:20:10.902Z"
+        }
+      ],
+      "invalid_records": []
+    },
+    {
+      "match_id": "sportapi-basketball:12472",
+      "sport": "basketball",
+      "home": "Ole Miss Rebels",
+      "away": "Jackson State Tigers",
+      "kickoff_utc": "2026-12-29T00:00:00.000Z",
+      "status": "single_source_review",
+      "independent_source_count": 1,
+      "providers": [
+        "sportapi.ai"
+      ],
+      "valid_source_records": 1,
+      "invalid_source_records": 0,
+      "latest_verified_at": "2026-12-27T00:20:10.902Z",
+      "evidence": [
+        {
+          "source": "SportAPI.ai",
+          "provider": "sportapi.ai",
+          "source_url": "https://sportapi.ai/",
+          "external_id": "12472",
+          "verified_at": "2026-12-27T00:20:10.902Z"
+        }
+      ],
+      "invalid_records": []
+    },
+    {
+      "match_id": "sportapi-basketball:12473",
+      "sport": "basketball",
+      "home": "High Point Panthers",
+      "away": "Pfeiffer Falcons",
+      "kickoff_utc": "2026-12-29T00:00:00.000Z",
+      "status": "single_source_review",
+      "independent_source_count": 1,
+      "providers": [
+        "sportapi.ai"
+      ],
+      "valid_source_records": 1,
+      "invalid_source_records": 0,
+      "latest_verified_at": "2026-12-27T00:20:10.902Z",
+      "evidence": [
+        {
+          "source": "SportAPI.ai",
+          "provider": "sportapi.ai",
+          "source_url": "https://sportapi.ai/",
+          "external_id": "12473",
+          "verified_at": "2026-12-27T00:20:10.902Z"
+        }
+      ],
+      "invalid_records": []
+    },
+    {
+      "match_id": "sportapi-basketball:24442",
+      "sport": "basketball",
+      "home": "Pittsburgh Panthers Women",
+      "away": "Notre Dame Fighting Irish Women",
+      "kickoff_utc": "2026-12-29T00:00:00.000Z",
+      "status": "single_source_review",
+      "independent_source_count": 1,
+      "providers": [
+        "sportapi.ai"
+      ],
+      "valid_source_records": 1,
+      "invalid_source_records": 0,
+      "latest_verified_at": "2026-12-27T00:20:10.902Z",
+      "evidence": [
+        {
+          "source": "SportAPI.ai",
+          "provider": "sportapi.ai",
+          "source_url": "https://sportapi.ai/",
+          "external_id": "24442",
+          "verified_at": "2026-12-27T00:20:10.902Z"
+        }
+      ],
+      "invalid_records": []
+    },
+    {
+      "match_id": "sportapi-basketball:24444",
+      "sport": "basketball",
+      "home": "Auburn Tigers Women",
+      "away": "South Alabama Jaguars Women",
+      "kickoff_utc": "2026-12-29T00:00:00.000Z",
+      "status": "single_source_review",
+      "independent_source_count": 1,
+      "providers": [
+        "sportapi.ai"
+      ],
+      "valid_source_records": 1,
+      "invalid_source_records": 0,
+      "latest_verified_at": "2026-12-27T00:20:10.902Z",
+      "evidence": [
+        {
+          "source": "SportAPI.ai",
+          "provider": "sportapi.ai",
+          "source_url": "https://sportapi.ai/",
+          "external_id": "24444",
+          "verified_at": "2026-12-27T00:20:10.902Z"
+        }
+      ],
+      "invalid_records": []
+    },
+    {
+      "match_id": "sportapi-basketball:24464",
+      "sport": "basketball",
+      "home": "Cleveland State Vikings Women",
+      "away": "Defiance Yellow Jackets Women",
+      "kickoff_utc": "2026-12-29T00:00:00.000Z",
+      "status": "single_source_review",
+      "independent_source_count": 1,
+      "providers": [
+        "sportapi.ai"
+      ],
+      "valid_source_records": 1,
+      "invalid_source_records": 0,
+      "latest_verified_at": "2026-12-27T00:20:10.902Z",
+      "evidence": [
+        {
+          "source": "SportAPI.ai",
+          "provider": "sportapi.ai",
+          "source_url": "https://sportapi.ai/",
+          "external_id": "24464",
+          "verified_at": "2026-12-27T00:20:10.902Z"
+        }
+      ],
+      "invalid_records": []
+    },
+    {
+      "match_id": "sportapi-basketball:24465",
+      "sport": "basketball",
+      "home": "SE Louisiana Lady Lions Women",
+      "away": "Louisiana Christian Wildcats Women",
+      "kickoff_utc": "2026-12-29T00:00:00.000Z",
+      "status": "single_source_review",
+      "independent_source_count": 1,
+      "providers": [
+        "sportapi.ai"
+      ],
+      "valid_source_records": 1,
+      "invalid_source_records": 0,
+      "latest_verified_at": "2026-12-27T00:20:10.902Z",
+      "evidence": [
+        {
+          "source": "SportAPI.ai",
+          "provider": "sportapi.ai",
+          "source_url": "https://sportapi.ai/",
+          "external_id": "24465",
+          "verified_at": "2026-12-27T00:20:10.902Z"
+        }
+      ],
+      "invalid_records": []
+    },
+    {
+      "match_id": "sportapi-basketball:24466",
+      "sport": "basketball",
+      "home": "Clemson Tigers Women",
+      "away": "Kennesaw State Owls Women",
+      "kickoff_utc": "2026-12-29T00:00:00.000Z",
+      "status": "single_source_review",
+      "independent_source_count": 1,
+      "providers": [
+        "sportapi.ai"
+      ],
+      "valid_source_records": 1,
+      "invalid_source_records": 0,
+      "latest_verified_at": "2026-12-27T00:20:10.902Z",
+      "evidence": [
+        {
+          "source": "SportAPI.ai",
+          "provider": "sportapi.ai",
+          "source_url": "https://sportapi.ai/",
+          "external_id": "24466",
+          "verified_at": "2026-12-27T00:20:10.902Z"
+        }
+      ],
+      "invalid_records": []
+    },
+    {
+      "match_id": "sportapi-basketball:24467",
+      "sport": "basketball",
+      "home": "West Florida Argonauts Women",
+      "away": "UT Arlington Mavericks Women",
+      "kickoff_utc": "2026-12-29T00:00:00.000Z",
+      "status": "single_source_review",
+      "independent_source_count": 1,
+      "providers": [
+        "sportapi.ai"
+      ],
+      "valid_source_records": 1,
+      "invalid_source_records": 0,
+      "latest_verified_at": "2026-12-27T00:20:10.902Z",
+      "evidence": [
+        {
+          "source": "SportAPI.ai",
+          "provider": "sportapi.ai",
+          "source_url": "https://sportapi.ai/",
+          "external_id": "24467",
+          "verified_at": "2026-12-27T00:20:10.902Z"
+        }
+      ],
+      "invalid_records": []
+    },
+    {
+      "match_id": "sportapi-basketball:24468",
+      "sport": "basketball",
+      "home": "Miami Hurricanes Women",
+      "away": "Bethune-Cookman Wildcats Women",
+      "kickoff_utc": "2026-12-29T00:00:00.000Z",
+      "status": "single_source_review",
+      "independent_source_count": 1,
+      "providers": [
+        "sportapi.ai"
+      ],
+      "valid_source_records": 1,
+      "invalid_source_records": 0,
+      "latest_verified_at": "2026-12-27T00:20:10.902Z",
+      "evidence": [
+        {
+          "source": "SportAPI.ai",
+          "provider": "sportapi.ai",
+          "source_url": "https://sportapi.ai/",
+          "external_id": "24468",
+          "verified_at": "2026-12-27T00:20:10.902Z"
+        }
+      ],
+      "invalid_records": []
+    },
+    {
+      "match_id": "sportapi-basketball:28646",
+      "sport": "basketball",
+      "home": "Greensboro Swarm",
+      "away": "Windy City Bulls",
+      "kickoff_utc": "2026-12-29T00:00:00.000Z",
+      "status": "single_source_review",
+      "independent_source_count": 1,
+      "providers": [
+        "sportapi.ai"
+      ],
+      "valid_source_records": 1,
+      "invalid_source_records": 0,
+      "latest_verified_at": "2026-12-27T00:20:10.902Z",
+      "evidence": [
+        {
+          "source": "SportAPI.ai",
+          "provider": "sportapi.ai",
+          "source_url": "https://sportapi.ai/",
+          "external_id": "28646",
+          "verified_at": "2026-12-27T00:20:10.902Z"
         }
       ],
       "invalid_records": []
