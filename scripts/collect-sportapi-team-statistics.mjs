@@ -55,7 +55,7 @@ if (skipApiRequests) {
 const horizon = now.getTime() + 30 * 86400000;
 const fixtures = matches.filter(match => {
   const kickoff = Date.parse(match.date || "");
-  return match && ["football", "basketball"].includes(match.sport) &&
+  return match && match.sport === "football" &&
     String(match.status || "").toLowerCase() === "upcoming" &&
     Number.isFinite(kickoff) && kickoff > now.getTime() && kickoff <= horizon;
 }).sort((a, b) => Date.parse(a.date) - Date.parse(b.date));
@@ -155,14 +155,9 @@ for (const team of (skipApiRequests ? [] : selectedTeams)) {
         payload = await requestJson(API + "/teams/" + team.id);
         teamRequests++;
       }
-    } else {
-      payload = await requestJson(API + "/basketball/teams/" + team.id + "/games?limit=20");
-      teamRequests++;
     }
-    const body = team.sport === "football" ? (payload.team || payload) : (payload.data || payload);
-    const rawGames = team.sport === "football"
-      ? (payload.results || body.results || body.matches || payload.matches || body.recent_matches || [])
-      : (Array.isArray(payload.data) ? payload.data : body.games || body.last_games || []);
+    const body = payload.team || payload;
+    const rawGames = payload.results || body.results || body.matches || payload.matches || body.recent_matches || [];
     const games = (Array.isArray(rawGames) ? rawGames : []).filter(game => {
       const date = Date.parse(game.kickoff_utc || game.start || game.date || game.datetime || "");
       return isFinished(game.status) && Number.isFinite(date) && date < now.getTime();
@@ -171,7 +166,7 @@ for (const team of (skipApiRequests ? [] : selectedTeams)) {
     teamGames.set(team.key, { team, games });
   } catch (error) {
     errors.push({ stage: "team_history", sport: team.sport, team_id: team.id, status: error.status || null,
-      resolution_method: team.sport === "football" ? "slug_then_numeric" : "basketball_team_games",
+      resolution_method: "slug_then_numeric",
       error: String(error).slice(0, 200) });
     if (error.status === 404) unavailableTeams[team.key] = { status: 404, checked_at: new Date().toISOString() };
     if ([401, 403, 429].includes(error.status)) { stopped = true; break; }
@@ -224,16 +219,14 @@ const toStats = raw => {
 };
 for (const item of (skipApiRequests ? [] : [...gameQueue.values()].slice(0, MAX_STATS_REQUESTS))) {
   if (stopped) break;
-  const endpoint = item.sport === "football"
-    ? "/fixtures/" + item.id + "/stats"
-    : "/basketball/games/" + item.id + "/stats";
+  const endpoint = "/fixtures/" + item.id + "/stats";
   const url = API + endpoint;
   try {
     const payload = await requestJson(url);
     statsRequests++;
     const data = payload.data || {};
     const event = {
-      sport: item.sport, event_id: item.id, date: item.date,
+      sport: "football", event_id: item.id, date: item.date,
       status: payload.available === false ? "no_statistics" : "available",
       source: "SportAPI.ai", source_url: url, retrieved_at: new Date().toISOString(),
       teams: []
