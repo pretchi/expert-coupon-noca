@@ -1,3 +1,4 @@
+import { assessOpenLigaCompetitionCoverage } from "./openligadb-coverage.mjs";
 import fs from "node:fs/promises";
 
 const API = "https://api.openligadb.de";
@@ -102,6 +103,13 @@ try {
   process.exit(0);
 }
 if (!Array.isArray(catalogue)) throw new Error("OpenLigaDB league catalogue is not an array");
+let currentMatchesPayload = { matches: [] };
+try { currentMatchesPayload = JSON.parse(await fs.readFile("data/matches.json", "utf8")); } catch {}
+const requestedCompetitionCoverage = assessOpenLigaCompetitionCoverage(
+  Array.isArray(currentMatchesPayload.matches) ? currentMatchesPayload.matches : [],
+  catalogue,
+  now.getTime()
+);
 
 const selected = new Map();
 for (const league of catalogue) {
@@ -286,8 +294,7 @@ runStatus = {
 };
 await fs.writeFile(statusPath, JSON.stringify(runStatus, null, 2) + "\n");
 
-let current = { matches: [] };
-try { current = JSON.parse(await fs.readFile("data/matches.json", "utf8")); } catch {}
+const current = currentMatchesPayload;
 const matches = Array.isArray(current.matches) ? current.matches : [];
 const normalize = value => String(value || "").normalize("NFKD").replace(/[\u0300-\u036f]/g, "")
   .toLowerCase().replace(/[^a-z0-9]+/g, " ").trim();
@@ -349,7 +356,8 @@ runStatus = {
   completed_at: new Date().toISOString(),
   duration_ms: Date.now() - runStartedAt,
   timeout_ms: MAX_RUN_MS,
-  coverage_status: competitionCoverage.length ? "catalogue_verified" : "no_supported_competition",
+  coverage_status: requestedCompetitionCoverage.length ? (requestedCompetitionCoverage.every(item => item.status === "covered") ? "verified" : "partial") : "no_upcoming_competitions_to_check",
+  requested_competition_coverage: requestedCompetitionCoverage,
   covered_competitions: competitionCoverage
 };
 await fs.writeFile(statusPath, JSON.stringify(runStatus, null, 2) + "\n");
