@@ -55,7 +55,7 @@ const candidates = new Map();
 for (const match of matches) {
   const kickoff = Date.parse(match.date || "");
   if (!Number.isFinite(kickoff) || kickoff < nowMs || kickoff > horizon ||
-      !["football", "basketball"].includes(match.sport)) continue;
+      match.sport !== "football") continue;
   const slug = match.sport === "football"
     ? footballSlugs.get(match.competition)
     : basketballSlugs.get(match.competition);
@@ -97,12 +97,12 @@ for (const match of matches) {
 }
 const bySport = {
   football: [...candidates.values()].filter(item => item.sport === "football").sort((a, b) => Date.parse(b.date) - Date.parse(a.date)),
-  basketball: [...candidates.values()].filter(item => item.sport === "basketball").sort((a, b) => Date.parse(b.date) - Date.parse(a.date))
+  basketball: []
 };
 const candidateCountsBySport = { football: bySport.football.length, basketball: bySport.basketball.length };
 const queue = [];
 let sportIndex = 0;
-while (queue.length < maxRequests && (bySport.football.length || bySport.basketball.length)) {
+while (queue.length < maxRequests && bySport.football.length) {
   const sport = sportIndex % 2 === 0 ? "football" : "basketball";
   const alternate = sport === "football" ? "basketball" : "football";
   const item = bySport[sport].shift() || bySport[alternate].shift();
