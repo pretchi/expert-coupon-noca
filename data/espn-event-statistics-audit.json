@@ -1,21 +1,21 @@
 {
   "schema_version": 1,
-  "audited_at": "2026-12-27T03:09:55.930Z",
+  "audited_at": "2026-12-27T03:13:25.382Z",
   "purpose": "One-sample internal validation only; no odds, no prediction inputs, no public publication.",
   "provider": "ESPN public event summary",
   "status": "sample_received_with_statistics",
   "requests_made": 1,
   "sample": {
     "sport": "basketball",
-    "slug": "mens-college-basketball",
-    "event_id": "401920867",
-    "match_id": "espn-basketball-401924767",
-    "upcoming_match": "Fairfield Stags - Siena Saints",
-    "historical_team": "Fairfield Stags",
-    "historical_opponent": "NJIT Highlanders",
-    "historical_competition": "NCAA Men's Basketball",
-    "historical_date": "2026-11-15T00:00:00.000Z",
-    "source_url": "https://site.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/summary?event=401920867"
+    "slug": "nba",
+    "event_id": "401910191",
+    "match_id": "balldontlie-nba-21718382",
+    "upcoming_match": "Charlotte Hornets - Orlando Magic",
+    "historical_team": "Orlando Magic",
+    "historical_opponent": "Toronto Raptors",
+    "historical_competition": "NBA",
+    "historical_date": "2026-12-27T00:00:00.000Z",
+    "source_url": "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/summary?event=401910191"
   },
   "available_team_statistics": [
     "assists",
@@ -45,6 +45,7 @@
     "turnovers"
   ],
   "available_player_statistics": [
+    "+/-",
     "3PT",
     "AST",
     "BLK",
@@ -72,7 +73,7 @@
   "notes": [],
   "player_group_shapes": [
     {
-      "team": "NJIT Highlanders",
+      "team": "Toronto Raptors",
       "keys": [
         "displayOrder",
         "statistics",
@@ -90,13 +91,13 @@
             "names",
             "totals"
           ],
-          "athletes_count": 13,
+          "athletes_count": 12,
           "statistics_count": 0
         }
       ]
     },
     {
-      "team": "Fairfield Stags",
+      "team": "Orlando Magic",
       "keys": [
         "displayOrder",
         "statistics",
@@ -114,7 +115,7 @@
             "names",
             "totals"
           ],
-          "athletes_count": 17,
+          "athletes_count": 11,
           "statistics_count": 0
         }
       ]
@@ -124,7 +125,7 @@
   "leader_player_count": 6,
   "leader_group_shapes": [
     {
-      "team": "Fairfield Stags",
+      "team": "Orlando Magic",
       "categories": [
         {
           "name": "Points",
@@ -141,7 +142,7 @@
       ]
     },
     {
-      "team": "NJIT Highlanders",
+      "team": "Toronto Raptors",
       "categories": [
         {
           "name": "Points",
@@ -166,12 +167,14 @@
     "format",
     "gameInfo",
     "header",
+    "injuries",
     "leaders",
     "meta",
     "news",
     "odds",
     "pickcenter",
     "plays",
+    "seasonseries",
     "standings",
     "videos",
     "wallclockAvailable",
