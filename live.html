@@ -1,24 +1,97 @@
 <!doctype html>
-<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#08111f"><title>Football en direct — Expert Coupon</title>
-<style>
-:root{color-scheme:dark;--bg:#08111f;--panel:#101d30;--line:#263851;--muted:#91a3ba;--green:#42d392;--white:#edf4ff}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--white);font:15px system-ui,-apple-system,Segoe UI,sans-serif;padding:18px;max-width:900px;margin:auto}
-a{color:var(--green)}header{padding:8px 0 18px}nav{display:flex;gap:14px;flex-wrap:wrap;margin-bottom:22px}nav a{text-decoration:none;font-weight:650}.eyebrow{color:var(--green);font-size:12px;letter-spacing:.12em;font-weight:800}h1{font-size:clamp(27px,6vw,40px);margin:8px 0}p{color:var(--muted);line-height:1.5}.meta{font-size:12px;color:var(--muted)}.section{margin:24px 0}.section h2{font-size:20px;margin-bottom:12px}.matches{display:grid;gap:10px}.match{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px}.top{display:flex;justify-content:space-between;gap:8px;color:var(--muted);font-size:12px;margin-bottom:10px}.teams{display:grid;grid-template-columns:1fr auto 1fr;gap:10px;align-items:center;font-weight:750}.teams span:last-child{text-align:right}.score{font-size:20px;font-weight:850;white-space:nowrap}.pill{color:var(--green);font-size:11px;font-weight:800}.empty{padding:18px;border:1px dashed var(--line);border-radius:12px;color:var(--muted)}footer{border-top:1px solid var(--line);padding:18px 0;margin-top:28px;font-size:12px;color:var(--muted)}
-</style><link rel="stylesheet" href="./assets/expert-coupon-design-system.css?v=1">
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0a0a0a">
+<title>GOLD SPORT LIVE — Expert Coupon</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;600;700&family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="./assets/expert-coupon-design-system.css?v=1">
 <link rel="stylesheet" href="./assets/expert-coupon-theme.css?v=7">
+<style>
+:root{--live-black:#0a0a0a;--live-soft:#121212;--live-card:#1a1a1a;--live-gold:#d4af37;--live-light:#f0d78c;--live-muted:#a0a0a0;--live-red:#e63946;--live-line:#302a1d;--live-glow:rgba(212,175,55,.18)}
+body{margin:0!important;padding:0!important;max-width:none!important;background:var(--live-black)!important;color:#f5f5f5!important;font-family:Inter,system-ui,sans-serif!important}
+.live-wrap{width:min(1200px,calc(100% - 32px));margin:0 auto;padding:14px 0 50px}
+.live-nav{display:flex;gap:8px;flex-wrap:wrap;padding:10px 12px;margin:4px 0 20px;border:1px solid var(--live-line);border-radius:13px;background:#111}
+.live-nav a{color:#d5c49c!important;text-decoration:none;font-weight:700;font-size:12px;padding:8px 11px;border-radius:8px}
+.live-nav a.active{color:#17130b!important;background:linear-gradient(120deg,#f0d78c,#bd9142)!important}
+.live-header{position:sticky;top:0;z-index:20;background:rgba(12,12,12,.96);backdrop-filter:blur(14px);border-bottom:1px solid var(--live-line)}
+.live-header-inner{width:min(1200px,calc(100% - 32px));min-height:66px;margin:auto;display:flex;align-items:center;justify-content:space-between;gap:15px}
+.live-brand{font-family:Oswald,sans-serif;font-weight:700;letter-spacing:1px;font-size:22px;color:#f8f1df}
+.live-brand span{color:var(--live-gold)}
+.live-brand small{font:700 10px Inter,sans-serif;letter-spacing:1px;background:var(--live-gold);color:#111;padding:4px 7px;border-radius:4px;margin-left:6px}
+.live-indicator{display:flex;align-items:center;gap:8px;color:var(--live-red);font-size:11px;font-weight:800;letter-spacing:1px}
+.live-pulse{width:8px;height:8px;border-radius:50%;background:var(--live-red);box-shadow:0 0 0 5px rgba(230,57,70,.12);animation:livepulse 1.5s infinite}
+@keyframes livepulse{70%{box-shadow:0 0 0 10px rgba(230,57,70,0)}100%{box-shadow:0 0 0 0 rgba(230,57,70,0)}}
+.live-hero{text-align:center;padding:42px 12px 26px;background:radial-gradient(ellipse at center top,rgba(212,175,55,.13),transparent 65%)}
+.live-kicker{color:var(--live-gold);font-size:11px;font-weight:800;letter-spacing:2px}
+.live-hero h1{font:600 clamp(34px,6vw,54px)/1.05 Oswald,sans-serif!important;letter-spacing:.4px!important;margin:10px 0 12px;color:#fff!important}
+.live-hero h1 span{color:var(--live-gold)}
+.live-hero p{color:#aaa;font-size:14px;margin:0}
+.live-filterbar{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;padding:12px 0 22px}
+.live-sports,.live-statuses{display:flex;gap:7px;flex-wrap:wrap}
+.live-filter{border:1px solid #3b3322!important;background:#19160f!important;color:#c9bd9f!important;border-radius:8px!important;padding:9px 14px!important;font:600 12px Inter,sans-serif!important;min-height:38px}
+.live-filter.active{background:linear-gradient(135deg,#a68929,#e0bd5c)!important;color:#15120a!important;border-color:#e0bd5c!important}
+.live-updated{color:#999;font-size:11px}
+.live-section-title{display:flex;align-items:center;gap:10px;margin:8px 0 15px;font:600 22px Oswald,sans-serif;color:var(--live-gold)}
+.live-section-title:before{content:"";height:20px;width:3px;background:var(--live-gold);border-radius:3px}
+.live-count{font:700 11px Inter,sans-serif;color:#bfa65e;background:rgba(212,175,55,.1);border:1px solid rgba(212,175,55,.25);padding:4px 8px;border-radius:20px}
+.live-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr));gap:14px}
+.live-card{position:relative;overflow:hidden;background:linear-gradient(145deg,#1d1b17,#14120e);border:1px solid #393123;border-radius:13px;padding:17px;transition:.2s ease}
+.live-card:before{content:"";position:absolute;left:0;right:0;top:0;height:2px;background:linear-gradient(90deg,transparent,var(--live-gold),transparent);opacity:.8}
+.live-card:hover{border-color:#a68929;transform:translateY(-2px);box-shadow:0 12px 26px #0008,0 0 18px var(--live-glow)}
+.live-card-top{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:17px}
+.live-league{font-size:10px;color:var(--live-gold);font-weight:800;letter-spacing:.7px;text-transform:uppercase}
+.live-state{font-size:9px;font-weight:800;padding:4px 8px;border-radius:20px;background:rgba(212,175,55,.1);border:1px solid rgba(212,175,55,.28);color:var(--live-light);white-space:nowrap}
+.live-state.is-live{background:rgba(230,57,70,.12);border-color:rgba(230,57,70,.4);color:#f06c75}
+.live-teams{display:grid;gap:12px}
+.live-team{display:flex;align-items:center;justify-content:space-between;gap:12px;font-size:14px;font-weight:700}
+.live-team-name{display:flex;align-items:center;gap:10px;min-width:0}
+.live-team-name span:last-child{overflow-wrap:anywhere}
+.live-ball{width:27px;height:27px;flex:none;display:grid;place-items:center;border-radius:50%;background:#242016;border:1px solid #423722;font-size:13px}
+.live-score{font:600 25px Oswald,sans-serif;color:var(--live-light);min-width:26px;text-align:right}
+.live-card-foot{display:flex;justify-content:space-between;align-items:center;gap:8px;border-top:1px solid #332c20;margin-top:15px;padding-top:11px;color:#999;font-size:10px}
+.live-sport-tag{color:#d5c49c;background:#242016;padding:4px 8px;border-radius:5px}
+.live-empty{grid-column:1/-1;text-align:center;padding:38px 15px;border:1px dashed #51452d;border-radius:12px;color:#aaa;background:#15120d;font-size:13px}
+.live-spinner{width:30px;height:30px;margin:0 auto 12px;border:3px solid #393123;border-top-color:var(--live-gold);border-radius:50%;animation:live-spin .8s linear infinite}
+@keyframes live-spin{to{transform:rotate(360deg)}}
+.live-footer{border-top:1px solid #302a1d;margin-top:35px;padding:22px 0;color:#888;font-size:11px;text-align:center;line-height:1.7}
+.live-footer strong{font:600 17px Oswald,sans-serif;color:var(--live-gold);display:block;margin-bottom:7px}
+@media(max-width:650px){.live-wrap,.live-header-inner{width:calc(100% - 22px)}.live-header-inner{min-height:59px}.live-brand{font-size:19px}.live-nav{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px;padding:6px}.live-nav a{text-align:center;padding:8px 3px;font-size:10px}.live-hero{padding:34px 8px 22px}.live-filterbar{align-items:flex-start}.live-sports,.live-statuses{width:100%}.live-filter{flex:1;padding:9px 8px!important}.live-grid{grid-template-columns:1fr}.live-card{padding:15px}}
+</style>
 </head>
-<body><nav class="site-nav" aria-label="Navigation principale"><a href="./index.html">⌂ Accueil</a><a href="./calendar.html">▦ Calendrier</a><a href="./analysis.html">Analyses</a><a href="./status.html">Pilotage</a><a href="./local-ai.html">IA locale</a><a href="./live.html">🔴 En direct</a></nav>
-<header><div class="eyebrow">EXPERT COUPON · FOOTBALL</div><h1>Matchs en direct</h1><p>Scores et statuts des rencontres de football récupérés depuis SportScore. Actualisation selon le dernier cycle de collecte.</p><div class="meta" id="updated">Chargement des données…</div></header>
-<section class="section"><h2>🔴 Rencontres en cours</h2><div class="matches" id="live"><div class="empty">Chargement…</div></div></section>
-<section class="section"><h2>🇩🇪 Football allemand</h2><p>Rencontres allemandes repérées dans le flux football SportScore : compétitions masculines, féminines et autres catégories lorsque le fournisseur les retourne.</p><div class="matches" id="germany"><div class="empty">Chargement…</div></div></section>
-<footer>Les scores peuvent être indisponibles si SportScore ne les retourne pas dans son flux public. <a href="https://sportscore.com/" target="_blank" rel="noopener">Powered by SportScore</a>.</footer>
+<body>
+<header class="live-header"><div class="live-header-inner"><div class="live-brand">◆ GOLD<span>SPORT</span><small>LIVE</small></div><div class="live-indicator"><i class="live-pulse"></i> EN DIRECT</div></div></header>
+<div class="live-wrap">
+<nav class="live-nav" aria-label="Navigation principale"><a href="./index.html">⌂ Accueil</a><a href="./calendar.html">▦ Calendrier</a><a href="./analysis.html">Analyses</a><a href="./status.html">Pilotage</a><a href="./local-ai.html">IA locale</a><a class="active" href="./live.html">🔴 En direct</a></nav>
+<section class="live-hero"><div class="live-kicker">EXPERT COUPON · SCORES SPORTIFS</div><h1>Les rencontres en <span>direct</span></h1><p>Scores et statuts réels · Données du fournisseur · Heure d’Algérie</p></section>
+<section class="live-filterbar" aria-label="Filtres des rencontres"><div class="live-sports"><button class="live-filter active" data-sport="all">Tous</button><button class="live-filter" data-sport="football">⚽ Football</button></div><div class="live-statuses"><button class="live-filter active" data-status="live">● En direct</button><button class="live-filter" data-status="upcoming">À venir</button><button class="live-filter" data-status="finished">Terminés</button></div><div class="live-updated" id="liveUpdated">Connexion à SportScore…</div></section>
+<main><h2 class="live-section-title">Rencontres <span id="liveHeading">en direct</span><span class="live-count" id="liveCount">—</span></h2><div class="live-grid" id="liveMatches"><div class="live-empty"><div class="live-spinner"></div>Chargement des rencontres réelles…</div></div></main>
+<footer class="live-footer"><strong>◆ GOLD SPORT LIVE</strong>Expert Coupon · Scores récupérés depuis le flux SportScore.<br>Si le fournisseur ne retourne aucune rencontre, aucune donnée fictive n’est affichée.</footer>
+</div>
 <script>
+const SPORTS={football:{icon:"⚽",label:"Football"}};
+let currentSport="all",currentStatus="live",matches=[];
+const root=document.getElementById("liveMatches");
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const val=(...v)=>v.find(x=>x!==undefined&&x!==null&&x!=="");
 const name=v=>typeof v==="string"||typeof v==="number"?String(v):v&&typeof v==="object"?String(val(v.name,v.display_name,v.title,v.short_name,"")):"";
-function liveRow(m){const st=String(val(m.status,m.match_status,m.state,m.status_text,"")).toLowerCase();const live=m.is_live===true||m.live===true||m.in_play===true||/live|in.play|1st.half|2nd.half|half.time|halftime|extra.time|penalt|period [1-9]|quarter [1-4]|^(ht|1h|2h|q[1-4])$/.test(st);return {home:name(val(m.home_team,m.home,m.team_home,m.competitors?.[0])),away:name(val(m.away_team,m.away,m.team_away,m.competitors?.[1])),competition:name(val(m.competition,m.league,m.tournament,m.event_name))||"Football",date:val(m.start_time,m.kickoff,m.datetime,m.date_time,m.date),status:st||"live",live,home_score:val(m.home_score,m.score_home,m.homeScore,m.score?.home,m.scores?.home)??null,away_score:val(m.away_score,m.score_away,m.awayScore,m.score?.away,m.scores?.away)??null,venue:name(val(m.venue,m.stadium))};}
-function render(id,rows,empty){const root=document.getElementById(id);if(!rows.length){root.innerHTML='<div class="empty">'+empty+'</div>';return}root.innerHTML=rows.map(m=>{const date=m.date?new Date(m.date).toLocaleString("fr-DZ",{dateStyle:"medium",timeStyle:"short",timeZone:"Africa/Algiers"}):"Date non précisée";const score=m.home_score!==null&&m.home_score!==undefined&&m.away_score!==null&&m.away_score!==undefined?esc(m.home_score)+" – "+esc(m.away_score):"—";return '<article class="match"><div class="top"><span>'+esc(m.competition||"Football")+'</span><span>'+(m.live?'<b class="pill">● EN DIRECT</b>':esc(m.status||"Résultat"))+'</span></div><div class="teams"><span>'+esc(m.home)+'</span><b class="score">'+score+'</b><span>'+esc(m.away)+'</span></div><div class="meta" style="margin-top:10px">'+esc(date)+(m.venue?" · "+esc(m.venue):"")+'</div></article>'}).join("")}
-async function loadLive(){try{const r=await fetch("https://sportscore.com/api/widget/matches/?sport=football&limit=50&src=expert-coupon-noca",{cache:"no-store"});if(!r.ok)throw Error("HTTP "+r.status);const d=await r.json();const rows=(Array.isArray(d.matches)?d.matches:Array.isArray(d.data?.matches)?d.data.matches:[]).map(liveRow).filter(m=>m.home&&m.away&&m.live);render("live",rows,"Aucun match de football en cours retourné actuellement.");document.getElementById("updated").textContent="Scores en direct actualisés : "+new Date().toLocaleTimeString("fr-DZ",{timeZone:"Africa/Algiers"})+" · Actualisation automatique toutes les 60 secondes.";}catch(e){document.getElementById("live").innerHTML='<div class="empty">Flux direct momentanément indisponible. Nouvelle tentative dans 60 secondes.</div>';}}
-async function loadGermany(){try{const r=await fetch("./data/sportscore-football-cache.json?ts="+Date.now(),{cache:"no-store"});if(!r.ok)throw Error("HTTP "+r.status);const d=await r.json();render("germany",d.german_matches||[],"Aucun match allemand disponible dans la dernière collecte.");}catch(e){render("germany",[],"Données allemandes momentanément indisponibles.");}}
-loadLive();loadGermany();setInterval(loadLive,60000);setInterval(loadGermany,300000);
-</script></body></html>
+function normalize(m){
+ const st=String(val(m.status,m.match_status,m.state,m.status_text,"")).toLowerCase();
+ const live=m.is_live===true||m.live===true||m.in_play===true||/live|in.play|1st.half|2nd.half|half.time|halftime|extra.time|penalt|period [1-9]|quarter [1-4]|^(ht|1h|2h|q[1-4])$/.test(st);
+ const finished=m.finished===true||m.is_finished===true||/finished|complete|full.time|^ft$|ended/.test(st);
+ const upcoming=!live&&!finished;
+ return {sport:"football",league:name(val(m.competition,m.league,m.tournament,m.event_name))||"Football",home:name(val(m.home_team,m.home,m.team_home,m.competitors?.[0])),away:name(val(m.away_team,m.away,m.team_away,m.competitors?.[1])),date:val(m.start_time,m.kickoff,m.datetime,m.date_time,m.date),status:live?"live":finished?"finished":"upcoming",period:val(m.minute,m.elapsed,m.time_status,m.status_text),homeScore:val(m.home_score,m.score_home,m.homeScore,m.score?.home,m.scores?.home)??null,awayScore:val(m.away_score,m.score_away,m.awayScore,m.score?.away,m.scores?.away)??null};
+}
+function timeLabel(m){if(m.status==="live"&&m.period)return String(m.period);if(m.status==="finished")return "Terminé";if(m.date){const d=new Date(m.date);if(!Number.isNaN(d.getTime()))return d.toLocaleTimeString("fr-DZ",{hour:"2-digit",minute:"2-digit",timeZone:"Africa/Algiers"});}return m.status==="upcoming"?"À venir":"—";}
+function card(m){const sport=SPORTS[m.sport]||SPORTS.football;const score=m.homeScore!==null&&m.awayScore!==null?esc(m.homeScore)+" – "+esc(m.awayScore):"–";const state=m.status==="live"?"● "+(m.period||"EN DIRECT"):m.status==="finished"?"TERMINÉ":timeLabel(m);const date=m.date?new Date(m.date).toLocaleDateString("fr-DZ",{day:"2-digit",month:"short",timeZone:"Africa/Algiers"}):"";return '<article class="live-card"><div class="live-card-top"><span class="live-league">'+esc(m.league)+'</span><span class="live-state '+(m.status==="live"?"is-live":"")+'">'+esc(state)+'</span></div><div class="live-teams"><div class="live-team"><span class="live-team-name"><span class="live-ball">'+sport.icon+'</span><span>'+esc(m.home)+'</span></span><b class="live-score">'+(m.homeScore===null?"–":esc(m.homeScore))+'</b></div><div class="live-team"><span class="live-team-name"><span class="live-ball">'+sport.icon+'</span><span>'+esc(m.away)+'</span></span><b class="live-score">'+(m.awayScore===null?"–":esc(m.awayScore))+'</b></div></div><div class="live-card-foot"><span class="live-sport-tag">'+sport.icon+" "+sport.label+'</span><span>'+esc(date?date+" · ":"")+esc(timeLabel(m))+'</span></div></article>'}
+function render(){const filtered=matches.filter(m=>(currentSport==="all"||m.sport===currentSport)&&m.status===currentStatus);document.getElementById("liveHeading").textContent=currentStatus==="live"?"en direct":currentStatus==="upcoming"?"à venir":"terminées";document.getElementById("liveCount").textContent=filtered.length+" match"+(filtered.length>1?"s":"");if(!filtered.length){root.innerHTML='<div class="live-empty">'+(currentStatus==="live"?"Aucune rencontre en direct retournée actuellement par SportScore.":currentStatus==="upcoming"?"Aucune rencontre à venir disponible dans le flux actuel.":"Aucun résultat terminé disponible dans le flux actuel.")+'</div>';return;}root.innerHTML=filtered.map(card).join("");}
+document.querySelectorAll("[data-sport]").forEach(b=>b.addEventListener("click",()=>{document.querySelectorAll("[data-sport]").forEach(x=>x.classList.remove("active"));b.classList.add("active");currentSport=b.dataset.sport;render()}));
+document.querySelectorAll("[data-status]").forEach(b=>b.addEventListener("click",()=>{document.querySelectorAll("[data-status]").forEach(x=>x.classList.remove("active"));b.classList.add("active");currentStatus=b.dataset.status;render()}));
+async function loadLive(){try{const r=await fetch("https://sportscore.com/api/widget/matches/?sport=football&limit=50&src=expert-coupon-noca",{cache:"no-store"});if(!r.ok)throw Error("HTTP "+r.status);const d=await r.json();const raw=Array.isArray(d.matches)?d.matches:Array.isArray(d.data?.matches)?d.data.matches:[];matches=raw.map(normalize).filter(m=>m.home&&m.away);render();document.getElementById("liveUpdated").textContent="Mis à jour à "+new Date().toLocaleTimeString("fr-DZ",{hour:"2-digit",minute:"2-digit",timeZone:"Africa/Algiers"})+" · actualisation 60 s";}catch(e){root.innerHTML='<div class="live-empty">Le flux SportScore est momentanément indisponible. Nouvelle tentative automatique dans 60 secondes.</div>';document.getElementById("liveUpdated").textContent="Source momentanément indisponible";}}
+loadLive();setInterval(loadLive,60000);
+</script>
+</body>
+</html>
