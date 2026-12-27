@@ -19,6 +19,7 @@ async function get(path){
 }
 const fixtureCache=await read(FIXTURES,{matches:[]}),matches=Array.isArray(fixtureCache.matches)?fixtureCache.matches:[];
 const cache=await read(CACHE,{provider:"SportScore",team_schedules:{},competitions:{},head_to_head:{}});
+if(cache.status==="paused_after_provider_refusal"){console.log("SportScore basketball context paused after 403/429; no automatic retry.");process.exit(0);}
 cache.team_schedules||={};cache.competitions||={};cache.head_to_head||={};
 const teams=new Map(),competitions=new Map();
 for(const m of matches){
