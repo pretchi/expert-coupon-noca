@@ -66,19 +66,39 @@ const init=()=>{
   const b=e.target.closest('[data-team]');if(b)chooseSearch(b.dataset.team,b.dataset.sport);
  });
  fetch('./data/calendar.json',{cache:'no-store'}).then(r=>{if(!r.ok)throw Error('calendar');return r.json()}).then(data=>{
-  const cm=new Map(),tm=new Map();
+  const cm=new Map(),tm=new Map(),aliasIndex=new Map();
   const now=Date.now();
+  const normComp=v=>String(v||'').normalize('NFD').replace(/[\\u0300-\\u036f]/g,'').toLocaleLowerCase('fr').replace(/[^a-z0-9]+/g,' ').trim();
   for(const day of(Array.isArray(data.days)?data.days:[]))for(const m of(Array.isArray(day.matches)?day.matches:[])){
    if(String(m.status||'').toLowerCase()!=='upcoming'||!Number.isFinite(Date.parse(m.date))||Date.parse(m.date)<=now)continue;
    const sport=String(m.sport||'').toLowerCase(),competition=String(m.competition||'').trim();if(!competition)continue;
-   const ck=key(sport,competition),country=String(m.home_country||m.away_country||'').trim(),flag=String(m.home_flag||m.away_flag||'');
-   if(!cm.has(ck))cm.set(ck,{key:ck,name:competition,sport,count:0,country,flag});cm.get(ck).count++;
+   const country=String(m.country||m.competition_country||'').trim();
+   const flag=String(m.country_flag||'');
+   const aliases=[...new Set([competition,...(Array.isArray(m.competition_aliases)?m.competition_aliases:[])].map(normComp).filter(Boolean))];
+   const possible=[...new Set(aliases.flatMap(a=>aliasIndex.has(sport+'::'+a)?[aliasIndex.get(sport+'::'+a)]:[]))];
+   let group=possible.find(g=>!country||!g.country||normComp(country)===normComp(g.country));
+   if(!group){
+    const ck=key(sport,competition)+'::'+(country?normComp(country):'');
+    group={key:ck,name:competition,sport,count:0,country,flag,aliases:new Set(),sources:new Set(),domains:new Set()};
+    cm.set(ck,group);
+   }
+   group.count++;
+   if(!group.country&&country)group.country=country;
+   if(!group.flag&&flag)group.flag=flag;
+   for(const a of aliases){group.aliases.add(a);aliasIndex.set(sport+'::'+a,group)}
+   for(const source of [...(Array.isArray(m.sources)?m.sources:[]),m.source].filter(Boolean))group.sources.add(String(source));
+   for(const domain of (Array.isArray(m.source_domains)?m.source_domains:[]))group.domains.add(String(domain));
+   for(const record of (Array.isArray(m.source_records)?m.source_records:[])){
+    const source=String(record.source||'').trim();if(source)group.sources.add(source);
+    try{const host=new URL(record.source_url||record.url).hostname.replace(/^www\\./,'');if(host)group.domains.add(host)}catch{}
+   }
    for(const side of ['home','away']){
     const name=String(m[side]||'').trim();if(!name)continue;
     const tk=key(sport,name);if(!tm.has(tk))tm.set(tk,{key:tk,name,sport,country:String(m[side+'_country']||country),flag:String(m[side+'_flag']||''),sportLabel:sport==='football'?'Football':sport==='basketball'?'Basketball':sport||'Sport'});
    }
   }
-  competitions=[...cm.values()];teams=[...tm.values()].sort((a,b)=>a.name.localeCompare(b.name,'fr'));
+  competitions=[...cm.values()].map(g=>({...g,key:g.key,name:g.name,aliases:[...g.aliases],sources:[...g.sources],sourceLabel:[...g.sources].join(', '),domains:[...g.domains]}));
+  teams=[...tm.values()].sort((a,b)=>a.name.localeCompare(b.name,'fr'));
   renderCompetitions();
  }).catch(()=>{compList.innerHTML='<div class="ec-market-competition-empty">Calendrier indisponible. Utilise la recherche ou le calendrier complet.</div>';renderCompFavorites();teamFavList.innerHTML='<div class="ec-market-competition-empty">Favoris momentanément indisponibles.</div>';teamList.innerHTML='<div class="ec-market-competition-empty">Liste des équipes indisponible.</div>'});
 };
