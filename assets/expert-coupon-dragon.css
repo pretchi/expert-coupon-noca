@@ -656,3 +656,73 @@ a{color:#edbd70!important}
 @media(max-width:360px){
   .site-nav a,.mainnav a,.live-nav a{font-size:12px!important;padding:8px 9px!important}
 }
+
+
+/* FICHES — onglets, icones et fenetres en or Dragon */
+.dossier-nav{
+  gap:7px!important;
+  padding:7px!important;
+  border:1px solid rgba(222,177,91,.58)!important;
+  background:linear-gradient(145deg,#21170c,#0d0906)!important;
+  box-shadow:inset 0 1px rgba(255,225,160,.12),0 8px 24px rgba(0,0,0,.35)!important;
+}
+.dossier-nav a{
+  color:#ffe5ad!important;
+  background:linear-gradient(145deg,rgba(126,82,29,.38),rgba(39,25,12,.92))!important;
+  border:1px solid rgba(218,171,87,.56)!important;
+  border-radius:14px 17px 13px 17px!important;
+  font-size:14px!important;
+  font-weight:950!important;
+  letter-spacing:.025em!important;
+  text-shadow:0 1px 5px rgba(255,196,91,.32)!important;
+  box-shadow:inset 0 1px rgba(255,230,174,.1),0 4px 12px rgba(0,0,0,.28)!important;
+}
+.dossier-nav a:hover,.dossier-nav a.active,.dossier-nav a[aria-current="page"]{
+  color:#241506!important;
+  background:linear-gradient(125deg,#fff0bd 0%,#e6bd69 42%,#b9792e 100%)!important;
+  border-color:#ffe5a1!important;
+  text-shadow:none!important;
+  box-shadow:0 0 0 1px rgba(255,222,151,.24),0 0 18px rgba(218,164,75,.28)!important;
+}
+.dossier-nav svg,.dossier-nav i,.dossier-nav .icon,
+.report-toolbar-mark svg,.report-toolbar-mark i{
+  color:#f5cb76!important;
+  fill:currentColor;
+  filter:drop-shadow(0 0 5px rgba(231,177,83,.5))!important;
+}
+.report-toolbar-mark{
+  color:#2a1908!important;
+  background:linear-gradient(145deg,#fff0b7,#e1b35c 55%,#a96827)!important;
+  border:1px solid #ffe5a0!important;
+  box-shadow:0 0 18px rgba(222,169,78,.3),inset 0 1px rgba(255,255,255,.55)!important;
+}
+.report-toolbar-brand,.report-toolbar{
+  border-color:rgba(222,177,91,.58)!important;
+}
+#diagnosticSection,#marketsSection,#formSection,#h2hSection,#eventSection,
+#diagnosticSection .analysisnote,#marketsSection .analysisnote,
+#formSection .analysisnote,#h2hSection .analysisnote,#eventSection .analysisnote,
+.predictionbox,.analysisnote,.market,.detailgrid>div,
+.report-card,.report-toolbar,.dialog,.modal,dialog{
+  border-color:rgba(220,174,91,.58)!important;
+  box-shadow:inset 0 1px rgba(255,224,157,.07),0 9px 25px rgba(0,0,0,.34)!important;
+}
+#diagnosticSection>h4,#marketsSection>h4,#formSection>h4,
+#h2hSection>h4,#eventSection>h4,
+.predictionbox h3,.predictionbox h4,.analysisnote h3,.analysisnote h4,
+.report-toolbar-brand strong{
+  color:#ffdc91!important;
+  font-weight:950!important;
+  text-shadow:0 1px 7px rgba(220,166,76,.25)!important;
+}
+#diagnosticSection svg,#marketsSection svg,#formSection svg,
+#h2hSection svg,#eventSection svg,.predictionbox svg,
+.analysisnote svg,.market svg,.detailgrid svg{
+  color:#e9bd69!important;
+  filter:drop-shadow(0 0 4px rgba(226,172,80,.35))!important;
+}
+@media(max-width:700px){
+ .dossier-nav{gap:6px!important;padding:6px!important}
+ .dossier-nav a{font-size:13px!important;font-weight:950!important;padding:10px 13px!important}
+ .report-toolbar-mark{min-width:38px;min-height:38px}
+}
