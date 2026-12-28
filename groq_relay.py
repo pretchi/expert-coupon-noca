@@ -11,7 +11,7 @@ MODEL = "openai/gpt-oss-20b"
 KEY_FILE = Path.home() / ".config" / "expert-coupon" / "groq.key"
 
 app = Flask(__name__)
-app.config["MAX_CONTENT_LENGTH"] = 32 * 1024
+app.config["MAX_CONTENT_LENGTH"] = 96 * 1024
 CORS(app, resources={r"/analyze": {"origins": [SITE_ORIGIN]}, r"/health": {"origins": [SITE_ORIGIN]}})
 
 def read_api_key():
