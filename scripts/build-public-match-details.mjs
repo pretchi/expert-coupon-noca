@@ -42,8 +42,9 @@ for (const day of days) {
       missing++;
       continue;
     }
-    if (String(detail.sport || "").toLowerCase() !== "football") {
-      throw new Error("Out-of-scope sport in public detail shard: " + detail.sport);
+    const sport = String(detail.sport || "").toLowerCase();
+    if (!new Set(["football", "basketball"]).has(sport)) {
+      throw new Error("Unsupported sport in public detail shard: " + detail.sport);
     }
     const verifiedStatistics = matchStatistics.fixtures?.[String(detail.id)];
     const eventMarkets = verifiedStatistics?.event_prediction_markets;
