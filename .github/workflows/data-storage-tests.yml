@@ -26,6 +26,10 @@ jobs:
       - name: Syntax checks
         run: |
           for file in \
+            assets/js/indexed-data.js \
+            assets/js/analysis.js \
+            assets/js/calendar.js \
+            assets/js/home.js \
             scripts/indexed-match-store.mjs \
             scripts/knowledge-store.mjs \
             scripts/split-matches.mjs \
@@ -42,7 +46,7 @@ jobs:
             scripts/build-ollama-agent-memory.mjs \
             scripts/system-status.mjs \
             scripts/track-prediction-outcomes.mjs \
-            scripts/enrich-match-historical-results.mjs \\
+            scripts/enrich-match-historical-results.mjs \
             scripts/migrate-indexed-data.mjs; do
             node --check "$file"
           done
