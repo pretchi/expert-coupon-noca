@@ -788,7 +788,7 @@ for (const rawIncoming of [...previousMatches, ...all]) {
   unique.set(identity, merged);
 }
 // Keep a rolling 7-day fixture reserve so analysis can promote replacements as matches start.
-const COLLECTION_WINDOW_HOURS = 7 * 24;
+const COLLECTION_WINDOW_HOURS = 14 * 24;
 const FINISHED_RECHECK_DAYS = 14;
 const collectionNow = Date.now();
 const collectionEnd = collectionNow + COLLECTION_WINDOW_HOURS * 60 * 60 * 1000;
