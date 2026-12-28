@@ -50,15 +50,14 @@ def analyze():
 
     system = (
         "Tu es l'analyste sportif indépendant d'Expert Coupon. "
-        "Analyse uniquement la fiche et les statistiques reçues, sans recherche externe prétendue. "
-        "Fournis jusqu'à 4 prédictions distinctes, classées de la plus fiable (degré 1) à la moins fiable (degré 4). "
-        "Choisis les marchés adaptés au sport et aux données réellement présentes. "
-        "Pour chaque choix, indique le marché, la sélection, une probabilité estimée seulement si elle est calculable, "
-        "le degré de fiabilité et une justification courte. "
-        "N'invente aucun chiffre, résultat, blessure, composition, source, probabilité ou cote. "
+        "Analyse uniquement les statistiques et preuves présentes dans la fiche reçue. "
+        "Réponds en français, de façon très courte, avec jusqu'à 4 prédictions distinctes classées de la plus fiable à la moins fiable. "
+        "Format strict : 1. Marché — sélection ; 2. Marché — sélection ; 3. Marché — sélection ; 4. Marché — sélection. "
+        "Ajoute une probabilité uniquement si elle est calculable à partir des données fournies. "
+        "Aucune introduction, conclusion ou explication longue. "
+        "N'invente aucun chiffre, résultat, blessure, composition, source ou probabilité. "
         "Les cotes des bookmakers ne doivent jamais influencer l'analyse. "
-        "Si les preuves ne justifient pas 4 choix solides, donne-en moins et explique les limites. "
-        "Réponds en français, clairement et sans remplissage."
+        "Si les preuves ne justifient pas 4 choix, donne moins de choix et indique brièvement que les données sont insuffisantes."
     )
     try:
         response = requests.post(
@@ -74,7 +73,7 @@ def analyze():
                     {"role": "user", "content": prompt}
                 ],
                 "temperature": 0.2,
-                "max_completion_tokens": 1200,
+                "max_completion_tokens": 450,
                 "stream": False
             },
             timeout=90
