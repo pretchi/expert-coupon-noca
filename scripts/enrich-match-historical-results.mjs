@@ -1,4 +1,5 @@
 import fs from "node:fs/promises";
+import { readIndexedJson } from "./indexed-match-store.mjs";
 
 const matchesPath = "data/matches.json";
 const openLigaPath = "data/openligadb-data.json";
@@ -14,7 +15,7 @@ const read = async (path, fallback) => {
 const matchesData = await read(matchesPath, { matches: [] });
 const matches = Array.isArray(matchesData.matches) ? matchesData.matches : [];
 const openLiga = await read(openLigaPath, { matches: [] });
-const external = await read(externalPath, { team_results: [] });
+const external = await readIndexedJson(externalPath).catch(() => read(externalPath, { team_results: [] }));
 const history = [];
 const historyCutoff = now.getTime() - 3 * 365 * 86400000;
 const validScore = value => value !== null && value !== undefined && value !== "" && Number.isFinite(Number(value));
