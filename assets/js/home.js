@@ -40,7 +40,7 @@ function competitionInfo(m){
   [/scottish|scotland/,'Écosse',String.fromCodePoint(0x1F3F4,0xE0067,0xE0062,0xE0073,0xE0063,0xE0074,0xE007F)],[/bundesliga|dfb|germany/,'Allemagne','🇩🇪'],
   [/serie a|coppa italia|italy/,'Italie','🇮🇹'],[/ligue 1|coupe de france|france/,'France','🇫🇷'],
   [/la liga|copa del rey|spain/,'Espagne','🇪🇸'],[/eredivisie|netherlands|dutch/,'Pays-Bas','🇳🇱'],
-  [/belgian|pro league|jupiler/,'Belgique','🇧🇪'],[/primeira liga|portugal/,'Portugal','🇵🇹'],
+  [/algerian|algeria|ligue professionnelle/,'Algérie','🇩🇿'],[/botola|morocco|moroccan/,'Maroc','🇲🇦'],[/scottish|scotland/,'Écosse',String.fromCodePoint(0x1F3F4,0xE0067,0xE0062,0xE0073,0xE0063,0xE0074,0xE007F)],[/eredivisie|eerste divisie|tweede divisie|netherlands|holland|dutch/,'Pays-Bas','🇳🇱'],[/belgian|pro league|jupiler/,'Belgique','🇧🇪'],[/primeira liga|portugal/,'Portugal','🇵🇹'],
   [/mls|united states/,'États-Unis','🇺🇸'],[/liga mx|mexico/,'Mexique','🇲🇽'],
   [/saudi|sau\.1/,'Arabie saoudite','🇸🇦'],[/brazil|brasileirao/,'Brésil','🇧🇷'],
   [/argentina|primera division/,'Argentine','🇦🇷'],[/turkish|super lig/,'Turquie','🇹🇷']
