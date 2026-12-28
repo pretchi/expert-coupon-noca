@@ -1074,7 +1074,7 @@ header.top .brand h1{animation:ecHomeTitleLight 2.8s ease-in-out infinite!import
  const jobs=[
   './assets/ec-features.js?v=2',
   './assets/ec-navigation.js?v=3',
-  './assets/ec-marketplace.js?v=4'
+  './assets/ec-marketplace.js?v=5'
  ];
  function start(){
   const loadNext=()=>{const src=jobs.shift();if(!src)return;const script=document.createElement('script');script.src=src;script.defer=true;script.onload=()=>{if(jobs.length)loadNext()};document.head.appendChild(script)};
