@@ -36,7 +36,12 @@ const init=()=>{
  favoriteTeams=load('ec-favorite-teams').map(v=>String(v));
  const save=()=>{try{localStorage.setItem('ec-favorite-competitions',JSON.stringify(favoriteCompetitions));localStorage.setItem('ec-favorite-teams',JSON.stringify(favoriteTeams))}catch{}};
  const visibleSport=x=>activeSport==='all'||x.sport===activeSport;
- const chooseSearch=(value,sport,aliases=[])=>{\n  const name=String(value||'').trim();if(!name)return;\n  if(sport&&activeSport!==sport){activeSport=sport;const tab=[...sports.querySelectorAll('[data-sport]')].find(x=>x.dataset.sport===sport);if(tab)tab.click()}\n  window.dispatchEvent(new CustomEvent('ec:competition-select',{detail:{name,sport,aliases}}));\n };\n const renderCompFavorites=()=>{
+ const chooseSearch=(value,sport,aliases=[])=>{
+  const name=String(value||'').trim();if(!name)return;
+  if(sport&&activeSport!==sport){activeSport=sport;const tab=[...sports.querySelectorAll('[data-sport]')].find(x=>x.dataset.sport===sport);if(tab)tab.click()}
+  window.dispatchEvent(new CustomEvent('ec:competition-select',{detail:{name,sport,aliases}}));
+ };
+ const renderCompFavorites=()=>{
   const rows=competitions.filter(x=>favoriteCompetitions.includes(x.key));
   compFavList.innerHTML=rows.length?rows.map(x=>'<button type="button" class="ec-market-favorite" data-competition="'+esc(x.name)+'" data-sport="'+esc(x.sport)+'" data-competition-aliases="'+esc(JSON.stringify(x.aliases))+'"><span>★ '+esc(x.flag||'')+' '+esc(x.name)+'</span><small>'+x.count+'</small></button>').join(''):'<div class="ec-market-competition-empty">Utilise ☆ pour enregistrer une compétition.</div>';
  };
