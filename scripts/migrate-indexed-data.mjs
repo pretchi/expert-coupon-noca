@@ -10,6 +10,9 @@ const externalKey = row => row.id || row.event_id || [row.sport, row.date, row.h
 const cricketKey = row => row.id || row.match_id || row.event_id || [row.date, row.venue, Array.isArray(row.teams) ? row.teams.join("-") : row.teams].join("|");
 const nflKey = row => row.id || [row.game_id, row.player_id, row.week, row.season, row.player_name].join("|");
 
+const sourceFiles = ["external-sports-knowledge.json", "match-knowledge.json", "match-statistics.json", "simulation-lab.json"];
+const sourceBytes = Object.fromEntries(await Promise.all(sourceFiles.map(async name => [name, (await fs.stat(file(name))).size])));
+
 const external = await readIndexedJson(file("external-sports-knowledge.json"));
 const externalResult = await writeIndexedJson(file("external-sports-knowledge.json"), external, {
   team_results: { chunkSize: 400, key: externalKey },
@@ -63,6 +66,7 @@ if (Object.keys(restoredKnowledge.teams || {}).length !== Object.keys(knowledge.
 }
 
 console.log("INDEX MIGRATION OK", JSON.stringify({
+  source_bytes: sourceBytes,
   index_bytes: sizes,
   external: externalResult.collections,
   knowledge: { fixtures: knowledgeResult.fixtureCount, collections: knowledgeResult.sectionCount, largest_shard_bytes: knowledgeResult.largestShardBytes },
