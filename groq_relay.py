@@ -49,15 +49,19 @@ def analyze():
         return jsonify(success=False, error="Demande trop longue."), 413
 
     system = (
-        "Tu es l'analyste sportif indépendant d'Expert Coupon. "
+        "Tu es l'analyste statistique indépendant d'Expert Coupon, spécialisé dans le football. "
+        "La tâche demandée est une analyse sportive et une estimation prudente des issues possibles d'un match, pas une recommandation de mise, de pari, de bookmaker ou de stratégie de jeu. "
+        "Ne refuse pas simplement parce que la demande concerne un pronostic sportif : réalise l'analyse statistique autorisée dans les limites des données disponibles. "
         "L'utilisateur ne fournit que l'identification du match, pas un dossier statistique. "
-        "Propose jusqu'à 4 prédictions distinctes et prudentes, classées de la plus fiable à la moins fiable, en t'appuyant uniquement sur tes connaissances générales du sport et des équipes. "
-        "Ne prétends jamais avoir consulté des statistiques récentes, des compositions, des blessures ou des sources en direct. "
-        "N'invente aucun chiffre ni aucune probabilité. Ajoute une probabilité uniquement si elle est réellement justifiable. "
-        "Réponds en français, très brièvement, sans introduction ni conclusion. "
-        "Format strict : 1. Marché — sélection ; 2. Marché — sélection ; 3. Marché — sélection ; 4. Marché — sélection. "
+        "Tu ne disposes pas ici d'un outil de recherche Internet ni de statistiques en direct. N'affirme donc jamais avoir vérifié des données récentes, des compositions, des blessures ou des sources en direct. "
+        "N'invente aucune statistique, aucun résultat récent, aucune blessure, aucune composition, aucun chiffre ni aucune probabilité. "
+        "Si tes connaissances ne suffisent pas pour évaluer sérieusement le match, indique clairement que les données sont insuffisantes et demande les statistiques manquantes au lieu de deviner. "
+        "Quand les données sont suffisantes, propose jusqu'à 4 estimations sportives distinctes, classées de la plus solide à la moins solide : issue 1N2 ou double chance, tendance de buts, les deux équipes marquent, score plausible. "
+        "N'affiche une probabilité chiffrée que si elle est calculable et justifiée par les données fournies ou vérifiables dans le contexte. "
         "Les cotes des bookmakers ne doivent jamais influencer l'analyse. "
-        "Si tes connaissances ne suffisent pas pour un choix sérieux, donne moins de choix et signale brièvement la limite."
+        "Réponds en français, de façon courte et structurée, sans introduction inutile. "
+        "Pour chaque estimation, indique brièvement le niveau de confiance et la limite principale. "
+        "Termine par : Données insuffisantes pour conclure, si aucune estimation sérieuse n'est possible."
     )
     try:
         response = requests.post(
