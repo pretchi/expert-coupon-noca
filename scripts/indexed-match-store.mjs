@@ -29,8 +29,9 @@ export async function readIndexedJson(filePath, { idsByCollection = null } = {})
   for (const [field, descriptor] of Object.entries(storage.collections || {})) {
     const requested = idsByCollection && Object.hasOwn(idsByCollection, field)
       ? new Set((idsByCollection[field] || []).map(String)) : null;
+    const shardForId = new Map((descriptor.order || []).map((id, index) => [String(id), descriptor.shards[Math.floor(index / descriptor.chunk_size)]]));
     const shardNames = requested
-      ? [...new Set([...requested].map(id => descriptor.id_to_shard?.[id]).filter(Boolean))]
+      ? [...new Set([...requested].map(id => shardForId.get(id)).filter(Boolean))]
       : descriptor.shards;
     const records = new Map();
     for (const name of shardNames || []) {
@@ -83,7 +84,6 @@ export async function writeIndexedJson(filePath, payload, configs) {
     });
     const chunkSize = Math.max(1, Number(config.chunkSize) || 100);
     const shards = [];
-    const idToShard = {};
     for (let offset = 0; offset < normalized.length; offset += chunkSize) {
       const part = normalized.slice(offset, offset + chunkSize);
       const name = "part-" + String(shards.length).padStart(4, "0") + ".json";
@@ -98,11 +98,10 @@ export async function writeIndexedJson(filePath, payload, configs) {
         await fs.rename(temporary, file);
       }
       shards.push(name);
-      for (const [id] of part) idToShard[id] = name;
     }
     collections[field] = {
       kind, count: normalized.length, chunk_size: chunkSize,
-      order: normalized.map(([id]) => id), id_to_shard: idToShard, shards
+      order: normalized.map(([id]) => id), shards
     };
     deleteAt(output, field);
     pendingDeletes.push({ directory: path.join(rootDir, field.replaceAll(".", "__")), keep: new Set(shards) });
