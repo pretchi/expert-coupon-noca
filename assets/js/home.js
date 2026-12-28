@@ -1416,7 +1416,7 @@ async function load(){
   btn.textContent='↻ Actualiser';
  }
 }
-$('matchSearchInput').addEventListener('input',e=>{searchQuery=String(e.target.value||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLocaleLowerCase('fr').trim();selectedDay='all';visibleMatchLimit=MATCHES_PER_BATCH;clearTimeout(searchRenderTimer);searchRenderTimer=setTimeout(render,180);});
+$('matchSearchInput').addEventListener('input',e=>{searchQuery=String(e.target.value||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLocaleLowerCase('fr').trim();selectedDay='all';collapsedDays.clear();visibleMatchLimit=MATCHES_PER_BATCH;clearTimeout(searchRenderTimer);searchRenderTimer=setTimeout(render,180);});
 $('clearMatchSearch').addEventListener('click',()=>{clearTimeout(searchRenderTimer);$('matchSearchInput').value='';searchQuery='';selectedDay='all';visibleMatchLimit=MATCHES_PER_BATCH;render();$('matchSearchInput').focus();});
 $('sports').addEventListener('click',e=>{const b=e.target.closest('[data-sport]');if(!b)return;sport=b.dataset.sport;selectedDay='all';visibleMatchLimit=MATCHES_PER_BATCH;document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('active',x===b));render();});
 $('matches').addEventListener('click',e=>{const more=e.target.closest('[data-load-more]');if(more){visibleMatchLimit+=MATCHES_PER_BATCH;render();return;}const b=e.target.closest('[data-toggle-day]');if(!b)return;const key=b.dataset.toggleDay;if(collapsedDays.has(key))collapsedDays.delete(key);else collapsedDays.add(key);const expanded=!collapsedDays.has(key);b.setAttribute('aria-expanded',String(expanded));const panel=$('day-matches-'+key);if(panel)panel.hidden=!expanded;});
