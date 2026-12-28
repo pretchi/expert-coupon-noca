@@ -154,6 +154,8 @@ jobs:
         run: node scripts/archive.mjs
       - name: Build the reusable sports knowledge base
         run: node scripts/build-knowledge-base.mjs
+      - name: Generate independent basketball predictions and markets
+        run: node scripts/simulate-basketball.mjs
       - name: Update the central source catalogue
         run: node scripts/update-source-registry.mjs
       - name: Organize matches by Algerian local day and kickoff time
@@ -182,9 +184,9 @@ jobs:
           for file in \
             data/matches-manifest.json \
             data/matches-shards/ \
-            data/sportscore-football-cache.json
-            data/sportscore-basketball-cache.json
-            data/sportscore-basketball-details-cache.json
+            data/sportscore-football-cache.json \
+            data/sportscore-basketball-cache.json \
+            data/sportscore-basketball-details-cache.json \
             data/sportscore-basketball-status.json \
             data/sportscore-football-details-cache.json \
             data/sportscore-football-status.json \
@@ -208,6 +210,7 @@ jobs:
             data/espn-event-statistics.json \
             data/espn-event-statistics-summary.json \
             data/match-statistics.json \
+            data/basketball-simulation-lab.json \
             data/tavily-discovery-status.json \
             data/secondary-fixture-evidence.json \
             data/secondary-sources-status.json \
