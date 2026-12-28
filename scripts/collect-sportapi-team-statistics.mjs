@@ -9,6 +9,7 @@ const cachePath = "data/sportapi-team-statistics.json";
 const matchesPath = "data/matches.json";
 const MAX_TEAM_REQUESTS = 48;
 const MAX_STATS_REQUESTS = 60;
+const HISTORY_PER_TEAM = 5;
 const read = async (path, fallback) => {
   try { return JSON.parse(await fs.readFile(path, "utf8")); } catch { return fallback; }
 };
