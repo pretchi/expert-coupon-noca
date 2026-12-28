@@ -740,57 +740,78 @@ async function requestLocalAi(match){
  if(localAiBusy||!match)return;
  const engine=$('aiEngineSelect')?.value==='groq'?'groq':'ollama';
  const engineLabel=engine==='groq'?'Groq':'Ollama';
- let prompt;
- if(engine==='groq'){
-  const dossier={...match};
-  for(const key of Object.keys(dossier)){
-   if(/odds|bookmaker|bet365|betfair|unibet|stake|parions|cote/i.test(key))delete dossier[key];
-  }
-  let dossierText=JSON.stringify(dossier);
-  if(dossierText.length>25000)dossierText=dossierText.slice(0,25000)+' [fiche tronquée : limite de transmission]';
-  prompt=[
-   'Tu es l’analyste statistique indépendant d’Expert Coupon.',
-   'Voici la fiche complète du match et les données déjà disponibles dans Expert Coupon. Exploite toutes les statistiques, formes, historiques, diagnostics et prédictions présentes dans cette fiche.',
-   'Ne tiens pas compte des cotes ni des données de bookmakers. Elles sont volontairement exclues.',
-   'N’invente aucune statistique, résultat, blessure, composition, source ou probabilité. Distingue les données absentes des données réellement égales à zéro.',
-   'Donne jusqu’à 4 estimations sportives distinctes, adaptées au sport, classées de la plus solide à la moins solide. Pour chaque estimation : marché/sélection, confiance et justification très courte. Une probabilité chiffrée est permise uniquement si elle est calculable à partir des données fournies.',
-   'Si la fiche ne contient pas assez de données fiables, donne moins de choix et signale clairement les limites.',
-   'FICHE DU MATCH (JSON) : '+dossierText
-  ].join('\\n');
- }else{
-  const evidence={
-   statistics:match.statistics||null,
-   verified_statistics:match.verified_statistics||null,
-   event_statistics:match.event_statistics||null,
-   basketball_analysis:match.basketball_analysis||null,
-   head_to_head:match.head_to_head||null,
-   recent_results:match.recent_results||null,
-   prediction:match.prediction||null,
-   simulation:match.sport==='football'?(findFootballSimulation(match)||null):null,
-   source_records:Array.isArray(match.source_records)?match.source_records.slice(0,8):[]
-  };
-  let evidenceText=JSON.stringify(evidence);
-  if(evidenceText.length>14000)evidenceText=evidenceText.slice(0,14000)+' [données tronquées pour limiter la requête]';
-  prompt=[
-   'Tu es l’assistant d’analyse sportive indépendant d’Expert Coupon.',
-   'Analyse uniquement les informations et statistiques fournies ci-dessous. N’invente aucune statistique, forme, blessure, composition, source, probabilité, cote ou résultat.',
-   'Les cotes des bookmakers ne doivent jamais guider ton analyse.',
-   'Si les statistiques ou historiques sont absents, indique clairement que les données sont insuffisantes et ne force aucun pronostic.',
-   'Donne 4 prédictions distinctes au maximum, classées de la plus fiable (degré 1) à la moins fiable (degré 4). Pour chaque choix : marché, sélection, probabilité estimée seulement si calculable, degré de fiabilité et justification courte. Choisis les marchés adaptés au sport. Si les données ne justifient pas 4 choix solides, donne-en moins et explique pourquoi. Les cotes bookmakers ne guident jamais l’analyse.',
-   'SPORT : '+String(match.sport||'non précisé'),
-   'RENCONTRE : '+String(match.home||'participant 1')+' — '+String(match.away||'participant 2'),
-   'COMPÉTITION : '+String(match.competition||'non précisée'),
-   'DATE : '+String(match.date||'non précisée'),
-   'DONNÉES STRUCTURÉES : '+evidenceText
-  ].join('\n\n');
- }
  localAiBusy=true;button.disabled=true;output.textContent='';
- state.textContent='Envoi de la demande à '+engineLabel+'…';
+ state.textContent='Chargement de la fiche complète…';
  const controller=new AbortController();
  const timeout=setTimeout(()=>controller.abort(),engine==='groq'?90000:60000);
  try{
+  // Charger le dossier dédié AVANT de préparer l'envoi : la ligne du calendrier
+  // ne contient volontairement qu'un résumé et ne suffit pas pour l'analyse Groq.
+  const full=await loadMatchDetails(match);
+  if(!full||String(full.id)!==String(match.id))throw new Error('La fiche statistique complète de cette rencontre est introuvable. Aucune fiche partielle n’a été envoyée.');
+  Object.assign(match,full);
+  if(match.sport==='football'){
+   const simulation=findFootballSimulation(match);
+   if(simulation)match.expert_coupon_simulation=simulation;
+  }
+  if(match.sport==='basketball'){
+   const basketball=basketballSimulationByMatch.get(String(match.id));
+   if(basketball)match.basketball_analysis=basketball;
+  }
+  let prompt;
+  if(engine==='groq'){
+   const removeBookmakerData=value=>{
+    if(Array.isArray(value))return value.map(removeBookmakerData);
+    if(!value||typeof value!=='object')return value;
+    const clean={};
+    for(const [key,item] of Object.entries(value)){
+     if(/odds|bookmaker|bet365|betfair|unibet|stake|parions|cote/i.test(key))continue;
+     clean[key]=removeBookmakerData(item);
+    }
+    return clean;
+   };
+   const dossierText=JSON.stringify(removeBookmakerData(match));
+   if(dossierText.length>27000)throw new Error('La fiche dépasse la limite sûre de transmission à Groq ('+dossierText.length+' caractères). Aucune donnée n’a été coupée.');
+   prompt=[
+    'Tu es l’analyste statistique indépendant d’Expert Coupon.',
+    'Tu reçois le dossier statistique complet chargé depuis le fichier détaillé de cette rencontre, et non le simple résumé du calendrier.',
+    'Exploite les statistiques vérifiées, échantillons, résultats récents, confrontations, analyses et simulations effectivement présents.',
+    'Les cotes et toutes les données des bookmakers ont été retirées : ne les demande pas et ne les utilise pas.',
+    'N’invente aucune statistique, aucun résultat, aucune blessure, aucune composition, aucune source ni aucune probabilité. Distingue une valeur absente d’une valeur réellement égale à zéro.',
+    'Donne jusqu’à 4 estimations sportives distinctes, adaptées à la discipline, classées de la plus solide à la moins solide. Pour chaque estimation : marché ou indicateur, sélection, confiance et justification très courte.',
+    'Une probabilité chiffrée est permise uniquement si elle est calculable à partir des données du dossier. Si les preuves sont insuffisantes, donne moins de choix et explique la limite.',
+    'FICHE COMPLÈTE DU MATCH (JSON) : '+dossierText
+   ].join('\n');
+  }else{
+   const evidence={
+    statistics:match.statistics||null,
+    verified_statistics:match.verified_statistics||null,
+    event_statistics:match.event_statistics||null,
+    basketball_analysis:match.basketball_analysis||null,
+    head_to_head:match.head_to_head||null,
+    recent_results:match.recent_results||null,
+    prediction:match.prediction||null,
+    simulation:match.sport==='football'?(findFootballSimulation(match)||null):null,
+    source_records:Array.isArray(match.source_records)?match.source_records.slice(0,8):[]
+   };
+   const evidenceText=JSON.stringify(evidence);
+   if(evidenceText.length>14000)throw new Error('Les données statistiques dépassent la limite de transmission à Ollama.');
+   prompt=[
+    'Tu es l’assistant d’analyse sportive indépendant d’Expert Coupon.',
+    'Analyse uniquement les informations et statistiques fournies ci-dessous. N’invente aucune statistique, forme, blessure, composition, source, probabilité, cote ou résultat.',
+    'Les cotes des bookmakers ne doivent jamais guider ton analyse.',
+    'Si les statistiques ou historiques sont absents, indique clairement que les données sont insuffisantes et ne force aucun pronostic.',
+    'Donne 4 prédictions distinctes au maximum, classées de la plus fiable (degré 1) à la moins fiable (degré 4). Pour chaque choix : marché, sélection, probabilité estimée seulement si calculable, degré de fiabilité et justification courte. Choisis les marchés adaptés au sport. Si les données ne justifient pas 4 choix solides, donne-en moins et explique pourquoi.',
+    'SPORT : '+String(match.sport||'non précisé'),
+    'RENCONTRE : '+String(match.home||'participant 1')+' — '+String(match.away||'participant 2'),
+    'COMPÉTITION : '+String(match.competition||'non précisée'),
+    'DATE : '+String(match.date||'non précisée'),
+    'DONNÉES STRUCTURÉES : '+evidenceText
+   ].join('\n\n');
+  }
   const relayBase=(()=>{try{const key=engine==='groq'?'ec_groq_relay_url':'ec_local_relay_url';const fallback=engine==='groq'?'http://127.0.0.1:5001':'http://127.0.0.1:5000';const u=localStorage.getItem(key)||fallback;return u.endsWith('/')?u.slice(0,-1):u}catch{return engine==='groq'?'http://127.0.0.1:5001':'http://127.0.0.1:5000'}})();
   if(typeof prompt!=='string'||!prompt.trim())throw new Error('La fiche du match est vide : aucun contenu à transmettre à '+engineLabel+'.');
+  state.textContent='Fiche complète chargée · envoi à '+engineLabel+'…';
   const response=await fetch(relayBase+'/analyze',{
    method:'POST',headers:{'Content-Type':'application/json'},
    signal:controller.signal,body:JSON.stringify({match:prompt,prompt:prompt,mode:'interpret'})
@@ -805,7 +826,7 @@ async function requestLocalAi(match){
   output.style.display='block';
   output.style.whiteSpace='pre-wrap';
   output.style.overflowWrap='anywhere';
-  state.textContent='Réponse reçue de '+engineLabel+' · '+String(match.sport||'sport')+'.';
+  state.textContent='Fiche complète analysée par '+engineLabel+' · '+String(match.sport||'sport')+'.';
   output.scrollIntoView({behavior:'smooth',block:'nearest'});
  }catch(error){
   const detailError=error?.name==='AbortError'?'délai dépassé':error instanceof Error?error.message:String(error);
@@ -816,7 +837,6 @@ async function requestLocalAi(match){
   clearTimeout(timeout);localAiBusy=false;button.disabled=false;
  }
 }
-
 function detail(m){
  if(!m)return;
  $('modal').dataset.matchId=String(m.id??(m.home+'-'+m.away+'-'+m.date));
