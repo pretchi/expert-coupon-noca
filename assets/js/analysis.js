@@ -194,9 +194,9 @@ async function load(){
   const dossierSample=row=>{
    const p=row.p||{},e=p.evidence||{},m=row.m||{};
    const stats=[m.statistics||{},m.verified_statistics||{}];
-   const samples=[Number(p.home?.sample_size||p.sample?.home||e.home_recent_matches||0),Number(p.away?.sample_size||p.sample?.away||e.away_recent_matches||0)];
-   for(const source of stats){samples.push(Number(source.home?.sample_size||0),Number(source.away?.sample_size||0));}
-   return Math.min(Math.max(...samples.filter(Number.isFinite),0),Math.max(...samples.filter(Number.isFinite),0));
+   const home=[Number(p.home?.sample_size||p.sample?.home||e.home_recent_matches||0),...stats.map(source=>Number(source.home?.sample_size||0))].filter(Number.isFinite);
+   const away=[Number(p.away?.sample_size||p.sample?.away||e.away_recent_matches||0),...stats.map(source=>Number(source.away?.sample_size||0))].filter(Number.isFinite);
+   return Math.min(Math.max(...home,0),Math.max(...away,0));
   };
   const dossierScore=row=>{
    const p=row.p||{},m=row.m||{},e=p.evidence||{};
