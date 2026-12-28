@@ -27,6 +27,8 @@ let cache = await read(cachePath, { schema_version: 1, provider: "SportAPI.ai", 
 if (!cache.events || typeof cache.events !== "object") cache.events = {};
 const matchesData = await read(matchesPath, { matches: [] });
 const matches = Array.isArray(matchesData.matches) ? matchesData.matches : [];
+const matchStatisticsData = await read("data/match-statistics.json", { fixtures: {} });
+const statisticsByMatch = matchStatisticsData.fixtures || {};
 const TEAM_404_COOLDOWN_MS = 30 * 86400000;
 const unavailableTeams = { ...(status.unavailable_teams || {}) };
 for (const error of status.errors || []) {
@@ -60,6 +62,14 @@ const fixtures = matches.filter(match => {
 }).sort((a, b) => Date.parse(a.date) - Date.parse(b.date));
 
 const teamMap = new Map();
+const fixtureEvidence = match => statisticsByMatch[String(match.id)] || match.verified_statistics || {};
+const fixtureGapScore = match => {
+  const evidence = fixtureEvidence(match);
+  const home = Number(evidence.home?.sample_size || 0);
+  const away = Number(evidence.away?.sample_size || 0);
+  return (home === 0 ? 3 : 0) + (away === 0 ? 3 : 0) +
+    (home > 0 && home < 3 ? 1 : 0) + (away > 0 && away < 3 ? 1 : 0);
+};
 for (const match of fixtures) {
   const sport = match.sport;
   const isSportApiFixture = String(match.id || "").startsWith("sportapi-" + sport + ":") ||
@@ -70,8 +80,11 @@ for (const match of fixtures) {
     const id = String(sportApiId(side) || "");
     if (!/^\d+$/.test(id)) continue;
     const key = sport + "|" + id;
-    if (!teamMap.has(key)) teamMap.set(key, { key, sport, id, name: match[side], fixtures: [] });
-    teamMap.get(key).fixtures.push(match);
+    if (!teamMap.has(key)) teamMap.set(key, { key, sport, id, name: match[side], fixtures: [], priority_score: 0, earliest_kickoff: Infinity });
+    const team = teamMap.get(key);
+    team.fixtures.push(match);
+    team.priority_score = Math.max(team.priority_score, fixtureGapScore(match));
+    team.earliest_kickoff = Math.min(team.earliest_kickoff, Date.parse(match.date));
   }
 }
 
@@ -126,13 +139,9 @@ const teamCandidates = [...teamMap.values()].filter(team => {
   if (Number(unavailable?.status) !== 404) return true;
   const checkedAt = Date.parse(unavailable.checked_at || "");
   return !Number.isFinite(checkedAt) || now.getTime() - checkedAt >= TEAM_404_COOLDOWN_MS;
-}).sort((a, b) => a.key.localeCompare(b.key));
-const dayNumber = Math.floor(Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate()) / 86400000);
-const teamOffset = teamCandidates.length ? (dayNumber * MAX_TEAM_REQUESTS) % teamCandidates.length : 0;
-const selectedTeams = Array.from(
-  { length: Math.min(MAX_TEAM_REQUESTS, teamCandidates.length) },
-  (_, index) => teamCandidates[(teamOffset + index) % teamCandidates.length]
-);
+}).sort((a, b) => b.priority_score - a.priority_score ||
+  a.earliest_kickoff - b.earliest_kickoff || a.key.localeCompare(b.key));
+const selectedTeams = teamCandidates.slice(0, MAX_TEAM_REQUESTS);
 for (const team of (skipApiRequests ? [] : selectedTeams)) {
   if (stopped) break;
   try {
