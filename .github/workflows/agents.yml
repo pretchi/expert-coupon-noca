@@ -11,6 +11,7 @@ on:
       - "scripts/calendar-organizer.mjs"
       - "scripts/knowledge-store.mjs"
       - "scripts/brain-director.mjs"
+      - "scripts/review-with-groq.mjs"
       - "scripts/agent-order-status.mjs"
       - "scripts/build-learning-memory.mjs"
       - "scripts/build-ollama-agent-memory.mjs"
@@ -70,6 +71,7 @@ jobs:
       - name: Validate scripts and run focused evidence tests
         run: |
           node --check scripts/brain-director.mjs
+          node --check scripts/review-with-groq.mjs
           node --check scripts/calendar-organizer.mjs
           node --check scripts/quality-agents.mjs
           node --check scripts/system-status.mjs
@@ -117,12 +119,6 @@ jobs:
           OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
           OPENAI_FREE_QUOTA_CONFIRMED: ${{ vars.OPENAI_FREE_QUOTA_CONFIRMED }}
         run: node scripts/run-agent-step.mjs "openai-review" "Run quota-limited OpenAI secondary review" "scripts/review-with-openai.mjs"
-      - name: Run guarded Groq secondary review (Free plan only, one request every 7 days)
-        continue-on-error: true
-        env:
-          GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
-          GROQ_FREE_QUOTA_CONFIRMED: ${{ vars.GROQ_FREE_QUOTA_CONFIRMED }}
-        run: node scripts/run-agent-step.mjs "groq-review" "Run guarded Groq secondary review" "scripts/review-with-groq.mjs"
       - name: Run guarded SambaNova secondary review (disabled unless no-billing is confirmed)
         continue-on-error: true
         env:
@@ -154,6 +150,11 @@ jobs:
         run: node scripts/run-agent-step.mjs "priority-source-verification" "Verify source URLs, external IDs, timestamps and independent providers" "scripts/verify-priority-sources.mjs"
       - name: Reconcile agent tasks against collected evidence
         run: node scripts/run-agent-step.mjs "agent-reconciliation" "Reconcile agent tasks against collected evidence" "scripts/coordinate-agents.mjs"
+      - name: Groq prioritizes incomplete match dossiers and assigns missing-evidence tasks
+        continue-on-error: true
+        env:
+          GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+        run: node scripts/run-agent-step.mjs "groq-gap-coordination" "Groq reviews the least documented matches and queues agent tasks" "scripts/review-with-groq.mjs"
       - name: Issue adaptive orders from the central brain
         run: node scripts/run-agent-step.mjs "brain-director" "Issue adaptive orders from the central brain" "scripts/brain-director.mjs"
       - name: Build the general system status report
