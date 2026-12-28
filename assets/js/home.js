@@ -745,18 +745,19 @@ async function requestLocalAi(match){
  const controller=new AbortController();
  const timeout=setTimeout(()=>controller.abort(),engine==='groq'?90000:60000);
  try{
-  // Charger le dossier dédié AVANT de préparer l'envoi : la ligne du calendrier
-  // ne contient volontairement qu'un résumé et ne suffit pas pour l'analyse Groq.
-  const full=await loadMatchDetails(match);
-  if(!full||String(full.id)!==String(match.id))throw new Error('La fiche statistique complète de cette rencontre est introuvable. Aucune fiche partielle n’a été envoyée.');
-  Object.assign(match,full);
-  if(match.sport==='football'){
-   const simulation=findFootballSimulation(match);
-   if(simulation)match.expert_coupon_simulation=simulation;
-  }
-  if(match.sport==='basketball'){
-   const basketball=basketballSimulationByMatch.get(String(match.id));
-   if(basketball)match.basketball_analysis=basketball;
+  // Charger le dossier dédié avant l'envoi Groq : le calendrier ne contient qu'un résumé.
+  if(engine==='groq'){
+   const full=await loadMatchDetails(match);
+   if(!full||String(full.id)!==String(match.id))throw new Error('La fiche statistique complète de cette rencontre est introuvable. Aucune fiche partielle n’a été envoyée.');
+   Object.assign(match,full);
+   if(match.sport==='football'){
+    const simulation=findFootballSimulation(match);
+    if(simulation)match.expert_coupon_simulation=simulation;
+   }
+   if(match.sport==='basketball'){
+    const basketball=basketballSimulationByMatch.get(String(match.id));
+    if(basketball)match.basketball_analysis=basketball;
+   }
   }
   let prompt;
   if(engine==='groq'){
