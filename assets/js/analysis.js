@@ -11,7 +11,7 @@ async function load(){
   const [cr,br]=await Promise.all([fetch('./data/calendar.json',{cache:'no-store'}),fetch('./data/basketball-simulation-lab.json',{cache:'no-store'}).catch(()=>null)]);
   if(!cr.ok)throw Error('Calendrier indisponible');
   const md=await cr.json(),bd=br&&br.ok?await br.json().catch(()=>({})): {},matches=Array.isArray(md.matches)?md.matches:Array.isArray(md.days)?md.days.flatMap(day=>Array.isArray(day.matches)?day.matches:[]):[];
-  const sdStore=await window.ExpertCouponIndexedData.loadCollection('./data/simulation-lab.json','predictions'),sd=sdStore.index;
+  const sdStore=await window.ExpertCouponIndexedData.loadCollection('./data/simulation-lab.json','predictions',matches.map(m=>String(m.id))),sd=sdStore.index;
   const byId=new Map(matches.map(m=>[String(m.id),m])),predictions=Array.isArray(sdStore.value)?sdStore.value:[],basketballPredictions=Array.isArray(bd.predictions)?bd.predictions:[];
   const hasPublishedPrediction=p=>{
    // Le contenu analytique publié fait foi : certains anciens rapports valides n'ont pas de champ status.
@@ -22,9 +22,7 @@ async function load(){
    // Une simple fiche de statistiques ne suffit pas : un pronostic calculé est obligatoire.
    return !!(markets||probabilities||projection);
   };
-  // Les simulations peuvent provenir d'un identifiant fournisseur différent de celui
-  // conservé dans matches.json. Dans ce cas, leurs propres métadonnées suffisent
-  // à répertorier l'analyse sans relancer de calcul ni inventer de rencontre.
+  // Les analyses chargées sont limitées aux identifiants canoniques du calendrier publié.
   const matchForPrediction=p=>{
    if(!p||!p.match_id)return null;
    const existing=byId.get(String(p.match_id));
@@ -53,8 +51,7 @@ async function load(){
    if(m&&String(m.sport||p.sport).toLowerCase()==='basketball'&&(p.agent||p.model)&&hasPublishedPrediction(p))m.basketball_analysis=p;
   }
   const rows=new Map();
-  // Inclure aussi les analyses basket publiées dont l'identifiant n'existe plus dans matches.json.
-  // Cela ne déclenche aucun calcul : on ne fait que répertorier les prédictions déjà disponibles.
+  // Les prédictions basket déjà publiées sont associées aux rencontres du calendrier.
   for(const p of basketballPredictions){
    const m=matchForPrediction(p);
    if(m&&String(m.sport||p.sport).toLowerCase()==='basketball'&&(p.agent||p.model)&&hasPublishedPrediction(p))rows.set(String(m.id),{m,p,kind:'basketball'});
