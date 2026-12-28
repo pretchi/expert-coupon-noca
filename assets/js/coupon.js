@@ -18,12 +18,16 @@ function optionsFor(row){
  for(const x of markets.double_chance||[])add('Double chance',x.selection,x.probability_percent,'Probabilité publiée dans l’analyse.');
  for(const x of markets.total_goals_over||[]){add('Total buts', 'Plus de '+x.line,x.over_percent,'Estimation publiée dans l’analyse.');add('Total buts','Moins de '+x.line,x.under_percent,'Estimation publiée dans l’analyse.');}
  if(markets.both_teams_to_score){add('Les deux équipes marquent','Oui',markets.both_teams_to_score.yes_percent);add('Les deux équipes marquent','Non',markets.both_teams_to_score.no_percent);}
- // Basketball : ne pas convertir les projections en pourcentages.
- // Seule l'orientation explicite du modèle est retenue, avec confiance modérée.
+ // Basketball : lire les marchés probabilisés du modèle, sans convertir les projections en pourcentages.
  if(row.kind==='basketball'){
-  const projection=p.projection||{},lean=projection.lean,margin=Number(projection.home_margin);
-  const confidence=String(p.confidence||'').toLowerCase();
-  if((lean==='avantage_domicile'||lean==='avantage_exterieur')&&Number.isFinite(margin)&&/modérée|moderate/.test(confidence)){
+  const result=markets.result||{};
+  add('Vainqueur basket',m.home,result.home_win_percent);
+  add('Vainqueur basket',m.away,result.away_win_percent);
+  for(const x of markets.totals||[]){add('Total points','Plus de '+x.line,x.over_percent);add('Total points','Moins de '+x.line,x.under_percent);}
+  for(const x of markets.spreads||[]){add('Handicap basket',m.home+' ('+x.home_handicap+')',x.home_cover_percent);add('Handicap basket',m.away,x.away_cover_percent);}
+  for(const side of ['home','away'])for(const x of markets.team_totals?.[side]||[]){add('Points par équipe',(side==='home'?m.home:m.away)+' · plus de '+x.line,x.over_percent);add('Points par équipe',(side==='home'?m.home:m.away)+' · moins de '+x.line,x.under_percent);}
+  const projection=p.projection||{},lean=projection.lean,margin=Number(projection.home_margin),confidence=String(p.confidence||'').toLowerCase();
+  if(!out.length&&(lean==='avantage_domicile'||lean==='avantage_exterieur')&&Number.isFinite(margin)&&/modérée|moderate|élevée|elevee|high/.test(confidence)){
    out.push({market:'Vainqueur · orientation du modèle',selection:lean==='avantage_domicile'?m.home:m.away,probability:null,projectionMargin:margin,detail:'Orientation publiée par le modèle basketball. Projection de points : '+Number(projection.home_points).toFixed(1)+' – '+Number(projection.away_points).toFixed(1)+'. Aucune probabilité de victoire publiée.'});
   }
  }
