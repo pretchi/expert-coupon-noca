@@ -239,6 +239,8 @@ for (const match of matches) {
     sport: match.sport ?? "unknown",
     home: match.home ?? "Équipe inconnue",
     away: match.away ?? "Équipe inconnue",
+    country: match.country ?? match.competition_country ?? null,
+    country_flag: match.country_flag ?? null,
     home_country: match.home_country ?? null,
     home_flag: match.home_flag ?? null,
     away_country: match.away_country ?? null,
