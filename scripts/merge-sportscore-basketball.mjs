@@ -9,11 +9,12 @@ const normalize = value => String(value || "").normalize("NFD").replace(/[\u0300
 const flagForCountry = value => {
   const key = normalize(value);
   const flags = {
-    "united states":"🇺🇸","united states of america":"🇺🇸","usa":"🇺🇸","us":"🇺🇸","argentina":"🇦🇷","spain":"🇪🇸","france":"🇫🇷",
-    "germany":"🇩🇪","italy":"🇮🇹","greece":"🇬🇷","turkey":"🇹🇷","turkiye":"🇹🇷",
-    "serbia":"🇷🇸","lithuania":"🇱🇹","israel":"🇮🇱","australia":"🇦🇺","canada":"🇨🇦",
-    "brazil":"🇧🇷","china":"🇨🇳","japan":"🇯🇵","south korea":"🇰🇷","united kingdom":"🇬🇧",
-    "england":"🏴","netherlands":"🇳🇱","belgium":"🇧🇪","algeria":"🇩🇿","morocco":"🇲🇦"
+    "united states":"🇺🇸","united states of america":"🇺🇸","usa":"🇺🇸","us":"🇺🇸",
+    "argentina":"🇦🇷","spain":"🇪🇸","france":"🇫🇷","germany":"🇩🇪","italy":"🇮🇹",
+    "greece":"🇬🇷","turkey":"🇹🇷","turkiye":"🇹🇷","serbia":"🇷🇸","lithuania":"🇱🇹",
+    "israel":"🇮🇱","australia":"🇦🇺","canada":"🇨🇦","brazil":"🇧🇷","china":"🇨🇳",
+    "japan":"🇯🇵","south korea":"🇰🇷","united kingdom":"🇬🇧","netherlands":"🇳🇱",
+    "belgium":"🇧🇪","algeria":"🇩🇿","morocco":"🇲🇦"
   };
   return flags[key] || null;
 };
@@ -28,14 +29,20 @@ const imageUrl = value => {
 };
 const payload = await read(MATCHES, { matches: [] });
 const cache = await read(CACHE, { matches: [] });
-const rows = (Array.isArray(payload.matches) ? payload.matches : []).filter(match => Number.isFinite(Date.parse(match.date || "")));
+const rows = (Array.isArray(payload.matches) ? payload.matches : [])
+  .filter(match => Number.isFinite(Date.parse(match.date || "")));
 const incoming = (Array.isArray(cache.matches) ? cache.matches : []).filter(match => {
   const kickoff = Date.parse(match.date || "");
   return match.sport === "basketball" && match.status === "upcoming" &&
     Number.isFinite(kickoff) && kickoff > now && kickoff <= end &&
     match.home && match.away && match.source_url;
 }).map(match => {
-  const league = normalize(match.competition);\n  const country = match.country || match.competition_country || (/national basketball association|nba|g league|wnba/.test(league) ? "United States" : /argentinian|liga nacional/.test(league) ? "Argentina" : /spanish|acb|liga endesa/.test(league) ? "Spain" : /french|betclic elite/.test(league) ? "France" : null);
+  const league = normalize(match.competition);
+  const country = match.country || match.competition_country ||
+    (/national basketball association|nba|g league|wnba/.test(league) ? "United States" :
+      /argentinian|liga nacional/.test(league) ? "Argentina" :
+      /spanish|acb|liga endesa/.test(league) ? "Spain" :
+      /french|betclic elite/.test(league) ? "France" : null);
   const flag = flagForCountry(country);
   return {
     ...match,
@@ -54,21 +61,22 @@ for (const match of [...rows, ...incoming]) {
   const key = [String(match.sport || "").toLowerCase(), normalize(match.home), normalize(match.away),
     new Date(Date.parse(match.date)).toISOString()].join("|");
   const previous = byIdentity.get(key);
-  if (!previous || (match.sport === "basketball" && (match.source_records || []).length > (previous.source_records || []).length)) {
-    byIdentity.set(key, { ...previous, ...match,
-      source_records: [...new Map([...(previous?.source_records || []), ...(match.source_records || [])]
-        .map(record => [[record.source, record.source_url, record.external_id].join("|"), record])).values()],
-      sources: [...new Set([...(previous?.sources || []), ...(match.sources || [])])]
-    });
-  } else if (previous) {
-    previous.source_records = [...new Map([...(previous.source_records || []), ...(match.source_records || [])]
-      .map(record => [[record.source, record.source_url, record.external_id].join("|"), record])).values()];
-    previous.sources = [...new Set([...(previous.sources || []), ...(match.sources || [])])];
+  if (!previous) {
+    byIdentity.set(key, match);
+    continue;
   }
+  const sourceRecords = [...new Map([...(previous.source_records || []), ...(match.source_records || [])]
+    .map(record => [[record.source, record.source_url, record.external_id].join("|"), record])).values()];
+  byIdentity.set(key, {
+    ...previous,
+    ...match,
+    source_records: sourceRecords,
+    sources: [...new Set([...(previous.sources || []), ...(match.sources || [])])]
+  });
 }
 const merged = [...byIdentity.values()].sort((a,b) => Date.parse(a.date) - Date.parse(b.date));
 payload.matches = merged;
 payload.count = merged.length;
 payload.generated_at = new Date().toISOString();
-await fs.writeFile(MATCHES, JSON.stringify(payload) + "\\n");
+await fs.writeFile(MATCHES, JSON.stringify(payload) + "\n");
 console.log("Basketball merge:", incoming.length, "verified upcoming fixtures read;", merged.filter(match => match.sport === "basketball").length, "basketball fixtures active.");
