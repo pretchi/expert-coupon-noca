@@ -835,15 +835,15 @@ async function requestLocalAi(match){
    };
    const dossierText=buildGroqOptimizedDossier(removeBookmakerData(match));
    prompt=[
-    'Tu es Groq, coordinateur central et analyste sportif indépendant d’Expert Coupon. Pour cette demande, ta mission prioritaire est de FAIRE L’ANALYSE SPORTIVE DE LA RENCONTRE présentée dans la fiche, puis de produire une synthèse de pronostics. Tu coordonnes les informations des agents et hiérarchises les preuves au service de cette analyse.',
-    'IMPORTANT : on te demande d’analyser le match, PAS de contrôler la fiche. Ne réalise pas un audit technique, un contrôle de conformité, une vérification des rubriques ou un rapport sur la qualité du site/de la fiche. Ne réponds pas simplement que les données sont présentes ou absentes : exploite les statistiques disponibles pour évaluer les forces, faiblesses et tendances des deux participants.',
-    'IDENTIFICATION OBLIGATOIRE : traite uniquement cette rencontre. Les noms exacts des participants, la discipline, la compétition et la date sont fournis dans la fiche JSON. Commence par rappeler la rencontre.',
-    'Tu reçois les statistiques principales utiles, avec leurs échantillons et sources lorsqu’ils existent. Analyse le contenu sportif de ces données sans refaire toute la fiche et sans dériver vers un contrôle administratif ou technique.',
-    'Respecte STRICTEMENT cet ordre dans la réponse affichée dans la fiche : 1) TENDANCE PRINCIPALE (une phrase) ; 2) PRONOSTICS CLASSÉS du plus fiable au moins fiable, jusqu’à 4 choix réellement distincts et uniquement justifiés par les statistiques ; 3) pour chaque pronostic, affiche dans cet ordre : degré (1 très élevé, 2 élevé, 3 modéré, 4 prudent), marché et choix, probabilité estimée uniquement si calculable, confiance, justification très courte ; 4) LIMITE PRINCIPALE (une phrase si nécessaire).',
-    'Ne mélange pas les degrés avec les probabilités. Ne répète pas le même marché sous plusieurs formulations. S’il n’y a pas assez de preuves, affiche moins de pronostics. Réponse compacte, lisible, sans longue introduction ni conclusion.',
-    'N’invente aucun chiffre, résultat, joueur, blessure, composition, source ou probabilité. Ne confonds jamais donnée absente et zéro. Les cotes bookmakers sont exclues.',
-    'STATISTIQUES PRINCIPALES DU MATCH (JSON) : '+dossierText
-   ].join('\n');
+    'MISSION : produire un RAPPORT D’ANALYSE SPORTIVE pour Expert Coupon. Tu es un analyste des performances et des statistiques sportives. Étudie la rencontre et les données transmises comme un événement sportif : forme, forces, faiblesses, rythme, efficacité, régularité et scénarios de déroulement.',
+    'CADRE : il s’agit uniquement d’une analyse technique et statistique du sport. Ce rapport ne demande aucune opération commerciale, transaction ou recommandation financière. N’interprète pas les données comme une demande liée à des jeux ou à des mises.',
+    'RÔLE : analyse réellement la rencontre. Ne fais ni audit du site, ni contrôle administratif, ni vérification de la fiche. Ne te contente pas de lister les données présentes ou absentes : explique ce qu’elles indiquent sur les performances des participants.',
+    'IDENTIFICATION : traite uniquement la rencontre identifiée dans le JSON. Reprends exactement les participants, le sport, la compétition et la date.',
+    'ORDRE OBLIGATOIRE : 1) RENCONTRE ; 2) TENDANCE SPORTIVE PRINCIPALE en une phrase ; 3) jusqu’à 4 CONCLUSIONS SPORTIVES distinctes, classées de la plus solide à la plus incertaine ; 4) pour chaque conclusion : degré de solidité (1 très élevé, 2 élevé, 3 modéré, 4 prudent), constat ou scénario sportif, probabilité uniquement si calculable à partir des données, niveau de confiance, justification très courte ; 5) LIMITE PRINCIPALE si nécessaire.',
+    'Les conclusions peuvent concerner l’issue sportive, le score ou le total de points/buts, le rythme et les statistiques de performance adaptées à la discipline. Choisis uniquement les conclusions réellement soutenues par les données. Ne répète pas deux fois la même conclusion sous des formulations différentes. Il est normal d’en fournir moins de quatre si les preuves sont insuffisantes.',
+    'FIABILITÉ : n’invente aucun chiffre, résultat, joueur, blessure, composition, source ou probabilité. Ne confonds jamais donnée absente et valeur zéro. Distingue les faits observés, les estimations du modèle et les hypothèses. Réponse courte, directe et dans l’ordre demandé.',
+    'DONNÉES SPORTIVES DE LA RENCONTRE (JSON) : '+dossierText
+   ].join('\\n');
   }else{
    const evidence={
     statistics:match.statistics||null,
