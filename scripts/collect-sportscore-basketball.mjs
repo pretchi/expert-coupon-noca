@@ -33,6 +33,8 @@ const teamObject = (m,side) => {
   const teams=m.teams||m.participants||m.competitors||{};
   return first(m[side+"_team"],m[side+"Team"],m["team_"+side],teams[side],teams[side+"_team"],Array.isArray(teams)?teams[side==="home"?0:1]:null)||{};
 };
+const imageUrl = value => { try { const url = new URL(String(value || "")); const host = url.hostname.toLowerCase(); return url.protocol === "https:" && (host === "sportscore.com" || host.endsWith(".sportscore.com") || host === "espncdn.com" || host.endsWith(".espncdn.com")) ? url.href : null; } catch { return null; } };
+const flagForCountry = value => ({ "United States":"🇺🇸","USA":"🇺🇸","Argentina":"🇦🇷","Spain":"🇪🇸","France":"🇫🇷","Germany":"🇩🇪","Italy":"🇮🇹","Greece":"🇬🇷","Turkey":"🇹🇷","Serbia":"🇷🇸","Lithuania":"🇱🇹","Israel":"🇮🇱","Australia":"🇦🇺","Canada":"🇨🇦","Brazil":"🇧🇷","China":"🇨🇳","Japan":"🇯🇵","South Korea":"🇰🇷","Netherlands":"🇳🇱","Belgium":"🇧🇪" }[String(value || "").trim()] || null);
 const teamName = (m,side) => {
   const team=teamObject(m,side);
   return label(first(m[side],m[side+"_name"],m[side+"_team_name"],team.name,team.display_name,team.full_name,team.short_name));
@@ -56,6 +58,9 @@ const compact = raw => {
   const homeTeam=teamObject(m,"home"),awayTeam=teamObject(m,"away");
   return {
     id:"sportscore-basketball:"+String(id),sport:"basketball",home,away,date,competition,status,
+    ...(first(m.country,m.country_name,m.competition_country,m.league_country,competitionObject.country)?{country:label(first(m.country,m.country_name,m.competition_country,m.league_country,competitionObject.country))}:{}),
+    ...(imageUrl(first(m.home_logo,homeTeam.logo,homeTeam.badge,homeTeam.image))?{home_badge_url:imageUrl(first(m.home_logo,homeTeam.logo,homeTeam.badge,homeTeam.image))}:{}),
+    ...(imageUrl(first(m.away_logo,awayTeam.logo,awayTeam.badge,awayTeam.image))?{away_badge_url:imageUrl(first(m.away_logo,awayTeam.logo,awayTeam.badge,awayTeam.image))}:{}),
     ...(first(m.home_team_slug,m.home_slug,homeTeam.slug)?{sportscore_home_team_slug:String(first(m.home_team_slug,m.home_slug,homeTeam.slug))}:{}),
     ...(first(m.away_team_slug,m.away_slug,awayTeam.slug)?{sportscore_away_team_slug:String(first(m.away_team_slug,m.away_slug,awayTeam.slug))}:{}),
     ...(first(m.competition_slug,m.league_slug,competitionObject.slug)?{sportscore_competition_slug:String(first(m.competition_slug,m.league_slug,competitionObject.slug))}:{}),
