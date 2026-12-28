@@ -200,6 +200,7 @@ if (thesportsdbAttemptedThisRun) {
 const espnLeagues = [
   ["eng.1", "English Premier League"], ["eng.2", "English Championship"],
   ["sco.1", "Scottish Premiership"], ["ger.1", "German Bundesliga"],
+  ["ger.2", "German 2. Bundesliga"], ["ger.3", "German 3. Liga"],
   ["ita.1", "Italian Serie A"], ["fra.1", "French Ligue 1"],
   ["esp.1", "Spanish La Liga"], ["ned.1", "Dutch Eredivisie"],
   ["bel.1", "Belgian Pro League"], ["uefa.champions", "UEFA Champions League"],
