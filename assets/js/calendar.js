@@ -3,7 +3,7 @@
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const normalize=s=>String(s||'').normalize('NFKD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,' ').trim();
-let data=null,selected='all',sportSelected='all',searchQuery='',activeMatch=null,activeDetails=null,basketballLab=new Map(),competitionCountryFilter='Algeria',competitionCatalog=null;
+let data=null,selected='all',sportSelected='all',searchQuery='',activeMatch=null,activeDetails=null,basketballLab=new Map(),competitionCountryFilter='',catalogCountrySelection='Algeria',competitionCatalog=null;
 const collapsedDays=new Set(),detailCache=new Map(),detailPending=new Map();
 const dateFmt=new Intl.DateTimeFormat('fr-FR',{weekday:'long',day:'numeric',month:'long',year:'numeric',timeZone:'Africa/Algiers'});
 let dateTimeFilter=null;
@@ -82,10 +82,9 @@ function renderCompetitionCatalog(){
  const requested=['Algeria','Scotland','Morocco','Netherlands'];
  const options=[...new Set([...requested,...allCountries])];
  select.innerHTML='<option value="">Tous les pays</option>'+options.map(country=>'<option value="'+esc(country)+'">'+esc(country==='Netherlands'?'Pays-Bas (Hollande)':country)+'</option>').join('');
- select.value=competitionCountryFilter||'';
- const selectedCountry=competitionCountryFilter;
+ select.value=catalogCountrySelection;
+ const selectedCountry=catalogCountrySelection;
  const rows=(competitionCatalog.competitions||[]).filter(x=>!selectedCountry||normalize(x.country)===normalize(selectedCountry));
- const requestedStatus=countries.find(x=>normalize(x.country).startsWith(normalize(selectedCountry||'__none__')));
  meta.textContent=competitionCatalog.competition_count+' compétitions confirmées · '+competitionCatalog.country_count+' pays · '+competitionCatalog.fixture_count+' rencontres à venir · source SportScore';
  if(!rows.length){
   const noFixture=selectedCountry&&requested.includes(selectedCountry);
