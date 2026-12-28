@@ -4,7 +4,7 @@
 const $=id=>document.getElementById(id);
 const state={rows:[],selections:[],loading:false,validated:false,checkedIds:new Set(),confirmedLimit:null};
 let couponTeamLogoRegistry={};
-const normalizeCouponTeam=value=>String(value||'').normalize('NFD').replace(/[\\u0300-\\u036f]/g,'').toLowerCase().replace(/&/g,' and ').replace(/[^a-z0-9]+/g,' ').replace(/\\b(?:f c|c f|s c|a f c|fc|cf|sc|afc|club)\\b/g,' ').replace(/\\s+/g,' ').trim();
+const normalizeCouponTeam=value=>String(value||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/&/g,' and ').replace(/[^a-z0-9]+/g,' ').replace(/\b(?:f c|c f|s c|a f c|fc|cf|sc|afc|club)\b/g,' ').replace(/\s+/g,' ').trim();
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const fmtDate=v=>{const d=new Date(v);return Number.isFinite(+d)?new Intl.DateTimeFormat('fr-FR',{dateStyle:'medium',timeStyle:'short',timeZone:'Africa/Algiers'}).format(d):'Date indisponible'};
 const matchDate=m=>m?.date||m?.kickoff_utc||m?.kickoff||m?.start_time||null;
