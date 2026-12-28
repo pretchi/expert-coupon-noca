@@ -477,7 +477,7 @@ button{min-height:40px}
 table{font-size:12px!important}
 th,td{padding:7px 5px!important;overflow-wrap:anywhere}
 .footer{font-size:11px!important}
-*,*::before,*::after{scroll-behavior:auto!important;animation:none!important;transition:none!important}
+html{scroll-behavior:auto!important}
 @media(min-width:521px){body{max-width:520px!important;min-height:100vh;border-left:1px solid #203b59;border-right:1px solid #203b59}}
 @media(max-width:360px){.mainnav,.site-nav{grid-template-columns:repeat(2,minmax(0,1fr))!important}.hero-copy h2{font-size:29px!important}.metric strong,.stat b{font-size:19px!important}}
 .load-more-wrap{grid-column:1/-1;display:flex;justify-content:center;padding:18px 8px}.load-more-wrap button{width:min(100%,360px);padding:13px 16px}
@@ -932,6 +932,23 @@ dialog#modal #localAiAnalysisBox .dossier-divider{margin:7px 0!important}
 </style>
 
 <link rel="stylesheet" href="./assets/expert-coupon-match-windows.css?v=1">
+<style id="expert-coupon-home-brand-animation">
+/* Animation légère du logo à côté du nom Expert Coupon */
+@keyframes ecHomeLogoGlow{
+  0%,100%{filter:drop-shadow(0 0 3px #ffc62930) drop-shadow(0 0 0 #ffc62900);transform:translateY(0) scale(1)}
+  50%{filter:drop-shadow(0 0 7px #ffc629a0) drop-shadow(0 0 15px #1689ff45);transform:translateY(-2px) scale(1.035)}
+}
+@keyframes ecHomeLogoRing{
+  0%,100%{box-shadow:0 0 0 1px #ffc62935,0 0 13px #ffc62920}
+  50%{box-shadow:0 0 0 2px #ffc62985,0 0 24px #ffc62955}
+}
+.brand .logo{position:relative;isolation:isolate;animation:ecHomeLogoRing 3.2s ease-in-out infinite}
+.brand .logo img{animation:ecHomeLogoGlow 3.2s ease-in-out infinite;transform-origin:center}
+.brand h1{animation:ecHomeTitleLight 5s ease-in-out infinite}
+@keyframes ecHomeTitleLight{0%,100%{text-shadow:0 0 0 #ffc62900}50%{text-shadow:0 0 12px #ffc62945}}
+@media(prefers-reduced-motion:reduce){.brand .logo,.brand .logo img,.brand h1{animation:none!important}}
+</style>
+
 </head>
 <body><main class="wrap">
 <header class="top">
