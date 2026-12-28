@@ -86,7 +86,7 @@ if (rejectedLogoKeys.size) {
   console.warn("SportAPI.ai generic logos rejected:", rejectedLogoKeys.size);
 }
 
-if (status.last_attempt_date === today && status.state !== "quota_reset_ready" && status.team_logo_collection_completed) {
+if (status.last_attempt_date === today && status.state !== "quota_reset_ready" && status.team_logo_collection_completed && status.basketball_collection_version === "enabled-v1") {
   console.log("SportAPI.ai skipped: daily request budget already used.");
   process.exit(0);
 }
@@ -488,6 +488,6 @@ status = { ...status,
   team_logos_rejected_this_run: logosRejected + rejectedLogoKeys.size,
   team_logos_pending: logoPending, logo_errors: logoErrors,
   team_logo_collection_completed: logoPending === 0, logo_resume_only: false, monthly_free_tier_limit: 7000,
-  free_tier: true, no_odds_requested: true, completed_at: new Date().toISOString(), errors };
+  free_tier: true, no_odds_requested: true, basketball_collection_version: "enabled-v1", completed_at: new Date().toISOString(), errors };
 await write(statusPath, status);
 console.log("SportAPI.ai:", JSON.stringify(data.sportapi_summary));
