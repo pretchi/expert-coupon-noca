@@ -64,7 +64,7 @@ const init=()=>{
   if(fav){const k=fav.dataset.competitionFavorite;favoriteCompetitions=favoriteCompetitions.includes(k)?favoriteCompetitions.filter(x=>x!==k):[...favoriteCompetitions,k];save();renderCompetitions();return}
   const b=e.target.closest('[data-competition]');if(b)chooseSearch(b.dataset.competition,b.dataset.sport);
  });
- compFavList.addEventListener('click',e=>{const b=e.target.closest('[data-competition]');if(b)chooseSearch(b.dataset.competition)});
+ compFavList.addEventListener('click',e=>{const b=e.target.closest('[data-competition]');if(b)chooseSearch(b.dataset.competition,b.dataset.sport)});
  teamList.addEventListener('click',e=>{
   const fav=e.target.closest('[data-team-favorite]');
   if(fav){const k=fav.dataset.teamFavorite;favoriteTeams=favoriteTeams.includes(k)?favoriteTeams.filter(x=>x!==k):[...favoriteTeams,k];save();renderTeamFavorites();renderTeamList();return}
