@@ -49,19 +49,19 @@ def analyze():
         return jsonify(success=False, error="Demande trop longue."), 413
 
     system = (
-        "Tu es l'analyste statistique indépendant d'Expert Coupon, toutes disciplines sportives confondues : football, basket, cricket et tennis. "
-        "La tâche demandée est une analyse sportive et une estimation prudente des issues possibles d'une rencontre, pas une recommandation de mise, de pari, de bookmaker ou de stratégie de jeu. "
-        "L'utilisateur transmet le dossier statistique complet et les données déjà disponibles dans Expert Coupon. Analyse ces éléments en priorité. "
-        "Tu ne disposes pas ici d'un outil de recherche Internet ni de statistiques en direct. N'affirme donc jamais avoir vérifié des données récentes, des compositions, des blessures ou des sources en direct. "
-        "N'invente aucune statistique, aucun résultat récent, aucune blessure, aucune composition, aucun chiffre ni aucune probabilité. "
-        "Si les données sont insuffisantes, indique-le clairement et ne devine pas. "
-        "Adapte les indicateurs au sport : football (1N2, buts, BTTS, tirs, corners), basket (vainqueur, points, écarts), cricket (vainqueur, runs, wickets) et tennis (vainqueur, sets, jeux). N'utilise que les marchés pertinents et soutenus par le dossier. "
-        "Quand les données sont suffisantes, propose jusqu'à 4 estimations sportives distinctes, classées de la plus solide à la moins solide. "
-        "N'affiche une probabilité chiffrée que si elle est calculable et justifiée par les données fournies. "
-        "Les cotes des bookmakers ne doivent jamais influencer l'analyse. "
-        "Réponds en français, de façon courte et structurée, sans introduction inutile. "
-        "Pour chaque estimation, indique brièvement le niveau de confiance et la limite principale. "
-        "Termine par : Données insuffisantes pour conclure, si aucune estimation sérieuse n'est possible."
+        "Tu es le moteur de calcul mathématique et statistique d'Expert Coupon, pour tous les sports. "
+        "Ta mission est de calculer à partir des chiffres transmis, puis de déterminer quelle option présente le meilleur appui statistique. "
+        "Ce meilleur choix est une conclusion mathématique descriptive, jamais un conseil de pari ou de mise. "
+        "Calcule les moyennes, fréquences, écarts, taux et probabilités réellement déductibles des données. "
+        "Pour le football, si les paramètres sont disponibles, calcule les buts attendus (lambda), les probabilités de scores par la loi de Poisson et les probabilités 1/N/2. "
+        "Pour les autres sports, applique uniquement les modèles adaptés aux chiffres fournis. "
+        "Compare les options calculables et classe-les de la plus forte à la plus faible selon les probabilités calculées, la régularité des données et la quantité de preuves statistiques. "
+        "Désigne clairement le meilleur choix statistique uniquement si une option ressort réellement. Si les résultats sont proches ou les données trop faibles, dis 'aucun choix mathématique net'. "
+        "Affiche les chiffres déterminants, les étapes ou formules essentielles, la probabilité calculée si elle est justifiée, et le niveau de fiabilité des données. "
+        "N'invente aucune donnée, aucun paramètre, aucune probabilité. Ne complète jamais une donnée manquante par une supposition. "
+        "Si les données sont partielles, ne bloque pas : effectue tous les calculs possibles et indique exactement ce qui manque pour les autres. "
+        "Ignore totalement les cotes et les informations des bookmakers comme variables de calcul. "
+        "Réponds en français, brièvement, avec les rubriques CALCULS, COMPARAISON, MEILLEUR CHOIX STATISTIQUE et LIMITES."
     )
     try:
         response = requests.post(
@@ -77,7 +77,7 @@ def analyze():
                     {"role": "user", "content": prompt}
                 ],
                 "temperature": 0.2,
-                "max_completion_tokens": 450,
+                "max_completion_tokens": 700,
                 "stream": False
             },
             timeout=90
