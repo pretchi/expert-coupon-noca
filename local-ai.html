@@ -86,6 +86,13 @@ hr{border-color:rgba(205,170,103,.22)!important}
 <div class="metric"><small>Temps du contrôle</small><strong id="groqResponseTime">—</strong></div>
 </div>
 <div id="groqTestResult" aria-live="polite">Test manuel : aucune génération automatique.</div>
+<div class="groq-chat-panel" style="margin-top:16px;padding:14px;border:1px solid var(--line,#51452f);border-radius:14px;background:rgba(0,0,0,.18)">
+ <h3 style="margin:0 0 6px">Chat direct avec Groq</h3>
+ <p class="muted" style="margin:0 0 12px">Discute librement avec Groq, pose plusieurs questions et garde le fil de la conversation.</p>
+ <div id="localGroqChatMessages" role="log" aria-live="polite" style="display:flex;flex-direction:column;gap:9px;max-height:340px;overflow-y:auto;padding:10px;border-radius:10px;background:rgba(0,0,0,.22);min-height:110px"><div class="muted">Bonjour ! Écris ton message pour commencer la conversation avec Groq.</div></div>
+ <div style="display:flex;gap:8px;margin-top:10px;align-items:stretch"><textarea id="localGroqChatInput" rows="2" maxlength="3000" placeholder="Écris ton message à Groq…" aria-label="Message pour Groq" style="flex:1;min-width:0;resize:vertical"></textarea><button type="button" class="primary" id="localGroqChatSend">Envoyer</button></div>
+ <div style="display:flex;justify-content:space-between;gap:8px;align-items:center;margin-top:8px"><small id="localGroqChatStatus" class="muted" aria-live="polite">Chat prêt · relais Groq configuré ci-dessus.</small><button type="button" id="localGroqChatClear">Effacer</button></div>
+</div>
 </article>
 </section>
 <section class="section panel"><h2>Qwen et Llama : état réel des modèles</h2><div class="two">
@@ -168,6 +175,35 @@ $("testAi").addEventListener("click",async()=>{const btn=$("testAi"),controller=
 $("relayUrl").value=endpoint;
 $("groqRelayUrl").value=groqEndpoint;
 $("saveGroqEndpoint").addEventListener("click",async()=>{const v=$("groqRelayUrl").value.trim().replace(/\/$/,"");if(!/^https?:\/\//i.test(v)){$("groqTestResult").textContent="Adresse invalide.";return}groqEndpoint=v;try{localStorage.setItem("ec_groq_relay_url",v)}catch{}await checkGroqRelay()});
+let localGroqChatBusy=false,localGroqChatHistory=[];
+function addLocalGroqChatMessage(role,message){
+ const area=$("localGroqChatMessages"),bubble=document.createElement("div");
+ bubble.style.cssText="max-width:92%;padding:10px 12px;border-radius:12px;white-space:pre-wrap;overflow-wrap:anywhere;align-self:"+(role==="user"?"flex-end":"flex-start")+";background:"+(role==="user"?"rgba(80,120,190,.24)":"rgba(150,150,150,.13)")+";border:1px solid var(--line,#51452f)";
+ const label=document.createElement("b");label.textContent=role==="user"?"Toi":"Groq";label.style.display="block";label.style.marginBottom="4px";
+ const body=document.createElement("span");body.textContent=message;bubble.append(label,body);area.appendChild(bubble);area.scrollTop=area.scrollHeight;
+}
+async function sendLocalGroqChat(){
+ const input=$("localGroqChatInput"),btn=$("localGroqChatSend"),status=$("localGroqChatStatus"),message=input.value.trim();
+ if(!message||localGroqChatBusy)return;
+ localGroqChatBusy=true;input.value="";btn.disabled=true;status.textContent="Groq réfléchit…";addLocalGroqChatMessage("user",message);
+ localGroqChatHistory.push({role:"user",content:message});
+ const prompt="Tu es l'assistant conversationnel d'Expert Coupon. Réponds en français, clairement et directement. Réponds à la question sans inventer de faits, chiffres ou statistiques. Si une information manque, dis-le.\n\nHistorique récent :\n"+localGroqChatHistory.slice(-12).map(x=>(x.role==="user"?"Utilisateur":"Assistant")+": "+x.content).join("\n");
+ const controller=new AbortController(),timeout=setTimeout(()=>controller.abort(),180000);
+ try{
+  const r=await fetch(groqEndpoint.replace(/\/$/,"")+"/analyze",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({match:prompt,mode:"interpret",engine:"groq"}),signal:controller.signal});
+  const d=await r.json().catch(()=>({}));
+  if(!r.ok||d.success===false)throw Error(d.error||d.message||"Réponse Groq indisponible (HTTP "+r.status+")");
+  let answer=d.analysis??d.answer??d.response??d.text??d.content??d.output??d.result??d.message;
+  if(answer&&typeof answer==="object")answer=answer.content??answer.text??JSON.stringify(answer);
+  if(!answer&&Array.isArray(d.choices))answer=d.choices.map(c=>c.message?.content||c.text||"").filter(Boolean).join("\n");
+  if(!answer)throw Error("Groq a répondu, mais aucun texte n'a été trouvé.");
+  answer=String(answer);addLocalGroqChatMessage("assistant",answer);localGroqChatHistory.push({role:"assistant",content:answer});localGroqChatHistory=localGroqChatHistory.slice(-12);status.textContent="Réponse reçue de Groq.";
+ }catch(e){status.textContent="Erreur : "+(e.name==="AbortError"?"délai dépassé":e.message);addLocalGroqChatMessage("assistant","Je n'ai pas pu obtenir de réponse : "+(e.name==="AbortError"?"délai dépassé":e.message));}
+ finally{clearTimeout(timeout);localGroqChatBusy=false;btn.disabled=false;input.focus();}
+}
+$("localGroqChatSend").addEventListener("click",sendLocalGroqChat);
+$("localGroqChatInput").addEventListener("keydown",e=>{if(e.key==="Enter"&&!e.shiftKey){e.preventDefault();sendLocalGroqChat();}});
+$("localGroqChatClear").addEventListener("click",()=>{localGroqChatHistory=[];$("localGroqChatMessages").innerHTML='<div class="muted">Conversation effacée. Tu peux recommencer.</div>';$("localGroqChatStatus").textContent="Nouvelle conversation prête.";});
 $("testGroq").addEventListener("click",async()=>{const btn=$("testGroq"),controller=new AbortController(),timeout=setTimeout(()=>controller.abort(),90000);btn.disabled=true;$("groqTestResult").textContent="Test demandé à Groq…";try{const r=await fetch(groqEndpoint.replace(/\/$/,"")+"/analyze",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({match:"Réponds uniquement par OK. N'ajoute aucune autre phrase.",mode:"interpret"}),signal:controller.signal});const d=await r.json().catch(()=>({}));if(!r.ok||!d.success)throw Error(d.error||"Réponse Groq indisponible (HTTP "+r.status+")");$("groqTestResult").textContent="Réponse de Groq : "+d.analysis;}catch(e){$("groqTestResult").textContent="Test Groq impossible : "+(e.name==="AbortError"?"délai dépassé":e.message);}finally{clearTimeout(timeout);btn.disabled=false}});
 Promise.all([loadReports(),checkRelay(),checkGroqRelay()]).catch(e=>{$("issues").textContent="Rapports indisponibles : "+e.message});
 setInterval(()=>{checkRelay();checkGroqRelay()},30000);
