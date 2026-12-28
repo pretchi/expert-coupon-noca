@@ -835,10 +835,12 @@ async function requestLocalAi(match){
    };
    const dossierText=buildGroqOptimizedDossier(removeBookmakerData(match));
    prompt=[
-    'Expert Coupon : rédige un rapport court d’analyse des performances sportives de cette rencontre.',
-    'Analyse les statistiques et la forme réellement fournies. Ne fais pas d’audit du site et ne traite pas cette demande comme une transaction ou une mise.',
-    'Classe jusqu’à 4 conclusions sportives de la plus solide à la plus prudente. Pour chacune : constat, solidité, probabilité seulement si calculable et justification brève.',
-    'N’invente aucun chiffre, résultat, joueur, blessure, composition, source ou probabilité. Distingue faits et estimations. Une donnée absente n’est jamais zéro.',
+    'Expert Coupon : produis un diagnostic sportif interprété, pas un résumé des données reçues.',
+    'RÈGLE PRIORITAIRE : ne recopie pas et ne reformule pas en liste les statistiques, pourcentages, moyennes, échantillons ou buts attendus déjà fournis dans le JSON. Considère-les comme des éléments de calcul internes.',
+    'Explique ce que les données signifient pour la rencontre : forces/faiblesses comparées, cohérence entre forme et modèle, facteurs qui favorisent ou fragilisent chaque issue, déséquilibres et limites de l’échantillon.',
+    'Ne cite un chiffre que s’il est indispensable pour justifier une conclusion précise ; évite de répéter les chiffres déjà affichés sur la fiche.',
+    'Donne une conclusion utile et directe : tendance réellement soutenue par les preuves, niveau de confiance, risque principal et décision (sélection fiable ou aucune sélection). Ne force jamais un pronostic.',
+    'Ne fais pas d’audit du site et ne traite pas cette demande comme une transaction ou une mise. N’invente aucun fait, chiffre, résultat, joueur, blessure, composition, source ou probabilité. Distingue faits et estimations. Une donnée absente n’est jamais zéro.',
     'DONNÉES DU MATCH (JSON) : '+dossierText
    ].join('\n');
   }else{
