@@ -378,11 +378,11 @@
       "request_policy": "Cache responses; budget one fixture collection call per sport/cycle and only fetch match details for selected fixtures. Stop on 401/403/429; no retries after quota errors; never request odds.",
       "priority_order": 1,
       "integration_decision": "integrated_free_tier_validated",
-      "integration_reason": "Free-tier football and basketball fixture responses validated by the scheduled collector.",
+      "integration_reason": "Free-tier football fixture responses validated by the scheduled collector.",
       "aliases": [
         "SportAPI.ai"
       ],
-      "last_verified": "2026-12-27T02:28:00.062Z"
+      "last_verified": "2026-12-28T01:04:07.688Z"
     },
     {
       "id": "football-data-org-fixtures",
@@ -1003,9 +1003,9 @@
         "URL copiée d'une fiche existante; ne constitue pas une validation indépendante."
       ],
       "first_seen": "2026-12-24T14:02:26.084Z",
-      "last_seen": "2026-12-27T23:52:31.718Z",
-      "last_verified": "2026-12-27T23:44:26.663Z",
-      "discovery_count": 8397,
+      "last_seen": "2026-12-28T01:04:49.098Z",
+      "last_verified": "2026-12-28T01:02:36.672Z",
+      "discovery_count": 8433,
       "status": "active",
       "registration_note": "Source déjà répertoriée ; points d'accès et usages observés mis à jour automatiquement."
     },
@@ -1136,9 +1136,9 @@
         "URL copiée d'une fiche existante; ne constitue pas une validation indépendante."
       ],
       "first_seen": "2026-12-26T00:01:26.291Z",
-      "last_seen": "2026-12-27T23:52:31.718Z",
+      "last_seen": "2026-12-28T01:04:49.098Z",
       "last_verified": "2026-12-27T00:19:53.878Z",
-      "discovery_count": 93406,
+      "discovery_count": 93430,
       "status": "discovered_pending_review",
       "registration_note": "Source découverte automatiquement ; vérifier la couverture, les limites, les conditions et les droits de réutilisation avant activation."
     },
@@ -1187,8 +1187,10 @@
         "Primeira Liga",
         "Primera Division",
         "Regionalliga West Frauen",
+        "Saudi Arabian League",
         "Saudi Pro League",
         "Scottish Premiership",
+        "Serie A",
         "Spanish La Liga",
         "Turkish Süper Lig",
         "UEFA Champions League",
@@ -1360,9 +1362,9 @@
         "URL copiée d'une fiche existante; ne constitue pas une validation indépendante."
       ],
       "first_seen": "2026-12-24T17:26:04.375Z",
-      "last_seen": "2026-12-27T23:52:31.718Z",
-      "last_verified": "2026-12-27T23:45:56.701Z",
-      "discovery_count": 2682141,
+      "last_seen": "2026-12-28T01:04:49.098Z",
+      "last_verified": "2026-12-28T01:04:41.669Z",
+      "discovery_count": 2683245,
       "status": "active",
       "registration_note": "Source déjà répertoriée ; points d'accès et usages observés mis à jour automatiquement."
     },
@@ -1384,6 +1386,7 @@
         "Bahrain Division 2",
         "Nations League 2026",
         "Oman Federation Cup",
+        "Spanish La Liga 2",
         "Spanish Segunda Division"
       ],
       "endpoint_patterns": [
@@ -1397,6 +1400,7 @@
         "openligadb-89231",
         "openligadb-89234",
         "openligadb-89235",
+        "sportapi-football:19659837",
         "sportscore-football:965mkyhkx5k9r1g",
         "sportscore-football:dj2ryoh7jgwjq1z",
         "sportscore-football:l5ergphkod5nr8k"
@@ -1404,9 +1408,9 @@
       "discovered_by": [],
       "notes": [],
       "first_seen": "2026-12-26T08:18:40.295Z",
-      "last_seen": "2026-12-27T23:52:31.718Z",
-      "last_verified": "2026-12-27T23:12:39.764Z",
-      "discovery_count": 880,
+      "last_seen": "2026-12-28T01:04:49.098Z",
+      "last_verified": "2026-12-28T01:04:41.669Z",
+      "discovery_count": 920,
       "status": "active",
       "registration_note": "Source déjà répertoriée ; points d'accès et usages observés mis à jour automatiquement."
     },
@@ -1587,9 +1591,9 @@
         "espn-401875134"
       ],
       "first_seen": "2026-12-24T04:27:23.851Z",
-      "last_seen": "2026-12-27T23:52:31.718Z",
-      "last_verified": "2026-12-27T23:45:39.762Z",
-      "discovery_count": 2499216,
+      "last_seen": "2026-12-28T01:04:49.098Z",
+      "last_verified": "2026-12-28T01:04:07.688Z",
+      "discovery_count": 2500388,
       "status": "active",
       "registration_note": "Source déjà répertoriée ; points d'accès et usages observés mis à jour automatiquement.",
       "discovered_by": [
@@ -1693,12 +1697,14 @@
       ],
       "competitions": [
         "Championship",
+        "French Ligue 1",
         "Ligue 1",
         "Premier League",
         "Premier League 2026/2027",
         "Primeira Liga",
         "Primera Division",
-        "Serie A"
+        "Serie A",
+        "Spanish La Liga"
       ],
       "endpoint_patterns": [
         "football-data.org/"
@@ -1707,16 +1713,25 @@
         "https://www.football-data.org/"
       ],
       "match_ids_sample": [
+        "espn-401876362",
+        "football-data-org:558469",
+        "football-data-org:558470",
         "football-data-org:558471",
+        "football-data-org:558472",
         "football-data-org:558473",
         "football-data-org:558474",
         "football-data-org:558475",
+        "football-data-org:558476",
+        "football-data-org:558477",
         "football-data-org:558478",
+        "football-data-org:559585",
+        "football-data-org:559586",
         "football-data-org:559587",
         "football-data-org:559588",
         "football-data-org:559589",
         "football-data-org:559590",
         "football-data-org:559592",
+        "football-data-org:559593",
         "football-data-org:560702",
         "football-data-org:560703",
         "football-data-org:560704",
@@ -1742,8 +1757,10 @@
         "football-data-org:560725",
         "football-data-org:560726",
         "football-data-org:560727",
+        "football-data-org:560728",
         "football-data-org:560729",
         "football-data-org:560730",
+        "football-data-org:560731",
         "football-data-org:562025",
         "football-data-org:562026",
         "football-data-org:562027",
@@ -1780,20 +1797,22 @@
         "football-data-org:562058",
         "football-data-org:562059",
         "football-data-org:562060",
+        "football-data-org:564798",
         "football-data-org:564799",
         "football-data-org:564800",
+        "football-data-org:564801",
+        "football-data-org:564802",
+        "football-data-org:564804",
         "football-data-org:564805",
         "football-data-org:564807",
+        "football-data-org:567392",
         "football-data-org:567393",
         "football-data-org:567394",
         "football-data-org:567395",
+        "football-data-org:567396",
         "football-data-org:567397",
         "football-data-org:567398",
-        "football-data-org:567399",
-        "football-data-org:567400",
-        "football-data-org:567409",
-        "openligadb-86698",
-        "openligadb-86701"
+        "football-data-org:567399"
       ],
       "discovered_by": [
         "source-provenance-agent"
@@ -1802,9 +1821,9 @@
         "URL copiée d'une fiche existante; ne constitue pas une validation indépendante."
       ],
       "first_seen": "2026-12-26T06:21:38.590Z",
-      "last_seen": "2026-12-27T23:52:31.718Z",
-      "last_verified": "2026-12-27T23:44:26.663Z",
-      "discovery_count": 99728,
+      "last_seen": "2026-12-28T01:04:49.098Z",
+      "last_verified": "2026-12-28T01:04:07.688Z",
+      "discovery_count": 100634,
       "status": "waiting_for_free_api_key",
       "registration_note": "Source déjà répertoriée ; points d'accès et usages observés mis à jour automatiquement."
     },
@@ -1963,9 +1982,9 @@
         "URL copiée d'une fiche existante; ne constitue pas une validation indépendante."
       ],
       "first_seen": "2026-12-25T21:49:36.423Z",
-      "last_seen": "2026-12-27T23:52:31.718Z",
-      "last_verified": "2026-12-27T23:45:25.619Z",
-      "discovery_count": 48204,
+      "last_seen": "2026-12-28T01:04:49.098Z",
+      "last_verified": "2026-12-28T01:04:07.688Z",
+      "discovery_count": 48851,
       "status": "active",
       "registration_note": "Source déjà répertoriée ; points d'accès et usages observés mis à jour automatiquement."
     },
@@ -2006,9 +2025,9 @@
         "URL copiée d'une fiche existante; ne constitue pas une validation indépendante."
       ],
       "first_seen": "2026-12-24T14:02:26.084Z",
-      "last_seen": "2026-12-27T23:52:31.718Z",
-      "last_verified": "2026-12-27T23:44:26.663Z",
-      "discovery_count": 9245,
+      "last_seen": "2026-12-28T01:04:49.098Z",
+      "last_verified": "2026-12-28T01:02:36.672Z",
+      "discovery_count": 9283,
       "status": "active",
       "registration_note": "Source déjà répertoriée ; points d'accès et usages observés mis à jour automatiquement."
     },
@@ -2053,9 +2072,9 @@
       "discovered_by": [],
       "notes": [],
       "first_seen": "2026-12-26T08:18:40.295Z",
-      "last_seen": "2026-12-27T23:46:01.662Z",
-      "last_verified": "2026-12-27T23:45:56.701Z",
-      "discovery_count": 4456,
+      "last_seen": "2026-12-28T01:04:49.098Z",
+      "last_verified": "2026-12-28T01:04:41.669Z",
+      "discovery_count": 4632,
       "status": "discovered_pending_review",
       "registration_note": "Source découverte automatiquement ; vérifier la couverture, les limites, les conditions et les droits de réutilisation avant activation."
     },
@@ -2345,9 +2364,9 @@
         "espn-401878905"
       ],
       "first_seen": "2026-12-24T04:27:23.851Z",
-      "last_seen": "2026-12-27T23:52:31.718Z",
-      "last_verified": "2026-12-27T23:45:39.762Z",
-      "discovery_count": 926630,
+      "last_seen": "2026-12-28T01:04:49.098Z",
+      "last_verified": "2026-12-28T01:04:07.688Z",
+      "discovery_count": 933796,
       "status": "active",
       "registration_note": "Source déjà répertoriée ; points d'accès et usages observés mis à jour automatiquement.",
       "discovered_by": [],
@@ -2383,7 +2402,11 @@
         "Cymru Premier",
         "EuroCup",
         "EuroLeague",
+        "French Ligue 1",
+        "French Ligue 2",
         "Highland / Lowland",
+        "Indian Super League",
+        "Italian Serie A",
         "Italian Serie B",
         "League One",
         "League Two",
@@ -2405,7 +2428,9 @@
         "Scottish Championship",
         "Scottish League One",
         "Scottish League Two",
-        "Scottish Premiership"
+        "Scottish Premiership",
+        "Spanish La Liga",
+        "Spanish La Liga 2"
       ],
       "endpoint_patterns": [
         "sportapi.ai/"
@@ -2416,6 +2441,22 @@
       "match_ids_sample": [
         "2494524",
         "balldontlie-nba-21718366",
+        "espn-401874770",
+        "espn-401874830",
+        "espn-401874986",
+        "espn-401875000",
+        "espn-401875014",
+        "espn-401875020",
+        "espn-401875042",
+        "espn-401875057",
+        "espn-401876362",
+        "espn-401876365",
+        "espn-401876367",
+        "espn-401878285",
+        "espn-401878286",
+        "espn-401878287",
+        "espn-401878289",
+        "espn-401878290",
         "espn-401878292",
         "espn-401878293",
         "espn-401878294",
@@ -2426,8 +2467,17 @@
         "espn-401878300",
         "espn-401878301",
         "espn-401878906",
+        "espn-401882747",
+        "espn-401882748",
+        "espn-401882749",
+        "espn-401882750",
+        "espn-401882752",
+        "espn-401882753",
+        "espn-401882754",
+        "espn-401885340",
         "espn-401885350",
         "espn-401885351",
+        "espn-401885353",
         "espn-401885355",
         "espn-401885356",
         "espn-401885357",
@@ -2488,32 +2538,7 @@
         "espn-basketball-401910217",
         "espn-basketball-401910218",
         "espn-basketball-401910220",
-        "espn-basketball-401910221",
-        "espn-basketball-401910222",
-        "espn-basketball-401910223",
-        "espn-basketball-401910224",
-        "espn-basketball-401910225",
-        "espn-basketball-401910226",
-        "espn-basketball-401910227",
-        "espn-basketball-401910228",
-        "espn-basketball-401910229",
-        "espn-basketball-401910231",
-        "espn-basketball-401910232",
-        "espn-basketball-401910233",
-        "espn-basketball-401910234",
-        "espn-basketball-401910235",
-        "espn-basketball-401911065",
-        "espn-basketball-401911066",
-        "espn-basketball-401911067",
-        "espn-basketball-401911068",
-        "espn-basketball-401911260",
-        "espn-basketball-401911269",
-        "espn-basketball-401911285",
-        "espn-basketball-401911318",
-        "espn-basketball-401911344",
-        "espn-basketball-401911355",
-        "espn-basketball-401911388",
-        "espn-basketball-401911400"
+        "espn-basketball-401910221"
       ],
       "discovered_by": [
         "source-provenance-agent"
@@ -2522,9 +2547,9 @@
         "URL copiée d'une fiche existante; ne constitue pas une validation indépendante."
       ],
       "first_seen": "2026-12-26T06:21:38.590Z",
-      "last_seen": "2026-12-27T23:52:31.718Z",
-      "last_verified": "2026-12-27T23:45:25.619Z",
-      "discovery_count": 624662,
+      "last_seen": "2026-12-28T01:04:49.098Z",
+      "last_verified": "2026-12-28T01:04:07.688Z",
+      "discovery_count": 625802,
       "status": "active",
       "registration_note": "Source déjà répertoriée ; points d'accès et usages observés mis à jour automatiquement."
     },
@@ -3165,9 +3190,9 @@
         "URL copiée d'une fiche existante; ne constitue pas une validation indépendante."
       ],
       "first_seen": "2026-12-25T21:49:36.423Z",
-      "last_seen": "2026-12-27T23:52:31.718Z",
+      "last_seen": "2026-12-28T01:04:49.098Z",
       "last_verified": "2026-12-27T05:47:18.976Z",
-      "discovery_count": 297383,
+      "discovery_count": 297413,
       "status": "active",
       "registration_note": "Source déjà répertoriée ; points d'accès et usages observés mis à jour automatiquement."
     },
@@ -3254,6 +3279,7 @@
         "English Championship",
         "English Football League One",
         "English Football League Two",
+        "English Isthmian League One",
         "English Isthmian Premier League",
         "English League Championship",
         "English National League",
@@ -4579,12 +4605,14 @@
         "sportscore.com/football/match/bnei-yehuda-tel-aviv-vs-hapoel-akko/8yomo4h1j8d2q0j/",
         "sportscore.com/football/match/bnot-netanya-women-vs-maccabi-holon-fc-women/4wyrn4hyz748q86/",
         "sportscore.com/football/match/boeung-ket-angkor-vs-visakha-fc/1l4rjnh9v541m7v/",
+        "sportscore.com/football/match/bognor-regis-town-vs-afc-stoneham/l5ergphkvnxor8k/",
         "sportscore.com/football/match/bollullos-cf-vs-atletico-onubense/ednm9whw17pjryo/",
         "sportscore.com/football/match/bollullos-cf-vs-atletico-onubense/zp5rzghglj2pq82/",
         "sportscore.com/football/match/bologna-u20-vs-juventus-u20/vjxm8ghe60wpr6o/",
         "sportscore.com/football/match/bolton-wanderers-vs-middlesbrough/vjxm8ghe6jp0r6o/",
         "sportscore.com/football/match/boston-united-vs-harrogate-town/l5ergph4xldxr8k/",
         "sportscore.com/football/match/botafogo-pb-vs-santa-cruz-rn/23xmvkhyd48kqg8/",
+        "sportscore.com/football/match/botafogo-rj-youth-vs-capivariano-fc-sp-youth/n54qllh4e4o0qvy/",
         "sportscore.com/football/match/botafogo-sp-youth-vs-coritiba-pr-youth/l7oqdehj6j53r51/",
         "sportscore.com/football/match/bournemouth-afc-vs-crystal-palace/x7lm7phjde3pm2w/",
         "sportscore.com/football/match/bradford-city-vs-blackpool/1l4rjnh906knm7v/",
@@ -4867,6 +4895,7 @@
         "sportscore.com/football/match/inter-milan-vs-sassuolo/vjxm8gheo4n0r6o/",
         "sportscore.com/football/match/inver-gordon-vs-formartine-united/pxwrxlhywwekryk/",
         "sportscore.com/football/match/iraklis-yerolakkou-vs-meap-nisou/8yomo4h1dx9xq0j/",
+        "sportscore.com/football/match/iran-u20-vs-iraq-u20/jw2r09h5xwynrz8/",
         "sportscore.com/football/match/irb-nezla-vs-ca-batna/965mkyh8492nr1g/",
         "sportscore.com/football/match/ironi-beit-shemesh-vs-hapoel-marmorek-lrony-rehovot/ednm9whw1kgvryo/",
         "sportscore.com/football/match/ironi-modiin-vs-kiryat-gat/3glrw7hne9voqdy/",
@@ -4923,6 +4952,7 @@
         "sportscore.com/football/match/limavady-united-vs-crusaders/l5ergph46lkpr8k/",
         "sportscore.com/football/match/limavady-united-vs-dungannon-swifts/6ypq3nhvo7k3md7/",
         "sportscore.com/football/match/linfield-fc-vs-crusaders/8yomo4h1ogygq0j/",
+        "sportscore.com/football/match/little-oakley-vs-felixstowe-walton-united/4wyrn4hydvpzq86/",
         "sportscore.com/football/match/liverpool-vs-aston-villa/8yomo4h1jog7q0j/",
         "sportscore.com/football/match/llandudno-vs-flint-town/4jwq2ghnj58pm0v/",
         "sportscore.com/football/match/llantwit-major-vs-baglan-dragons/pxwrxlhyodk9ryk/",
@@ -5087,6 +5117,7 @@
         "sportscore.com/football/match/portadown-vs-larne-fc/l7oqdehgk8jdr51/",
         "sportscore.com/football/match/portmore-united-vs-arnett-gardens/y39mp1hd5g9pmoj/",
         "sportscore.com/football/match/porto-b-vs-scu-torreense/ednm9whwyzy6ryo/",
+        "sportscore.com/football/match/porto-vitoria-u20-vs-uniao-sao-joao-youth/23xmvkhyoynnqg8/",
         "sportscore.com/football/match/portsmouth-vs-birmingham-city/23xmvkh6jdxvqg8/",
         "sportscore.com/football/match/portsmouth-vs-millwall/x7lm7phje092m2w/",
         "sportscore.com/football/match/preah-khan-reach-svay-rieng-fc-vs-isi-dangkor-senchey-fc/zp5rzghg845jq82/",
@@ -5109,6 +5140,7 @@
         "sportscore.com/football/match/rahmatgonj-mfs-vs-dhaka-wanderers/pxwrxlhlp983ryk/",
         "sportscore.com/football/match/raith-rovers-vs-arbroath/23xmvkh6zlezqg8/",
         "sportscore.com/football/match/rathfriland-rangers-vs-newry-city/ednm9whw4l6nryo/",
+        "sportscore.com/football/match/rbi-vs-kalina-rangers/dn1m1gh9n8z6moe/",
         "sportscore.com/football/match/rc-lens-vs-paris-saint-germain/l5ergph4jn00r8k/",
         "sportscore.com/football/match/real-aviles-vs-cacereno/pxwrxlhyoo70ryk/",
         "sportscore.com/football/match/real-balompedica-linense-vs-chiclana/dn1m1ghl62dnmoe/",
@@ -5354,6 +5386,7 @@
         "https://sportscore.com/football/match/aldershot-town-vs-worthing/23xmvkh61pl6qg8/",
         "https://sportscore.com/football/match/altrincham-vs-barrow/dn1m1ghlypxdmoe/",
         "https://sportscore.com/football/match/amanat-baghdad-vs-al-qasim-sc/x7lm7phx092pm2w/",
+        "https://sportscore.com/football/match/as-police-niamey-vs-as-zam/23xmvkhyd4jyqg8/",
         "https://sportscore.com/football/match/bahla-sc-vs-oman-club/l5ergphkod5nr8k/",
         "https://sportscore.com/football/match/bendel-insurance-vs-katsina-united/zp5rzghgned7q82/",
         "https://sportscore.com/football/match/berari-kokeboch-w-vs-nifas-silk-lafto-sub-city-women/y39mp1hdj1nlmoj/",
@@ -5393,15 +5426,14 @@
         "https://sportscore.com/football/match/hornchurch-vs-boreham-wood/3glrw7hn23gjqdy/",
         "https://sportscore.com/football/match/horsham-vs-tonbridge-angels/2y8m4zh5ywp9ql0/",
         "https://sportscore.com/football/match/hutteen-fc-vs-al-shorta-damascus/318q66h806wkqo9/",
+        "https://sportscore.com/football/match/iran-u20-vs-iraq-u20/jw2r09h5xwynrz8/",
         "https://sportscore.com/football/match/kidderminster-harriers-vs-tamworth/pxwrxlhy8x02ryk/",
         "https://sportscore.com/football/match/kings-lynn-vs-bedford-town/3glrw7hn27x2qdy/",
         "https://sportscore.com/football/match/leatherhead-vs-carshalton-athletic-fc/dn1m1ghljn7pmoe/",
         "https://sportscore.com/football/match/lewes-vs-welling-united/4wyrn4h63d2xq86/",
+        "https://sportscore.com/football/match/little-oakley-vs-felixstowe-walton-united/4wyrn4hydvpzq86/",
         "https://sportscore.com/football/match/macarthur-fc-vs-sydney-fc/4jwq2ghn24z8m0v/",
-        "https://sportscore.com/football/match/macclesfield-town-vs-afc-telford-united/pxwrxlhy856oryk/",
-        "https://sportscore.com/football/match/madura-united-vs-borneo-fc/x7lm7phj1yppm2w/",
-        "https://sportscore.com/football/match/maidenhead-united-vs-walton-hersham/6ypq3nhvy7n9md7/",
-        "https://sportscore.com/football/match/maidstone-united-vs-dagenham-redbridge/k82rekhgp0xxrep/"
+        "https://sportscore.com/football/match/macclesfield-town-vs-afc-telford-united/pxwrxlhy856oryk/"
       ],
       "match_ids_sample": [
         "2501536",
@@ -5512,9 +5544,9 @@
         "URL copiée d'une fiche existante; ne constitue pas une validation indépendante."
       ],
       "first_seen": "2026-12-27T22:11:07.311Z",
-      "last_seen": "2026-12-27T23:52:31.718Z",
-      "last_verified": "2026-12-27T23:45:39.762Z",
-      "discovery_count": 104412,
+      "last_seen": "2026-12-28T01:04:49.098Z",
+      "last_verified": "2026-12-28T01:04:07.688Z",
+      "discovery_count": 116164,
       "status": "active",
       "registration_note": "Source déjà répertoriée ; points d'accès et usages observés mis à jour automatiquement."
     },
@@ -5585,9 +5617,9 @@
         "sportapi-football:19444055"
       ],
       "first_seen": "2026-12-24T04:27:23.851Z",
-      "last_seen": "2026-12-27T23:52:31.718Z",
-      "last_verified": "2026-12-27T23:45:00.543Z",
-      "discovery_count": 24124,
+      "last_seen": "2026-12-28T01:04:49.098Z",
+      "last_verified": "2026-12-28T01:04:07.688Z",
+      "discovery_count": 24204,
       "status": "active",
       "registration_note": "Source déjà répertoriée ; points d'accès et usages observés mis à jour automatiquement.",
       "discovered_by": [
@@ -5598,13 +5630,13 @@
       ]
     }
   ],
-  "updated_at": "2026-12-27T23:52:31.718Z",
+  "updated_at": "2026-12-28T01:04:49.098Z",
   "discovery_summary": {
     "domains_catalogued": 15,
     "newly_discovered_pending_review": 3,
-    "observed_this_run": 13,
+    "observed_this_run": 14,
     "source_observations_processed": 12000,
-    "match_records_scanned": 1050
+    "match_records_scanned": 1245
   },
   "candidate_integration_order": [
     {
