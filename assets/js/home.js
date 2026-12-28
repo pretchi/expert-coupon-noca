@@ -1386,8 +1386,9 @@ async function load(){
    if(cached&&Array.isArray(cached.matches)&&cached.matches.length){
     all=cached.matches.filter(valid);
     if(all.length){
-     await applyTeamBadges(all);
      visibleMatchLimit=MATCHES_PER_BATCH;
+     render();
+     applyTeamBadges(all).then(()=>render()).catch(()=>{});
      $('connection').textContent='● Cache calendrier · actualisation';
      $('connection').style.color='var(--amber)';
      if(cached.generated_at)$('updated').textContent=fmt(cached.generated_at);
@@ -1404,10 +1405,12 @@ async function load(){
    :Array.isArray(data.days)?data.days.flatMap(day=>Array.isArray(day.matches)?day.matches:[]):null;
   if(!Array.isArray(rows))throw Error('Format calendrier invalide');
   all=rows.filter(valid);
-  await applyTeamBadges(all);
+  // Afficher les rencontres immédiatement : les logos ne doivent jamais bloquer le calendrier.
   detailCache.clear();
   detailPending.clear();
   visibleMatchLimit=MATCHES_PER_BATCH;
+  render();
+  applyTeamBadges(all).then(()=>render()).catch(error=>console.warn('Badges équipes indisponibles',error));
   if(all.length){
    try{localStorage.setItem(CACHE_KEY,JSON.stringify({matches:all,generated_at:data.generated_at||null}));}catch(cacheError){}
   }
