@@ -82,10 +82,11 @@ function renderCompetitionCatalog(){
  const requested=['Algeria','Scotland','Morocco','Netherlands'];
  const options=[...new Set([...requested,...allCountries])];
  select.innerHTML='<option value="">Tous les pays</option>'+options.map(country=>'<option value="'+esc(country)+'">'+esc(country==='Netherlands'?'Pays-Bas (Hollande)':country)+'</option>').join('');
- select.value=catalogCountrySelection;
- const selectedCountry=catalogCountrySelection;
+ select.value=catalogCountrySelection==='all'?'':catalogCountrySelection;
+ const selectedCountry=catalogCountrySelection==='all'?'':catalogCountrySelection;
  const rows=(competitionCatalog.competitions||[]).filter(x=>!selectedCountry||normalize(x.country)===normalize(selectedCountry));
  meta.textContent=competitionCatalog.competition_count+' compétitions confirmées · '+competitionCatalog.country_count+' pays · '+competitionCatalog.fixture_count+' rencontres à venir · source SportScore';
+ if(!selectedCountry){list.innerHTML='<p class="catalog-empty">Catalogue vérifié : '+competitionCatalog.competition_count+' compétitions dans '+competitionCatalog.country_count+' pays. Choisis un pays pour afficher ses ligues et filtrer le calendrier.</p>';return;}
  if(!rows.length){
   const noFixture=selectedCountry&&requested.includes(selectedCountry);
   list.innerHTML='<p class="catalog-empty">'+(noFixture?'Aucune rencontre à venir confirmée par SportScore pour les Pays-Bas (Hollande) dans la fenêtre actuelle. Le pays reste surveillé ; aucune ligue n’est ajoutée sans fixture vérifiée.':'Aucune compétition avec rencontre confirmée pour ce pays dans la fenêtre actuelle.')+'</p>';
