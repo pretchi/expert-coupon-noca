@@ -89,8 +89,11 @@ for (const league of catalogue) {
   const name = String(league.leagueName || "").trim();
   if (!sport || !shortcut || !name || !Number.isInteger(season)) continue;
   if (![currentSeason, currentSeason - 1].includes(season) || excludedName.test(name)) continue;
-  const key = `${shortcut}|${season}`;
-  if (!selected.has(key)) selected.set(key, {
+  // Keep only the newest available season for each competition; otherwise
+  // old-season catalogue entries consume the small request budget.
+  const key = shortcut.toLowerCase();
+  const existing = selected.get(key);
+  if (!existing || season > existing.leagueSeason) selected.set(key, {
     leagueId: Number(league.leagueId),
     leagueName: name,
     leagueShortcut: shortcut,
@@ -111,6 +114,7 @@ const competitionPriority = league => {
   if (/^2 bundesliga$/.test(name) || shortcut === "bl2") return 2;
   if (/^3 liga$/.test(name) || shortcut === "bl3") return 3;
   if (/dfb pokal|german cup/.test(name) || shortcut === "dfb") return 4;
+  if (/frauen bundesliga|women.?s bundesliga/.test(name) || shortcut === "fbl") return 5;
   if (/premier league/.test(name) && /england|2026 2027/.test(name)) return 5;
   if (/champions league/.test(name)) return 6;
   if (/europa league/.test(name)) return 7;
