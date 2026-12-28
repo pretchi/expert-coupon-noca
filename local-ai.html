@@ -182,6 +182,21 @@ function addLocalGroqChatMessage(role,message){
  const label=document.createElement("b");label.textContent=role==="user"?"Toi":"Groq";label.style.display="block";label.style.marginBottom="4px";
  const body=document.createElement("span");body.textContent=message;bubble.append(label,body);area.appendChild(bubble);area.scrollTop=area.scrollHeight;
 }
+function extractLocalGroqText(value,depth=0){
+ if(depth>7||value==null)return "";
+ if(typeof value==="string")return value.trim();
+ if(Array.isArray(value))return value.map(x=>extractLocalGroqText(x,depth+1)).filter(Boolean).join("\n");
+ if(typeof value!=="object")return "";
+ for(const key of ["analysis","answer","response","text","content","output_text","output","result","message"]){
+  const found=extractLocalGroqText(value[key],depth+1);if(found)return found;
+ }
+ if(Array.isArray(value.choices)){
+  const found=value.choices.map(x=>extractLocalGroqText(x,depth+1)).filter(Boolean).join("\n");if(found)return found;
+ }
+ if(value.delta){const found=extractLocalGroqText(value.delta,depth+1);if(found)return found;}
+ if(value.data){const found=extractLocalGroqText(value.data,depth+1);if(found)return found;}
+ return "";
+}
 async function sendLocalGroqChat(){
  const input=$("localGroqChatInput"),btn=$("localGroqChatSend"),status=$("localGroqChatStatus"),message=input.value.trim();
  if(!message||localGroqChatBusy)return;
@@ -191,14 +206,12 @@ async function sendLocalGroqChat(){
  const controller=new AbortController(),timeout=setTimeout(()=>controller.abort(),180000);
  try{
   const r=await fetch(groqEndpoint.replace(/\/$/,"")+"/analyze",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({match:prompt,mode:"interpret",engine:"groq"}),signal:controller.signal});
-  const d=await r.json().catch(()=>({}));
+  const raw=await r.text();let d={};try{d=raw?JSON.parse(raw):{}}catch{d={raw_text:raw};}
   if(!r.ok||d.success===false)throw Error(d.error||d.message||"Réponse Groq indisponible (HTTP "+r.status+")");
-  let answer=d.analysis??d.answer??d.response??d.text??d.content??d.output??d.result??d.message;
-  if(answer&&typeof answer==="object")answer=answer.content??answer.text??JSON.stringify(answer);
-  if(!answer&&Array.isArray(d.choices))answer=d.choices.map(c=>c.message?.content||c.text||"").filter(Boolean).join("\n");
-  if(!answer)throw Error("Groq a répondu, mais aucun texte n'a été trouvé.");
-  answer=String(answer);addLocalGroqChatMessage("assistant",answer);localGroqChatHistory.push({role:"assistant",content:answer});localGroqChatHistory=localGroqChatHistory.slice(-12);status.textContent="Réponse reçue de Groq.";
- }catch(e){status.textContent="Erreur : "+(e.name==="AbortError"?"délai dépassé":e.message);addLocalGroqChatMessage("assistant","Je n'ai pas pu obtenir de réponse : "+(e.name==="AbortError"?"délai dépassé":e.message));}
+  let answer=extractLocalGroqText(d)||String(d.raw_text||"").trim();
+  if(!answer)throw Error("Le relais a répondu (HTTP "+r.status+"), mais son contenu est vide ou dans un format non reconnu.");
+  addLocalGroqChatMessage("assistant",answer);localGroqChatHistory.push({role:"assistant",content:answer});localGroqChatHistory=localGroqChatHistory.slice(-12);status.textContent="Réponse reçue de Groq · affichée ci-dessus.";
+ }catch(e){const msg=e.name==="AbortError"?"délai dépassé":e.message;status.textContent="Erreur : "+msg;addLocalGroqChatMessage("assistant","Réponse non affichée : "+msg);}
  finally{clearTimeout(timeout);localGroqChatBusy=false;btn.disabled=false;input.focus();}
 }
 $("localGroqChatSend").addEventListener("click",sendLocalGroqChat);
