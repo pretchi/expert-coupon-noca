@@ -7,7 +7,8 @@ async function loadCollection(url,field,ids){
  const descriptor=storage.collections?.[field];
  if(!descriptor)throw Error('Collection absente de l’index : '+field);
  const requested=Array.isArray(ids)?[...new Set(ids.map(String))]:descriptor.order;
- const names=[...new Set(requested.map(id=>descriptor.id_to_shard?.[id]).filter(Boolean))];
+ const shardForId=new Map((descriptor.order||[]).map((id,index)=>[String(id),descriptor.shards[Math.floor(index/descriptor.chunk_size)]]));
+ const names=[...new Set(requested.map(id=>shardForId.get(id)).filter(Boolean))];
  const prefix=url.slice(0,url.lastIndexOf('/')+1)+storage.directory+'/'+field.replaceAll('.','__')+'/';
  const loaded=await Promise.all(names.map(async name=>{
   const result=await fetch(prefix+name,{headers:{accept:'application/json'},cache:'default'});
