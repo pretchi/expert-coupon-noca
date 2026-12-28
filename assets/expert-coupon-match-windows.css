@@ -61,3 +61,53 @@ dialog.inline-details{max-width:none!important;max-height:none!important;overflo
  dialog:not(.inline-details)[open]{animation:ecUniversalWindowIn .18s ease-out}
  @keyframes ecUniversalWindowIn{from{opacity:0;transform:translateY(9px) scale(.99)}to{opacity:1;transform:translateY(0) scale(1)}}
 }
+
+
+/* Identité d'animation globale PRETCHI — halo doré, mouvement doux et léger */
+:root{
+ --ec-motion-gold:#ffd45a;
+ --ec-motion-gold-soft:#ffbf3d88;
+ --ec-motion-glow:0 0 7px #ffbf3d66,0 0 16px #ffb80033;
+ --ec-motion-transition:transform .22s ease,box-shadow .22s ease,border-color .22s ease,filter .22s ease;
+}
+@keyframes ecPretchiGlow{
+ 0%,100%{filter:drop-shadow(0 0 2px #ffc62955);text-shadow:0 0 2px #ffc62933}
+ 50%{filter:drop-shadow(0 0 7px #ffd45a);text-shadow:0 0 8px #ffbf3d99,0 0 16px #ff9d003d}
+}
+@keyframes ecPretchiHalo{
+ 0%,100%{box-shadow:0 0 0 1px #ffc62940,0 0 7px #ffc62922}
+ 50%{box-shadow:0 0 0 2px #ffd45a99,0 0 16px #ffbf3d66}
+}
+@keyframes ecPretchiEnter{
+ from{opacity:0;transform:translateY(8px)}
+ to{opacity:1;transform:translateY(0)}
+}
+@media(prefers-reduced-motion:no-preference){
+ :is(button,.btn,[role="button"],a.button,.tab,.nav-link,.menu-item,.match-card,.analysis-card,.stat-card,.prediction-card,.agent-card,.sport-card,.competition-card,.dashboard-card){
+  transition:var(--ec-motion-transition)
+ }
+ :is(button,.btn,[role="button"],a.button):focus-visible,
+ :is(button,.btn,[role="button"],a.button):active{
+  outline-color:var(--ec-motion-gold)!important;
+  box-shadow:var(--ec-motion-glow)!important;
+  border-color:var(--ec-motion-gold)!important
+ }
+ :is(button,.btn,[role="button"],a.button):active{transform:scale(.975)}
+ :is(.tab.active,.nav-link.active,.menu-item.active,[aria-current="page"]){
+  border-color:var(--ec-motion-gold-soft)!important;
+  box-shadow:var(--ec-motion-glow)
+ }
+ :is(.match-card,.analysis-card,.stat-card,.prediction-card,.agent-card,.sport-card,.competition-card,.dashboard-card):focus-within{
+  border-color:var(--ec-motion-gold)!important;
+  box-shadow:var(--ec-motion-glow)!important
+ }
+ :is(.status-badge,.live-badge,.live-indicator,.confidence-badge,.premium-badge){
+  animation:ecPretchiGlow 2.8s ease-in-out infinite
+ }
+ :is(dialog[open],.modal.open,.drawer.open,.toast.show,.notification.show){
+  animation:ecPretchiEnter .22s ease-out both
+ }
+}
+@media(prefers-reduced-motion:reduce){
+ *,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+}
