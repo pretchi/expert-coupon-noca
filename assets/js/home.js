@@ -740,15 +740,15 @@ function buildGroqOptimizedDossier(match){
  // Fiche courte et ordonnée : identité, statistiques, forme, historique, modèle.
  const excluded=/odds|bookmaker|bet365|betfair|unibet|stake|parions|cote|logo|badge|flag|crest|image|icon|html|markup|css|svg|debug|cache|raw|description|comment|article|news|url|widget|layout|source_records/i;
  const compact=(value,depth=0,key='')=>{
-  if(value==null||depth>3||excluded.test(key))return undefined;
-  if(typeof value==='string')return value.slice(0,100);
+  if(value==null||depth>4||excluded.test(key))return undefined;
+  if(typeof value==='string')return value.slice(0,180);
   if(typeof value!=='object')return value;
-  if(Array.isArray(value))return value.slice(-2).map(item=>compact(item,depth+1)).filter(item=>item!==undefined);
+  if(Array.isArray(value))return value.slice(-5).map(item=>compact(item,depth+1)).filter(item=>item!==undefined);
   const out={};
   const entries=Object.entries(value).filter(([k,v])=>v!=null&&!excluded.test(k));
   const useful=/sample|count|average|rate|percent|goal|point|shot|corner|card|foul|win|draw|loss|form|result|score|home|away|model|probab|confidence|season|venue|total/i;
   entries.sort(([a],[b])=>Number(useful.test(b))-Number(useful.test(a)));
-  for(const [k,v] of entries.slice(0,10)){
+  for(const [k,v] of entries.slice(0,18)){
    const item=compact(v,depth+1,k);
    if(item!==undefined)out[k]=item;
   }
@@ -785,7 +785,7 @@ function buildGroqOptimizedDossier(match){
  let json=JSON.stringify(dossier);
  // Réduction déterministe des champs secondaires si la fiche reste trop longue.
  for(const key of ['derniers_resultats','confrontations_directes','forme_domicile','forme_exterieur','bilan_domicile','bilan_exterieur']){
-  if(json.length<=4000)break;
+  if(json.length<=12000)break;
   delete dossier[key];json=JSON.stringify(dossier);
  }
  for(const key of ['statistiques_evenement','analyse_basketball','modele_statistique','statistiques_verifiees','statistiques']){
@@ -795,7 +795,7 @@ function buildGroqOptimizedDossier(match){
    json=JSON.stringify(dossier);
   }
  }
- return json.length<=4000?json:JSON.stringify({rencontre:dossier.rencontre,statistiques:'Données trop volumineuses : analyser uniquement les éléments principaux transmis.'});
+ return json.length<=12000?json:JSON.stringify({rencontre:dossier.rencontre,statistiques:'Dossier réduit : calculer uniquement avec les chiffres principaux transmis, sans inventer les valeurs manquantes.'});
 }
 async function requestLocalAi(match){
  const button=$('askLocalAi'),state=$('localAiStatus'),output=$('localAiResult');
@@ -835,13 +835,12 @@ async function requestLocalAi(match){
    };
    const dossierText=buildGroqOptimizedDossier(removeBookmakerData(match));
    prompt=[
-    'Analyse cette affiche avec les seules données fournies. N’invente rien et ne répète pas les données.',
-    'Réponds très simplement avec uniquement :',
-    '5. FACTEURS CLÉS : 3 maximum.',
-    '6. PROBABILITÉS : 1 / N / 2, total exactement 100 %.',
-    '7. PRONOSTIC : équipe qui a le plus de chances de gagner, score probable et confiance (faible, moyenne ou élevée).',
-    'Désigne un favori si les données le permettent ; sinon, indique « match équilibré ». Ne présente jamais le résultat comme certain.',
-    'DONNÉES DU MATCH : '+dossierText
+    'MISSION UNIQUE : effectuer des CALCULS MATHÉMATIQUES à partir des chiffres du dossier. Tu ne fais ni pronostic de pari, ni recommandation, ni coordination d’agents, ni commentaire général.',
+    'Calcule uniquement les indicateurs que les données permettent réellement de calculer. N’invente jamais une valeur manquante et ne transforme pas une hypothèse en donnée.',
+    'Pour le football : calcule les moyennes utiles, les buts attendus (lambda) et les probabilités de scores par la loi de Poisson si les données d’entrée le permettent, puis les probabilités 1/N/2 en pourcentages totalisant 100 %. Si les paramètres nécessaires manquent, indique précisément lesquels.',
+    'Pour les autres sports : effectue uniquement les calculs statistiques adaptés aux chiffres fournis. Affiche les formules ou les étapes essentielles et les résultats numériques.',
+    'Réponse courte et directe : CALCULS, RÉSULTATS, DONNÉES MANQUANTES. Aucun pari, aucune mise, aucun favori conseillé, aucune certitude.',
+    'DOSSIER CHIFFRÉ : '+dossierText
    ].join('\\n');
   }else{
    const evidence={
