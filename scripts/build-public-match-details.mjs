@@ -29,6 +29,7 @@ await fs.mkdir(outputDir, { recursive: true });
 const expectedFiles = new Set();
 
 let written = 0;
+let changed = 0;
 let missing = 0;
 let totalBytes = 0;
 for (const day of days) {
@@ -61,7 +62,7 @@ for (const day of days) {
     const stableRow = preserveUnchangedTimestamps(row, previous);
     const content = JSON.stringify(stableRow) + "\n";
     expectedFiles.add(outputPath);
-    await writeTextIfChanged(outputPath, content);
+    if (await writeTextIfChanged(outputPath, content)) changed++;
     totalBytes += Buffer.byteLength(content);
     written++;
   }
@@ -78,4 +79,4 @@ async function removeStale(dir) {
   }
 }
 await removeStale(outputDir);
-console.log("Built", written, "individual public match-detail files across", days.length, "days;", totalBytes, "bytes total.");
+console.log("Checked", written, "individual public match-detail files across", days.length, "days;", changed, "files rewritten;", totalBytes, "bytes total.");
