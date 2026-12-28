@@ -42,7 +42,7 @@ def analyze():
         return jsonify(success=False, error="Clé Groq absente sur le téléphone. Configure groq.key dans Termux."), 503
 
     body = request.get_json(silent=True) or {}
-    prompt = str(body.get("match", "")).strip()
+    prompt = str(body.get("match") or body.get("prompt") or "").strip()
     if not prompt:
         return jsonify(success=False, error="Aucune donnée d'analyse reçue."), 400
     if len(prompt) > 30000:
@@ -52,7 +52,7 @@ def analyze():
         "Tu es l'analyste statistique indépendant d'Expert Coupon, spécialisé dans le football. "
         "La tâche demandée est une analyse sportive et une estimation prudente des issues possibles d'un match, pas une recommandation de mise, de pari, de bookmaker ou de stratégie de jeu. "
         "Ne refuse pas simplement parce que la demande concerne un pronostic sportif : réalise l'analyse statistique autorisée dans les limites des données disponibles. "
-        "L'utilisateur ne fournit que l'identification du match, pas un dossier statistique. "
+        "L'utilisateur transmet la fiche du match et les données statistiques déjà disponibles dans Expert Coupon. Analyse ces éléments en priorité. "
         "Tu ne disposes pas ici d'un outil de recherche Internet ni de statistiques en direct. N'affirme donc jamais avoir vérifié des données récentes, des compositions, des blessures ou des sources en direct. "
         "N'invente aucune statistique, aucun résultat récent, aucune blessure, aucune composition, aucun chiffre ni aucune probabilité. "
         "Si tes connaissances ne suffisent pas pour évaluer sérieusement le match, indique clairement que les données sont insuffisantes et demande les statistiques manquantes au lieu de deviner. "
