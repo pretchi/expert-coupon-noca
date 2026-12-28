@@ -635,6 +635,15 @@ dialog#modal .analysis-evidence-item strong{display:block;color:#293541;font-siz
 dialog#modal .analysis-evidence-item small{display:block;margin-top:4px;color:#7b8794;font-size:9px}
 dialog#modal .primary{border:0;border-radius:9px;background:#c8f36a;color:#1b2a0c;font-weight:900}
 dialog#modal .secondary{border:1px solid #dce4e9;border-radius:9px;background:#f7f9fa;color:#344252;font-weight:800}
+
+dialog#modal .groq-chat-messages{display:flex;flex-direction:column;gap:8px;max-height:280px;overflow-y:auto;padding:10px;margin:10px 0;background:#f5f7f8;border:1px solid #e2e7eb;border-radius:12px}
+dialog#modal .groq-chat-message{max-width:94%;padding:10px 12px;border-radius:12px;white-space:pre-wrap;overflow-wrap:anywhere;font-size:12px;line-height:1.55;color:#263442;background:#fff;border:1px solid #e4e9ed}
+dialog#modal .groq-chat-message.user{align-self:flex-end;background:#edf6df;border-color:#d8e8bf}
+dialog#modal .groq-chat-message.assistant{align-self:flex-start}
+dialog#modal .groq-chat-compose{display:flex;gap:8px;align-items:center}
+dialog#modal .groq-chat-compose input{flex:1;min-width:0;padding:12px;border:1px solid #d7dfe5;border-radius:10px;background:#fff;color:#263442;font-size:13px}
+dialog#modal .groq-chat-compose button{padding:12px 15px;white-space:nowrap}
+dialog#modal .groq-chat-compose button:disabled{opacity:.55}
 dialog#modal pre{white-space:pre-wrap;overflow-wrap:anywhere;color:#334155;font-size:11px;line-height:1.65}
 dialog#modal .dossier-foot{padding:12px 18px 18px;color:#7b8794;font-size:10px;line-height:1.5}
 dialog#modal.inline-details{display:block;position:relative;inset:auto;width:100%;max-width:none;max-height:none;margin:12px 0;padding:0;border-radius:15px;box-shadow:none}
@@ -1107,13 +1116,19 @@ dialog#modal .dossier-foot{
   <section class="predictionbox" id="h2hSection"><h4>Confrontations directes</h4><p class="hint">Historique confirmé par identifiant ; contexte descriptif, jamais injecté dans les probabilités.</p><div id="headToHeadPanel" class="analysisnote">Vérification des confrontations…</div></section>
   <section class="predictionbox" id="eventSection"><h4>Statistiques détaillées et événements</h4><p class="hint">Tirs, tirs cadrés, corners, cartons, fautes, touches, coups francs, possession et buts par mi-temps, uniquement si vérifiés.</p><div id="eventStatsPanel" class="analysisnote"></div></section>
   <section class="predictionbox" id="localAiBox"><h4>Joueurs, buteurs et passeurs</h4><p class="hint">Joueurs identifiés, buts, passes décisives et minutes si la source fournit ces données.</p><div id="playerStatsPanel" class="analysisnote"><p class="hint">Chargement des données individuelles vérifiées…</p></div>
+
+    <div class="dossier-divider"></div><h4 style="margin-top:16px">Chat direct avec Groq</h4>
+    <p class="hint">Pose tes questions sur cette rencontre ou discute avec Groq. La conversation utilise la fiche statistique du match ouvert.</p>
+    <div id="groqChatMessages" class="groq-chat-messages" aria-live="polite"><div class="groq-chat-message assistant">Bonjour ! Je suis prêt à discuter de cette rencontre. Que veux-tu savoir ?</div></div>
+    <div class="groq-chat-compose"><input id="groqChatInput" type="text" maxlength="1200" placeholder="Écris ton message à Groq…" aria-label="Message à Groq"><button type="button" class="primary" id="groqChatSend">Envoyer</button></div>
+    <p class="hint" id="groqChatStatus" aria-live="polite">Chat Groq prêt · lié au match ouvert.</p>
    <h4 style="margin-top:16px">Interprétation par IA · Ollama ou Groq</h4><p class="hint">Choisis le moteur. Les deux reçoivent les mêmes données statistiques vérifiées ; aucun chiffre ne doit être inventé.</p><label for="aiEngineSelect" class="hint">Moteur d’analyse</label><select id="aiEngineSelect" aria-label="Choisir le moteur d’analyse" style="width:100%;max-width:280px;margin:6px 0 12px;padding:10px;border-radius:10px;background:#111;color:#f5f0e6;border:1px solid #806b3e"><option value="groq" selected>Groq · en ligne</option><option value="ollama">Ollama · téléphone</option></select><button type="button" class="primary" id="instantDiagnostic">Afficher le diagnostic instantané</button><pre id="instantResult"></pre><div class="dossier-divider"></div><button type="button" class="secondary" id="askLocalAi">Demander une analyse</button><p class="hint" id="localAiStatus" aria-live="polite">IA locale en attente.</p><pre id="localAiResult"></pre>
   </section>
   <section class="predictionbox sources-section" id="sourcesSection"><h4>Sources et preuves</h4><p class="hint">Sources de calendrier, historiques et statistiques réellement utilisées.</p><div id="sourcegroups"></div></section>
  </div>
  <p class="dossier-foot">Données manquantes = non disponibles, jamais remplacées par des chiffres inventés. Les cotes des bookmakers ne dictent pas le diagnostic.</p>
 </div>
-</dialog><script src="./assets/js/home.js?v=8" defer></script>
+</dialog><script src="./assets/js/home.js?v=9" defer></script>
 <script>
 (function(){
  const clock=document.getElementById('siteClock');
