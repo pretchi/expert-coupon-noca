@@ -839,16 +839,11 @@ async function requestLocalAi(match){
     'RÈGLES : base-toi uniquement sur les données transmises. N’invente aucune statistique, blessure, absence, composition, source ou résultat. Si une information manque, indique-le clairement et réduis le niveau de confiance. Distingue les faits vérifiés des éléments indisponibles. Ne présente jamais une issue comme certaine.',
     'PROBABILITÉS : donne les probabilités victoire domicile (1), match nul (N) et victoire extérieur (2). Elles doivent être cohérentes avec les données et totaliser exactement 100 %. Si les données sont trop limitées, indique que l’estimation est très incertaine ; ne prétends pas qu’elle est précise.',
     'ANTI-RÉPÉTITION : ne recopie pas la fiche et ne déroule pas les chiffres un par un. Interprète les éléments utiles, compare les équipes et explique brièvement leur influence sur le match.',
-    'FORMAT OBLIGATOIRE, en français, ton sobre et factuel :',
-    '1. CONTEXTE ET ENJEU : 2 phrases maximum.',
-    '2. FORME RÉCENTE : compare les deux équipes uniquement avec les résultats disponibles ; signale tout échantillon manquant.',
-    '3. CONFRONTATIONS DIRECTES : résume la tendance si des données vérifiées existent ; sinon indique « données indisponibles ».',
-    '4. ABSENCES ET EFFECTIF : mentionne uniquement les absences confirmées dans les données ; sinon indique « informations non fournies ».',
-    '5. FACTEURS CLÉS : 3 maximum, en expliquant leur impact probable.',
-    '6. PROBABILITÉS : 1 : X % · N : X % · 2 : X % (total obligatoire : 100 %).',
-    '7. ISSUE LA PLUS PROBABLE ET SCORE INDICATIF : donne une estimation prudente, jamais une certitude.',
-    '8. CONFIANCE ET RISQUES : faible, moyenne ou élevée ; cite les principales limites et les informations manquantes.',
-    'N’ajoute aucune autre rubrique. Ne transforme pas automatiquement l’issue la plus probable en pari recommandé. Les bookmakers et les cotes ne doivent jamais influencer ton analyse. Ne fais aucun audit du site.',
+    'FORMAT OBLIGATOIRE : réponds uniquement avec ces 3 rubriques, en français et de façon concise :',
+    '5. FACTEURS CLÉS : maximum 3 facteurs réellement déterminants. Explique brièvement leur impact ; si les données ne permettent pas de les établir, dis-le.',
+    '6. PROBABILITÉS : victoire domicile (1) : X % · nul (N) : X % · victoire extérieur (2) : X %. Les trois probabilités doivent totaliser exactement 100 % et refléter les seules preuves disponibles.',
+    '7. ISSUE LA PLUS PROBABLE : indique clairement qui devrait gagner (équipe à domicile, match nul ou équipe extérieure) et donne un score indicatif. Ajoute un niveau de confiance (faible, moyen ou élevé) et précise en une phrase pourquoi. Si aucune équipe ne se détache réellement, dis « match très équilibré » au lieu de désigner artificiellement un vainqueur.',
+    'N’affiche aucune rubrique 1, 2, 3, 4 ou 8 et n’ajoute aucune introduction ni conclusion hors de ces trois rubriques. Ne présente jamais le résultat comme certain. N’invente aucun fait ni chiffre. Les bookmakers et les cotes ne doivent jamais influencer ton analyse. Ne transforme pas automatiquement le favori en pari recommandé. Ne fais aucun audit du site.',
     'DONNÉES DU MATCH (JSON) : '+dossierText
    ].join('\\n');
   }else{
