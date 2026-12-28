@@ -42,7 +42,11 @@ function competitionInfo(m){
   [/algerian|algeria|ligue professionnelle/,'Algérie','🇩🇿'],[/botola|morocco|moroccan/,'Maroc','🇲🇦'],[/scottish|scotland/,'Écosse',String.fromCodePoint(0x1F3F4,0xE0067,0xE0062,0xE0073,0xE0063,0xE0074,0xE007F)],[/eredivisie|eerste divisie|tweede divisie|netherlands|holland|dutch/,'Pays-Bas','🇳🇱'],[/belgian|pro league|jupiler/,'Belgique','🇧🇪'],[/primeira liga|portugal/,'Portugal','🇵🇹'],
   [/mls|united states/,'États-Unis','🇺🇸'],[/liga mx|mexico/,'Mexique','🇲🇽'],
   [/saudi|sau\.1/,'Arabie saoudite','🇸🇦'],[/brazil|brasileirao/,'Brésil','🇧🇷'],
-  [/argentina|primera division/,'Argentine','🇦🇷'],[/turkish|super lig/,'Turquie','🇹🇷']
+  [/argentina|primera division/,'Argentine','🇦🇷'],[/turkish|super lig/,'Turquie','🇹🇷'],
+  [/national basketball association|\\bnba\\b|g league|wnba/,'États-Unis','🇺🇸'],
+  [/argentinian|liga nacional de basquet/,'Argentine','🇦🇷'],
+  [/acb|liga endesa|spanish basketball/,'Espagne','🇪🇸'],
+  [/betclic elite|french basketball/,'France','🇫🇷']
  ];
  const found=rules.find(([re])=>re.test(c));
  if(found)return {country:found[1],flag:found[2]};
@@ -50,7 +54,7 @@ function competitionInfo(m){
  const countryFlags={'united states':'🇺🇸','usa':'🇺🇸','argentina':'🇦🇷','spain':'🇪🇸','france':'🇫🇷','germany':'🇩🇪','italy':'🇮🇹','greece':'🇬🇷','turkey':'🇹🇷','serbia':'🇷🇸','lithuania':'🇱🇹','israel':'🇮🇱','australia':'🇦🇺','canada':'🇨🇦','brazil':'🇧🇷','china':'🇨🇳','japan':'🇯🇵','south korea':'🇰🇷','netherlands':'🇳🇱','belgium':'🇧🇪','algeria':'🇩🇿','morocco':'🇲🇦'};
  return countryFlags[country]?{country,flag:countryFlags[country]}:{country:'',flag:''};
 }
-function teamCrestMarkup(url,name){try{const parsed=new URL(String(url||''));const host=parsed.hostname.toLowerCase();const trusted=host==='espncdn.com'||host.endsWith('.espncdn.com')||host==='thesportsdb.com'||host.endsWith('.thesportsdb.com')||host==='pretchi.github.io'||host.endsWith('.github.io')||host==='sportapi.ai'||host.endsWith('.sportapi.ai');if(parsed.protocol!=='https:'||!trusted)return '';return '<img class="team-crest" src="'+esc(parsed.href)+'" alt="Blason '+esc(name)+'" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.remove()">';}catch{return '';}}
+function teamCrestMarkup(url,name){try{const parsed=new URL(String(url||''));const host=parsed.hostname.toLowerCase();const trusted=host==='espncdn.com'||host.endsWith('.espncdn.com')||host==='thesportsdb.com'||host.endsWith('.thesportsdb.com')||host==='sportscore.com'||host.endsWith('.sportscore.com')||host==='pretchi.github.io'||host.endsWith('.github.io')||host==='sportapi.ai'||host.endsWith('.sportapi.ai');if(parsed.protocol!=='https:'||!trusted)return '';return '<img class="team-crest" src="'+esc(parsed.href)+'" alt="Blason '+esc(name)+'" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.remove()">';}catch{return '';}}
 function teamMarkup(name,country,flag,align,logo){const crest=teamCrestMarkup(logo,name);const symbol=flag?'<span class="flag" role="img" aria-label="'+esc(country||'Pays non confirmé')+'" title="'+esc(country||'Pays non confirmé')+'">'+esc(flag)+'</span>':'<span class="flag flag-missing" aria-hidden="true">🌐</span>';return '<div class="team '+align+'"><span class="teamhead">'+(crest||symbol)+'<span class="teamname">'+esc(name)+'</span></span>'+(country?'<small class="teamcountry">'+esc(country)+'</small>':'<small class="teamcountry">Pays à confirmer</small>')+'</div>';}
 function competitionMarkup(m){
  const info=competitionInfo(m);
