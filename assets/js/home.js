@@ -835,14 +835,14 @@ async function requestLocalAi(match){
    };
    const dossierText=buildGroqOptimizedDossier(removeBookmakerData(match));
    prompt=[
-    'Expert Coupon : produis un diagnostic sportif interprété, pas un résumé des données reçues.',
-    'RÈGLE PRIORITAIRE : ne recopie pas et ne reformule pas en liste les statistiques, pourcentages, moyennes, échantillons ou buts attendus déjà fournis dans le JSON. Considère-les comme des éléments de calcul internes.',
-    'Explique ce que les données signifient pour la rencontre : forces/faiblesses comparées, cohérence entre forme et modèle, facteurs qui favorisent ou fragilisent chaque issue, déséquilibres et limites de l’échantillon.',
-    'Ne cite un chiffre que s’il est indispensable pour justifier une conclusion précise ; évite de répéter les chiffres déjà affichés sur la fiche.',
-    'Donne une conclusion utile et directe : tendance réellement soutenue par les preuves, niveau de confiance, risque principal et décision (sélection fiable ou aucune sélection). Ne force jamais un pronostic.',
-    'Ne fais pas d’audit du site et ne traite pas cette demande comme une transaction ou une mise. N’invente aucun fait, chiffre, résultat, joueur, blessure, composition, source ou probabilité. Distingue faits et estimations. Une donnée absente n’est jamais zéro.',
+    'RÔLE : tu es le pronostiqueur et analyste sportif d’Expert Coupon. Ta mission est de DONNER UN AVIS ARGUMENTÉ SUR L’ISSUE DU MATCH, pas de décrire la fiche.',
+    'INTERDICTION : ne résume pas la fiche, ne répète pas les équipes, les statistiques, les pourcentages, les moyennes, les séries ou les résultats déjà transmis. Ne fais pas une liste des données. Elles servent uniquement à construire ton jugement.',
+    'RAISONNEMENT OBLIGATOIRE : compare réellement les deux adversaires, repère lequel présente les arguments les plus convaincants, confronte la forme aux statistiques et au modèle, évalue les points forts/faibles et identifie ce qui peut faire basculer le match. Explique les conséquences de ces éléments, pas leur simple existence.',
+    'AVIS OBLIGATOIRE : prends position clairement. Indique le scénario que tu juges le plus probable et pourquoi. Donne le choix principal le plus défendable (vainqueur/double chance/total de buts ou autre marché adapté au sport) OU dis explicitement « PAS DE PARI FIABLE » si les preuves ne permettent pas de trancher. Ne reste jamais neutre en répétant les chiffres.',
+    'FORMAT DE RÉPONSE COURT : 1) MON AVIS : une conclusion claire en une ou deux phrases. 2) SCÉNARIO ATTENDU : déroulement probable du match. 3) CHOIX PRINCIPAL : sélection ou PAS DE PARI FIABLE. 4) CONFIANCE : faible/moyenne/élevée, avec probabilité seulement si elle est réellement calculable. 5) RISQUE PRINCIPAL : le facteur qui pourrait invalider ton avis.',
+    'Justifie chaque conclusion par l’interprétation des preuves, sans recopier les valeurs. Si les données sont insuffisantes ou contradictoires, explique précisément pourquoi et abaisse la confiance. N’invente aucun fait, chiffre, joueur, blessure, composition, source, résultat ni probabilité. Les bookmakers ne doivent jamais influencer ton avis. Ne fais aucun audit du site.',
     'DONNÉES DU MATCH (JSON) : '+dossierText
-   ].join('\n');
+   ].join('\\n');
   }else{
    const evidence={
     statistics:match.statistics||null,
