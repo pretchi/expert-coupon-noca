@@ -1,7 +1,7 @@
 import fs from "node:fs/promises";
 import path from "node:path";
 
-const DEFAULT_SHARD_COUNT = 32;
+const DEFAULT_SHARD_COUNT = 128;
 const FIXTURE_PATTERN = /^fixtures-\d{2}\.json$/;
 const SECTION_PATTERN = /^section-\d{2}\.json$/;
 const LARGE_SECTIONS = ["teams", "results", "sources", "external_sports"];
@@ -96,8 +96,8 @@ export async function writeKnowledgeDatabase(database, {
   dataDir = "data",
   shardCount = DEFAULT_SHARD_COUNT
 } = {}) {
-  if (!Number.isInteger(shardCount) || shardCount < 2 || shardCount > 99) {
-    throw new Error("shardCount must be an integer between 2 and 99");
+  if (!Number.isInteger(shardCount) || shardCount < 2 || shardCount > 256) {
+    throw new Error("shardCount must be an integer between 2 and 256");
   }
   const fixtureDir = path.join(dataDir, "match-knowledge-fixtures");
   const fixtureNames = await writeShards(database?.fixtures || {}, fixtureDir, shardCount, FIXTURE_PATTERN, "fixtures-");
