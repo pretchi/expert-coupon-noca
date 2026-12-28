@@ -835,16 +835,13 @@ async function requestLocalAi(match){
    };
    const dossierText=buildGroqOptimizedDossier(removeBookmakerData(match));
    prompt=[
-    'RÔLE : tu es un analyste football professionnel. Tu évalues une rencontre à venir et estimes l’issue la plus probable à partir des seules données fournies.',
-    'RÈGLES : base-toi uniquement sur les données transmises. N’invente aucune statistique, blessure, absence, composition, source ou résultat. Si une information manque, indique-le clairement et réduis le niveau de confiance. Distingue les faits vérifiés des éléments indisponibles. Ne présente jamais une issue comme certaine.',
-    'PROBABILITÉS : donne les probabilités victoire domicile (1), match nul (N) et victoire extérieur (2). Elles doivent être cohérentes avec les données et totaliser exactement 100 %. Si les données sont trop limitées, indique que l’estimation est très incertaine ; ne prétends pas qu’elle est précise.',
-    'ANTI-RÉPÉTITION : ne recopie pas la fiche et ne déroule pas les chiffres un par un. Interprète les éléments utiles, compare les équipes et explique brièvement leur influence sur le match.',
-    'FORMAT OBLIGATOIRE : réponds uniquement avec ces 3 rubriques, en français et de façon concise :',
-    '5. FACTEURS CLÉS : maximum 3 facteurs réellement déterminants. Explique brièvement leur impact ; si les données ne permettent pas de les établir, dis-le.',
-    '6. PROBABILITÉS : victoire domicile (1) : X % · nul (N) : X % · victoire extérieur (2) : X %. Les trois probabilités doivent totaliser exactement 100 % et refléter les seules preuves disponibles.',
-    '7. ISSUE LA PLUS PROBABLE : indique clairement qui devrait gagner (équipe à domicile, match nul ou équipe extérieure) et donne un score indicatif. Ajoute un niveau de confiance (faible, moyen ou élevé) et précise en une phrase pourquoi. Si aucune équipe ne se détache réellement, dis « match très équilibré » au lieu de désigner artificiellement un vainqueur.',
-    'N’affiche aucune rubrique 1, 2, 3, 4 ou 8 et n’ajoute aucune introduction ni conclusion hors de ces trois rubriques. Ne présente jamais le résultat comme certain. N’invente aucun fait ni chiffre. Les bookmakers et les cotes ne doivent jamais influencer ton analyse. Ne transforme pas automatiquement le favori en pari recommandé. Ne fais aucun audit du site.',
-    'DONNÉES DU MATCH (JSON) : '+dossierText
+    'Analyse cette affiche avec les seules données fournies. N’invente rien et ne répète pas les données.',
+    'Réponds très simplement avec uniquement :',
+    '5. FACTEURS CLÉS : 3 maximum.',
+    '6. PROBABILITÉS : 1 / N / 2, total exactement 100 %.',
+    '7. PRONOSTIC : équipe qui a le plus de chances de gagner, score probable et confiance (faible, moyenne ou élevée).',
+    'Désigne un favori si les données le permettent ; sinon, indique « match équilibré ». Ne présente jamais le résultat comme certain.',
+    'DONNÉES DU MATCH : '+dossierText
    ].join('\\n');
   }else{
    const evidence={
