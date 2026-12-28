@@ -49,7 +49,7 @@ const init=()=>{
  };
  const renderCompetitions=()=>{
   const rows=competitions.filter(visibleSport).slice().sort((a,b)=>b.count-a.count||a.name.localeCompare(b.name,'fr'));
-  compList.innerHTML=rows.length?rows.map(x=>'<div class="ec-market-competition-row"><button type="button" class="ec-market-competition" data-competition="'+esc(x.name)+'" data-sport="'+esc(x.sport)+'"><span>'+esc(x.flag||'')+' '+esc(x.name)+'</span><small>'+x.count+'</small></button><button type="button" class="ec-market-fav-toggle" data-competition-favorite="'+esc(x.key)+'" aria-label="'+(favoriteCompetitions.includes(x.key)?'Retirer des':'Ajouter aux')+' favoris">'+(favoriteCompetitions.includes(x.key)?'★':'☆')+'</button></div>').join(''):'<div class="ec-market-competition-empty">Aucune compétition à venir pour ce sport.</div>';
+  compList.innerHTML=rows.length?rows.map(x=>'<div class="ec-market-competition-row"><button type="button" class="ec-market-competition" data-competition="'+esc(x.name)+'" data-sport="'+esc(x.sport)+'"><span>'+esc(x.flag||'')+' '+esc(x.name)+'</span><small>'+x.count+' matchs · '+esc(x.sourceLabel||'source non précisée')+'</small></button><button type="button" class="ec-market-fav-toggle" data-competition-favorite="'+esc(x.key)+'" aria-label="'+(favoriteCompetitions.includes(x.key)?'Retirer des':'Ajouter aux')+' favoris">'+(favoriteCompetitions.includes(x.key)?'★':'☆')+'</button></div>').join(''):'<div class="ec-market-competition-empty">Aucune compétition à venir pour ce sport.</div>';
   renderCompFavorites();renderTeamFavorites();renderTeamList();
  };
  sports.addEventListener('click',e=>{const tab=e.target.closest('[data-sport]');if(!tab)return;activeSport=tab.dataset.sport||'all';renderCompetitions()});
