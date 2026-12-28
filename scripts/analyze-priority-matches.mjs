@@ -4,6 +4,7 @@ import { isHttpUrl, isValidFootballResult, isValidBasketballResult } from "./ana
 import { isBasketballResultFromCompetition } from "./basketball-validation.mjs";
 import { buildFootballPredictionMarkets } from "./prediction-markets.mjs";
 import { buildBasketballPredictionMarkets } from "./basketball-prediction-markets.mjs";
+import { hasMinimumPredictionEvidence, MIN_PREDICTION_MATCHES_PER_TEAM } from "./prediction-evidence.mjs";
 // Reads the freshly rebuilt match-knowledge database after the knowledge-base agent.
 
 const matchesFile = "data/matches.json";
@@ -374,12 +375,12 @@ function recentAverage(results, field, count = 5) {
 }
 function buildPrediction(homeResults, awayResults) {
   const h = summarize(homeResults), a = summarize(awayResults);
-  const enough = homeResults.length >= 1 && awayResults.length >= 1;
+  const enough = hasMinimumPredictionEvidence(homeResults, awayResults);
   if (!enough) return {
     status: "awaiting_evidence", model: "Expert Coupon Poisson v2",
-    sample: { home: homeResults.length, away: awayResults.length },
+    sample: { home: homeResults.length, away: awayResults.length, minimum_required_per_team: MIN_PREDICTION_MATCHES_PER_TEAM },
     confidence: "indisponible",
-    message: "Projection en attente : au moins un résultat vérifié par équipe est nécessaire pour calculer une estimation."
+    message: "Projection en attente : au moins " + MIN_PREDICTION_MATCHES_PER_TEAM + " résultats distincts et vérifiés par équipe sont nécessaires."
   };
   const hs = h.venue_split.home, aa = a.venue_split.away;
   const blend = (venue, n, overall, recent) => {
