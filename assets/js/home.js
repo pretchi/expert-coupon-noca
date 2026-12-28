@@ -736,6 +736,49 @@ async function requestGrokStats(match){
   output.textContent=error?.name==='TimeoutError'?'La recherche a dépassé le délai autorisé.':error instanceof Error?error.message:String(error);
  }finally{grokStatsBusy=false;button.disabled=false;}
 }
+function buildGroqOptimizedDossier(match){
+ const excluded=/(^|_)(logo|badge|flag|crest|image|icon|html|markup|css|svg|debug|cache|raw_response|raw_payload)(_|$)|odds|bookmaker|bet365|betfair|unibet|stake|parions|cote/i;
+ const compact=(value,key='',depth=0)=>{
+  if(value===null||value===undefined)return value;
+  if(depth>12)return undefined;
+  if(Array.isArray(value)){
+   let rows=value;
+   if(/recent_results|last_matches|form_matches|source_records|sources|events|history/i.test(key))rows=rows.slice(-12);
+   return rows.map(item=>compact(item,'',depth+1)).filter(item=>item!==undefined);
+  }
+  if(typeof value==='string')return value.length>1800?value.slice(0,1800):value;
+  if(typeof value!=='object')return value;
+  const out={};
+  for(const [name,item] of Object.entries(value)){
+   if(excluded.test(name)||item===undefined||item===null)continue;
+   const cleaned=compact(item,name,depth+1);
+   if(cleaned!==undefined)out[name]=cleaned;
+  }
+  return out;
+ };
+ const dossier=compact(match);
+ // Les champs statistiques et leur provenance sont conservés en priorité.
+ const priority=['id','sport','home','away','competition','date','venue','status','statistics','verified_statistics','event_statistics','recent_results','recent_form','home_form','away_form','home_record','away_record','head_to_head','h2h','prediction','expert_coupon_simulation','basketball_analysis','source_records','sources'];
+ const ordered={};
+ for(const key of priority)if(dossier[key]!==undefined)ordered[key]=dossier[key];
+ for(const [key,value] of Object.entries(dossier))if(ordered[key]===undefined)ordered[key]=value;
+ let text=JSON.stringify(ordered);
+ if(text.length>55000){
+  // Réduction ciblée des historiques secondaires, sans toucher aux statistiques agrégées.
+  for(const key of ['source_records','sources','head_to_head','h2h']){
+   if(Array.isArray(ordered[key]))ordered[key]=ordered[key].slice(-6);
+  }
+  for(const key of ['recent_results','recent_form']){
+   if(Array.isArray(ordered[key]))ordered[key]=ordered[key].slice(-8);
+   else if(ordered[key]&&typeof ordered[key]==='object'){
+    for(const [team,rows] of Object.entries(ordered[key]))if(Array.isArray(rows))ordered[key][team]=rows.slice(-8);
+   }
+  }
+  text=JSON.stringify(ordered);
+ }
+ if(text.length>55000)throw new Error('Fiche trop volumineuse même après optimisation ('+text.length.toLocaleString('fr-FR')+' caractères). Les statistiques principales sont conservées ; il faut alléger les historiques secondaires à la source.');
+ return text;
+}
 async function requestLocalAi(match){
  const button=$('askLocalAi'),state=$('localAiStatus'),output=$('localAiResult');
  if(localAiBusy||!match)return;
@@ -772,12 +815,11 @@ async function requestLocalAi(match){
     }
     return clean;
    };
-   const dossierText=JSON.stringify(removeBookmakerData(match));
-   if(dossierText.length>90000)throw new Error('La fiche statistique dépasse 90 000 caractères. Transmission arrêtée pour éviter une fiche tronquée.');
+   const dossierText=buildGroqOptimizedDossier(removeBookmakerData(match));
    prompt=[
-    'Tu es l’analyste sportif indépendant d’Expert Coupon. Réponds en français, de façon structurée et concise.',
+    'Tu es Groq, coordinateur central et analyste sportif indépendant d’Expert Coupon. Tu organises les informations des agents, hiérarchises les preuves et coordonnes la synthèse finale. Réponds en français, de façon structurée et concise.',
     'IDENTIFICATION OBLIGATOIRE : traite uniquement cette rencontre. Les noms exacts des participants, la discipline, la compétition et la date sont fournis dans la fiche JSON. Commence par les rappeler.',
-    'Le dossier JSON transmis est la fiche détaillée du match, pas un simple résumé. Utilise les statistiques vérifiées, leurs périodes et leurs tailles d’échantillon, la forme récente, les résultats, les confrontations et les simulations disponibles.',
+    'Le JSON est une fiche statistique optimisée : les statistiques agrégées, les échantillons, les périodes, la forme, les résultats récents, les confrontations, les simulations et les sources utiles sont prioritaires. Exploite toutes les rubriques présentes et signale ce qui manque.',
     'PRODUIS 4 PRONOSTICS DISTINCTS au maximum, classés du plus solide au moins solide. Pour chacun, indique : marché, sélection, probabilité uniquement si elle est calculable, niveau de confiance et justification fondée sur les données.',
     'Les 4 pronostics doivent être réellement distincts et adaptés à la discipline. Ne répète pas quatre formulations du même pari. Si les preuves ne justifient pas quatre choix, donne-en moins et explique pourquoi.',
     'N’invente aucun chiffre, résultat, joueur, blessure, composition, source ou probabilité. Distingue toujours donnée absente et valeur zéro. Ne transforme jamais une moyenne historique en donnée en direct.',
@@ -873,8 +915,7 @@ async function sendGroqChatMessage(){
  const controller=new AbortController(),timeout=setTimeout(()=>controller.abort(),180000);
  try{
   const full=await loadMatchDetails(match);if(!full||String(full.id)!==String(match.id))throw new Error('La fiche complète de cette rencontre est introuvable.');Object.assign(match,full);
-  const strip=value=>{if(Array.isArray(value))return value.map(strip);if(!value||typeof value!=='object')return value;const out={};for(const [key,item] of Object.entries(value))if(!/odds|bookmaker|bet365|betfair|unibet|stake|parions|cote/i.test(key))out[key]=strip(item);return out;};
-  const dossier=JSON.stringify(strip(match));if(dossier.length>90000)throw new Error('La fiche dépasse la limite de transmission.');
+  const dossier=buildGroqOptimizedDossier(match);
   const history=groqChatHistory.slice(-8).map(item=>(item.role==='user'?'UTILISATEUR':'GROQ')+' : '+item.content).join('\n\n');
   const prompt=['Tu es Groq, assistant conversationnel sportif d’Expert Coupon. Réponds en français directement à la question et garde le fil de la discussion.','Match ouvert : '+String(match.home||'')+' — '+String(match.away||'')+' ; '+String(match.sport||'sport')+' ; '+String(match.competition||'compétition non précisée')+' ; '+String(match.date||'date non précisée')+'.','Fiche statistique complète (JSON) : '+dossier,history?'Historique récent :\n'+history:'','Nouvelle question : '+question,'N’invente aucun fait, chiffre, résultat, blessure, joueur, source ou probabilité. Si une donnée manque, dis-le. N’utilise pas les cotes des bookmakers.'].filter(Boolean).join('\n\n');
   const base=(()=>{try{const value=localStorage.getItem('ec_groq_relay_url')||'http://127.0.0.1:5001';return value.endsWith('/')?value.slice(0,-1):value}catch{return 'http://127.0.0.1:5001'}})();
