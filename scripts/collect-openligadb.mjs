@@ -138,7 +138,7 @@ const countryForCompetition = league => {
   const name = String(league.leagueName || "").normalize("NFKD")
     .replace(/[\\u0300-\\u036f]/g, "").toLowerCase();
   if (["bl1","bl2","bl3","dfb","fbl","ffb1","ffb2"].includes(shortcut) ||
-      /fussball bundesliga|bundesliga|dfb pokal/.test(name)) return "Germany";
+      /fussball bundesliga|dfb pokal/.test(name)) return "Germany";
   if (shortcut === "ere" || /eredivisie/.test(name)) return "Netherlands";
   return "";
 };
