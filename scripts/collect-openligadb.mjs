@@ -108,29 +108,39 @@ for (const league of catalogue) {
 // professional competitions first; keep the cap and request spacing unchanged.
 const competitionPriority = league => {
   const name = String(league.leagueName || "").normalize("NFKD")
-    .replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, " ").trim();
+    .replace(/[\\u0300-\\u036f]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, " ").trim();
   const shortcut = String(league.leagueShortcut || "").toLowerCase();
-  if (/^(1 )?bundesliga$/.test(name) || shortcut === "bl1") return 1;
-  if (/^2 bundesliga$/.test(name) || shortcut === "bl2") return 2;
-  if (/^3 liga$/.test(name) || shortcut === "bl3") return 3;
-  if (/dfb pokal|german cup/.test(name) || shortcut === "dfb") return 4;
-  if (/frauen bundesliga|women.?s bundesliga/.test(name) || shortcut === "fbl") return 5;
-  if (/premier league/.test(name) && /england|2026 2027/.test(name)) return 5;
-  if (/champions league/.test(name)) return 6;
-  if (/europa league/.test(name)) return 7;
-  if (/serie a/.test(name)) return 8;
-  if (/la liga|primera division/.test(name)) return 9;
-  if (/ligue 1/.test(name)) return 10;
-  if (/eredivisie/.test(name)) return 11;
-  if (/pro league|jupiler/.test(name)) return 12;
-  if (/primeira liga/.test(name)) return 13;
-  if (/super lig/.test(name)) return 14;
-  if (/mls|major league soccer/.test(name)) return 15;
-  if (/liga mx/.test(name)) return 16;
-  if (/serie b|2 bundesliga|segunda division|ligue 2/.test(name)) return 20;
+  // Stable shortcuts handle season suffixes and German spelling variants.
+  if (shortcut === "bl1" || /1 fussball bundesliga|1 bundesliga/.test(name)) return 1;
+  if (shortcut === "bl2" || /2 fussball bundesliga|2 bundesliga/.test(name)) return 2;
+  if (shortcut === "bl3" || /3 fussball liga|3 liga/.test(name)) return 3;
+  if (shortcut === "dfb" || /dfb pokal|german cup/.test(name)) return 4;
+  if (shortcut === "ere" || /eredivisie/.test(name)) return 5;
+  if (["fbl","ffb1","ffb2"].includes(shortcut) || /frauen.*bundesliga|womens bundesliga/.test(name)) return 6;
+  if (/premier league/.test(name) && /england|2026 2027/.test(name)) return 7;
+  if (/champions league/.test(name)) return 8;
+  if (/europa league/.test(name)) return 9;
+  if (/serie a/.test(name)) return 10;
+  if (/la liga|primera division/.test(name)) return 11;
+  if (/ligue 1/.test(name)) return 12;
+  if (/pro league|jupiler/.test(name)) return 13;
+  if (/primeira liga/.test(name)) return 14;
+  if (/super lig/.test(name)) return 15;
+  if (/mls|major league soccer/.test(name)) return 16;
+  if (/liga mx/.test(name)) return 17;
+  if (/serie b|segunda division|ligue 2/.test(name)) return 20;
   if (/nations league/.test(name)) return 30;
-  if (/oberliga|regionalliga|kreisliga|bezirksliga|verbandsliga|landesliga|junior|youth|u[0-9]+|test|dummy|moisty|\bmb tl\b/.test(name)) return 500;
+  if (/oberliga|regionalliga|kreisliga|bezirksliga|verbandsliga|landesliga|junior|youth|u[0-9]+|test|dummy|moisty|\\bmb tl\\b/.test(name)) return 500;
   return 100;
+};
+const countryForCompetition = league => {
+  const shortcut = String(league.leagueShortcut || "").toLowerCase();
+  const name = String(league.leagueName || "").normalize("NFKD")
+    .replace(/[\\u0300-\\u036f]/g, "").toLowerCase();
+  if (["bl1","bl2","bl3","dfb","fbl","ffb1","ffb2"].includes(shortcut) ||
+      /fussball bundesliga|bundesliga|dfb pokal/.test(name)) return "Germany";
+  if (shortcut === "ere" || /eredivisie/.test(name)) return "Netherlands";
+  return "";
 };
 const allTargets = [...selected.values()].sort((a, b) =>
   competitionPriority(a) - competitionPriority(b) ||
@@ -162,6 +172,7 @@ for (const [index, league] of targets.entries()) {
       if (fixtureYear < 2000 || !Number.isInteger(seasonYear) || Math.abs(fixtureYear - seasonYear) > 1) continue;
       const finished = row.matchIsFinished === true;
       const status = finished ? "finished" : date.getTime() >= now.getTime() ? "upcoming" : "unknown";
+      const country = countryForCompetition(league);
       collected.push({
         id: `openligadb-${row.matchID}`,
         external_id: String(row.matchID),
@@ -171,6 +182,7 @@ for (const [index, league] of targets.entries()) {
         away,
         date: date.toISOString(),
         competition: row.leagueName || league.leagueName,
+        ...(country ? { country } : {}),
         league_shortcut: row.leagueShortcut || league.leagueShortcut,
         league_season: Number(row.leagueSeason || league.leagueSeason),
         round: row.group?.groupName || null,
@@ -313,4 +325,60 @@ current.openligadb_summary = {
   license: snapshot.license
 };
 await fs.writeFile("data/matches.json", JSON.stringify(current, null, 2) + "\n");
+
+// Merge verified OpenLigaDB fixtures into the calendar competition catalogue.
+const publicCataloguePath = "data/sportscore-football-competitions.json";
+let publicCatalogue = { countries: [], competitions: [] };
+try { publicCatalogue = JSON.parse(await fs.readFile(publicCataloguePath, "utf8")); } catch {}
+const publicCompetitions = new Map(
+  (Array.isArray(publicCatalogue.competitions) ? publicCatalogue.competitions : []).map(item => [
+    `${normalize(item.country)}|${normalize(item.competition)}`, item
+  ])
+);
+let catalogueAdded = 0;
+const sportScoreSnapshot = await readJson("data/sportscore-football-cache.json", { matches: [] });
+const sportScoreRows = Array.isArray(sportScoreSnapshot.matches) ? sportScoreSnapshot.matches : [];
+for (const match of collected.filter(item => item.status === "upcoming" && item.country)) {
+  const duplicate = sportScoreRows.some(other =>
+    normalize(other.home) === normalize(match.home) &&
+    normalize(other.away) === normalize(match.away) &&
+    Number.isFinite(Date.parse(other.date || "")) &&
+    Math.abs(Date.parse(other.date) - Date.parse(match.date)) <= 36 * 60 * 60 * 1000
+  );
+  if (duplicate) continue;
+  const key = `${normalize(match.country)}|${normalize(match.competition)}`;
+  const item = publicCompetitions.get(key) || {
+    country: match.country, competition: match.competition, fixture_count: 0,
+    first_kickoff: match.date, last_kickoff: match.date,
+    source: "OpenLigaDB", sources: ["OpenLigaDB"], verified: true
+  };
+  item.fixture_count = Number(item.fixture_count || 0) + 1;
+  if (Date.parse(match.date) < Date.parse(item.first_kickoff || match.date)) item.first_kickoff = match.date;
+  if (Date.parse(match.date) > Date.parse(item.last_kickoff || match.date)) item.last_kickoff = match.date;
+  item.sources = [...new Set([...(item.sources || [item.source || "SportScore"]), "OpenLigaDB"])];
+  if (item.source !== "SportScore") item.source = "OpenLigaDB";
+  item.verified = true;
+  publicCompetitions.set(key, item);
+  catalogueAdded++;
+}
+publicCatalogue.competitions = [...publicCompetitions.values()]
+  .sort((a,b) => a.country.localeCompare(b.country) || a.competition.localeCompare(b.competition));
+const summaryCountries = ["Algeria","Scotland","Morocco","Germany","Netherlands"];
+publicCatalogue.countries = summaryCountries.map(country => {
+  const rows = publicCatalogue.competitions.filter(item => normalize(item.country) === normalize(country));
+  return {
+    country: country === "Netherlands" ? "Netherlands (Hollande)" : country,
+    fixture_count: rows.reduce((sum,item) => sum + Number(item.fixture_count || 0), 0),
+    competition_count: rows.length,
+    status: rows.length ? "confirmed_upcoming_fixtures" : "no_confirmed_upcoming_fixtures",
+    competitions: rows
+  };
+});
+publicCatalogue.country_count = new Set(publicCatalogue.competitions.map(item => item.country)).size;
+publicCatalogue.competition_count = publicCatalogue.competitions.length;
+publicCatalogue.fixture_count = Number(publicCatalogue.fixture_count || 0) + catalogueAdded;
+publicCatalogue.generated_at = new Date().toISOString();
+publicCatalogue.providers = [...new Set([...(publicCatalogue.providers || ["SportScore"]), "OpenLigaDB"])];
+await fs.writeFile(publicCataloguePath, JSON.stringify(publicCatalogue, null, 2) + "\n");
+
 console.log(`OpenLigaDB: ${catalogue.length} leagues catalogued; ${targets.length} competitions requested; ${collected.length} matches retrieved; ${added} added; ${enriched} cross-source matches enriched; ${failures.length} errors.`);
