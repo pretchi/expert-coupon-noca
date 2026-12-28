@@ -33,7 +33,6 @@ const $=id=>document.getElementById(id);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const fmt=d=>{const x=new Date(d);return Number.isNaN(+x)?'Date non précisée':new Intl.DateTimeFormat('fr-FR',{dateStyle:'medium',timeStyle:'short',timeZone:'Africa/Algiers'}).format(x)};
 function competitionInfo(m){
- if(m.sport!=='football')return {country:'',flag:''};
  const c=String(m.competition||'').toLowerCase();
  const rules=[
   [/premier league|championship|league one|league two|fa cup|carabao|efl/,'Angleterre',String.fromCodePoint(0x1F3F4,0xE0067,0xE0062,0xE0065,0xE006E,0xE0067,0xE007F)],
@@ -46,7 +45,10 @@ function competitionInfo(m){
   [/argentina|primera division/,'Argentine','🇦🇷'],[/turkish|super lig/,'Turquie','🇹🇷']
  ];
  const found=rules.find(([re])=>re.test(c));
- return found?{country:found[1],flag:found[2]}:{country:'',flag:''};
+ if(found)return {country:found[1],flag:found[2]};
+ const country=String(m.country||m.competition_country||'').toLowerCase();
+ const countryFlags={'united states':'🇺🇸','usa':'🇺🇸','argentina':'🇦🇷','spain':'🇪🇸','france':'🇫🇷','germany':'🇩🇪','italy':'🇮🇹','greece':'🇬🇷','turkey':'🇹🇷','serbia':'🇷🇸','lithuania':'🇱🇹','israel':'🇮🇱','australia':'🇦🇺','canada':'🇨🇦','brazil':'🇧🇷','china':'🇨🇳','japan':'🇯🇵','south korea':'🇰🇷','netherlands':'🇳🇱','belgium':'🇧🇪','algeria':'🇩🇿','morocco':'🇲🇦'};
+ return countryFlags[country]?{country,flag:countryFlags[country]}:{country:'',flag:''};
 }
 function teamCrestMarkup(url,name){try{const parsed=new URL(String(url||''));const host=parsed.hostname.toLowerCase();const trusted=host==='espncdn.com'||host.endsWith('.espncdn.com')||host==='thesportsdb.com'||host.endsWith('.thesportsdb.com')||host==='pretchi.github.io'||host.endsWith('.github.io')||host==='sportapi.ai'||host.endsWith('.sportapi.ai');if(parsed.protocol!=='https:'||!trusted)return '';return '<img class="team-crest" src="'+esc(parsed.href)+'" alt="Blason '+esc(name)+'" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.remove()">';}catch{return '';}}
 function teamMarkup(name,country,flag,align,logo){const crest=teamCrestMarkup(logo,name);const symbol=flag?'<span class="flag" role="img" aria-label="'+esc(country||'Pays non confirmé')+'" title="'+esc(country||'Pays non confirmé')+'">'+esc(flag)+'</span>':'<span class="flag flag-missing" aria-hidden="true">🌐</span>';return '<div class="team '+align+'"><span class="teamhead">'+(crest||symbol)+'<span class="teamname">'+esc(name)+'</span></span>'+(country?'<small class="teamcountry">'+esc(country)+'</small>':'<small class="teamcountry">Pays à confirmer</small>')+'</div>';}
