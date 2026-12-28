@@ -757,15 +757,17 @@ async function requestLocalAi(match){
   if(evidenceText.length>14000)evidenceText=evidenceText.slice(0,14000)+' [données tronquées pour limiter la requête]';
   prompt=[
    'Tu es l’analyste sportif indépendant d’Expert Coupon.',
-   'Analyse la fiche complète et les statistiques vérifiées fournies. Comme Ollama, base-toi sur les mêmes données, sans inventer ni prétendre avoir effectué une recherche externe.',
-   'Donne 4 prédictions distinctes au maximum, classées de la plus fiable (degré 1) à la moins fiable (degré 4). Choisis les marchés adaptés au sport et aux statistiques réellement disponibles.',
-   'Pour chaque choix, indique : marché et sélection, probabilité estimée uniquement si calculable à partir des données, degré de fiabilité de 1 à 4 et justification courte.',
-   'N’utilise jamais les cotes des bookmakers pour construire ou classer les prédictions. Ne transforme pas une donnée absente en fait. Si les preuves ne permettent pas 4 choix solides, donne seulement ceux qui sont justifiés et explique pourquoi les autres sont écartés.',
+   'Analyse uniquement les données vérifiées de cette fiche. Aucune recherche externe prétendue et aucune invention.',
+   'Réponds très brièvement avec 4 prédictions distinctes au maximum, classées de la plus fiable à la moins fiable.',
+   'Format obligatoire : 1. Marché — sélection. 2. Marché — sélection. 3. Marché — sélection. 4. Marché — sélection.',
+   'Ajoute une probabilité uniquement si elle est réellement calculable à partir des données fournies. Pas d’introduction, pas de conclusion, pas de long commentaire.',
+   'Choisis des marchés adaptés au sport. Ne répète pas le même marché sous une autre forme. Les cotes bookmakers ne doivent jamais influencer les choix.',
+   'Si les données ne justifient pas 4 prédictions, donne seulement celles qui sont défendables et termine par une courte mention des données insuffisantes.',
    'SPORT : '+String(match.sport||'non précisé'),
-   'RENCONTRE : '+String(match.home||'participant 1')+' — '+String(match.away||'participant 2'),
+   'MATCH : '+String(match.home||'participant 1')+' — '+String(match.away||'participant 2'),
    'COMPÉTITION : '+String(match.competition||'non précisée'),
    'DATE : '+String(match.date||'non précisée'),
-   'FICHE ET DONNÉES STRUCTURÉES : '+evidenceText
+   'STATISTIQUES ET PREUVES : '+evidenceText
   ].join('\\n\\n');
  }else{
   const evidence={
