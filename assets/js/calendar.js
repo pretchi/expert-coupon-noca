@@ -79,7 +79,7 @@ function renderCompetitionCatalog(){
  if(!competitionCatalog){meta.textContent='Catalogue SportScore en attente de publication.';list.textContent='Les compétitions seront affichées après la prochaine collecte.';return;}
  const countries=competitionCatalog.countries||[];
  const allCountries=[...new Set((competitionCatalog.competitions||[]).map(x=>x.country))].sort((a,b)=>a.localeCompare(b));
- const requested=['Algeria','Scotland','Morocco','Netherlands'];
+ const requested=['Algeria','Scotland','Morocco','Germany','Netherlands'];
  const options=[...new Set([...requested,...allCountries])];
  select.innerHTML='<option value="">Tous les pays</option>'+options.map(country=>'<option value="'+esc(country)+'">'+esc(country==='Netherlands'?'Pays-Bas (Hollande)':country)+'</option>').join('');
  select.value=catalogCountrySelection==='all'?'':catalogCountrySelection;
