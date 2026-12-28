@@ -807,8 +807,8 @@ async function requestLocalAi(match){
  const controller=new AbortController();
  const timeout=setTimeout(()=>controller.abort(),engine==='groq'?180000:60000);
  try{
-  // Charger le dossier dédié avant l'envoi Groq : le calendrier ne contient qu'un résumé.
-  if(engine==='groq'){
+  // Charger le dossier complet pour les deux IA : le calendrier ne contient qu'un résumé.
+  {
    const full=await loadMatchDetails(match);
    if(!full||String(full.id)!==String(match.id))throw new Error('La fiche statistique complète de cette rencontre est introuvable. Aucune fiche partielle n’a été envoyée.');
    Object.assign(match,full);
