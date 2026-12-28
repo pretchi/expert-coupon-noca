@@ -80,3 +80,117 @@ hr{border-color:#294766!important}
 }
 
 /* Build final theme deployment */
+
+
+/* ===== Sport Analytics — finition UI/UX transversale ===== */
+:root{
+  --ec-bg:#071426;--ec-panel:#10233a;--ec-panel-2:#142b45;
+  --ec-border:#294766;--ec-text:#edf5ff;--ec-muted:#9bb0c8;
+  --ec-accent:#63a9ff;--ec-accent-2:#38d6b0;--ec-radius:16px;
+  --ec-shadow:0 12px 30px rgba(0,0,0,.24);
+}
+html,body{min-height:100%;font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif!important}
+body{letter-spacing:.005em;-webkit-font-smoothing:antialiased}
+h1,h2,h3,h4,h5,h6{letter-spacing:-.025em}
+p{line-height:1.58}
+.wrap,.container,.page,.app-shell{width:min(1480px,calc(100% - 28px));margin-inline:auto}
+.top,.site-header,header.top{
+  min-height:68px;padding:12px 16px!important;border-radius:17px!important;
+  align-items:center!important;gap:12px!important;
+}
+.brand{min-width:0;align-items:center!important}
+.brand h1{font-size:clamp(16px,2.2vw,21px)!important;letter-spacing:.07em!important;font-weight:900!important}
+.brand h1 span{color:#63a9ff!important}
+.brand p{color:#9bb0c8!important;letter-spacing:.045em}
+.logo{width:46px!important;height:46px!important;min-width:46px!important;border-radius:14px!important;
+  display:grid!important;place-items:center!important;
+  background:linear-gradient(135deg,#63a9ff,#38d6b0)!important;color:#071426!important;
+  border:1px solid rgba(190,225,255,.35)!important;box-shadow:0 7px 20px rgba(37,137,220,.22)!important;
+}
+.status{border-radius:999px!important;padding:7px 11px!important;font-weight:750!important}
+.toolbar,.site-nav,.mainnav,.live-nav,.calendarbar,.sport-filter{
+  border-radius:14px!important;gap:8px!important;padding:8px!important;
+}
+.site-nav a,.mainnav a,.live-nav a{
+  border-radius:10px!important;padding:9px 12px!important;text-decoration:none!important;
+  transition:background .18s ease,border-color .18s ease,transform .18s ease;
+}
+.site-nav a.active,.site-nav a.navactive,.mainnav a.active,.mainnav a.navactive,.live-nav a.active{
+  background:linear-gradient(120deg,#2469a5,#17466f)!important;color:#fff!important;
+}
+button,.btn,.tab,.filter,.control,.daychip,.days button,input[type=button],input[type=submit]{
+  min-height:38px;border-radius:11px!important;font-weight:700!important;
+  transition:transform .16s ease,border-color .16s ease,filter .16s ease;
+}
+button:active,.btn:active,.tab:active,.filter:active{transform:scale(.985)}
+button.primary,.primary,.btn-primary{
+  background:linear-gradient(115deg,#7bc8ff,#318bd0)!important;color:#071a2a!important;
+  border-color:#a8dcff!important;font-weight:850!important;
+}
+.hero,.hero-premium,.hero-card,.banner,.live-hero{
+  border-radius:22px!important;overflow:hidden;
+}
+.sectionhead{align-items:flex-end!important;margin:26px 0 13px!important}
+.sectionhead h3,.section-title,.live-section-title{font-size:clamp(17px,2vw,21px)!important;font-weight:850!important}
+.match,.match-card,.card,.panel,.stat,.metric,.stat-card,.selection,.coupon-card,
+.analysis-tile,.report-card,.source-card,.prediction-card,.agent-card,.tile,.widget,
+.data-card,.data-bank,.sport-card,.sport-tile,.live-card,.fixture,.result{
+  border-radius:var(--ec-radius)!important;
+}
+.match,.match-card,.fixture,.live-card{padding:16px!important}
+.matchtop,.match-bottom,.matchbottom{gap:9px}
+.matchtime,.prioritytag,.statepill,.live-state,.live-count{font-weight:850!important;letter-spacing:.015em}
+table{width:100%;border-collapse:separate;border-spacing:0;overflow:hidden;border-radius:12px}
+thead th:first-child{border-top-left-radius:10px}
+thead th:last-child{border-top-right-radius:10px}
+th,td{padding:10px 12px!important;vertical-align:middle}
+input,select,textarea{min-height:42px;border-radius:10px!important;padding:10px 12px!important}
+textarea{min-height:100px}
+dialog,.dialog{border-radius:18px!important}
+dialog#modal:not(.inline-details){
+  color:#edf5ff!important;background:linear-gradient(145deg,#102742,#091729)!important;
+  border:1px solid #38648b!important;box-shadow:0 28px 90px rgba(0,0,0,.72)!important;
+}
+dialog#modal .dossier-toolbar,dialog#modal .dossier-nav,dialog#modal .dossier-foot{
+  background:#0b1d32!important;border-color:#294766!important;
+}
+dialog#modal .dossier-brand strong,dialog#modal .dossier-nav a,
+dialog#modal .match-hero-top,dialog#modal .predictionbox h4{color:#9fd3ff!important}
+dialog#modal .match-hero,dialog#modal .dossier-body>.predictionbox,
+dialog#modal .prediction-feature,dialog#modal .detailgrid>div{
+  background:linear-gradient(145deg,#122b45,#0b1d32)!important;
+  border-color:#294766!important;color:#edf5ff!important;
+}
+dialog#modal .team-identity,dialog#modal .team-identity strong,
+dialog#modal .predictionbox strong,dialog#modal .predictionbox b{color:#edf5ff!important}
+dialog#modal .team-badge,dialog#modal .versus-center span{
+  background:#173958!important;border-color:#38648b!important;color:#b9ddff!important;
+}
+dialog#modal .predictionbox p,dialog#modal .predictionbox li,
+dialog#modal .predictionbox span,dialog#modal .predictionbox small,
+dialog#modal .predictionbox summary,dialog#modal .predictionbox td,
+dialog#modal .predictionbox th,dialog#modal .predictionbox label,
+dialog#modal .predictionbox .hint{color:#c9dced!important}
+dialog#modal .predictionbox .analysisnote,dialog#modal .predictionbox .market,
+dialog#modal .predictionbox .prediction-grid>div,dialog#modal .predictionbox .sourcegroup,
+dialog#modal .predictionbox .analysis-evidence-item,dialog#modal .predictionbox .analysis-checklist{
+  background:#0b1d32!important;border-color:#294766!important;color:#edf5ff!important;
+}
+dialog#modal .predictionbox a{color:#8fc7ff!important}
+footer,.footer{padding:18px 0!important}
+:focus-visible{outline:2px solid #8fc7ff!important;outline-offset:3px}
+@media(max-width:700px){
+  .wrap,.container,.page,.app-shell{width:calc(100% - 22px)!important}
+  .top,.site-header,header.top{padding:10px 11px!important;border-radius:14px!important}
+  .logo{width:40px!important;height:40px!important;min-width:40px!important}
+  .brand h1{font-size:15px!important}
+  .hero,.hero-premium,.hero-card,.banner,.live-hero{border-radius:17px!important}
+  .sectionhead{margin:21px 0 11px!important}
+  .match,.match-card,.fixture,.live-card{padding:13px!important}
+  .toolbar{overflow-x:auto;flex-wrap:nowrap!important;scrollbar-width:none}
+  .toolbar::-webkit-scrollbar,.site-nav::-webkit-scrollbar{display:none}
+  table{display:block;overflow-x:auto;white-space:nowrap}
+}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{scroll-behavior:auto!important;transition:none!important;animation:none!important}
+}
