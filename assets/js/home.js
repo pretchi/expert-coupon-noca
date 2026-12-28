@@ -858,17 +858,18 @@ async function requestLocalAi(match){
    const evidenceText=JSON.stringify(evidence);
    if(evidenceText.length>14000)throw new Error('Les données statistiques dépassent la limite de transmission à Ollama.');
    prompt=[
-    'Tu es l’assistant d’analyse sportive indépendant d’Expert Coupon.',
-    'Analyse uniquement les informations et statistiques fournies ci-dessous. N’invente aucune statistique, forme, blessure, composition, source, probabilité, cote ou résultat.',
-    'Les cotes des bookmakers ne doivent jamais guider ton analyse.',
-    'Si les statistiques ou historiques sont absents, indique clairement que les données sont insuffisantes et ne force aucun pronostic.',
-    'Fournis 4 pronostics distincts, classés du plus fiable au moins fiable, en utilisant les statistiques principales transmises. Pour chacun : degré (1 à 4), marché et choix, probabilité uniquement si calculable, confiance et justification très courte. Ne duplique pas les marchés. N’invente jamais de données : si les preuves ne permettent réellement pas 4 pronostics fiables, indique clairement combien peuvent être justifiés.',
+    'RÔLE : tu es le pronostiqueur et analyste sportif indépendant d’Expert Coupon. Ta mission est de DONNER UN AVIS ARGUMENTÉ SUR L’ISSUE DU MATCH, pas de décrire la fiche.',
+    'INTERDICTION : ne résume pas la fiche, ne répète pas les équipes, statistiques, pourcentages, moyennes, séries ou résultats transmis. Ne fais pas une liste des données : elles servent uniquement à construire ton jugement.',
+    'RAISONNEMENT OBLIGATOIRE : compare les deux adversaires, confronte la forme aux statistiques et au modèle, repère les forces et faiblesses, évalue les déséquilibres et explique ce qui peut faire basculer le match. Interprète les preuves au lieu de les recopier.',
+    'AVIS OBLIGATOIRE : prends clairement position sur le scénario le plus probable et explique pourquoi. Donne le choix principal le plus défendable (vainqueur, double chance, total ou marché adapté au sport) OU écris explicitement « PAS DE PARI FIABLE » si les preuves ne permettent pas de trancher.',
+    'FORMAT COURT OBLIGATOIRE : 1) MON AVIS : conclusion claire en une ou deux phrases. 2) SCÉNARIO ATTENDU : déroulement probable. 3) CHOIX PRINCIPAL : sélection ou PAS DE PARI FIABLE. 4) CONFIANCE : faible, moyenne ou élevée ; probabilité uniquement si réellement calculable. 5) RISQUE PRINCIPAL : facteur pouvant invalider l’avis.',
+    'Justifie les conclusions par l’interprétation des preuves sans recopier les valeurs. Si les données sont insuffisantes ou contradictoires, explique pourquoi et réduis la confiance. N’invente aucun fait, chiffre, joueur, blessure, composition, source, résultat ni probabilité. Les bookmakers ne doivent jamais influencer ton avis. Ne fais aucun audit du site.',
     'SPORT : '+String(match.sport||'non précisé'),
     'RENCONTRE : '+String(match.home||'participant 1')+' — '+String(match.away||'participant 2'),
     'COMPÉTITION : '+String(match.competition||'non précisée'),
     'DATE : '+String(match.date||'non précisée'),
     'DONNÉES STRUCTURÉES : '+evidenceText
-   ].join('\n\n');
+   ].join('\\n\\n');
   }
   const relayBase=(()=>{try{const key=engine==='groq'?'ec_groq_relay_url':'ec_local_relay_url';const fallback=engine==='groq'?'http://127.0.0.1:5001':'http://127.0.0.1:5000';const u=localStorage.getItem(key)||fallback;return u.endsWith('/')?u.slice(0,-1):u}catch{return engine==='groq'?'http://127.0.0.1:5001':'http://127.0.0.1:5000'}})();
   if(typeof prompt!=='string'||!prompt.trim())throw new Error('La fiche du match est vide : aucun contenu à transmettre à '+engineLabel+'.');
