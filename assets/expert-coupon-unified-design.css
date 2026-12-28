@@ -134,3 +134,77 @@ footer{color:#8fa3ba!important}
  .detailgrid{grid-template-columns:repeat(2,minmax(0,1fr))!important}
 }
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
+
+/* ===== TYPOGRAPHIE & COMPOSANTS — FINITION VISUELLE RENFORCÉE ===== */
+html,body,button,input,select,textarea{font-family:'Barlow',system-ui,sans-serif!important}
+body{font-size:15px!important;letter-spacing:.012em!important}
+h1{font-family:'Barlow Condensed',sans-serif!important;font-size:clamp(38px,7vw,68px)!important;font-weight:900!important;line-height:.98!important;letter-spacing:-.025em!important}
+h2{font-family:'Barlow Condensed',sans-serif!important;font-size:clamp(27px,4vw,38px)!important;font-weight:800!important;line-height:1.06!important}
+h3{font-family:'Barlow Condensed',sans-serif!important;font-size:clamp(21px,3vw,28px)!important;font-weight:800!important;line-height:1.1!important}
+h4,h5{font-family:'Barlow',sans-serif!important;font-weight:800!important}
+p{font-size:14px;line-height:1.65}
+label,.field-label,.form-label{font-size:12px!important;font-weight:750!important;letter-spacing:.035em}
+button,.btn,.action,.tab,.control{font-size:13px!important;font-weight:800!important;letter-spacing:.015em}
+input,select,textarea{font-size:14px!important;font-weight:600!important}
+::placeholder{color:#8296ad!important;opacity:1}
+strong,b{font-weight:850}
+small,.caption,.help,.subtext{font-size:11px!important;letter-spacing:.02em}
+.eyebrow,.kicker,.section-kicker{font-size:10px!important;font-weight:900!important;letter-spacing:.16em!important;text-transform:uppercase}
+.site-nav a,.mainnav a,.workspace-nav a,.live-nav a{font-size:12px!important;font-weight:800!important;letter-spacing:.02em}
+.card-title,.match-title,.teamname,.team .teamname{font-family:'Barlow Condensed',sans-serif!important;font-size:clamp(17px,2vw,22px)!important;font-weight:800!important;line-height:1.12!important}
+.time,.kickoff,.matchtime,.site-clock strong{font-family:'Barlow Condensed',sans-serif!important;font-size:25px!important;font-weight:800!important;font-variant-numeric:tabular-nums}
+.match-card .team .teamname{font-size:15px!important;line-height:1.12!important}
+.match-card .teamcountry{font-size:10px!important;letter-spacing:.04em}
+.match-card .competition,.match-card .competition-name{font-size:12px!important;font-weight:750!important}
+.match-card .compact-date{font-size:11px!important;font-weight:700!important}
+.match-card .action{font-size:12px!important;padding:9px 12px!important}
+.match-card.compact-match{border-radius:17px!important;background:linear-gradient(155deg,#142b46,#0a1729)!important;border:1px solid #2d4967!important;box-shadow:0 12px 28px #0004!important}
+.match-card .match-open{padding:16px 15px 13px!important}
+.match-card .compact-footer{padding:11px 13px!important;background:#09182a!important;border-top:1px solid #29435f!important}
+.match-card .action.primary{background:linear-gradient(110deg,#42dfaa,#19a879)!important;color:#05251b!important;border:0!important}
+.match-card .team-crest{width:42px!important;height:42px!important;filter:drop-shadow(0 3px 5px #0005)}
+.match-card .teams{margin:17px 0 13px!important}
+.match-card .vs{font-family:'Barlow Condensed',sans-serif!important;font-size:15px!important;color:#f0c45b!important}
+.hero{padding:clamp(22px,4vw,38px)!important}
+.hero .muted,.hero p{font-size:14px!important;line-height:1.65!important}
+.stats .stat{padding:14px!important}
+.stats .stat b{font-family:'Barlow Condensed',sans-serif!important;font-size:34px!important;color:#43dfad!important;line-height:1!important}
+.stats .stat span,.stats .stat label{font-size:11px!important;font-weight:700!important;color:#a9bdd2!important}
+.calendar-tools,.date-time-filter,.filter-panel{padding:13px!important;border-radius:15px!important;background:#0e2035!important;border:1px solid #2c4968!important}
+.calendar-search{font-size:14px!important;min-height:46px!important}
+.sport-filter button,.days button{font-size:12px!important;font-weight:800!important;min-height:39px!important}
+.day{background:#0c1b2e!important;border:1px solid #2b4561!important;border-radius:17px!important;box-shadow:0 10px 26px #0003!important}
+.dayhead{padding:15px 16px!important;background:linear-gradient(100deg,#15395d,#0d2036)!important;color:#f3f7ff!important;border-bottom:1px solid #2b4561!important}
+.dayhead strong{font-family:'Barlow Condensed',sans-serif!important;font-size:21px!important;font-weight:800!important;color:#f3f7ff!important;letter-spacing:.02em}
+.dayhead .chevron{color:#42dfad!important}
+.match-card:not(.compact-match){background:linear-gradient(145deg,#142943,#0b192b)!important;border-color:#2c4968!important}
+.matchtop .competition{font-size:12px!important}
+.teamname{color:#f0f5fc!important}
+.card-meta,.proof{font-size:11px!important}
+.kickoff{color:#ffe08a!important}
+.action{min-height:36px!important;border-radius:10px!important}
+dialog,#matchDialog{background:#0b192c!important;border:1px solid #3b6287!important;border-radius:21px!important}
+#matchDialog .dossier-head,.dossier-head{background:#0a1a2e!important}
+.dossier-head strong{font-family:'Barlow Condensed',sans-serif!important;font-size:17px!important;letter-spacing:.08em!important}
+.dossier-hero h2{font-family:'Barlow Condensed',sans-serif!important;font-size:28px!important}
+.dossier-section{background:linear-gradient(145deg,#142943,#0c1b2d)!important;border:1px solid #2c4968!important;border-radius:14px!important;padding:15px!important}
+.dossier-section h3{font-family:'Barlow Condensed',sans-serif!important;font-size:20px!important;margin-bottom:10px!important}
+.dossier-section p,.dossier-section pre,.dossier-section li{font-family:'Barlow',sans-serif!important;font-size:13px!important;line-height:1.65!important;color:#d6e3f1!important}
+.ai-result{font-size:13px!important;line-height:1.65!important}
+.empty{font-size:14px!important;line-height:1.65!important}
+:focus-visible{outline:3px solid #f0c45b!important;outline-offset:2px!important}
+@media(min-width:760px){
+ .wrap{width:min(1180px,calc(100% - 48px))!important}
+ .site-nav{display:flex!important;flex-wrap:wrap!important}
+ .match-card.compact-match{min-height:218px}
+ .match-card .team-crest{width:48px!important;height:48px!important}
+}
+@media(max-width:430px){
+ body{font-size:14px!important}
+ h1{font-size:39px!important}
+ .match-card .team .teamname{font-size:14px!important}
+ .match-card .team-crest{width:35px!important;height:35px!important}
+ .dayhead strong{font-size:19px!important}
+ .stats .stat b{font-size:29px!important}
+ .dossier-section{padding:12px!important}
+}
