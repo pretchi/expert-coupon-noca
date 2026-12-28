@@ -147,6 +147,7 @@ export function preserveUnchangedTimestamps(next, previous) {
   if (next && previous && typeof next === "object" && typeof previous === "object" && !Array.isArray(next) && !Array.isArray(previous)) {
     const result = { ...next };
     for (const [key, value] of Object.entries(next)) {
+      if (volatile.has(key)) continue;
       if (Object.hasOwn(previous, key)) result[key] = preserveUnchangedTimestamps(value, previous[key]);
     }
     return result;
