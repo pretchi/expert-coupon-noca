@@ -1091,11 +1091,11 @@ dialog#modal .dossier-foot{
   <button class="details close" id="close" type="button">✕ Fermer</button>
  </header>
  <section class="predictionbox" id="localAiAnalysisBox">
-  <h4>Analyse sportive par IA · Groq en priorité</h4>
-  <p class="hint">L’analyse de la rencontre apparaît ici, en haut de l’affiche. Groq est sélectionné par défaut ; Ollama reste disponible.</p>
+  <h4>Analyse sportive par IA · Ollama</h4>
+  <p class="hint">L’analyse de la rencontre apparaît ici, en haut de l’affiche. Groq n’intervient plus dans les pronostics.</p>
   <label for="aiEngineSelect" class="hint">Moteur d’analyse</label>
-  <select id="aiEngineSelect" aria-label="Choisir le moteur d’analyse" style="width:100%;max-width:280px;margin:6px 0 12px;padding:10px;border-radius:10px;background:#111;color:#f5f0e6;border:1px solid #806b3e"><option value="groq" selected>Groq · en ligne</option><option value="ollama">Ollama · téléphone</option></select>
-  <button type="button" class="primary" id="askLocalAi">Lancer l’analyse Groq</button>
+  <select id="aiEngineSelect" aria-label="Choisir le moteur d’analyse" style="width:100%;max-width:280px;margin:6px 0 12px;padding:10px;border-radius:10px;background:#111;color:#f5f0e6;border:1px solid #806b3e"><option value="ollama" selected>Ollama · téléphone</option></select>
+  <button type="button" class="primary" id="askLocalAi">Lancer l’analyse Ollama</button>
   <p class="hint" id="localAiStatus" aria-live="polite">Analyse en attente.</p>
   <pre id="localAiResult"></pre>
   <div class="dossier-divider"></div>
@@ -1119,7 +1119,7 @@ dialog#modal .dossier-foot{
  </details>
  <section class="prediction-feature"><h4>Projection et lecture statistique</h4><div id="predictionPanel"></div></section>
  <nav class="dossier-nav" aria-label="Sections du dossier">
-  <a href="#diagnosticSection">Diagnostic</a><a href="#marketsSection">Marchés</a><a href="#formSection">Forme</a><a href="#h2hSection">Confrontations</a><a href="#eventSection">Statistiques</a><a href="#grokStatsSection">GROK</a><a href="#localAiAnalysisBox">Analyse Groq</a><a href="#sourcesSection">Sources</a>
+  <a href="#diagnosticSection">Diagnostic</a><a href="#marketsSection">Marchés</a><a href="#formSection">Forme</a><a href="#h2hSection">Confrontations</a><a href="#eventSection">Statistiques</a><a href="#grokStatsSection">GROK</a><a href="#localAiAnalysisBox">Analyse IA</a><a href="#sourcesSection">Sources</a>
  </nav>
  <section class="predictionbox" id="grokStatsSection"><h4>Statistiques du match avec GROK</h4><p class="hint">Recherche externe déclenchée uniquement à ta demande pour cette rencontre. GROK ne fait aucun pronostic.</p><button type="button" class="secondary" id="askGrokStats">Demander les statistiques à GROK</button><p class="hint" id="grokStatsStatus" aria-live="polite">GROK en attente.</p><pre id="grokStatsResult"></pre><div id="grokStatsSources" class="hint"></div></section>
  <div class="dossier-body">
