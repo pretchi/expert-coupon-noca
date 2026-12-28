@@ -1407,29 +1407,4 @@ $('askGrokStats').addEventListener('click',()=>{const match=all.find(item=>Strin
 $('refresh').addEventListener('click',load);$('close').addEventListener('click',()=>{const modal=$('modal');matchOpenRequest++;if(modal.open)modal.close();else modal.removeAttribute('open');modal.style.display='';modal.style.position='';modal.style.inset='';modal.style.zIndex='';delete modal.dataset.matchId;});/* Chargements effectués au démarrage : aucune reconstruction différée au passage d'une rubrique pendant le défilement. */load();const runSecondaryLoads=()=>{refreshSimulationData();refreshDataBank();refreshGroqReviewData();};if('requestIdleCallback' in window)requestIdleCallback(runSecondaryLoads,{timeout:1800});else setTimeout(runSecondaryLoads,1200);setInterval(()=>{const signature=filtered().map(m=>String(m.id)).join('|');if(signature!==homeWindowSignature)render();},60000);
 })();
 
-/* Rubrique En direct de l'accueil — données SportScore, sans inventer de scores */
-(function(){
- const root=document.getElementById('liveHomeMatches');
- const stamp=document.getElementById('liveHomeUpdated');
- if(!root||!stamp)return;
- const escLive=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
- const first=(...v)=>v.find(x=>x!==undefined&&x!==null&&x!=='');
- const label=v=>typeof v==='string'||typeof v==='number'?String(v):v&&typeof v==='object'?String(first(v.name,v.display_name,v.title,v.short_name,'')):'';
- function normalize(m){
-  const st=String(first(m.status,m.match_status,m.state,m.status_text,'')).toLowerCase();
-  const live=m.is_live===true||m.live===true||m.in_play===true||/live|in.play|1st.half|2nd.half|half.time|halftime|extra.time|penalt|period [1-9]|quarter [1-4]|^(ht|1h|2h|q[1-4])$/.test(st);
-  return {home:label(first(m.home_team,m.home,m.team_home,m.competitors?.[0])),away:label(first(m.away_team,m.away,m.team_away,m.competitors?.[1])),league:label(first(m.competition,m.league,m.tournament,m.event_name))||'Football',status:st,live,hs:first(m.home_score,m.score_home,m.homeScore,m.score?.home,m.scores?.home),as:first(m.away_score,m.score_away,m.awayScore,m.score?.away,m.scores?.away)};
- }
- async function refresh(){
-  try{
-   const response=await fetch('https://sportscore.com/api/widget/matches/?sport=football&limit=50&src=expert-coupon-noca',{cache:'no-store'});
-   if(!response.ok)throw Error('Flux indisponible');
-   const data=await response.json();
-   const rows=(Array.isArray(data.matches)?data.matches:Array.isArray(data.data?.matches)?data.data.matches:[]).map(normalize).filter(m=>m.home&&m.away&&m.live).slice(0,8);
-   if(!rows.length){root.innerHTML='<div class="live-home-empty">Aucune rencontre en cours retournée actuellement par la source.</div>';}
-   else root.innerHTML=rows.map(m=>'<article class="live-home-card"><div class="live-meta"><span>'+escLive(m.league)+'</span><span class="live-home-status">● EN DIRECT</span></div><div class="live-teams"><span>'+escLive(m.home)+'</span><b class="live-home-score">'+(m.hs!==undefined&&m.hs!==null&&m.as!==undefined&&m.as!==null?escLive(m.hs)+' – '+escLive(m.as):'—')+'</b><span>'+escLive(m.away)+'</span></div></article>').join('');
-   stamp.textContent='Dernière vérification : '+new Date().toLocaleTimeString('fr-DZ',{timeZone:'Africa/Algiers'})+' · actualisation chaque minute';
-  }catch(error){root.innerHTML='<div class="live-home-empty">Flux direct momentanément indisponible. Nouvelle tentative automatique.</div>';stamp.textContent='Source SportScore temporairement inaccessible';}
- }
- refresh();setInterval(refresh,60000);
-})();
+
