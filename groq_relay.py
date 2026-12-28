@@ -74,20 +74,87 @@ def analyze():
                     {"role": "user", "content": prompt}
                 ],
                 "temperature": 0.2,
-                "max_completion_tokens": 750,
+                "max_completion_tokens": 1200,
                 "stream": False
             },
             timeout=90
         )
-        data = response.json() if response.content else {}
+        try:
+            data = response.json() if response.content else {}
+        except ValueError:
+            data = {}
+            return jsonify(
+                success=False,
+                error="Réponse API Groq illisible (HTTP " + str(response.status_code) + ").",
+                http_status=response.status_code,
+                request_id=response.headers.get("x-request-id")
+            ), 502
+
+        request_id = response.headers.get("x-request-id")
         if not response.ok:
-            message = (data.get("error") or {}).get("message") or "Erreur API Groq HTTP " + str(response.status_code)
-            return jsonify(success=False, error=message), response.status_code
+            api_error = data.get("error") or {}
+            if isinstance(api_error, dict):
+                message = api_error.get("message") or api_error.get("code") or str(api_error)
+                error_type = api_error.get("type")
+                error_code = api_error.get("code")
+            else:
+                message = str(api_error) or "Erreur API Groq HTTP " + str(response.status_code)
+                error_type = None
+                error_code = None
+            return jsonify(
+                success=False,
+                error="Groq HTTP " + str(response.status_code) + " : " + str(message),
+                http_status=response.status_code,
+                error_type=error_type,
+                error_code=error_code,
+                request_id=request_id
+            ), response.status_code
+
         choices = data.get("choices") or []
-        analysis = ((choices[0].get("message") or {}).get("content") or "").strip() if choices else ""
+        choice = choices[0] if choices else {}
+        message = choice.get("message") or {}
+        refusal = message.get("refusal")
+        if refusal:
+            return jsonify(
+                success=False,
+                error="Le modèle Groq a refusé cette demande : " + str(refusal),
+                reason="model_refusal",
+                model=MODEL,
+                request_id=request_id
+            ), 422
+
+        content = message.get("content") or ""
+        if isinstance(content, list):
+            analysis = "\\n".join(
+                str(part.get("text", "")) for part in content
+                if isinstance(part, dict) and part.get("text")
+            ).strip()
+        else:
+            analysis = str(content).strip()
+
+        finish_reason = choice.get("finish_reason")
         if not analysis:
-            return jsonify(success=False, error="Groq n'a renvoyé aucun texte exploitable."), 502
-        return jsonify(success=True, analysis=analysis, model=MODEL, provider="Groq")
+            detail = "Groq a renvoyé une réponse vide."
+            if finish_reason:
+                detail += " Motif de fin : " + str(finish_reason) + "."
+            if request_id:
+                detail += " Référence API : " + str(request_id) + "."
+            return jsonify(
+                success=False,
+                error=detail,
+                finish_reason=finish_reason,
+                model=MODEL,
+                request_id=request_id
+            ), 502
+
+        return jsonify(
+            success=True,
+            analysis=analysis,
+            model=MODEL,
+            provider="Groq",
+            finish_reason=finish_reason,
+            request_id=request_id
+        )
     except requests.Timeout:
         return jsonify(success=False, error="Groq n'a pas répondu dans le délai de 90 secondes."), 504
     except requests.RequestException as exc:
