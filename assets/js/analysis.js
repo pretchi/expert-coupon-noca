@@ -8,10 +8,11 @@ const sampleLabel=p=>{const e=p.evidence||{};if(p.sample)return (p.sample.home??
 let reportSectionIndex=0;const initials=v=>String(v||'EC').trim().split(/\s+/).slice(0,2).map(x=>x[0]).join('').toUpperCase()||'EC';const marketSection=(title,body)=>{const isMarket=/Résultat 1X2|Vainqueur basket|Double chance|Total de buts|Totaux de points|Buts par équipe|Points par équipe|Handicaps et spreads|Pronostics des statistiques événementielles|Les deux équipes marquent|Scores exacts|Bandes de buts|Marge de victoire|Draw no bet|Résultat combiné|Clean sheet/i.test(title);if(!body&&isMarket)body=unavailableCase(title);if(!body)return '';return '<section class="detail'+(/statistiques|événementielles/i.test(title)?' statistics-section':'')+'" id="report-section-'+(++reportSectionIndex)+'"><h3><span class="section-index">'+String(reportSectionIndex).padStart(2,'0')+'</span>'+esc(title)+'</h3>'+body+'</section>';};
 async function load(){
  try{
-  const [cr,sr,br]=await Promise.all([fetch('./data/calendar.json',{cache:'no-store'}),fetch('./data/simulation-lab.json',{cache:'no-store'}),fetch('./data/basketball-simulation-lab.json',{cache:'no-store'}).catch(()=>null)]);
-  if(!cr.ok||!sr.ok)throw Error('Calendrier ou fichiers de simulation indisponibles');
-  const md=await cr.json(),sd=await sr.json(),bd=br&&br.ok?await br.json().catch(()=>({})): {},matches=Array.isArray(md.matches)?md.matches:Array.isArray(md.days)?md.days.flatMap(day=>Array.isArray(day.matches)?day.matches:[]):[];
-  const byId=new Map(matches.map(m=>[String(m.id),m])),predictions=Array.isArray(sd.predictions)?sd.predictions:[],basketballPredictions=Array.isArray(bd.predictions)?bd.predictions:[];
+  const [cr,br]=await Promise.all([fetch('./data/calendar.json',{cache:'no-store'}),fetch('./data/basketball-simulation-lab.json',{cache:'no-store'}).catch(()=>null)]);
+  if(!cr.ok)throw Error('Calendrier indisponible');
+  const md=await cr.json(),bd=br&&br.ok?await br.json().catch(()=>({})): {},matches=Array.isArray(md.matches)?md.matches:Array.isArray(md.days)?md.days.flatMap(day=>Array.isArray(day.matches)?day.matches:[]):[];
+  const sdStore=await window.ExpertCouponIndexedData.loadCollection('./data/simulation-lab.json','predictions'),sd=sdStore.index;
+  const byId=new Map(matches.map(m=>[String(m.id),m])),predictions=Array.isArray(sdStore.value)?sdStore.value:[],basketballPredictions=Array.isArray(bd.predictions)?bd.predictions:[];
   const hasPublishedPrediction=p=>{
    // Le contenu analytique publié fait foi : certains anciens rapports valides n'ont pas de champ status.
    if(!p||typeof p!=='object')return false;
