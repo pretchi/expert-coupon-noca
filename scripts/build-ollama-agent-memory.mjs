@@ -138,7 +138,7 @@ export function buildOllamaAgentMemory(reports, learning, generatedAt = new Date
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(resolve(process.argv[1])).href) {
-  const [reports, learning, statistics, archive, board] = await Promise.all([
+  const [reports, learning, archive, board] = await Promise.all([
     fs.readFile(REPORTS_PATH, "utf8").then(JSON.parse),
     fs.readFile(LEARNING_PATH, "utf8").then(JSON.parse).catch(() => ({})),
     fs.readFile(ARCHIVE_PATH, "utf8").then(JSON.parse).catch(() => ({})),
