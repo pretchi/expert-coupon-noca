@@ -814,7 +814,7 @@ async function requestLocalAi(match){
   state.textContent='Fiche complète chargée · envoi à '+engineLabel+'…';
   const response=await fetch(relayBase+'/analyze',{
    method:'POST',headers:{'Content-Type':'application/json'},
-   signal:controller.signal,body:JSON.stringify({match:prompt,prompt:prompt,mode:'interpret'})
+   signal:controller.signal,body:JSON.stringify({match:prompt,mode:'interpret'})
   });
   const raw=await response.text();
   let data={};
