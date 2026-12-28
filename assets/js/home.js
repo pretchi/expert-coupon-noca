@@ -131,8 +131,8 @@ function effectiveStatus(m){
 function normalizeCompetitionName(value){return String(value||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLocaleLowerCase('fr').replace(/&/g,'and').replace(/[^a-z0-9]+/g,' ').replace(/\s+/g,' ').trim();}
 function filtered(){
  const now=Date.now(),limit=now+24*60*60*1000;
- const selectedKey=normalizeCompetitionName(selectedCompetition);
- const hasSelectedCompetition=Boolean(selectedKey);
+ const selectedKeys=new Set([selectedCompetition,...selectedCompetitionAliases].map(normalizeCompetitionName).filter(Boolean));
+ const hasSelectedCompetition=selectedKeys.size>0;
  return all.filter(m=>{
   const currentStatus=effectiveStatus(m),kickoff=Date.parse(m.date);
   // Un championnat sélectionné prime sur le filtre sport : les événements du menu
