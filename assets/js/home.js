@@ -13,7 +13,7 @@ async function applyTeamBadges(rows){
   const entry=id?homeTeamLogoRegistry[sport+':'+String(id)]:null;
   if(entry&&entry.url&&entry.file&&entry.status!=='generic_logo_rejected'&&normalizeHomeLogoTeam(entry.name)===name)return entry.url;
   if(name){const exact=Object.values(homeTeamLogoRegistry).filter(team=>team.sport===sport&&team.url&&team.file&&team.status!=='generic_logo_rejected'&&normalizeHomeLogoTeam(team.name)===name);if(exact.length===1)return exact[0].url;}
-  const direct=match[side+'_badge_url']||'';
+  const direct=match[side+'_badge_url']||match[side+'_logo']||match[side+'_sportapi_logo']||match[side+'_team']?.logo_url||match[side+'_team']?.logo||'';
   return trustedHomeTeamLogoUrl(direct)||null;
  };
  for(const match of rows){match.home_badge_url=match.home_logo=resolve(match,'home');match.away_badge_url=match.away_logo=resolve(match,'away');}
