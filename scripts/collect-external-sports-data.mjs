@@ -167,7 +167,7 @@ out.sources.nflverse = previous.sources?.nflverse
 await fs.mkdir("data", { recursive: true });
 await writeIndexedJson("data/external-sports-knowledge.json", out, {
   team_results: { chunkSize: 400, key: row => row.id || row.event_id || [row.sport, row.date, row.home, row.away].join("|") },
-  cricket_match_summaries: { chunkSize: 100, key: row => row.id || row.match_id || row.event_id || [row.date, row.venue, row.teams?.join("-")].join("|") },
+  cricket_match_summaries: { chunkSize: 100, key: row => row.id || row.match_id || row.event_id || [row.date, row.venue, Array.isArray(row.teams) ? row.teams.join("-") : row.teams].join("|") },
   nfl_player_stats: { chunkSize: 400, key: row => row.id || [row.game_id, row.player_id, row.week, row.season, row.player_name].join("|") }
 });
 console.log("External sports knowledge:", JSON.stringify({
