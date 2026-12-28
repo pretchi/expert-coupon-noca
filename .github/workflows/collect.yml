@@ -8,7 +8,7 @@ on:
     paths:
       - "scripts/collect.mjs"
       - "scripts/collect-diversified-sources.mjs"
-      - "scripts/collect-sportscore-football.mjs"
+      - "scripts/collect-sportscore-football.mjs"\n      - "scripts/collect-sportscore-basketball.mjs"\n      - "scripts/merge-sportscore-basketball.mjs"
       - "scripts/collect-sportscore-context.mjs"
       - "scripts/collect-football-data-org.mjs"
       - "scripts/collect-openligadb.mjs"
@@ -85,7 +85,7 @@ jobs:
           node --check scripts/calendar-organizer.mjs
           node --check scripts/build-public-match-details.mjs
           node --check scripts/collect-diversified-sources.mjs
-          node --check scripts/collect-sportscore-football.mjs
+          node --check scripts/collect-sportscore-football.mjs\n          node --check scripts/collect-sportscore-basketball.mjs\n          node --check scripts/merge-sportscore-basketball.mjs
           node --check scripts/collect-sportscore-context.mjs
           node --check scripts/collect-sportapi.mjs
           node --check scripts/collect-sportapi-team-statistics.mjs
@@ -116,7 +116,7 @@ jobs:
       - name: Collect public football fixtures, including ESPN
         timeout-minutes: 8
         run: node scripts/collect.mjs
-      - name: Collect recent ESPN football event statistics
+      - name: Collect worldwide SportScore basketball fixtures\n        timeout-minutes: 12\n        continue-on-error: true\n        run: |\n          node scripts/collect-sportscore-basketball.mjs\n          node scripts/merge-sportscore-basketball.mjs\n      - name: Collect recent ESPN football event statistics
         timeout-minutes: 3
         continue-on-error: true
         run: node scripts/collect-espn-event-statistics.mjs
