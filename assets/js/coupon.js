@@ -3,6 +3,8 @@
 'use strict';
 const $=id=>document.getElementById(id);
 const state={rows:[],selections:[],loading:false,validated:false,checkedIds:new Set(),confirmedLimit:null};
+let couponTeamLogoRegistry={};
+const normalizeCouponTeam=value=>String(value||'').normalize('NFD').replace(/[\\u0300-\\u036f]/g,'').toLowerCase().replace(/&/g,' and ').replace(/[^a-z0-9]+/g,' ').replace(/\\b(?:f c|c f|s c|a f c|fc|cf|sc|afc|club)\\b/g,' ').replace(/\\s+/g,' ').trim();
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const fmtDate=v=>{const d=new Date(v);return Number.isFinite(+d)?new Intl.DateTimeFormat('fr-FR',{dateStyle:'medium',timeStyle:'short',timeZone:'Africa/Algiers'}).format(d):'Date indisponible'};
 const matchDate=m=>m?.date||m?.kickoff_utc||m?.kickoff||m?.start_time||null;
@@ -50,7 +52,11 @@ function sources(r){
 function evidenceText(r){const p=r.prediction||{},e=p.evidence||{},s=p.sample||{};const home=s.home??e.home_recent_matches,away=s.away??e.away_recent_matches;const sample=home!=null||away!=null?'Échantillon : '+(home??'—')+' / '+(away??'—')+' matchs récents.':'Échantillon non communiqué.';const reason=p.note||p.message||p.projection?.method||p.model||'Motif détaillé non publié.';const limits=(p.limitations||[]).slice(0,2);return sample+' '+reason+(limits.length?' Limites : '+limits.join(' · '):'');}
 function teamBadge(m,side){
  const name=m[side]||'Équipe',initials=String(name).trim().split(/\s+/).slice(0,2).map(x=>x[0]||'').join('').toUpperCase();
- const url=m[side+'_badge_url']||m[side+'_logo']||m[side+'_sportapi_logo']||m[side+'_team']?.logo_url||m[side+'_team']?.logo||'';
+ const sport=String(m.sport||'football').toLowerCase()==='basketball'?'basketball':'football';
+ const id=m['sportapi_'+side+'_team_id']||m[side+'_team_id']||(m.source_records||[]).find(record=>String(record.source||'').toLowerCase()==='sportapi.ai'&&record[side+'_team_id'])?.[side+'_team_id'];
+ const entry=id?couponTeamLogoRegistry[sport+':'+String(id)]:null;
+ const exact=Object.values(couponTeamLogoRegistry).filter(team=>team.sport===sport&&team.url&&team.file&&team.status!=='generic_logo_rejected'&&normalizeCouponTeam(team.name)===normalizeCouponTeam(name));
+ const url=(entry&&entry.url&&entry.file&&entry.status!=='generic_logo_rejected'&&normalizeCouponTeam(entry.name)===normalizeCouponTeam(name)?entry.url:exact.length===1?exact[0].url:m[side+'_badge_url']||m[side+'_logo']||m[side+'_sportapi_logo']||m[side+'_team']?.logo_url||m[side+'_team']?.logo||'');
  let safe='';
  try{const u=new URL(String(url));if(u.protocol==='https:')safe=u.href;}catch{}
  return safe?'<span class="coupon-team-logo" style="display:inline-flex;align-items:center;justify-content:center;width:38px;height:38px;flex:none"><img class="team-crest" style="display:block!important;width:38px!important;height:38px!important;max-width:38px;object-fit:contain;flex:none" src="'+esc(safe)+'" alt="Logo '+esc(name)+'" loading="eager" decoding="async" referrerpolicy="no-referrer" onerror="this.style.display=\'none\';this.nextElementSibling.hidden=false"><span class="team-crest crest-fallback" style="width:38px;height:38px" aria-hidden="true" hidden>'+esc(initials)+'</span></span>':'<span class="team-crest crest-fallback" aria-hidden="true">'+esc(initials)+'</span>';
@@ -87,9 +93,9 @@ function renderCoupon(){
 async function load(){
  if(state.loading)return;state.loading=true;$('connection').textContent='Actualisation des analyses…';$('build').disabled=true;
  try{
-  const urls=['./data/calendar.json','./data/simulation-lab.json','./data/basketball-simulation-lab.json'],res=await Promise.all(urls.map(u=>fetch(u,{cache:'no-store'})));
+  const urls=['./data/calendar.json','./data/simulation-lab.json','./data/basketball-simulation-lab.json','./data/sportapi-team-logos.json?v=3'],res=await Promise.all(urls.map(u=>fetch(u,{cache:'no-store'}).catch(()=>null)));
   if(!res[0].ok||!res[1].ok)throw new Error('Calendrier ou fichiers des analyses indisponibles');
-  const calendar=await res[0].json(),md=Array.isArray(calendar.matches)?calendar.matches:Array.isArray(calendar.days)?calendar.days.flatMap(day=>Array.isArray(day.matches)?day.matches:[]):[],sd=await res[1].json(),bd=res[2].ok?await res[2].json():{};
+  const calendar=await res[0].json(),md=Array.isArray(calendar.matches)?calendar.matches:Array.isArray(calendar.days)?calendar.days.flatMap(day=>Array.isArray(day.matches)?day.matches:[]):[],sd=await res[1].json(),bd=res[2]?.ok?await res[2].json():{},logoData=res[3]?.ok?await res[3].json().catch(()=>({})):{};couponTeamLogoRegistry=logoData&&logoData.teams&&typeof logoData.teams==='object'?logoData.teams:{};
   state.rows=analysisRows(md,sd,bd);
   $('connection').textContent='Analyses actualisées · '+new Date().toLocaleTimeString('fr-FR',{hour:'2-digit',minute:'2-digit'});
   renderAnalyses();
