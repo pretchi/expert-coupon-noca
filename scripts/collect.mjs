@@ -344,8 +344,11 @@ for (const [index, [slug, label]] of espnLeaguesThisCycle.entries()) {
 }
 
 
-// Football-only calendar: basketball and tennis scoreboards are disabled.
-const additionalEspnLeagues = [];
+// ESPN public basketball scoreboards. Tennis remains paused until a verified fixture endpoint is re-enabled.
+const additionalEspnLeagues = [
+  { sport: "basketball", slug: "nba", label: "NBA" },
+  { sport: "basketball", slug: "mens-college-basketball", label: "NCAA Men's Basketball" }
+];
 const additionalSportCounts = Object.fromEntries(additionalEspnLeagues.map(league => [league.slug, 0]));
 // Keep explicit rejection counters so an empty sport is diagnosable rather than silently unexplained.
 const additionalSportDiagnostics = Object.fromEntries(additionalEspnLeagues.map(league => [league.slug, {
