@@ -197,7 +197,7 @@ try {
     catalogueMap.set(key,item);
   }
   const competitions=[...catalogueMap.values()].sort((a,b)=>a.country.localeCompare(b.country)||a.competition.localeCompare(b.competition));
-  const requestedCountries=["Algeria","Scotland","Morocco","Netherlands"];
+  const requestedCountries=["Algeria","Scotland","Morocco","Germany","Netherlands"];
   const countries=requestedCountries.map(country=>{
     const rows=competitions.filter(item=>item.country.toLowerCase()===country.toLowerCase());
     return {country:country==="Netherlands"?"Netherlands (Hollande)":country,fixture_count:rows.reduce((n,item)=>n+item.fixture_count,0),competition_count:rows.length,status:rows.length?"confirmed_upcoming_fixtures":"no_confirmed_upcoming_fixtures",competitions:rows};
