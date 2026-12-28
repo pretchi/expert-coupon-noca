@@ -42,8 +42,11 @@ jobs:
             scripts/build-ollama-agent-memory.mjs \
             scripts/system-status.mjs \
             scripts/track-prediction-outcomes.mjs \
-            scripts/enrich-match-historical-results.mjs; do
+            scripts/enrich-match-historical-results.mjs \\
+            scripts/migrate-indexed-data.mjs; do
             node --check "$file"
           done
+      - name: Migrate the real repository data and verify index sizes/readback
+        run: node scripts/migrate-indexed-data.mjs
       - name: Run repository regression tests
         run: node --test tests/*.test.mjs
