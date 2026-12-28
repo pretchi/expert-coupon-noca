@@ -798,6 +798,38 @@ function buildGroqOptimizedDossier(match){
    json=JSON.stringify(brief);if(json.length<=7600)break;
   }
  }
+ // Garantie finale : ne jamais laisser dépasser la taille acceptée par le relais Groq.
+ // On réduit les détails les plus profonds en priorité et on conserve l'identité du match.
+ if(json.length>7000){
+  const compact=(value,level=0)=>{
+   if(typeof value==='string')return value.slice(0,level===0?120:70);
+   if(!value||typeof value!=='object')return value;
+   if(Array.isArray(value))return value.slice(-1).map(item=>compact(item,level+1));
+   const out={};
+   const pairs=Object.entries(value);
+   for(const [key,item] of pairs.slice(0,level===0?18:3)){
+    const next=compact(item,level+1);
+    if(next!==undefined)out[key]=next;
+   }
+   return out;
+  };
+  let compacted=compact(brief);
+  json=JSON.stringify(compacted);
+  // Si une structure atypique reste volumineuse, retirer les rubriques secondaires,
+  // jamais les identifiants du match ni les statistiques principales en premier.
+  const keep=['sport','home','away','competition','date','venue','statistics','verified_statistics','event_statistics','basketball_analysis','expert_coupon_simulation','prediction'];
+  for(const key of Object.keys(compacted)){
+   if(json.length<=7000)break;
+   if(!keep.includes(key)){delete compacted[key];json=JSON.stringify(compacted);}
+  }
+  if(json.length>7000){
+   for(const key of ['expert_coupon_simulation','basketball_analysis','event_statistics','statistics','verified_statistics','prediction']){
+    if(compacted[key]&&typeof compacted[key]==='object')compacted[key]=compact(compacted[key],1);
+    json=JSON.stringify(compacted);
+    if(json.length<=7000)break;
+   }
+  }
+ }
  return json;
 }
 async function requestLocalAi(match){
