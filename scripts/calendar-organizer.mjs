@@ -165,6 +165,7 @@ function deduplicateMatches(items) {
       sources,
       source_records: sourceRecords,
       source_urls: sourceUrls,
+      competition_aliases: [...new Set(group.map(item => String(item.competition || "").trim()).filter(Boolean))],
       source_confirmation_level: (() => {
         const count = new Set(sourceRecords.filter(record => String(record.source || "").toLowerCase() !== "sporting events" && !String(record.independence || "").includes("unverified")).map(record => {
           try { return new URL(record.source_url || record.url).hostname.toLowerCase().replace(/^www\\./, ""); }
