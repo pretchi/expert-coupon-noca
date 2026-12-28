@@ -62,6 +62,8 @@ function priorityScore(m){
  if(m.source)score+=2;
  if(m.venue)score+=1;
  if(m.home_country&&m.away_country)score+=1;
+ const verifiedStats=matchVerifiedStatCount(m);
+ if(verifiedStats>=8)score+=3;else if(verifiedStats>=4)score+=2;else if(verifiedStats>0)score+=1;
  if(hours<=72)score+=2;else if(hours<=168)score+=1;
  return score;
 }
@@ -99,7 +101,23 @@ function effectiveStatus(m){
  // Ne jamais déclarer un match terminé sur la seule base de sa date ou de son coup d'envoi.
  return 'unconfirmed';
 }
-function filtered(){const now=Date.now(),limit=now+24*60*60*1000;return all.filter(m=>{const currentStatus=effectiveStatus(m),kickoff=Date.parse(m.date);const matchesSport=sport==='all'||m.sport===sport;const terms=searchQuery.split(/\s+/).filter(Boolean);const matchesSearch=!terms.length||terms.every(term=>searchableText(m).includes(term));if(currentStatus!=='upcoming'||!Number.isFinite(kickoff)||!matchesSport||!matchesSearch)return false;return searchQuery?kickoff>now:kickoff<=limit;}).sort((a,b)=>Date.parse(a.date)-Date.parse(b.date));}
+function filtered(){
+ const now=Date.now(),limit=now+24*60*60*1000;
+ return all.filter(m=>{
+  const currentStatus=effectiveStatus(m),kickoff=Date.parse(m.date);
+  const matchesSport=sport==='all'||m.sport===sport;
+  const terms=searchQuery.split(/\s+/).filter(Boolean);
+  const matchesSearch=!terms.length||terms.every(term=>searchableText(m).includes(term));
+  if(currentStatus!=='upcoming'||!Number.isFinite(kickoff)||!matchesSport||!matchesSearch)return false;
+  return searchQuery?kickoff>now:kickoff<=limit;
+ }).sort((a,b)=>{
+  const dayOrder=dayKey(a.date).localeCompare(dayKey(b.date));
+  if(dayOrder)return dayOrder;
+  const statsOrder=matchVerifiedStatCount(b)-matchVerifiedStatCount(a);
+  if(statsOrder)return statsOrder;
+  return Date.parse(a.date)-Date.parse(b.date);
+ });
+}
 function sourceConfirmationCount(m){
  const calendarCount=Number(m.independent_source_count)||0;
  const calendarDomains=Array.isArray(m.source_domains)?m.source_domains.length:0;
@@ -123,9 +141,23 @@ function hasVerifiedStatValue(value,key=''){
  if(typeof value==='object')return Object.entries(value).some(([childKey,childValue])=>hasVerifiedStatValue(childValue,childKey));
  return false;
 }
+function verifiedStatValueCount(value,key=''){
+ if(value===null||value===undefined)return 0;
+ const statKey=/(goal|but|point|shot|tir|corner|carton|card|foul|faute|possession|rebound|assist|pass|save|tackle|offside|xg|expected|average|per_match|percent|rate|score|run|wicket|ace|break|set|serve|return|block|steal|turnover|free_throw|three_point)/i.test(key);
+ if(Array.isArray(value))return value.reduce((total,item)=>total+verifiedStatValueCount(item,key),0);
+ if(typeof value==='object')return Object.entries(value).reduce((total,[childKey,childValue])=>total+verifiedStatValueCount(childValue,childKey),0);
+ if(!statKey)return 0;
+ if(typeof value==='number')return Number.isFinite(value)?1:0;
+ if(typeof value==='string')return value.trim()!==''&&Number.isFinite(Number(value))?1:0;
+ return 0;
+}
+function matchVerifiedStatCount(m){
+ const core=Math.max(verifiedStatValueCount(m?.statistics),verifiedStatValueCount(m?.verified_statistics));
+ return core+verifiedStatValueCount(m?.event_statistics)+verifiedStatValueCount(m?.basketball_analysis?.home)+verifiedStatValueCount(m?.basketball_analysis?.away);
+}
 function matchDataIndicators(m){
  const stats=m?.statistics||{},basket=m?.basketball_analysis||{},event=m?.event_statistics;
- const hasStats=hasVerifiedStatValue(stats)||hasVerifiedStatValue(basket)||hasVerifiedStatValue(event);
+ const hasStats=hasVerifiedStatValue(stats)||hasVerifiedStatValue(m?.verified_statistics)||hasVerifiedStatValue(basket)||hasVerifiedStatValue(event);
  const simulation=typeof findFootballSimulation==='function'?findFootballSimulation(m):null;
  const eventMarkets=Array.isArray(m?.event_prediction_markets?.markets)&&m.event_prediction_markets.markets.length>0;
  const hasPrediction=!!simulation||m?.prediction?.status==='available'||basket.status==='available'||eventMarkets;
