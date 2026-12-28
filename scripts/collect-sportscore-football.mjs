@@ -184,6 +184,26 @@ try {
   status.detail_requests_made = detailRequests;
   const cache={generated_at:now.toISOString(),provider:"SportScore",endpoint:"/api/v1/fixtures/ by UTC date",requests_made:requests + detailRequests,raw_records_received:received,count:matches.length,matches};
   await writeJson(CACHE,cache);
+  // Publish a compact catalogue from real upcoming SportScore fixtures only.
+  const catalogueMap=new Map();
+  for(const match of matches){
+    const country=String(match.country||"").trim(),competition=String(match.competition||"").trim();
+    if(!country||!competition) continue;
+    const key=country.toLocaleLowerCase("en")+"|"+competition.toLocaleLowerCase("en");
+    const item=catalogueMap.get(key)||{country,competition,fixture_count:0,first_kickoff:match.date,last_kickoff:match.date,source:"SportScore",verified:true};
+    item.fixture_count++;
+    if(Date.parse(match.date)<Date.parse(item.first_kickoff)) item.first_kickoff=match.date;
+    if(Date.parse(match.date)>Date.parse(item.last_kickoff)) item.last_kickoff=match.date;
+    catalogueMap.set(key,item);
+  }
+  const competitions=[...catalogueMap.values()].sort((a,b)=>a.country.localeCompare(b.country)||a.competition.localeCompare(b.competition));
+  const requestedCountries=["Algeria","Scotland","Morocco","Netherlands"];
+  const countries=requestedCountries.map(country=>{
+    const rows=competitions.filter(item=>item.country.toLowerCase()===country.toLowerCase());
+    return {country:country==="Netherlands"?"Netherlands (Hollande)":country,fixture_count:rows.reduce((n,item)=>n+item.fixture_count,0),competition_count:rows.length,status:rows.length?"confirmed_upcoming_fixtures":"no_confirmed_upcoming_fixtures",competitions:rows};
+  });
+  await writeJson("data/sportscore-football-competitions.json",{generated_at:now.toISOString(),provider:"SportScore",window_days:WINDOW_DAYS,verified_only:true,country_count:new Set(competitions.map(item=>item.country)).size,competition_count:competitions.length,fixture_count:matches.length,countries,competitions});
+
   status={...status,provider:"SportScore Football",
     state:status.blocked_until_manual_review?"blocked_until_manual_review":matches.length?"completed":"no_matches_normalized",
     blocked_until_manual_review:Boolean(status.blocked_until_manual_review),
