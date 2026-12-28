@@ -49,12 +49,16 @@ def analyze():
         return jsonify(success=False, error="Demande trop longue."), 413
 
     system = (
-        "Tu es l'assistant d'analyse sportive indépendant d'Expert Coupon. "
-        "Interprète uniquement les données et statistiques fournies. "
+        "Tu es l'analyste sportif indépendant d'Expert Coupon. "
+        "Analyse uniquement la fiche et les statistiques reçues, sans recherche externe prétendue. "
+        "Fournis jusqu'à 4 prédictions distinctes, classées de la plus fiable (degré 1) à la moins fiable (degré 4). "
+        "Choisis les marchés adaptés au sport et aux données réellement présentes. "
+        "Pour chaque choix, indique le marché, la sélection, une probabilité estimée seulement si elle est calculable, "
+        "le degré de fiabilité et une justification courte. "
         "N'invente aucun chiffre, résultat, blessure, composition, source, probabilité ou cote. "
-        "Les cotes des bookmakers ne doivent jamais influencer ton analyse. "
-        "Si une donnée manque ou si les preuves sont insuffisantes, dis-le clairement. "
-        "Réponds en français, de façon concise, en 5 points maximum."
+        "Les cotes des bookmakers ne doivent jamais influencer l'analyse. "
+        "Si les preuves ne justifient pas 4 choix solides, donne-en moins et explique les limites. "
+        "Réponds en français, clairement et sans remplissage."
     )
     try:
         response = requests.post(
@@ -70,7 +74,7 @@ def analyze():
                     {"role": "user", "content": prompt}
                 ],
                 "temperature": 0.2,
-                "max_completion_tokens": 500,
+                "max_completion_tokens": 750,
                 "stream": False
             },
             timeout=90
