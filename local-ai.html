@@ -62,18 +62,31 @@ hr{border-color:rgba(205,170,103,.22)!important}
 </head>
 <body><main class="wrap">
 <header class="top"><div class="brand">EXPERT <span>COUPON</span> · IA LOCALE</div><nav class="site-nav" aria-label="Navigation principale"><a href="./index.html">⌂ Accueil</a><a href="./calendar.html">▦ À venir</a><a href="./analysis.html">▥ Analyses</a><a href="./status.html">◉ Pilotage</a><a href="./local-ai.html">✦ IA locale</a><a href="./live.html">🔴 En direct</a></nav></header>
-<section class="hero"><div class="eyebrow">TERMUX · OLLAMA · COORDINATION INTELLIGENTE</div><h1>Le cerveau local d’Expert Coupon</h1><p>Cette page sépare clairement l’état réel des automatismes du dépôt et celui du moteur Ollama sur le téléphone. L’IA locale doit contrôler la qualité, organiser les retours, comparer les modèles et aider le simulateur sans inventer de données ni remplacer ses calculs.</p></section>
-<div class="toolbar"><span id="relayPill" class="pill warn">● Vérification du relais local…</span><span id="checkedAt" class="muted">Aucun contrôle effectué</span><button id="refresh" type="button">Actualiser les états</button></div>
-<section class="panel">
-<h2>Connexion Termux / Ollama</h2><p class="muted">Adresse locale utilisée par le navigateur du téléphone. Aucun mot de passe ni secret de relais n’est demandé.</p>
-<div class="endpoint"><input id="relayUrl" type="url" value="http://127.0.0.1:5000" aria-label="Adresse du relais local"><button id="saveEndpoint" type="button">Appliquer</button><button id="testAi" class="primary" type="button">Tester une réponse IA</button></div>
+<section class="hero"><div class="eyebrow">TERMUX · OLLAMA · GROQ · COORDINATION INTELLIGENTE</div><h1>Le cerveau local d’Expert Coupon</h1><p>Cette page contrôle séparément les relais Ollama local et Groq en ligne, ainsi que les automatismes du dépôt. L’IA locale doit contrôler la qualité, organiser les retours, comparer les modèles et aider le simulateur sans inventer de données ni remplacer ses calculs.</p></section>
+<div class="toolbar"><span id="relayPill" class="pill warn">● Vérification du relais Ollama…</span><span id="groqPill" class="pill warn">● Vérification du relais Groq…</span><span id="checkedAt" class="muted">Aucun contrôle effectué</span><button id="refresh" type="button">Actualiser les états</button></div>
+<section class="two">
+<article class="panel">
+<h2>Connexion Termux / Ollama</h2><p class="muted">Moteur IA local sur le téléphone. Aucun mot de passe de relais n’est demandé.</p>
+<div class="endpoint"><input id="relayUrl" type="url" value="http://127.0.0.1:5000" aria-label="Adresse du relais Ollama"><button id="saveEndpoint" type="button">Appliquer</button><button id="testAi" class="primary" type="button">Tester Ollama</button></div>
 <div class="grid" style="margin-top:12px">
 <div class="metric"><small>Relais Termux</small><strong id="relayState">À vérifier</strong></div>
 <div class="metric"><small>Ollama</small><strong id="ollamaState">À vérifier</strong></div>
 <div class="metric"><small>Modèle annoncé</small><strong id="modelName">Non communiqué</strong></div>
 <div class="metric"><small>Temps du contrôle</small><strong id="responseTime">—</strong></div>
 </div>
-<div id="testResult" aria-live="polite">Le test IA est manuel : aucune génération n’est lancée automatiquement.</div>
+<div id="testResult" aria-live="polite">Test manuel : aucune génération automatique.</div>
+</article>
+<article class="panel">
+<h2>Connexion Groq · en ligne</h2><p class="muted">Même interface de contrôle et de test que le moteur Ollama, via le relais Groq du téléphone.</p>
+<div class="endpoint"><input id="groqRelayUrl" type="url" value="http://127.0.0.1:5001" aria-label="Adresse du relais Groq"><button id="saveGroqEndpoint" type="button">Appliquer</button><button id="testGroq" class="primary" type="button">Tester Groq</button></div>
+<div class="grid" style="margin-top:12px">
+<div class="metric"><small>Relais Groq</small><strong id="groqRelayState">À vérifier</strong></div>
+<div class="metric"><small>Clé API</small><strong id="groqKeyState">À vérifier</strong></div>
+<div class="metric"><small>Modèle Groq</small><strong id="groqModelName">Non communiqué</strong></div>
+<div class="metric"><small>Temps du contrôle</small><strong id="groqResponseTime">—</strong></div>
+</div>
+<div id="groqTestResult" aria-live="polite">Test manuel : aucune génération automatique.</div>
+</article>
 </section>
 <section class="section panel"><h2>Qwen et Llama : état réel des modèles</h2><div class="two">
 <div class="model"><b>Qwen</b><span id="qwenState" class="tag warn">État non communiqué</span><small id="qwenInfo">Le relais actuel ne confirme pas encore la disponibilité de Qwen.</small></div>
@@ -90,7 +103,7 @@ hr{border-color:rgba(205,170,103,.22)!important}
 <script>
 const $=id=>document.getElementById(id),esc=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const fmt=v=>{const d=new Date(v);return Number.isFinite(+d)?new Intl.DateTimeFormat("fr-FR",{dateStyle:"short",timeStyle:"short",timeZone:"Africa/Algiers"}).format(d):"—"};
-let endpoint=(()=>{try{return localStorage.getItem("ec_local_relay_url")||"http://127.0.0.1:5000"}catch{return "http://127.0.0.1:5000"}})(),lastMs=null,relayCheckBusy=false;
+let endpoint=(()=>{try{return localStorage.getItem("ec_local_relay_url")||"http://127.0.0.1:5000"}catch{return "http://127.0.0.1:5000"}})(),groqEndpoint=(()=>{try{return localStorage.getItem("ec_groq_relay_url")||"http://127.0.0.1:5001"}catch{return "http://127.0.0.1:5001"}})(),lastMs=null,relayCheckBusy=false,groqCheckBusy=false;
 function tag(status){const map={completed:["Terminé","ok"],in_progress:["En cours","ok"],queued:["En attente","warn"],review_required:["À vérifier","warn"],operational:["Opérationnel","ok"],attention_required:["Attention","warn"]};return map[status]||[status||"Inconnu","warn"]}
 function setModel(id,infoId,available,detail){$(id).className="tag "+(available?"ok":"warn");$(id).textContent=available?"Disponible":"Non confirmé";$(infoId).textContent=detail}
 async function loadReports(){
@@ -130,11 +143,33 @@ async function checkRelay(){
   $("testResult").textContent="Connexion impossible : "+(e.name==="AbortError"?"délai dépassé":e.message)+". Vérifie que le serveur Flask tourne dans Termux et que le navigateur autorise l’accès à 127.0.0.1.";
  }finally{clearTimeout(timeout);relayCheckBusy=false;}
 }
-$("refresh").addEventListener("click",async()=>{await Promise.all([loadReports(),checkRelay()]).catch(e=>{$("issues").textContent="Rapports indisponibles : "+e.message})});
+async function checkGroqRelay(){
+ if(groqCheckBusy)return;
+ groqCheckBusy=true;
+ const started=performance.now(),controller=new AbortController(),timeout=setTimeout(()=>controller.abort(),6000);
+ try{
+  const r=await fetch(groqEndpoint.replace(/\/$/,"")+"/health",{cache:"no-store",signal:controller.signal});
+  const data=await r.json().catch(()=>({}));
+  if(!r.ok)throw Error(data.error||"HTTP "+r.status);
+  $("groqPill").className="pill ok";$("groqPill").textContent="● Relais Groq joignable";
+  $("groqRelayState").textContent=data.relay||"En ligne";
+  $("groqKeyState").textContent=data.key_configured===true?"Clé reconnue":data.key_configured===false?"Clé absente":"Non communiqué";
+  $("groqModelName").textContent=data.model||"Non communiqué";
+  $("groqResponseTime").textContent=Math.round(performance.now()-started)+" ms";
+ }catch(e){
+  $("groqPill").className="pill bad";$("groqPill").textContent="● Relais Groq inaccessible";
+  $("groqRelayState").textContent="Hors ligne";$("groqKeyState").textContent="Non vérifiée";$("groqModelName").textContent="—";$("groqResponseTime").textContent="—";
+  $("groqTestResult").textContent="Connexion Groq impossible : "+(e.name==="AbortError"?"délai dépassé":e.message)+". Vérifie le relais sur Termux.";
+ }finally{clearTimeout(timeout);groqCheckBusy=false;}
+}
+$("refresh").addEventListener("click",async()=>{await Promise.all([loadReports(),checkRelay(),checkGroqRelay()]).catch(e=>{$("issues").textContent="Rapports indisponibles : "+e.message})});
 $("saveEndpoint").addEventListener("click",async()=>{const v=$("relayUrl").value.trim().replace(/\/$/,"");if(!/^https?:\/\//i.test(v)){ $("testResult").textContent="Adresse invalide.";return}endpoint=v;try{localStorage.setItem("ec_local_relay_url",v)}catch{}await checkRelay()});
 $("testAi").addEventListener("click",async()=>{const btn=$("testAi"),controller=new AbortController(),timeout=setTimeout(()=>controller.abort(),45000);btn.disabled=true;$("testResult").textContent="Test demandé au modèle local…";try{const r=await fetch(endpoint.replace(/\/$/,"")+"/analyze",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({match:"Réponds uniquement par OK. N'ajoute aucune autre phrase.",mode:"interpret"}),signal:controller.signal});const d=await r.json().catch(()=>({}));if(!r.ok||!d.success)throw Error(d.error||"Réponse IA indisponible (HTTP "+r.status+")");$("testResult").textContent="Réponse du modèle : "+d.analysis;}catch(e){$("testResult").textContent="Test impossible : "+(e.name==="AbortError"?"délai dépassé":e.message);}finally{clearTimeout(timeout);btn.disabled=false}});
 $("relayUrl").value=endpoint;
-Promise.all([loadReports(),checkRelay()]).catch(e=>{$("issues").textContent="Rapports indisponibles : "+e.message});
-setInterval(checkRelay,30000);
+$("groqRelayUrl").value=groqEndpoint;
+$("saveGroqEndpoint").addEventListener("click",async()=>{const v=$("groqRelayUrl").value.trim().replace(/\/$/,"");if(!/^https?:\/\//i.test(v)){$("groqTestResult").textContent="Adresse invalide.";return}groqEndpoint=v;try{localStorage.setItem("ec_groq_relay_url",v)}catch{}await checkGroqRelay()});
+$("testGroq").addEventListener("click",async()=>{const btn=$("testGroq"),controller=new AbortController(),timeout=setTimeout(()=>controller.abort(),90000);btn.disabled=true;$("groqTestResult").textContent="Test demandé à Groq…";try{const r=await fetch(groqEndpoint.replace(/\/$/,"")+"/analyze",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({match:"Réponds uniquement par OK. N'ajoute aucune autre phrase.",mode:"interpret"}),signal:controller.signal});const d=await r.json().catch(()=>({}));if(!r.ok||!d.success)throw Error(d.error||"Réponse Groq indisponible (HTTP "+r.status+")");$("groqTestResult").textContent="Réponse de Groq : "+d.analysis;}catch(e){$("groqTestResult").textContent="Test Groq impossible : "+(e.name==="AbortError"?"délai dépassé":e.message);}finally{clearTimeout(timeout);btn.disabled=false}});
+Promise.all([loadReports(),checkRelay(),checkGroqRelay()]).catch(e=>{$("issues").textContent="Rapports indisponibles : "+e.message});
+setInterval(()=>{checkRelay();checkGroqRelay()},30000);
 </script><script src="./assets/ec-navigation.js?v=2" defer></script>
 </body></html>
