@@ -13,6 +13,7 @@ const label = value => {
   if (value && typeof value === "object") return String(first(value.name,value.display_name,value.title,value.short_name,value.team_name,value.displayName,"")).trim();
   return "";
 };
+const imageUrl = value => { try { const url = new URL(String(value || "")); const host = url.hostname.toLowerCase(); return url.protocol === "https:" && (host === "sportscore.com" || host.endsWith(".sportscore.com") || host === "espncdn.com" || host.endsWith(".espncdn.com")) ? url.href : null; } catch { return null; } };
 const readJson = async (path,fallback) => { try { return JSON.parse(await fs.readFile(path,"utf8")); } catch { return fallback; } };
 const writeJson = async (path,value) => { await fs.mkdir("data",{recursive:true}); await fs.writeFile(path,JSON.stringify(value,null,2)+"\n"); };
 const rowsFrom = p => {
@@ -63,6 +64,8 @@ const compact = (raw) => {
   return {
     id:"sportscore-football:"+String(id),sport:"football",home,away,date,competition,
     ...(country?{country}:{}),status,live,
+    ...(imageUrl(m.home_logo)?{home_badge_url:imageUrl(m.home_logo)}:{}),
+    ...(imageUrl(m.away_logo)?{away_badge_url:imageUrl(m.away_logo)}:{}),
     ...(first(m.home_score,m.score_home,m.homeScore,score?.home,score?.home_score)!==undefined?{home_score:first(m.home_score,m.score_home,m.homeScore,score?.home,score?.home_score)}:{}),
     ...(first(m.away_score,m.score_away,m.awayScore,score?.away,score?.away_score)!==undefined?{away_score:first(m.away_score,m.score_away,m.awayScore,score?.away,score?.away_score)}:{}),
     venue:label(first(m.venue,m.stadium,m.venue?.name))||null,
