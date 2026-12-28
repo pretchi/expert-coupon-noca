@@ -2,8 +2,8 @@ import fs from "node:fs/promises";
 import path from "node:path";
 
 const DEFAULT_SHARD_COUNT = 128;
-const FIXTURE_PATTERN = /^fixtures-\d{2}\.json$/;
-const SECTION_PATTERN = /^section-\d{2}\.json$/;
+const FIXTURE_PATTERN = /^fixtures-\d{2,3}\.json$/;
+const SECTION_PATTERN = /^section-\d{2,3}\.json$/;
 const LARGE_SECTIONS = ["teams", "results", "sources", "external_sports"];
 const NESTED_LARGE_SECTIONS = ["sport_history.basketball.teams", "sport_history.basketball.results"];
 
