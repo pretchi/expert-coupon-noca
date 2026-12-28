@@ -20,8 +20,16 @@ const normalizeCompetition = value => {
 const seen = new Set();
 let provenanceMissing = 0;
 for (const match of matchesPayload.matches || []) {
-  if (!new Set(["football", "basketball"]).has(String(match.sport || "").trim().toLowerCase())) {
-    fail("unsupported active sport (only football is enabled): " + String(match.sport || "unknown"));
+  const sport = String(match.sport || "").trim().toLowerCase();
+  if (!new Set(["football", "basketball"]).has(sport)) {
+    fail("unsupported active sport: " + String(match.sport || "unknown"));
+    continue;
+  }
+  const fixtureSources = Array.isArray(match.sources) ? match.sources : [];
+  if (sport === "basketball" && !fixtureSources.some(source =>
+    ["espn-fixtures", "ESPN public scoreboard", "ESPN", "sportapi-free-football-basketball", "SportAPI.ai"]
+      .includes(String(source).trim()))) {
+    fail("basketball fixture must come only from ESPN or SportAPI.ai: " + String(match.id || "unknown"));
     continue;
   }
   if (!match.id || !match.home || !match.away || !Number.isFinite(Date.parse(match.date))) {
