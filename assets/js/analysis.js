@@ -15,7 +15,7 @@ function analysisTeamLogo(match,side){
  const entry=id?analysisTeamLogoRegistry[sport+':'+String(id)]:null;
  if(entry&&entry.url&&entry.file&&entry.status!=='generic_logo_rejected'&&normalizeAnalysisLogoTeam(entry.name)===name)return entry.url;
  if(name){const exact=Object.values(analysisTeamLogoRegistry).filter(team=>team.sport===sport&&team.url&&team.file&&team.status!=='generic_logo_rejected'&&normalizeAnalysisLogoTeam(team.name)===name);if(exact.length===1)return exact[0].url;}
- const direct=match[side+'_badge_url']||'';
+ const direct=match[side+'_badge_url']||match[side+'_logo']||match[side+'_sportapi_logo']||match[side+'_team']?.logo_url||match[side+'_team']?.logo||'';
  return trustedAnalysisTeamLogoUrl(direct);
 }
 async function load(){
@@ -244,15 +244,16 @@ async function load(){
   const isGemCandidate=row=>{
    const p=row.p||{},pick=bestGemPick(row),level=confidenceValue(p.confidence);
    // Seuils élargis pour atteindre jusqu'à 14 dossiers, sans accepter les dossiers sans preuve minimale.
-   // Chaque match conserve une prédiction calculée, une confiance renseignée et au moins 3 résultats récents par équipe.
-   return Boolean(pick)&&level>=1&&dossierSample(row)>=3&&dossierScore(row)>=40;
+   // Chaque match conserve une prédiction calculée, une confiance renseignée et un historique récent ou un dossier statistique vérifié particulièrement riche.
+   // Les dossiers riches en statistiques vérifiées restent éligibles même avec un historique récent court.
+   return Boolean(pick)&&level>=1&&dossierScore(row)>=40&&(dossierSample(row)>=1||dossierScore(row)>=55);
   };
   const gemScore=row=>dossierScore(row)+(bestGemPick(row)?.probability||0)*0.05;
   const rankRow=r=>gemScore(r);
   // Déduplication multi-source : identifiants d'événement communs, puis sport + équipes + compétition + horaire.
   // La compétition évite de fusionner deux affiches distinctes entre les mêmes clubs.
   const clusters=[];
-  const analysisNow=Date.now(),analysisWindowEnd=analysisNow+7*24*60*60*1000;
+  const analysisNow=Date.now(),analysisWindowEnd=analysisNow+14*24*60*60*1000;
   const candidates=[...rows.values()].filter(({m})=>{const kickoff=Date.parse(m.date);const status=normalizeKey(m.status||m.state||m.match_status||m.fixture_status||'');const closed=/\b(finished|complete|completed|final|ended|after extra time|after penalties|cancelled|canceled|postponed|abandoned|suspended|live|in progress|halftime|half time|in play)\b/.test(status);return !closed&&Number.isFinite(kickoff)&&kickoff>=analysisNow&&kickoff<=analysisWindowEnd;}).sort((a,b)=>Date.parse(a.m.date)-Date.parse(b.m.date));
   for(const row of candidates){
    const sport=normalizeSport(row.m.sport||row.kind),kickoff=Date.parse(row.m.date);
@@ -266,7 +267,7 @@ async function load(){
    if(index<0)clusters.push({row});
    else if(rankRow(row)>rankRow(clusters[index].row))clusters[index]={row};
   }
-  const list=clusters.map(group=>group.row).filter(isGemCandidate).map(row=>({...row,pick:bestGemPick(row)})).sort((a,b)=>dossierScore(b)-dossierScore(a)||confidenceValue(b.p.confidence)-confidenceValue(a.p.confidence)||b.pick.probability-a.pick.probability).slice(0,14);
+  const list=clusters.map(group=>group.row).filter(isGemCandidate).map(row=>({...row,pick:bestGemPick(row)})).sort((a,b)=>dossierScore(b)-dossierScore(a)||confidenceValue(b.p.confidence)-confidenceValue(a.p.confidence)||Date.parse(a.m.date)-Date.parse(b.m.date)||b.pick.probability-a.pick.probability).slice(0,14);
   $('state').textContent=list.length+' / 14 matchs les plus riches affichés · '+rows.size+' prédiction(s) publiées examinées · classement par richesse des statistiques, diagnostics, échantillons et marchés calculés.';
   if(!list.length){$('content').innerHTML='<div class="empty"><b>Pas encore 14 dossiers assez complets</b><p class="muted">La sélection retient jusqu’à 14 matchs avec une prédiction calculée, au moins 3 résultats récents par équipe, une confiance renseignée et des statistiques vérifiées. Le classement privilégie la richesse des données, sans remplir artificiellement les places.</p></div>';return;}
   const groups=new Map();for(const row of list){const k=new Intl.DateTimeFormat('en-CA',{timeZone:'Africa/Algiers',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date(row.m.date));if(!groups.has(k))groups.set(k,[]);groups.get(k).push(row);}
