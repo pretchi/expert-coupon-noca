@@ -115,7 +115,7 @@ export async function writeKnowledgeDatabase(database, {
     sectionStorage.sections[section] = { directory: directoryName, shard_count: shardCount, shard_count_written: names.length, shards: names };
   }
 
-  const output = { ...database };
+  const output = structuredClone(database);
   delete output.fixtures;
   for (const section of LARGE_SECTIONS) delete output[section];
   for (const section of NESTED_LARGE_SECTIONS) {
