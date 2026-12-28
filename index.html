@@ -1100,13 +1100,25 @@ dialog#modal .dossier-foot{
   </div>
   <p id="modalSub" class="hint"></p>
  </section>
+ <section class="predictionbox" id="localAiAnalysisBox">
+  <h4>Analyse sportive par IA · Groq en priorité</h4>
+  <p class="hint">L’analyse de la rencontre apparaît ici, en haut de l’affiche. Groq est sélectionné par défaut ; Ollama reste disponible.</p>
+  <label for="aiEngineSelect" class="hint">Moteur d’analyse</label>
+  <select id="aiEngineSelect" aria-label="Choisir le moteur d’analyse" style="width:100%;max-width:280px;margin:6px 0 12px;padding:10px;border-radius:10px;background:#111;color:#f5f0e6;border:1px solid #806b3e"><option value="groq" selected>Groq · en ligne</option><option value="ollama">Ollama · téléphone</option></select>
+  <button type="button" class="primary" id="askLocalAi">Lancer l’analyse Groq</button>
+  <p class="hint" id="localAiStatus" aria-live="polite">Analyse en attente.</p>
+  <pre id="localAiResult"></pre>
+  <div class="dossier-divider"></div>
+  <button type="button" class="secondary" id="instantDiagnostic">Afficher le diagnostic instantané</button>
+  <pre id="instantResult"></pre>
+ </section>
  <details class="match-info">
   <summary>Informations complètes de la rencontre</summary>
   <div class="detailgrid" id="detailgrid"></div>
  </details>
  <section class="prediction-feature"><h4>Projection et lecture statistique</h4><div id="predictionPanel"></div></section>
  <nav class="dossier-nav" aria-label="Sections du dossier">
-  <a href="#diagnosticSection">Diagnostic</a><a href="#marketsSection">Marchés</a><a href="#formSection">Forme</a><a href="#h2hSection">Confrontations</a><a href="#eventSection">Statistiques</a><a href="#grokStatsSection">GROK</a><a href="#localAiBox">IA locale</a><a href="#sourcesSection">Sources</a>
+  <a href="#diagnosticSection">Diagnostic</a><a href="#marketsSection">Marchés</a><a href="#formSection">Forme</a><a href="#h2hSection">Confrontations</a><a href="#eventSection">Statistiques</a><a href="#grokStatsSection">GROK</a><a href="#localAiAnalysisBox">Analyse Groq</a><a href="#sourcesSection">Sources</a>
  </nav>
  <section class="predictionbox" id="grokStatsSection"><h4>Statistiques du match avec GROK</h4><p class="hint">Recherche externe déclenchée uniquement à ta demande pour cette rencontre. GROK ne fait aucun pronostic.</p><button type="button" class="secondary" id="askGrokStats">Demander les statistiques à GROK</button><p class="hint" id="grokStatsStatus" aria-live="polite">GROK en attente.</p><pre id="grokStatsResult"></pre><div id="grokStatsSources" class="hint"></div></section>
  <div class="dossier-body">
@@ -1122,7 +1134,7 @@ dialog#modal .dossier-foot{
     <div id="groqChatMessages" class="groq-chat-messages" aria-live="polite"><div class="groq-chat-message assistant">Bonjour ! Je suis prêt à discuter de cette rencontre. Que veux-tu savoir ?</div></div>
     <div class="groq-chat-compose"><input id="groqChatInput" type="text" maxlength="1200" placeholder="Écris ton message à Groq…" aria-label="Message à Groq"><button type="button" class="primary" id="groqChatSend">Envoyer</button></div>
     <p class="hint" id="groqChatStatus" aria-live="polite">Chat Groq prêt · lié au match ouvert.</p>
-   <h4 style="margin-top:16px">Interprétation par IA · Ollama ou Groq</h4><p class="hint">Choisis le moteur. Les deux reçoivent les mêmes données statistiques vérifiées ; aucun chiffre ne doit être inventé.</p><label for="aiEngineSelect" class="hint">Moteur d’analyse</label><select id="aiEngineSelect" aria-label="Choisir le moteur d’analyse" style="width:100%;max-width:280px;margin:6px 0 12px;padding:10px;border-radius:10px;background:#111;color:#f5f0e6;border:1px solid #806b3e"><option value="groq" selected>Groq · en ligne</option><option value="ollama">Ollama · téléphone</option></select><button type="button" class="primary" id="instantDiagnostic">Afficher le diagnostic instantané</button><pre id="instantResult"></pre><div class="dossier-divider"></div><button type="button" class="secondary" id="askLocalAi">Demander une analyse</button><p class="hint" id="localAiStatus" aria-live="polite">IA locale en attente.</p><pre id="localAiResult"></pre>
+
   </section>
   <section class="predictionbox sources-section" id="sourcesSection"><h4>Sources et preuves</h4><p class="hint">Sources de calendrier, historiques et statistiques réellement utilisées.</p><div id="sourcegroups"></div></section>
  </div>
