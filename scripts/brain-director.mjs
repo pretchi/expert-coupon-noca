@@ -5,14 +5,15 @@ const read = async (path, fallback = {}) => {
   try { return JSON.parse(await fs.readFile(path, "utf8")); }
   catch { return fallback; }
 };
-const [matchesData, board, health, registry, calendar, simulation, basketballSimulation] = await Promise.all([
+const [matchesData, board, health, registry, calendar, simulation, basketballSimulation, groqReview] = await Promise.all([
   read("data/matches.json", { matches: [] }),
   read("data/agent-board.json", { agents: [], messages: [], task_queue: [], priority_queue: [] }),
   read("data/agent-health.json", { summary: {}, agents: [] }),
   read("data/source-registry.json", { sources: [] }),
   read("data/calendar.json", {}),
   read("data/simulation-lab.json", { predictions: [], generated_at: null }),
-  read("data/basketball-simulation-lab.json", { predictions: [], generated_at: null })
+  read("data/basketball-simulation-lab.json", { predictions: [], generated_at: null }),
+  read("data/groq-review.json", { orders: [], generated_at: null, mode: "unavailable" })
 ]);
 const now = new Date();
 const nowIso = now.toISOString();
@@ -109,6 +110,35 @@ add("independent-simulator", "simulate_independent_match_outcomes", "critical",
   simulationCount > 0 ? "completed" : "queued",
   "Simulation horodatée, probabilités par marché documenté, échantillon et sources; aucune entrée bookmaker.");
 // Les agents ne lancent plus de missions de surveillance ou de recherche d'archives.
+// Intégrer les missions Groq issues des rencontres les moins documentées.
+const groqOrders = Array.isArray(groqReview.orders) ? groqReview.orders : [];
+for (const item of groqOrders) {
+  if (!item || !item.match_id || !item.assigned_agent || !item.task) continue;
+  orders.push({
+    order_id: item.order_id || "groq-queued-" + String(orders.length + 1),
+    issued_at: item.issued_at || groqReview.generated_at || nowIso,
+    assigned_agent: item.assigned_agent,
+    task: item.task,
+    priority: item.priority === "critical" ? "critical" : "high",
+    reason: item.reason || "Lacune de données identifiée par Groq.",
+    target_match_ids: [String(item.match_id)],
+    executor: "next coordination cycle",
+    status: "queued",
+    expected_output: item.expected_evidence || "Preuve sportive réelle, source URL et date de collecte.",
+    completion_rule: "Validation uniquement après une collecte réelle, datée et vérifiable.",
+    source: "Groq",
+    next_cycle_dispatch: true
+  });
+}
+if (groqOrders.length) {
+  board.groq_coordination = {
+    ...(board.groq_coordination || {}),
+    status: "integrated_into_central_brain",
+    integrated_at: nowIso,
+    orders_integrated: groqOrders.length,
+    priority: "least_documented_fixtures_first"
+  };
+}
 const counts = Object.fromEntries(["completed", "in_progress", "queued", "review_required"].map(status =>
   [status, orders.filter(order => order.status === status).length]));
 const output = {
@@ -127,7 +157,9 @@ const output = {
     orders_issued: orders.length, ...counts, upcoming_fixtures_considered: upcoming.length,
     missing_sports: missing, anomalies_detected: anomalyCount,
     dominant_source_share_percent: Number(summary.top_source_share_percent || 0),
-    active_registered_sources: activeSources
+    active_registered_sources: activeSources,
+    groq_matches_reviewed: Number(groqReview.reviewed_match_count || 0),
+    groq_orders_integrated: groqOrders.length
   },
   orders
 };
