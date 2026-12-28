@@ -1,5 +1,6 @@
 name: Collect sports fixtures
 # Validate SportScore fixture provenance and preserve only bounded, approved context caches.
+# Calendar refresh also runs on an intentional workflow-file update.
 
 on:
   push:
