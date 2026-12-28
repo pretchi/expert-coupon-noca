@@ -840,7 +840,7 @@ async function requestLocalAi(match){
     'Classe jusqu’à 4 conclusions sportives de la plus solide à la plus prudente. Pour chacune : constat, solidité, probabilité seulement si calculable et justification brève.',
     'N’invente aucun chiffre, résultat, joueur, blessure, composition, source ou probabilité. Distingue faits et estimations. Une donnée absente n’est jamais zéro.',
     'DONNÉES DU MATCH (JSON) : '+dossierText
-   ].join('\\n');
+   ].join('\n');
   }else{
    const evidence={
     statistics:match.statistics||null,
