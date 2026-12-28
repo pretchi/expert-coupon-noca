@@ -79,7 +79,7 @@ export async function writeIndexedJson(filePath, payload, configs) {
       if (!key) key = "record-" + index;
       if (seen.has(key)) key += "#" + index;
       seen.add(key);
-      return [key, preserveUnchangedTimestamps(value, previousById[key])];
+      return [key, preserveUnchangedTimestamps(value, previousById instanceof Map ? previousById.get(key) : previousById[key])];
     });
     const chunkSize = Math.max(1, Number(config.chunkSize) || 100);
     const shards = [];
