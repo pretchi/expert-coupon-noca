@@ -34,12 +34,7 @@ const init=()=>{
  favoriteTeams=load('ec-favorite-teams').map(v=>String(v));
  const save=()=>{try{localStorage.setItem('ec-favorite-competitions',JSON.stringify(favoriteCompetitions));localStorage.setItem('ec-favorite-teams',JSON.stringify(favoriteTeams))}catch{}};
  const visibleSport=x=>activeSport==='all'||x.sport===activeSport;
- const chooseSearch=(value,sport)=>{
-  if(sport&&activeSport!==sport){const tab=[...sports.querySelectorAll('[data-sport]')].find(x=>x.dataset.sport===sport);if(tab)tab.click()}
-  if(!input)return;input.value=value;input.dispatchEvent(new Event('input',{bubbles:true}));
-  document.getElementById('matches-heading')?.scrollIntoView({behavior:'smooth',block:'start'});
- };
- const renderCompFavorites=()=>{
+ const chooseSearch=(value,sport)=>{\n  const name=String(value||'').trim();if(!name)return;\n  if(sport&&activeSport!==sport){activeSport=sport;const tab=[...sports.querySelectorAll('[data-sport]')].find(x=>x.dataset.sport===sport);if(tab)tab.click()}\n  window.dispatchEvent(new CustomEvent('ec:competition-select',{detail:{name,sport}}));\n };\n const renderCompFavorites=()=>{
   const rows=competitions.filter(x=>favoriteCompetitions.includes(x.key));
   compFavList.innerHTML=rows.length?rows.map(x=>'<button type="button" class="ec-market-favorite" data-competition="'+esc(x.name)+'" data-sport="'+esc(x.sport)+'"><span>★ '+esc(x.flag||'')+' '+esc(x.name)+'</span><small>'+x.count+'</small></button>').join(''):'<div class="ec-market-competition-empty">Utilise ☆ pour enregistrer une compétition.</div>';
  };
@@ -72,8 +67,9 @@ const init=()=>{
  });
  fetch('./data/calendar.json',{cache:'no-store'}).then(r=>{if(!r.ok)throw Error('calendar');return r.json()}).then(data=>{
   const cm=new Map(),tm=new Map();
+  const now=Date.now();
   for(const day of(Array.isArray(data.days)?data.days:[]))for(const m of(Array.isArray(day.matches)?day.matches:[])){
-   if(String(m.status||'').toLowerCase()!=='upcoming')continue;
+   if(String(m.status||'').toLowerCase()!=='upcoming'||!Number.isFinite(Date.parse(m.date))||Date.parse(m.date)<=now)continue;
    const sport=String(m.sport||'').toLowerCase(),competition=String(m.competition||'').trim();if(!competition)continue;
    const ck=key(sport,competition),country=String(m.home_country||m.away_country||'').trim(),flag=String(m.home_flag||m.away_flag||'');
    if(!cm.has(ck))cm.set(ck,{key:ck,name:competition,sport,count:0,country,flag});cm.get(ck).count++;
