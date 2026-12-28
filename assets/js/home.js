@@ -13,6 +13,7 @@ async function applyTeamBadges(rows){
 let simulationByMatch=new Map(),simulationCoverage=null,basketballSimulationByMatch=new Map();
 let analysisVisibleLimit=80,groqReviewData=null;
 let localAiBusy=false;
+let groqChatBusy=false,groqChatHistory=[],groqChatMatchId='';
 const collapsedDays=new Set();
 const MATCHES_PER_BATCH=80;
 let visibleMatchLimit=MATCHES_PER_BATCH;
@@ -861,6 +862,30 @@ async function requestLocalAi(match){
   clearTimeout(timeout);localAiBusy=false;button.disabled=false;
  }
 }
+
+function appendGroqChatMessage(role,message){const box=$('groqChatMessages');if(!box)return;const item=document.createElement('div');item.className='groq-chat-message '+(role==='user'?'user':'assistant');item.textContent=message;box.appendChild(item);box.scrollTop=box.scrollHeight;}
+async function sendGroqChatMessage(){
+ const input=$('groqChatInput'),send=$('groqChatSend'),status=$('groqChatStatus'),question=String(input?.value||'').trim();
+ const match=all.find(item=>String(item.id??(item.home+'-'+item.away+'-'+item.date))===$('modal').dataset.matchId);
+ if(!question||groqChatBusy)return;if(!match){status.textContent='Ouvre d’abord une fiche de match.';return;}
+ if(groqChatMatchId!==String(match.id)){groqChatHistory=[];groqChatMatchId=String(match.id);$('groqChatMessages').replaceChildren();appendGroqChatMessage('assistant','Bonjour ! Je suis prêt à discuter de cette rencontre.');}
+ groqChatBusy=true;send.disabled=true;input.disabled=true;appendGroqChatMessage('user',question);input.value='';status.textContent='Groq réfléchit…';
+ const controller=new AbortController(),timeout=setTimeout(()=>controller.abort(),180000);
+ try{
+  const full=await loadMatchDetails(match);if(!full||String(full.id)!==String(match.id))throw new Error('La fiche complète de cette rencontre est introuvable.');Object.assign(match,full);
+  const strip=value=>{if(Array.isArray(value))return value.map(strip);if(!value||typeof value!=='object')return value;const out={};for(const [key,item] of Object.entries(value))if(!/odds|bookmaker|bet365|betfair|unibet|stake|parions|cote/i.test(key))out[key]=strip(item);return out;};
+  const dossier=JSON.stringify(strip(match));if(dossier.length>90000)throw new Error('La fiche dépasse la limite de transmission.');
+  const history=groqChatHistory.slice(-8).map(item=>(item.role==='user'?'UTILISATEUR':'GROQ')+' : '+item.content).join('\n\n');
+  const prompt=['Tu es Groq, assistant conversationnel sportif d’Expert Coupon. Réponds en français directement à la question et garde le fil de la discussion.','Match ouvert : '+String(match.home||'')+' — '+String(match.away||'')+' ; '+String(match.sport||'sport')+' ; '+String(match.competition||'compétition non précisée')+' ; '+String(match.date||'date non précisée')+'.','Fiche statistique complète (JSON) : '+dossier,history?'Historique récent :\n'+history:'','Nouvelle question : '+question,'N’invente aucun fait, chiffre, résultat, blessure, joueur, source ou probabilité. Si une donnée manque, dis-le. N’utilise pas les cotes des bookmakers.'].filter(Boolean).join('\n\n');
+  const base=(()=>{try{const value=localStorage.getItem('ec_groq_relay_url')||'http://127.0.0.1:5001';return value.endsWith('/')?value.slice(0,-1):value}catch{return 'http://127.0.0.1:5001'}})();
+  const response=await fetch(base+'/analyze',{method:'POST',headers:{'Content-Type':'application/json'},signal:controller.signal,body:JSON.stringify({match:prompt,mode:'interpret',engine:'groq',match_id:String(match.id||''),sport:String(match.sport||''),home:String(match.home||''),away:String(match.away||''),competition:String(match.competition||''),date:String(match.date||'')})});
+  const raw=await response.text();let data={};try{data=raw?JSON.parse(raw):{}}catch{throw new Error('Réponse du relais illisible : '+raw.slice(0,300));}if(!response.ok)throw new Error(data.error||('Erreur HTTP '+response.status));
+  const extract=value=>{if(typeof value==='string')return value.trim();if(Array.isArray(value))return value.map(extract).filter(Boolean).join('\n').trim();if(!value||typeof value!=='object')return '';for(const key of ['analysis','answer','response','text','content','output','result','data','message','choices'])if(value[key]!==undefined&&value[key]!==null){const found=extract(value[key]);if(found)return found;}return '';};
+  const answer=extract(data);if(!answer)throw new Error('Groq a répondu sans texte exploitable.');
+  groqChatHistory.push({role:'user',content:question},{role:'assistant',content:answer});groqChatHistory=groqChatHistory.slice(-12);appendGroqChatMessage('assistant',answer);status.textContent='Groq est prêt · conversation liée à cette fiche.';
+ }catch(error){const message=error?.name==='AbortError'?'Délai dépassé : Groq n’a pas répondu à temps.':(error instanceof Error?error.message:String(error));appendGroqChatMessage('assistant','Erreur : '+message);status.textContent='Échec de l’envoi à Groq.';}
+ finally{clearTimeout(timeout);groqChatBusy=false;send.disabled=false;input.disabled=false;input.focus();}
+}
 function detail(m){
  if(!m)return;
  $('modal').dataset.matchId=String(m.id??(m.home+'-'+m.away+'-'+m.date));
@@ -1305,6 +1330,8 @@ $('calendarDays').addEventListener('click',e=>{const b=e.target.closest('[data-d
 $('filters').addEventListener('click',e=>{const b=e.target.closest('[data-status]');if(b){status=b.dataset.status;visibleMatchLimit=MATCHES_PER_BATCH;document.querySelectorAll('.filter').forEach(x=>x.classList.toggle('active',x===b));render();}});
 $('instantDiagnostic').addEventListener('click',()=>{const match=all.find(item=>String(item.id??(item.home+'-'+item.away+'-'+item.date))===$('modal').dataset.matchId);if($('aiEngineSelect')?.value==='groq')requestLocalAi(match);else showInstantDiagnostic(match);});
 $('askLocalAi').addEventListener('click',()=>{const match=all.find(item=>String(item.id??(item.home+'-'+item.away+'-'+item.date))===$('modal').dataset.matchId);requestLocalAi(match);});
+$('groqChatSend').addEventListener('click',sendGroqChatMessage);
+$('groqChatInput').addEventListener('keydown',event=>{if(event.key==='Enter'&&!event.shiftKey){event.preventDefault();sendGroqChatMessage();}});
 $('askGrokStats').addEventListener('click',()=>{const match=all.find(item=>String(item.id??(item.home+'-'+item.away+'-'+item.date))===$('modal').dataset.matchId);requestGrokStats(match);});
 $('refresh').addEventListener('click',load);$('close').addEventListener('click',()=>{const modal=$('modal');matchOpenRequest++;if(modal.open)modal.close();else modal.removeAttribute('open');modal.style.display='';modal.style.position='';modal.style.inset='';modal.style.zIndex='';delete modal.dataset.matchId;});/* Chargements effectués au démarrage : aucune reconstruction différée au passage d'une rubrique pendant le défilement. */load();const runSecondaryLoads=()=>{refreshSimulationData();refreshDataBank();refreshGroqReviewData();};if('requestIdleCallback' in window)requestIdleCallback(runSecondaryLoads,{timeout:1800});else setTimeout(runSecondaryLoads,1200);setInterval(()=>{const signature=filtered().map(m=>String(m.id)).join('|');if(signature!==homeWindowSignature)render();},60000);
 })();
