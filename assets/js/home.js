@@ -742,7 +742,7 @@ async function requestLocalAi(match){
  const engineLabel=engine==='groq'?'Groq':'Ollama';
  let prompt;
  if(engine==='groq'){
-  const prompt=[
+  prompt=[
    'Analyse uniquement le match identifié ci-dessous.',
    'Donne jusqu’à 4 prédictions distinctes, courtes et classées de la plus fiable à la moins fiable.',
    'Format strict : 1. Marché — sélection. 2. Marché — sélection. 3. Marché — sélection. 4. Marché — sélection.',
