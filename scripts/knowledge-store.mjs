@@ -1,11 +1,11 @@
 import fs from "node:fs/promises";
 import path from "node:path";
-import { readIndexedJson, writeIndexedJson } from "./indexed-match-store.mjs";
 
 const DEFAULT_SHARD_COUNT = 32;
 const FIXTURE_PATTERN = /^fixtures-\d{2}\.json$/;
 const SECTION_PATTERN = /^section-\d{2}\.json$/;
 const LARGE_SECTIONS = ["teams", "results", "sources", "external_sports"];
+const NESTED_LARGE_SECTIONS = ["sport_history.basketball.teams", "sport_history.basketball.results"];
 
 function hashKey(value) {
   let hash = 2166136261;
@@ -81,6 +81,14 @@ export async function readKnowledgeDatabase({ dataDir = "data" } = {}) {
   }
   database.fixtures = { ...fixtureShards, ...(database.fixtures || {}) };
   for (const section of LARGE_SECTIONS) database[section] = sections[section];
+  for (const section of NESTED_LARGE_SECTIONS) {
+    const [, , collection] = section.split(".");
+    const directory = path.join(dataDir, "match-knowledge-sections", section.replaceAll(".", "-"));
+    const sharded = sectionManifest[section] ? await readShards(directory, SECTION_PATTERN) : {};
+    database.sport_history ||= {};
+    database.sport_history.basketball ||= {};
+    database.sport_history.basketball[collection] = { ...sharded, ...(database.sport_history.basketball[collection] || {}) };
+  }
   return database;
 }
 
@@ -99,10 +107,21 @@ export async function writeKnowledgeDatabase(database, {
     const names = await writeShards(database?.[section] || {}, directory, shardCount, SECTION_PATTERN, "section-");
     sectionStorage.sections[section] = { directory: section, shard_count: shardCount, shard_count_written: names.length, shards: names };
   }
+  for (const section of NESTED_LARGE_SECTIONS) {
+    const [, , collection] = section.split(".");
+    const directoryName = section.replaceAll(".", "-");
+    const directory = path.join(dataDir, "match-knowledge-sections", directoryName);
+    const names = await writeShards(database?.sport_history?.basketball?.[collection] || {}, directory, shardCount, SECTION_PATTERN, "section-");
+    sectionStorage.sections[section] = { directory: directoryName, shard_count: shardCount, shard_count_written: names.length, shards: names };
+  }
 
   const output = { ...database };
   delete output.fixtures;
   for (const section of LARGE_SECTIONS) delete output[section];
+  for (const section of NESTED_LARGE_SECTIONS) {
+    const [, , collection] = section.split(".");
+    if (output.sport_history?.basketball) delete output.sport_history.basketball[collection];
+  }
   output.fixture_storage = {
     schema_version: 1, format: "hash-sharded-json-v1",
     directory: "match-knowledge-fixtures", shard_count: shardCount,
@@ -114,11 +133,13 @@ export async function writeKnowledgeDatabase(database, {
   const statPaths = [
     ...fixtureNames.map(name => path.join(fixtureDir, name)),
     ...LARGE_SECTIONS.flatMap(section => (sectionStorage.sections[section].shards || []).map(name =>
-      path.join(dataDir, "match-knowledge-sections", section, name)))
+      path.join(dataDir, "match-knowledge-sections", section, name))),
+    ...NESTED_LARGE_SECTIONS.flatMap(section => (sectionStorage.sections[section].shards || []).map(name =>
+      path.join(dataDir, "match-knowledge-sections", section.replaceAll(".", "-"), name)))
   ];
   const sizes = await Promise.all(statPaths.map(async file => (await fs.stat(file)).size));
   const largestShardBytes = sizes.length ? Math.max(...sizes) : 0;
   console.log("Knowledge base stored:", Object.keys(database?.fixtures || {}).length,
-    "fixtures and", LARGE_SECTIONS.length, "sharded collections; largest shard", largestShardBytes, "bytes.");
-  return { fixtureCount: Object.keys(database?.fixtures || {}).length, shardCount: fixtureNames.length, sectionCount: LARGE_SECTIONS.length, largestShardBytes };
+    "fixtures and", LARGE_SECTIONS.length + NESTED_LARGE_SECTIONS.length, "sharded collections; largest shard", largestShardBytes, "bytes.");
+  return { fixtureCount: Object.keys(database?.fixtures || {}).length, shardCount: fixtureNames.length, sectionCount: LARGE_SECTIONS.length + NESTED_LARGE_SECTIONS.length, largestShardBytes };
 }
