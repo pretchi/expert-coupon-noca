@@ -742,33 +742,18 @@ async function requestLocalAi(match){
  const engineLabel=engine==='groq'?'Groq':'Ollama';
  let prompt;
  if(engine==='groq'){
-  const evidence={
-   statistics:match.statistics||null,
-   verified_statistics:match.verified_statistics||null,
-   event_statistics:match.event_statistics||null,
-   basketball_analysis:match.basketball_analysis||null,
-   head_to_head:match.head_to_head||null,
-   recent_results:match.recent_results||null,
-   prediction:match.prediction||null,
-   simulation:match.sport==='football'?(findFootballSimulation(match)||null):null,
-   source_records:Array.isArray(match.source_records)?match.source_records.slice(0,8):[]
-  };
-  let evidenceText=JSON.stringify(evidence);
-  if(evidenceText.length>14000)evidenceText=evidenceText.slice(0,14000)+' [données tronquées pour limiter la requête]';
-  prompt=[
-   'Tu es l’analyste sportif indépendant d’Expert Coupon.',
-   'Analyse uniquement les données vérifiées de cette fiche. Aucune recherche externe prétendue et aucune invention.',
-   'Réponds très brièvement avec 4 prédictions distinctes au maximum, classées de la plus fiable à la moins fiable.',
-   'Format obligatoire : 1. Marché — sélection. 2. Marché — sélection. 3. Marché — sélection. 4. Marché — sélection.',
-   'Ajoute une probabilité uniquement si elle est réellement calculable à partir des données fournies. Pas d’introduction, pas de conclusion, pas de long commentaire.',
-   'Choisis des marchés adaptés au sport. Ne répète pas le même marché sous une autre forme. Les cotes bookmakers ne doivent jamais influencer les choix.',
-   'Si les données ne justifient pas 4 prédictions, donne seulement celles qui sont défendables et termine par une courte mention des données insuffisantes.',
+  const prompt=[
+   'Analyse uniquement le match identifié ci-dessous.',
+   'Donne jusqu’à 4 prédictions distinctes, courtes et classées de la plus fiable à la moins fiable.',
+   'Format strict : 1. Marché — sélection. 2. Marché — sélection. 3. Marché — sélection. 4. Marché — sélection.',
+   'Pas d’introduction, pas de conclusion et pas de longue explication.',
+   'N’invente aucune statistique, forme récente, blessure, composition, source ou probabilité. Tu ne disposes ici d’aucune statistique vérifiée ni recherche en direct : ne prétends pas en avoir consulté. Si le match ne peut pas être analysé sérieusement avec les informations disponibles, indique brièvement que les données sont insuffisantes.',
+   'Les cotes des bookmakers ne doivent jamais guider les choix. Choisis des marchés adaptés au sport et ne répète pas le même marché.',
    'SPORT : '+String(match.sport||'non précisé'),
    'MATCH : '+String(match.home||'participant 1')+' — '+String(match.away||'participant 2'),
    'COMPÉTITION : '+String(match.competition||'non précisée'),
-   'DATE : '+String(match.date||'non précisée'),
-   'STATISTIQUES ET PREUVES : '+evidenceText
-  ].join('\\n\\n');
+   'DATE : '+String(match.date||'non précisée')
+  ].join('\\n');
  }else{
   const evidence={
    statistics:match.statistics||null,
