@@ -389,3 +389,86 @@ button:hover,.button:hover,.site-nav a:hover,.live-nav a:hover{
   color:#ffe2bd!important;
 }
 .matchtime,.dayheading .day-chevron{color:#ffd18c!important}
+
+
+/* SITE-WIDE FINAL PASS — legacy page-specific blue components */
+:root{
+ --bg:#080605!important;--panel:#17100c!important;--panel2:#21140e!important;
+ --line:#68402b!important;--muted:#c0ad93!important;--text:#fff2df!important;
+ --green:#e6a65c!important;--blue:#df5934!important;--amber:#edbd70!important;
+}
+html,body{background-color:#080605!important;color:#fff2df!important}
+body{
+ background-image:
+  radial-gradient(ellipse at 10% 0%,rgba(177,48,20,.2),transparent 34%),
+  radial-gradient(ellipse at 90% 12%,rgba(209,137,47,.12),transparent 30%),
+  linear-gradient(180deg,#100b08 0%,#090706 58%,#060504 100%)!important;
+}
+.top,.site-header,header.top,.live-header,.topline,.report-toolbar,
+.hero,.hero-premium,.live-hero,.section,.panel,.card,.tile,.empty,.detail,
+.metric,.stat,.date-time-filter,.calendar-tools,.live-filterbar,.live-home,
+.source-list>article,.endpoint,.toolbar,.filters,.filter-panel,.match-card,.live-card,
+.coupon-card,.analysis-card,.prediction-card,.report-card,.day h2,.notice,
+#testResult,#groqTestResult,#localGroqChatMessages>div{
+ color:#fff2df!important;
+ background:linear-gradient(145deg,rgba(39,26,17,.97),rgba(13,10,8,.98))!important;
+ border-color:rgba(207,139,66,.42)!important;
+}
+.site-nav,.live-nav,.workspace-nav,nav,.mainnav{
+ background:rgba(20,13,9,.94)!important;
+ border-color:rgba(207,139,66,.42)!important;
+}
+.site-nav a,.live-nav a,.workspace-nav a,nav a,.mainnav a{
+ color:#ead7bc!important;background:transparent!important;border-color:transparent!important;
+}
+.site-nav a:hover,.site-nav a.active,.live-nav a:hover,.live-nav a.active,
+.workspace-nav a:hover,nav a:hover,nav a.active,.mainnav a:hover,.mainnav a.navactive{
+ color:#fff0d6!important;
+ background:linear-gradient(120deg,rgba(153,42,25,.72),rgba(111,48,20,.62))!important;
+ border-color:rgba(239,157,88,.56)!important;
+}
+.match,.match-card,.tile,.analysis-tile,.home-analysis-tile,.coupon-card,.live-card,
+.detail,.dialog,.modal,dialog,.day h2,.daychip,.notice,.empty{
+ border-color:rgba(211,145,69,.4)!important;
+ background:linear-gradient(145deg,#24180f,#100c09)!important;
+ color:#fff2df!important;
+}
+.matchtime,.daychip,.dayheading,.prioritytag,.pill,.status,.competition,.tile-signal,
+.matchmeta span,.filter,.tab{
+ color:#ffe0ac!important;
+ background:rgba(139,55,25,.24)!important;
+ border-color:rgba(220,137,71,.46)!important;
+}
+button,button.secondary,button.ghost,.dialog button,.tile button,.site-nav button{
+ color:#241507!important;
+ background:linear-gradient(120deg,#f6d99b,#d8a34e 48%,#a95a25)!important;
+ border-color:rgba(255,222,157,.72)!important;
+}
+a,.source a{color:#f0c77f!important}
+a:hover,.source a:hover{color:#fff0c9!important}
+dialog.dialog#detail,dialog.dialog#detail #detailContent,
+dialog.dialog#detail #detailContent section,dialog.dialog#detail #detailContent .detail{
+ color:#fff2df!important;
+ background:linear-gradient(145deg,#24180f,#100c09)!important;
+ border-color:rgba(211,145,69,.4)!important;
+}
+dialog.dialog#detail #detailContent>h2{
+ color:#fff0d6!important;
+ background:linear-gradient(120deg,#32170f,#17100b)!important;
+}
+dialog.dialog#detail #detailContent section h3,
+dialog.dialog#detail #detailContent section p,
+dialog.dialog#detail #detailContent section li,
+dialog.dialog#detail #detailContent section strong{color:#f3e2c8!important}
+dialog.dialog#detail #close,.dialog button{
+ color:#241507!important;background:linear-gradient(120deg,#f6d99b,#d8a34e)!important;
+ border-color:rgba(255,222,157,.72)!important;
+}
+input,select,textarea,#relayUrl,#groqRelayUrl{
+ color:#fff2df!important;background:#120d09!important;border-color:rgba(210,145,72,.48)!important;
+}
+#localGroqChatMessages>div[style],#localGroqChatMessages>div{
+ border-color:rgba(210,145,72,.4)!important;
+}
+footer{border-color:rgba(207,139,66,.35)!important}
+@media(prefers-reduced-motion:reduce){body:before,body:after,.logo:after{animation:none!important}}
