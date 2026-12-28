@@ -111,7 +111,7 @@ add("independent-simulator", "simulate_independent_match_outcomes", "critical",
   "Simulation horodatée, probabilités par marché documenté, échantillon et sources; aucune entrée bookmaker.");
 // Les agents ne lancent plus de missions de surveillance ou de recherche d'archives.
 // Intégrer les missions Groq issues des rencontres les moins documentées.
-const groqOrders = Array.isArray(groqReview.orders) ? groqReview.orders : [];
+const groqOrders = !groqReview.orders_integrated_at && Array.isArray(groqReview.orders) ? groqReview.orders : [];
 for (const item of groqOrders) {
   if (!item || !item.match_id || !item.assigned_agent || !item.task) continue;
   orders.push({
@@ -169,6 +169,11 @@ board.brain_director = {
   summary: output.summary,
   next_cycle_policy: "À chaque cycle, recalculer la fenêtre glissante de 72 heures, actualiser les priorités et conserver les données historiques; le calendrier complet reste indépendant."
 };
+if (groqOrders.length) {
+  groqReview.orders_integrated_at = nowIso;
+  groqReview.orders_integrated_count = groqOrders.length;
+  await fs.writeFile("data/groq-review.json", JSON.stringify(groqReview, null, 2) + "\n");
+}
 await fs.writeFile("data/brain-orders.json", JSON.stringify(output, null, 2) + "\n");
 await fs.writeFile("data/agent-board.json", JSON.stringify(board, null, 2) + "\n");
 console.log("Central brain v2:", counts.completed, "completed,", counts.queued, "queued,", counts.review_required, "requiring review.");
