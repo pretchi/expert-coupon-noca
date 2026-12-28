@@ -71,7 +71,7 @@ function logoFor(m,side){
 }
 function teamHtml(m,side){const name=m[side],logo=logoFor(m,side),flag=m[side+'_flag'];const image=logo?'<img class="team-crest" src="'+esc(logo)+'" alt="Logo '+esc(name)+'" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.remove()">':'<span class="crest-fallback">'+esc(initials(name))+'</span>';return '<span class="teamhead">'+image+'<span class="teamname">'+esc(name)+'</span></span><span class="teamcountry">'+(flag?esc(flag)+' ':'')+esc(m[side+'_country']||'Pays à confirmer')+'</span>';}
 async function loadBadges(){try{const response=await fetch('./data/sportapi-team-logos.json?v=2',{cache:'no-store'});if(!response.ok)return false;const payload=await response.json();teamLogoRegistry=payload&&payload.teams&&typeof payload.teams==='object'?payload.teams:{};return true;}catch{teamLogoRegistry={};return false;}}
-function competitionFlag(m){return m.home_flag&&m.away_flag&&m.home_country===m.away_country?m.home_flag:'';}
+function competitionFlag(m){if(m.country_flag)return m.country_flag;if(m.home_flag&&m.away_flag&&m.home_country===m.away_country)return m.home_flag;const key=normalize(m.country||'');const flags={'united states':'🇺🇸','usa':'🇺🇸','argentina':'🇦🇷','spain':'🇪🇸','france':'🇫🇷','germany':'🇩🇪','italy':'🇮🇹','greece':'🇬🇷','turkey':'🇹🇷','serbia':'🇷🇸','lithuania':'🇱🇹','israel':'🇮🇱','australia':'🇦🇺','canada':'🇨🇦','brazil':'🇧🇷','china':'🇨🇳','japan':'🇯🇵','south korea':'🇰🇷','netherlands':'🇳🇱','belgium':'🇧🇪','algeria':'🇩🇿','morocco':'🇲🇦'};return flags[key]||'';}
 
 function renderCompetitionCatalog(){
  const select=$('competitionCountrySelect'),list=$('competitionCatalogList'),meta=$('competitionCatalogMeta');
