@@ -134,5 +134,5 @@ simulation.learning_status = {
   evaluation: ledger.summary,
   note: "Les prévisions sont conservées avant le coup d'envoi puis évaluées sur les scores finaux vérifiés. Aucun paramètre n'est modifié automatiquement."
 };
-await writeIndexedJson(simulationPath, simulation, { predictions: { chunkSize: 40, key: row => row.match_id } });
+await writeIndexedJson(simulationPath, simulation, { predictions: { chunkSize: 1, key: row => row.match_id } });
 console.log(`Prediction tracking: ${forecastsStored} forecasts stored/updated; ${newlySettled} newly evaluated; ${count} verified outcomes total; ${Object.keys(ledger.pending).length} pending.`);
