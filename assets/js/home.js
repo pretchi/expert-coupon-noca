@@ -16,7 +16,7 @@ async function applyTeamBadges(rows){
   const direct=match[side+'_badge_url']||'';
   return trustedHomeTeamLogoUrl(direct)||null;
  };
- for(const match of rows){match.home_logo=resolve(match,'home');match.away_logo=resolve(match,'away');}
+ for(const match of rows){match.home_badge_url=match.home_logo=resolve(match,'home');match.away_badge_url=match.away_logo=resolve(match,'away');}
 }
 let simulationByMatch=new Map(),simulationCoverage=null,basketballSimulationByMatch=new Map();
 let analysisVisibleLimit=80,groqReviewData=null;
