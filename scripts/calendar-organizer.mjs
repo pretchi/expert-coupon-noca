@@ -13,10 +13,17 @@ const unscheduled = [];
 const trustSummary = { multi_source: 0, single_source: 0, no_source_evidence: 0 };
 
 function normalizeTeam(value) {
-  return String(value || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "")
+  let name = String(value || "").normalize("NFD").replace(/[\\u0300-\\u036f]/g, "")
     .toLowerCase().replace(/&/g, " and ").replace(/[^a-z0-9]+/g, " ").trim()
-    .replace(/\b(?:f c|c f|s c|a f c|fc|cf|sc|afc|club)\b/g, " ")
-    .replace(/\s+/g, " ").trim();
+    .replace(/\\b(?:f c|c f|s c|a f c|c d|d c|a c|u d|c a|fc|cf|sc|afc|club)\\b/g, " ")
+    .replace(/\\s+/g, " ").trim();
+  const aliases = new Map([
+    ["inver gordon", "invergordon"],
+    ["cd nacional", "nacional"],
+    ["c d nacional", "nacional"],
+    ["deportivo nacional", "nacional"]
+  ]);
+  return aliases.get(name) || name;
 }
 
 let teamBadgeCatalog = [];
@@ -256,6 +263,20 @@ for (const match of matches) {
     venue: match.venue ?? null,
     source: match.source ?? null,
     source_url: match.source_url ?? null,
+    sources: [...new Set([
+      ...(Array.isArray(match.sources) ? match.sources : []),
+      ...(match.source ? [match.source] : [])
+    ].filter(Boolean))],
+    source_records: Array.isArray(match.source_records) ? match.source_records : [],
+    source_urls: [...new Set([
+      ...(Array.isArray(match.source_urls) ? match.source_urls : []),
+      ...(match.source_url ? [match.source_url] : []),
+      ...(Array.isArray(match.source_records) ? match.source_records.map(record => record.source_url || record.url) : [])
+    ].filter(Boolean))],
+    competition_aliases: [...new Set([
+      ...(Array.isArray(match.competition_aliases) ? match.competition_aliases : []),
+      ...(match.competition ? [match.competition] : [])
+    ].filter(Boolean))],
     ...sourceEvidence(match),
     information_level: (match.statistics || match.recent_results || match.prediction || match.basketball_analysis || match.player_statistics || match.match_statistics || match.sportscore_context) ? "enriched" : "fixture_only",
     available_information: [
@@ -307,6 +328,24 @@ const output = {
   scheduled_matches: publishedMatchCount,
   unscheduled_count: unscheduled.length,
   source_confirmation_summary: trustSummary,
+  source_summary: (() => {
+    const counts = {};
+    for (const day of days) for (const match of day.matches) {
+      for (const sourceName of (match.sources || [])) counts[sourceName] = (counts[sourceName] || 0) + 1;
+    }
+    return Object.entries(counts).sort((a, b) => b[1] - a[1])
+      .map(([source, match_count]) => ({ source, match_count }));
+  })(),
+  competition_summary: (() => {
+    const counts = {};
+    for (const day of days) for (const match of day.matches) {
+      const name = match.competition || "Championnat non identifié";
+      if (!counts[name]) counts[name] = { competition: name, sport: match.sport, country: match.country || null, match_count: 0, sources: {} };
+      counts[name].match_count++;
+      for (const sourceName of (match.sources || [])) counts[name].sources[sourceName] = (counts[name].sources[sourceName] || 0) + 1;
+    }
+    return Object.values(counts).sort((a, b) => b.match_count - a.match_count || a.competition.localeCompare(b.competition, "fr"));
+  })(),
   days,
   unscheduled
 };
