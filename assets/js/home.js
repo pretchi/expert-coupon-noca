@@ -737,100 +737,65 @@ async function requestGrokStats(match){
  }finally{grokStatsBusy=false;button.disabled=false;}
 }
 function buildGroqOptimizedDossier(match){
- // Résumé borné : conserve les rubriques sportives prioritaires et réduit les historiques.
- const excluded=/odds|bookmaker|bet365|betfair|unibet|stake|parions|cote|logo|badge|flag|crest|image|icon|html|markup|css|svg|debug|cache|raw|description|comment|article|news|url|widget|layout/i;
- const clean=(value,key='',depth=0)=>{
-  if(value==null||depth>4||excluded.test(key))return undefined;
-  if(typeof value==='string')return value.length>140?value.slice(0,140):value;
+ // Fiche courte et ordonnée : identité, statistiques, forme, historique, modèle.
+ const excluded=/odds|bookmaker|bet365|betfair|unibet|stake|parions|cote|logo|badge|flag|crest|image|icon|html|markup|css|svg|debug|cache|raw|description|comment|article|news|url|widget|layout|source_records/i;
+ const compact=(value,depth=0,key='')=>{
+  if(value==null||depth>3||excluded.test(key))return undefined;
+  if(typeof value==='string')return value.slice(0,100);
   if(typeof value!=='object')return value;
-  if(Array.isArray(value))return value.slice(-3).map(x=>clean(x,'',depth+1)).filter(x=>x!==undefined);
+  if(Array.isArray(value))return value.slice(-2).map(item=>compact(item,depth+1)).filter(item=>item!==undefined);
   const out={};
   const entries=Object.entries(value).filter(([k,v])=>v!=null&&!excluded.test(k));
-  // Les champs numériques/statistiques passent avant les métadonnées secondaires.
-  entries.sort(([a],[b])=>Number(/sample|count|average|rate|percent|goal|point|shot|corner|card|foul|win|draw|loss|form|result|score|home|away|source/i.test(b))-Number(/sample|count|average|rate|percent|goal|point|shot|corner|card|foul|win|draw|loss|form|result|score|home|away|source/i.test(a)));
-  for(const [k,v] of entries.slice(0,16)){
-   const item=clean(v,k,depth+1);
+  const useful=/sample|count|average|rate|percent|goal|point|shot|corner|card|foul|win|draw|loss|form|result|score|home|away|model|probab|confidence|season|venue|total/i;
+  entries.sort(([a],[b])=>Number(useful.test(b))-Number(useful.test(a)));
+  for(const [k,v] of entries.slice(0,10)){
+   const item=compact(v,depth+1,k);
    if(item!==undefined)out[k]=item;
   }
   return out;
  };
- const priority=['sport','home','away','competition','date','venue','statistics','verified_statistics','event_statistics','basketball_analysis','expert_coupon_simulation','prediction','home_record','away_record','home_form','away_form','recent_form','recent_results','head_to_head','h2h'];
- const brief={};
- for(const key of priority)if(match[key]!==undefined&&match[key]!==null){
-  const value=clean(match[key],key);
-  if(value!==undefined)brief[key]=value;
- }
- // Autres rubriques sportives utiles, limitées pour éviter les champs volumineux parasites.
- for(const [key,value] of Object.entries(match)){
-  if(Object.prototype.hasOwnProperty.call(brief,key)||excluded.test(key)||!/(stat|form|record|result|recent|h2h|simulation|prediction|standings|ranking)/i.test(key))continue;
-  const item=clean(value,key);
-  if(item!==undefined&&Object.keys(brief).length<25)brief[key]=item;
- }
- const trimDeep=(value,level=0)=>{
-  if(!value||typeof value!=='object'||level>5)return;
-  if(Array.isArray(value)){
-   if(value.length>1)value.splice(0,value.length-1);
-   value.forEach(item=>trimDeep(item,level+1));
-   return;
+ const dossier={
+  rencontre:{
+   sport:match.sport||null,
+   domicile:match.home||null,
+   exterieur:match.away||null,
+   competition:match.competition||null,
+   date:match.date||null,
+   lieu:match.venue||null
   }
-  const entries=Object.entries(value);
-  if(entries.length>8)for(const [key] of entries.slice(8))delete value[key];
-  Object.values(value).forEach(item=>trimDeep(item,level+1));
  };
- let json=JSON.stringify(brief);
- // Réduction progressive des détails secondaires, sans bloquer l'analyse.
- if(json.length>7600){
-  for(const key of ['source_records','head_to_head','h2h','recent_results','recent_form','home_form','away_form','event_statistics']){
-   if(Array.isArray(brief[key]))brief[key]=brief[key].slice(-1);
-   else if(brief[key]&&typeof brief[key]==='object')trimDeep(brief[key]);
-  }
-  json=JSON.stringify(brief);
+ const fields=[
+  ['statistiques_verifiees',match.verified_statistics],
+  ['statistiques',match.statistics],
+  ['statistiques_evenement',match.event_statistics],
+  ['forme_domicile',match.home_form],
+  ['forme_exterieur',match.away_form],
+  ['bilan_domicile',match.home_record],
+  ['bilan_exterieur',match.away_record],
+  ['derniers_resultats',match.recent_results],
+  ['confrontations_directes',match.head_to_head||match.h2h],
+  ['analyse_basketball',match.basketball_analysis],
+  ['modele_statistique',match.expert_coupon_simulation||match.prediction]
+ ];
+ for(const [key,value] of fields){
+  if(value===undefined||value===null)continue;
+  const item=compact(value,0,key);
+  if(item!==undefined)dossier[key]=item;
  }
- if(json.length>7600){
-  for(const key of ['source_records','recent_results','head_to_head','h2h','recent_form','home_form','away_form']){
-   delete brief[key];json=JSON.stringify(brief);if(json.length<=7600)break;
-  }
+ let json=JSON.stringify(dossier);
+ // Réduction déterministe des champs secondaires si la fiche reste trop longue.
+ for(const key of ['derniers_resultats','confrontations_directes','forme_domicile','forme_exterieur','bilan_domicile','bilan_exterieur']){
+  if(json.length<=5000)break;
+  delete dossier[key];json=JSON.stringify(dossier);
  }
- if(json.length>7600){
-  // Dernier filet : réduit les grosses rubriques statistiques, jamais les identifiants du match.
-  for(const key of ['event_statistics','statistics','verified_statistics','basketball_analysis','expert_coupon_simulation','prediction']){
-   if(brief[key]&&typeof brief[key]==='object')trimDeep(brief[key]);
-   json=JSON.stringify(brief);if(json.length<=7600)break;
-  }
- }
- // Garantie finale : ne jamais laisser dépasser la taille acceptée par le relais Groq.
- // On réduit les détails les plus profonds en priorité et on conserve l'identité du match.
- if(json.length>7000){
-  const compact=(value,level=0)=>{
-   if(typeof value==='string')return value.slice(0,level===0?120:70);
-   if(!value||typeof value!=='object')return value;
-   if(Array.isArray(value))return value.slice(-1).map(item=>compact(item,level+1));
-   const out={};
-   const pairs=Object.entries(value);
-   for(const [key,item] of pairs.slice(0,level===0?18:3)){
-    const next=compact(item,level+1);
-    if(next!==undefined)out[key]=next;
-   }
-   return out;
-  };
-  let compacted=compact(brief);
-  json=JSON.stringify(compacted);
-  // Si une structure atypique reste volumineuse, retirer les rubriques secondaires,
-  // jamais les identifiants du match ni les statistiques principales en premier.
-  const keep=['sport','home','away','competition','date','venue','statistics','verified_statistics','event_statistics','basketball_analysis','expert_coupon_simulation','prediction'];
-  for(const key of Object.keys(compacted)){
-   if(json.length<=7000)break;
-   if(!keep.includes(key)){delete compacted[key];json=JSON.stringify(compacted);}
-  }
-  if(json.length>7000){
-   for(const key of ['expert_coupon_simulation','basketball_analysis','event_statistics','statistics','verified_statistics','prediction']){
-    if(compacted[key]&&typeof compacted[key]==='object')compacted[key]=compact(compacted[key],1);
-    json=JSON.stringify(compacted);
-    if(json.length<=7000)break;
-   }
+ for(const key of ['statistiques_evenement','analyse_basketball','modele_statistique','statistiques_verifiees','statistiques']){
+  if(json.length<=5000)break;
+  if(dossier[key]&&typeof dossier[key]==='object'){
+   dossier[key]=compact(dossier[key],2,key);
+   json=JSON.stringify(dossier);
   }
  }
- return json;
+ return json.length<=5000?json:JSON.stringify({rencontre:dossier.rencontre,statistiques:'Données trop volumineuses : analyser uniquement les éléments principaux transmis.'});
 }
 async function requestLocalAi(match){
  const button=$('askLocalAi'),state=$('localAiStatus'),output=$('localAiResult');
