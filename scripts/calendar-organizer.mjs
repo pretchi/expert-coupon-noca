@@ -243,6 +243,8 @@ for (const match of matches) {
     home_flag: match.home_flag ?? null,
     away_country: match.away_country ?? null,
     away_flag: match.away_flag ?? null,
+    sportapi_home_team_id: match.sportapi_home_team_id || match.home_team_id || null,
+    sportapi_away_team_id: match.sportapi_away_team_id || match.away_team_id || null,
     home_badge_url: resolvedTeamLogo(match, "home"),
     away_badge_url: resolvedTeamLogo(match, "away"),
     verified_statistics: matchStatistics.fixtures?.[String(match.id)] || null,
