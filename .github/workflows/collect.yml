@@ -114,11 +114,11 @@ jobs:
         run: |
           node --check scripts/collect-football-data-org.mjs
           node scripts/collect-football-data-org.mjs
-      - name: Collect OpenLigaDB football fixtures and results
+      - name: Collect OpenLigaDB football and basketball fixtures and results
         timeout-minutes: 3
         continue-on-error: true
         run: node scripts/collect-openligadb.mjs
-      - name: Collect public football fixtures, including ESPN
+      - name: Collect football fixtures and ESPN basketball scoreboards
         timeout-minutes: 8
         run: node scripts/collect.mjs
       - name: Collect worldwide SportScore basketball fixtures
@@ -132,7 +132,7 @@ jobs:
         timeout-minutes: 3
         continue-on-error: true
         run: node scripts/collect-espn-event-statistics.mjs
-      - name: Collect SportAPI.ai football fixtures
+      - name: Collect SportAPI.ai football and basketball fixtures
         timeout-minutes: 5
         continue-on-error: true
         env:
