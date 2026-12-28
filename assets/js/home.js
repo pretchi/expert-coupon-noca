@@ -742,15 +742,31 @@ async function requestLocalAi(match){
  const engineLabel=engine==='groq'?'Groq':'Ollama';
  let prompt;
  if(engine==='groq'){
-  // Groq travaille indépendamment : seuls les noms de l'affiche et la mission lui sont transmis.
+  const evidence={
+   statistics:match.statistics||null,
+   verified_statistics:match.verified_statistics||null,
+   event_statistics:match.event_statistics||null,
+   basketball_analysis:match.basketball_analysis||null,
+   head_to_head:match.head_to_head||null,
+   recent_results:match.recent_results||null,
+   prediction:match.prediction||null,
+   simulation:match.sport==='football'?(findFootballSimulation(match)||null):null,
+   source_records:Array.isArray(match.source_records)?match.source_records.slice(0,8):[]
+  };
+  let evidenceText=JSON.stringify(evidence);
+  if(evidenceText.length>14000)evidenceText=evidenceText.slice(0,14000)+' [données tronquées pour limiter la requête]';
   prompt=[
-   'Tu es un analyste sportif indépendant pour Expert Coupon.',
-   'Analyse la rencontre suivante de manière indépendante, sans reprendre les pronostics, statistiques calculées ou conclusions d’un autre moteur.',
-   'RENCONTRE : '+String(match.home||'Participant 1')+' — '+String(match.away||'Participant 2'),
+   'Tu es l’analyste sportif indépendant d’Expert Coupon.',
+   'Analyse la fiche complète et les statistiques vérifiées fournies. Comme Ollama, base-toi sur les mêmes données, sans inventer ni prétendre avoir effectué une recherche externe.',
+   'Donne 4 prédictions distinctes au maximum, classées de la plus fiable (degré 1) à la moins fiable (degré 4). Choisis les marchés adaptés au sport et aux statistiques réellement disponibles.',
+   'Pour chaque choix, indique : marché et sélection, probabilité estimée uniquement si calculable à partir des données, degré de fiabilité de 1 à 4 et justification courte.',
+   'N’utilise jamais les cotes des bookmakers pour construire ou classer les prédictions. Ne transforme pas une donnée absente en fait. Si les preuves ne permettent pas 4 choix solides, donne seulement ceux qui sont justifiés et explique pourquoi les autres sont écartés.',
    'SPORT : '+String(match.sport||'non précisé'),
-   'MISSION : réalise un diagnostic prudent de cette rencontre. Identifie les éléments importants à examiner (forme récente, confrontations, domicile/extérieur, statistiques pertinentes, absences et contexte), puis donne une conclusion uniquement si tu disposes d’éléments vérifiables.',
-   'RÈGLES : ne prétends pas avoir consulté des sources ou des données en direct si tu ne l’as pas fait. N’invente aucun chiffre, résultat, blessure, composition, statistique ou probabilité. Distingue clairement les faits vérifiés, les éléments non vérifiés et les données manquantes. Si tu ne peux pas vérifier les informations, dis-le explicitement et ne force aucun pronostic. Réponds en français, en 5 points maximum.'
-  ].join('\n\n');
+   'RENCONTRE : '+String(match.home||'participant 1')+' — '+String(match.away||'participant 2'),
+   'COMPÉTITION : '+String(match.competition||'non précisée'),
+   'DATE : '+String(match.date||'non précisée'),
+   'FICHE ET DONNÉES STRUCTURÉES : '+evidenceText
+  ].join('\\n\\n');
  }else{
   const evidence={
    statistics:match.statistics||null,
@@ -770,7 +786,7 @@ async function requestLocalAi(match){
    'Analyse uniquement les informations et statistiques fournies ci-dessous. N’invente aucune statistique, forme, blessure, composition, source, probabilité, cote ou résultat.',
    'Les cotes des bookmakers ne doivent jamais guider ton analyse.',
    'Si les statistiques ou historiques sont absents, indique clairement que les données sont insuffisantes et ne force aucun pronostic.',
-   'Réponds en français, en 5 points maximum : données disponibles et qualité des preuves ; tendances réellement observées ; comparaison des équipes/joueurs ; scénario prudent uniquement si les données le permettent ; limites et conclusion.',
+   'Donne 4 prédictions distinctes au maximum, classées de la plus fiable (degré 1) à la moins fiable (degré 4). Pour chaque choix : marché, sélection, probabilité estimée seulement si calculable, degré de fiabilité et justification courte. Choisis les marchés adaptés au sport. Si les données ne justifient pas 4 choix solides, donne-en moins et explique pourquoi. Les cotes bookmakers ne guident jamais l’analyse.',
    'SPORT : '+String(match.sport||'non précisé'),
    'RENCONTRE : '+String(match.home||'participant 1')+' — '+String(match.away||'participant 2'),
    'COMPÉTITION : '+String(match.competition||'non précisée'),
