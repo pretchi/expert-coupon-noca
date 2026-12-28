@@ -843,7 +843,7 @@ async function requestLocalAi(match){
     'Les conclusions peuvent concerner l’issue sportive, le score ou le total de points/buts, le rythme et les statistiques de performance adaptées à la discipline. Choisis uniquement les conclusions réellement soutenues par les données. Ne répète pas deux fois la même conclusion sous des formulations différentes. Il est normal d’en fournir moins de quatre si les preuves sont insuffisantes.',
     'FIABILITÉ : n’invente aucun chiffre, résultat, joueur, blessure, composition, source ou probabilité. Ne confonds jamais donnée absente et valeur zéro. Distingue les faits observés, les estimations du modèle et les hypothèses. Réponse courte, directe et dans l’ordre demandé.',
     'DONNÉES SPORTIVES DE LA RENCONTRE (JSON) : '+dossierText
-   ].join('\\n');
+   ].join('\n');
   }else{
    const evidence={
     statistics:match.statistics||null,
