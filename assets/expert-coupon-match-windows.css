@@ -1,0 +1,63 @@
+/* Expert Coupon — système universel des fenêtres de diagnostic (référence Calendrier) */
+:root{--ec-window-bg:#0b192c;--ec-window-panel:#0e2036;--ec-window-panel-2:#102641;--ec-window-line:#294b6d;--ec-window-gold:#f4c64f;--ec-window-text:#eaf2ff;--ec-window-muted:#9eb4cf}
+dialog:not(.inline-details),#matchDialog,#detail.dialog,.modal:not(.inline-details),.drawer-panel{
+ box-sizing:border-box!important;color:var(--ec-window-text)!important;background:var(--ec-window-bg)!important;
+ border:1px solid var(--ec-window-line)!important;border-radius:20px!important;
+ box-shadow:0 24px 80px #000b!important;max-width:min(720px,calc(100vw - 24px))!important;
+ max-height:90dvh!important;overflow:auto!important;overscroll-behavior:contain!important;
+ scrollbar-width:thin!important;scrollbar-color:#456789 #0b192c!important
+}
+dialog:not(.inline-details)::backdrop,#matchDialog::backdrop,#detail.dialog::backdrop{background:#020711d9!important;backdrop-filter:blur(5px)!important}
+dialog:not(.inline-details) h1,dialog:not(.inline-details) h2,dialog:not(.inline-details) h3,dialog:not(.inline-details) h4,
+#matchDialog h1,#matchDialog h2,#matchDialog h3,#matchDialog h4,#detail.dialog h1,#detail.dialog h2,#detail.dialog h3,#detail.dialog h4{
+ color:var(--ec-window-text)!important;line-height:1.35
+}
+dialog:not(.inline-details) p,dialog:not(.inline-details) li,#matchDialog p,#matchDialog li,#detail.dialog p,#detail.dialog li{line-height:1.6}
+dialog:not(.inline-details) section,dialog:not(.inline-details) .analysisnote,dialog:not(.inline-details) .market,
+dialog:not(.inline-details) .detailgrid>div,dialog:not(.inline-details) .predictionbox,
+#matchDialog .dossier-section,#detail.dialog #detailContent section{
+ min-width:0!important;color:var(--ec-window-text)!important;background:linear-gradient(145deg,var(--ec-window-panel),#09182a)!important;
+ border:1px solid #294766!important;border-radius:14px!important;box-shadow:none!important
+}
+dialog:not(.inline-details) small,#matchDialog small,#detail.dialog small{color:var(--ec-window-muted)!important}
+dialog:not(.inline-details) label,#matchDialog label,#detail.dialog label{color:#c7d8eb!important}
+dialog:not(.inline-details) input,dialog:not(.inline-details) select,dialog:not(.inline-details) textarea,
+#matchDialog input,#matchDialog select,#matchDialog textarea,#detail.dialog input,#detail.dialog select,#detail.dialog textarea{
+ max-width:100%;color:var(--ec-window-text)!important;background:#071629!important;border:1px solid #355675!important;border-radius:10px!important
+}
+dialog:not(.inline-details) button,#matchDialog button,#detail.dialog button{
+ border-radius:10px!important
+}
+dialog:not(.inline-details) .dossier-head,#matchDialog .dossier-head,
+dialog:not(.inline-details) .report-toolbar,#detail.dialog>.report-toolbar{
+ position:sticky!important;top:0!important;z-index:30!important;
+ background:#071629f5!important;border-bottom:1px solid #294b6d!important;
+ color:var(--ec-window-text)!important;backdrop-filter:blur(10px)!important
+}
+#detail.dialog #detailContent{background:transparent!important;color:var(--ec-window-text)!important}
+#detail.dialog #detailContent>h2{color:#f5f8ff!important}
+#detail.dialog #detailContent h3{color:var(--ec-window-gold)!important;border-color:#294b6d!important}
+#detail.dialog #detailContent p,#detail.dialog #detailContent li,#detail.dialog #detailContent td,#detail.dialog #detailContent th{color:#c5d5e7!important}
+#detail.dialog #detailContent details{background:#09182a!important;border-color:#294766!important}
+#detail.dialog #detailContent summary{color:#eaf2ff!important}
+#modal:not(.inline-details){width:min(720px,calc(100vw - 24px))!important;max-height:90dvh!important}
+#matchDialog{width:min(720px,calc(100vw - 24px))!important}
+#detail.dialog{width:min(720px,calc(100vw - 24px))!important;max-height:90dvh!important}
+dialog.inline-details{max-width:none!important;max-height:none!important;overflow:visible!important}
+@media(max-width:680px){
+ dialog:not(.inline-details),#matchDialog,#detail.dialog,.modal:not(.inline-details),.drawer-panel{
+  width:calc(100vw - 14px)!important;max-width:calc(100vw - 14px)!important;max-height:92dvh!important;
+  margin:auto!important;border-radius:16px!important
+ }
+ dialog:not(.inline-details) .dossier,#matchDialog .dossier{max-height:92dvh!important;padding:11px!important}
+ #detail.dialog #detailContent{display:grid!important;grid-template-columns:minmax(0,1fr)!important;gap:9px!important;padding:11px!important}
+ #detail.dialog #detailContent>*{grid-column:1/-1!important;min-width:0!important}
+ dialog:not(.inline-details) table,#matchDialog table,#detail.dialog table{display:block!important;max-width:100%!important;overflow-x:auto!important}
+ dialog:not(.inline-details) pre,#matchDialog pre,#detail.dialog pre{max-width:100%!important;white-space:pre-wrap!important;overflow-wrap:anywhere!important}
+ dialog:not(.inline-details) img,#matchDialog img,#detail.dialog img{max-width:100%;height:auto}
+ dialog.inline-details{width:100%!important}
+}
+@media(prefers-reduced-motion:no-preference){
+ dialog:not(.inline-details)[open]{animation:ecUniversalWindowIn .18s ease-out}
+ @keyframes ecUniversalWindowIn{from{opacity:0;transform:translateY(9px) scale(.99)}to{opacity:1;transform:translateY(0) scale(1)}}
+}
