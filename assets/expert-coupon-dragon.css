@@ -329,3 +329,63 @@ button:hover,.button:hover,.site-nav a:hover,.live-nav a:hover{
 @media(prefers-reduced-motion:reduce){
   body:after,.logo:after{animation:none!important}
 }
+
+
+/* DRAGON OVERRIDE — neutralise legacy blue homepage components */
+:root{
+  --bg:#080605!important;
+  --panel:#17100c!important;
+  --panel2:#21140e!important;
+  --line:#68402b!important;
+  --blue:#d94b2b!important;
+  --green:#d85a35!important;
+  --amber:#edbd70!important;
+}
+.mainnav{
+  background:linear-gradient(105deg,rgba(27,15,11,.98),rgba(9,7,6,.98))!important;
+  border:1px solid rgba(222,115,57,.36)!important;
+  border-radius:999px!important;
+  box-shadow:0 8px 26px rgba(0,0,0,.42),0 0 22px rgba(160,45,20,.12)!important;
+}
+.mainnav a{
+  color:#e7d5c0!important;
+  border:1px solid transparent!important;
+  border-radius:999px!important;
+  background:transparent!important;
+  box-shadow:none!important;
+}
+.mainnav a:hover,.mainnav a.navactive{
+  color:#fff0d6!important;
+  background:linear-gradient(120deg,rgba(153,42,25,.72),rgba(111,48,20,.62))!important;
+  border-color:rgba(239,157,88,.56)!important;
+  box-shadow:0 5px 18px rgba(139,42,19,.25),inset 0 1px rgba(255,220,170,.12)!important;
+}
+.hero-premium{
+  background:
+    radial-gradient(ellipse at 82% 48%,rgba(197,62,27,.34),transparent 42%),
+    radial-gradient(ellipse at 70% 100%,rgba(235,104,37,.15),transparent 46%),
+    linear-gradient(112deg,#160d09 0%,#0b0807 58%,#1a0b08 100%)!important;
+  border-color:rgba(226,112,57,.58)!important;
+  box-shadow:0 24px 64px rgba(0,0,0,.68),0 0 38px rgba(164,47,20,.16),inset 0 1px rgba(255,211,151,.08)!important;
+}
+.hero-premium:before{
+  background:
+    linear-gradient(90deg,rgba(12,8,6,.98) 0%,rgba(12,8,6,.86) 42%,rgba(12,8,6,.18) 100%),
+    repeating-linear-gradient(125deg,transparent 0 72px,rgba(255,132,67,.035) 73px 74px)!important;
+}
+.hero-premium:after{
+  background:radial-gradient(ellipse at 65% 80%,rgba(208,63,27,.22),transparent 68%)!important;
+}
+.hero-copy .eyebrow,.hero-copy h2 span{color:#f0bd72!important}
+.hero-copy h2{color:#fff0dc!important;text-shadow:0 3px 28px rgba(211,76,32,.2)!important}
+.hero-copy p,.hero-copy p:first-of-type{color:#e6d4c0!important}
+.hero-artwork{opacity:.9!important}
+.stadium-ring,.ring-two{border-color:rgba(211,89,43,.25)!important;box-shadow:0 0 48px rgba(200,62,28,.12),inset 0 0 35px rgba(200,62,28,.08)!important}
+.hero-number{color:rgba(255,213,166,.035)!important;text-shadow:0 0 60px rgba(220,75,32,.12)!important}
+.hero-ball{filter:drop-shadow(0 10px 28px rgba(205,70,28,.35))!important}
+.dayheading,.daychip,.matchtime,.prioritytag,.tab.active,.filter.active{
+  background:linear-gradient(120deg,rgba(119,35,22,.78),rgba(47,25,16,.94))!important;
+  border-color:rgba(218,117,66,.52)!important;
+  color:#ffe2bd!important;
+}
+.matchtime,.dayheading .day-chevron{color:#ffd18c!important}
