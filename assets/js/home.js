@@ -720,76 +720,35 @@ async function requestGrokStats(match){
 async function requestLocalAi(match){
  const button=$('askLocalAi'),state=$('localAiStatus'),output=$('localAiResult');
  if(localAiBusy||!match)return;
- let prompt='';
- if(match.sport==='basketball'){
-  const basket=match.basketball_analysis||{},home=basket.home||{},away=basket.away||{},projection=basket.projection||{};
-  const n=Number(basket.sample?.home??home.sample_size),m=Number(basket.sample?.away??away.sample_size);
-  const validProjection=Number.isFinite(Number(projection.home_points))&&Number.isFinite(Number(projection.away_points));
-  if(basket.status!=='available'||!validProjection||n<1||m<1){
-   state.textContent='Analyse IA non lancée.';
-   output.textContent='Analyse basket non lancée : historique ou projection vérifiée insuffisants. Aucun chiffre ne sera créé.';
-   return;
-  }
-  const pct=x=>Number.isFinite(Number(x))?Number(x).toFixed(1)+'%':'non disponible';
-  const recent=(team)=>Array.isArray(team.recent_results)?team.recent_results.slice(0,5).map(x=>{
-   const score=Number.isFinite(Number(x.points_for))&&Number.isFinite(Number(x.points_against))?x.points_for+'-'+x.points_against:'score indisponible';
-   return (x.date||'date inconnue')+' vs '+(x.opponent||'adversaire inconnu')+' : '+score+' ('+(x.result||'?')+')';
-  }).join(' ; '):'non disponibles';
-  prompt='Réponds en 5 points courts : forme comparée ; avantage domicile/extérieur ; lecture des points marqués/encaissés et de la projection ; cohérence des tendances de total ; limites et décision prudente.\n'+
-   'Ne recalcule pas les statistiques. Ne transforme pas un échantillon de 5 ou 10 matchs en certitude. N’invente aucune blessure, composition, probabilité ou cote. Si les signaux se contredisent, explique-le et ne force pas de sélection.\n\n'+
-   'RENCONTRE : '+match.home+' — '+match.away+' ('+(match.competition||'compétition non précisée')+')\n'+
-   'ÉCHANTILLON : '+n+' matchs '+match.home+' ; '+m+' matchs '+match.away+'.\n'+
-   match.home+' : '+home.wins+' victoires, '+home.losses+' défaites ; moyenne '+home.average_points_for+' marqués / '+home.average_points_against+' encaissés ; forme récente '+(home.last5?.form||'non disponible')+'.\n'+
-   match.away+' : '+away.wins+' victoires, '+away.losses+' défaites ; moyenne '+away.average_points_for+' marqués / '+away.average_points_against+' encaissés ; forme récente '+(away.last5?.form||'non disponible')+'.\n'+
-   'Domicile '+match.home+' : '+(home.venue_split?.home?.sample_size??'n/d')+' matchs, '+(home.venue_split?.home?.average_points_for??'n/d')+' marqués / '+(home.venue_split?.home?.average_points_against??'n/d')+' encaissés.\n'+
-   'Extérieur '+match.away+' : '+(away.venue_split?.away?.sample_size??'n/d')+' matchs, '+(away.venue_split?.away?.average_points_for??'n/d')+' marqués / '+(away.venue_split?.away?.average_points_against??'n/d')+' encaissés.\n'+
-   'Seuils de total historiques '+match.home+' : '+(home.total_thresholds||[]).slice(0,4).map(x=>x.line+' points dépassés '+x.over_count+'/'+(x.sample_size||n)).join(' ; ')+' ; '+match.away+' : '+(away.total_thresholds||[]).slice(0,4).map(x=>x.line+' points dépassés '+x.over_count+'/'+(x.sample_size||m)).join(' ; ')+'.\n'+
-   'Projection calculée : '+match.home+' '+Number(projection.home_points).toFixed(1)+' — '+match.away+' '+Number(projection.away_points).toFixed(1)+' ; total '+(Number.isFinite(Number(projection.total_points))?Number(projection.total_points).toFixed(1):'non disponible')+' ; tendance '+(projection.lean||'non précisée')+'.\n'+
-   'Derniers résultats domicile : '+recent(home)+'\nDerniers résultats extérieur : '+recent(away);
- }else if(match.sport==='football'){
-  const simulation=findFootballSimulation(match);
-  if(!simulation){
-   state.textContent='Analyse IA non lancée.';
-   output.textContent='Aucune simulation football calculée pour cette rencontre. Le moteur IA interprète uniquement les chiffres vérifiés déjà disponibles.';
-   return;
-  }
-  const outcomes=(simulation.markets?.result_1x2||[]).filter(x=>Number.isFinite(Number(x.probability_percent))&&['1','X','2'].includes(String(x.selection)));
-  if(outcomes.length!==3||!Number.isFinite(Number(simulation.expected_goals?.home))||!Number.isFinite(Number(simulation.expected_goals?.away))){
-   state.textContent='Analyse IA non lancée.';
-   output.textContent='Données du simulateur football incomplètes : aucune interprétation ne sera inventée.';
-   return;
-  }
-  const labels={'1':'Victoire de '+match.home,'X':'Match nul','2':'Victoire de '+match.away};
-  const ranked=[...outcomes].sort((a,b)=>Number(b.probability_percent)-Number(a.probability_percent)),best=ranked[0];
-  const confidence=String(simulation.confidence||'limitée');
-  const decision=labels[best.selection]+' — scénario statistique prioritaire, confiance '+confidence+', non garanti.';
-  prompt=creerPrompt({
-   dom:String(match.home||'Équipe domicile').slice(0,60),ext:String(match.away||'Équipe extérieure').slice(0,60),
-   pDom:Number(outcomes.find(x=>x.selection==='1').probability_percent).toFixed(1),
-   pNul:Number(outcomes.find(x=>x.selection==='X').probability_percent).toFixed(1),
-   pExt:Number(outcomes.find(x=>x.selection==='2').probability_percent).toFixed(1),
-   butsDom:Number(simulation.expected_goals.home),butsExt:Number(simulation.expected_goals.away),
-   nDom:Number(simulation.evidence?.home_recent_matches)||0,nExt:Number(simulation.evidence?.away_recent_matches)||0,
-   confiance:confidence,decision,
-    marches:[
-     ...(simulation.markets?.total_goals_over||[]).slice(0,4).map(item=>'Total '+item.line+': + '+item.over_percent+'% / - '+item.under_percent+'%'),
-     simulation.markets?.both_teams_to_score?('Deux équipes marquent: oui '+simulation.markets.both_teams_to_score.yes_percent+'% / non '+simulation.markets.both_teams_to_score.no_percent+'%'):null,
-     ...(simulation.markets?.double_chance||[]).map(item=>item.selection+' '+item.probability_percent+'%')
-    ].filter(Boolean).join(' ; '),
-    provenance:(simulation.evidence?.home_recent_matches||0)+' matchs récents domicile et '+(simulation.evidence?.away_recent_matches||0)+' extérieur ; '+(simulation.evidence?.source_count||0)+' sources déclarées / '+(simulation.evidence?.source_domain_count||0)+' domaines ; dernier résultat '+(simulation.evidence?.latest_result_date||'date inconnue'),
-    limites:(simulation.limitations||[]).slice(0,3).join(' ; ')||'aucune limite détaillée fournie'
-  });
-  prompt+=buildFootballStatisticalBrief(match,simulation);
- }else{
-  state.textContent='Analyse IA non lancée.';
-  output.textContent='Interprétation locale disponible uniquement pour le football et le basketball.';
-  return;
- }
- prompt=await appendAgentContext(prompt,match);
  const engine=$('aiEngineSelect')?.value==='groq'?'groq':'ollama';
  const engineLabel=engine==='groq'?'Groq':'Ollama';
+ const evidence={
+  statistics:match.statistics||null,
+  verified_statistics:match.verified_statistics||null,
+  event_statistics:match.event_statistics||null,
+  basketball_analysis:match.basketball_analysis||null,
+  head_to_head:match.head_to_head||null,
+  recent_results:match.recent_results||null,
+  prediction:match.prediction||null,
+  simulation:match.sport==='football'?(findFootballSimulation(match)||null):null,
+  source_records:Array.isArray(match.source_records)?match.source_records.slice(0,8):[]
+ };
+ let evidenceText=JSON.stringify(evidence);
+ if(evidenceText.length>14000)evidenceText=evidenceText.slice(0,14000)+' [données tronquées pour limiter la requête]';
+ const prompt=[
+  'Tu es l’assistant d’analyse sportive indépendant d’Expert Coupon.',
+  'Analyse uniquement les informations fournies ci-dessous. N’invente aucune statistique, forme, blessure, composition, source, probabilité, cote ou résultat.',
+  'Les cotes des bookmakers ne doivent jamais guider ton analyse.',
+  'Si les statistiques ou historiques sont absents, indique clairement que les données sont insuffisantes et ne force aucun pronostic.',
+  'Réponds en français, en 5 points maximum : données disponibles et qualité des preuves ; tendances réellement observées ; comparaison des équipes/joueurs ; scénario prudent uniquement si les données le permettent ; limites et conclusion.',
+  'SPORT : '+String(match.sport||'non précisé'),
+  'RENCONTRE : '+String(match.home||'participant 1')+' — '+String(match.away||'participant 2'),
+  'COMPÉTITION : '+String(match.competition||'non précisée'),
+  'DATE : '+String(match.date||'non précisée'),
+  'DONNÉES STRUCTURÉES : '+evidenceText
+ ].join('\n\n');
  localAiBusy=true;button.disabled=true;output.textContent='';
- state.textContent='Interprétation des données vérifiées + contexte des agents avec '+engineLabel+'…';
+ state.textContent='Envoi de la demande à '+engineLabel+'…';
  const controller=new AbortController();
  const timeout=setTimeout(()=>controller.abort(),engine==='groq'?90000:60000);
  try{
@@ -802,10 +761,10 @@ async function requestLocalAi(match){
   if(!response.ok)throw new Error(data.error||('Erreur HTTP '+response.status+'.'));
   if(!data.success||!data.analysis)throw new Error('Aucune interprétation reçue.');
   output.textContent=data.analysis;
-  state.textContent='Interprétation '+engineLabel+' · '+(match.sport==='basketball'?'basketball':'football')+' · données statistiques existantes';
+  state.textContent='Analyse IA terminée avec '+engineLabel+' · '+String(match.sport||'sport')+'.';
  }catch(error){
-  state.textContent='Interprétation '+engineLabel+' indisponible.';
-  output.textContent=error?.name==='AbortError'?'Interprétation interrompue : réponse trop lente.':error instanceof Error?error.message:String(error);
+  state.textContent='Analyse IA '+engineLabel+' indisponible.';
+  output.textContent=error?.name==='AbortError'?'Analyse interrompue : réponse trop lente.':error instanceof Error?error.message:String(error);
  }finally{
   clearTimeout(timeout);localAiBusy=false;button.disabled=false;
  }
