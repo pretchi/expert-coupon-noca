@@ -110,13 +110,22 @@ const competitionPriority = league => {
   const name = String(league.leagueName || "").normalize("NFKD")
     .replace(/[\\u0300-\\u036f]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, " ").trim();
   const shortcut = String(league.leagueShortcut || "").toLowerCase();
+  // Protect major German football and basketball competitions from being
+  // pushed out by lower-priority catalogue entries under the 12-request cap.
+  if (league.sport === "basketball") {
+    if (["bbl","easycreditbbl","basketballbundesliga"].includes(shortcut) ||
+        /basketball bundesliga|easycredit bbl|easycredit basketball bundesliga/.test(name)) return 4;
+    if (["proa","pro-a","dbbl","dbbl1","dbbl2"].includes(shortcut) ||
+        /basketball pro ?a|women.*basketball bundesliga|damen basketball bundesliga|dbbl/.test(name)) return 5;
+    return 100;
+  }
   // Stable shortcuts handle season suffixes and German spelling variants.
   if (shortcut === "bl1" || /1 fussball bundesliga|1 bundesliga/.test(name)) return 1;
   if (shortcut === "bl2" || /2 fussball bundesliga|2 bundesliga/.test(name)) return 2;
   if (shortcut === "bl3" || /3 fussball liga|3 liga/.test(name)) return 3;
   if (shortcut === "dfb" || /dfb pokal|german cup/.test(name)) return 4;
-  if (shortcut === "ere" || /eredivisie/.test(name)) return 5;
-  if (["fbl","ffb1","ffb2"].includes(shortcut) || /frauen.*bundesliga|womens bundesliga/.test(name)) return 6;
+  if (shortcut === "ere" || /eredivisie/.test(name)) return 6;
+  if (["fbl","ffb1","ffb2"].includes(shortcut) || /frauen.*bundesliga|womens bundesliga/.test(name)) return 7;
   if (/premier league/.test(name) && /england|2026 2027/.test(name)) return 7;
   if (/champions league/.test(name)) return 8;
   if (/europa league/.test(name)) return 9;
@@ -137,8 +146,8 @@ const countryForCompetition = league => {
   const shortcut = String(league.leagueShortcut || "").toLowerCase();
   const name = String(league.leagueName || "").normalize("NFKD")
     .replace(/[\\u0300-\\u036f]/g, "").toLowerCase();
-  if (["bl1","bl2","bl3","dfb","fbl","ffb1","ffb2"].includes(shortcut) ||
-      /fussball bundesliga|dfb pokal/.test(name)) return "Germany";
+  if (["bl1","bl2","bl3","dfb","fbl","ffb1","ffb2","bbl","easycreditbbl","basketballbundesliga","proa","pro-a","dbbl","dbbl1","dbbl2"].includes(shortcut) ||
+      /fussball bundesliga|dfb pokal|basketball bundesliga|easycredit bbl|basketball pro ?a|women.*basketball bundesliga|damen basketball bundesliga|dbbl/.test(name)) return "Germany";
   if (shortcut === "ere" || /eredivisie/.test(name)) return "Netherlands";
   return "";
 };
