@@ -52,7 +52,7 @@ function applyDateTimeFilter(){
 
 function initials(name){return String(name||'?').trim().split(/\s+/).filter(Boolean).slice(0,2).map(x=>x[0]).join('').toUpperCase();}
 let teamLogoRegistry={};
-function normalizeLogoTeam(value){return String(value||'').normalize('NFD').replace(/[\\u0300-\\u036f]/g,'').toLowerCase().replace(/&/g,' and ').replace(/[^a-z0-9]+/g,' ').replace(/\\b(?:f c|c f|s c|a f c|fc|cf|sc|afc|club)\\b/g,' ').replace(/\\s+/g,' ').trim();}
+function normalizeLogoTeam(value){return String(value||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/&/g,' and ').replace(/[^a-z0-9]+/g,' ').replace(/\b(?:f c|c f|s c|a f c|fc|cf|sc|afc|club)\b/g,' ').replace(/\s+/g,' ').trim();}
 function logoFor(m,side){
  const sport=String(m.sport||'football').toLowerCase()==='basketball'?'basketball':'football';
  const name=normalizeLogoTeam(m[side]);
@@ -68,10 +68,10 @@ function logoFor(m,side){
  if(/^https:\\/\\/pretchi\\.github\\.io\\/expert-coupon-noca\\/data\\/team-logos\\/[a-z0-9._-]+\\.(?:png|svg|webp)$/i.test(direct))return direct;
  return '';
 }
-function teamHtml(m,side){const name=m[side],logo=logoFor(m,side),flag=m[side+'_flag'];const image=logo?'<img class="team-crest" src="'+esc(logo)+'" alt="Logo '+esc(name)+'" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.replaceWith(Object.assign(document.createElement(\'span\'),{className:\'crest-fallback\',textContent:\''+esc(initials(name))+'\'}))">':'<span class="crest-fallback">'+esc(initials(name))+'</span>';return '<span class="teamhead">'+image+'<span class="teamname">'+esc(name)+'</span></span><span class="teamcountry">'+(flag?esc(flag)+' ':'')+esc(m[side+'_country']||'Pays à confirmer')+'</span>';}
+function teamHtml(m,side){const name=m[side],logo=logoFor(m,side),flag=m[side+'_flag'];const image=logo?'<img class="team-crest" src="'+esc(logo)+'" alt="Logo '+esc(name)+'" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.remove()">':'<span class="crest-fallback">'+esc(initials(name))+'</span>';return '<span class="teamhead">'+image+'<span class="teamname">'+esc(name)+'</span></span><span class="teamcountry">'+(flag?esc(flag)+' ':'')+esc(m[side+'_country']||'Pays à confirmer')+'</span>';}
 async function loadBadges(){try{const response=await fetch('./data/sportapi-team-logos.json?v=2',{cache:'no-store'});if(!response.ok)return false;const payload=await response.json();teamLogoRegistry=payload&&payload.teams&&typeof payload.teams==='object'?payload.teams:{};return true;}catch{teamLogoRegistry={};return false;}}
 function competitionFlag(m){return m.home_flag&&m.away_flag&&m.home_country===m.away_country?m.home_flag:'';}
-async function loadBadges(){try{const response=await fetch('./data/sportapi-team-logos.json?v=1',{cache:'no-store'});if(!response.ok)return false;const payload=await response.json();teamLogoRegistry=payload&&payload.teams&&typeof payload.teams==='object'?payload.teams:{};return true;}catch{teamLogoRegistry={};return false;}}
+
 function dayTitle(day){return day.title||dateFmt.format(new Date(day.date+'T12:00:00Z'));}
 function matchId(m){return String(m.id??(m.home+'-'+m.away+'-'+m.kickoff_utc));}
 const sportScoreFixtureCache=new Map(),sportScoreDetailCache=new Map();
@@ -219,7 +219,7 @@ function predictionMarkup(m){
 function findFootballSimulation(m){
  const direct=simulationByMatch.get(String(m?.id));
  if(direct)return direct;
- const key=value=>String(value||'').normalize('NFD').replace(/[\\u0300-\\u036f]/g,'').toLocaleLowerCase('fr').replace(/[^a-z0-9]/g,'');
+ const key=value=>String(value||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLocaleLowerCase('fr').replace(/[^a-z0-9]/g,'');
  const home=key(m?.home),away=key(m?.away);
  if(!home||!away)return null;
  for(const item of simulationByMatch.values()){
