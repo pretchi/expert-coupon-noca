@@ -816,7 +816,7 @@ async function requestLocalAi(match){
   state.textContent='Fiche complète chargée · envoi à '+engineLabel+'…';
   const response=await fetch(relayBase+'/analyze',{
    method:'POST',headers:{'Content-Type':'application/json'},
-   signal:controller.signal,body:JSON.stringify({match:prompt,mode:'groq_match_analysis',engine:'groq',match_id:String(match.id||''),sport:String(match.sport||''),home:String(match.home||''),away:String(match.away||''),competition:String(match.competition||''),date:String(match.date||'')})
+   signal:controller.signal,body:JSON.stringify({match:prompt,mode:'interpret',engine:'groq',match_id:String(match.id||''),sport:String(match.sport||''),home:String(match.home||''),away:String(match.away||''),competition:String(match.competition||''),date:String(match.date||'')})
   });
   const raw=await response.text();
   let data={};
