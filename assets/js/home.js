@@ -822,13 +822,35 @@ async function requestLocalAi(match){
   let data={};
   try{data=raw?JSON.parse(raw):{};}catch(parseError){throw new Error('Réponse du relais non JSON : '+raw.slice(0,500));}
   if(!response.ok)throw new Error(data.error||('Erreur HTTP '+response.status+'.'));
-  const answer=String(data.analysis??data.response??data.text??data.message??'').trim();
-  if(!answer)throw new Error('Le relais a répondu, mais aucun texte d’analyse n’est présent dans sa réponse : '+raw.slice(0,700));
-  output.textContent=answer;
+  const extractAnswer=value=>{
+   if(typeof value==='string')return value.trim();
+   if(Array.isArray(value))return value.map(extractAnswer).filter(Boolean).join('\n').trim();
+   if(!value||typeof value!=='object')return '';
+   for(const key of ['analysis','answer','response','text','content','output','result','data','message']){
+    if(value[key]!==undefined&&value[key]!==null){
+     const found=extractAnswer(value[key]);
+     if(found)return found;
+    }
+   }
+   if(Array.isArray(value.choices))return extractAnswer(value.choices);
+   return '';
+  };
+  const answer=extractAnswer(data);
+  if(!answer)throw new Error('Le relais a répondu, mais le texte est absent des champs reconnus. Réponse reçue : '+raw.slice(0,700));
+  output.hidden=false;
+  output.removeAttribute('hidden');
   output.style.display='block';
+  output.style.visibility='visible';
+  output.style.minHeight='90px';
+  output.style.padding='14px';
+  output.style.marginTop='10px';
+  output.style.background='#f4f8ed';
+  output.style.border='1px solid #dce8c8';
+  output.style.borderRadius='10px';
   output.style.whiteSpace='pre-wrap';
   output.style.overflowWrap='anywhere';
-  state.textContent='Fiche complète analysée par '+engineLabel+' · '+String(match.sport||'sport')+'.';
+  output.textContent=answer;
+  state.textContent='Réponse reçue de '+engineLabel+' · '+String(match.sport||'sport')+'.';
   output.scrollIntoView({behavior:'smooth',block:'nearest'});
  }catch(error){
   const detailError=error?.name==='AbortError'?'délai dépassé':error instanceof Error?error.message:String(error);
