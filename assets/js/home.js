@@ -3,7 +3,7 @@
 const API='./data/calendar.json';let all=[],sport='all',status='all',selectedDay='all',searchQuery='',homeWindowSignature='';
 let homeTeamLogoRegistry={};
 function normalizeHomeLogoTeam(value){return String(value||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/&/g,' and ').replace(/[^a-z0-9]+/g,' ').replace(/\b(?:f c|c f|s c|a f c|fc|cf|sc|afc|club)\b/g,' ').replace(/\s+/g,' ').trim();}
-function trustedHomeTeamLogoUrl(value){try{const u=new URL(String(value||''));return u.protocol==='https:'&&u.hostname==='pretchi.github.io'&&/^\/expert-coupon-noca\/data\/team-logos\/[a-z0-9._-]+\.(?:png|svg|webp)$/i.test(u.pathname)?u.href:'';}catch{return '';}}
+function trustedHomeTeamLogoUrl(value){try{const u=new URL(String(value||'')),host=u.hostname.toLowerCase();const trusted=host==='pretchi.github.io'||host==='espncdn.com'||host.endsWith('.espncdn.com')||host==='thesportsdb.com'||host.endsWith('.thesportsdb.com')||host==='sportapi.ai'||host.endsWith('.sportapi.ai')||host==='sportscore.com'||host.endsWith('.sportscore.com');return u.protocol==='https:'&&trusted?u.href:'';}catch{return '';}}
 async function applyTeamBadges(rows){
  try{const response=await fetch('./data/sportapi-team-logos.json?v=2',{cache:'no-store'});if(response.ok){const payload=await response.json();homeTeamLogoRegistry=payload&&payload.teams&&typeof payload.teams==='object'?payload.teams:homeTeamLogoRegistry;}}catch{}
  const resolve=(match,side)=>{
