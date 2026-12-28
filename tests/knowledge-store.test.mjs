@@ -14,7 +14,7 @@ test("moves fixture records into small shards and restores every record", async 
       { id: "fixture-" + i, sport: i % 2 ? "football" : "basketball", evidence: "verified-" + i }
     ]));
     const database = { version: 1, teams: { alpha: { name: "Alpha" } }, fixtures, sport_history: { basketball: { teams: { beta: { name: "Beta" } }, results: { game1: { score: "90-80" } } } } };
-    const written = await writeKnowledgeDatabase(database, { dataDir, shardCount: 8 });
+    const written = await writeKnowledgeDatabase(database, { dataDir, shardCount: 128 });
     assert.equal(written.fixtureCount, 150);
     assert.ok(written.shardCount > 1);
     const rootJson = JSON.parse(await fs.readFile(path.join(dataDir, "match-knowledge.json"), "utf8"));
