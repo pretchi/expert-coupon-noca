@@ -34,7 +34,7 @@ const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&
 const fmt=d=>{const x=new Date(d);return Number.isNaN(+x)?'Date non précisée':new Intl.DateTimeFormat('fr-FR',{dateStyle:'medium',timeStyle:'short',timeZone:'Africa/Algiers'}).format(x)};
 function competitionInfo(m){
  const country=String(m.country||m.competition_country||'').trim();
- const key=country.normalize('NFD').replace(/[\\u0300-\\u036f]/g,'').toLowerCase().replace(/&/g,'and').replace(/[^a-z]+/g,' ').trim();
+ const key=country.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/&/g,'and').replace(/[^a-z]+/g,' ').trim();
  const iso={
   'algeria':'DZ','argentina':'AR','australia':'AU','bahrain':'BH','bangladesh':'BD','belgium':'BE','brazil':'BR','cameroon':'CM','cambodia':'KH','canada':'CA','china':'CN','hong kong china':'HK','congo':'CG','cyprus':'CY','democratic republic of the congo':'CD','egypt':'EG','ethiopia':'ET','france':'FR','gabon':'GA','gambia':'GM','ghana':'GH','india':'IN','indonesia':'ID','iran':'IR','iraq':'IQ','ireland':'IE','israel':'IL','italy':'IT','ivory coast':'CI','jamaica':'JM','japan':'JP','jordan':'JO','kuwait':'KW','libya':'LY','malawi':'MW','malaysia':'MY','mali':'ML','mauritania':'MR','mexico':'MX','morocco':'MA','myanmar':'MM','niger':'NE','nigeria':'NG','northern ireland':'GB','oman':'OM','portugal':'PT','qatar':'QA','rwanda':'RW','saudi arabia':'SA','senegal':'SN','sierra leone':'SL','scotland':'GB-SCT','sudan':'SD','syria':'SY','tanzania':'TZ','thailand':'TH','togo':'TG','trinidad and tobago':'TT','tunisia':'TN','turkey':'TR','uganda':'UG','united arab emirates':'AE','united states':'US','england':'GB-ENG','wales':'GB-WLS','vietnam':'VN','zambia':'ZM','spain':'ES'
  };
@@ -62,7 +62,7 @@ function competitionInfo(m){
   [/primeira liga|portugal/,'Portugal','PT'],
   [/mls|united states/,'États-Unis','US'],
   [/liga mx|mexico/,'Mexique','MX'],
-  [/saudi|sau\\.1/,'Arabie saoudite','SA'],
+  [/saudi|sau\.1/,'Arabie saoudite','SA'],
   [/brazil|brasileirao/,'Brésil','BR'],
   [/argentina|primera division/,'Argentine','AR'],
   [/turkish|super lig/,'Turquie','TR'],
