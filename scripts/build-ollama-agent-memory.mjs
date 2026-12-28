@@ -145,8 +145,8 @@ if (process.argv[1] && import.meta.url === pathToFileURL(resolve(process.argv[1]
     fs.readFile(BOARD_PATH, "utf8").then(JSON.parse).catch(() => ({}))
   ]);
   const statIds = (reports.matches || []).filter(row => row.deep_review_selected === true).map(row => String(row.match_id));
-  const statistics = await readIndexedJson(STATS_PATH, { idsByCollection: { fixtures: statIds } }).catch(() => ({}));
-  const memory = buildOllamaAgentMemory(reports, learning, new Date().toISOString(), statistics, archive, board);
+  const statsData = await readIndexedJson(STATS_PATH, { idsByCollection: { fixtures: statIds } }).catch(() => ({}));
+  const memory = buildOllamaAgentMemory(reports, learning, new Date().toISOString(), statsData, archive, board);
   await fs.writeFile(OUTPUT_PATH, JSON.stringify(memory) + "\n");
   console.log("Ollama agent memory:", memory.matches.length, "match-specific reports;", memory.verified_learning.settled_verified_predictions, "verified settled forecasts;", (await fs.stat(OUTPUT_PATH)).size, "bytes.");
 }
