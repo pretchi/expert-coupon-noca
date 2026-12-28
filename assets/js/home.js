@@ -743,7 +743,7 @@ async function requestLocalAi(match){
  localAiBusy=true;button.disabled=true;output.textContent='';
  state.textContent='Chargement de la fiche complète…';
  const controller=new AbortController();
- const timeout=setTimeout(()=>controller.abort(),engine==='groq'?90000:60000);
+ const timeout=setTimeout(()=>controller.abort(),engine==='groq'?180000:60000);
  try{
   // Charger le dossier dédié avant l'envoi Groq : le calendrier ne contient qu'un résumé.
   if(engine==='groq'){
@@ -772,15 +772,16 @@ async function requestLocalAi(match){
     return clean;
    };
    const dossierText=JSON.stringify(removeBookmakerData(match));
-   if(dossierText.length>27000)throw new Error('La fiche dépasse la limite sûre de transmission à Groq ('+dossierText.length+' caractères). Aucune donnée n’a été coupée.');
+   if(dossierText.length>90000)throw new Error('La fiche statistique dépasse 90 000 caractères. Transmission arrêtée pour éviter une fiche tronquée.');
    prompt=[
-    'Tu es l’analyste statistique indépendant d’Expert Coupon.',
-    'Tu reçois le dossier statistique complet chargé depuis le fichier détaillé de cette rencontre, et non le simple résumé du calendrier.',
-    'Exploite les statistiques vérifiées, échantillons, résultats récents, confrontations, analyses et simulations effectivement présents.',
-    'Les cotes et toutes les données des bookmakers ont été retirées : ne les demande pas et ne les utilise pas.',
-    'N’invente aucune statistique, aucun résultat, aucune blessure, aucune composition, aucune source ni aucune probabilité. Distingue une valeur absente d’une valeur réellement égale à zéro.',
-    'Donne jusqu’à 4 estimations sportives distinctes, adaptées à la discipline, classées de la plus solide à la moins solide. Pour chaque estimation : marché ou indicateur, sélection, confiance et justification très courte.',
-    'Une probabilité chiffrée est permise uniquement si elle est calculable à partir des données du dossier. Si les preuves sont insuffisantes, donne moins de choix et explique la limite.',
+    'Tu es l’analyste sportif indépendant d’Expert Coupon. Réponds en français, de façon structurée et concise.',
+    'IDENTIFICATION OBLIGATOIRE : traite uniquement cette rencontre. Les noms exacts des participants, la discipline, la compétition et la date sont fournis dans la fiche JSON. Commence par les rappeler.',
+    'Le dossier JSON transmis est la fiche détaillée du match, pas un simple résumé. Utilise les statistiques vérifiées, leurs périodes et leurs tailles d’échantillon, la forme récente, les résultats, les confrontations et les simulations disponibles.',
+    'PRODUIS 4 PRONOSTICS DISTINCTS au maximum, classés du plus solide au moins solide. Pour chacun, indique : marché, sélection, probabilité uniquement si elle est calculable, niveau de confiance et justification fondée sur les données.',
+    'Les 4 pronostics doivent être réellement distincts et adaptés à la discipline. Ne répète pas quatre formulations du même pari. Si les preuves ne justifient pas quatre choix, donne-en moins et explique pourquoi.',
+    'N’invente aucun chiffre, résultat, joueur, blessure, composition, source ou probabilité. Distingue toujours donnée absente et valeur zéro. Ne transforme jamais une moyenne historique en donnée en direct.',
+    'Les cotes et données des bookmakers sont exclues : ne les utilise jamais pour construire les pronostics.',
+    'Termine par un bref bilan : données fortes utilisées, données manquantes et principal risque d’incertitude.',
     'FICHE COMPLÈTE DU MATCH (JSON) : '+dossierText
    ].join('\n');
   }else{
@@ -815,7 +816,7 @@ async function requestLocalAi(match){
   state.textContent='Fiche complète chargée · envoi à '+engineLabel+'…';
   const response=await fetch(relayBase+'/analyze',{
    method:'POST',headers:{'Content-Type':'application/json'},
-   signal:controller.signal,body:JSON.stringify({match:prompt,mode:'interpret'})
+   signal:controller.signal,body:JSON.stringify({match:prompt,mode:'groq_match_analysis',engine:'groq',match_id:String(match.id||''),sport:String(match.sport||''),home:String(match.home||''),away:String(match.away||''),competition:String(match.competition||''),date:String(match.date||'')})
   });
   const raw=await response.text();
   let data={};
@@ -1280,7 +1281,7 @@ $('sports').addEventListener('click',e=>{const b=e.target.closest('[data-sport]'
 $('matches').addEventListener('click',e=>{const more=e.target.closest('[data-load-more]');if(more){visibleMatchLimit+=MATCHES_PER_BATCH;render();return;}const b=e.target.closest('[data-toggle-day]');if(!b)return;const key=b.dataset.toggleDay;if(collapsedDays.has(key))collapsedDays.delete(key);else collapsedDays.add(key);const expanded=!collapsedDays.has(key);b.setAttribute('aria-expanded',String(expanded));const panel=$('day-matches-'+key);if(panel)panel.hidden=!expanded;});
 $('calendarDays').addEventListener('click',e=>{const b=e.target.closest('[data-day]');if(!b)return;selectedDay=b.dataset.day;visibleMatchLimit=MATCHES_PER_BATCH;render();});
 $('filters').addEventListener('click',e=>{const b=e.target.closest('[data-status]');if(b){status=b.dataset.status;visibleMatchLimit=MATCHES_PER_BATCH;document.querySelectorAll('.filter').forEach(x=>x.classList.toggle('active',x===b));render();}});
-$('instantDiagnostic').addEventListener('click',()=>{const match=all.find(item=>String(item.id??(item.home+'-'+item.away+'-'+item.date))===$('modal').dataset.matchId);showInstantDiagnostic(match);});
+$('instantDiagnostic').addEventListener('click',()=>{const match=all.find(item=>String(item.id??(item.home+'-'+item.away+'-'+item.date))===$('modal').dataset.matchId);if($('aiEngineSelect')?.value==='groq')requestLocalAi(match);else showInstantDiagnostic(match);});
 $('askLocalAi').addEventListener('click',()=>{const match=all.find(item=>String(item.id??(item.home+'-'+item.away+'-'+item.date))===$('modal').dataset.matchId);requestLocalAi(match);});
 $('askGrokStats').addEventListener('click',()=>{const match=all.find(item=>String(item.id??(item.home+'-'+item.away+'-'+item.date))===$('modal').dataset.matchId);requestGrokStats(match);});
 $('refresh').addEventListener('click',load);$('close').addEventListener('click',()=>{const modal=$('modal');matchOpenRequest++;if(modal.open)modal.close();else modal.removeAttribute('open');modal.style.display='';modal.style.position='';modal.style.inset='';modal.style.zIndex='';delete modal.dataset.matchId;});/* Chargements effectués au démarrage : aucune reconstruction différée au passage d'une rubrique pendant le défilement. */load();const runSecondaryLoads=()=>{refreshSimulationData();refreshDataBank();refreshGroqReviewData();};if('requestIdleCallback' in window)requestIdleCallback(runSecondaryLoads,{timeout:1800});else setTimeout(runSecondaryLoads,1200);setInterval(()=>{const signature=filtered().map(m=>String(m.id)).join('|');if(signature!==homeWindowSignature)render();},60000);
