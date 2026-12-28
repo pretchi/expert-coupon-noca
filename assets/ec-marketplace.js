@@ -84,13 +84,13 @@ const init=()=>{
    const canonical=canonicalCompetition(competition,country),ck=key(sport,canonical,country);
    const originalAliases=[...new Set([competition,...(Array.isArray(m.competition_aliases)?m.competition_aliases:[])].map(x=>String(x||'').trim()).filter(Boolean))];
    const aliases=originalAliases.map(normComp).filter(Boolean);
-   const aliasKeys=aliases.map(a=>sport+'::'+normComp(country)+'::'+a);
+   const aliasCountry=canonicalCountry(competition,country);const aliasKeys=aliases.map(a=>sport+'::'+aliasCountry+'::'+a);
    let group=aliasKeys.map(k=>aliasIndex.get(k)).find(Boolean);
    if(!group)group=cm.get(ck);
    if(!group){group={key:ck,name:canonical.replace(/\b\w/g,c=>c.toLocaleUpperCase('fr')),sport,count:0,country,flag:String(m.country_flag||''),aliases:new Set(),sources:new Set(),domains:new Set(),matchIds:new Set()};cm.set(ck,group);}
    if(!group.country&&country)group.country=country;
    if(!group.flag)group.flag=String(m.country_flag||m.home_flag||m.away_flag||'');
-   for(const a of originalAliases)group.aliases.add(a);
+   for(const a of [...originalAliases,canonical])group.aliases.add(a);
    for(const k of aliasKeys)aliasIndex.set(k,group);
    const matchId=String(m.id||[m.home,m.away,m.date].join('|'));
    if(!group.matchIds.has(matchId)){group.matchIds.add(matchId);group.count++;}
