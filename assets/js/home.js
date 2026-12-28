@@ -737,46 +737,67 @@ async function requestGrokStats(match){
  }finally{grokStatsBusy=false;button.disabled=false;}
 }
 function buildGroqOptimizedDossier(match){
- // Groq reçoit uniquement les cases sportives principales, jamais la fiche UI complète.
- const excluded=/odds|bookmaker|bet365|betfair|unibet|stake|parions|cote|logo|badge|flag|crest|image|icon|html|markup|css|svg|debug|cache|raw|description|comment|article|news|url|html|widget|layout/i;
+ // Résumé borné : conserve les rubriques sportives prioritaires et réduit les historiques.
+ const excluded=/odds|bookmaker|bet365|betfair|unibet|stake|parions|cote|logo|badge|flag|crest|image|icon|html|markup|css|svg|debug|cache|raw|description|comment|article|news|url|widget|layout/i;
  const clean=(value,key='',depth=0)=>{
-  if(value==null||depth>5||excluded.test(key))return undefined;
-  if(typeof value==='string')return value.length>220?value.slice(0,220):value;
+  if(value==null||depth>4||excluded.test(key))return undefined;
+  if(typeof value==='string')return value.length>140?value.slice(0,140):value;
   if(typeof value!=='object')return value;
-  if(Array.isArray(value))return value.slice(-4).map(x=>clean(x,'',depth+1)).filter(x=>x!==undefined);
+  if(Array.isArray(value))return value.slice(-3).map(x=>clean(x,'',depth+1)).filter(x=>x!==undefined);
   const out={};
-  for(const [k,v] of Object.entries(value)){
-   if(excluded.test(k)||v==null)continue;
+  const entries=Object.entries(value).filter(([k,v])=>v!=null&&!excluded.test(k));
+  // Les champs numériques/statistiques passent avant les métadonnées secondaires.
+  entries.sort(([a],[b])=>Number(/sample|count|average|rate|percent|goal|point|shot|corner|card|foul|win|draw|loss|form|result|score|home|away|source/i.test(b))-Number(/sample|count|average|rate|percent|goal|point|shot|corner|card|foul|win|draw|loss|form|result|score|home|away|source/i.test(a)));
+  for(const [k,v] of entries.slice(0,16)){
    const item=clean(v,k,depth+1);
    if(item!==undefined)out[k]=item;
-   if(Object.keys(out).length>=28)break;
   }
   return out;
  };
- const keys=['sport','home','away','competition','date','venue','statistics','verified_statistics','event_statistics','home_record','away_record','home_form','away_form','recent_form','recent_results','head_to_head','h2h','prediction','expert_coupon_simulation','basketball_analysis'];
+ const priority=['sport','home','away','competition','date','venue','statistics','verified_statistics','event_statistics','basketball_analysis','expert_coupon_simulation','prediction','home_record','away_record','home_form','away_form','recent_form','recent_results','head_to_head','h2h'];
  const brief={};
- for(const key of keys)if(match[key]!==undefined&&match[key]!==null){
+ for(const key of priority)if(match[key]!==undefined&&match[key]!==null){
   const value=clean(match[key],key);
   if(value!==undefined)brief[key]=value;
  }
- // Quelques statistiques spécifiques au sport peuvent porter un autre nom.
+ // Autres rubriques sportives utiles, limitées pour éviter les champs volumineux parasites.
  for(const [key,value] of Object.entries(match)){
-  if(brief[key]!==undefined||excluded.test(key))continue;
-  if(/stat|form|record|result|recent|h2h|simulation|prediction|standings|ranking/i.test(key)){
-   const item=clean(value,key);
-   if(item!==undefined)brief[key]=item;
-  }
+  if(Object.prototype.hasOwnProperty.call(brief,key)||excluded.test(key)||!/(stat|form|record|result|recent|h2h|simulation|prediction|standings|ranking)/i.test(key))continue;
+  const item=clean(value,key);
+  if(item!==undefined&&Object.keys(brief).length<25)brief[key]=item;
  }
+ const trimDeep=(value,level=0)=>{
+  if(!value||typeof value!=='object'||level>5)return;
+  if(Array.isArray(value)){
+   if(value.length>1)value.splice(0,value.length-1);
+   value.forEach(item=>trimDeep(item,level+1));
+   return;
+  }
+  const entries=Object.entries(value);
+  if(entries.length>8)for(const [key] of entries.slice(8))delete value[key];
+  Object.values(value).forEach(item=>trimDeep(item,level+1));
+ };
  let json=JSON.stringify(brief);
- // Réduction déterministe : ne jamais transmettre une fiche volumineuse à Groq.
- if(json.length>8000){
+ // Réduction progressive des détails secondaires, sans bloquer l'analyse.
+ if(json.length>7600){
   for(const key of ['source_records','head_to_head','h2h','recent_results','recent_form','home_form','away_form','event_statistics']){
-   if(Array.isArray(brief[key]))brief[key]=brief[key].slice(-2);
-   else if(brief[key]&&typeof brief[key]==='object')for(const [k,v] of Object.entries(brief[key]))if(Array.isArray(v))brief[key][k]=v.slice(-2);
+   if(Array.isArray(brief[key]))brief[key]=brief[key].slice(-1);
+   else if(brief[key]&&typeof brief[key]==='object')trimDeep(brief[key]);
   }
   json=JSON.stringify(brief);
  }
- if(json.length>8000)throw new Error('Les cases statistiques principales dépassent 8 000 caractères après réduction. La fiche complète n’est pas envoyée.');
+ if(json.length>7600){
+  for(const key of ['source_records','recent_results','head_to_head','h2h','recent_form','home_form','away_form']){
+   delete brief[key];json=JSON.stringify(brief);if(json.length<=7600)break;
+  }
+ }
+ if(json.length>7600){
+  // Dernier filet : réduit les grosses rubriques statistiques, jamais les identifiants du match.
+  for(const key of ['event_statistics','statistics','verified_statistics','basketball_analysis','expert_coupon_simulation','prediction']){
+   if(brief[key]&&typeof brief[key]==='object')trimDeep(brief[key]);
+   json=JSON.stringify(brief);if(json.length<=7600)break;
+  }
+ }
  return json;
 }
 async function requestLocalAi(match){
