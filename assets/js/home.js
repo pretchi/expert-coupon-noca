@@ -835,12 +835,20 @@ async function requestLocalAi(match){
    };
    const dossierText=buildGroqOptimizedDossier(removeBookmakerData(match));
    prompt=[
-    'RÔLE : tu es le pronostiqueur et analyste sportif d’Expert Coupon. Ta mission est de DONNER UN AVIS ARGUMENTÉ SUR L’ISSUE DU MATCH, pas de décrire la fiche.',
-    'INTERDICTION : ne résume pas la fiche, ne répète pas les équipes, les statistiques, les pourcentages, les moyennes, les séries ou les résultats déjà transmis. Ne fais pas une liste des données. Elles servent uniquement à construire ton jugement.',
-    'RAISONNEMENT OBLIGATOIRE : compare réellement les deux adversaires, repère lequel présente les arguments les plus convaincants, confronte la forme aux statistiques et au modèle, évalue les points forts/faibles et identifie ce qui peut faire basculer le match. Explique les conséquences de ces éléments, pas leur simple existence.',
-    'RÈGLE ABSOLUE — AUCUN PARI FORCÉ : tu n’as aucune obligation de proposer un pari. Par défaut, conclus « PAS DE PARI FIABLE ». Tu ne peux proposer une sélection que si plusieurs données réelles et vérifiées, suffisamment nombreuses et pertinentes, convergent clairement vers le même marché et montrent un avantage net. Si les données sont rares, anciennes, contradictoires, peu fiables, ou si le match est trop incertain, refuse le pari. Le simple fait qu’un scénario soit le plus probable ne suffit PAS à en faire un pari fiable. Ne transforme jamais une intuition en sélection.',
-    'FORMAT DE RÉPONSE COURT : 1) MON AVIS : jugement sur le match. 2) SCÉNARIO ATTENDU : déroulement possible, sans le présenter comme certain. 3) DÉCISION : sélection uniquement si les critères stricts sont remplis, sinon écrire exactement « PAS DE PARI FIABLE ». 4) CONFIANCE : faible/moyenne/élevée. 5) RISQUE PRINCIPAL : ce qui rend le match incertain.',
-    'Justifie chaque conclusion par l’interprétation des preuves, sans recopier les valeurs. Si les données sont insuffisantes ou contradictoires, explique précisément pourquoi et abaisse la confiance. N’invente aucun fait, chiffre, joueur, blessure, composition, source, résultat ni probabilité. Les bookmakers ne doivent jamais influencer ton avis. Ne fais aucun audit du site.',
+    'RÔLE : tu es un analyste football professionnel. Tu évalues une rencontre à venir et estimes l’issue la plus probable à partir des seules données fournies.',
+    'RÈGLES : base-toi uniquement sur les données transmises. N’invente aucune statistique, blessure, absence, composition, source ou résultat. Si une information manque, indique-le clairement et réduis le niveau de confiance. Distingue les faits vérifiés des éléments indisponibles. Ne présente jamais une issue comme certaine.',
+    'PROBABILITÉS : donne les probabilités victoire domicile (1), match nul (N) et victoire extérieur (2). Elles doivent être cohérentes avec les données et totaliser exactement 100 %. Si les données sont trop limitées, indique que l’estimation est très incertaine ; ne prétends pas qu’elle est précise.',
+    'ANTI-RÉPÉTITION : ne recopie pas la fiche et ne déroule pas les chiffres un par un. Interprète les éléments utiles, compare les équipes et explique brièvement leur influence sur le match.',
+    'FORMAT OBLIGATOIRE, en français, ton sobre et factuel :',
+    '1. CONTEXTE ET ENJEU : 2 phrases maximum.',
+    '2. FORME RÉCENTE : compare les deux équipes uniquement avec les résultats disponibles ; signale tout échantillon manquant.',
+    '3. CONFRONTATIONS DIRECTES : résume la tendance si des données vérifiées existent ; sinon indique « données indisponibles ».',
+    '4. ABSENCES ET EFFECTIF : mentionne uniquement les absences confirmées dans les données ; sinon indique « informations non fournies ».',
+    '5. FACTEURS CLÉS : 3 maximum, en expliquant leur impact probable.',
+    '6. PROBABILITÉS : 1 : X % · N : X % · 2 : X % (total obligatoire : 100 %).',
+    '7. ISSUE LA PLUS PROBABLE ET SCORE INDICATIF : donne une estimation prudente, jamais une certitude.',
+    '8. CONFIANCE ET RISQUES : faible, moyenne ou élevée ; cite les principales limites et les informations manquantes.',
+    'N’ajoute aucune autre rubrique. Ne transforme pas automatiquement l’issue la plus probable en pari recommandé. Les bookmakers et les cotes ne doivent jamais influencer ton analyse. Ne fais aucun audit du site.',
     'DONNÉES DU MATCH (JSON) : '+dossierText
    ].join('\\n');
   }else{
