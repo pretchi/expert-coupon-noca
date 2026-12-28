@@ -11,7 +11,7 @@ async function applyTeamBadges(rows){
  }
 }
 let simulationByMatch=new Map(),simulationCoverage=null,basketballSimulationByMatch=new Map();
-let analysisVisibleLimit=80;
+let analysisVisibleLimit=80,groqReviewData=null;
 let localAiBusy=false;
 const collapsedDays=new Set();
 const MATCHES_PER_BATCH=80;
@@ -138,6 +138,24 @@ function matchCard(m,i){
  return '<button type="button" class="analysis-tile home-analysis-tile '+(indicators.hasStats&&indicators.hasPrediction?'home-complete-evidence':'')+'" data-home-match-id="'+esc(m.id)+'" aria-label="Ouvrir la fiche de '+esc(m.home)+' contre '+esc(m.away)+'"><span class="analysis-tile-top"><span>'+esc(info.flag||'🏟️')+' '+esc(m.competition||m.sport)+'</span><b>'+esc(timeLabel(m.date))+'</b></span><span class="analysis-tile-teams home-analysis-teams"><span class="home-analysis-team">'+homeLogo+'<strong>'+esc(m.home)+'</strong></span><i>VS</i><span class="home-analysis-team">'+awayLogo+'<strong>'+esc(m.away)+'</strong></span></span>'+ (indicatorsHtml?'<span class="home-data-indicators">'+indicatorsHtml+'</span>':'') +'<span class="analysis-tile-signal">'+esc(state)+'</span><span class="analysis-tile-bottom"><span>'+sourceCount+' source(s) recensée(s)</span><small>'+esc(matchDateFormatter.format(new Date(m.date)))+' · '+esc(timeLabel(m.date))+' · Toucher pour ouvrir la fiche</small></span></button>';
 }
 
+function groqMatchMarkup(match){
+ const report=groqReviewData||{};
+ const id=String(match?.id??match?.match_id??'');
+ const reviewed=(Array.isArray(report.reviewed_matches)?report.reviewed_matches:[]).find(item=>String(item.match_id)===id);
+ const legacy=String(report.match_id||'')===id?report:null;
+ const orders=(Array.isArray(report.orders)?report.orders:[]).filter(item=>String(item.match_id)===id);
+ const missing=Array.isArray(reviewed?.missing_evidence)?reviewed.missing_evidence:[];
+ const pending=Array.isArray(reviewed?.already_pending_agent_tasks)?reviewed.already_pending_agent_tasks:[];
+ const reviewText=legacy?.review||'';
+ const stamp=report.generated_at?' · mise à jour '+fmt(report.generated_at):'';
+ const state=reviewed?'Match examiné par Groq':legacy?'Ancien avis Groq disponible':'Aucun rapport Groq publié pour cette rencontre';
+ const missingHtml=missing.length?'<ul>'+missing.map(item=>'<li>'+esc(item)+'</li>').join('')+'</ul>':'';
+ const ordersHtml=orders.length?'<div class="prediction-subtitle">Missions Groq transmises</div><ul>'+orders.map(item=>'<li><b>'+esc(item.assigned_agent||'Agent')+'</b> · '+esc(item.task||'Mission non précisée')+' <small>('+esc(item.status||'en attente')+')</small></li>').join('')+'</ul>':'';
+ const pendingHtml=pending.length?'<div class="prediction-subtitle">Missions déjà en attente</div><ul>'+pending.map(item=>'<li>'+esc(item.agent||'Agent')+' · '+esc(item.task||'Mission')+' ('+esc(item.status||'en attente')+')</li>').join('')+'</ul>':'';
+ const overview=reviewed?.missing_evidence?.length?'Groq a identifié '+missing.length+' lacune(s) dans les nouvelles données collectées.':reviewed?'Aucune lacune listée dans le rapport reçu.':'';
+ if(!reviewed&&!legacy&&!orders.length)return '<section class="prediction-panel groq-coordination-panel"><div class="prediction-headline"><h5>COORDINATION GROQ</h5><span class="prediction-confidence">En attente</span></div><p class="prediction-note">'+esc(state)+'. Cette fiche ne doit pas être considérée comme contrôlée par Groq.</p></section>';
+ return '<section class="prediction-panel groq-coordination-panel"><div class="prediction-headline"><h5>COORDINATION GROQ</h5><span class="prediction-confidence">'+(orders.length?'Missions émises':reviewed?'Fiche examinée':'Avis existant')+'</span></div><p>'+esc(state)+esc(stamp)+'</p>'+(overview?'<p>'+esc(overview)+'</p>':'')+(missingHtml?'<div class="prediction-subtitle">Informations manquantes repérées</div>'+missingHtml:'')+ordersHtml+pendingHtml+(reviewText?'<div class="prediction-subtitle">Avis Groq enregistré</div><p class="prediction-note">'+esc(reviewText).replace(/\n/g,'<br>')+'</p>':'')+'<p class="prediction-note">Les missions indiquent des recherches à effectuer. Elles ne prouvent pas que les données ont déjà été récupérées ou vérifiées.</p></section>';
+}
 function footballEvidenceMarkup(m){
  const h=m?.statistics?.home||{},a=m?.statistics?.away||{},h2h=m?.head_to_head||{};
  const verified=m?.verified_statistics||{};
@@ -787,7 +805,7 @@ function detail(m){
  if(!m)return;
  $('modal').dataset.matchId=String(m.id??(m.home+'-'+m.away+'-'+m.date));
  const info=competitionInfo(m);
- $('predictionPanel').innerHTML=predictionMarkup(m)+simulationMarkup(m);
+ $('predictionPanel').innerHTML=groqMatchMarkup(m)+predictionMarkup(m)+simulationMarkup(m);
  $('modalTitle').textContent=m.home+' — '+m.away;
  $('modalSub').textContent=(m.competition||m.sport)+' · '+fmt(m.date);
  $('matchSport').textContent=String(m.sport||'SPORT').replace(/_/g,' ').toUpperCase();
@@ -1132,6 +1150,14 @@ async function refreshDataBank(){
   $('bankNote').textContent=(m.queued_deep_review_tasks??0)+' missions de collecte et de vérification restent en attente de preuves pour les nouvelles rencontres.';
  }catch(error){$('bankUpdated').textContent='Rapport temporairement indisponible';$('bankNote').textContent='La banque interne reste conservée. Les chiffres seront affichés au prochain chargement réussi du rapport.';}
 }
+async function refreshGroqReviewData(){
+ try{
+  const response=await fetch('./data/groq-review.json',{headers:{accept:'application/json'},cache:'no-store'});
+  if(!response.ok)throw Error('Rapport Groq indisponible');
+  groqReviewData=await response.json();
+  if(all.length)render();
+ }catch(error){groqReviewData=null;}
+}
 async function refreshSimulationData(){
  try{
   const response=await fetch('./data/simulation-lab.json',{headers:{accept:'application/json'},cache:'no-store'});
@@ -1220,7 +1246,7 @@ $('filters').addEventListener('click',e=>{const b=e.target.closest('[data-status
 $('instantDiagnostic').addEventListener('click',()=>{const match=all.find(item=>String(item.id??(item.home+'-'+item.away+'-'+item.date))===$('modal').dataset.matchId);showInstantDiagnostic(match);});
 $('askLocalAi').addEventListener('click',()=>{const match=all.find(item=>String(item.id??(item.home+'-'+item.away+'-'+item.date))===$('modal').dataset.matchId);requestLocalAi(match);});
 $('askGrokStats').addEventListener('click',()=>{const match=all.find(item=>String(item.id??(item.home+'-'+item.away+'-'+item.date))===$('modal').dataset.matchId);requestGrokStats(match);});
-$('refresh').addEventListener('click',load);$('close').addEventListener('click',()=>{const modal=$('modal');matchOpenRequest++;if(modal.open)modal.close();else modal.removeAttribute('open');modal.style.display='';modal.style.position='';modal.style.inset='';modal.style.zIndex='';delete modal.dataset.matchId;});/* Chargements effectués au démarrage : aucune reconstruction différée au passage d'une rubrique pendant le défilement. */load();const runSecondaryLoads=()=>{refreshSimulationData();refreshDataBank();};if('requestIdleCallback' in window)requestIdleCallback(runSecondaryLoads,{timeout:1800});else setTimeout(runSecondaryLoads,1200);setInterval(()=>{const signature=filtered().map(m=>String(m.id)).join('|');if(signature!==homeWindowSignature)render();},60000);
+$('refresh').addEventListener('click',load);$('close').addEventListener('click',()=>{const modal=$('modal');matchOpenRequest++;if(modal.open)modal.close();else modal.removeAttribute('open');modal.style.display='';modal.style.position='';modal.style.inset='';modal.style.zIndex='';delete modal.dataset.matchId;});/* Chargements effectués au démarrage : aucune reconstruction différée au passage d'une rubrique pendant le défilement. */load();const runSecondaryLoads=()=>{refreshSimulationData();refreshDataBank();refreshGroqReviewData();};if('requestIdleCallback' in window)requestIdleCallback(runSecondaryLoads,{timeout:1800});else setTimeout(runSecondaryLoads,1200);setInterval(()=>{const signature=filtered().map(m=>String(m.id)).join('|');if(signature!==homeWindowSignature)render();},60000);
 })();
 
 /* Rubrique En direct de l'accueil — données SportScore, sans inventer de scores */
