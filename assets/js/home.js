@@ -804,13 +804,21 @@ async function requestLocalAi(match){
    method:'POST',headers:{'Content-Type':'application/json'},
    signal:controller.signal,body:JSON.stringify({match:prompt,mode:'interpret'})
   });
-  const data=await response.json().catch(()=>({}));
+  const raw=await response.text();
+  let data={};
+  try{data=raw?JSON.parse(raw):{};}catch(parseError){throw new Error('Réponse du relais non JSON : '+raw.slice(0,500));}
   if(!response.ok)throw new Error(data.error||('Erreur HTTP '+response.status+'.'));
-  if(!data.success||!data.analysis)throw new Error('Aucune interprétation reçue.');
-  output.textContent=data.analysis;
-  state.textContent='Analyse IA terminée avec '+engineLabel+' · '+String(match.sport||'sport')+'.';
+  const answer=String(data.analysis??data.response??data.text??data.message??'').trim();
+  if(!answer)throw new Error('Le relais a répondu, mais aucun texte d’analyse n’est présent dans sa réponse : '+raw.slice(0,700));
+  output.textContent=answer;
+  output.style.display='block';
+  output.style.whiteSpace='pre-wrap';
+  output.style.overflowWrap='anywhere';
+  state.textContent='Réponse reçue de '+engineLabel+' · '+String(match.sport||'sport')+'.';
+  output.scrollIntoView({behavior:'smooth',block:'nearest'});
  }catch(error){
-  state.textContent='Analyse IA '+engineLabel+' indisponible.';
+  state.textContent='Erreur de retour '+engineLabel+'.';
+  output.style.display='block';
   output.textContent=error?.name==='AbortError'?'Analyse interrompue : réponse trop lente.':error instanceof Error?error.message:String(error);
  }finally{
   clearTimeout(timeout);localAiBusy=false;button.disabled=false;
