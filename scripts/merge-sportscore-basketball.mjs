@@ -5,11 +5,11 @@ const CACHE = "data/sportscore-basketball-cache.json";
 const now = Date.now();
 const end = now + 14 * 86400000;
 const read = async (path, fallback) => { try { return JSON.parse(await fs.readFile(path, "utf8")); } catch { return fallback; } };
-const normalize = value => String(value || "").normalize("NFD").replace(/[\\u0300-\\u036f]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, " ").trim();
+const normalize = value => String(value || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, " ").trim();
 const flagForCountry = value => {
   const key = normalize(value);
   const flags = {
-    "united states":"🇺🇸","usa":"🇺🇸","argentina":"🇦🇷","spain":"🇪🇸","france":"🇫🇷",
+    "united states":"🇺🇸","united states of america":"🇺🇸","usa":"🇺🇸","us":"🇺🇸","argentina":"🇦🇷","spain":"🇪🇸","france":"🇫🇷",
     "germany":"🇩🇪","italy":"🇮🇹","greece":"🇬🇷","turkey":"🇹🇷","turkiye":"🇹🇷",
     "serbia":"🇷🇸","lithuania":"🇱🇹","israel":"🇮🇱","australia":"🇦🇺","canada":"🇨🇦",
     "brazil":"🇧🇷","china":"🇨🇳","japan":"🇯🇵","south korea":"🇰🇷","united kingdom":"🇬🇧",
@@ -28,14 +28,14 @@ const imageUrl = value => {
 };
 const payload = await read(MATCHES, { matches: [] });
 const cache = await read(CACHE, { matches: [] });
-const rows = Array.isArray(payload.matches) ? payload.matches : [];
+const rows = (Array.isArray(payload.matches) ? payload.matches : []).filter(match => Number.isFinite(Date.parse(match.date || "")));
 const incoming = (Array.isArray(cache.matches) ? cache.matches : []).filter(match => {
   const kickoff = Date.parse(match.date || "");
   return match.sport === "basketball" && match.status === "upcoming" &&
     Number.isFinite(kickoff) && kickoff > now && kickoff <= end &&
     match.home && match.away && match.source_url;
 }).map(match => {
-  const country = match.country || match.competition_country || null;
+  const league = normalize(match.competition);\n  const country = match.country || match.competition_country || (/national basketball association|nba|g league|wnba/.test(league) ? "United States" : /argentinian|liga nacional/.test(league) ? "Argentina" : /spanish|acb|liga endesa/.test(league) ? "Spain" : /french|betclic elite/.test(league) ? "France" : null);
   const flag = flagForCountry(country);
   return {
     ...match,
