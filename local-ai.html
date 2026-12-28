@@ -2,7 +2,7 @@
 <html lang="fr">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#071426"><title>IA locale · Expert Coupon</title>
+<meta name="theme-color" content="#090706"><title>IA locale · Expert Coupon</title>
 <style>
 :root{color-scheme:dark;--bg:#071426;--panel:#10233a;--line:#203b59;--muted:#9bb0c8;--text:#edf5ff;--green:#67e6ae;--amber:#ffd17c;--red:#ff8d8d;--blue:#86c7ff}
 *{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 15% 0,#12345a 0,transparent 32%),var(--bg);color:var(--text);font:14px/1.55 system-ui,-apple-system,Segoe UI,sans-serif}
@@ -147,7 +147,7 @@ $("saveGroqEndpoint").addEventListener("click",async()=>{const v=$("groqRelayUrl
 let localGroqChatBusy=false,localGroqChatHistory=[];
 function addLocalGroqChatMessage(role,message){
  const area=$("localGroqChatMessages"),bubble=document.createElement("div");
- bubble.style.cssText="max-width:92%;padding:10px 12px;border-radius:12px;white-space:pre-wrap;overflow-wrap:anywhere;align-self:"+(role==="user"?"flex-end":"flex-start")+";background:"+(role==="user"?"rgba(80,120,190,.24)":"rgba(150,150,150,.13)")+";border:1px solid var(--line,#51452f)";
+ bubble.style.cssText="max-width:92%;padding:10px 12px;border-radius:12px;white-space:pre-wrap;overflow-wrap:anywhere;align-self:"+(role==="user"?"flex-end":"flex-start")+";background:"+(role==="user"?"rgba(174,65,29,.30)":"rgba(207,139,66,.12)")+";border:1px solid var(--line,#51452f)";
  const label=document.createElement("b");label.textContent=role==="user"?"Toi":"Groq";label.style.display="block";label.style.marginBottom="4px";
  const body=document.createElement("span");body.textContent=message;bubble.append(label,body);area.appendChild(bubble);area.scrollTop=area.scrollHeight;
 }
@@ -190,4 +190,6 @@ $("testGroq").addEventListener("click",async()=>{const btn=$("testGroq"),control
 Promise.all([loadReports(),checkRelay(),checkGroqRelay()]).catch(e=>{$("issues").textContent="Rapports indisponibles : "+e.message});
 setInterval(()=>{checkRelay();checkGroqRelay()},30000);
 </script><script src="./assets/ec-navigation.js?v=2" defer></script>
+
+<link rel="stylesheet" href="./assets/expert-coupon-dragon.css?v=8">
 </body></html>

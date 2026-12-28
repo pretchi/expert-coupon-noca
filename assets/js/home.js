@@ -3,7 +3,7 @@
 const API='./data/calendar.json';let all=[],sport='all',status='all',selectedDay='all',searchQuery='',homeWindowSignature='';
 let homeTeamLogoRegistry={};
 function normalizeHomeLogoTeam(value){return String(value||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/&/g,' and ').replace(/[^a-z0-9]+/g,' ').replace(/\b(?:f c|c f|s c|a f c|fc|cf|sc|afc|club)\b/g,' ').replace(/\s+/g,' ').trim();}
-function trustedHomeTeamLogoUrl(value){try{const u=new URL(String(value||''));return u.protocol==='https:'&&u.hostname==='pretchi.github.io'&&/^\/expert-coupon-noca\/data\/team-logos\/[a-z0-9._-]+\.(?:png|svg|webp)$/i.test(u.pathname)?u.href:'';}catch{return '';}}
+function trustedHomeTeamLogoUrl(value){try{const u=new URL(String(value||'')),host=u.hostname.toLowerCase();const trusted=host==='pretchi.github.io'||host==='espncdn.com'||host.endsWith('.espncdn.com')||host==='thesportsdb.com'||host.endsWith('.thesportsdb.com')||host==='sportapi.ai'||host.endsWith('.sportapi.ai')||host==='sportscore.com'||host.endsWith('.sportscore.com');return u.protocol==='https:'&&trusted?u.href:'';}catch{return '';}}
 async function applyTeamBadges(rows){
  try{const response=await fetch('./data/sportapi-team-logos.json?v=2',{cache:'no-store'});if(response.ok){const payload=await response.json();homeTeamLogoRegistry=payload&&payload.teams&&typeof payload.teams==='object'?payload.teams:homeTeamLogoRegistry;}}catch{}
  const resolve=(match,side)=>{
@@ -13,7 +13,7 @@ async function applyTeamBadges(rows){
   const entry=id?homeTeamLogoRegistry[sport+':'+String(id)]:null;
   if(entry&&entry.url&&entry.file&&entry.status!=='generic_logo_rejected'&&normalizeHomeLogoTeam(entry.name)===name)return entry.url;
   if(name){const exact=Object.values(homeTeamLogoRegistry).filter(team=>team.sport===sport&&team.url&&team.file&&team.status!=='generic_logo_rejected'&&normalizeHomeLogoTeam(team.name)===name);if(exact.length===1)return exact[0].url;}
-  const direct=match[side+'_badge_url']||'';
+  const direct=match[side+'_badge_url']||match[side+'_logo']||match[side+'_sportapi_logo']||match[side+'_team']?.logo_url||match[side+'_team']?.logo||'';
   return trustedHomeTeamLogoUrl(direct)||null;
  };
  for(const match of rows){match.home_badge_url=match.home_logo=resolve(match,'home');match.away_badge_url=match.away_logo=resolve(match,'away');}
@@ -62,6 +62,8 @@ function priorityScore(m){
  if(m.source)score+=2;
  if(m.venue)score+=1;
  if(m.home_country&&m.away_country)score+=1;
+ const verifiedStats=matchVerifiedStatCount(m);
+ if(verifiedStats>=8)score+=3;else if(verifiedStats>=4)score+=2;else if(verifiedStats>0)score+=1;
  if(hours<=72)score+=2;else if(hours<=168)score+=1;
  return score;
 }
@@ -99,7 +101,23 @@ function effectiveStatus(m){
  // Ne jamais déclarer un match terminé sur la seule base de sa date ou de son coup d'envoi.
  return 'unconfirmed';
 }
-function filtered(){const now=Date.now(),limit=now+24*60*60*1000;return all.filter(m=>{const currentStatus=effectiveStatus(m),kickoff=Date.parse(m.date);const matchesSport=sport==='all'||m.sport===sport;const terms=searchQuery.split(/\s+/).filter(Boolean);const matchesSearch=!terms.length||terms.every(term=>searchableText(m).includes(term));if(currentStatus!=='upcoming'||!Number.isFinite(kickoff)||!matchesSport||!matchesSearch)return false;return searchQuery?kickoff>now:kickoff<=limit;}).sort((a,b)=>Date.parse(a.date)-Date.parse(b.date));}
+function filtered(){
+ const now=Date.now(),limit=now+24*60*60*1000;
+ return all.filter(m=>{
+  const currentStatus=effectiveStatus(m),kickoff=Date.parse(m.date);
+  const matchesSport=sport==='all'||m.sport===sport;
+  const terms=searchQuery.split(/\s+/).filter(Boolean);
+  const matchesSearch=!terms.length||terms.every(term=>searchableText(m).includes(term));
+  if(currentStatus!=='upcoming'||!Number.isFinite(kickoff)||!matchesSport||!matchesSearch)return false;
+  return searchQuery?kickoff>now:kickoff<=limit;
+ }).sort((a,b)=>{
+  const dayOrder=dayKey(a.date).localeCompare(dayKey(b.date));
+  if(dayOrder)return dayOrder;
+  const statsOrder=matchVerifiedStatCount(b)-matchVerifiedStatCount(a);
+  if(statsOrder)return statsOrder;
+  return Date.parse(a.date)-Date.parse(b.date);
+ });
+}
 function sourceConfirmationCount(m){
  const calendarCount=Number(m.independent_source_count)||0;
  const calendarDomains=Array.isArray(m.source_domains)?m.source_domains.length:0;
@@ -123,9 +141,23 @@ function hasVerifiedStatValue(value,key=''){
  if(typeof value==='object')return Object.entries(value).some(([childKey,childValue])=>hasVerifiedStatValue(childValue,childKey));
  return false;
 }
+function verifiedStatValueCount(value,key=''){
+ if(value===null||value===undefined)return 0;
+ const statKey=/(goal|but|point|shot|tir|corner|carton|card|foul|faute|possession|rebound|assist|pass|save|tackle|offside|xg|expected|average|per_match|percent|rate|score|run|wicket|ace|break|set|serve|return|block|steal|turnover|free_throw|three_point)/i.test(key);
+ if(Array.isArray(value))return value.reduce((total,item)=>total+verifiedStatValueCount(item,key),0);
+ if(typeof value==='object')return Object.entries(value).reduce((total,[childKey,childValue])=>total+verifiedStatValueCount(childValue,childKey),0);
+ if(!statKey)return 0;
+ if(typeof value==='number')return Number.isFinite(value)?1:0;
+ if(typeof value==='string')return value.trim()!==''&&Number.isFinite(Number(value))?1:0;
+ return 0;
+}
+function matchVerifiedStatCount(m){
+ const core=Math.max(verifiedStatValueCount(m?.statistics),verifiedStatValueCount(m?.verified_statistics));
+ return core+verifiedStatValueCount(m?.event_statistics)+verifiedStatValueCount(m?.basketball_analysis?.home)+verifiedStatValueCount(m?.basketball_analysis?.away);
+}
 function matchDataIndicators(m){
  const stats=m?.statistics||{},basket=m?.basketball_analysis||{},event=m?.event_statistics;
- const hasStats=hasVerifiedStatValue(stats)||hasVerifiedStatValue(basket)||hasVerifiedStatValue(event);
+ const hasStats=hasVerifiedStatValue(stats)||hasVerifiedStatValue(m?.verified_statistics)||hasVerifiedStatValue(basket)||hasVerifiedStatValue(event);
  const simulation=typeof findFootballSimulation==='function'?findFootballSimulation(m):null;
  const eventMarkets=Array.isArray(m?.event_prediction_markets?.markets)&&m.event_prediction_markets.markets.length>0;
  const hasPrediction=!!simulation||m?.prediction?.status==='available'||basket.status==='available'||eventMarkets;

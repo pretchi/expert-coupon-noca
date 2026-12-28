@@ -9,6 +9,7 @@ on:
       - "scripts/collect.mjs"
       - "scripts/collect-diversified-sources.mjs"
       - "scripts/collect-sportscore-football.mjs"
+      - "scripts/collect-sportscore-basketball.mjs"
       - "scripts/collect-sportscore-context.mjs"
       - "scripts/collect-football-data-org.mjs"
       - "scripts/collect-openligadb.mjs"
@@ -86,6 +87,7 @@ jobs:
           node --check scripts/build-public-match-details.mjs
           node --check scripts/collect-diversified-sources.mjs
           node --check scripts/collect-sportscore-football.mjs
+          node --check scripts/collect-sportscore-basketball.mjs
           node --check scripts/collect-sportscore-context.mjs
           node --check scripts/collect-sportapi.mjs
           node --check scripts/collect-sportapi-team-statistics.mjs
@@ -113,7 +115,11 @@ jobs:
         timeout-minutes: 3
         continue-on-error: true
         run: node scripts/collect-openligadb.mjs
-      - name: Collect public football fixtures, including ESPN
+      - name: Collect worldwide SportScore basketball fixtures
+        timeout-minutes: 12
+        continue-on-error: true
+        run: node scripts/collect-sportscore-basketball.mjs
+      - name: Collect public football and basketball fixtures, including ESPN
         timeout-minutes: 8
         run: node scripts/collect.mjs
       - name: Collect recent ESPN football event statistics
@@ -148,6 +154,8 @@ jobs:
         run: node scripts/archive.mjs
       - name: Build the reusable sports knowledge base
         run: node scripts/build-knowledge-base.mjs
+      - name: Generate independent basketball predictions and markets
+        run: node scripts/simulate-basketball.mjs
       - name: Update the central source catalogue
         run: node scripts/update-source-registry.mjs
       - name: Organize matches by Algerian local day and kickoff time
@@ -177,6 +185,9 @@ jobs:
             data/matches-manifest.json \
             data/matches-shards/ \
             data/sportscore-football-cache.json \
+            data/sportscore-basketball-cache.json \
+            data/sportscore-basketball-details-cache.json \
+            data/sportscore-basketball-status.json \
             data/sportscore-football-details-cache.json \
             data/sportscore-football-status.json \
             data/sportscore-context-cache.json \
@@ -199,6 +210,7 @@ jobs:
             data/espn-event-statistics.json \
             data/espn-event-statistics-summary.json \
             data/match-statistics.json \
+            data/basketball-simulation-lab.json \
             data/tavily-discovery-status.json \
             data/secondary-fixture-evidence.json \
             data/secondary-sources-status.json \

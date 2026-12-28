@@ -55,7 +55,7 @@ if (SPORTAPI_ONLY) {
   await fs.mkdir("data", { recursive: true });
   await fs.writeFile(thesportsdbStatusPath, JSON.stringify(thesportsdbStatus, null, 2) + "\n");
 }
-const allowedSports = new Set(["football"]);
+const allowedSports = new Set(["football", "basketball"]);
 const sportAliases = new Map([
   ["soccer", "football"],
   ["football", "football"],
@@ -662,7 +662,7 @@ function fixtureStatusRank(value) {
   return 0;
 }
 for (const rawIncoming of [...previousMatches, ...all]) {
-  if (String(rawIncoming.sport || "").toLowerCase() !== "football") continue;
+  if (!allowedSports.has(String(rawIncoming.sport || "").trim().toLowerCase())) continue;
   if (isGenericTeamName(rawIncoming.home) || isGenericTeamName(rawIncoming.away)) {
     skipped.push({ id: rawIncoming.id || null, sport: rawIncoming.sport || "unknown",
       competition: rawIncoming.competition || null,
@@ -788,7 +788,7 @@ for (const rawIncoming of [...previousMatches, ...all]) {
   unique.set(identity, merged);
 }
 // Keep a rolling 7-day fixture reserve so analysis can promote replacements as matches start.
-const COLLECTION_WINDOW_HOURS = 7 * 24;
+const COLLECTION_WINDOW_HOURS = 14 * 24;
 const FINISHED_RECHECK_DAYS = 14;
 const collectionNow = Date.now();
 const collectionEnd = collectionNow + COLLECTION_WINDOW_HOURS * 60 * 60 * 1000;
