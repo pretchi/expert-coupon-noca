@@ -742,17 +742,20 @@ async function requestLocalAi(match){
  const engineLabel=engine==='groq'?'Groq':'Ollama';
  let prompt;
  if(engine==='groq'){
+  const dossier={...match};
+  for(const key of Object.keys(dossier)){
+   if(/odds|bookmaker|bet365|betfair|unibet|stake|parions|cote/i.test(key))delete dossier[key];
+  }
+  let dossierText=JSON.stringify(dossier);
+  if(dossierText.length>25000)dossierText=dossierText.slice(0,25000)+' [fiche tronquée : limite de transmission]';
   prompt=[
-   'Analyse uniquement le match identifié ci-dessous.',
-   'Donne jusqu’à 4 prédictions distinctes, courtes et classées de la plus fiable à la moins fiable.',
-   'Format strict : 1. Marché — sélection. 2. Marché — sélection. 3. Marché — sélection. 4. Marché — sélection.',
-   'Pas d’introduction, pas de conclusion et pas de longue explication.',
-   'N’invente aucune statistique, forme récente, blessure, composition, source ou probabilité. Tu ne disposes ici d’aucune statistique vérifiée ni recherche en direct : ne prétends pas en avoir consulté. Si le match ne peut pas être analysé sérieusement avec les informations disponibles, indique brièvement que les données sont insuffisantes.',
-   'Les cotes des bookmakers ne doivent jamais guider les choix. Choisis des marchés adaptés au sport et ne répète pas le même marché.',
-   'SPORT : '+String(match.sport||'non précisé'),
-   'MATCH : '+String(match.home||'participant 1')+' — '+String(match.away||'participant 2'),
-   'COMPÉTITION : '+String(match.competition||'non précisée'),
-   'DATE : '+String(match.date||'non précisée')
+   'Tu es l’analyste statistique indépendant d’Expert Coupon.',
+   'Voici la fiche complète du match et les données déjà disponibles dans Expert Coupon. Exploite toutes les statistiques, formes, historiques, diagnostics et prédictions présentes dans cette fiche.',
+   'Ne tiens pas compte des cotes ni des données de bookmakers. Elles sont volontairement exclues.',
+   'N’invente aucune statistique, résultat, blessure, composition, source ou probabilité. Distingue les données absentes des données réellement égales à zéro.',
+   'Donne jusqu’à 4 estimations sportives distinctes, adaptées au sport, classées de la plus solide à la moins solide. Pour chaque estimation : marché/sélection, confiance et justification très courte. Une probabilité chiffrée est permise uniquement si elle est calculable à partir des données fournies.',
+   'Si la fiche ne contient pas assez de données fiables, donne moins de choix et signale clairement les limites.',
+   'FICHE DU MATCH (JSON) : '+dossierText
   ].join('\\n');
  }else{
   const evidence={
@@ -787,9 +790,10 @@ async function requestLocalAi(match){
  const timeout=setTimeout(()=>controller.abort(),engine==='groq'?90000:60000);
  try{
   const relayBase=(()=>{try{const key=engine==='groq'?'ec_groq_relay_url':'ec_local_relay_url';const fallback=engine==='groq'?'http://127.0.0.1:5001':'http://127.0.0.1:5000';const u=localStorage.getItem(key)||fallback;return u.endsWith('/')?u.slice(0,-1):u}catch{return engine==='groq'?'http://127.0.0.1:5001':'http://127.0.0.1:5000'}})();
+  if(typeof prompt!=='string'||!prompt.trim())throw new Error('La fiche du match est vide : aucun contenu à transmettre à '+engineLabel+'.');
   const response=await fetch(relayBase+'/analyze',{
    method:'POST',headers:{'Content-Type':'application/json'},
-   signal:controller.signal,body:JSON.stringify({match:prompt,mode:'interpret'})
+   signal:controller.signal,body:JSON.stringify({match:prompt,prompt:prompt,mode:'interpret'})
   });
   const raw=await response.text();
   let data={};
