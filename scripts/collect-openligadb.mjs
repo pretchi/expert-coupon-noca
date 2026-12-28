@@ -241,7 +241,6 @@ const snapshot = {
   competition_limit_per_run: MAX_LEAGUE_REQUESTS,
   total_request_limit_per_run: targets.length + 1,
   collection_slot: collectionSlot,
-  rotation_offset: cycleOffset,
   matches_count: collected.length,
   current_cycle_matches: collected.length,
   retained_finished_history: retainedHistory.length,
