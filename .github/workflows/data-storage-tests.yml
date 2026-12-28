@@ -4,6 +4,10 @@ on:
   pull_request:
     paths:
       - "scripts/**"
+      - "assets/js/**"
+      - "analysis.html"
+      - "calendar.html"
+      - "index.html"
       - "tests/**"
       - ".github/workflows/data-storage-tests.yml"
       - ".github/workflows/agents.yml"
