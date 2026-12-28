@@ -786,12 +786,15 @@ async function requestLocalAi(match){
   return;
  }
  prompt=await appendAgentContext(prompt,match);
+ const engine=$('aiEngineSelect')?.value==='groq'?'groq':'ollama';
+ const engineLabel=engine==='groq'?'Groq':'Ollama';
  localAiBusy=true;button.disabled=true;output.textContent='';
- state.textContent='Interprétation des données vérifiées + contexte des agents…';
+ state.textContent='Interprétation des données vérifiées + contexte des agents avec '+engineLabel+'…';
  const controller=new AbortController();
- const timeout=setTimeout(()=>controller.abort(),60000);
+ const timeout=setTimeout(()=>controller.abort(),engine==='groq'?90000:60000);
  try{
-  const response=await fetch((()=>{try{const u=localStorage.getItem('ec_local_relay_url')||'http://127.0.0.1:5000';return u.endsWith('/')?u.slice(0,-1):u}catch{return'http://127.0.0.1:5000'}})()+'/analyze',{
+  const relayBase=(()=>{try{const key=engine==='groq'?'ec_groq_relay_url':'ec_local_relay_url';const fallback=engine==='groq'?'http://127.0.0.1:5001':'http://127.0.0.1:5000';const u=localStorage.getItem(key)||fallback;return u.endsWith('/')?u.slice(0,-1):u}catch{return engine==='groq'?'http://127.0.0.1:5001':'http://127.0.0.1:5000'}})();
+  const response=await fetch(relayBase+'/analyze',{
    method:'POST',headers:{'Content-Type':'application/json'},
    signal:controller.signal,body:JSON.stringify({match:prompt,mode:'interpret'})
   });
@@ -799,9 +802,9 @@ async function requestLocalAi(match){
   if(!response.ok)throw new Error(data.error||('Erreur HTTP '+response.status+'.'));
   if(!data.success||!data.analysis)throw new Error('Aucune interprétation reçue.');
   output.textContent=data.analysis;
-  state.textContent='Interprétation locale · '+(match.sport==='basketball'?'basketball':'football')+' · données statistiques existantes';
+  state.textContent='Interprétation '+engineLabel+' · '+(match.sport==='basketball'?'basketball':'football')+' · données statistiques existantes';
  }catch(error){
-  state.textContent='Interprétation indisponible.';
+  state.textContent='Interprétation '+engineLabel+' indisponible.';
   output.textContent=error?.name==='AbortError'?'Interprétation interrompue : réponse trop lente.':error instanceof Error?error.message:String(error);
  }finally{
   clearTimeout(timeout);localAiBusy=false;button.disabled=false;
