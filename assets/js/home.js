@@ -139,7 +139,8 @@ function filtered(){
   // transmettent déjà le sport, mais certains championnats peuvent être classés
   // différemment par les sources ajoutées au calendrier.
   const matchesSport=hasSelectedCompetition||sport==='all'||m.sport===sport;
-  const matchesCompetition=!hasSelectedCompetition||[m.competition,...(Array.isArray(m.competition_aliases)?m.competition_aliases:[])].some(name=>selectedKeys.has(normalizeCompetitionName(name)));
+  const matchCompetitionNames=[m.competition,...(Array.isArray(m.competition_aliases)?m.competition_aliases:[])].map(normalizeCompetitionName).filter(Boolean);
+  const matchesCompetition=!hasSelectedCompetition||matchCompetitionNames.some(name=>selectedKeys.has(name)||[...selectedKeys].some(key=>key.length>=6&&name.length>=6&&(name.includes(key)||key.includes(name))));
   const terms=searchQuery.split(/\s+/).filter(Boolean);
   const matchesSearch=!terms.length||terms.every(term=>searchableText(m).includes(term));
   const visibleStatus=hasSelectedCompetition?currentStatus!=='finished'&&kickoff>now-6*60*60*1000:currentStatus==='upcoming';
