@@ -330,14 +330,29 @@ await fs.writeFile("data/matches.json", JSON.stringify(current, null, 2) + "\n")
 const publicCataloguePath = "data/sportscore-football-competitions.json";
 let publicCatalogue = { countries: [], competitions: [] };
 try { publicCatalogue = JSON.parse(await fs.readFile(publicCataloguePath, "utf8")); } catch {}
-const publicCompetitions = new Map(
-  (Array.isArray(publicCatalogue.competitions) ? publicCatalogue.competitions : []).map(item => [
-    `${normalize(item.country)}|${normalize(item.competition)}`, item
-  ])
-);
-let catalogueAdded = 0;
 const sportScoreSnapshot = await readJson("data/sportscore-football-cache.json", { matches: [] });
 const sportScoreRows = Array.isArray(sportScoreSnapshot.matches) ? sportScoreSnapshot.matches : [];
+const publicCompetitions = new Map();
+const addPublicFixture = (match, source) => {
+  const country = String(match.country || "").trim();
+  const competition = String(match.competition || "").trim();
+  if (!country || !competition) return;
+  const key = `${normalize(country)}|${normalize(competition)}`;
+  const item = publicCompetitions.get(key) || {
+    country, competition, fixture_count: 0,
+    first_kickoff: match.date, last_kickoff: match.date,
+    source, sources: [], verified: true
+  };
+  item.fixture_count++;
+  if (Date.parse(match.date) < Date.parse(item.first_kickoff)) item.first_kickoff = match.date;
+  if (Date.parse(match.date) > Date.parse(item.last_kickoff)) item.last_kickoff = match.date;
+  item.sources = [...new Set([...(item.sources || []), source])];
+  if (item.sources.length > 1) item.source = "Multiple verified sources";
+  item.verified = true;
+  publicCompetitions.set(key, item);
+};
+for (const match of sportScoreRows) addPublicFixture(match, "SportScore");
+let catalogueAdded = 0;
 for (const match of collected.filter(item => item.status === "upcoming" && item.country)) {
   const duplicate = sportScoreRows.some(other =>
     normalize(other.home) === normalize(match.home) &&
@@ -346,19 +361,7 @@ for (const match of collected.filter(item => item.status === "upcoming" && item.
     Math.abs(Date.parse(other.date) - Date.parse(match.date)) <= 36 * 60 * 60 * 1000
   );
   if (duplicate) continue;
-  const key = `${normalize(match.country)}|${normalize(match.competition)}`;
-  const item = publicCompetitions.get(key) || {
-    country: match.country, competition: match.competition, fixture_count: 0,
-    first_kickoff: match.date, last_kickoff: match.date,
-    source: "OpenLigaDB", sources: ["OpenLigaDB"], verified: true
-  };
-  item.fixture_count = Number(item.fixture_count || 0) + 1;
-  if (Date.parse(match.date) < Date.parse(item.first_kickoff || match.date)) item.first_kickoff = match.date;
-  if (Date.parse(match.date) > Date.parse(item.last_kickoff || match.date)) item.last_kickoff = match.date;
-  item.sources = [...new Set([...(item.sources || [item.source || "SportScore"]), "OpenLigaDB"])];
-  if (item.source !== "SportScore") item.source = "OpenLigaDB";
-  item.verified = true;
-  publicCompetitions.set(key, item);
+  addPublicFixture(match, "OpenLigaDB");
   catalogueAdded++;
 }
 publicCatalogue.competitions = [...publicCompetitions.values()]
@@ -376,9 +379,9 @@ publicCatalogue.countries = summaryCountries.map(country => {
 });
 publicCatalogue.country_count = new Set(publicCatalogue.competitions.map(item => item.country)).size;
 publicCatalogue.competition_count = publicCatalogue.competitions.length;
-publicCatalogue.fixture_count = Number(publicCatalogue.fixture_count || 0) + catalogueAdded;
+publicCatalogue.fixture_count = sportScoreRows.length + catalogueAdded;
 publicCatalogue.generated_at = new Date().toISOString();
-publicCatalogue.providers = [...new Set([...(publicCatalogue.providers || ["SportScore"]), "OpenLigaDB"])];
+publicCatalogue.providers = ["SportScore","OpenLigaDB"];
 await fs.writeFile(publicCataloguePath, JSON.stringify(publicCatalogue, null, 2) + "\n");
 
 console.log(`OpenLigaDB: ${catalogue.length} leagues catalogued; ${targets.length} competitions requested; ${collected.length} matches retrieved; ${added} added; ${enriched} cross-source matches enriched; ${failures.length} errors.`);
