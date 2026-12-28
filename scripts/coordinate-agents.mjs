@@ -1,6 +1,8 @@
 import fs from "node:fs/promises";
 
 const input = JSON.parse(await fs.readFile("data/matches.json", "utf8"));
+let groqReview = {};
+try { groqReview = JSON.parse(await fs.readFile("data/groq-review.json", "utf8")); } catch {}
 let externalSports = { generated_at: null, team_results: [], cricket_match_summaries: [], nfl_reference: { status: "not_loaded" }, sources: {} };
 try { externalSports = JSON.parse(await fs.readFile("data/external-sports-knowledge.json", "utf8")); } catch {}
 let prioritySourceVerification = { generated_at: null, matches: [] };
@@ -150,6 +152,40 @@ const addMessage = (from, to, type, matchId, content) => messages.push({
   created_at: generatedAt,
   content
 });
+
+// Importer une seule fois les ordres Groq du cycle précédent dans la file réelle des agents.
+const pendingGroqOrders = !groqReview.orders_dispatched_at && Array.isArray(groqReview.orders)
+  ? groqReview.orders : [];
+const knownMatchIds = new Set(canonicalMatches.map(match => String(match.id)));
+for (const order of pendingGroqOrders) {
+  const matchId = String(order.match_id || "");
+  if (!knownMatchIds.has(matchId) || !order.assigned_agent || !order.task) continue;
+  taskQueue.push({
+    task_id: order.order_id || `groq-${matchId}-${taskQueue.length + 1}`,
+    match_id: matchId,
+    priority_rank: 0,
+    kickoff: order.kickoff || canonicalMatches.find(match => String(match.id) === matchId)?.date || null,
+    assigned_agent: order.assigned_agent,
+    task: order.task,
+    depends_on: [],
+    dependency_policy: "advisory_non_blocking",
+    can_execute_independently: true,
+    waiting_for_own_evidence: true,
+    status: "queued",
+    priority: order.priority || "high",
+    source: "Groq",
+    reason: order.reason || "Lacune de données détectée par Groq.",
+    expected_evidence: order.expected_evidence || "Preuve sourcée, datée et vérifiable.",
+    next_cycle_dispatch: true
+  });
+  addMessage("groq-central-coordinator", order.assigned_agent, "collect_missing_evidence", matchId,
+    String(order.task) + " Motif : " + String(order.reason || "Lacune identifiée par Groq.") +
+    " Preuve attendue : " + String(order.expected_evidence || "Source URL et date de collecte."));
+}
+if (pendingGroqOrders.length) {
+  groqReview.orders_dispatched_at = generatedAt;
+  groqReview.orders_dispatched_count = pendingGroqOrders.length;
+}
 
 // Broadcast the shared source bank to every agent on every coordination cycle.
 // This is a data handoff, not a claim that an agent has independently analyzed it.
@@ -326,6 +362,7 @@ const board = {
   priority_queue: priorityQueue.map((item, index) => ({ rank: index + 1, match_id: item.match.id, sport: item.match.sport, home: item.match.home, away: item.match.away, date: new Date(item.kickoff).toISOString(), kickoff_utc: new Date(item.kickoff).toISOString() }))
 };
 await fs.writeFile("data/agent-board.json", JSON.stringify(board, null, 2) + "\n");
+if (pendingGroqOrders.length) await fs.writeFile("data/groq-review.json", JSON.stringify(groqReview, null, 2) + "\n");
 await fs.writeFile("data/agent-reports.json", JSON.stringify({
   generated_at: generatedAt,
   summary: decisions,
