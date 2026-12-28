@@ -26,7 +26,7 @@ const init=()=>{
  const title=document.createElement('div');title.className='ec-market-side-sub';title.textContent='RENCONTRES & CALENDRIER';main.insertBefore(title,search);
  const input=document.getElementById('matchSearchInput');
  const esc=v=>String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
- const normalizeCompetition=value=>String(value||'').normalize('NFD').replace(/[\\u0300-\\u036f]/g,'').toLocaleLowerCase('fr').replace(/[^a-z0-9]+/g,' ').replace(/\\s+/g,' ').trim();
+ const normalizeCompetition=value=>String(value||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLocaleLowerCase('fr').replace(/[^a-z0-9]+/g,' ').replace(/\s+/g,' ').trim();
  const canonicalCompetition=(name,country)=>{const n=normalizeCompetition(name),c=normalizeCompetition(country);const map={'english league championship':'english championship','premier league 2026 2027':'english premier league','scottish premier league':'scottish premiership','ligue 1 mobilis':'algerian ligue 1','serie a':'italian serie a','primeira liga':'portuguese primeira liga','primera division':'spanish la liga','nigerian premier league':'nigeria premier league','saudi professional league':'saudi pro league','australia a league':'australian a league men'};if(n==='ligue 1'&&(!c||c==='france'))return 'french ligue 1';if(n==='premier league'&&c==='england')return 'english premier league';if(n==='national league'&&c==='england')return 'english national league';return map[n]||n;};
  const key=(sport,name,country)=>String(sport||'').toLowerCase()+'::'+normalizeCompetition(country||'')+'::'+canonicalCompetition(name,country);
  let competitions=[],teams=[],activeSport=sports.querySelector('[data-sport].active')?.dataset.sport||'all';
@@ -81,7 +81,7 @@ const init=()=>{
    const aliasKeys=aliases.map(a=>sport+'::'+normComp(country)+'::'+a);
    let group=aliasKeys.map(k=>aliasIndex.get(k)).find(Boolean);
    if(!group)group=cm.get(ck);
-   if(!group){group={key:ck,name:canonical.replace(/\\b\\w/g,c=>c.toLocaleUpperCase('fr')),sport,count:0,country,flag:String(m.country_flag||''),aliases:new Set(),sources:new Set(),domains:new Set(),matchIds:new Set()};cm.set(ck,group);}
+   if(!group){group={key:ck,name:canonical.replace(/\b\w/g,c=>c.toLocaleUpperCase('fr')),sport,count:0,country,flag:String(m.country_flag||''),aliases:new Set(),sources:new Set(),domains:new Set(),matchIds:new Set()};cm.set(ck,group);}
    if(!group.country&&country)group.country=country;
    if(!group.flag)group.flag=String(m.country_flag||m.home_flag||m.away_flag||'');
    for(const a of originalAliases)group.aliases.add(a);
@@ -92,7 +92,7 @@ const init=()=>{
    for(const domain of (Array.isArray(m.source_domains)?m.source_domains:[]))group.domains.add(String(domain));
    for(const record of (Array.isArray(m.source_records)?m.source_records:[])){
     if(record.source)group.sources.add(String(record.source));
-    try{const host=new URL(record.source_url||record.url).hostname.replace(/^www\\./,'');if(host)group.domains.add(host)}catch{}
+    try{const host=new URL(record.source_url||record.url).hostname.replace(/^www\./,'');if(host)group.domains.add(host)}catch{}
    }
    for(const side of ['home','away']){
     const name=String(m[side]||'').trim();if(!name)continue;
