@@ -53,6 +53,6 @@ test("preserves old timestamps only when the non-time content is unchanged", () 
   const old = { generated_at: "old", nested: { processed_at: "old", value: 2 } };
   assert.deepEqual(preserveUnchangedTimestamps({ generated_at: "new", nested: { processed_at: "new", value: 2 } }, old), old);
   assert.deepEqual(preserveUnchangedTimestamps({ generated_at: "new", nested: { processed_at: "new", value: 3 } }, old), {
-    generated_at: "new", nested: { processed_at: "old", value: 3 }
+    generated_at: "new", nested: { processed_at: "new", value: 3 }
   });
 });
