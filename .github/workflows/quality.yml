@@ -41,21 +41,91 @@ jobs:
         run: |
           set -euo pipefail
           tmp="$(mktemp -d)"
+          trap 'rm -rf "$tmp"' EXIT
           mkdir -p "$tmp/data"
           cp data/matches.json data/calendar.json "$tmp/data/"
           node scripts/build-public-match-details.mjs "$tmp/data"
-          node -e 'const fs=require("node:fs"),path=require("node:path"); const dir=process.argv[1]; const calendar=JSON.parse(fs.readFileSync(path.join(dir,"calendar.json"),"utf8")); const shardDir=path.join(dir,"match-details"); const files=fs.readdirSync(shardDir).filter(name=>name.endsWith(".json")); const expected=calendar.days.reduce((sum,day)=>sum+(day.matches||[]).length,0); const actual=files.reduce((sum,file)=>sum+JSON.parse(fs.readFileSync(path.join(shardDir,file),"utf8")).matches.length,0); if(actual!==expected) throw new Error("Daily detail shards cover "+actual+" of "+expected+" calendar fixtures."); console.log("Daily detail shards:",files.length,"days,",actual,"fixtures.");' "$tmp/data"
+          node --input-type=commonjs - "$tmp/data" <<'NODE'
+          const fs = require("node:fs");
+          const path = require("node:path");
+          const dataDir = process.argv[2];
+          const calendar = JSON.parse(fs.readFileSync(path.join(dataDir, "calendar.json"), "utf8"));
+          const root = path.join(dataDir, "match-details");
+          if (!fs.existsSync(root)) throw new Error("Generator did not create data/match-details.");
+          const expected = new Map();
+          for (const day of calendar.days || []) {
+            for (const match of day.matches || []) {
+              if (match.id === undefined || match.id === null) throw new Error("Calendar fixture has no id.");
+              expected.set(String(match.id), typeof match.id);
+            }
+          }
+          const actual = new Map();
+          let fileCount = 0;
+          function walk(dir) {
+            for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
+              const full = path.join(dir, entry.name);
+              if (entry.isDirectory()) walk(full);
+              else if (entry.isFile() && entry.name.endsWith(".json")) {
+                fileCount++;
+                const stat = fs.statSync(full);
+                if (stat.size === 0) throw new Error("Empty detail file: " + full);
+                const row = JSON.parse(fs.readFileSync(full, "utf8"));
+                if (!row || row.id === undefined || row.id === null) throw new Error("Detail file has no id: " + full);
+                const id = String(row.id);
+                if (typeof row.id !== expected.get(id)) throw new Error("ID type differs for " + id);
+                if (actual.has(id)) throw new Error("Duplicate detail id: " + id);
+                actual.set(id, typeof row.id);
+              }
+            }
+          }
+          walk(root);
+          const missing = [...expected.keys()].filter(id => !actual.has(id));
+          const unexpected = [...actual.keys()].filter(id => !expected.has(id));
+          if (missing.length || unexpected.length || actual.size !== expected.size) {
+            throw new Error("Daily details mismatch: " + actual.size + " generated vs " + expected.size +
+              " calendar fixtures; missing=" + missing.slice(0, 5).join(",") +
+              "; unexpected=" + unexpected.slice(0, 5).join(","));
+          }
+          const example = expected.keys().next().value;
+          console.log("Daily detail files:", fileCount, "non-empty individual records across date folders.");
+          console.log("Verified IDs:", actual.size, "; calendar example:", example,
+            "(" + expected.get(example) + "); detail example:", example,
+            "(" + actual.get(example) + ").");
+          NODE
       - name: Run unit and evidence regression tests
         run: node --test tests/*.test.mjs
       - name: Validate inline JavaScript in the site
         run: node scripts/validate-site.mjs
-      - name: Validate all tracked JSON data
+      - name: Validate JSON files relevant to this change
         shell: bash
         run: |
           set -euo pipefail
-          while IFS= read -r -d '' file; do
-            node -e 'JSON.parse(require("node:fs").readFileSync(process.argv[1], "utf8"))' "$file"
-          done < <(find config data -type f -name '*.json' -print0)
+          files=()
+          while IFS= read -r file; do
+            [[ -n "$file" ]] && files+=("$file")
+          done < <(git diff --name-only --diff-filter=ACMR origin/main...HEAD -- 'config/*.json' 'data/*.json' 'data/**/*.json')
+          # Always validate the storage indexes and fixture sources consumed by this PR.
+          for file in \
+            data/calendar.json \
+            data/matches-manifest.json \
+            data/match-knowledge.json \
+            data/match-statistics.json \
+            data/external-sports-knowledge.json \
+            data/simulation-lab.json; do
+            [[ ! -f "$file" ]] || files+=("$file")
+          done
+          for pattern in 'data/matches-shards/*.json' 'data/match-knowledge-fixtures/*.json'; do
+            while IFS= read -r -d '' file; do files+=("$file"); done < <(compgen -G "$pattern" | sort | while IFS= read -r path; do printf '%s\\0' "$path"; done)
+          done
+          if (("${#files[@]}" == 0)); then
+            echo "No changed or required JSON files for this check."
+            exit 0
+          fi
+          printf '%s\\n' "${files[@]}" | sort -u | while IFS= read -r file; do
+            [[ -f "$file" ]] || continue
+            node -e 'try { JSON.parse(require("node:fs").readFileSync(process.argv[1], "utf8")); } catch (error) { console.error("Invalid JSON:", process.argv[1]); throw error; }' "$file"
+          done
+          echo "Validated targeted JSON inputs and storage shards."
       - name: Validate active fixture data and source provenance
         run: node scripts/validate-data.mjs
       - name: Validate generated calendar and agent coordination

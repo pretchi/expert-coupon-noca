@@ -1159,11 +1159,9 @@ async function refreshDataBank(){
 }
 async function refreshSimulationData(){
  try{
-  const response=await fetch('./data/simulation-lab.json',{headers:{accept:'application/json'},cache:'no-store'});
-  if(!response.ok)throw Error('Simulation indisponible');
-  const data=await response.json();
-  simulationByMatch=new Map((Array.isArray(data.predictions)?data.predictions:[]).map(item=>[String(item.match_id),item]));
-  simulationCoverage=data.coverage||null;
+  const store=await window.ExpertCouponIndexedData.loadCollection('./data/simulation-lab.json','predictions',all.map(match=>String(match.id)));
+  simulationByMatch=new Map((Array.isArray(store.value)?store.value:[]).map(item=>[String(item.match_id),item]));
+  simulationCoverage=store.index.coverage||null;
   if(all.length)render();
  }catch(error){simulationByMatch=new Map();simulationCoverage=null;}
 }

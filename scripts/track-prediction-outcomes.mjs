@@ -1,4 +1,5 @@
 import fs from "node:fs/promises";
+import { readIndexedJson, writeIndexedJson } from "./indexed-match-store.mjs";
 
 const simulationPath = "data/simulation-lab.json";
 const ledgerPath = "data/prediction-ledger.json";
@@ -46,7 +47,7 @@ const scoreForecast = (probabilities, outcome) => {
   };
 };
 
-const simulation = await readJson(simulationPath, { predictions: [] });
+const simulation = await readIndexedJson(simulationPath).catch(() => readJson(simulationPath, { predictions: [] }));
 const ledger = await readJson(ledgerPath, { schema_version: 1, created_at: now, updated_at: null, pending: {}, settled: [] });
 ledger.pending ||= {};
 ledger.settled ||= [];
@@ -133,5 +134,5 @@ simulation.learning_status = {
   evaluation: ledger.summary,
   note: "Les prévisions sont conservées avant le coup d'envoi puis évaluées sur les scores finaux vérifiés. Aucun paramètre n'est modifié automatiquement."
 };
-await fs.writeFile(simulationPath, JSON.stringify(simulation, null, 2) + "\n");
+await writeIndexedJson(simulationPath, simulation, { predictions: { chunkSize: 40, key: row => row.match_id } });
 console.log(`Prediction tracking: ${forecastsStored} forecasts stored/updated; ${newlySettled} newly evaluated; ${count} verified outcomes total; ${Object.keys(ledger.pending).length} pending.`);

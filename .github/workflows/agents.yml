@@ -88,6 +88,7 @@ jobs:
           node --check scripts/track-prediction-outcomes.mjs
           node --check scripts/build-learning-memory.mjs
           node --check scripts/build-ollama-agent-memory.mjs
+          node --check scripts/indexed-match-store.mjs
           node --check scripts/build-match-statistics.mjs
           node --check scripts/build-knowledge-base.mjs
           node --test tests/*.test.mjs
@@ -178,8 +179,10 @@ jobs:
           set -euo pipefail
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add -u data/matches.json || true
           if [ -d data/match-details ]; then git add -f data/match-details/; fi
+          for directory in data/external-sports-knowledge-details data/match-statistics-details data/simulation-lab-details data/match-knowledge-sections; do
+            if [ -d "$directory" ]; then git add -f "$directory/"; fi
+          done
           git add -f data/api-football-audit.json data/espn-event-statistics-audit.json data/espn-event-statistics.json data/espn-event-statistics-summary.json data/matches-manifest.json data/matches-shards/ data/agent-board.json data/agent-reports.json data/calendar.json data/source-registry.json data/external-sports-knowledge.json data/openfootball-world-algeria-status.json data/source-observations.json data/agent-health.json data/agent-execution-errors.json data/brain-orders.json data/system-status.json data/priority-source-verification.json data/simulation-lab.json data/basketball-simulation-lab.json data/prediction-ledger.json data/learning-memory.json data/ollama-agent-memory.json data/match-statistics.json data/match-knowledge.json data/match-knowledge-fixtures/
           for file in data/openai-review.json data/openai-review-status.json data/grok-review.json data/grok-review-status.json data/groq-review.json data/groq-review-status.json data/sambanova-review.json data/sambanova-review-status.json; do
             if [ -f "$file" ]; then git add -f "$file"; fi

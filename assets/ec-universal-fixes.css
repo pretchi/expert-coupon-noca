@@ -1,0 +1,32 @@
+/* Expert Coupon — corrections communes, toutes rubriques */
+*{box-sizing:border-box}
+img,svg{max-width:100%}
+body{overflow-wrap:anywhere}
+input,select,textarea,button{font:inherit;max-width:100%}
+input,select,textarea{min-width:0;line-height:1.4}
+input::placeholder,textarea::placeholder{opacity:1;color:#9b927f}
+label{display:block;margin:0 0 6px;font-size:12px;font-weight:800;line-height:1.4;color:var(--ec-text,#e8e2d5)}
+fieldset{min-width:0;margin:10px 0;padding:12px;border:1px solid rgba(217,185,111,.28);border-radius:12px}
+legend{padding:0 6px;font-size:12px;font-weight:900;color:#e6c477}
+table{width:100%;border-collapse:collapse}
+th,td{padding:8px 7px;text-align:left;vertical-align:top;border-bottom:1px solid rgba(217,185,111,.18);overflow-wrap:anywhere}
+section,article,.panel,.tile,.card,.detail,.metric,.stat{min-width:0}
+p,li,small,strong,span{overflow-wrap:anywhere}
+button:disabled,input:disabled,select:disabled,textarea:disabled{opacity:.55;cursor:not-allowed}
+:focus-visible{outline:2px solid #e6c477!important;outline-offset:2px}
+.site-nav a{min-width:0;overflow-wrap:anywhere}
+.brand:not(:has(.logo)),.live-brand,header.top>b,.topline{position:relative}
+.brand:not(:has(.logo)):before,.live-brand:before,header.top>b:before,.topline:before,body>nav.site-nav:before{
+ content:"EC";display:inline-grid;place-items:center;flex:none;width:34px;height:34px;margin-right:9px;border:1px solid #d9b96f;border-radius:10px;background:linear-gradient(145deg,#f1dfb2,#c9a65d);color:#21190e;font-size:12px;font-weight:1000;letter-spacing:-.05em;vertical-align:middle;box-shadow:0 3px 12px #0004
+}
+.brand:not(:has(.logo)){display:flex;align-items:center;gap:8px}
+.live-brand{display:flex;align-items:center}
+header.top>b{display:flex;align-items:center}
+.topline{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+body>nav.site-nav:before{content:"EXPERT COUPON";width:auto;padding:0 10px;grid-column:1/-1;margin:0 0 3px}
+@media(max-width:600px){
+ input,select,textarea{width:100%;max-width:100%}
+ button{max-width:100%;white-space:normal}
+ th,td{font-size:11px;padding:7px 5px}
+ .site-nav a{font-size:10px;line-height:1.25}
+}

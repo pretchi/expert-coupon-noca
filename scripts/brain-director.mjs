@@ -1,5 +1,6 @@
 import fs from "node:fs/promises";
 import { summarizeTaskStatus } from "./agent-order-status.mjs";
+import { readIndexedJsonIndex } from "./indexed-match-store.mjs";
 
 const read = async (path, fallback = {}) => {
   try { return JSON.parse(await fs.readFile(path, "utf8")); }
@@ -11,7 +12,7 @@ const [matchesData, board, health, registry, calendar, simulation, basketballSim
   read("data/agent-health.json", { summary: {}, agents: [] }),
   read("data/source-registry.json", { sources: [] }),
   read("data/calendar.json", {}),
-  read("data/simulation-lab.json", { predictions: [], generated_at: null }),
+  readIndexedJsonIndex("data/simulation-lab.json").then(index => index || read("data/simulation-lab.json", { predictions: [], generated_at: null })).catch(() => ({ predictions: [], generated_at: null })),
   read("data/basketball-simulation-lab.json", { predictions: [], generated_at: null })
 ]);
 const now = new Date();
@@ -101,7 +102,7 @@ add("fixture-sanity-agent", "detect_stale_and_invalid_fixtures", "high",
   "Anomalies classées par gravité; aucune correction automatique.");
 const simulationFresh = freshHours(simulation.generated_at, 8);
 const basketballSimulationFresh = freshHours(basketballSimulation.generated_at, 8);
-const simulationCount = (simulationFresh && Array.isArray(simulation.predictions) ? simulation.predictions.length : 0) +
+const simulationCount = (simulationFresh ? (simulation.indexed_storage?.collections?.predictions?.count ?? (Array.isArray(simulation.predictions) ? simulation.predictions.length : 0)) : 0) +
   (basketballSimulationFresh && Array.isArray(basketballSimulation.predictions) ? basketballSimulation.predictions.length : 0);
 add("independent-simulator", "simulate_independent_match_outcomes", "critical",
   "Produire des simulations autonomes football et basketball à partir des seules données sportives antérieures au coup d'envoi; transmettre ensuite les diagnostics aux autres agents pour vérification.",

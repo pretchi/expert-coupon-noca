@@ -1,6 +1,7 @@
 import fs from "node:fs/promises";
 import { resolve } from "node:path";
 import { pathToFileURL } from "node:url";
+import { readIndexedJson } from "./indexed-match-store.mjs";
 
 const REPORTS_PATH = "data/agent-reports.json";
 const LEARNING_PATH = "data/learning-memory.json";
@@ -137,14 +138,15 @@ export function buildOllamaAgentMemory(reports, learning, generatedAt = new Date
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(resolve(process.argv[1])).href) {
-  const [reports, learning, statistics, archive, board] = await Promise.all([
+  const [reports, learning, archive, board] = await Promise.all([
     fs.readFile(REPORTS_PATH, "utf8").then(JSON.parse),
     fs.readFile(LEARNING_PATH, "utf8").then(JSON.parse).catch(() => ({})),
-    fs.readFile(STATS_PATH, "utf8").then(JSON.parse).catch(() => ({})),
     fs.readFile(ARCHIVE_PATH, "utf8").then(JSON.parse).catch(() => ({})),
     fs.readFile(BOARD_PATH, "utf8").then(JSON.parse).catch(() => ({}))
   ]);
-  const memory = buildOllamaAgentMemory(reports, learning, new Date().toISOString(), statistics, archive, board);
+  const statIds = (reports.matches || []).filter(row => row.deep_review_selected === true).map(row => String(row.match_id));
+  const statsData = await readIndexedJson(STATS_PATH, { idsByCollection: { fixtures: statIds } }).catch(() => ({}));
+  const memory = buildOllamaAgentMemory(reports, learning, new Date().toISOString(), statsData, archive, board);
   await fs.writeFile(OUTPUT_PATH, JSON.stringify(memory) + "\n");
   console.log("Ollama agent memory:", memory.matches.length, "match-specific reports;", memory.verified_learning.settled_verified_predictions, "verified settled forecasts;", (await fs.stat(OUTPUT_PATH)).size, "bytes.");
 }

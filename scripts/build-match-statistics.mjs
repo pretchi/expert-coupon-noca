@@ -2,6 +2,7 @@ import fs from "node:fs/promises";
 import { resolve } from "node:path";
 import { pathToFileURL } from "node:url";
 import { buildEventPredictionMarkets } from "./event-prediction-markets.mjs";
+import { writeIndexedJson } from "./indexed-match-store.mjs";
 
 const read = async (path, fallback) => {
   try { return JSON.parse(await fs.readFile(path, "utf8")); } catch { return fallback; }
@@ -216,8 +217,34 @@ export function buildMatchStatistics(matchesData, cache, now = Date.now(), addit
         if (!team) continue;
         rows.push({event, team});
       }
-      rows.sort((a,b) => Date.parse(b.event.date)-Date.parse(a.event.date));
-      const selected = rows; // Use every verified prior event; no artificial sample-size cap.
+      // Multiple providers can report the same team match. Merge their metric
+      // coverage, but count that real-world match only once in every sample.
+      const uniqueMatches = new Map();
+      for (const row of rows) {
+        const eventTime = Date.parse(row.event.date);
+        const day = new Date(eventTime).toISOString().slice(0, 10);
+        const opponents = (row.event.teams || [])
+          .filter(item => normalize(item.name) !== target)
+          .map(item => normalize(item.name)).filter(Boolean).sort();
+        const key = day + "|" + (opponents.join("|") || "unknown");
+        const previous = uniqueMatches.get(key);
+        if (!previous) {
+          uniqueMatches.set(key, row);
+          continue;
+        }
+        const merged = new Map();
+        for (const item of [...(previous.team.statistics || []), ...(row.team.statistics || [])]) {
+          const metric = canonicalMetric(item.name || item.label, fixture.sport) || normalize(item.name || item.label);
+          if (metric && !merged.has(metric)) merged.set(metric, item);
+        }
+        const preferred = (row.team.statistics || []).length > (previous.team.statistics || []).length ? row : previous;
+        uniqueMatches.set(key, {
+          event: preferred.event,
+          team: { ...preferred.team, statistics: [...merged.values()] }
+        });
+      }
+      const selected = [...uniqueMatches.values()]
+        .sort((a,b) => Date.parse(b.event.date)-Date.parse(a.event.date));
       const averages = {};
       const allMetricNames = new Set(metricNames);
       for (const row of selected) for (const stat of row.team.statistics || []) {
@@ -275,6 +302,6 @@ if (process.argv[1] && import.meta.url === pathToFileURL(resolve(process.argv[1]
     read("data/sportscore-football-details-cache.json",{details:{}})
   ]);
   const result=buildMatchStatistics(matches,espnCache,Date.now(),[sportApiCache],sportScoreCache.matches||[],sportScoreFootballDetails);
-  await fs.writeFile("data/match-statistics.json",JSON.stringify(result)+"\n");
+  await writeIndexedJson("data/match-statistics.json", result, { fixtures: { chunkSize: 1 } });
   console.log("Multi-source match statistics:",Object.keys(result.fixtures).length,"fixtures.");
 }

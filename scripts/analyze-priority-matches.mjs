@@ -1,8 +1,10 @@
 import fs from "node:fs/promises";
+import { readKnowledgeDatabase } from "./knowledge-store.mjs";
 import { isHttpUrl, isValidFootballResult, isValidBasketballResult } from "./analysis-validation.mjs";
 import { isBasketballResultFromCompetition } from "./basketball-validation.mjs";
 import { buildFootballPredictionMarkets } from "./prediction-markets.mjs";
 import { buildBasketballPredictionMarkets } from "./basketball-prediction-markets.mjs";
+import { hasMinimumPredictionEvidence, MIN_PREDICTION_MATCHES_PER_TEAM } from "./prediction-evidence.mjs";
 // Reads the freshly rebuilt match-knowledge database after the knowledge-base agent.
 
 const matchesFile = "data/matches.json";
@@ -12,7 +14,7 @@ const board = JSON.parse(await fs.readFile(boardFile, "utf8"));
 let archiveResearch = { generated_at: null, coverage: {}, teams: {}, head_to_head: {} };
 try { archiveResearch = JSON.parse(await fs.readFile("data/archive-research.json", "utf8")); } catch {}
 let knowledgeDatabase = { sport_history: { basketball: { results: {} } } };
-try { knowledgeDatabase = JSON.parse(await fs.readFile("data/match-knowledge.json", "utf8")); } catch {}
+try { knowledgeDatabase = await readKnowledgeDatabase(); } catch {}
 const basketballHistoricalRows = Object.values(knowledgeDatabase.sport_history?.basketball?.results || {});
 const matches = Array.isArray(input.matches) ? input.matches : [];
 // Analyser toutes les rencontres de football à venir dans les 14 prochains jours,
@@ -373,12 +375,12 @@ function recentAverage(results, field, count = 5) {
 }
 function buildPrediction(homeResults, awayResults) {
   const h = summarize(homeResults), a = summarize(awayResults);
-  const enough = homeResults.length >= 1 && awayResults.length >= 1;
+  const enough = hasMinimumPredictionEvidence(homeResults, awayResults);
   if (!enough) return {
     status: "awaiting_evidence", model: "Expert Coupon Poisson v2",
-    sample: { home: homeResults.length, away: awayResults.length },
+    sample: { home: homeResults.length, away: awayResults.length, minimum_required_per_team: MIN_PREDICTION_MATCHES_PER_TEAM },
     confidence: "indisponible",
-    message: "Projection en attente : au moins un résultat vérifié par équipe est nécessaire pour calculer une estimation."
+    message: "Projection en attente : au moins " + MIN_PREDICTION_MATCHES_PER_TEAM + " résultats distincts et vérifiés par équipe sont nécessaires."
   };
   const hs = h.venue_split.home, aa = a.venue_split.away;
   const blend = (venue, n, overall, recent) => {

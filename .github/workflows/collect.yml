@@ -115,7 +115,7 @@ jobs:
         timeout-minutes: 8
         run: node scripts/collect.mjs
       - name: Collect recent ESPN football event statistics
-        timeout-minutes: 3
+        timeout-minutes: 5
         continue-on-error: true
         run: node scripts/collect-espn-event-statistics.mjs
       - name: Collect SportAPI.ai football fixtures

@@ -1,4 +1,5 @@
 import fs from "node:fs/promises";
+import { readKnowledgeDatabase } from "./knowledge-store.mjs";
 
 const read = async (path, fallback = {}) => {
   try { return JSON.parse(await fs.readFile(path, "utf8")); }
@@ -29,7 +30,7 @@ const [archiveStudy, archiveIntelligence] = await Promise.all([
   read("data/archive-study.json", { generated_at: null, external_reference_catalogue: {} }),
   read("data/archive-intelligence.json", { generated_at: null, external_team_profiles: {}, external_cricket_matches: [], external_player_statistics: {} })
 ]);
-const knowledge = await read("data/match-knowledge.json", { stats: {}, sport_history: {} });
+const knowledge = await readKnowledgeDatabase().catch(() => ({ stats: {}, sport_history: {} }));
 const basketballHistory = knowledge.sport_history?.basketball || { teams: {}, results: {} };
 const now = new Date();
 const nowIso = now.toISOString();

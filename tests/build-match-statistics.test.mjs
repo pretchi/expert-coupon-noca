@@ -109,3 +109,22 @@ test("integrates verified SportScore football detail statistics with sample size
  assert.equal(result.home.metrics.possessionPct.average,58);
  assert.ok(result.sources_used.includes("SportScore"));
 });
+
+
+test("deduplicates the same historical match reported by multiple providers",()=>{
+ const now=Date.parse("2026-12-26T12:00:00Z");
+ const matches={matches:[{id:"dedupe",sport:"football",home:"Team A",away:"Team B",date:"2026-12-27T18:00:00Z"}]};
+ const event=(id,source,shots)=>({event_id:id,sport:"football",status:"available",
+  date:"2026-12-20T18:00:00Z",retrieved_at:"2026-12-26T10:00:00Z",
+  source,source_url:"https://"+source.toLowerCase()+".example/"+id,
+  teams:[{name:"Team A",statistics:[{name:"totalShots",value:shots}]},
+   {name:"Team B",statistics:[{name:"totalShots",value:8}]}]});
+ const cache={events:{
+  espn:event("espn-1","ESPN",10),
+  api:event("api-99","SportAPI.ai",12)
+ }};
+ const result=buildMatchStatistics(matches,cache,now).fixtures.dedupe;
+ assert.equal(result.home.sample_size,1);
+ assert.equal(result.home.metrics.totalShots.sample_size,1);
+ assert.equal(result.home.metrics.totalShots.average,10);
+});
