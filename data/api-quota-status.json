@@ -1,23 +1,23 @@
 {
   "schema_version": 1,
-  "checked_at": "2026-12-28T01:01:34.601Z",
+  "checked_at": "2026-12-28T01:59:50.727Z",
   "policy": "Quota telemetry is read from normal API responses; only Tavily /usage is polled because it does not consume search credits. No blind quota probes and no paid-overage calls.",
   "providers": {
     "sportapi": {
       "name": "SportAPI.ai",
       "state": "completed",
-      "checked_at": "2026-12-27T02:28:12.815Z",
-      "last_request_at": "2026-12-27T02:28:00.062Z",
-      "requests_made": 224,
+      "checked_at": "2026-12-28T01:04:20.503Z",
+      "last_request_at": "2026-12-28T01:04:07.688Z",
+      "requests_made": 87,
       "http_status": null,
       "quota": {
         "daily_limit": 1000,
-        "daily_remaining": 655,
-        "daily_reset_at": 1798416000,
+        "daily_remaining": 913,
+        "daily_reset_at": 1798502400,
         "monthly_limit": 7000,
-        "monthly_remaining": 5727,
+        "monthly_remaining": 5522,
         "monthly_reset_at": 1798761600,
-        "observed_at": "2026-12-27T02:28:11.775Z"
+        "observed_at": "2026-12-28T01:04:19.622Z"
       },
       "auto_reactivate_at": null,
       "blocked_until_manual_review": false,
@@ -27,13 +27,13 @@
       "name": "football-data.org",
       "state": "completed",
       "checked_at": "2026-12-26T00:00:54.147Z",
-      "last_request_at": "2026-12-27T00:19:51.737Z",
+      "last_request_at": "2026-12-28T01:01:37.406Z",
       "requests_made": 1,
       "http_status": null,
       "quota": {
         "requests_available_minute": 9,
         "seconds_to_counter_reset": 60,
-        "observed_at": "2026-12-27T00:19:51.737Z"
+        "observed_at": "2026-12-28T01:01:37.406Z"
       },
       "auto_reactivate_at": null,
       "blocked_until_manual_review": false,
@@ -60,7 +60,7 @@
       "name": "OpenLigaDB",
       "state": "request_started",
       "checked_at": null,
-      "last_request_at": "2026-12-27T21:18:05.549Z",
+      "last_request_at": "2026-12-28T01:01:40.661Z",
       "requests_made": 0,
       "http_status": null,
       "quota": null,
@@ -80,12 +80,12 @@
       "blocked_until_manual_review": false,
       "note": "No Tavily search will be sent until free-only quota and no-overage mode are confirmed.",
       "allow_search": false,
-      "observed_at": "2026-12-28T01:01:34.601Z"
+      "observed_at": "2026-12-28T01:59:50.727Z"
     },
     "api_sports": {
       "name": "API-Sports",
       "state": "blocked_account_suspended",
-      "checked_at": "2026-12-27T23:52:14.669Z",
+      "checked_at": "2026-12-28T01:53:20.751Z",
       "last_request_at": null,
       "requests_made": 0,
       "http_status": null,
@@ -97,9 +97,9 @@
     "espn": {
       "name": "ESPN",
       "state": "completed",
-      "checked_at": "2026-12-27T23:45:42.926Z",
-      "last_request_at": "2026-12-27T23:44:28.944Z",
-      "requests_made": 48,
+      "checked_at": "2026-12-28T01:03:54.715Z",
+      "last_request_at": "2026-12-28T01:02:43.325Z",
+      "requests_made": 46,
       "http_status": null,
       "quota": null,
       "auto_reactivate_at": null,
@@ -109,8 +109,8 @@
     "thesportsdb": {
       "name": "TheSportsDB",
       "state": "completed",
-      "checked_at": "2026-12-27T21:19:08.064Z",
-      "last_request_at": "2026-12-27T21:18:21.277Z",
+      "checked_at": "2026-12-28T01:02:43.321Z",
+      "last_request_at": "2026-12-28T01:01:56.503Z",
       "requests_made": 8,
       "http_status": null,
       "quota": null,
