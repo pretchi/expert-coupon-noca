@@ -963,7 +963,7 @@ header.top .brand h1{animation:ecHomeTitleLight 2.8s ease-in-out infinite!import
 </section>
 <nav class="workspace-nav" aria-label="Accès rapide au travail"><a href="./analysis.html"><b>01</b><span>Analyses vérifiées</span></a><a href="./calendar.html"><b>02</b><span>Toutes les rencontres à venir</span></a><a href="./status.html"><b>05</b><span>Pilotage du système</span></a></nav>
 <div class="workspace-kicker">01 · CHOISIR LE SPORT</div>
-<nav class="toolbar" id="sports" aria-label="Choisir une discipline"><button class="tab active" data-sport="all" aria-label="Filtrer tous les sports">🌐 Tous les sports</button><button class="tab" data-sport="football" aria-label="Filtrer le football">⚽ Football</button><button class="tab" data-sport="basketball" aria-label="Filtrer le basketball">🏀 Basketball</button><button class="tab" data-sport="cricket" aria-label="Filtrer le cricket">🏏 Cricket</button></nav>
+<nav class="toolbar" id="sports" aria-label="Choisir une discipline"><button class="tab active" data-sport="all" aria-label="Filtrer tous les sports">🌐 Tous les sports</button><button class="tab" data-sport="football" aria-label="Filtrer le football">⚽ Football</button><button class="tab" data-sport="basketball" aria-label="Filtrer le basketball">🏀 Basketball</button><button class="tab" data-sport="tennis" aria-label="Filtrer le tennis">🎾 Tennis</button><button class="tab" data-sport="cricket" aria-label="Filtrer le cricket">🏏 Cricket</button></nav>
 <section class="match-search" id="matchSearch" aria-label="Recherche de rencontres">
 <div class="workspace-kicker">02 · RECHERCHER UN MATCH</div>
 <label for="matchSearchInput">Chercher par équipe, compétition, pays, sport ou date</label>
@@ -1074,14 +1074,17 @@ header.top .brand h1{animation:ecHomeTitleLight 2.8s ease-in-out infinite!import
  const jobs=[
   './assets/ec-features.js?v=2',
   './assets/ec-navigation.js?v=3',
-  './assets/ec-marketplace.js?v=11'
+  './assets/ec-marketplace.js?v=12'
  ];
- function start(){
-  const loadNext=()=>{const src=jobs.shift();if(!src)return;const script=document.createElement('script');script.src=src;script.defer=true;script.onload=()=>{if(jobs.length)loadNext()};document.head.appendChild(script)};
-  loadNext();
- }
- if('requestIdleCallback' in window)requestIdleCallback(start,{timeout:1800});
- else window.addEventListener('load',()=>setTimeout(start,900),{once:true});
+ // Charger chaque module indépendamment : une erreur dans un autre module
+ // ne doit jamais empêcher l'ouverture de « Explorer les sports ».
+ jobs.forEach(src=>{
+  const script=document.createElement('script');
+  script.src=src;
+  script.async=false;
+  script.onerror=()=>console.warn('Module Expert Coupon indisponible :',src);
+  document.head.appendChild(script);
+ });
 })();
 </script>
 
