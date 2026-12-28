@@ -785,17 +785,17 @@ function buildGroqOptimizedDossier(match){
  let json=JSON.stringify(dossier);
  // Réduction déterministe des champs secondaires si la fiche reste trop longue.
  for(const key of ['derniers_resultats','confrontations_directes','forme_domicile','forme_exterieur','bilan_domicile','bilan_exterieur']){
-  if(json.length<=5000)break;
+  if(json.length<=4000)break;
   delete dossier[key];json=JSON.stringify(dossier);
  }
  for(const key of ['statistiques_evenement','analyse_basketball','modele_statistique','statistiques_verifiees','statistiques']){
-  if(json.length<=5000)break;
+  if(json.length<=4000)break;
   if(dossier[key]&&typeof dossier[key]==='object'){
    dossier[key]=compact(dossier[key],2,key);
    json=JSON.stringify(dossier);
   }
  }
- return json.length<=5000?json:JSON.stringify({rencontre:dossier.rencontre,statistiques:'Données trop volumineuses : analyser uniquement les éléments principaux transmis.'});
+ return json.length<=4000?json:JSON.stringify({rencontre:dossier.rencontre,statistiques:'Données trop volumineuses : analyser uniquement les éléments principaux transmis.'});
 }
 async function requestLocalAi(match){
  const button=$('askLocalAi'),state=$('localAiStatus'),output=$('localAiResult');
@@ -835,15 +835,12 @@ async function requestLocalAi(match){
    };
    const dossierText=buildGroqOptimizedDossier(removeBookmakerData(match));
    prompt=[
-    'MISSION : produire un RAPPORT D’ANALYSE SPORTIVE pour Expert Coupon. Tu es un analyste des performances et des statistiques sportives. Étudie la rencontre et les données transmises comme un événement sportif : forme, forces, faiblesses, rythme, efficacité, régularité et scénarios de déroulement.',
-    'CADRE : il s’agit uniquement d’une analyse technique et statistique du sport. Ce rapport ne demande aucune opération commerciale, transaction ou recommandation financière. N’interprète pas les données comme une demande liée à des jeux ou à des mises.',
-    'RÔLE : analyse réellement la rencontre. Ne fais ni audit du site, ni contrôle administratif, ni vérification de la fiche. Ne te contente pas de lister les données présentes ou absentes : explique ce qu’elles indiquent sur les performances des participants.',
-    'IDENTIFICATION : traite uniquement la rencontre identifiée dans le JSON. Reprends exactement les participants, le sport, la compétition et la date.',
-    'ORDRE OBLIGATOIRE : 1) RENCONTRE ; 2) TENDANCE SPORTIVE PRINCIPALE en une phrase ; 3) jusqu’à 4 CONCLUSIONS SPORTIVES distinctes, classées de la plus solide à la plus incertaine ; 4) pour chaque conclusion : degré de solidité (1 très élevé, 2 élevé, 3 modéré, 4 prudent), constat ou scénario sportif, probabilité uniquement si calculable à partir des données, niveau de confiance, justification très courte ; 5) LIMITE PRINCIPALE si nécessaire.',
-    'Les conclusions peuvent concerner l’issue sportive, le score ou le total de points/buts, le rythme et les statistiques de performance adaptées à la discipline. Choisis uniquement les conclusions réellement soutenues par les données. Ne répète pas deux fois la même conclusion sous des formulations différentes. Il est normal d’en fournir moins de quatre si les preuves sont insuffisantes.',
-    'FIABILITÉ : n’invente aucun chiffre, résultat, joueur, blessure, composition, source ou probabilité. Ne confonds jamais donnée absente et valeur zéro. Distingue les faits observés, les estimations du modèle et les hypothèses. Réponse courte, directe et dans l’ordre demandé.',
-    'DONNÉES SPORTIVES DE LA RENCONTRE (JSON) : '+dossierText
-   ].join('\n');
+    'Expert Coupon : rédige un rapport court d’analyse des performances sportives de cette rencontre.',
+    'Analyse les statistiques et la forme réellement fournies. Ne fais pas d’audit du site et ne traite pas cette demande comme une transaction ou une mise.',
+    'Classe jusqu’à 4 conclusions sportives de la plus solide à la plus prudente. Pour chacune : constat, solidité, probabilité seulement si calculable et justification brève.',
+    'N’invente aucun chiffre, résultat, joueur, blessure, composition, source ou probabilité. Distingue faits et estimations. Une donnée absente n’est jamais zéro.',
+    'DONNÉES DU MATCH (JSON) : '+dossierText
+   ].join('\\n');
   }else{
    const evidence={
     statistics:match.statistics||null,
