@@ -1090,16 +1090,6 @@ dialog#modal .dossier-foot{
   <div class="dossier-brand"><span class="dossier-mark">EC</span><div><strong>EXPERT COUPON</strong><small>DOSSIER D’ANALYSE SPORTIVE</small></div><span id="analysisState">Données à vérifier</span></div>
   <button class="details close" id="close" type="button">✕ Fermer</button>
  </header>
- <section class="match-hero" aria-label="Affiche de la rencontre">
-  <h2 id="modalTitle" class="visually-hidden">Analyse de la rencontre</h2>
- <div class="match-hero-top"><span id="matchSport">SPORT</span><span id="matchCompetition">Compétition</span></div>
-  <div class="match-versus">
-   <div class="team-identity"><span class="team-badge" id="homeBadge">DOM</span><strong id="homeName">Équipe domicile</strong><small>DOMICILE</small></div>
-   <div class="versus-center"><span>VS</span><strong id="matchKickoff">Coup d’envoi</strong></div>
-   <div class="team-identity"><span class="team-badge" id="awayBadge">EXT</span><strong id="awayName">Équipe extérieure</strong><small>EXTÉRIEUR</small></div>
-  </div>
-  <p id="modalSub" class="hint"></p>
- </section>
  <section class="predictionbox" id="localAiAnalysisBox">
   <h4>Analyse sportive par IA · Groq en priorité</h4>
   <p class="hint">L’analyse de la rencontre apparaît ici, en haut de l’affiche. Groq est sélectionné par défaut ; Ollama reste disponible.</p>
@@ -1112,6 +1102,17 @@ dialog#modal .dossier-foot{
   <button type="button" class="secondary" id="instantDiagnostic">Afficher le diagnostic instantané</button>
   <pre id="instantResult"></pre>
  </section>
+ <section class="match-hero" aria-label="Affiche de la rencontre">
+  <h2 id="modalTitle" class="visually-hidden">Analyse de la rencontre</h2>
+ <div class="match-hero-top"><span id="matchSport">SPORT</span><span id="matchCompetition">Compétition</span></div>
+  <div class="match-versus">
+   <div class="team-identity"><span class="team-badge" id="homeBadge">DOM</span><strong id="homeName">Équipe domicile</strong><small>DOMICILE</small></div>
+   <div class="versus-center"><span>VS</span><strong id="matchKickoff">Coup d’envoi</strong></div>
+   <div class="team-identity"><span class="team-badge" id="awayBadge">EXT</span><strong id="awayName">Équipe extérieure</strong><small>EXTÉRIEUR</small></div>
+  </div>
+  <p id="modalSub" class="hint"></p>
+ </section>
+
  <details class="match-info">
   <summary>Informations complètes de la rencontre</summary>
   <div class="detailgrid" id="detailgrid"></div>
