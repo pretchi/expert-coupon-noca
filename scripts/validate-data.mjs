@@ -20,7 +20,7 @@ const normalizeCompetition = value => {
 const seen = new Set();
 let provenanceMissing = 0;
 for (const match of matchesPayload.matches || []) {
-  if (!new Set(["football"]).has(String(match.sport || "").trim().toLowerCase())) {
+  if (!new Set(["football", "basketball"]).has(String(match.sport || "").trim().toLowerCase())) {
     fail("unsupported active sport (only football is enabled): " + String(match.sport || "unknown"));
     continue;
   }
