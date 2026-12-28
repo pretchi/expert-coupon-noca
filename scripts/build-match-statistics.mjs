@@ -276,6 +276,6 @@ if (process.argv[1] && import.meta.url === pathToFileURL(resolve(process.argv[1]
     read("data/sportscore-football-details-cache.json",{details:{}})
   ]);
   const result=buildMatchStatistics(matches,espnCache,Date.now(),[sportApiCache],sportScoreCache.matches||[],sportScoreFootballDetails);
-  await writeIndexedJson("data/match-statistics.json", result, { fixtures: { chunkSize: 40 } });
+  await writeIndexedJson("data/match-statistics.json", result, { fixtures: { chunkSize: 1 } });
   console.log("Multi-source match statistics:",Object.keys(result.fixtures).length,"fixtures.");
 }
