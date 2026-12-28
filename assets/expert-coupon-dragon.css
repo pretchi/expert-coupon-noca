@@ -160,3 +160,172 @@ hr,.divider{border-color:var(--dragon-line)!important}
 @media(prefers-reduced-motion:reduce){
  *,*:before,*:after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
 }
+
+
+/* EXPERT COUPON — ORGANIC DRAGON FINISH
+   Formes vivantes, flammes douces, logo et typographie lisible sur mobile. */
+:root{
+  --dragon-radius-xl:30px;
+  --dragon-radius-lg:24px;
+  --dragon-radius-md:18px;
+  --dragon-ink:#100b08;
+  --dragon-cream:#fff2d9;
+}
+body{
+  font-size:15px!important;
+  line-height:1.52!important;
+  background:
+    radial-gradient(ellipse at 8% 4%,rgba(190,54,20,.22),transparent 34%),
+    radial-gradient(ellipse at 92% 18%,rgba(220,151,53,.14),transparent 32%),
+    linear-gradient(180deg,#100b08 0%,#090706 58%,#060504 100%)!important;
+}
+/* Flamme atmosphérique : formes irrégulières, jamais un panneau rectangulaire. */
+body:after{
+  content:"";
+  position:fixed;
+  z-index:0;
+  pointer-events:none;
+  left:-9%;
+  bottom:-17%;
+  width:118%;
+  height:min(48vh,440px);
+  opacity:.2;
+  filter:blur(24px) saturate(1.12);
+  transform-origin:50% 100%;
+  background:
+    radial-gradient(ellipse 9% 54% at 9% 100%,rgba(242,76,24,.9),transparent 72%),
+    radial-gradient(ellipse 13% 66% at 22% 100%,rgba(220,91,26,.8),transparent 70%),
+    radial-gradient(ellipse 8% 48% at 38% 100%,rgba(255,169,55,.72),transparent 72%),
+    radial-gradient(ellipse 15% 72% at 54% 100%,rgba(191,48,20,.82),transparent 70%),
+    radial-gradient(ellipse 10% 56% at 70% 100%,rgba(243,127,31,.8),transparent 72%),
+    radial-gradient(ellipse 14% 68% at 87% 100%,rgba(184,48,18,.78),transparent 70%),
+    radial-gradient(ellipse 42% 30% at 50% 100%,rgba(221,91,25,.36),transparent 76%);
+  animation:dragon-flame-breathe 10s ease-in-out infinite alternate;
+}
+@keyframes dragon-flame-breathe{
+  0%{transform:translate3d(-1%,2%,0) scaleX(.96) scaleY(.94);opacity:.13}
+  45%{transform:translate3d(1%,-2%,0) scaleX(1.035) scaleY(1.04);opacity:.22}
+  100%{transform:translate3d(-.5%,-1%,0) scaleX(1.01) scaleY(1.08);opacity:.18}
+}
+/* Marque : médaillon or/feu et symbole dragon, sans toucher aux scripts. */
+.logo,.report-toolbar-mark,.dossier-mark{
+  position:relative!important;
+  display:grid!important;
+  place-items:center!important;
+  overflow:hidden!important;
+  border-radius:38% 62% 52% 48% / 48% 42% 58% 52%!important;
+  background:
+    radial-gradient(circle at 32% 22%,#fff0bd 0,#e9b85f 24%,#a84d20 68%,#35170d 100%)!important;
+  color:#fff0c5!important;
+  border:1px solid rgba(255,220,151,.76)!important;
+  box-shadow:0 0 0 3px rgba(199,126,43,.12),0 0 26px rgba(224,104,34,.3),inset 0 1px 5px rgba(255,255,255,.42)!important;
+}
+.logo svg{display:none!important}
+.logo:after{
+  content:"🐉";
+  display:block;
+  font-family:system-ui,sans-serif;
+  font-size:25px;
+  line-height:1;
+  filter:drop-shadow(0 2px 5px rgba(45,15,5,.7));
+  animation:dragon-mark-glow 4s ease-in-out infinite;
+}
+.report-toolbar-mark:after,.dossier-mark:after{
+  content:"🐉";
+  font-size:1.05em;
+  filter:drop-shadow(0 1px 4px rgba(45,15,5,.7));
+}
+@keyframes dragon-mark-glow{
+  0%,100%{transform:scale(.96);filter:drop-shadow(0 1px 4px rgba(45,15,5,.65))}
+  50%{transform:scale(1.07);filter:drop-shadow(0 0 8px rgba(255,224,150,.9))}
+}
+/* Toutes les fiches et fenêtres : courbes organiques plutôt que des blocs carrés. */
+.hero,.hero-premium,.live-hero,.top,.site-header,header.top,.live-header,.topline,.report-toolbar,
+.section,.panel,.card,.metric,.stat,.date-time-filter,.calendar-tools,.live-filterbar,.live-home,
+.source-list>article,.endpoint,.toolbar,.filters,.filter-panel,.match-card,.live-card,.coupon-card,
+.analysis-card,.prediction-card,.report-card,.dialog,.modal,dialog,
+.match,.home-analysis-tile,.analysis-tile,.predictionbox,.analysisnote,.market,.detailgrid>div,
+.daychip,.filter,.tab,.notice,.empty,.match-search,.competition,.matchmeta span{
+  border-radius:var(--dragon-radius-lg)!important;
+  border-color:rgba(211,157,78,.28)!important;
+}
+.hero,.hero-premium,.live-hero,.match,.match-card,.live-card,.coupon-card,.analysis-card,.prediction-card,.report-card{
+  border-radius:30px 30px 24px 34px!important;
+  box-shadow:0 15px 38px rgba(0,0,0,.38),0 0 24px rgba(178,72,24,.075)!important;
+}
+.home-analysis-tile,.analysis-tile,.stat,.metric,.market,.detailgrid>div,.analysisnote,.predictionbox{
+  border-radius:22px 26px 20px 28px!important;
+}
+button,.button,.hero-cta,.filter-apply,.filter-reset,.primary,
+input[type=button],input[type=submit],.site-nav a,.live-nav a,.workspace-nav a{
+  border-radius:999px!important;
+}
+input,select,textarea{border-radius:16px!important}
+.site-nav,.live-nav,.workspace-nav,.calendarbar,.dossier-nav{
+  border-radius:999px!important;
+}
+hr,.divider{border:0!important;height:1px;background:linear-gradient(90deg,transparent,rgba(231,189,114,.55),rgba(228,91,36,.35),transparent)!important}
+/* Lisibilité homogène dans chaque rubrique, fiche, tableau et statistique. */
+main,main section,main article,dialog{
+  color:var(--dragon-text)!important;
+}
+main p,main li,main label,main td,main th,main summary,
+dialog p,dialog li,dialog label,dialog td,dialog th,dialog summary{
+  color:#f0e3ce!important;
+  line-height:1.55!important;
+}
+main small,main .hint,main .muted,main .meta,main .note,
+dialog small,dialog .hint,dialog .muted,dialog .meta,dialog .note{
+  color:#cbbb9f!important;
+  line-height:1.45!important;
+}
+main strong,main b,dialog strong,dialog b{
+  color:#ffe3a9;
+  font-weight:800!important;
+  overflow-wrap:anywhere;
+}
+main h1,main h2,main h3,main h4,dialog h1,dialog h2,dialog h3,dialog h4{
+  line-height:1.24!important;
+  text-wrap:balance;
+}
+table{border-collapse:separate!important;border-spacing:0 4px!important}
+th:first-child,td:first-child{border-radius:13px 0 0 13px}
+th:last-child,td:last-child{border-radius:0 13px 13px 0}
+#matches .home-analysis-tile,
+#matches .home-analysis-tile .analysis-tile-top,
+#matches .home-analysis-tile .analysis-tile-bottom,
+#matches .home-analysis-tile .analysis-tile-signal,
+#matches .home-analysis-team strong{
+  font-family:Inter,ui-sans-serif,system-ui,sans-serif!important;
+  line-height:1.4!important;
+}
+#matches .home-analysis-tile{
+  border:1px solid rgba(218,166,91,.38)!important;
+  background:linear-gradient(145deg,rgba(45,29,17,.96),rgba(13,10,8,.98))!important;
+  box-shadow:0 12px 30px rgba(0,0,0,.42),inset 0 1px rgba(255,223,163,.07)!important;
+}
+#matches .home-analysis-tile .analysis-tile-signal{
+  border-radius:999px!important;
+  background:rgba(174,78,28,.2)!important;
+  color:#ffe0a0!important;
+}
+#diagnosticSection,#diagnosticSection>h4,#diagnosticSection .analysisnote,#diagnosticSection .analysisnote *{
+  color:#ffd0b4!important;
+}
+button:hover,.button:hover,.site-nav a:hover,.live-nav a:hover{
+  box-shadow:0 10px 28px rgba(196,91,31,.24),0 0 18px rgba(231,184,100,.15)!important;
+}
+@media(max-width:700px){
+  body{font-size:14px!important}
+  .hero,.hero-premium,.live-hero,.match,.home-analysis-tile,.analysis-tile,.panel,.section,.match-card,.live-card{
+    border-radius:24px 24px 20px 28px!important;
+  }
+  .top,.site-header,header.top,.live-header{border-radius:22px!important}
+  .site-nav,.live-nav{border-radius:22px!important}
+  .site-nav a,.live-nav a{border-radius:999px!important}
+  main small,dialog small{font-size:11px!important}
+  .logo:after{font-size:23px}
+}
+@media(prefers-reduced-motion:reduce){
+  body:after,.logo:after{animation:none!important}
+}
