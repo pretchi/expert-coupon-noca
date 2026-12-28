@@ -129,7 +129,22 @@ function effectiveStatus(m){
  return 'unconfirmed';
 }
 function normalizeCompetitionName(value){return String(value||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLocaleLowerCase('fr').replace(/&/g,'and').replace(/[^a-z0-9]+/g,' ').replace(/\s+/g,' ').trim();}
-function filtered(){const now=Date.now(),limit=now+24*60*60*1000;return all.filter(m=>{const currentStatus=effectiveStatus(m),kickoff=Date.parse(m.date);const matchesCompetition=!selectedCompetition||normalizeCompetitionName(m.competition)===normalizeCompetitionName(selectedCompetition);const matchesSport=selectedCompetition?true:(sport==='all'||String(m.sport||'').toLowerCase()===sport);const terms=searchQuery.split(/\s+/).filter(Boolean);const matchesSearch=!terms.length||terms.every(term=>searchableText(m).includes(term));if(currentStatus!=='upcoming'||!Number.isFinite(kickoff)||!matchesSport||!matchesCompetition||!matchesSearch)return false;return (searchQuery||selectedCompetition)?kickoff>now:kickoff<=limit;}).sort((a,b)=>Date.parse(a.date)-Date.parse(b.date));}
+function filtered(){
+ const now=Date.now(),limit=now+24*60*60*1000;
+ const normalizeCompetition=value=>String(value||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLocaleLowerCase('fr').replace(/[^a-z0-9]+/g,' ').trim();
+ const selectedKey=normalizeCompetition(selectedCompetition);
+ const competitionMatches=selectedKey?all.filter(m=>normalizeCompetition(m.competition)===selectedKey):[];
+ const sportHasCompetition=!selectedKey||competitionMatches.some(m=>sport==='all'||m.sport===sport);
+ return all.filter(m=>{
+  const currentStatus=effectiveStatus(m),kickoff=Date.parse(m.date);
+  const matchesSport=!sportHasCompetition||sport==='all'||m.sport===sport;
+  const matchesCompetition=!selectedKey||normalizeCompetition(m.competition)===selectedKey;
+  const terms=searchQuery.split(/\s+/).filter(Boolean);
+  const matchesSearch=!terms.length||terms.every(term=>searchableText(m).includes(term));
+  if(currentStatus!=='upcoming'||!Number.isFinite(kickoff)||!matchesSport||!matchesCompetition||!matchesSearch)return false;
+  return (searchQuery||selectedKey)?kickoff>now:kickoff<=limit;
+ }).sort((a,b)=>Date.parse(a.date)-Date.parse(b.date));
+}
 function sourceConfirmationCount(m){
  const calendarCount=Number(m.independent_source_count)||0;
  const calendarDomains=Array.isArray(m.source_domains)?m.source_domains.length:0;
