@@ -737,47 +737,37 @@ async function requestGrokStats(match){
  }finally{grokStatsBusy=false;button.disabled=false;}
 }
 function buildGroqOptimizedDossier(match){
- const excluded=/(^|_)(logo|badge|flag|crest|image|icon|html|markup|css|svg|debug|cache|raw_response|raw_payload)(_|$)|odds|bookmaker|bet365|betfair|unibet|stake|parions|cote/i;
- const compact=(value,key='',depth=0)=>{
-  if(value===null||value===undefined)return value;
-  if(depth>12)return undefined;
-  if(Array.isArray(value)){
-   let rows=value;
-   if(/recent_results|last_matches|form_matches|source_records|sources|events|history/i.test(key))rows=rows.slice(-12);
-   return rows.map(item=>compact(item,'',depth+1)).filter(item=>item!==undefined);
-  }
-  if(typeof value==='string')return value.length>1800?value.slice(0,1800):value;
+ const excluded=/odds|bookmaker|bet365|betfair|unibet|stake|parions|cote|logo|badge|flag|crest|image|icon|html|markup|css|svg|debug|cache|raw_response|raw_payload/i;
+ const clean=(value,key='',depth=0)=>{
+  if(value==null||depth>9)return undefined;
+  if(Array.isArray(value))return value.slice(-6).map(x=>clean(x,'',depth+1)).filter(x=>x!==undefined);
+  if(typeof value==='string')return value.length>700?value.slice(0,700):value;
   if(typeof value!=='object')return value;
   const out={};
-  for(const [name,item] of Object.entries(value)){
-   if(excluded.test(name)||item===undefined||item===null)continue;
-   const cleaned=compact(item,name,depth+1);
-   if(cleaned!==undefined)out[name]=cleaned;
+  for(const [k,v] of Object.entries(value)){
+   if(excluded.test(k)||v==null)continue;
+   const item=clean(v,k,depth+1);if(item!==undefined)out[k]=item;
   }
   return out;
  };
- const dossier=compact(match);
- // Les champs statistiques et leur provenance sont conservés en priorité.
- const priority=['id','sport','home','away','competition','date','venue','status','statistics','verified_statistics','event_statistics','recent_results','recent_form','home_form','away_form','home_record','away_record','head_to_head','h2h','prediction','expert_coupon_simulation','basketball_analysis','source_records','sources'];
- const ordered={};
- for(const key of priority)if(dossier[key]!==undefined)ordered[key]=dossier[key];
- for(const [key,value] of Object.entries(dossier))if(ordered[key]===undefined)ordered[key]=value;
- let text=JSON.stringify(ordered);
- if(text.length>55000){
-  // Réduction ciblée des historiques secondaires, sans toucher aux statistiques agrégées.
-  for(const key of ['source_records','sources','head_to_head','h2h']){
-   if(Array.isArray(ordered[key]))ordered[key]=ordered[key].slice(-6);
-  }
-  for(const key of ['recent_results','recent_form']){
-   if(Array.isArray(ordered[key]))ordered[key]=ordered[key].slice(-8);
-   else if(ordered[key]&&typeof ordered[key]==='object'){
-    for(const [team,rows] of Object.entries(ordered[key]))if(Array.isArray(rows))ordered[key][team]=rows.slice(-8);
-   }
-  }
-  text=JSON.stringify(ordered);
+ const keys=['id','sport','home','away','competition','date','venue','statistics','verified_statistics','event_statistics','home_record','away_record','home_form','away_form','recent_form','recent_results','head_to_head','h2h','prediction','expert_coupon_simulation','basketball_analysis','source_records'];
+ const brief={};
+ for(const key of keys)if(match[key]!==undefined&&match[key]!==null)brief[key]=clean(match[key],key);
+ // Conserve les rubriques statistiques spécifiques à chaque sport, sans embarquer le reste de la fiche UI.
+ for(const [key,value] of Object.entries(match)){
+  if(brief[key]!==undefined||excluded.test(key))continue;
+  if(/stat|form|record|result|recent|history|h2h|simulation|prediction|injur|lineup|roster|standings|ranking|player|team/i.test(key))brief[key]=clean(value,key);
  }
- if(text.length>55000)throw new Error('Fiche trop volumineuse même après optimisation ('+text.length.toLocaleString('fr-FR')+' caractères). Les statistiques principales sont conservées ; il faut alléger les historiques secondaires à la source.');
- return text;
+ let json=JSON.stringify(brief);
+ if(json.length>14000){
+  for(const key of ['source_records','head_to_head','h2h','recent_results','recent_form','home_form','away_form']){
+   if(Array.isArray(brief[key]))brief[key]=brief[key].slice(-3);
+   else if(brief[key]&&typeof brief[key]==='object')for(const [k,v] of Object.entries(brief[key]))if(Array.isArray(v))brief[key][k]=v.slice(-3);
+  }
+  json=JSON.stringify(brief);
+ }
+ if(json.length>14000)throw new Error('Les statistiques principales dépassent encore 14 000 caractères après optimisation. La transmission est arrêtée pour ne pas perdre de données essentielles.');
+ return json;
 }
 async function requestLocalAi(match){
  const button=$('askLocalAi'),state=$('localAiStatus'),output=$('localAiResult');
@@ -819,13 +809,10 @@ async function requestLocalAi(match){
    prompt=[
     'Tu es Groq, coordinateur central et analyste sportif indépendant d’Expert Coupon. Tu organises les informations des agents, hiérarchises les preuves et coordonnes la synthèse finale. Réponds en français, de façon structurée et concise.',
     'IDENTIFICATION OBLIGATOIRE : traite uniquement cette rencontre. Les noms exacts des participants, la discipline, la compétition et la date sont fournis dans la fiche JSON. Commence par les rappeler.',
-    'Le JSON est une fiche statistique optimisée : les statistiques agrégées, les échantillons, les périodes, la forme, les résultats récents, les confrontations, les simulations et les sources utiles sont prioritaires. Exploite toutes les rubriques présentes et signale ce qui manque.',
-    'PRODUIS 4 PRONOSTICS DISTINCTS au maximum, classés du plus solide au moins solide. Pour chacun, indique : marché, sélection, probabilité uniquement si elle est calculable, niveau de confiance et justification fondée sur les données.',
-    'Les 4 pronostics doivent être réellement distincts et adaptés à la discipline. Ne répète pas quatre formulations du même pari. Si les preuves ne justifient pas quatre choix, donne-en moins et explique pourquoi.',
-    'N’invente aucun chiffre, résultat, joueur, blessure, composition, source ou probabilité. Distingue toujours donnée absente et valeur zéro. Ne transforme jamais une moyenne historique en donnée en direct.',
-    'Les cotes et données des bookmakers sont exclues : ne les utilise jamais pour construire les pronostics.',
-    'Termine par un bref bilan : données fortes utilisées, données manquantes et principal risque d’incertitude.',
-    'FICHE COMPLÈTE DU MATCH (JSON) : '+dossierText
+    'Tu reçois uniquement les statistiques principales utiles, avec leurs échantillons et sources lorsqu’ils existent. Analyse-les sans refaire toute la fiche.',
+    'Réponds directement dans la fiche avec un résultat court : 1) tendance principale en une phrase ; 2) jusqu’à 3 pronostics distincts maximum, seulement si les données les justifient, avec marché, choix et confiance ; 3) une courte limite si une donnée importante manque.',
+    'N’invente aucun chiffre, résultat, joueur, blessure, composition, source ou probabilité. Ne confonds jamais donnée absente et zéro. Les cotes bookmakers sont exclues.',
+    'STATISTIQUES PRINCIPALES DU MATCH (JSON) : '+dossierText
    ].join('\n');
   }else{
    const evidence={
