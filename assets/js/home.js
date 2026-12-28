@@ -804,7 +804,8 @@ async function requestLocalAi(match){
   state.textContent='Réponse reçue de '+engineLabel+' · '+String(match.sport||'sport')+'.';
   output.scrollIntoView({behavior:'smooth',block:'nearest'});
  }catch(error){
-  state.textContent='Erreur de retour '+engineLabel+'.';
+  const detailError=error?.name==='AbortError'?'délai dépassé':error instanceof Error?error.message:String(error);
+  state.textContent='Erreur '+engineLabel+' : '+detailError;
   output.style.display='block';
   output.textContent=error?.name==='AbortError'?'Analyse interrompue : réponse trop lente.':error instanceof Error?error.message:String(error);
  }finally{
