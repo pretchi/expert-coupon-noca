@@ -141,8 +141,9 @@ function filtered(){
   const matchesCompetition=!selectedKey||normalizeCompetition(m.competition)===selectedKey;
   const terms=searchQuery.split(/\s+/).filter(Boolean);
   const matchesSearch=!terms.length||terms.every(term=>searchableText(m).includes(term));
-  if(currentStatus!=='upcoming'||!Number.isFinite(kickoff)||!matchesSport||!matchesCompetition||!matchesSearch)return false;
-  return (searchQuery||selectedKey)?kickoff>now:kickoff<=limit;
+  const visibleStatus=selectedKey?currentStatus!=='finished'&&kickoff>now-6*60*60*1000:currentStatus==='upcoming';
+  if(!visibleStatus||!Number.isFinite(kickoff)||!matchesSport||!matchesCompetition||!matchesSearch)return false;
+  return selectedKey?true:searchQuery?kickoff>now:kickoff<=limit;
  }).sort((a,b)=>Date.parse(a.date)-Date.parse(b.date));
 }
 function sourceConfirmationCount(m){
