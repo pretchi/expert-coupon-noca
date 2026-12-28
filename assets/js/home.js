@@ -1,6 +1,6 @@
 
 (()=>{'use strict';
-const API='./data/calendar.json';let all=[],sport='all',status='all',selectedDay='all',searchQuery='',selectedCompetition='',homeWindowSignature='';
+const API='./data/calendar.json';let all=[],sport='all',status='all',selectedDay='all',searchQuery='',selectedCompetition='',selectedCompetitionAliases=[],homeWindowSignature='';
 let homeTeamLogoRegistry={};
 function normalizeHomeLogoTeam(value){return String(value||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/&/g,' and ').replace(/[^a-z0-9]+/g,' ').replace(/\b(?:f c|c f|s c|a f c|fc|cf|sc|afc|club)\b/g,' ').replace(/\s+/g,' ').trim();}
 function trustedHomeTeamLogoUrl(value){try{const u=new URL(String(value||''));const host=u.hostname.toLowerCase();const local=host==='pretchi.github.io'&&/^\\/expert-coupon-noca\\/data\\/team-logos\\/[a-z0-9._-]+\\.(?:png|svg|webp)$/i.test(u.pathname);const remote=host==='sportscore.com'||host.endsWith('.sportscore.com')||host==='espncdn.com'||host.endsWith('.espncdn.com')||host==='thesportsdb.com'||host.endsWith('.thesportsdb.com');return u.protocol==='https:'&&(local||remote)?u.href:'';}catch{return '';}}
@@ -139,7 +139,7 @@ function filtered(){
   // transmettent déjà le sport, mais certains championnats peuvent être classés
   // différemment par les sources ajoutées au calendrier.
   const matchesSport=hasSelectedCompetition||sport==='all'||m.sport===sport;
-  const matchesCompetition=!hasSelectedCompetition||normalizeCompetitionName(m.competition)===selectedKey;
+  const matchesCompetition=!hasSelectedCompetition||[m.competition,...(Array.isArray(m.competition_aliases)?m.competition_aliases:[])].some(name=>selectedKeys.has(normalizeCompetitionName(name)));
   const terms=searchQuery.split(/\s+/).filter(Boolean);
   const matchesSearch=!terms.length||terms.every(term=>searchableText(m).includes(term));
   const visibleStatus=hasSelectedCompetition?currentStatus!=='finished'&&kickoff>now-6*60*60*1000:currentStatus==='upcoming';
@@ -1434,9 +1434,9 @@ async function load(){
   btn.textContent='↻ Actualiser';
  }
 }
-window.addEventListener('ec:competition-select',event=>{const detail=event.detail||{},name=String(detail.name||'').trim(),nextSport=String(detail.sport||'').toLowerCase();if(!name)return;if(['football','basketball','cricket','tennis'].includes(nextSport))sport=nextSport;selectedCompetition=name;searchQuery='';selectedDay='all';collapsedDays.clear();visibleMatchLimit=MATCHES_PER_BATCH;const input=$('matchSearchInput');if(input)input.value='';document.querySelectorAll('#sports [data-sport]').forEach(button=>button.classList.toggle('active',button.dataset.sport===sport));render();const heading=$('matches-heading')||$('heading');heading?.scrollIntoView({behavior:'smooth',block:'start'});});
-$('matchSearchInput').addEventListener('input',e=>{selectedCompetition='';searchQuery=String(e.target.value||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLocaleLowerCase('fr').trim();selectedDay='all';collapsedDays.clear();visibleMatchLimit=MATCHES_PER_BATCH;clearTimeout(searchRenderTimer);searchRenderTimer=setTimeout(render,180);});
-$('clearMatchSearch').addEventListener('click',()=>{clearTimeout(searchRenderTimer);$('matchSearchInput').value='';searchQuery='';selectedCompetition='';selectedDay='all';visibleMatchLimit=MATCHES_PER_BATCH;render();$('matchSearchInput').focus();});
+window.addEventListener('ec:competition-select',event=>{const detail=event.detail||{},name=String(detail.name||'').trim(),nextSport=String(detail.sport||'').toLowerCase();if(!name)return;if(['football','basketball','cricket','tennis'].includes(nextSport))sport=nextSport;selectedCompetition=name;selectedCompetitionAliases=Array.isArray(detail.aliases)?detail.aliases.map(x=>String(x||'').trim()).filter(Boolean):[];searchQuery='';selectedDay='all';collapsedDays.clear();visibleMatchLimit=MATCHES_PER_BATCH;const input=$('matchSearchInput');if(input)input.value='';document.querySelectorAll('#sports [data-sport]').forEach(button=>button.classList.toggle('active',button.dataset.sport===sport));render();const heading=$('matches-heading')||$('heading');heading?.scrollIntoView({behavior:'smooth',block:'start'});});
+$('matchSearchInput').addEventListener('input',e=>{selectedCompetition='';selectedCompetitionAliases=[];searchQuery=String(e.target.value||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLocaleLowerCase('fr').trim();selectedDay='all';collapsedDays.clear();visibleMatchLimit=MATCHES_PER_BATCH;clearTimeout(searchRenderTimer);searchRenderTimer=setTimeout(render,180);});
+$('clearMatchSearch').addEventListener('click',()=>{clearTimeout(searchRenderTimer);$('matchSearchInput').value='';searchQuery='';selectedCompetition='';selectedCompetitionAliases=[];selectedDay='all';visibleMatchLimit=MATCHES_PER_BATCH;render();$('matchSearchInput').focus();});
 $('sports').addEventListener('click',e=>{const b=e.target.closest('[data-sport]');if(!b)return;sport=b.dataset.sport;selectedDay='all';visibleMatchLimit=MATCHES_PER_BATCH;document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('active',x===b));render();});
 $('matches').addEventListener('click',e=>{const more=e.target.closest('[data-load-more]');if(more){visibleMatchLimit+=MATCHES_PER_BATCH;render();return;}const b=e.target.closest('[data-toggle-day]');if(!b)return;const key=b.dataset.toggleDay;if(collapsedDays.has(key))collapsedDays.delete(key);else collapsedDays.add(key);const expanded=!collapsedDays.has(key);b.setAttribute('aria-expanded',String(expanded));const panel=$('day-matches-'+key);if(panel)panel.hidden=!expanded;});
 $('calendarDays').addEventListener('click',e=>{const b=e.target.closest('[data-day]');if(!b)return;selectedDay=b.dataset.day;visibleMatchLimit=MATCHES_PER_BATCH;render();});
