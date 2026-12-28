@@ -339,7 +339,8 @@ await fs.writeFile("data/matches.json", JSON.stringify(current, null, 2) + "\n")
 const publicCataloguePath = "data/sportscore-football-competitions.json";
 let publicCatalogue = { countries: [], competitions: [] };
 try { publicCatalogue = JSON.parse(await fs.readFile(publicCataloguePath, "utf8")); } catch {}
-const sportScoreSnapshot = await readJson("data/sportscore-football-cache.json", { matches: [] });
+let sportScoreSnapshot = { matches: [] };
+try { sportScoreSnapshot = JSON.parse(await fs.readFile("data/sportscore-football-cache.json", "utf8")); } catch {}
 const sportScoreRows = Array.isArray(sportScoreSnapshot.matches) ? sportScoreSnapshot.matches : [];
 const publicCompetitions = new Map();
 const addPublicFixture = (match, source) => {
