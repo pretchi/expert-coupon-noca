@@ -140,7 +140,7 @@ function filtered(){
   // différemment par les sources ajoutées au calendrier.
   const matchesSport=hasSelectedCompetition||sport==='all'||m.sport===sport;
   const matchesCompetition=!hasSelectedCompetition||normalizeCompetitionName(m.competition)===selectedKey;
-  const terms=searchQuery.split(/\\s+/).filter(Boolean);
+  const terms=searchQuery.split(/\s+/).filter(Boolean);
   const matchesSearch=!terms.length||terms.every(term=>searchableText(m).includes(term));
   const visibleStatus=hasSelectedCompetition?currentStatus!=='finished'&&kickoff>now-6*60*60*1000:currentStatus==='upcoming';
   if(!visibleStatus||!Number.isFinite(kickoff)||!matchesSport||!matchesCompetition||!matchesSearch)return false;
