@@ -334,6 +334,6 @@ const output = {
   learning_status: { outcome_tracking: "pending_integration", walk_forward_backtest: "not_yet_available",
     automatic_weight_updates: false, note: "Aucune adaptation automatique avant la mise en place d'une évaluation historique vérifiable." }
 };
-await writeIndexedJson("data/simulation-lab.json", output, { predictions: { chunkSize: 40, key: row => row.match_id } });
+await writeIndexedJson("data/simulation-lab.json", output, { predictions: { chunkSize: 1, key: row => row.match_id } });
 console.log("Independent simulator:", coverage.simulated, "fixtures simulated;", coverage.insufficient_history,
   "without enough history; bookmaker inputs: 0.");
