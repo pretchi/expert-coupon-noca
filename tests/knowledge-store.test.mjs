@@ -13,7 +13,7 @@ test("moves fixture records into small shards and restores every record", async 
       "fixture-" + i,
       { id: "fixture-" + i, sport: i % 2 ? "football" : "basketball", evidence: "verified-" + i }
     ]));
-    const database = { version: 1, teams: { alpha: { name: "Alpha" } }, fixtures };
+    const database = { version: 1, teams: { alpha: { name: "Alpha" } }, fixtures, sport_history: { basketball: { teams: { beta: { name: "Beta" } }, results: { game1: { score: "90-80" } } } } };
     const written = await writeKnowledgeDatabase(database, { dataDir, shardCount: 8 });
     assert.equal(written.fixtureCount, 150);
     assert.ok(written.shardCount > 1);
@@ -23,6 +23,9 @@ test("moves fixture records into small shards and restores every record", async 
     const restored = await readKnowledgeDatabase({ dataDir });
     assert.deepEqual(restored.fixtures, fixtures);
     assert.deepEqual(restored.teams, database.teams);
+    assert.deepEqual(restored.sport_history.basketball.teams, database.sport_history.basketball.teams);
+    assert.deepEqual(restored.sport_history.basketball.results, database.sport_history.basketball.results);
+    assert.equal(Object.hasOwn(rootJson.sport_history.basketball, "teams"), false);
   } finally {
     await fs.rm(root, { recursive: true, force: true });
   }
