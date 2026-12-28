@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-28T01:08:40.863Z",
+  "generated_at": "2026-12-28T01:53:53.519Z",
   "timezone": "Africa/Algiers",
   "overall_status": "attention_required",
   "automation": {
@@ -21,7 +21,7 @@
     "archived_matches": 5388,
     "verified_archived_results": 4396,
     "archive_teams_profiled": 1839,
-    "archive_research_age_hours": 1.4,
+    "archive_research_age_hours": 2.1,
     "source_observations": 12000,
     "source_observations_added_last_cycle": 1450,
     "anomalies_detected": 0,
@@ -52,7 +52,7 @@
     "api_sources_blocked": 1,
     "api_sources_waiting_for_quota": 4,
     "agent_steps_total": 20,
-    "agent_steps_failed": 0
+    "agent_steps_failed": 1
   },
   "archive_research": {
     "agent_id": "archive-research-agent",
@@ -169,14 +169,14 @@
       "name": "API-Football",
       "state": "blocked_until_manual_review",
       "requests_made": 0,
-      "last_activity": "2026-12-28T01:08:08.221Z",
+      "last_activity": "2026-12-28T01:53:20.751Z",
       "blocked_until_manual_review": true
     }
   ],
   "agent_execution": {
-    "generated_at": "2026-12-28T01:08:39.483Z",
+    "generated_at": "2026-12-28T01:53:52.178Z",
     "total": 20,
-    "failed": 0,
+    "failed": 1,
     "executions": [
       {
         "agent_id": "check-api-keys",
@@ -186,9 +186,9 @@
         "exit_code": 0,
         "timed_out": false,
         "timeout_ms": 240000,
-        "started_at": "2026-12-28T01:08:08.112Z",
-        "completed_at": "2026-12-28T01:08:08.147Z",
-        "duration_ms": 35,
+        "started_at": "2026-12-28T01:53:20.647Z",
+        "completed_at": "2026-12-28T01:53:20.682Z",
+        "duration_ms": 34,
         "error": null
       },
       {
@@ -199,9 +199,9 @@
         "exit_code": 0,
         "timed_out": false,
         "timeout_ms": 240000,
-        "started_at": "2026-12-28T01:08:08.195Z",
-        "completed_at": "2026-12-28T01:08:08.235Z",
-        "duration_ms": 40,
+        "started_at": "2026-12-28T01:53:20.726Z",
+        "completed_at": "2026-12-28T01:53:20.766Z",
+        "duration_ms": 39,
         "error": null
       },
       {
@@ -212,9 +212,9 @@
         "exit_code": 0,
         "timed_out": false,
         "timeout_ms": 240000,
-        "started_at": "2026-12-28T01:08:08.281Z",
-        "completed_at": "2026-12-28T01:08:11.058Z",
-        "duration_ms": 2777,
+        "started_at": "2026-12-28T01:53:20.816Z",
+        "completed_at": "2026-12-28T01:53:23.582Z",
+        "duration_ms": 2766,
         "error": null
       },
       {
@@ -225,9 +225,9 @@
         "exit_code": 0,
         "timed_out": false,
         "timeout_ms": 240000,
-        "started_at": "2026-12-28T01:08:11.104Z",
-        "completed_at": "2026-12-28T01:08:12.233Z",
-        "duration_ms": 1128,
+        "started_at": "2026-12-28T01:53:23.632Z",
+        "completed_at": "2026-12-28T01:53:24.836Z",
+        "duration_ms": 1204,
         "error": null
       },
       {
@@ -238,23 +238,23 @@
         "exit_code": 0,
         "timed_out": false,
         "timeout_ms": 240000,
-        "started_at": "2026-12-28T01:08:12.277Z",
-        "completed_at": "2026-12-28T01:08:12.313Z",
-        "duration_ms": 36,
+        "started_at": "2026-12-28T01:53:24.884Z",
+        "completed_at": "2026-12-28T01:53:24.918Z",
+        "duration_ms": 34,
         "error": null
       },
       {
         "agent_id": "groq-review",
         "label": "Run guarded Groq secondary review",
         "script": "scripts/review-with-groq.mjs",
-        "status": "completed",
-        "exit_code": 0,
+        "status": "failed",
+        "exit_code": 1,
         "timed_out": false,
         "timeout_ms": 240000,
-        "started_at": "2026-12-28T01:08:12.358Z",
-        "completed_at": "2026-12-28T01:08:12.395Z",
-        "duration_ms": 37,
-        "error": null
+        "started_at": "2026-12-28T01:53:24.963Z",
+        "completed_at": "2026-12-28T01:53:24.998Z",
+        "duration_ms": 35,
+        "error": "file:///home/runner/work/expert-coupon-noca/expert-coupon-noca/scripts/review-with-groq.mjs:151\n          content: \"Tu es GROQ, le coordinateur IA chargé de combler les lacunes des fiches de matchs d'Expert Coupon. Ta priorité absolue est les rencontres qui ont le MOINS de données vérifiées. Tu ne fais pas de recherche web et ne prétends pas avoir collecté des faits. Pour chaque match, transforme les champs manquants en missions concrètes à transmettre aux agents existants. Agents autorisés : football-specialist, basketball-specialist, form-analyst, statistics-analyst, team-news-verifier, verification-agent, source-provenance-agent. N'utilise jamais les archives comme preuve nouvelle; ne traite pas les anciennes données comme fraîchement collectées. Ne demande pas de compléter les fiches déjà riches avant les fiches pauvres. N'utilise jamais les cotes ni les pronostics existants. Réponds UNIQUEMENT en JSON valide : {\"overview\":\"...\",\"orders\":[{\"match_id\":\"...\",\"agent\":\"...\",\"task\":\"...\",\"priority\":\"critical|high\",\"reason\":\"...\",\"expected_evidence\":\"...\"}]}. Une mission doit demander une collecte réelle avec source URL, date de collecte et statut confirmé/inconnu. Maximum 3 missions par match. N'invente aucune source ni statistique.\"\n                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                   ^^^^^^^^\n\nSyntaxError: Unexpected identifier 'overview'\n    at compileSourceTextModule (node:internal/modules/esm/utils:346:16)\n    at ModuleLoader.moduleStrategy (node:internal/modules/esm/translators:110:18)\n    at #translate (node:internal/modules/esm/loader:559:20)\n    at afterLoad (node:internal/modules/esm/loader:612:29)\n    at ModuleLoader.loadAndTranslate (node:internal/modules/esm/loader:617:12)\n    at #createModuleJob (node:internal/modules/esm/loader:640:36)\n    at #getJobFromResolveResult (node:internal/modules/esm/loader:353:34)\n    at ModuleLoader.getModuleJobForImport (node:internal/modules/esm/loader:321:41)\n    at async onImport.tracePromise.__proto__ (node:internal/modules/esm/loader:680:25)\n\nNode.js v22.24.0"
       },
       {
         "agent_id": "sambanova-review",
@@ -264,9 +264,9 @@
         "exit_code": 0,
         "timed_out": false,
         "timeout_ms": 240000,
-        "started_at": "2026-12-28T01:08:12.440Z",
-        "completed_at": "2026-12-28T01:08:12.474Z",
-        "duration_ms": 34,
+        "started_at": "2026-12-28T01:53:25.042Z",
+        "completed_at": "2026-12-28T01:53:25.077Z",
+        "duration_ms": 35,
         "error": null
       },
       {
@@ -277,9 +277,9 @@
         "exit_code": 0,
         "timed_out": false,
         "timeout_ms": 240000,
-        "started_at": "2026-12-28T01:08:12.527Z",
-        "completed_at": "2026-12-28T01:08:17.043Z",
-        "duration_ms": 4516,
+        "started_at": "2026-12-28T01:53:25.121Z",
+        "completed_at": "2026-12-28T01:53:29.422Z",
+        "duration_ms": 4300,
         "error": null
       },
       {
@@ -290,9 +290,9 @@
         "exit_code": 0,
         "timed_out": false,
         "timeout_ms": 240000,
-        "started_at": "2026-12-28T01:08:17.092Z",
-        "completed_at": "2026-12-28T01:08:21.202Z",
-        "duration_ms": 4110,
+        "started_at": "2026-12-28T01:53:29.466Z",
+        "completed_at": "2026-12-28T01:53:33.561Z",
+        "duration_ms": 4095,
         "error": null
       },
       {
@@ -303,9 +303,9 @@
         "exit_code": 0,
         "timed_out": false,
         "timeout_ms": 240000,
-        "started_at": "2026-12-28T01:08:21.246Z",
-        "completed_at": "2026-12-28T01:08:23.440Z",
-        "duration_ms": 2194,
+        "started_at": "2026-12-28T01:53:33.605Z",
+        "completed_at": "2026-12-28T01:53:36.227Z",
+        "duration_ms": 2622,
         "error": null
       },
       {
@@ -316,9 +316,9 @@
         "exit_code": 0,
         "timed_out": false,
         "timeout_ms": 240000,
-        "started_at": "2026-12-28T01:08:23.486Z",
-        "completed_at": "2026-12-28T01:08:28.248Z",
-        "duration_ms": 4762,
+        "started_at": "2026-12-28T01:53:36.280Z",
+        "completed_at": "2026-12-28T01:53:40.866Z",
+        "duration_ms": 4586,
         "error": null
       },
       {
@@ -329,9 +329,9 @@
         "exit_code": 0,
         "timed_out": false,
         "timeout_ms": 240000,
-        "started_at": "2026-12-28T01:08:28.299Z",
-        "completed_at": "2026-12-28T01:08:29.956Z",
-        "duration_ms": 1657,
+        "started_at": "2026-12-28T01:53:40.911Z",
+        "completed_at": "2026-12-28T01:53:42.577Z",
+        "duration_ms": 1666,
         "error": null
       },
       {
@@ -342,9 +342,9 @@
         "exit_code": 0,
         "timed_out": false,
         "timeout_ms": 240000,
-        "started_at": "2026-12-28T01:08:30.003Z",
-        "completed_at": "2026-12-28T01:08:32.911Z",
-        "duration_ms": 2908,
+        "started_at": "2026-12-28T01:53:42.623Z",
+        "completed_at": "2026-12-28T01:53:45.578Z",
+        "duration_ms": 2955,
         "error": null
       },
       {
@@ -355,9 +355,9 @@
         "exit_code": 0,
         "timed_out": false,
         "timeout_ms": 240000,
-        "started_at": "2026-12-28T01:08:32.957Z",
-        "completed_at": "2026-12-28T01:08:34.039Z",
-        "duration_ms": 1081,
+        "started_at": "2026-12-28T01:53:45.629Z",
+        "completed_at": "2026-12-28T01:53:46.745Z",
+        "duration_ms": 1116,
         "error": null
       },
       {
@@ -368,9 +368,9 @@
         "exit_code": 0,
         "timed_out": false,
         "timeout_ms": 240000,
-        "started_at": "2026-12-28T01:08:34.086Z",
-        "completed_at": "2026-12-28T01:08:34.146Z",
-        "duration_ms": 59,
+        "started_at": "2026-12-28T01:53:46.791Z",
+        "completed_at": "2026-12-28T01:53:46.849Z",
+        "duration_ms": 58,
         "error": null
       },
       {
@@ -381,9 +381,9 @@
         "exit_code": 0,
         "timed_out": false,
         "timeout_ms": 240000,
-        "started_at": "2026-12-28T01:08:34.194Z",
-        "completed_at": "2026-12-28T01:08:34.998Z",
-        "duration_ms": 803,
+        "started_at": "2026-12-28T01:53:46.903Z",
+        "completed_at": "2026-12-28T01:53:47.712Z",
+        "duration_ms": 809,
         "error": null
       },
       {
@@ -394,9 +394,9 @@
         "exit_code": 0,
         "timed_out": false,
         "timeout_ms": 240000,
-        "started_at": "2026-12-28T01:08:35.044Z",
-        "completed_at": "2026-12-28T01:08:36.050Z",
-        "duration_ms": 1006,
+        "started_at": "2026-12-28T01:53:47.760Z",
+        "completed_at": "2026-12-28T01:53:48.742Z",
+        "duration_ms": 982,
         "error": null
       },
       {
@@ -407,9 +407,9 @@
         "exit_code": 0,
         "timed_out": false,
         "timeout_ms": 240000,
-        "started_at": "2026-12-28T01:08:36.095Z",
-        "completed_at": "2026-12-28T01:08:36.774Z",
-        "duration_ms": 679,
+        "started_at": "2026-12-28T01:53:48.788Z",
+        "completed_at": "2026-12-28T01:53:49.474Z",
+        "duration_ms": 686,
         "error": null
       },
       {
@@ -420,9 +420,9 @@
         "exit_code": 0,
         "timed_out": false,
         "timeout_ms": 240000,
-        "started_at": "2026-12-28T01:08:36.819Z",
-        "completed_at": "2026-12-28T01:08:38.220Z",
-        "duration_ms": 1401,
+        "started_at": "2026-12-28T01:53:49.520Z",
+        "completed_at": "2026-12-28T01:53:50.928Z",
+        "duration_ms": 1408,
         "error": null
       },
       {
@@ -433,19 +433,19 @@
         "exit_code": 0,
         "timed_out": false,
         "timeout_ms": 240000,
-        "started_at": "2026-12-28T01:08:38.265Z",
-        "completed_at": "2026-12-28T01:08:39.482Z",
-        "duration_ms": 1217,
+        "started_at": "2026-12-28T01:53:50.974Z",
+        "completed_at": "2026-12-28T01:53:52.177Z",
+        "duration_ms": 1203,
         "error": null
       }
     ]
   },
   "freshness": {
-    "matches_generated_at": "2026-12-28T01:08:22.125Z",
+    "matches_generated_at": "2026-12-28T01:53:34.846Z",
     "matches_age_hours": 0,
-    "health_generated_at": "2026-12-28T01:08:34.220Z",
+    "health_generated_at": "2026-12-28T01:53:46.934Z",
     "health_age_hours": 0,
-    "calendar_generated_at": "2026-12-28T01:08:30.800Z",
+    "calendar_generated_at": "2026-12-28T01:53:43.410Z",
     "calendar_age_hours": 0,
     "archive_research_generated_at": "2026-12-27T23:47:16.617Z"
   },
@@ -566,6 +566,12 @@
       "code": "missing_sports",
       "title": "Couverture sportive à compléter",
       "detail": "basketball : aucune rencontre source dans le cycle."
+    },
+    {
+      "severity": "high",
+      "code": "agent_execution_failures",
+      "title": "Étapes agents en échec",
+      "detail": "1 étape(s) isolée(s) : groq-review. Les autres étapes ont continué."
     },
     {
       "severity": "high",
