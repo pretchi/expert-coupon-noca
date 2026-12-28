@@ -48,7 +48,7 @@ const init=()=>{
   teamList.innerHTML=rows.length?rows.map(x=>'<div class="ec-market-team-row"><button type="button" class="ec-market-team-name" data-team="'+esc(x.name)+'" data-sport="'+esc(x.sport)+'"><span>'+esc(x.flag||'🏅')+' '+esc(x.name)+'</span><small>'+esc(x.sportLabel)+'</small></button><button type="button" class="ec-market-fav-toggle" data-team-favorite="'+esc(x.key)+'" aria-label="'+(favoriteTeams.includes(x.key)?'Retirer des':'Ajouter aux')+' favoris">'+(favoriteTeams.includes(x.key)?'★':'☆')+'</button></div>').join(''):'<div class="ec-market-competition-empty">Aucune équipe trouvée pour ce sport.</div>';
  };
  const renderCompetitions=()=>{
-  const rows=competitions.filter(visibleSport).slice().sort((a,b)=>b.count-a.count||a.name.localeCompare(b.name,'fr')).slice(0,36);
+  const rows=competitions.filter(visibleSport).slice().sort((a,b)=>b.count-a.count||a.name.localeCompare(b.name,'fr'));
   compList.innerHTML=rows.length?rows.map(x=>'<div class="ec-market-competition-row"><button type="button" class="ec-market-competition" data-competition="'+esc(x.name)+'" data-sport="'+esc(x.sport)+'"><span>'+esc(x.flag||'')+' '+esc(x.name)+'</span><small>'+x.count+'</small></button><button type="button" class="ec-market-fav-toggle" data-competition-favorite="'+esc(x.key)+'" aria-label="'+(favoriteCompetitions.includes(x.key)?'Retirer des':'Ajouter aux')+' favoris">'+(favoriteCompetitions.includes(x.key)?'★':'☆')+'</button></div>').join(''):'<div class="ec-market-competition-empty">Aucune compétition à venir pour ce sport.</div>';
   renderCompFavorites();renderTeamFavorites();renderTeamList();
  };
