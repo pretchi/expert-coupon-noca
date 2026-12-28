@@ -33,26 +33,49 @@ const $=id=>document.getElementById(id);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const fmt=d=>{const x=new Date(d);return Number.isNaN(+x)?'Date non précisée':new Intl.DateTimeFormat('fr-FR',{dateStyle:'medium',timeStyle:'short',timeZone:'Africa/Algiers'}).format(x)};
 function competitionInfo(m){
+ const country=String(m.country||m.competition_country||'').trim();
+ const key=country.normalize('NFD').replace(/[\\u0300-\\u036f]/g,'').toLowerCase().replace(/&/g,'and').replace(/[^a-z]+/g,' ').trim();
+ const iso={
+  'algeria':'DZ','argentina':'AR','australia':'AU','bahrain':'BH','bangladesh':'BD','belgium':'BE','brazil':'BR','cameroon':'CM','cambodia':'KH','canada':'CA','china':'CN','hong kong china':'HK','congo':'CG','cyprus':'CY','democratic republic of the congo':'CD','egypt':'EG','ethiopia':'ET','france':'FR','gabon':'GA','gambia':'GM','ghana':'GH','india':'IN','indonesia':'ID','iran':'IR','iraq':'IQ','ireland':'IE','israel':'IL','italy':'IT','ivory coast':'CI','jamaica':'JM','japan':'JP','jordan':'JO','kuwait':'KW','libya':'LY','malawi':'MW','malaysia':'MY','mali':'ML','mauritania':'MR','mexico':'MX','morocco':'MA','myanmar':'MM','niger':'NE','nigeria':'NG','northern ireland':'GB','oman':'OM','portugal':'PT','qatar':'QA','rwanda':'RW','saudi arabia':'SA','senegal':'SN','sierra leone':'SL','scotland':'GB-SCT','sudan':'SD','syria':'SY','tanzania':'TZ','thailand':'TH','togo':'TG','trinidad and tobago':'TT','tunisia':'TN','turkey':'TR','uganda':'UG','united arab emirates':'AE','united states':'US','england':'GB-ENG','wales':'GB-WLS','vietnam':'VN','zambia':'ZM','spain':'ES'
+ };
+ const code=iso[key];
+ if(code){
+  let flag='';
+  if(code==='GB-ENG')flag=String.fromCodePoint(0x1F3F4,0xE0067,0xE0062,0xE0065,0xE006E,0xE0067,0xE007F);
+  else if(code==='GB-SCT')flag=String.fromCodePoint(0x1F3F4,0xE0067,0xE0062,0xE0073,0xE0063,0xE0074,0xE007F);
+  else if(code==='GB-WLS')flag=String.fromCodePoint(0x1F3F4,0xE0067,0xE0062,0xE0077,0xE006C,0xE0073,0xE007F);
+  else {const cc=code==='GB'?'GB':code;flag=String.fromCodePoint(...[...cc].map(ch=>0x1F1E6+ch.charCodeAt(0)-65));}
+  return {country,flag};
+ }
  const c=String(m.competition||'').toLowerCase();
  const rules=[
-  [/premier league|championship|league one|league two|fa cup|carabao|efl/,'Angleterre',String.fromCodePoint(0x1F3F4,0xE0067,0xE0062,0xE0065,0xE006E,0xE0067,0xE007F)],
-  [/scottish|scotland/,'Écosse',String.fromCodePoint(0x1F3F4,0xE0067,0xE0062,0xE0073,0xE0063,0xE0074,0xE007F)],[/bundesliga|dfb|germany/,'Allemagne','🇩🇪'],
-  [/serie a|coppa italia|italy/,'Italie','🇮🇹'],[/ligue 1|coupe de france|france/,'France','🇫🇷'],
-  [/la liga|copa del rey|spain/,'Espagne','🇪🇸'],[/eredivisie|netherlands|dutch/,'Pays-Bas','🇳🇱'],
-  [/algerian|algeria|ligue professionnelle/,'Algérie','🇩🇿'],[/botola|morocco|moroccan/,'Maroc','🇲🇦'],[/scottish|scotland/,'Écosse',String.fromCodePoint(0x1F3F4,0xE0067,0xE0062,0xE0073,0xE0063,0xE0074,0xE007F)],[/eredivisie|eerste divisie|tweede divisie|netherlands|holland|dutch/,'Pays-Bas','🇳🇱'],[/belgian|pro league|jupiler/,'Belgique','🇧🇪'],[/primeira liga|portugal/,'Portugal','🇵🇹'],
-  [/mls|united states/,'États-Unis','🇺🇸'],[/liga mx|mexico/,'Mexique','🇲🇽'],
-  [/saudi|sau\.1/,'Arabie saoudite','🇸🇦'],[/brazil|brasileirao/,'Brésil','🇧🇷'],
-  [/argentina|primera division/,'Argentine','🇦🇷'],[/turkish|super lig/,'Turquie','🇹🇷'],
-  [/national basketball association|\\bnba\\b|g league|wnba/,'États-Unis','🇺🇸'],
-  [/argentinian|liga nacional de basquet/,'Argentine','🇦🇷'],
-  [/acb|liga endesa|spanish basketball/,'Espagne','🇪🇸'],
-  [/betclic elite|french basketball/,'France','🇫🇷']
+  [/premier league|championship|league one|league two|fa cup|carabao|efl/,'Angleterre','GB-ENG'],
+  [/scottish|scotland/,'Écosse','GB-SCT'],
+  [/bundesliga|dfb|germany/,'Allemagne','DE'],
+  [/serie a|coppa italia|italy/,'Italie','IT'],
+  [/ligue 1|coupe de france|france/,'France','FR'],
+  [/la liga|copa del rey|spain/,'Espagne','ES'],
+  [/eredivisie|netherlands|dutch/,'Pays-Bas','NL'],
+  [/algerian|algeria|ligue professionnelle/,'Algérie','DZ'],
+  [/botola|morocco|moroccan/,'Maroc','MA'],
+  [/belgian|pro league|jupiler/,'Belgique','BE'],
+  [/primeira liga|portugal/,'Portugal','PT'],
+  [/mls|united states/,'États-Unis','US'],
+  [/liga mx|mexico/,'Mexique','MX'],
+  [/saudi|sau\\.1/,'Arabie saoudite','SA'],
+  [/brazil|brasileirao/,'Brésil','BR'],
+  [/argentina|primera division/,'Argentine','AR'],
+  [/turkish|super lig/,'Turquie','TR'],
+  [/national basketball association|\\\\bnba\\\\b|g league|wnba/,'États-Unis','US'],
+  [/argentinian|liga nacional de basquet/,'Argentine','AR'],
+  [/acb|liga endesa|spanish basketball/,'Espagne','ES'],
+  [/betclic elite|french basketball/,'France','FR']
  ];
  const found=rules.find(([re])=>re.test(c));
- if(found)return {country:found[1],flag:found[2]};
- const country=String(m.country||m.competition_country||'').toLowerCase();
- const countryFlags={'united states':'🇺🇸','usa':'🇺🇸','argentina':'🇦🇷','spain':'🇪🇸','france':'🇫🇷','germany':'🇩🇪','italy':'🇮🇹','greece':'🇬🇷','turkey':'🇹🇷','serbia':'🇷🇸','lithuania':'🇱🇹','israel':'🇮🇱','australia':'🇦🇺','canada':'🇨🇦','brazil':'🇧🇷','china':'🇨🇳','japan':'🇯🇵','south korea':'🇰🇷','netherlands':'🇳🇱','belgium':'🇧🇪','algeria':'🇩🇿','morocco':'🇲🇦'};
- return countryFlags[country]?{country,flag:countryFlags[country]}:{country:'',flag:''};
+ if(!found)return {country:'',flag:''};
+ const code2=found[2];
+ const flag=code2==='GB-ENG'?String.fromCodePoint(0x1F3F4,0xE0067,0xE0062,0xE0065,0xE006E,0xE0067,0xE007F):code2==='GB-SCT'?String.fromCodePoint(0x1F3F4,0xE0067,0xE0062,0xE0073,0xE0063,0xE0074,0xE007F):String.fromCodePoint(...[...code2].map(ch=>0x1F1E6+ch.charCodeAt(0)-65));
+ return {country:found[1],flag};
 }
 function teamCrestMarkup(url,name){try{const parsed=new URL(String(url||''));const host=parsed.hostname.toLowerCase();const trusted=host==='espncdn.com'||host.endsWith('.espncdn.com')||host==='thesportsdb.com'||host.endsWith('.thesportsdb.com')||host==='sportscore.com'||host.endsWith('.sportscore.com')||host==='pretchi.github.io'||host.endsWith('.github.io')||host==='sportapi.ai'||host.endsWith('.sportapi.ai');if(parsed.protocol!=='https:'||!trusted)return '';return '<img class="team-crest" src="'+esc(parsed.href)+'" alt="Blason '+esc(name)+'" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.remove()">';}catch{return '';}}
 function teamMarkup(name,country,flag,align,logo){const crest=teamCrestMarkup(logo,name);const symbol=flag?'<span class="flag" role="img" aria-label="'+esc(country||'Pays non confirmé')+'" title="'+esc(country||'Pays non confirmé')+'">'+esc(flag)+'</span>':'<span class="flag flag-missing" aria-hidden="true">🌐</span>';return '<div class="team '+align+'"><span class="teamhead">'+(crest||symbol)+'<span class="teamname">'+esc(name)+'</span></span>'+(country?'<small class="teamcountry">'+esc(country)+'</small>':'<small class="teamcountry">Pays à confirmer</small>')+'</div>';}
