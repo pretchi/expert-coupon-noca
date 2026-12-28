@@ -555,3 +555,70 @@ button:hover,.button:hover,.hero-cta:hover,.primary:hover{
   transition:none!important;transform:none!important;
  }
 }
+
+
+/* FINAL DARK DRAGON PALETTE — suppress legacy green and pale panels */
+:root{
+ --green:#d94b2b!important;
+ --success:#d94b2b!important;
+ --positive:#d94b2b!important;
+ --accent:#d94b2b!important;
+ --blue:#b83a25!important;
+ --dragon-fire:#ed542b!important;
+ --dragon-red:#9f2118!important;
+ --dragon-gold:#d6a04c!important;
+ --dragon-gold-bright:#f3c978!important;
+ --dragon-panel:#130d09!important;
+ --dragon-panel-2:#1b100b!important;
+}
+/* All legacy green status/selection accents become fire-red or ember-gold. */
+[style*="#22c55e"],[style*="#16a34a"],[style*="#10b981"],[style*="#00a86b"],
+[style*="rgb(34, 197, 94)"],[style*="rgb(22, 163, 74)"],
+[style*="rgb(16, 185, 129)"],[style*="rgba(34, 197, 94"],
+[style*="rgba(22, 163, 74"],[style*="rgba(16, 185, 129"],
+.text-green,.text-success,.success-text,.positive,.profit,.won,.is-success,
+.bg-green,.bg-success,.success-bg,.badge-green,.status-green,.green,
+[ class~="text-green"],[class~="text-success"],[class~="bg-green"],
+[ class~="success"],[class~="positive"]{
+ color:#f0bd72!important;
+ border-color:rgba(215,91,43,.58)!important;
+ background-color:rgba(139,43,24,.22)!important;
+}
+.dot.green,.status-dot.green,.live-dot.green,.signal-dot.green{
+ background:#e45b24!important;
+ box-shadow:0 0 10px rgba(228,91,36,.65)!important;
+}
+.good,.excellent,.high-confidence,.verified,.available,.online,.connected,
+.status-ok,.success,.positive,.green-text{
+ color:#f0bd72!important;
+}
+.progress-bar,.progress-fill,.confidence-fill,.meter-fill,.stat-fill{
+ background:linear-gradient(90deg,#9f2118,#e45b24 62%,#e7bd72)!important;
+}
+[style*="background: white"],[style*="background:white"],
+[style*="background-color: white"],[style*="background-color:white"],
+[style*="background: #fff"],[style*="background:#fff"],
+[style*="background-color: #fff"],[style*="background-color:#fff"],
+.bg-white,.white-panel,.light-panel,.light-card{
+ color:#fff0dc!important;
+ background:linear-gradient(145deg,#21140e,#0d0907)!important;
+ border-color:rgba(207,139,66,.38)!important;
+}
+/* Uniform dark surfaces on every section, including dynamically generated panels. */
+main [class*="card"],main [class*="panel"],main [class*="tile"],
+main [class*="box"],main [class*="section"],main [class*="widget"],
+dialog [class*="card"],dialog [class*="panel"],dialog [class*="tile"]{
+ color:#fff0dc!important;
+ background-color:#130d09!important;
+ border-color:rgba(207,139,66,.34)!important;
+}
+/* Keep text comfortably readable; only backgrounds and accents are darkened. */
+body,main,section,article,aside,dialog{
+ color:#f4e5d0!important;
+}
+small,.muted,.meta,.hint,.note{color:#c3ad91!important}
+h1,h2,h3,h4,strong,b{color:#f3c978!important}
+a{color:#edbd70!important}
+@media(prefers-reduced-motion:reduce){
+ body:before,body:after,.logo:before,.logo:after,.hero,.hero-premium,.live-hero{animation:none!important}
+}
