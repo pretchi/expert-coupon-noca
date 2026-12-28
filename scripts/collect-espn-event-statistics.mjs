@@ -82,6 +82,11 @@ for (const match of matches) {
     if (previousEvent?.status === "blocked_http_429" && ageHours < 6) continue;
     if (key === auditEventKey) continue;
     const previous = candidates.get(key);
+    const currentStats = match.verified_statistics || match.statistics || {};
+    const homeSample = Number(currentStats.home?.sample_size || 0);
+    const awaySample = Number(currentStats.away?.sample_size || 0);
+    const priorityScore = (homeSample === 0 ? 3 : 0) + (awaySample === 0 ? 3 : 0) +
+      (homeSample > 0 && homeSample < 3 ? 1 : 0) + (awaySample > 0 && awaySample < 3 ? 1 : 0);
     const item = {
       key, sport: match.sport, slug, event_id: eventId,
       date: new Date(playedAt).toISOString(),
@@ -90,13 +95,15 @@ for (const match of matches) {
       upcoming_match: match.home + " - " + match.away,
       historical_team: section.team || result.team || null,
       historical_team_id: section.team_id || null,
-      historical_opponent: result.opponent || null
+      historical_opponent: result.opponent || null,
+      priority_score: priorityScore
     };
-    if (!previous || playedAt > Date.parse(previous.date)) candidates.set(key, item);
+    if (!previous || priorityScore > previous.priority_score ||
+        (priorityScore === previous.priority_score && playedAt > Date.parse(previous.date))) candidates.set(key, item);
   }
 }
 const bySport = {
-  football: [...candidates.values()].filter(item => item.sport === "football").sort((a, b) => Date.parse(b.date) - Date.parse(a.date)),
+  football: [...candidates.values()].filter(item => item.sport === "football").sort((a, b) => b.priority_score - a.priority_score || Date.parse(b.date) - Date.parse(a.date)),
   basketball: []
 };
 const candidateCountsBySport = { football: bySport.football.length, basketball: bySport.basketball.length };
