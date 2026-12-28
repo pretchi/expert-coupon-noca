@@ -192,18 +192,36 @@ async function load(){
    return out.sort((a,b)=>b.probability-a.probability)[0]||null;
   };
   const dossierSample=row=>{
-   const p=row.p||{},e=p.evidence||{},s=row.m.statistics||row.m.verified_statistics||{};
-   const home=Math.max(Number(p.home?.sample_size||p.sample?.home||e.home_recent_matches||0),Number(s.home?.sample_size||0));
-   const away=Math.max(Number(p.away?.sample_size||p.sample?.away||e.away_recent_matches||0),Number(s.away?.sample_size||0));
-   return Math.min(home,away);
+   const p=row.p||{},e=p.evidence||{},m=row.m||{};
+   const stats=[m.statistics||{},m.verified_statistics||{}];
+   const samples=[Number(p.home?.sample_size||p.sample?.home||e.home_recent_matches||0),Number(p.away?.sample_size||p.sample?.away||e.away_recent_matches||0)];
+   for(const source of stats){samples.push(Number(source.home?.sample_size||0),Number(source.away?.sample_size||0));}
+   return Math.min(Math.max(...samples.filter(Number.isFinite),0),Math.max(...samples.filter(Number.isFinite),0));
   };
   const dossierScore=row=>{
-   const p=row.p||{},m=row.m||{},e=p.evidence||{},stats=m.statistics||m.verified_statistics||{};
+   const p=row.p||{},m=row.m||{},e=p.evidence||{};
+   const statSources=[m.statistics||{},m.verified_statistics||{}];
    const sample=dossierSample(row);
-   const statFields=o=>o&&typeof o==='object'?Object.entries(o).filter(([k,v])=>!['recent_results','last5','venue_split','source_urls','metrics'].includes(k)&&v!==null&&v!==undefined&&typeof v!=='object').length+Object.keys(o.metrics||{}).length:0;
-   const homeStats=statFields(stats.home||p.home),awayStats=statFields(stats.away||p.away);
-   const recent=[...(p.home?.recent_results||stats.home?.recent_results||[]),...(p.away?.recent_results||stats.away?.recent_results||[]),...(m.recent_results||[]).flatMap(team=>team.results||[])].length;
-   const eventRows=(Array.isArray(p.event_statistics)?p.event_statistics.length:Array.isArray(m.event_statistics)?m.event_statistics.length:0)+(Array.isArray(stats.fixture_detail?.stats)?stats.fixture_detail.stats.length:0);
+   const statFields=objects=>{
+    const fields=new Set();
+    for(const o of objects){
+     if(!o||typeof o!=='object')continue;
+     for(const [key,value] of Object.entries(o)){
+      if(!['recent_results','last5','venue_split','source_urls','metrics'].includes(key)&&value!==null&&value!==undefined&&typeof value!=='object')fields.add(key);
+     }
+     for(const key of Object.keys(o.metrics||{}))fields.add(key);
+    }
+    return fields.size;
+   };
+   const homeStats=statFields([...statSources.map(source=>source.home),p.home]);
+   const awayStats=statFields([...statSources.map(source=>source.away),p.away]);
+   const recentRows=[...(p.home?.recent_results||[]),...(p.away?.recent_results||[]),...(m.recent_results||[]).flatMap(team=>team.results||[]),...(m.verified_statistics?.recent_results||[])];
+   const recent=recentRows.length;
+   const eventRows=(Array.isArray(p.event_statistics)?p.event_statistics.length:0)
+    +(Array.isArray(m.event_statistics)?m.event_statistics.length:0)
+    +(Array.isArray(m.event_prediction_markets?.markets)?m.event_prediction_markets.markets.length:0)
+    +(Array.isArray(m.verified_statistics?.event_prediction_markets?.markets)?m.verified_statistics.event_prediction_markets.markets.length:0)
+    +statSources.reduce((n,source)=>n+(Array.isArray(source.fixture_detail?.stats)?source.fixture_detail.stats.length:0),0);
    const markets=p.markets||p.probabilities||{};
    const marketCount=Object.values(markets).reduce((n,v)=>n+(Array.isArray(v)?v.length:(v&&typeof v==='object'?Object.keys(v).length:0)),0);
    const h2h=Number(m.head_to_head?.sample_size||p.head_to_head?.sample_size||m.sportscore_context?.head_to_head?.matches?.length||m.sportscore_context?.head_to_head?.data?.matches?.length||0);
