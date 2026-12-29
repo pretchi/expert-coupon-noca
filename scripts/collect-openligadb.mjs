@@ -5,7 +5,6 @@ const now = new Date();
 const currentSeason = now.getUTCFullYear();
 const supportedSports = new Map([
   [1, "football"],
-  [13, "basketball"]
 ]);
 const excludedName = /test|dummy|spende|private|tipp|meine liga|selbsteinschaetzung/i;
 const MAX_LEAGUE_REQUESTS = 12;
