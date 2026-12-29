@@ -214,3 +214,14 @@ dialog.ec-match-dossier{background:#f3f5f7!important;color:#17212b!important}
 #ecDossierStatsContent{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;padding:0}
 #ecDossierSourceList a{color:#315d36;font-size:11px;font-weight:750}
 @media(max-width:520px){.ec-dossier-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.ec-dossier-section{margin:12px 10px 0;padding:12px}.ec-dossier-nav{padding:10px;top:54px}.ec-dossier-body{grid-template-columns:minmax(0,1fr);gap:9px;padding:10px}#ecDossierPrediction,#ecDossierStatsContent{grid-template-columns:minmax(0,1fr)}.ec-dossier-section h3{font-size:13px}}
+
+/* Centrage fiable des fenêtres de pronostics sur mobile et ordinateur.
+   La propriété translate est séparée de transform pour ne pas être écrasée par les animations d'ouverture. */
+@media (min-width:0px){
+ dialog:not(.inline-details){
+  position:fixed!important;
+  inset:50% auto auto 50%!important;
+  margin:0!important;
+  translate:-50% -50%!important;
+ }
+}
