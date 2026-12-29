@@ -18,6 +18,20 @@ function analysisTeamLogo(match,side){
  const direct=match[side+'_badge_url']||'';
  return trustedAnalysisTeamLogoUrl(direct);
 }
+
+function setAnalysisDossierHeader(m){
+ const set=(id,value)=>{const el=$(id);if(el)el.textContent=String(value??'');};
+ const home=String(m.home||'Équipe domicile'),away=String(m.away||'Équipe extérieure');
+ set('analysisDossierSport',m.sport||'Sport');set('analysisDossierCompetition',m.competition||'Compétition');
+ set('analysisDossierHome',home);set('analysisDossierAway',away);
+ set('analysisDossierKickoff',date(m.date||m.kickoff||m.kickoff_utc));
+ set('analysisDossierState','Analyse publiée');
+ for(const [side,id,name] of [['home','analysisDossierHomeBadge',home],['away','analysisDossierAwayBadge',away]]){
+  const badge=$(id),url=analysisTeamLogo(m,side);
+  if(badge)badge.innerHTML=url?'<img src="'+esc(url)+'" alt="" loading="lazy">':esc(initials(name));
+ }
+}
+
 async function load(){
  try{
   const [cr,sr,br,gr,lr]=await Promise.all([fetch('./data/calendar.json',{cache:'no-store'}),fetch('./data/simulation-lab.json',{cache:'no-store'}),fetch('./data/basketball-simulation-lab.json',{cache:'no-store'}).catch(()=>null),fetch('./data/groq-review.json',{cache:'no-store'}).catch(()=>null),fetch('./data/sportapi-team-logos.json?v=2',{cache:'no-store'}).catch(()=>null)]);
@@ -279,7 +293,7 @@ async function load(){
    const logoHtml=(url,name)=>url?'<img class="team-crest" src="'+esc(url)+'" alt="Logo de '+esc(name||'équipe')+'" loading="lazy" referrerpolicy="no-referrer">':'<span class="team-crest crest-fallback" aria-hidden="true">'+esc(initials(name))+'</span>';
    return '<button class="match-card compact-match tile" type="button" data-id="'+esc(m.id)+'"><span class="match-open"><span class="matchtop"><span class="competition"><span class="competition-name">'+esc(m.competition||m.sport||kind)+'</span></span><span class="status">'+esc(kind.toUpperCase())+'</span></span><span class="teams"><span class="team"><span class="teamhead">'+logoHtml(homeLogo,m.home)+'<span class="teamname">'+esc(m.home)+'</span></span><span class="teamcountry">Pays à confirmer</span></span><b class="vs">VS</b><span class="team"><span class="teamhead">'+logoHtml(awayLogo,m.away)+'<span class="teamname">'+esc(m.away)+'</span></span><span class="teamcountry">Pays à confirmer</span></span></span><span class="card-meta"><b class="kickoff">📅 '+esc(new Intl.DateTimeFormat('fr-FR',{dateStyle:'medium',timeStyle:'short',timeZone:'Africa/Algiers'}).format(new Date(m.date)))+'</b><span>· '+esc(sample)+'</span></span></span><span class="compact-footer"><span class="compact-date">★ TOP '+(list.findIndex(item=>String(item.m.id)===String(m.id))+1)+' · '+esc(signal)+'</span><span class="action primary">Ouvrir l’analyse ↗</span></span></button>';
   }).join('')+'</div></section>').join('');
-  $('content').addEventListener('click',event=>{const btn=event.target.closest('[data-id]');if(!btn)return;const row=rows.get(btn.dataset.id)||list.find(item=>String(item.m.id)===String(btn.dataset.id));const dialog=$('detail'),detailContent=$('detailContent');if(!row){detailContent.innerHTML='<section class="detail"><h3>Dossier introuvable</h3><p>Cette rencontre n’est plus disponible dans les données chargées. Actualise la page.</p></section>';dialog.setAttribute('open','');dialog.style.display='block';dialog.style.position='fixed';dialog.style.inset='2vh 4px';dialog.style.zIndex='99999';return;}detailContent.innerHTML='<p style="padding:24px;color:#17212b">Ouverture du dossier…</p>';try{if(!dialog.open){if(typeof dialog.showModal==='function')dialog.showModal();else dialog.setAttribute('open','');}}catch(openError){dialog.setAttribute('open','');dialog.style.display='block';dialog.style.position='fixed';dialog.style.inset='2vh 4px';dialog.style.zIndex='99999';}try{const {m,p}=row,modelPrediction=row.matchPrediction||m.prediction||null;
+  $('content').addEventListener('click',event=>{const btn=event.target.closest('[data-id]');if(!btn)return;const row=rows.get(btn.dataset.id)||list.find(item=>String(item.m.id)===String(btn.dataset.id));const dialog=$('detail'),detailContent=$('detailContent');if(!row){detailContent.innerHTML='<section class="detail"><h3>Dossier introuvable</h3><p>Cette rencontre n’est plus disponible dans les données chargées. Actualise la page.</p></section>';dialog.setAttribute('open','');dialog.style.display='block';dialog.style.position='fixed';dialog.style.inset='2vh 4px';dialog.style.zIndex='99999';return;}detailContent.innerHTML='<p style="padding:24px;color:#17212b">Ouverture du dossier…</p>';try{if(!dialog.open){if(typeof dialog.showModal==='function')dialog.showModal();else dialog.setAttribute('open','');}}catch(openError){dialog.setAttribute('open','');dialog.style.display='block';dialog.style.position='fixed';dialog.style.inset='2vh 4px';dialog.style.zIndex='99999';}try{const {m,p}=row;setAnalysisDossierHeader(m);const modelPrediction=row.matchPrediction||m.prediction||null;
    const markets=p.markets||{},probabilities=p.probabilities||modelPrediction?.probabilities||{},e=p.evidence||{},h2h=p.contextual_evidence?.head_to_head||{matches:m.sportscore_context?.head_to_head?.matches||m.sportscore_context?.head_to_head?.data?.matches||[]};
    const safePct=v=>v===null||v===undefined?'Non disponible':pct(v),safeMetric=v=>v===null||v===undefined?'Non disponible':esc(v);
    const localAiBox='<section class="detail" id="local-ai-pick"><h3><span class="section-index">★</span>Conseils de l’IA locale</h3><p class="muted">Envoie la fiche complète de cette rencontre à l’IA pour obtenir jusqu’à 3 avis courts.</p><button type="button" class="action primary" id="run-local-ai">ANALYSER AVEC L’IA</button><div id="local-ai-result" aria-live="polite">En attente de ton analyse.</div></section>';
