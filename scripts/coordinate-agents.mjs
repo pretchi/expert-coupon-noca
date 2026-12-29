@@ -153,6 +153,56 @@ const addMessage = (from, to, type, matchId, content) => messages.push({
   content
 });
 
+// Convert evidence-backed task completions into explicit result handoffs.
+// A dispatch/message alone is never counted as a result.
+const matchById = new Map(canonicalMatches.map(match => [String(match.id), match]));
+const agentResponses = taskQueue.filter(task => task.status === "completed" && task.match_id).map(task => {
+  const match = matchById.get(String(task.match_id));
+  if (!match) return null;
+  const verification = sourceVerificationByMatch.get(String(task.match_id));
+  const prediction = task.task === "simulate_independent_match_outcomes" ? simulationFor(match) : null;
+  const recentTeams = Array.isArray(match.recent_results) ? match.recent_results : [];
+  const stats = match.statistics || {};
+  let resultSummary = "";
+  let evidenceSource = task.evidence_source || null;
+  if (task.task === "collect_team_form") {
+    const counts = recentTeams.map(team => ({
+      team: team.team || team.name || null,
+      results: Array.isArray(team.results) ? team.results.length : 0,
+      source: team.source || null,
+      retrieved_at: team.retrieved_at || null
+    }));
+    resultSummary = JSON.stringify({ recent_form: counts, basketball_analysis: match.basketball_analysis?.status === "available" ? match.basketball_analysis : null });
+  } else if (task.task === "compare_recent_form") {
+    resultSummary = JSON.stringify({ teams_with_recent_results: recentTeams.length, samples: recentTeams.map(team => ({ team: team.team || team.name || null, count: Array.isArray(team.results) ? team.results.length : 0 })), source: recentTeams.map(team => team.source).filter(Boolean) });
+  } else if (task.task === "build_statistical_comparison") {
+    resultSummary = JSON.stringify({ home_sample_size: stats.home?.sample_size ?? match.basketball_analysis?.home?.sample_size ?? null, away_sample_size: stats.away?.sample_size ?? match.basketball_analysis?.away?.sample_size ?? null, source: stats.source || match.basketball_analysis?.evidence?.source || null, verified_at: stats.verified_at || match.basketball_analysis?.evidence?.retrieved_at || null });
+  } else if (task.task === "simulate_independent_match_outcomes") {
+    resultSummary = JSON.stringify(prediction ? { model: prediction.model || null, markets: prediction.markets || null, projection: prediction.projection || null, sample: prediction.evidence || prediction.sample || null } : {});
+    evidenceSource = match.sport === "basketball" ? "data/basketball-simulation-lab.json" : "data/simulation-lab.json";
+  } else if (task.task === "verify_sources_and_facts") {
+    resultSummary = JSON.stringify({ status: verification?.status || "insufficient_provenance", providers: verification?.providers || [], checked_at: prioritySourceVerification.generated_at || null });
+    evidenceSource = "data/priority-source-verification.json";
+  }
+  return {
+    task_id: task.task_id,
+    match_id: String(task.match_id),
+    agent: task.assigned_agent,
+    task: task.task,
+    status: "result_available",
+    result_summary: resultSummary,
+    evidence_source: evidenceSource,
+    evidence_verified_at: task.completed_at || null,
+    verification_level: task.verification_level || (task.task === "verify_sources_and_facts" ? verification?.status || "insufficient" : "source-backed-not-independent-review")
+  };
+}).filter(Boolean);
+for (const response of agentResponses) {
+  addMessage(response.agent, "central-coordinator", "agent_result", response.match_id,
+    JSON.stringify(response));
+  addMessage(response.agent, "verification-agent", "agent_result_for_review", response.match_id,
+    JSON.stringify(response));
+}
+
 // Importer une seule fois les ordres Groq du cycle précédent dans la file réelle des agents.
 const pendingGroqOrders = !groqReview.orders_dispatched_at && Array.isArray(groqReview.orders)
   ? groqReview.orders : [];
@@ -347,7 +397,10 @@ const board = {
   shared_agent_rules: promptCatalog.shared_rules,
   messages,
   task_queue: taskQueue,
+  agent_responses: agentResponses,
   orchestration: {
+    result_handoffs: agentResponses.length,
+    result_handoff_rule: "Seuls les résultats structurés issus de preuves datées sont transmis; un ordre envoyé ou un message de contact ne vaut jamais réponse.",
     brain: "central-coordinator",
     policy: "Rencontres des 48 prochaines heures uniquement, classées par prochain coup d'envoi.",
     pipeline: ["spécialiste du sport, form-analyst, statistics-analyst et independent-simulator : travaux indépendants et parallèles", "verification-agent : contrôle indépendant dès que des éléments sont disponibles", "central-coordinator : synthèse des rapports disponibles; les transmissions ne sont pas des verrous"],
