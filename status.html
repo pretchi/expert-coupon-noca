@@ -89,6 +89,7 @@ th,td{padding:7px 5px!important;overflow-wrap:anywhere}
 </section>
 
 <section class="section panel"><h2>État des agents</h2><div style="overflow-x:auto"><table><thead><tr><th>Agent</th><th>Mission</th><th>État</th></tr></thead><tbody id="agents"><tr><td colspan="3">Chargement…</td></tr></tbody></table></div></section>
+<section class="section panel" id="agent-results-panel"><h2>Réponses des agents au coordinateur</h2><p id="agentResultSummary" class="muted">Chargement des résultats transmis…</p><div id="agentResultList"><p class="muted">Les résultats apparaîtront après vérification des preuves.</p></div></section>
 
 <section class="section panel" id="cycle-monitor"><h2>Cycles automatiques · anti-relances</h2><p class="muted">La coordination suit la collecte réussie. Le verrou partagé GitHub empêche deux workflows d'écrire les données en même temps. Le cycle de secours indépendant toutes les 2 heures est retiré pour éviter les relances inutiles.</p><div id="cycleSummary" class="grid"><div class="metric">Chargement…</div></div><div id="cycleSteps" class="muted">Lecture du dernier cycle…</div></section>
 <section class="section panel" id="data-enrichment"><h2>Enrichissement réel des données · ESPN</h2><div id="enrichmentSummary" class="grid"><div class="metric">Chargement…</div></div><div id="enrichmentDetails" class="muted">Lecture du résumé statistique…</div></section>
@@ -123,9 +124,14 @@ async function load(){
   $("sources").innerHTML='<p><b>Source dominante :</b> '+esc(m.top_source)+' ('+esc(m.top_source_share_percent)+'%).</p><p><b>Sources candidates :</b> '+number(m.candidate_sources)+'</p><p><b>Sources découvertes à examiner :</b> '+number(m.discovered_sources_pending_review)+'</p><p><b>Âge des données :</b> '+esc(f.matches_age_hours??"—")+' h · <b>Contrôle qualité :</b> '+esc(f.health_age_hours??"—")+' h · <b>Calendrier :</b> '+esc(f.calendar_age_hours??"—")+' h</p>'+sportTable+memorySummary;
   const dateLabel=value=>{const stamp=Date.parse(value||"");return Number.isFinite(stamp)?new Intl.DateTimeFormat("fr-FR",{dateStyle:"short",timeStyle:"short",timeZone:"Africa/Algiers"}).format(new Date(stamp)):"—";};
   $("apiSources").innerHTML=(s.api_sources||[]).map(api=>{const state=api.state||"not_configured";return '<tr><td><b>'+esc(api.name)+'</b><br><span class="muted">'+esc(api.id)+'</span></td><td><span class="tag '+esc(state)+'">'+esc(apiLabels[state]||state)+'</span></td><td>'+number(api.requests_made)+'</td><td>'+esc(dateLabel(api.last_activity))+'</td></tr>';}).join("")||'<tr><td colspan="4">Aucune source API enregistrée.</td></tr>';
-  const [executionResponse,statsResponse]=await Promise.all([fetch("./data/agent-execution-errors.json",{cache:"no-store"}),fetch("./data/espn-event-statistics-summary.json",{cache:"no-store"})]);
+  const [executionResponse,statsResponse,agentResponse]=await Promise.all([fetch("./data/agent-execution-errors.json",{cache:"no-store"}),fetch("./data/espn-event-statistics-summary.json",{cache:"no-store"}),fetch("./data/agent-responses-summary.json",{cache:"no-store"})]);
   const executions=executionResponse.ok?await executionResponse.json():{executions:[]};
   const stats=statsResponse.ok?await statsResponse.json():{};
+  const agentResults=agentResponse.ok?await agentResponse.json():{summary:{},latest_responses:[]};
+  const resultRows=Array.isArray(agentResults.latest_responses)?agentResults.latest_responses:[];
+  const resultCounts=agentResults.summary||{};
+  $("agentResultSummary").textContent=number(resultCounts.results_transmitted)+" résultats transmis · "+number(resultCounts.completed_tasks)+" missions avec résultat · "+number(resultCounts.waiting_for_evidence)+" en attente de preuves. Dernière mise à jour : "+(agentResults.generated_at||"—");
+  $("agentResultList").innerHTML=resultRows.length?'<ul>'+resultRows.slice(0,8).map(item=>'<li><b>'+esc(item.agent)+'</b> · '+esc(item.task)+' · '+esc(item.match_label||item.match_id)+'<br><span class="muted">'+esc(item.result_summary||"Résultat structuré disponible").slice(0,260)+'</span><br><small>Source : '+esc(item.evidence_source||"—")+' · '+esc(item.evidence_verified_at||"—")+'</small></li>').join("")+'</ul>':'<p class="muted">Aucun résultat vérifiable transmis pendant ce cycle.</p>';
   const rows=Array.isArray(executions.executions)?executions.executions:[];
   const failed=rows.filter(row=>row.status==="failed").length,done=rows.filter(row=>row.status==="completed").length;
   $("cycleSummary").innerHTML=[[ "Étapes terminées",done ],[ "Échecs isolés",failed ],[ "Étapes du cycle",rows.length ],[ "En attente",Math.max(0,rows.length-done-failed) ]].map(([label,value])=>'<article class="metric"><small>'+esc(label)+'</small><strong>'+number(value)+'</strong></article>').join("");

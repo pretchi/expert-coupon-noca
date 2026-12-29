@@ -415,6 +415,21 @@ const board = {
   priority_queue: priorityQueue.map((item, index) => ({ rank: index + 1, match_id: item.match.id, sport: item.match.sport, home: item.match.home, away: item.match.away, date: new Date(item.kickoff).toISOString(), kickoff_utc: new Date(item.kickoff).toISOString() }))
 };
 await fs.writeFile("data/agent-board.json", JSON.stringify(board, null, 2) + "\n");
+const responseSummary = {
+  schema_version: 1,
+  generated_at: generatedAt,
+  summary: {
+    results_transmitted: agentResponses.length,
+    completed_tasks: taskQueue.filter(task => task.status === "completed").length,
+    waiting_for_evidence: taskQueue.filter(task => task.status === "queued").length,
+    verification_results: agentResponses.filter(item => item.task === "verify_sources_and_facts").length
+  },
+  latest_responses: agentResponses.slice(-30).reverse().map(item => {
+    const match = matchById.get(String(item.match_id));
+    return { ...item, match_label: match ? `${match.home || "?"} – ${match.away || "?"}` : item.match_id, sport: match?.sport || null };
+  })
+};
+await fs.writeFile("data/agent-responses-summary.json", JSON.stringify(responseSummary, null, 2) + "\n");
 if (pendingGroqOrders.length) await fs.writeFile("data/groq-review.json", JSON.stringify(groqReview, null, 2) + "\n");
 await fs.writeFile("data/agent-reports.json", JSON.stringify({
   generated_at: generatedAt,
