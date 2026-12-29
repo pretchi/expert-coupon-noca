@@ -3,7 +3,7 @@
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const normalize=s=>String(s||'').normalize('NFKD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,' ').trim();
-let data=null,selected='all',sportSelected='all',searchQuery='',activeMatch=null,activeDetails=null,basketballLab=new Map(),competitionCountryFilter='',catalogCountrySelection='Algeria',competitionCatalog=null;
+let data=null,selected='all',sportSelected='all',searchQuery='',activeMatch=null,activeDetails=null,basketballLab=new Map(),competitionCountryFilter='',catalogCountrySelection='all',competitionCatalog=null;
 const collapsedDays=new Set(),detailCache=new Map(),detailPending=new Map();
 const dateFmt=new Intl.DateTimeFormat('fr-FR',{weekday:'long',day:'numeric',month:'long',year:'numeric',timeZone:'Africa/Algiers'});
 let dateTimeFilter=null;
