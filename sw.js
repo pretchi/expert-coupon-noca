@@ -1,4 +1,4 @@
-const CACHE='expert-coupon-shell-v8';
+const CACHE='expert-coupon-shell-v9';
 const SHELL=[
   './','./index.html','./calendar.html','./analysis.html','./status.html',
   './local-ai.html','./live.html','./coupon.html','./sportscore.html',
