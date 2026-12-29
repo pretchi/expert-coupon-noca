@@ -11,12 +11,25 @@ function normalizeAnalysisLogoTeam(value){return String(value||'').normalize('NF
 function trustedAnalysisTeamLogoUrl(value){try{const u=new URL(String(value||''));return u.protocol==='https:'&&u.hostname==='pretchi.github.io'&&/^\/expert-coupon-noca\/data\/team-logos\/[a-z0-9._-]+\.(?:png|svg|webp)$/i.test(u.pathname)?u.href:'';}catch{return '';}}
 function analysisTeamLogo(match,side){
  const sport=String(match.sport||'football').toLowerCase()==='basketball'?'basketball':'football',name=normalizeAnalysisLogoTeam(match[side]);
- const id=match['sportapi_'+side+'_team_id']||match[side+'_team_id'];
+ const record=(match.source_records||[]).find(row=>String(row.source||'').toLowerCase()==='sportapi.ai');
+ const id=match['sportapi_'+side+'_team_id']||record?.[side+'_team_id']||null;
+ const valid=team=>team&&team.url&&team.file&&team.status!=='generic_logo_rejected'&&normalizeAnalysisLogoTeam(team.name)===name;
  const entry=id?analysisTeamLogoRegistry[sport+':'+String(id)]:null;
- if(entry&&entry.url&&entry.file&&entry.status!=='generic_logo_rejected'&&normalizeAnalysisLogoTeam(entry.name)===name)return entry.url;
- if(name){const exact=Object.values(analysisTeamLogoRegistry).filter(team=>team.sport===sport&&team.url&&team.file&&team.status!=='generic_logo_rejected'&&normalizeAnalysisLogoTeam(team.name)===name);if(exact.length===1)return exact[0].url;}
- const direct=match[side+'_badge_url']||'';
- return trustedAnalysisTeamLogoUrl(direct);
+ if(valid(entry))return entry.url;
+ const exact=Object.values(analysisTeamLogoRegistry).filter(team=>team.sport===sport&&valid(team));
+ if(exact.length===1)return exact[0].url;
+ const direct=String(match[side+'_badge_url']||'');
+ try{
+  const u=new URL(direct),host=u.hostname.toLowerCase();
+  if(u.protocol!=='https:')return '';
+  if(host==='pretchi.github.io'&&u.pathname.includes('/data/team-logos/')){
+   const found=u.pathname.split('/').pop().match(/^(football|basketball)-(\\d+)\\.(?:png|svg|webp)$/i);
+   if(!found||found[1].toLowerCase()!==sport)return '';
+   const owner=analysisTeamLogoRegistry[sport+':'+found[2]];
+   return valid(owner)&&owner.url===u.href?u.href:'';
+  }
+  return trustedAnalysisTeamLogoUrl(direct);
+ }catch{return '';}
 }
 
 function setAnalysisDossierHeader(m){
