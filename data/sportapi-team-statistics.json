@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "provider": "SportAPI.ai",
-  "updated_at": "2026-12-29T17:29:48.260Z",
+  "updated_at": "2026-12-29T17:51:05.156Z",
   "events": {
     "basketball|29459": {
       "sport": "basketball",
@@ -36254,7 +36254,7 @@
     }
   },
   "last_run": {
-    "requests_made": 0,
+    "requests_made": 1,
     "team_requests": 0,
     "stats_requests": 0,
     "team_candidates": 417,
@@ -36262,8 +36262,17 @@
     "games_queued": 0,
     "games_with_statistics": 0,
     "attached_rows": 220,
-    "stopped": false,
-    "errors": [],
-    "completed_at": "2026-12-29T17:29:49.233Z"
+    "stopped": true,
+    "errors": [
+      {
+        "stage": "team_history",
+        "sport": "football",
+        "team_id": "10159",
+        "status": 429,
+        "resolution_method": "slug_then_numeric",
+        "error": "Error: SportAPI.ai HTTP 429"
+      }
+    ],
+    "completed_at": "2026-12-29T17:51:06.877Z"
   }
 }

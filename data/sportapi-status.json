@@ -1,19 +1,19 @@
 {
   "provider": "SportAPI.ai",
   "schema_version": 1,
-  "requests_made": 109,
+  "requests_made": 1,
   "blocked_until_manual_review": false,
   "last_attempt_date": "2026-12-29",
-  "last_attempt_at": "2026-12-29T17:29:40.384Z",
-  "state": "completed",
+  "last_attempt_at": "2026-12-29T17:49:06.431Z",
+  "state": "quota_wait",
   "quota": {
     "daily_limit": 1000,
-    "daily_remaining": 148,
+    "daily_remaining": null,
     "daily_reset_at": 1798588800,
-    "monthly_limit": 7000,
-    "monthly_remaining": 4239,
-    "monthly_reset_at": 1798761600,
-    "observed_at": "2026-12-29T17:29:47.516Z"
+    "monthly_limit": null,
+    "monthly_remaining": null,
+    "monthly_reset_at": null,
+    "observed_at": "2026-12-29T17:49:07.571Z"
   },
   "football_fixtures_received": 273,
   "basketball_games_received": 843,
@@ -24,8 +24,14 @@
   "monthly_free_tier_limit": 7000,
   "free_tier": true,
   "no_odds_requested": true,
-  "completed_at": "2026-12-29T17:29:48.188Z",
-  "errors": [],
+  "completed_at": "2026-12-29T17:49:07.575Z",
+  "errors": [
+    {
+      "sport": "football",
+      "date": "2026-12-29",
+      "error": "Error: SportAPI.ai HTTP 429"
+    }
+  ],
   "logo_requests_made": 15,
   "team_logos_downloaded": 13,
   "team_logos_cached": 695,
@@ -36,5 +42,9 @@
   "generic_logos_rejected": 131,
   "team_logos_unavailable": 220,
   "team_logos_rejected_this_run": 2,
-  "basketball_collection_version": "enabled-v1"
+  "basketball_collection_version": "enabled-v1",
+  "block_reason": "quota_or_rate_limit",
+  "auto_reactivate_at": "2026-12-30T00:00:05.575Z",
+  "http_status": 429,
+  "error": "Error: SportAPI.ai HTTP 429"
 }
