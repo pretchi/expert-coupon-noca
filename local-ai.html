@@ -65,6 +65,21 @@ ul{margin:7px 0 0;padding-left:19px}li{margin:6px 0}.agentlist,.orderlist{displa
 </div>
 </article>
 </section>
+<article class="panel" id="openaiPanel">
+<h2>Connexion OpenAI · en ligne</h2><p class="muted">Chat direct avec OpenAI via un relais séparé sur ton téléphone. La clé reste dans un fichier privé Termux.</p>
+<div class="endpoint"><input id="openaiRelayUrl" type="url" value="http://127.0.0.1:5002" aria-label="Adresse du relais OpenAI"><button id="saveOpenaiEndpoint" type="button">Appliquer</button><button id="testOpenai" class="primary" type="button">Tester OpenAI</button></div>
+<div class="grid" style="margin-top:12px">
+<div class="metric"><small>Relais OpenAI</small><strong id="openaiRelayState">À vérifier</strong></div>
+<div class="metric"><small>Clé API</small><strong id="openaiKeyState">À vérifier</strong></div>
+<div class="metric"><small>Modèle OpenAI</small><strong id="openaiModelName">Non communiqué</strong></div>
+<div class="metric"><small>Temps du contrôle</small><strong id="openaiResponseTime">—</strong></div></div>
+<div id="openaiTestResult" aria-live="polite">Test manuel : aucune génération automatique.</div>
+<div style="margin-top:16px;padding:14px;border:1px solid var(--line);border-radius:14px;background:rgba(0,0,0,.18)">
+<h3 style="margin:0 0 6px">Chat direct avec OpenAI</h3>
+<div id="localOpenaiChatMessages" role="log" aria-live="polite" style="display:flex;flex-direction:column;gap:9px;max-height:340px;overflow-y:auto;padding:10px;border-radius:10px;background:rgba(0,0,0,.22);min-height:110px"><div class="muted">Bonjour ! Écris ton message pour commencer.</div></div>
+<div style="display:flex;gap:8px;margin-top:10px;align-items:stretch"><textarea id="localOpenaiChatInput" rows="2" maxlength="3000" placeholder="Écris ton message à OpenAI…" aria-label="Message pour OpenAI" style="flex:1;min-width:0;resize:vertical"></textarea><button type="button" class="primary" id="localOpenaiChatSend">Envoyer</button></div>
+<div style="display:flex;justify-content:space-between;gap:8px;align-items:center;margin-top:8px"><small id="localOpenaiChatStatus" class="muted" aria-live="polite">Chat prêt · relais OpenAI configuré ci-dessus.</small><button type="button" id="localOpenaiChatClear">Effacer</button></div>
+</div></article>
 <section class="section panel"><h2>Qwen et Llama : état réel des modèles</h2><div class="two">
 <div class="model"><b>Qwen</b><span id="qwenState" class="tag warn">État non communiqué</span><small id="qwenInfo">Le relais actuel ne confirme pas encore la disponibilité de Qwen.</small></div>
 <div class="model"><b>Llama</b><span id="llamaState" class="tag warn">État non communiqué</span><small id="llamaInfo">Le relais actuel ne confirme pas encore la disponibilité de Llama.</small></div>
@@ -80,7 +95,7 @@ ul{margin:7px 0 0;padding-left:19px}li{margin:6px 0}.agentlist,.orderlist{displa
 <script>
 const $=id=>document.getElementById(id),esc=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const fmt=v=>{const d=new Date(v);return Number.isFinite(+d)?new Intl.DateTimeFormat("fr-FR",{dateStyle:"short",timeStyle:"short",timeZone:"Africa/Algiers"}).format(d):"—"};
-let endpoint=(()=>{try{return localStorage.getItem("ec_local_relay_url")||"http://127.0.0.1:5000"}catch{return "http://127.0.0.1:5000"}})(),groqEndpoint=(()=>{try{return localStorage.getItem("ec_groq_relay_url")||"http://127.0.0.1:5001"}catch{return "http://127.0.0.1:5001"}})(),lastMs=null,relayCheckBusy=false,groqCheckBusy=false;
+let openaiEndpoint=(()=>{try{return localStorage.getItem("ec_openai_relay_url")||"http://127.0.0.1:5002"}catch{return "http://127.0.0.1:5002"}})(),endpoint=(()=>{try{return localStorage.getItem("ec_local_relay_url")||"http://127.0.0.1:5000"}catch{return "http://127.0.0.1:5000"}})(),groqEndpoint=(()=>{try{return localStorage.getItem("ec_groq_relay_url")||"http://127.0.0.1:5001"}catch{return "http://127.0.0.1:5001"}})(),lastMs=null,relayCheckBusy=false,groqCheckBusy=false;
 function tag(status){const map={completed:["Terminé","ok"],in_progress:["En cours","ok"],queued:["En attente","warn"],review_required:["À vérifier","warn"],operational:["Opérationnel","ok"],attention_required:["Attention","warn"]};return map[status]||[status||"Inconnu","warn"]}
 function setModel(id,infoId,available,detail){$(id).className="tag "+(available?"ok":"warn");$(id).textContent=available?"Disponible":"Non confirmé";$(infoId).textContent=detail}
 async function loadReports(){
@@ -139,7 +154,22 @@ async function checkGroqRelay(){
   $("groqTestResult").textContent="Connexion Groq impossible : "+(e.name==="AbortError"?"délai dépassé":e.message)+". Vérifie le relais sur Termux.";
  }finally{clearTimeout(timeout);groqCheckBusy=false;}
 }
-$("refresh").addEventListener("click",async()=>{await Promise.all([loadReports(),checkRelay(),checkGroqRelay()]).catch(e=>{$("issues").textContent="Rapports indisponibles : "+e.message})});
+
+async function checkOpenaiRelay(){
+ const started=performance.now(),controller=new AbortController(),timeout=setTimeout(()=>controller.abort(),6000);
+ try{const r=await fetch(openaiEndpoint.replace(/\/$/,"")+"/health",{cache:"no-store",signal:controller.signal});const d=await r.json().catch(()=>({}));if(!r.ok)throw Error(d.error||"HTTP "+r.status);
+ $("openaiRelayState").textContent=d.relay||"En ligne";$("openaiKeyState").textContent=d.key_configured===true?"Clé reconnue":d.key_configured===false?"Clé absente":"Non communiqué";$("openaiModelName").textContent=d.model||"Non communiqué";$("openaiResponseTime").textContent=Math.round(performance.now()-started)+" ms";
+ }catch(e){$("openaiRelayState").textContent="Hors ligne";$("openaiKeyState").textContent="Non vérifiée";$("openaiModelName").textContent="—";$("openaiResponseTime").textContent="—";$("openaiTestResult").textContent="Connexion OpenAI impossible : "+(e.name==="AbortError"?"délai dépassé":e.message)+". Vérifie que le relais tourne dans Termux."}finally{clearTimeout(timeout)}
+}
+$("saveOpenaiEndpoint").addEventListener("click",async()=>{const v=$("openaiRelayUrl").value.trim().replace(/\/$/,"");if(!/^https?:\/\//i.test(v)){ $("openaiTestResult").textContent="Adresse invalide.";return}openaiEndpoint=v;try{localStorage.setItem("ec_openai_relay_url",v)}catch{}await checkOpenaiRelay()});
+$("testOpenai").addEventListener("click",async()=>{const b=$("testOpenai"),c=new AbortController(),t=setTimeout(()=>c.abort(),60000);b.disabled=true;$("openaiTestResult").textContent="Test demandé à OpenAI…";try{const r=await fetch(openaiEndpoint.replace(/\/$/,"")+"/chat",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({messages:[{role:"user",content:"Réponds uniquement par OK."}]}),signal:c.signal});const d=await r.json().catch(()=>({}));if(!r.ok||!d.success)throw Error(d.error||"HTTP "+r.status);$("openaiTestResult").textContent="Réponse OpenAI : "+d.reply}catch(e){$("openaiTestResult").textContent="Test OpenAI impossible : "+(e.name==="AbortError"?"délai dépassé":e.message)}finally{clearTimeout(t);b.disabled=false}});
+const openaiMessages=[];
+function renderOpenaiMessages(){const box=$("localOpenaiChatMessages");box.innerHTML=openaiMessages.length?openaiMessages.map(m=>'<div style="padding:9px 11px;border-radius:10px;background:'+(m.role==="user"?"#173b5d":"#102941")+';white-space:pre-wrap;overflow-wrap:anywhere"><b>'+(m.role==="user"?"Toi":"OpenAI")+'</b><div>'+esc(m.content)+'</div></div>').join(""):'<div class="muted">Conversation vide.</div>';box.scrollTop=box.scrollHeight}
+async function sendOpenaiChat(){const input=$("localOpenaiChatInput"),msg=input.value.trim();if(!msg)return;openaiMessages.push({role:"user",content:msg});input.value="";renderOpenaiMessages();$("localOpenaiChatStatus").textContent="OpenAI réfléchit…";$("localOpenaiChatSend").disabled=true;try{const r=await fetch(openaiEndpoint.replace(/\/$/,"")+"/chat",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({messages:openaiMessages.slice(-12)} )});const d=await r.json().catch(()=>({}));if(!r.ok||!d.success)throw Error(d.error||"HTTP "+r.status);openaiMessages.push({role:"assistant",content:d.reply});$("localOpenaiChatStatus").textContent="Réponse reçue · "+(d.model||"OpenAI")}catch(e){openaiMessages.pop();$("localOpenaiChatStatus").textContent="Erreur : "+e.message}finally{renderOpenaiMessages();$("localOpenaiChatSend").disabled=false}}
+$("localOpenaiChatSend").addEventListener("click",sendOpenaiChat);
+$("localOpenaiChatInput").addEventListener("keydown",e=>{if(e.key==="Enter"&&!e.shiftKey){e.preventDefault();sendOpenaiChat()}});
+$("localOpenaiChatClear").addEventListener("click",()=>{openaiMessages.length=0;renderOpenaiMessages();$("localOpenaiChatStatus").textContent="Conversation effacée."});
+$("refresh").addEventListener("click",async()=>{await Promise.all([loadReports(),checkRelay(),checkGroqRelay(),checkOpenaiRelay()]).catch(e=>{$("issues").textContent="Rapports indisponibles : "+e.message})});
 $("saveEndpoint").addEventListener("click",async()=>{const v=$("relayUrl").value.trim().replace(/\/$/,"");if(!/^https?:\/\//i.test(v)){ $("testResult").textContent="Adresse invalide.";return}endpoint=v;try{localStorage.setItem("ec_local_relay_url",v)}catch{}await checkRelay()});
 $("testAi").addEventListener("click",async()=>{const btn=$("testAi"),controller=new AbortController(),timeout=setTimeout(()=>controller.abort(),45000);btn.disabled=true;$("testResult").textContent="Test demandé au modèle local…";try{const r=await fetch(endpoint.replace(/\/$/,"")+"/analyze",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({match:"Réponds uniquement par OK. N'ajoute aucune autre phrase.",mode:"interpret"}),signal:controller.signal});const d=await r.json().catch(()=>({}));if(!r.ok||!d.success)throw Error(d.error||"Réponse IA indisponible (HTTP "+r.status+")");$("testResult").textContent="Réponse du modèle : "+d.analysis;}catch(e){$("testResult").textContent="Test impossible : "+(e.name==="AbortError"?"délai dépassé":e.message);}finally{clearTimeout(timeout);btn.disabled=false}});
 $("relayUrl").value=endpoint;
@@ -188,7 +218,7 @@ $("localGroqChatSend").addEventListener("click",sendLocalGroqChat);
 $("localGroqChatInput").addEventListener("keydown",e=>{if(e.key==="Enter"&&!e.shiftKey){e.preventDefault();sendLocalGroqChat();}});
 $("localGroqChatClear").addEventListener("click",()=>{localGroqChatHistory=[];$("localGroqChatMessages").innerHTML='<div class="muted">Conversation effacée. Tu peux recommencer.</div>';$("localGroqChatStatus").textContent="Nouvelle conversation prête.";});
 $("testGroq").addEventListener("click",async()=>{const btn=$("testGroq"),controller=new AbortController(),timeout=setTimeout(()=>controller.abort(),90000);btn.disabled=true;$("groqTestResult").textContent="Test demandé à Groq…";try{const r=await fetch(groqEndpoint.replace(/\/$/,"")+"/analyze",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({match:"Réponds uniquement par OK. N'ajoute aucune autre phrase.",mode:"interpret"}),signal:controller.signal});const d=await r.json().catch(()=>({}));if(!r.ok||!d.success)throw Error(d.error||"Réponse Groq indisponible (HTTP "+r.status+")");$("groqTestResult").textContent="Réponse de Groq : "+d.analysis;}catch(e){$("groqTestResult").textContent="Test Groq impossible : "+(e.name==="AbortError"?"délai dépassé":e.message);}finally{clearTimeout(timeout);btn.disabled=false}});
-Promise.all([loadReports(),checkRelay(),checkGroqRelay()]).catch(e=>{$("issues").textContent="Rapports indisponibles : "+e.message});
-setInterval(()=>{checkRelay();checkGroqRelay()},30000);
+Promise.all([loadReports(),checkRelay(),checkGroqRelay(),checkOpenaiRelay()]).catch(e=>{$("issues").textContent="Rapports indisponibles : "+e.message});
+setInterval(()=>{checkRelay();checkGroqRelay();checkOpenaiRelay()},30000);
 </script><script src="./assets/ec-navigation.js?v=2" defer></script>
 </body></html>
