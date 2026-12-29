@@ -87,6 +87,7 @@ jobs:
           node --check scripts/verify-priority-sources.mjs
           node --check scripts/agent-order-status.mjs
           node --check scripts/coordinate-agents.mjs
+          node --check assets/js/analysis.js
           node --check scripts/knowledge-store.mjs
           node --check scripts/track-prediction-outcomes.mjs
           node --check scripts/build-learning-memory.mjs
