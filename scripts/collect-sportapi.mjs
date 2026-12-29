@@ -475,6 +475,8 @@ matches.sort((a, b) => Date.parse(a.date || 0) - Date.parse(b.date || 0));
 data.matches = matches;
 data.count = matches.length;
 data.generated_at = now.toISOString();
+data.count = matches.length;
+data.sports_covered = [...new Set(matches.map(match => String(match.sport || "").trim().toLowerCase()).filter(Boolean))].sort();
 data.sources = [...new Set([...(data.sources || []), "SportAPI.ai"])];
 data.sportapi_summary = { football_received: footballRows, basketball_games_received: basketballRows,
   accepted: incoming.length, added, enriched, requests_made: status.requests_made, free_tier: true };
