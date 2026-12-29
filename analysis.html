@@ -209,16 +209,16 @@ dialog#modal #localAiAnalysisBox .dossier-divider{margin:7px 0!important}
 }
 </style>
 
-<link rel="stylesheet" href="./assets/expert-coupon-match-windows.css?v=1">
+<link rel="stylesheet" href="./assets/expert-coupon-match-windows.css?v=2">
 </head><body><main class="wrap"><header class="top"><b>EXPERT COUPON · DOSSIERS ANALYTIQUES</b></header><nav class="site-nav" aria-label="Navigation principale"><a href="./index.html">⌂ Accueil</a><a href="./calendar.html">▦ À venir</a><a href="./analysis.html">▥ Analyses</a><a href="./status.html">◉ Pilotage</a><a href="./local-ai.html">✦ IA locale</a><a href="./live.html">🔴 En direct</a></nav>
 <section class="hero"><small>RUBRIQUE INDÉPENDANTE</small><h1>Les meilleurs pronostics</h1><p class="muted">Jusqu’à 14 sélections classées selon la richesse des statistiques, des diagnostics, des prédictions et des preuves vérifiées. Chaque fiche conserve les statistiques, les limites et les sources disponibles. Aucune sélection n’est ajoutée pour remplir le classement.</p><p class="muted" id="state">Recherche des meilleurs pronostics vérifiés…</p></section>
 <div id="content"><div class="empty">Chargement…</div></div>
-<dialog id="detail" class="dialog"><div class="report-toolbar"><div class="report-toolbar-brand"><span class="report-toolbar-mark" aria-label="Logo Expert Coupon"><svg viewBox="0 0 48 48" role="img" aria-hidden="true"><path d="M8 13l8 7 8-12 8 12 8-7-4 22H12L8 13Z" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linejoin="round"/><path d="M13 40h22" stroke="currentColor" stroke-width="3.2" stroke-linecap="round"/></svg></span><span><strong>EXPERT COUPON</strong><small>DOSSIER ANALYTIQUE</small></span></div><button id="close" type="button" aria-label="Fermer le dossier">Fermer <span aria-hidden="true">✕</span></button></div><div id="detailContent"></div></dialog>
-</main><script src="./assets/js/analysis.js?v=7" defer></script>
+<dialog id="detail" class="dialog ec-analysis-dossier"><div class="ec-dossier-shell"><header class="ec-dossier-toolbar"><div class="ec-dossier-brand"><span class="ec-dossier-mark">EC</span><span><strong>EXPERT COUPON</strong><small>DOSSIER D’ANALYSE SPORTIVE</small></span><b id="analysisDossierState">Dossier analytique</b></div><button id="close" class="ec-dossier-close" type="button" aria-label="Fermer le dossier">✕ Fermer</button></header><section class="ec-dossier-hero"><div class="ec-dossier-kickers"><span id="analysisDossierSport">SPORT</span><span id="analysisDossierCompetition">Compétition</span></div><div class="ec-dossier-versus"><div><span class="ec-dossier-badge" id="analysisDossierHomeBadge">DOM</span><strong id="analysisDossierHome">Équipe domicile</strong><small>DOMICILE</small></div><b>VS</b><div><span class="ec-dossier-badge" id="analysisDossierAwayBadge">EXT</span><strong id="analysisDossierAway">Équipe extérieure</strong><small>EXTÉRIEUR</small></div></div><p id="analysisDossierKickoff"></p></section><nav class="ec-dossier-nav"><a href="#report-section-1">Diagnostic</a><a href="#report-section-2">Marchés</a><a href="#report-section-3">Forme</a><a href="#local-ai-pick">IA locale</a></nav><div id="detailContent" class="ec-analysis-report"></div></div></dialog>
+</main><script src="./assets/js/analysis.js?v=8" defer></script>
 <style id="analysis-match-window-gray-background">
 /* Fond gris de la fenêtre complète du dossier et de ses panneaux */
 dialog#detail.dialog{background:#e5e5e5!important}
-dialog#detail.dialog #detailContent section{background:#e5e5e5!important}
+dialog#detail.dialog #detailContent section{background:#fff!important}
 dialog#detail.dialog #detailContent details{background:#dcdcdc!important}
 </style>
 
