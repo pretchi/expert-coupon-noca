@@ -136,8 +136,9 @@ jobs:
         env:
           SPORTAPI_API_KEY: ${{ secrets.SPORTAPI_API_KEY }}
         run: node scripts/collect-sportapi.mjs
-      - name: Collect football fixtures and ESPN basketball scoreboards
+      - name: Collect supplementary ESPN football and basketball fixtures
         timeout-minutes: 8
+        continue-on-error: true
         run: node scripts/collect.mjs
       - name: Collect recent ESPN football event statistics
         timeout-minutes: 3
