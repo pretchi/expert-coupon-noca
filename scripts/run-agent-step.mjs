@@ -74,6 +74,6 @@ report.generated_at = new Date().toISOString();
 await fs.writeFile(reportPath, JSON.stringify(report, null, 2) + "\n");
 console.log("Agent step", agentId, record.status, "exit", record.exit_code);
 if (record.status !== "completed") {
-  console.log("Failure recorded; remaining workflow steps will continue.");
+  console.error("Agent step failed; stopping this workflow step so incomplete reports cannot be published as successful.");
+  process.exitCode = record.exit_code || 1;
 }
-// Intentionally return success to GitHub Actions: failure or timeout is isolated and recorded.

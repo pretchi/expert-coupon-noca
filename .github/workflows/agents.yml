@@ -80,6 +80,7 @@ jobs:
           node --check scripts/event-prediction-markets.mjs
           node --check scripts/prediction-markets.mjs
           node --check scripts/analyze-priority-matches.mjs
+          node --check scripts/build-public-match-details.mjs
           node --check scripts/analysis-validation.mjs
           node --check scripts/run-agent-step.mjs
           node --check scripts/review-with-sambanova.mjs

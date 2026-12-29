@@ -8,6 +8,10 @@ const matchesPayload = JSON.parse(await fs.readFile(matchesPath, "utf8"));
 const calendar = JSON.parse(await fs.readFile(calendarPath, "utf8"));
 let matchStatistics = { fixtures: {} };
 try { matchStatistics = JSON.parse(await fs.readFile(path.join(dataDir, "match-statistics.json"), "utf8")); } catch {}
+let agentReports = { matches: [] };
+try { agentReports = JSON.parse(await fs.readFile(path.join(dataDir, "agent-reports.json"), "utf8")); } catch {}
+const agentReportByMatch = new Map((Array.isArray(agentReports.matches) ? agentReports.matches : [])
+  .filter(item => item?.match_id != null).map(item => [String(item.match_id), item]));
 const matches = Array.isArray(matchesPayload.matches) ? matchesPayload.matches : [];
 const days = Array.isArray(calendar.days) ? calendar.days : [];
 if (!matches.length || !days.length) {
@@ -48,10 +52,21 @@ for (const day of days) {
     }
     const verifiedStatistics = matchStatistics.fixtures?.[String(detail.id)];
     const eventMarkets = verifiedStatistics?.event_prediction_markets;
+    const agentReport = agentReportByMatch.get(String(detail.id));
     const row = {
       ...detail,
       ...(verifiedStatistics ? { verified_statistics: verifiedStatistics } : {}),
-      ...(eventMarkets ? { event_prediction_markets: eventMarkets } : {})
+      ...(eventMarkets ? { event_prediction_markets: eventMarkets } : {}),
+      ...(agentReport ? { agent_review: {
+        generated_at: agentReports.generated_at || null,
+        execution_mode: "deterministic_precheck_not_autonomous_ai_analysis",
+        status: agentReport.status || "unknown",
+        agent: agentReport.agent || null,
+        available_evidence: agentReport.available_evidence || {},
+        missing_evidence: Array.isArray(agentReport.missing_evidence) ? agentReport.missing_evidence : [],
+        source_count: Number(agentReport.source_count || 0),
+        betting_decision: agentReport.betting_decision || "no_recommendation_without_verified_evidence"
+      } } : {})
     };
     const fileKey = Buffer.from(String(detail.id), "utf8").toString("base64url");
     const content = JSON.stringify(row) + "\n";
