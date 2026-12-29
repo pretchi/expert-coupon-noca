@@ -39,8 +39,10 @@ jobs:
         run: |
           node --check scripts/collect-team-badges.mjs
           node --check scripts/calendar-organizer.mjs
+          node --check scripts/validate-team-logos.mjs
           node scripts/collect-team-badges.mjs
           node scripts/calendar-organizer.mjs
+          node scripts/validate-team-logos.mjs
       - name: Commit badge catalogue and refreshed calendar
         shell: bash
         run: |
