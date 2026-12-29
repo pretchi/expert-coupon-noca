@@ -157,6 +157,10 @@ jobs:
         run: node scripts/update-source-registry.mjs
       - name: Organize matches by Algerian local day and kickoff time
         run: node scripts/calendar-organizer.mjs
+      - name: Validate team logo identity and files
+        run: |
+          node --check scripts/validate-team-logos.mjs
+          node scripts/validate-team-logos.mjs
       - name: Build public match detail shards for calendar analysis
         run: node scripts/build-public-match-details.mjs
       - name: Validate organized calendar
