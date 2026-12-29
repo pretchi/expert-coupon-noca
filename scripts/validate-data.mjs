@@ -26,11 +26,25 @@ for (const match of matchesPayload.matches || []) {
     continue;
   }
   const fixtureSources = Array.isArray(match.sources) ? match.sources : [];
-  if (sport === "basketball" && !fixtureSources.some(source =>
-    ["espn-fixtures", "ESPN public scoreboard", "ESPN", "sportapi-free-football-basketball", "SportAPI.ai"]
-      .includes(String(source).trim()))) {
-    fail("basketball fixture must come only from ESPN or SportAPI.ai: " + String(match.id || "unknown"));
-    continue;
+  if (sport === "basketball") {
+    const allowedBasketballSources = new Set([
+      "espn-fixtures", "ESPN public scoreboard", "ESPN",
+      "sportapi-free-football-basketball", "SportAPI.ai"
+    ]);
+    const recordedSources = [
+      ...fixtureSources,
+      ...(match.source ? [match.source] : []),
+      ...(Array.isArray(match.source_records) ? match.source_records.map(record => record?.source) : [])
+    ].filter(Boolean).map(source => String(source).trim());
+    if (!recordedSources.some(source => allowedBasketballSources.has(source))) {
+      fail("basketball fixture has no ESPN or SportAPI.ai provenance: " + String(match.id || "unknown"));
+      continue;
+    }
+    const forbidden = recordedSources.filter(source => !allowedBasketballSources.has(source));
+    if (forbidden.length) {
+      fail("basketball fixture uses a forbidden source (" + [...new Set(forbidden)].join(", ") + "): " + String(match.id || "unknown"));
+      continue;
+    }
   }
   if (!match.id || !match.home || !match.away || !Number.isFinite(Date.parse(match.date))) {
     fail("fixture missing ID, team or valid date");
