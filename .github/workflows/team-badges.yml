@@ -7,6 +7,13 @@ on:
       - "scripts/collect-team-badges.mjs"
       - "scripts/calendar-organizer.mjs"
       - "scripts/validate-team-logos.mjs"
+      - "assets/js/home.js"
+      - "assets/js/calendar.js"
+      - "assets/js/analysis.js"
+      - "index.html"
+      - "calendar.html"
+      - "analysis.html"
+      - "sw.js"
       - "scripts/restore-matches.mjs"
       - ".github/workflows/team-badges.yml"
   schedule:
@@ -41,6 +48,9 @@ jobs:
           node --check scripts/collect-team-badges.mjs
           node --check scripts/calendar-organizer.mjs
           node --check scripts/validate-team-logos.mjs
+          node --check assets/js/home.js
+          node --check assets/js/calendar.js
+          node --check assets/js/analysis.js
           node scripts/collect-team-badges.mjs
           node scripts/calendar-organizer.mjs
           node scripts/validate-team-logos.mjs
