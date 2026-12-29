@@ -1,6 +1,6 @@
 {
   "schema_version": 2,
-  "generated_at": "2026-12-29T15:30:30.748Z",
+  "generated_at": "2026-12-29T15:43:22.127Z",
   "brain": "expert-coupon-central-director-v2",
   "execution_policy": "Orchestration à dépendances non bloquantes : chaque rôle avance indépendamment sur ses propres preuves et peut proposer des sous-tâches utiles dans son domaine. Les transmissions coordonnent les travaux sans imposer d'ordre. Les scripts actuels restent déterministes; aucune autonomie LLM n'est simulée.",
   "decision_policy": [
@@ -31,7 +31,7 @@
   "orders": [
     {
       "order_id": "brain-001",
-      "issued_at": "2026-12-29T15:30:30.748Z",
+      "issued_at": "2026-12-29T15:43:22.127Z",
       "assigned_agent": "central-coordinator",
       "task": "prioritize_and_dispatch",
       "priority": "critical",
@@ -57,7 +57,7 @@
     },
     {
       "order_id": "brain-002",
-      "issued_at": "2026-12-29T15:30:30.748Z",
+      "issued_at": "2026-12-29T15:43:22.127Z",
       "assigned_agent": "calendar-organizer",
       "task": "publish_local_kickoff_calendar",
       "priority": "high",
@@ -70,7 +70,7 @@
     },
     {
       "order_id": "brain-003",
-      "issued_at": "2026-12-29T15:30:30.748Z",
+      "issued_at": "2026-12-29T15:43:22.127Z",
       "assigned_agent": "fixture-auditor",
       "task": "audit_fixture_integrity",
       "priority": "high",
@@ -96,7 +96,7 @@
     },
     {
       "order_id": "brain-004",
-      "issued_at": "2026-12-29T15:30:30.748Z",
+      "issued_at": "2026-12-29T15:43:22.127Z",
       "assigned_agent": "football-specialist",
       "task": "prepare_priority_match_dossiers",
       "priority": "high",
@@ -118,7 +118,7 @@
     },
     {
       "order_id": "brain-005",
-      "issued_at": "2026-12-29T15:30:30.748Z",
+      "issued_at": "2026-12-29T15:43:22.127Z",
       "assigned_agent": "basketball-specialist",
       "task": "investigate_public_source_coverage",
       "priority": "critical",
@@ -131,7 +131,7 @@
     },
     {
       "order_id": "brain-006",
-      "issued_at": "2026-12-29T15:30:30.748Z",
+      "issued_at": "2026-12-29T15:43:22.127Z",
       "assigned_agent": "form-analyst",
       "task": "compare_recent_form",
       "priority": "high",
@@ -157,7 +157,7 @@
     },
     {
       "order_id": "brain-007",
-      "issued_at": "2026-12-29T15:30:30.748Z",
+      "issued_at": "2026-12-29T15:43:22.127Z",
       "assigned_agent": "statistics-analyst",
       "task": "build_statistical_comparison",
       "priority": "high",
@@ -183,7 +183,7 @@
     },
     {
       "order_id": "brain-008",
-      "issued_at": "2026-12-29T15:30:30.748Z",
+      "issued_at": "2026-12-29T15:43:22.127Z",
       "assigned_agent": "verification-agent",
       "task": "verify_sources_and_facts",
       "priority": "high",
@@ -209,7 +209,7 @@
     },
     {
       "order_id": "brain-009",
-      "issued_at": "2026-12-29T15:30:30.748Z",
+      "issued_at": "2026-12-29T15:43:22.127Z",
       "assigned_agent": "coverage-agent",
       "task": "close_missing_sport_gaps",
       "priority": "critical",
@@ -222,7 +222,7 @@
     },
     {
       "order_id": "brain-010",
-      "issued_at": "2026-12-29T15:30:30.748Z",
+      "issued_at": "2026-12-29T15:43:22.127Z",
       "assigned_agent": "source-provenance-agent",
       "task": "catalogue_source_observations",
       "priority": "high",
@@ -235,7 +235,7 @@
     },
     {
       "order_id": "brain-011",
-      "issued_at": "2026-12-29T15:30:30.748Z",
+      "issued_at": "2026-12-29T15:43:22.127Z",
       "assigned_agent": "fixture-sanity-agent",
       "task": "detect_stale_and_invalid_fixtures",
       "priority": "high",
@@ -261,7 +261,7 @@
     },
     {
       "order_id": "brain-012",
-      "issued_at": "2026-12-29T15:30:30.748Z",
+      "issued_at": "2026-12-29T15:43:22.127Z",
       "assigned_agent": "independent-simulator",
       "task": "simulate_independent_match_outcomes",
       "priority": "critical",
