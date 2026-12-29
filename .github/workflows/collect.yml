@@ -121,13 +121,6 @@ jobs:
       - name: Collect football fixtures and ESPN basketball scoreboards
         timeout-minutes: 8
         run: node scripts/collect.mjs
-      - name: Collect worldwide SportScore basketball fixtures
-        timeout-minutes: 12
-        continue-on-error: true
-        run: node scripts/collect-sportscore-basketball.mjs
-      - name: Merge cached verified basketball fixtures into active matches
-        if: always()
-        run: node scripts/merge-sportscore-basketball.mjs
       - name: Collect recent ESPN football event statistics
         timeout-minutes: 3
         continue-on-error: true
