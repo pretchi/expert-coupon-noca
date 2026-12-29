@@ -1,16 +1,14 @@
 {
-  "generated_at": "2026-12-29T17:33:13.355Z",
+  "generated_at": "2026-12-29T17:53:02.888Z",
   "execution_mode": "deterministic_lightweight_audits_not_autonomous_llm",
   "summary": {
-    "matches_reviewed": 1147,
-    "source_observations_added": 1402,
+    "matches_reviewed": 1599,
+    "source_observations_added": 1856,
     "source_observations_total": 12000,
     "anomalies_detected": 0,
-    "missing_sports": [
-      "basketball"
-    ],
+    "missing_sports": [],
     "top_source": "SportScore",
-    "top_source_share_percent": 78.6,
+    "top_source_share_percent": 56.3,
     "archive_total": 5388,
     "archive_generated_at": "2026-12-27T22:10:54.993Z",
     "archive_verified_results": 4396
@@ -19,7 +17,7 @@
     {
       "id": "source-provenance-agent",
       "status": "completed",
-      "items_added": 1402
+      "items_added": 1856
     },
     {
       "id": "fixture-sanity-agent",
@@ -29,9 +27,7 @@
     {
       "id": "coverage-agent",
       "status": "completed",
-      "missing_sports": [
-        "basketball"
-      ],
+      "missing_sports": [],
       "top_source": "SportScore"
     },
     {
@@ -49,29 +45,32 @@
     }
   ],
   "source_counts": {
-    "SportScore": 901,
     "football-data.org": 80,
     "SportAPI.ai": 274,
-    "OpenFootball": 51,
+    "ESPN": 555,
+    "OpenFootball": 52,
     "TheSportsDB": 7,
-    "ESPN": 101,
+    "SportScore": 901,
     "MediaFootDZ": 2,
     "Algerie-foot.com": 2,
     "OpenLigaDB": 18
   },
   "sport_counts": {
-    "football": 1147
+    "football": 1147,
+    "basketball": 452
   },
   "competition_counts": {
-    "Israel Premier League": 10,
     "Championship": 24,
+    "NCAA Women's Basketball": 42,
     "English League Championship": 1,
     "Liga Portugal 2": 6,
     "Egyptian Premier League": 6,
+    "Israel Premier League": 7,
     "Israel Youth League": 1,
     "International Club Friendly": 15,
     "Portuguese Primeira Liga": 9,
     "Primeira Liga": 7,
+    "NCAA Men's Basketball": 362,
     "Algerian Ligue 1": 2,
     "English National League": 5,
     "Premier League": 20,
@@ -91,6 +90,7 @@
     "Northern Ireland Central Premier League": 3,
     "English Southern Division One": 1,
     "Trinidad and Tobago Pro League": 3,
+    "NBA": 48,
     "Indian Mumbai elite League": 1,
     "Australia W-League": 6,
     "Vietnam U19 Championship": 10,
@@ -168,7 +168,7 @@
     "Italian Campionato Primavera 1": 10,
     "Vietnam National Cup": 7,
     "Serie A": 10,
-    "Italian Serie A": 12,
+    "Italian Serie A": 14,
     "Hainan Football City League": 4,
     "Spanish Primera División RFEF": 15,
     "Cypriot 2nd Division": 8,
@@ -217,7 +217,8 @@
     "Bangladesh Federation Cup": 3,
     "English U21 Professional Development League 2": 1,
     "Poland Liga 1": 1,
-    "Benin Ligue 1": 9
+    "Benin Ligue 1": 9,
+    "South Africa Premier Soccer League": 1
   },
   "anomalies": []
 }
