@@ -176,3 +176,6 @@ dialog#detail.ec-analysis-dossier #detailContent>.detail{min-width:0!important;m
 dialog#detail.ec-analysis-dossier #detailContent>.detail h3{color:#17212b!important;border-color:#e5eaf0!important}
 dialog#detail.ec-analysis-dossier #detailContent>.detail p,dialog#detail.ec-analysis-dossier #detailContent>.detail li,dialog#detail.ec-analysis-dossier #detailContent>.detail span,dialog#detail.ec-analysis-dossier #detailContent>.detail small{color:#475569!important}
 @media(max-width:680px){dialog#detail.ec-analysis-dossier #detailContent{grid-template-columns:minmax(0,1fr)!important;gap:9px!important;padding:10px!important}}
+
+.live-card[data-live-match]{cursor:pointer;touch-action:manipulation}
+.live-card[data-live-match]:focus-visible{outline:2px solid #c8f36a;outline-offset:3px}
