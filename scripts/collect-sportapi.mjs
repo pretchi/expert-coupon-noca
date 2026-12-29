@@ -86,9 +86,27 @@ if (rejectedLogoKeys.size) {
   console.warn("SportAPI.ai generic logos rejected:", rejectedLogoKeys.size);
 }
 
-if (status.last_attempt_date === today && status.state !== "quota_reset_ready" && status.team_logo_collection_completed && status.basketball_collection_version === "enabled-v1") {
-  console.log("SportAPI.ai skipped: daily request budget already used.");
+// Do not let the daily shortcut hide basketball fixtures that were collected
+// but later lost when an older active-match shard set was restored.
+const existingMatchesPayload = await read(matchesPath, { matches: [] });
+const activeSportApiBasketball = (Array.isArray(existingMatchesPayload.matches) ? existingMatchesPayload.matches : [])
+  .some(match => {
+    const kickoff = Date.parse(match.date || "");
+    const hasSportApiProof = match.source === "SportAPI.ai" ||
+      (Array.isArray(match.sources) && match.sources.includes("SportAPI.ai")) ||
+      (Array.isArray(match.source_records) && match.source_records.some(record => record?.source === "SportAPI.ai"));
+    return match.sport === "basketball" && match.status === "upcoming" &&
+      Number.isFinite(kickoff) && kickoff > now.getTime() &&
+      kickoff <= now.getTime() + 7 * 24 * 60 * 60 * 1000 && hasSportApiProof;
+  });
+if (status.last_attempt_date === today && status.state !== "quota_reset_ready" &&
+    status.team_logo_collection_completed && status.basketball_collection_version === "enabled-v1" &&
+    activeSportApiBasketball) {
+  console.log("SportAPI.ai skipped: today's verified basketball fixtures are already present in active matches.");
   process.exit(0);
+}
+if (status.last_attempt_date === today && !activeSportApiBasketball) {
+  console.log("SportAPI.ai recovery: active basketball fixtures are missing; restoring them from the approved SportAPI.ai feed.");
 }
 
 // Resume pending logos from the saved match list, without repeating fixture requests.
