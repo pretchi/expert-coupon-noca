@@ -28,42 +28,29 @@ function optionsFor(row){
  return out.sort((a,b)=>(Number(b.probability)||0)-(Number(a.probability)||0));
 }
 function analysisRows(md,sd,bd){
- const matches=Array.isArray(md)?md:(md.matches||[]);
+ const matches=Array.isArray(md)?md:(Array.isArray(md?.matches)?md.matches:[]);
  const byId=new Map(matches.map(m=>[String(m.id),m]));
- const normalize=v=>String(v||'').normalize('NFD').replace(/[\\u0300-\\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,' ').trim();
- const teamName=v=>typeof v==='string'?v:(v?.name||v?.displayName||v?.team_name||v?.shortDisplayName||null);
+ const published=p=>!!p&&typeof p==='object'&&!!(p.agent||p.model)&&(
+  (p.markets&&Object.values(p.markets).some(v=>Array.isArray(v)?v.length>0:!!v&&typeof v==='object'&&Object.keys(v).length>0))||
+  (p.probabilities&&Object.values(p.probabilities).some(v=>v!==null&&v!==''&&Number.isFinite(Number(v))))||
+  (p.projection&&Object.values(p.projection).some(v=>v!==null&&v!==undefined&&String(v).trim()!==''))
+ );
  const matchForPrediction=p=>{
   if(!p||!p.match_id)return null;
   const existing=byId.get(String(p.match_id));
-  const kickoff=(existing&&matchDate(existing))||p.kickoff||p.date||p.start_time||p.startDate;
-  const home=existing?.home||teamName(p.home)||teamName(p.home_team);
-  const away=existing?.away||teamName(p.away)||teamName(p.away_team);
-  if(!home||!away||!Number.isFinite(Date.parse(kickoff)))return null;
-  if(existing)return {...existing,date:kickoff,home,away,sport:existing.sport||p.sport||'football',competition:existing.competition||p.competition||'',status:existing.status||'upcoming'};
-  return {id:String(p.match_id),date:kickoff,home,away,sport:p.sport||'football',competition:p.competition||p.league||'',status:'upcoming',source_urls:p.evidence?.source_urls||[],analysis_evidence:p.evidence||{}};
+  const kickoff=(existing&&matchDate(existing))||p.kickoff||p.date;
+  const teamName=v=>typeof v==='string'?v:(v?.name||v?.displayName||v?.team_name||null);
+  const home=existing?.home||teamName(p.home),away=existing?.away||teamName(p.away);
+  if(!Number.isFinite(Date.parse(kickoff))||!home||!away)return null;
+  return existing?{...existing,date:kickoff,home,away,sport:existing.sport||p.sport||'football',competition:existing.competition||p.competition||'',status:existing.status||'upcoming'}:
+   {id:String(p.match_id),sport:p.sport||'football',competition:p.competition||'',date:kickoff,home,away,status:'upcoming'};
  };
- const rows=new Map(),predictions=Array.isArray(sd.predictions)?sd.predictions:[];
- for(const p of predictions){
-  const m=matchForPrediction(p);
-  if(!m||normalize(p.sport||m.sport)!=='football')continue;
-  if(!(p.agent||p.model))continue;
-  rows.set(String(m.id),{match:m,prediction:p,kind:'football'});
- }
- const basketball=Array.isArray(bd.predictions)?bd.predictions:[];
- for(const p of basketball){
-  if(p.status!=='available'||!p.projection)continue;
-  const m=matchForPrediction(p);
-  if(!m||normalize(p.sport||m.sport)!=='basketball')continue;
-  rows.set(String(m.id),{match:m,prediction:p,kind:'basketball'});
- }
- for(const m of matches){
-  const b=m.basketball_analysis||{};
-  if(b.status==='available'&&b.projection)rows.set(String(m.id),{match:m,prediction:b,kind:'basketball'});
-  else if(m.prediction?.status==='available'){const old=rows.get(String(m.id));if(old)old.matchPrediction=m.prediction;else rows.set(String(m.id),{match:m,prediction:m.prediction,kind:'football'});}
-  else if(m.analysis_status==='available'||m.analysis?.status==='available'||m.sport_analysis?.status==='available')rows.set(String(m.id),{match:m,prediction:m.analysis||m.sport_analysis||{},kind:m.sport||'sport'});
- }
+ const rows=new Map(),football=Array.isArray(sd?.predictions)?sd.predictions:[],basketball=Array.isArray(bd?.predictions)?bd.predictions:[];
+ for(const p of football){if(!published(p))continue;const m=matchForPrediction(p);if(m&&String(m.sport||p.sport||'football').toLowerCase()!=='basketball')rows.set(String(m.id),{match:m,prediction:p,kind:'football'});}
+ for(const p of basketball){if(!published(p)||p.status!=='available'||!p.projection)continue;const m=matchForPrediction(p);if(m&&String(m.sport||p.sport).toLowerCase()==='basketball')rows.set(String(m.id),{match:m,prediction:p,kind:'basketball'});}
+ for(const m of matches){const p=m.prediction||m.analysis||m.sport_analysis||m.basketball_analysis;if(published(p))rows.set(String(m.id),{match:m,prediction:p,kind:String(m.sport||'football').toLowerCase()});}
  const now=Date.now();
- return [...rows.values()].filter(r=>String(r.match.status||'').toLowerCase()==='upcoming'&&Number.isFinite(Date.parse(matchDate(r.match)))&&Date.parse(matchDate(r.match))>now)
+ return [...rows.values()].filter(r=>{const kickoff=Date.parse(matchDate(r.match));const status=String(r.match.status||'upcoming').toLowerCase();return status!=='finished'&&status!=='cancelled'&&Number.isFinite(kickoff)&&kickoff>now;})
   .sort((a,b)=>Date.parse(matchDate(a.match))-Date.parse(matchDate(b.match))).map(r=>({...r,options:optionsFor(r)}));
 }
 function sources(r){
