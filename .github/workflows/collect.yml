@@ -130,6 +130,12 @@ jobs:
         timeout-minutes: 3
         continue-on-error: true
         run: node scripts/collect-openligadb.mjs
+      - name: Collect SportAPI.ai football and basketball fixtures first
+        timeout-minutes: 5
+        continue-on-error: true
+        env:
+          SPORTAPI_API_KEY: ${{ secrets.SPORTAPI_API_KEY }}
+        run: node scripts/collect-sportapi.mjs
       - name: Collect football fixtures and ESPN basketball scoreboards
         timeout-minutes: 8
         run: node scripts/collect.mjs
@@ -137,12 +143,6 @@ jobs:
         timeout-minutes: 3
         continue-on-error: true
         run: node scripts/collect-espn-event-statistics.mjs
-      - name: Collect SportAPI.ai football and basketball fixtures
-        timeout-minutes: 5
-        continue-on-error: true
-        env:
-          SPORTAPI_API_KEY: ${{ secrets.SPORTAPI_API_KEY }}
-        run: node scripts/collect-sportapi.mjs
       - name: Collect SportAPI.ai verified football team statistics
         timeout-minutes: 5
         continue-on-error: true
