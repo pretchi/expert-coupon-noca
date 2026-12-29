@@ -86,6 +86,7 @@ jobs:
           node --check scripts/verify-priority-sources.mjs
           node --check scripts/agent-order-status.mjs
           node --check scripts/coordinate-agents.mjs
+          node --check assets/js/analysis.js
           node --check scripts/knowledge-store.mjs
           node --check scripts/track-prediction-outcomes.mjs
           node --check scripts/build-learning-memory.mjs
@@ -161,7 +162,7 @@ jobs:
           node --input-type=module -e "import fs from 'node:fs'; const p='data/ollama-agent-memory.json'; if(!fs.existsSync(p)) throw Error('Ollama agent memory was not generated'); const m=JSON.parse(fs.readFileSync(p,'utf8')); const size=fs.statSync(p).size; if(m.schema_version!==1||!Array.isArray(m.matches)||!m.agent_summary||!m.verified_learning||m.matches.length>90||size>131072) throw Error('Ollama agent memory failed schema/size validation'); console.log('Ollama context validated:',m.matches.length,'match reports;',size,'bytes; learning evidence:',m.verified_learning.settled_verified_predictions);"
       - name: Validate generated communication board, brain orders and system status
         run: |
-          node -e "const b=require('./data/agent-board.json'); const o=require('./data/brain-orders.json'); const s=require('./data/system-status.json'); if(!Array.isArray(b.messages)||!Array.isArray(b.agents)||!b.coordinator||!Array.isArray(o.orders)||!b.brain_director||s.schema_version!==1||!Array.isArray(s.issues)) process.exit(1); console.log(b.agents.length,'agents,',b.messages.length,'messages,',o.orders.length,'brain orders,',s.issues.length,'system issues')"
+          node -e "const b=require('./data/agent-board.json'); const d=require('./data/agent-diagnostics.json'); const o=require('./data/brain-orders.json'); const s=require('./data/system-status.json'); const rows=Object.values(d.matches||{}).flat(); if(!Array.isArray(b.messages)||!Array.isArray(b.agents)||!b.coordinator||d.schema_version!==1||!Array.isArray(rows)||!rows.every(x=>x.match_id&&x.agent&&x.task&&x.evidence_source&&x.evidence_verified_at)||!Array.isArray(o.orders)||!b.brain_director||s.schema_version!==1||!Array.isArray(s.issues)) process.exit(1); console.log(b.agents.length,'agents,',b.messages.length,'messages,',rows.length,'published diagnostic results,',o.orders.length,'brain orders,',s.issues.length,'system issues')"
       - name: Compact active fixture data for faster downloads
         run: node scripts/run-agent-step.mjs "compact-matches" "Compact active fixture data for faster downloads" "scripts/compact-matches.mjs"
       - name: Split active fixtures into preserved GitHub-safe shards
