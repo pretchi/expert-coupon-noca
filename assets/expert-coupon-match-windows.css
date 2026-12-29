@@ -218,10 +218,17 @@ dialog.ec-match-dossier{background:#f3f5f7!important;color:#17212b!important}
 /* Centrage fiable des fenêtres de pronostics sur mobile et ordinateur.
    La propriété translate est séparée de transform pour ne pas être écrasée par les animations d'ouverture. */
 @media (min-width:0px){
- dialog:not(.inline-details){
+ dialog:not(.inline-details),
+ #modal:not(.inline-details),
+ #matchDialog,
+ #detail.dialog{
   position:fixed!important;
-  inset:50% auto auto 50%!important;
+  top:50%!important;
+  left:50%!important;
+  right:auto!important;
+  bottom:auto!important;
   margin:0!important;
   translate:-50% -50%!important;
+  transform:none!important;
  }
 }
