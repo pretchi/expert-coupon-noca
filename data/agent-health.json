@@ -1,14 +1,16 @@
 {
-  "generated_at": "2026-12-29T17:21:08.556Z",
+  "generated_at": "2026-12-29T17:31:20.683Z",
   "execution_mode": "deterministic_lightweight_audits_not_autonomous_llm",
   "summary": {
-    "matches_reviewed": 1985,
-    "source_observations_added": 2239,
+    "matches_reviewed": 1147,
+    "source_observations_added": 1402,
     "source_observations_total": 12000,
     "anomalies_detected": 0,
-    "missing_sports": [],
-    "top_source": "SportAPI.ai",
-    "top_source_share_percent": 56.3,
+    "missing_sports": [
+      "basketball"
+    ],
+    "top_source": "SportScore",
+    "top_source_share_percent": 78.6,
     "archive_total": 5388,
     "archive_generated_at": "2026-12-27T22:10:54.993Z",
     "archive_verified_results": 4396
@@ -17,7 +19,7 @@
     {
       "id": "source-provenance-agent",
       "status": "completed",
-      "items_added": 2239
+      "items_added": 1402
     },
     {
       "id": "fixture-sanity-agent",
@@ -27,8 +29,10 @@
     {
       "id": "coverage-agent",
       "status": "completed",
-      "missing_sports": [],
-      "top_source": "SportAPI.ai"
+      "missing_sports": [
+        "basketball"
+      ],
+      "top_source": "SportScore"
     },
     {
       "id": "archive-watch-agent",
@@ -45,9 +49,9 @@
     }
   ],
   "source_counts": {
-    "SportScore": 895,
-    "SportAPI.ai": 1117,
+    "SportScore": 901,
     "football-data.org": 80,
+    "SportAPI.ai": 274,
     "OpenFootball": 51,
     "TheSportsDB": 7,
     "ESPN": 101,
@@ -56,30 +60,24 @@
     "OpenLigaDB": 18
   },
   "sport_counts": {
-    "football": 1142,
-    "basketball": 843
+    "football": 1147
   },
   "competition_counts": {
     "Israel Premier League": 10,
-    "EuroLeague": 10,
     "Championship": 24,
     "English League Championship": 1,
     "Liga Portugal 2": 6,
     "Egyptian Premier League": 6,
     "Israel Youth League": 1,
     "International Club Friendly": 15,
-    "NCAA Division I Women's Basketball": 363,
-    "EuroCup": 15,
     "Portuguese Primeira Liga": 9,
     "Primeira Liga": 7,
     "Algerian Ligue 1": 2,
     "English National League": 5,
-    "NCAA Division I Men's Basketball": 359,
-    "NBA G League": 39,
     "Premier League": 20,
     "Premier League 2026/2027": 17,
     "English Premier League": 19,
-    "Highland / Lowland": 16,
+    "Highland / Lowland": 15,
     "League One": 6,
     "National League": 12,
     "Northern Irish Premiership": 9,
@@ -93,14 +91,12 @@
     "Northern Ireland Central Premier League": 3,
     "English Southern Division One": 1,
     "Trinidad and Tobago Pro League": 3,
-    "NBA": 48,
     "Indian Mumbai elite League": 1,
     "Australia W-League": 6,
     "Vietnam U19 Championship": 10,
     "IND DSD": 1,
     "Thai League Cup": 1,
     "Cambodia Cup": 3,
-    "NBL": 9,
     "Australia A-League": 7,
     "International Friendly": 2,
     "MML W": 1,
@@ -110,13 +106,14 @@
     "Cambodian Premier League": 6,
     "Iraq Premier Division": 1,
     "Turkish U19 A2 League": 5,
-    "IRQ U21": 2,
+    "IRQ U21": 4,
     "DR Congo Vodacom Ligue 1": 3,
     "Malaysian Super League": 6,
     "Saudi Arabia Division 1": 9,
     "Egyptian Division 2": 17,
     "Oman Professional League": 5,
     "United Arab Emirates Adnoc Pro-League": 9,
+    "Algerian Ligue Professionnelle 2": 2,
     "Tanzanian Premier League": 7,
     "Zambia Super League": 15,
     "Congo Premier League": 2,
@@ -126,6 +123,7 @@
     "Iraq Stars League": 19,
     "Italy Amateur Eccellenza Puglia": 1,
     "Cameroon Elite One": 8,
+    "Gambia League First Division": 1,
     "The Botola Pro": 4,
     "Gambia League Second Division": 2,
     "Uganda Premier League": 4,
@@ -135,8 +133,8 @@
     "Spanish Futsal Division De Honor": 8,
     "Scottish Premiership": 26,
     "Jamaica Premier League": 13,
-    "Costa Rica Primera Division": 1,
     "Costa Rican Primera División": 2,
+    "Costa Rica Primera Division": 1,
     "Malaysia A1 Semi-Pro League": 6,
     "Portuguese Cup": 3,
     "Ganzhou City Football Super League": 1,
@@ -156,6 +154,7 @@
     "Sichuan City Football League": 9,
     "Chinese Hong Kong Premier League": 4,
     "Bangladesh Football League": 6,
+    "Syrian Premier League": 1,
     "Saudi Arabia Division 2": 17,
     "Ethiopia Premier League": 9,
     "Israel Leumit League": 8,
