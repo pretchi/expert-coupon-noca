@@ -44,15 +44,18 @@ function exactSportApiLogo(item, side) {
   if (!teamName) return null;
   const record = (Array.isArray(item.source_records) ? item.source_records : [])
     .find(row => String(row.source || "").toLowerCase() === "sportapi.ai");
-  const id = item["sportapi_" + side + "_team_id"] || item[side + "_team_id"] || record?.[side + "_team_id"] || null;
+  // Never interpret another provider's generic team_id as a SportAPI.ai ID.
+  const id = item["sportapi_" + side + "_team_id"] || record?.[side + "_team_id"] || null;
   if (id) {
     const exact = sportApiLogoRegistry[sport + ":" + String(id)];
     if (exact && normalizeTeam(exact.name) === teamName &&
-        exact.source === "SportAPI.ai" && typeof exact.url === "string") return exact.url;
+        exact.source === "SportAPI.ai" && exact.file && exact.status !== "generic_logo_rejected" &&
+        typeof exact.url === "string") return exact.url;
   }
   const matches = Object.values(sportApiLogoRegistry).filter(team =>
     team.sport === sport && normalizeTeam(team.name) === teamName &&
-    team.source === "SportAPI.ai" && typeof team.url === "string"
+    team.source === "SportAPI.ai" && team.file && team.status !== "generic_logo_rejected" &&
+    typeof team.url === "string"
   );
   return matches.length === 1 ? matches[0].url : null;
 }
@@ -95,16 +98,9 @@ function isUnverifiedLocalTeamLogo(value) {
 }
 
 function resolvedTeamLogo(item, side) {
-  const sportApiLogo = exactSportApiLogo(item, side);
-  if (sportApiLogo) return sportApiLogo;
-  const candidates = [
-    item[side + "_sportapi_logo"],
-    item[side + "_logo"],
-    item[side + "_badge_url"],
-    item["espn_" + side + "_logo"]
-  ].filter(value => typeof value === "string" && value.trim() &&
-    !isDirectSportApiLogo(value) && !isUnverifiedLocalTeamLogo(value));
-  return exactCatalogBadge(item, side) || candidates[0] || null;
+  // Only logos tied to this team's own verified provider ID or exact catalog name.
+  // Never carry a stale logo URL from a different provider/team record.
+  return exactSportApiLogo(item, side) || exactCatalogBadge(item, side) || null;
 }
 
 // Fusionne les mêmes rencontres issues de plusieurs fournisseurs.
