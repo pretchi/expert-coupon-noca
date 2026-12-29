@@ -423,4 +423,27 @@ await fs.writeFile("data/agent-reports.json", JSON.stringify({
   priority_queue: board.priority_queue,
   matches: reports
 }, null, 2) + "\n");
+
+// Publish a compact per-match handoff file for the public analysis dossier.
+// "evidence_available" means an existing dated evidence record was found; it is
+// not a claim that an autonomous LLM agent performed a fresh investigation.
+const matchIdsForPublication = [...new Set(taskQueue.map(task => String(task.match_id || "")).filter(Boolean))];
+const publishedAgentResults = {
+  schema_version: 1,
+  generated_at: generatedAt,
+  matches: matchIdsForPublication.map(matchId => ({
+    match_id: matchId,
+    tasks: taskQueue.filter(task => String(task.match_id) === matchId).map(task => ({
+      agent: task.assigned_agent,
+      task: task.task,
+      status: task.status === "completed" ? "evidence_available" : task.status,
+      waiting_for_own_evidence: Boolean(task.waiting_for_own_evidence),
+      evidence_source: task.evidence_source || null,
+      evidence_at: task.completed_at || null,
+      verification_level: task.verification_level || null,
+      result_summary: agentResponses.find(response => response.task_id === task.task_id)?.result_summary || null
+    }))
+  }))
+};
+await fs.writeFile("data/agent-match-results.json", JSON.stringify(publishedAgentResults, null, 2) + "\n");
 console.log(`Daily coordination completed: ${matches.length} fixtures, ${messages.length} agent messages, ${reports.length} match reviews.`);
