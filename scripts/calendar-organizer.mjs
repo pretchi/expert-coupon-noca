@@ -13,10 +13,10 @@ const unscheduled = [];
 const trustSummary = { multi_source: 0, single_source: 0, no_source_evidence: 0 };
 
 function normalizeTeam(value) {
-  let name = String(value || "").normalize("NFD").replace(/[\\u0300-\\u036f]/g, "")
+  let name = String(value || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "")
     .toLowerCase().replace(/&/g, " and ").replace(/[^a-z0-9]+/g, " ").trim()
-    .replace(/\\b(?:f c|c f|s c|a f c|c d|d c|a c|u d|c a|fc|cf|sc|afc|club)\\b/g, " ")
-    .replace(/\\s+/g, " ").trim();
+    .replace(/\b(?:f c|c f|s c|a f c|c d|d c|a c|u d|c a|fc|cf|sc|afc|ac|club)\b/g, " ")
+    .replace(/\s+/g, " ").trim();
   const aliases = new Map([
     ["inver gordon", "invergordon"],
     ["cd nacional", "nacional"],
