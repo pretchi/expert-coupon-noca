@@ -6,9 +6,9 @@ const teams = registry.teams && typeof registry.teams === "object" ? registry.te
 const matches = Array.isArray(calendar.matches)
   ? calendar.matches
   : (Array.isArray(calendar.days) ? calendar.days.flatMap(day => day.matches || []) : []);
-const normalize = value => String(value || "").normalize("NFD").replace(/[\\u0300-\\u036f]/g, "")
+const normalize = value => String(value || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "")
   .toLowerCase().replace(/&/g, " and ").replace(/[^a-z0-9]+/g, " ")
-  .replace(/\\s+/g, " ").trim();
+  .replace(/\s+/g, " ").trim();
 let checked = 0, local = 0, remote = 0;
 const errors = [];
 for (const match of matches) {
@@ -25,7 +25,7 @@ for (const match of matches) {
     if (url.hostname.toLowerCase() === "pretchi.github.io" &&
         url.pathname.includes("/data/team-logos/")) {
       const file = url.pathname.split("/").pop();
-      const found = file.match(/^(football|basketball)-(\\d+)\\.(?:png|svg|webp)$/i);
+      const found = file.match(/^(football|basketball)-(\d+)\.(?:png|svg|webp)$/i);
       const sport = String(match.sport || "").toLowerCase();
       if (!found || found[1].toLowerCase() !== sport) {
         errors.push(match.home + " - " + match.away + ": logo local d'un autre sport ou fichier invalide (" + file + ")");
@@ -53,7 +53,7 @@ for (const match of matches) {
   }
 }
 if (errors.length) {
-  console.error("LOGO VALIDATION FAILED:", errors.slice(0, 30).join("\\n"));
+  console.error("LOGO VALIDATION FAILED:", errors.slice(0, 30).join("\n"));
   throw new Error(errors.length + " logo(s) non vérifié(s) sur " + matches.length + " matchs.");
 }
 console.log("Logos vérifiés:", checked, "| SportAPI locaux:", local, "| catalogues distants:", remote,
