@@ -6,10 +6,15 @@ const teams = registry.teams && typeof registry.teams === "object" ? registry.te
 const matches = Array.isArray(calendar.matches)
   ? calendar.matches
   : (Array.isArray(calendar.days) ? calendar.days.flatMap(day => day.matches || []) : []);
-const normalize = value => String(value || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "")
-  .toLowerCase().replace(/&/g, " and ").replace(/[^a-z0-9]+/g, " ").trim()
-  .replace(/\b(?:f c|c f|s c|a f c|c d|d c|a c|u d|c a|fc|cf|sc|afc|ac|club)\b/g, " ")
-  .replace(/\s+/g, " ").trim();
+const normalize = value => {
+  const name = String(value || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "")
+    .toLowerCase().replace(/&/g, " and ").replace(/[^a-z0-9]+/g, " ").trim()
+    .replace(/\b(?:f c|c f|s c|a f c|c d|d c|a c|u d|c a|fc|cf|sc|afc|ac|club)\b/g, " ")
+    .replace(/\s+/g, " ").trim();
+  const aliases = new Map([["inver gordon", "invergordon"], ["cd nacional", "nacional"],
+    ["c d nacional", "nacional"], ["deportivo nacional", "nacional"]]);
+  return aliases.get(name) || name;
+};
 let checked = 0, local = 0, remote = 0;
 const errors = [];
 for (const match of matches) {
