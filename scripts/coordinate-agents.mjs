@@ -445,5 +445,5 @@ const publishedAgentResults = {
     }))
   }))
 };
-await fs.writeFile("data/agent-match-results.json", JSON.stringify(publishedAgentResults, null, 2) + "\\n");
+await fs.writeFile("data/agent-match-results.json", JSON.stringify(publishedAgentResults, null, 2) + "\n");
 console.log(`Daily coordination completed: ${matches.length} fixtures, ${messages.length} agent messages, ${reports.length} match reviews.`);
