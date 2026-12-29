@@ -16,6 +16,7 @@
 <button id="load">↻ Matchs à venir</button> <button id="check">✓ Vérifier mes résultats</button>
 <div id="score" class="c" hidden></div><div id="list"></div>
 <p><small>Estimation statistique, sans garantie. <a href="https://sportscore.com/" rel="dofollow" target="_blank">Powered by SportScore</a></small></p>
+<script src="./assets/js/match-dossier.js?v=1"></script>
 <script>
 const API='https://sportscore.com/api/',KEY='pronos_v1',$=id=>document.getElementById(id);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
@@ -33,7 +34,7 @@ async function load(){
   let all=[];
   for(let i=0;i<3;i++){const d=new Date(Date.now()+i*864e5).toISOString().slice(0,10);all=all.concat(await get('v1/fixtures/?sport=football&status=upcoming&limit=40&date='+d))}
   matches=all.filter(m=>Date.parse(m.time)>Date.now());
-  $('list').innerHTML=matches.map((m,i)=>{const badge=n=>'<span class="team-crest crest-fallback">'+esc(String(n||'?').trim().split(/\s+/).slice(0,2).map(x=>x[0]||'').join('').toUpperCase())+'</span>';return `<article class="match-card compact-match sportscore-match"><div class="match-open"><div class="matchtop"><span class="competition"><span class="competition-name">${esc(m.competition||'Football')}</span></span><span class="status">À venir</span></div><div class="teams"><div class="team"><span class="teamhead">${badge(m.home)}<span class="teamname">${esc(m.home)}</span></span><span class="teamcountry">Pays à confirmer</span></div><div class="vs">VS</div><div class="team"><span class="teamhead">${badge(m.away)}<span class="teamname">${esc(m.away)}</span></span><span class="teamcountry">Pays à confirmer</span></div></div><div class="card-meta"><b class="kickoff">${esc(new Date(m.time).toLocaleTimeString('fr-FR',{hour:'2-digit',minute:'2-digit'}))}</b><span>· ${esc(new Date(m.time).toLocaleDateString('fr-FR'))}</span></div></div><div class="compact-footer"><span class="compact-date">SportScore · Match vérifié</span><button class="action primary" data-i="${i}">Analyser</button></div><div class="analysis-output"></div></article>`}).join('')||'Aucun match trouvé.';
+  $('list').innerHTML=matches.map((m,i)=>{const badge=n=>'<span class="team-crest crest-fallback">'+esc(String(n||'?').trim().split(/\s+/).slice(0,2).map(x=>x[0]||'').join('').toUpperCase())+'</span>';return `<article class="match-card compact-match sportscore-match"><div class="match-open"><div class="matchtop"><span class="competition"><span class="competition-name">${esc(m.competition||'Football')}</span></span><span class="status">À venir</span></div><div class="teams"><div class="team"><span class="teamhead">${badge(m.home)}<span class="teamname">${esc(m.home)}</span></span><span class="teamcountry">Pays à confirmer</span></div><div class="vs">VS</div><div class="team"><span class="teamhead">${badge(m.away)}<span class="teamname">${esc(m.away)}</span></span><span class="teamcountry">Pays à confirmer</span></div></div><div class="card-meta"><b class="kickoff">${esc(new Date(m.time).toLocaleTimeString('fr-FR',{hour:'2-digit',minute:'2-digit'}))}</b><span>· ${esc(new Date(m.time).toLocaleDateString('fr-FR'))}</span></div></div><div class="compact-footer"><span class="compact-date">SportScore · Match vérifié</span><button class="action" data-detail="${i}">Détails</button><button class="action primary" data-i="${i}">Analyser</button></div><div class="analysis-output"></div></article>`}).join('')||'Aucun match trouvé.';
  }catch(e){$('list').textContent='Chargement impossible : '+e.message}
 }
 // Moyenne des 10 derniers matchs terminés avant le coup d'envoi
@@ -61,6 +62,8 @@ async function analyse(i,btn){
   const h=stats(th,m.home,Date.parse(m.time)),a=stats(ta,m.away,Date.parse(m.time));
   if(h.n<6||a.n<6){out.textContent=`Données insuffisantes (${h.n} et ${a.n} matchs, minimum 6). Pas de pronostic.`;return}
   const{p,over}=predict(h,a),pct=x=>Math.round(x*100)+' %';
+  m.verified_statistics={home:{sample_size:h.n,metrics:{goalsFor:{average:(h.f/h.n).toFixed(2),sample_size:h.n},goalsAgainst:{average:(h.a/h.n).toFixed(2),sample_size:h.n}}},away:{sample_size:a.n,metrics:{goalsFor:{average:(a.f/a.n).toFixed(2),sample_size:a.n},goalsAgainst:{average:(a.a/a.n).toFixed(2),sample_size:a.n}}}};
+  m.prediction={probabilities:{home_win:p[0]*100,draw:p[1]*100,away_win:p[2]*100,over_2_5:over*100}};
   const best=p.indexOf(Math.max(...p)),label=['Victoire '+m.home,'Match nul','Victoire '+m.away][best];
   const clear=p[best]>=.45;
   out.innerHTML=`<p><b>${clear?esc(label):'Match trop indécis : pas de pronostic'}</b><br>1 : ${pct(p[0])} · N : ${pct(p[1])} · 2 : ${pct(p[2])}<br>Plus de 2,5 buts : ${pct(over)}<br><small>Calculé sur ${h.n} et ${a.n} matchs.</small></p>`;
@@ -83,7 +86,7 @@ async function check(){
  box.textContent=(c.length?`${w} réussis sur ${c.length} vérifiés (${Math.round(w/c.length*100)} %).`:'Aucun résultat vérifié pour l’instant.')+` En attente : ${v.length-c.length}.`+(fail?` ${fail} vérification(s) en échec.`:'');
 }
 $('load').onclick=load;$('check').onclick=check;
-$('list').onclick=e=>{const b=e.target.closest('button[data-i]');if(b)analyse(+b.dataset.i,b)};
+$('list').onclick=e=>{const detail=e.target.closest('button[data-detail]');if(detail){const m=matches[+detail.dataset.detail];if(m&&window.ECMatchDossier)window.ECMatchDossier.open({...m,sport:'football',date:m.time,source:'SportScore',source_url:'https://sportscore.com/'},{state:'Fiche SportScore'});return;}const b=e.target.closest('button[data-i]');if(b)analyse(+b.dataset.i,b)};
 load();
 </script><script src="./assets/ec-navigation.js?v=2" defer></script>
 </body></html>
