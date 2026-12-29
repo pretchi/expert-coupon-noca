@@ -136,3 +136,13 @@ dialog.ec-match-dossier .ec-dossier-muted,
 dialog#detail.ec-analysis-dossier .ec-dossier-muted{color:#64748b!important}
 dialog.ec-match-dossier .ec-dossier-hero .ec-dossier-kickers span:first-child,
 dialog#detail.ec-analysis-dossier .ec-dossier-hero .ec-dossier-kickers span:first-child{color:#d8f89b!important}
+
+/* Contenu analytique dans la même grille que le dossier du Calendrier */
+dialog#detail.ec-analysis-dossier #detailContent{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:13px!important;padding:12px 18px 20px!important;background:#f3f5f7!important;color:#17212b!important}
+dialog#detail.ec-analysis-dossier #detailContent>.detail{min-width:0!important;margin:0!important;padding:15px!important;border:1px solid #e2e7eb!important;border-radius:15px!important;background:#fff!important;color:#263241!important;box-shadow:0 4px 16px #15202b08!important}
+dialog#detail.ec-analysis-dossier #detailContent>.detail h3{color:#17212b!important;border-color:#e5eaf0!important}
+dialog#detail.ec-analysis-dossier #detailContent>.detail p,
+dialog#detail.ec-analysis-dossier #detailContent>.detail li,
+dialog#detail.ec-analysis-dossier #detailContent>.detail span,
+dialog#detail.ec-analysis-dossier #detailContent>.detail small{color:#475569!important}
+@media(max-width:680px){dialog#detail.ec-analysis-dossier #detailContent{grid-template-columns:minmax(0,1fr)!important;gap:9px!important;padding:10px!important}}
