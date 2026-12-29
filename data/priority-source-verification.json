@@ -1,42 +1,17 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-29T15:43:19.781Z",
+  "generated_at": "2026-12-29T15:50:39.469Z",
   "window_hours": 72,
   "execution_mode": "deterministic_source_provenance_audit_no_page_content_claims",
   "limitations": "Contrôle des URL, identifiants externes, horodatages et domaines fournisseurs. Les références secondaires dont la filiation amont n’est pas établie sont exclues du décompte indépendant. Ce rapport ne prétend pas vérifier le contenu des pages, les compositions ou les blessures.",
   "summary": {
-    "priority_matches_checked": 850,
+    "priority_matches_checked": 849,
     "provenance_multi_source": 139,
-    "single_source_review": 711,
+    "single_source_review": 710,
     "insufficient_provenance": 0,
     "invalid_source_records": 50
   },
   "matches": [
-    {
-      "match_id": "sportscore-football:dj2ryoh7vozeq1z",
-      "sport": "football",
-      "home": "Al-Ain FC",
-      "away": "Ajman",
-      "kickoff_utc": "2026-12-29T15:45:00.000Z",
-      "status": "single_source_review",
-      "independent_source_count": 1,
-      "providers": [
-        "sportscore.com"
-      ],
-      "valid_source_records": 1,
-      "invalid_source_records": 0,
-      "latest_verified_at": "2026-12-28T06:04:06.813Z",
-      "evidence": [
-        {
-          "source": "SportScore",
-          "provider": "sportscore.com",
-          "source_url": "https://sportscore.com/",
-          "external_id": "dj2ryoh7vozeq1z",
-          "verified_at": "2026-12-28T06:04:06.813Z"
-        }
-      ],
-      "invalid_records": []
-    },
     {
       "match_id": "sportscore-football:l5ergphk331gr8k",
       "sport": "football",
