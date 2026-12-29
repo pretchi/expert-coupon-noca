@@ -77,6 +77,7 @@ jobs:
           node --check scripts/system-status.mjs
           node --check scripts/audit-api-football.mjs
           node --check scripts/simulate-matches.mjs
+          node --check scripts/simulate-basketball.mjs
           node --check scripts/event-prediction-markets.mjs
           node --check scripts/prediction-markets.mjs
           node --check scripts/analyze-priority-matches.mjs
@@ -130,6 +131,8 @@ jobs:
         run: node scripts/run-agent-step.mjs "knowledge-base" "Build the reusable sports knowledge base" "scripts/build-knowledge-base.mjs"
       - name: Build verified statistics for upcoming matches
         run: node scripts/run-agent-step.mjs "match-statistics" "Aggregate verified ESPN, SportAPI and SportScore team statistics for upcoming fixtures" "scripts/build-match-statistics.mjs"
+      - name: Generate basketball predictions from verified team history and event statistics
+        run: node scripts/run-agent-step.mjs "basketball-simulation" "Generate independent basketball winner, points, totals and handicap projections from verified evidence" "scripts/simulate-basketball.mjs"
       - name: Analyze all upcoming football matches using the refreshed verified history
         run: node scripts/run-agent-step.mjs "recent-form-analysis" "Analyze upcoming football fixtures with the refreshed verified team history" "scripts/analyze-priority-matches.mjs"
       - name: Run independent sports-only match simulations using verified sports evidence
