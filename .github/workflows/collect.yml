@@ -130,15 +130,9 @@ jobs:
         timeout-minutes: 3
         continue-on-error: true
         run: node scripts/collect-openligadb.mjs
-      - name: Collect SportScore basketball fixtures and verified match details
-        timeout-minutes: 8
-        continue-on-error: true
-        run: node scripts/collect-sportscore-basketball.mjs
       - name: Collect football fixtures and ESPN basketball scoreboards
         timeout-minutes: 8
         run: node scripts/collect.mjs
-      - name: Merge verified upcoming SportScore basketball fixtures into the active calendar
-        run: node scripts/merge-sportscore-basketball.mjs
       - name: Collect recent ESPN football event statistics
         timeout-minutes: 3
         continue-on-error: true
