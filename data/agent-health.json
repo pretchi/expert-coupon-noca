@@ -1,16 +1,14 @@
 {
-  "generated_at": "2026-12-29T15:50:38.527Z",
+  "generated_at": "2026-12-29T17:19:12.683Z",
   "execution_mode": "deterministic_lightweight_audits_not_autonomous_llm",
   "summary": {
-    "matches_reviewed": 1193,
-    "source_observations_added": 1473,
+    "matches_reviewed": 1985,
+    "source_observations_added": 2239,
     "source_observations_total": 12000,
-    "anomalies_detected": 180,
-    "missing_sports": [
-      "basketball"
-    ],
-    "top_source": "SportScore",
-    "top_source_share_percent": 77.8,
+    "anomalies_detected": 0,
+    "missing_sports": [],
+    "top_source": "SportAPI.ai",
+    "top_source_share_percent": 56.3,
     "archive_total": 5388,
     "archive_generated_at": "2026-12-27T22:10:54.993Z",
     "archive_verified_results": 4396
@@ -19,20 +17,18 @@
     {
       "id": "source-provenance-agent",
       "status": "completed",
-      "items_added": 1473
+      "items_added": 2239
     },
     {
       "id": "fixture-sanity-agent",
       "status": "completed",
-      "anomalies": 180
+      "anomalies": 0
     },
     {
       "id": "coverage-agent",
       "status": "completed",
-      "missing_sports": [
-        "basketball"
-      ],
-      "top_source": "SportScore"
+      "missing_sports": [],
+      "top_source": "SportAPI.ai"
     },
     {
       "id": "archive-watch-agent",
@@ -49,113 +45,98 @@
     }
   ],
   "source_counts": {
-    "SportScore": 928,
-    "SportAPI.ai": 312,
-    "football-data.org": 81,
-    "ESPN": 102,
-    "OpenFootball": 52,
-    "TheSportsDB": 8,
-    "MediaFootDZ": 3,
-    "Algerie-foot.com": 3,
+    "SportScore": 895,
+    "SportAPI.ai": 1117,
+    "football-data.org": 80,
+    "OpenFootball": 51,
+    "TheSportsDB": 7,
+    "ESPN": 101,
+    "MediaFootDZ": 2,
+    "Algerie-foot.com": 2,
     "OpenLigaDB": 18
   },
   "sport_counts": {
-    "football": 1193
+    "football": 1142,
+    "basketball": 843
   },
   "competition_counts": {
-    "Vietnam U19 Championship": 10,
-    "IND DSD": 2,
-    "Indian Mumbai elite League": 2,
-    "Ethiopia HL W": 3,
-    "Australian A-League Men": 4,
-    "Australia A-League": 9,
-    "Indonesian Super League": 2,
-    "India U21 DL": 2,
-    "MML W": 1,
-    "MPRE LW": 2,
-    "HK U22L": 4,
-    "Iraq Premier Division": 3,
-    "Thai FA Cup": 1,
-    "Saudi Arabia Division 1": 9,
-    "Ethiopia Premier League": 10,
-    "Egyptian Women's Premier League": 3,
-    "UAE U21 Cup": 4,
-    "English Isthmian Premier League": 22,
-    "Rwandan National League": 1,
-    "Qatari Stars Cup": 3,
-    "Sudanese Premier League": 4,
-    "Syrian Premier League": 5,
-    "Uganda Premier League": 5,
-    "English Isthmian League One": 2,
-    "Libyan Premier League": 13,
-    "Indian Women's League": 1,
-    "Nigeria Premier League": 6,
-    "Oman Federation Cup": 6,
-    "Division 1 Féminin": 1,
-    "Jordan Women's League": 1,
-    "National League": 21,
-    "National League N / S": 42,
-    "Nigerian Premier League": 10,
-    "Niger Cup": 1,
-    "English Southern League Central Division": 12,
-    "Highland / Lowland": 16,
-    "English Southern Football League": 13,
-    "ENG National League South": 12,
-    "English National League": 6,
-    "ENG National League North": 8,
-    "Egyptian Premier League": 8,
-    "Ghana Division 1": 3,
-    "Israel B League": 22,
-    "Ivory Coast Premier Division": 2,
-    "Gambia League First Division": 6,
-    "Mali Premiere Division": 3,
-    "Senegal Ligue 1": 1,
-    "Primeira Liga": 9,
-    "Portuguese Primeira Liga": 15,
-    "International Club Friendly": 16,
-    "Jamaica Premier League": 13,
-    "Australia W-League": 7,
-    "Bangladesh Federation Cup": 3,
-    "International Friendly": 3,
-    "Iran Pro League": 2,
-    "Saudi Arabia Division 2": 18,
-    "United Arab Emirates Adnoc Pro-League": 11,
-    "Jordan Premier League": 5,
-    "Algerian Ligue Professionnelle 2": 15,
-    "Algerian League 2": 1,
-    "Iraq Stars League": 20,
-    "Tanzanian Premier League": 7,
-    "Algerian Ligue 1": 3,
-    "Israel Premier League": 9,
+    "Israel Premier League": 10,
+    "EuroLeague": 10,
     "Championship": 24,
     "English League Championship": 1,
-    "Liga Portugal 2": 5,
+    "Liga Portugal 2": 6,
+    "Egyptian Premier League": 6,
+    "Israel Youth League": 1,
+    "International Club Friendly": 15,
+    "NCAA Division I Women's Basketball": 363,
+    "EuroCup": 15,
+    "Portuguese Primeira Liga": 9,
+    "Primeira Liga": 7,
+    "Algerian Ligue 1": 2,
+    "English National League": 5,
+    "NCAA Division I Men's Basketball": 359,
+    "NBA G League": 39,
     "Premier League": 20,
     "Premier League 2026/2027": 17,
     "English Premier League": 19,
+    "Highland / Lowland": 16,
     "League One": 6,
+    "National League": 12,
     "Northern Irish Premiership": 9,
     "English Northern Premier League": 12,
     "Northern Ireland Premier League": 11,
+    "ENG National League North": 1,
     "English Football League One": 21,
     "English Championship": 23,
     "English Football League Two": 24,
     "Scottish Lowland Football League": 3,
+    "Northern Ireland Central Premier League": 3,
+    "English Southern Division One": 1,
     "Trinidad and Tobago Pro League": 3,
+    "NBA": 48,
+    "Indian Mumbai elite League": 1,
+    "Australia W-League": 6,
+    "Vietnam U19 Championship": 10,
+    "IND DSD": 1,
     "Thai League Cup": 1,
+    "Cambodia Cup": 3,
+    "NBL": 9,
+    "Australia A-League": 7,
+    "International Friendly": 2,
+    "MML W": 1,
+    "Zam WL": 1,
+    "HK U22L": 2,
     "Thai League 1": 3,
     "Cambodian Premier League": 6,
+    "Iraq Premier Division": 1,
+    "Turkish U19 A2 League": 5,
+    "IRQ U21": 2,
     "DR Congo Vodacom Ligue 1": 3,
-    "Malaysian Super League": 5,
-    "Egyptian Division 2": 10,
-    "Zambia Super League": 12,
+    "Malaysian Super League": 6,
+    "Saudi Arabia Division 1": 9,
+    "Egyptian Division 2": 17,
+    "Oman Professional League": 5,
+    "United Arab Emirates Adnoc Pro-League": 9,
+    "Tanzanian Premier League": 7,
+    "Zambia Super League": 15,
     "Congo Premier League": 2,
+    "Jordan Premier League": 3,
+    "JORC U21": 2,
+    "Rwandan National League": 1,
+    "Iraq Stars League": 19,
+    "Italy Amateur Eccellenza Puglia": 1,
     "Cameroon Elite One": 8,
     "The Botola Pro": 4,
-    "Mauritania Ligue 1": 7,
+    "Gambia League Second Division": 2,
+    "Uganda Premier League": 4,
+    "Mauritania Ligue 1": 10,
     "Spanish Catalonia Cup": 1,
+    "Israel C League": 1,
     "Spanish Futsal Division De Honor": 8,
     "Scottish Premiership": 26,
+    "Jamaica Premier League": 13,
+    "Costa Rica Primera Division": 1,
+    "Costa Rican Primera División": 2,
     "Malaysia A1 Semi-Pro League": 6,
     "Portuguese Cup": 3,
     "Ganzhou City Football Super League": 1,
@@ -164,1324 +145,80 @@
     "Welsh Premier League": 8,
     "Egyptian Scores Cup": 3,
     "Saudi Pro League": 9,
+    "Libyan Premier League": 11,
+    "Israel B League": 18,
     "Northern Ireland Football League Championship": 8,
     "Israel Women's First National": 8,
-    "Algerian Ligue Professionnelle 1": 8,
+    "Algerian Ligue Professionnelle 1": 10,
     "Japanese Women's Empresss Cup": 1,
+    "Australian A-League Men": 3,
     "Japanese Emperor's Cup": 1,
     "Sichuan City Football League": 9,
     "Chinese Hong Kong Premier League": 4,
     "Bangladesh Football League": 6,
-    "Israel Leumit League": 5,
+    "Saudi Arabia Division 2": 17,
+    "Ethiopia Premier League": 9,
+    "Israel Leumit League": 8,
     "Qatar Amir Cup": 3,
     "Saudi Arabian League": 1,
     "Saudi Professional League": 2,
-    "Qatar League 2": 4,
+    "Ghana Division 1": 1,
+    "Qatar League 2": 5,
     "Bahrain Division 2": 5,
-    "Sierra Leone Premier League": 4,
+    "Sierra Leone Premier League": 5,
     "Italian Campionato Primavera 1": 10,
-    "Vietnam National Cup": 3,
+    "Vietnam National Cup": 7,
     "Serie A": 10,
     "Italian Serie A": 12,
     "Hainan Football City League": 4,
-    "Spanish Primera División RFEF": 13,
+    "Spanish Primera División RFEF": 15,
     "Cypriot 2nd Division": 8,
     "Malawi Premier League": 8,
+    "Rural Football Super League": 7,
     "United Arab Emirates Division 1 Group A": 7,
-    "Primera Division": 8,
-    "Spanish La Liga 2": 8,
-    "Spanish Segunda Division": 6,
-    "Spanish La Liga": 14,
+    "Primera Division": 9,
+    "Spanish La Liga 2": 10,
+    "Spanish Segunda Division": 8,
+    "Spanish La Liga": 16,
     "Tunisian Professional League 1": 8,
-    "Indian League Division 1": 3,
-    "Italian Serie C": 21,
+    "Indian League Division 1": 5,
+    "Italian Serie C": 26,
     "Welsh Cymru Championship": 16,
     "Morocco Botola 2": 3,
-    "Gabon Championnat D1": 4,
+    "Gabon Championnat D1": 5,
+    "National League N / S": 19,
     "Scottish Championship": 7,
     "Scottish League One": 9,
     "Scottish League Two": 5,
-    "Cypriot First Division": 4,
-    "Scottish Highland Football League": 3,
+    "English Isthmian Premier League": 11,
+    "English Southern League Central Division": 11,
+    "Cypriot First Division": 5,
+    "Scottish Highland Football League": 4,
+    "English Southern Football League": 11,
+    "ENG National League South": 8,
     "Ligue 1": 8,
     "French Ligue 1": 18,
-    "French Ligue 2": 6,
-    "Copinha": 22,
-    "Portuguese Liga 3": 8,
+    "French Ligue 2": 11,
+    "Copinha": 50,
+    "Portuguese Liga 3": 9,
     "Indian Super League": 2,
-    "Spanish Segunda División RFEF": 1,
+    "Spanish Segunda División RFEF": 3,
     "United Arab Emirates U21": 5,
-    "Brazilian Paranaense League": 2,
+    "Brazilian Paranaense League": 3,
     "Ghana Premier League": 10,
     "Kuwaiti First Division Leagus": 3,
     "Portugal Campeonato Nacional Feminino": 1,
-    "Spanish Tercera División RFEF": 19,
     "Togolese Premier Division": 5,
+    "Spanish Tercera División RFEF": 19,
     "Brazilian Pernambucano League": 1,
     "Brazilian Campeonato Cearense Division 1": 1,
     "Brazilian Campeonato Mineiro Division 1": 1,
-    "Brazilian Campeonato Goiano": 1
+    "Brazilian Campeonato Goiano": 1,
+    "Turkish Super Cup": 2,
+    "Bangladesh Federation Cup": 3,
+    "English U21 Professional Development League 2": 1,
+    "Poland Liga 1": 1,
+    "Benin Ligue 1": 9
   },
-  "anomalies": [
-    {
-      "match_id": "sportscore-football:4wyrn4hydvoyq86",
-      "type": "past_upcoming_status",
-      "severity": "high",
-      "age_hours": 33.3,
-      "grace_hours": 6
-    },
-    {
-      "match_id": "sportscore-football:4jwq2ghgv7jdm0v",
-      "type": "past_upcoming_status",
-      "severity": "high",
-      "age_hours": 33.3,
-      "grace_hours": 6
-    },
-    {
-      "match_id": "sportscore-football:dn1m1gh9n8z6moe",
-      "type": "past_upcoming_status",
-      "severity": "high",
-      "age_hours": 33.3,
-      "grace_hours": 6
-    },
-    {
-      "match_id": "sportscore-football:ednm9wh5zg44ryo",
-      "type": "past_upcoming_status",
-      "severity": "high",
-      "age_hours": 32.8,
-      "grace_hours": 6
-    },
-    {
-      "match_id": "sportscore-football:vjxm8ghkjpdwr6o",
-      "type": "past_upcoming_status",
-      "severity": "high",
-      "age_hours": 32.3,
-      "grace_hours": 6
-    },
-    {
-      "match_id": "sportscore-football:y0or5jh9egynqwz",
-      "type": "past_upcoming_status",
-      "severity": "high",
-      "age_hours": 32.3,
-      "grace_hours": 6
-    },
-    {
-      "match_id": "sportapi-football:19467744",
-      "type": "past_upcoming_status",
-      "severity": "high",
-      "age_hours": 31.8,
-      "grace_hours": 6
-    },
-    {
-      "match_id": "sportscore-football:4jwq2ghn24z8m0v",
-      "type": "past_upcoming_status",
-      "severity": "high",
-      "age_hours": 31.8,
-      "grace_hours": 6
-    },
-    {
-      "match_id": "sportscore-football:zp5rzgh3zx9oq82",
-      "type": "past_upcoming_status",
-      "severity": "high",
-      "age_hours": 31.8,
-      "grace_hours": 6
-    },
-    {
-      "match_id": "sportscore-football:1l4rjnhnzk0dm7v",
-      "type": "past_upcoming_status",
-      "severity": "high",
-      "age_hours": 31.8,
-      "grace_hours": 6
-    },
-    {
-      "match_id": "sportscore-football:23xmvkhyd41yqg8",
-      "type": "past_upcoming_status",
-      "severity": "high",
-      "age_hours": 31.8,
-      "grace_hours": 6
-    },
-    {
-      "match_id": "sportscore-football:4wyrn4hydv3zq86",
-      "type": "past_upcoming_status",
-      "severity": "high",
-      "age_hours": 31.8,
-      "grace_hours": 6
-    },
-    {
-      "match_id": "sportscore-football:n54qllh4xjgnqvy",
-      "type": "past_upcoming_status",
-      "severity": "high",
-      "age_hours": 31.8,
-      "grace_hours": 6
-    },
-    {
-      "match_id": "sportscore-football:vjxm8ghezdxpr6o",
-      "type": "past_upcoming_status",
-      "severity": "high",
-      "age_hours": 31.3,
-      "grace_hours": 6
-    },
-    {
-      "match_id": "sportscore-football:k82rekh2y360rep",
-      "type": "past_upcoming_status",
-      "severity": "high",
-      "age_hours": 31.3,
-      "grace_hours": 6
-    },
-    {
-      "match_id": "sportscore-football:l5ergphkvnldr8k",
-      "type": "past_upcoming_status",
-      "severity": "high",
-      "age_hours": 31.3,
-      "grace_hours": 6
-    },
-    {
-      "match_id": "sportscore-football:dj2ryoh7jn6gq1z",
-      "type": "past_upcoming_status",
-      "severity": "high",
-      "age_hours": 31.3,
-      "grace_hours": 6
-    },
-    {
-      "match_id": "sportscore-football:318q66h8vj2wqo9",
-      "type": "past_upcoming_status",
-      "severity": "high",
-      "age_hours": 30.8,
-      "grace_hours": 6
-    },
-    {
-      "match_id": "sportscore-football:965mkyh83nxdr1g",
-      "type": "past_upcoming_status",
-      "severity": "high",
-      "age_hours": 30.3,
-      "grace_hours": 6
-    },
-    {
-      "match_id": "sportscore-football:jw2r09h5xw6grz8",
-      "type": "past_upcoming_status",
-      "severity": "high",
-      "age_hours": 29.8,
-      "grace_hours": 6
-    },
-    {
-      "match_id": "sportscore-football:y0or5jh9egw0qwz",
-      "type": "past_upcoming_status",
-      "severity": "high",
-      "age_hours": 29.8,
-      "grace_hours": 6
-    },
-    {
-      "match_id": "sportscore-football:8yomo4h1npw0q0j",
-      "type": "past_upcoming_status",
-      "severity": "high",
-      "age_hours": 29.1,
-      "grace_hours": 6
-    },
-    {
-      "match_id": "sportscore-football:vjxm8ghkjp7pr6o",
-      "type": "past_upcoming_status",
-      "severity": "high",
-      "age_hours": 28.8,
-      "grace_hours": 6
-    },
-    {
-      "match_id": "sportscore-football:x7lm7phx092pm2w",
-      "type": "past_upcoming_status",
-      "severity": "high",
-      "age_hours": 28.8,
-      "grace_hours": 6
-    },
-    {
-      "match_id": "sportscore-football:23xmvkhyd4zyqg8",
-      "type": "past_upcoming_status",
-      "severity": "high",
-      "age_hours": 28.8,
-      "grace_hours": 6
-    },
-    {
-      "match_id": "sportscore-football:y39mp1hdj1nlmoj",
-      "type": "past_upcoming_status",
-      "severity": "high",
-      "age_hours": 28.8,
-      "grace_hours": 6
-    },
-    {
-      "match_id": "sportscore-football:vjxm8ghkgg8or6o",
-      "type": "past_upcoming_status",
-      "severity": "high",
-      "age_hours": 28.8,
-      "grace_hours": 6
-    },
-    {
-      "match_id": "sportscore-football:x7lm7phj1yppm2w",
-      "type": "past_upcoming_status",
-      "severity": "high",
-      "age_hours": 27.8,
-      "grace_hours": 6
-    },
-    {
-      "match_id": "sportscore-football:dn1m1ghljwzkmoe",
-      "type": "past_upcoming_status",
-      "severity": "high",
-      "age_hours": 27.3,
-      "grace_hours": 6
-    },
-    {
-      "match_id": "sportscore-football:4wyrn4h63kn2q86",
-      "type": "past_upcoming_status",
-      "severity": "high",
-      "age_hours": 27.3,
-      "grace_hours": 6
-    },
-    {
-      "match_id": "sportscore-football:4wyrn4hyznkzq86",
-      "type": "past_upcoming_status",
-      "severity": "high",
-      "age_hours": 27.3,
-      "grace_hours": 6
-    },
-    {
-      "match_id": "sportscore-football:8yomo4hy2067q0j",
-      "type": "past_upcoming_status",
-      "severity": "high",
-      "age_hours": 27.3,
-      "grace_hours": 6
-    },
-    {
-      "match_id": "sportscore-football:3glrw7h4jzgyqdy",
-      "type": "past_upcoming_status",
-      "severity": "high",
-      "age_hours": 27.3,
-      "grace_hours": 6
-    },
-    {
-      "match_id": "sportscore-football:pxwrxlhl9z09ryk",
-      "type": "past_upcoming_status",
-      "severity": "high",
-      "age_hours": 27.3,
-      "grace_hours": 6
-    },
-    {
-      "match_id": "sportscore-football:pxwrxlhyd462ryk",
-      "type": "past_upcoming_status",
-      "severity": "high",
-      "age_hours": 27.1,
-      "grace_hours": 6
-    },
-    {
-      "match_id": "sportscore-football:x7lm7phx09e3m2w",
-      "type": "past_upcoming_status",
-      "severity": "high",
-      "age_hours": 27,
-      "grace_hours": 6
-    },
-    {
-      "match_id": "sportscore-football:pxwrxlhl9zo7ryk",
-      "type": "past_upcoming_status",
-      "severity": "high",
-      "age_hours": 27,
-      "grace_hours": 6
-    },
-    {
-      "match_id": "sportscore-football:3glrw7h4jz56qdy",
-      "type": "past_upcoming_status",
-      "severity": "high",
-      "age_hours": 27,
-      "grace_hours": 6
-    },
-    {
-      "match_id": "sportscore-football:vjxm8ghkjp6wr6o",
-      "type": "past_upcoming_status",
-      "severity": "high",
-      "age_hours": 27,
-      "grace_hours": 6
-    },
-    {
-      "match_id": "sportscore-football:jw2r09hkzx95rz8",
-      "type": "past_upcoming_status",
-      "severity": "high",
-      "age_hours": 26.8,
-      "grace_hours": 6
-    },
-    {
-      "match_id": "sportscore-football:4wyrn4h6j7ppq86",
-      "type": "past_upcoming_status",
-      "severity": "high",
-      "age_hours": 26.8,
-      "grace_hours": 6
-    },
-    {
-      "match_id": "sportscore-football:k82rekh2z82grep",
-      "type": "past_upcoming_status",
-      "severity": "high",
-      "age_hours": 26.8,
-      "grace_hours": 6
-    },
-    {
-      "match_id": "sportscore-football:vjxm8ghkgjzkr6o",
-      "type": "past_upcoming_status",
-      "severity": "high",
-      "age_hours": 26.8,
-      "grace_hours": 6
-    },
-    {
-      "match_id": "sportscore-football:y39mp1hd50zymoj",
-      "type": "past_upcoming_status",
-      "severity": "high",
-      "age_hours": 26.8,
-      "grace_hours": 6
-    },
-    {
-      "match_id": "sportscore-football:318q66h806wkqo9",
-      "type": "past_upcoming_status",
-      "severity": "high",
-      "age_hours": 26.8,
-      "grace_hours": 6
-    },
-    {
-      "match_id": "sportscore-football:k82rekh290w3rep",
-      "type": "past_upcoming_status",
-      "severity": "high",
-      "age_hours": 26.8,
-      "grace_hours": 6
-    },
-    {
-      "match_id": "sportscore-football:965mkyh842y3r1g",
-      "type": "past_upcoming_status",
-      "severity": "high",
-      "age_hours": 26.8,
-      "grace_hours": 6
-    },
-    {
-      "match_id": "sportscore-football:x7lm7phx09d3m2w",
-      "type": "past_upcoming_status",
-      "severity": "high",
-      "age_hours": 26.8,
-      "grace_hours": 6
-    },
-    {
-      "match_id": "sportscore-football:k82rekh2y347rep",
-      "type": "past_upcoming_status",
-      "severity": "high",
-      "age_hours": 26.8,
-      "grace_hours": 6
-    },
-    {
-      "match_id": "sportscore-football:1l4rjnh98pl8m7v",
-      "type": "past_upcoming_status",
-      "severity": "high",
-      "age_hours": 26.8,
-      "grace_hours": 6
-    },
-    {
-      "match_id": "sportscore-football:4wyrn4hydvpzq86",
-      "type": "past_upcoming_status",
-      "severity": "high",
-      "age_hours": 26.8,
-      "grace_hours": 6
-    },
-    {
-      "match_id": "sportscore-football:dn1m1gh94zowmoe",
-      "type": "past_upcoming_status",
-      "severity": "high",
-      "age_hours": 26.3,
-      "grace_hours": 6
-    },
-    {
-      "match_id": "sportscore-football:y0or5jh9egknqwz",
-      "type": "past_upcoming_status",
-      "severity": "high",
-      "age_hours": 26.3,
-      "grace_hours": 6
-    },
-    {
-      "match_id": "sportscore-football:318q66hx9d32qo9",
-      "type": "past_upcoming_status",
-      "severity": "high",
-      "age_hours": 25.8,
-      "grace_hours": 6
-    },
-    {
-      "match_id": "sportscore-football:4wyrn4hy8w74q86",
-      "type": "past_upcoming_status",
-      "severity": "high",
-      "age_hours": 25.8,
-      "grace_hours": 6
-    },
-    {
-      "match_id": "sportscore-football:x7lm7phxo01vm2w",
-      "type": "past_upcoming_status",
-      "severity": "high",
-      "age_hours": 25.8,
-      "grace_hours": 6
-    },
-    {
-      "match_id": "sportscore-football:y0or5jh94e2wqwz",
-      "type": "past_upcoming_status",
-      "severity": "high",
-      "age_hours": 25.8,
-      "grace_hours": 6
-    },
-    {
-      "match_id": "sportscore-football:y0or5jh9egdnqwz",
-      "type": "past_upcoming_status",
-      "severity": "high",
-      "age_hours": 25.8,
-      "grace_hours": 6
-    },
-    {
-      "match_id": "sportscore-football:l5ergphkod5nr8k",
-      "type": "past_upcoming_status",
-      "severity": "high",
-      "age_hours": 25.8,
-      "grace_hours": 6
-    },
-    {
-      "match_id": "sportscore-football:jw2r09h5l3p1rz8",
-      "type": "past_upcoming_status",
-      "severity": "high",
-      "age_hours": 25.3,
-      "grace_hours": 6
-    },
-    {
-      "match_id": "sportscore-football:n54qllh4xj6nqvy",
-      "type": "past_upcoming_status",
-      "severity": "high",
-      "age_hours": 25.3,
-      "grace_hours": 6
-    },
-    {
-      "match_id": "sportscore-football:l5ergph41968r8k",
-      "type": "past_upcoming_status",
-      "severity": "high",
-      "age_hours": 25,
-      "grace_hours": 6
-    },
-    {
-      "match_id": "sportapi-football:19467681",
-      "type": "past_upcoming_status",
-      "severity": "high",
-      "age_hours": 24.8,
-      "grace_hours": 6
-    },
-    {
-      "match_id": "sportapi-football:19467688",
-      "type": "past_upcoming_status",
-      "severity": "high",
-      "age_hours": 24.8,
-      "grace_hours": 6
-    },
-    {
-      "match_id": "sportapi-football:19467689",
-      "type": "past_upcoming_status",
-      "severity": "high",
-      "age_hours": 24.8,
-      "grace_hours": 6
-    },
-    {
-      "match_id": "sportapi-football:19467690",
-      "type": "past_upcoming_status",
-      "severity": "high",
-      "age_hours": 24.8,
-      "grace_hours": 6
-    },
-    {
-      "match_id": "sportapi-football:19467691",
-      "type": "past_upcoming_status",
-      "severity": "high",
-      "age_hours": 24.8,
-      "grace_hours": 6
-    },
-    {
-      "match_id": "sportapi-football:19467694",
-      "type": "past_upcoming_status",
-      "severity": "high",
-      "age_hours": 24.8,
-      "grace_hours": 6
-    },
-    {
-      "match_id": "sportapi-football:19467695",
-      "type": "past_upcoming_status",
-      "severity": "high",
-      "age_hours": 24.8,
-      "grace_hours": 6
-    },
-    {
-      "match_id": "sportapi-football:19467696",
-      "type": "past_upcoming_status",
-      "severity": "high",
-      "age_hours": 24.8,
-      "grace_hours": 6
-    },
-    {
-      "match_id": "sportapi-football:19467699",
-      "type": "past_upcoming_status",
-      "severity": "high",
-      "age_hours": 24.8,
-      "grace_hours": 6
-    },
-    {
-      "match_id": "sportapi-football:19467701",
-      "type": "past_upcoming_status",
-      "severity": "high",
-      "age_hours": 24.8,
-      "grace_hours": 6
-    },
-    {
-      "match_id": "sportapi-football:19467705",
-      "type": "past_upcoming_status",
-      "severity": "high",
-      "age_hours": 24.8,
-      "grace_hours": 6
-    },
-    {
-      "match_id": "sportapi-football:19467706",
-      "type": "past_upcoming_status",
-      "severity": "high",
-      "age_hours": 24.8,
-      "grace_hours": 6
-    },
-    {
-      "match_id": "sportapi-football:19467709",
-      "type": "past_upcoming_status",
-      "severity": "high",
-      "age_hours": 24.8,
-      "grace_hours": 6
-    },
-    {
-      "match_id": "sportapi-football:19554968",
-      "type": "past_upcoming_status",
-      "severity": "high",
-      "age_hours": 24.8,
-      "grace_hours": 6
-    },
-    {
-      "match_id": "sportapi-football:19554970",
-      "type": "past_upcoming_status",
-      "severity": "high",
-      "age_hours": 24.8,
-      "grace_hours": 6
-    },
-    {
-      "match_id": "sportapi-football:19554973",
-      "type": "past_upcoming_status",
-      "severity": "high",
-      "age_hours": 24.8,
-      "grace_hours": 6
-    },
-    {
-      "match_id": "sportapi-football:19554975",
-      "type": "past_upcoming_status",
-      "severity": "high",
-      "age_hours": 24.8,
-      "grace_hours": 6
-    },
-    {
-      "match_id": "sportapi-football:19554976",
-      "type": "past_upcoming_status",
-      "severity": "high",
-      "age_hours": 24.8,
-      "grace_hours": 6
-    },
-    {
-      "match_id": "sportapi-football:19554977",
-      "type": "past_upcoming_status",
-      "severity": "high",
-      "age_hours": 24.8,
-      "grace_hours": 6
-    },
-    {
-      "match_id": "sportapi-football:19554972",
-      "type": "past_upcoming_status",
-      "severity": "high",
-      "age_hours": 24.8,
-      "grace_hours": 6
-    },
-    {
-      "match_id": "sportscore-football:23xmvkhyd4jyqg8",
-      "type": "past_upcoming_status",
-      "severity": "high",
-      "age_hours": 24.8,
-      "grace_hours": 6
-    },
-    {
-      "match_id": "sportscore-football:965mkyhkv35gr1g",
-      "type": "past_upcoming_status",
-      "severity": "high",
-      "age_hours": 24.8,
-      "grace_hours": 6
-    },
-    {
-      "match_id": "sportscore-football:y39mp1h6ljwpmoj",
-      "type": "past_upcoming_status",
-      "severity": "high",
-      "age_hours": 24.8,
-      "grace_hours": 6
-    },
-    {
-      "match_id": "sportscore-football:318q66hxev2gqo9",
-      "type": "past_upcoming_status",
-      "severity": "high",
-      "age_hours": 24.8,
-      "grace_hours": 6
-    },
-    {
-      "match_id": "sportscore-football:4wyrn4h63d2xq86",
-      "type": "past_upcoming_status",
-      "severity": "high",
-      "age_hours": 24.8,
-      "grace_hours": 6
-    },
-    {
-      "match_id": "sportscore-football:l5ergph41vy4r8k",
-      "type": "past_upcoming_status",
-      "severity": "high",
-      "age_hours": 24.8,
-      "grace_hours": 6
-    },
-    {
-      "match_id": "sportscore-football:dj2ryohloj49q1z",
-      "type": "past_upcoming_status",
-      "severity": "high",
-      "age_hours": 24.8,
-      "grace_hours": 6
-    },
-    {
-      "match_id": "sportscore-football:2y8m4zh5ogxdql0",
-      "type": "past_upcoming_status",
-      "severity": "high",
-      "age_hours": 24.8,
-      "grace_hours": 6
-    },
-    {
-      "match_id": "sportscore-football:y0or5jh8p5g3qwz",
-      "type": "past_upcoming_status",
-      "severity": "high",
-      "age_hours": 24.8,
-      "grace_hours": 6
-    },
-    {
-      "match_id": "sportapi-football:19467743",
-      "type": "past_upcoming_status",
-      "severity": "high",
-      "age_hours": 24.8,
-      "grace_hours": 6
-    },
-    {
-      "match_id": "sportscore-football:vjxm8ghez8lor6o",
-      "type": "past_upcoming_status",
-      "severity": "high",
-      "age_hours": 24.8,
-      "grace_hours": 6
-    },
-    {
-      "match_id": "sportscore-football:y0or5jh8238xqwz",
-      "type": "past_upcoming_status",
-      "severity": "high",
-      "age_hours": 24.8,
-      "grace_hours": 6
-    },
-    {
-      "match_id": "sportscore-football:k82rekhgky66rep",
-      "type": "past_upcoming_status",
-      "severity": "high",
-      "age_hours": 24.8,
-      "grace_hours": 6
-    },
-    {
-      "match_id": "sportscore-football:dn1m1ghljn7pmoe",
-      "type": "past_upcoming_status",
-      "severity": "high",
-      "age_hours": 24.8,
-      "grace_hours": 6
-    },
-    {
-      "match_id": "sportscore-football:l7oqdehgp42xr51",
-      "type": "past_upcoming_status",
-      "severity": "high",
-      "age_hours": 24.8,
-      "grace_hours": 6
-    },
-    {
-      "match_id": "sportscore-football:n54qllhngpzeqvy",
-      "type": "past_upcoming_status",
-      "severity": "high",
-      "age_hours": 24.8,
-      "grace_hours": 6
-    },
-    {
-      "match_id": "sportapi-football:19467700",
-      "type": "past_upcoming_status",
-      "severity": "high",
-      "age_hours": 24.8,
-      "grace_hours": 6
-    },
-    {
-      "match_id": "sportscore-football:4jwq2ghnyz91m0v",
-      "type": "past_upcoming_status",
-      "severity": "high",
-      "age_hours": 24.8,
-      "grace_hours": 6
-    },
-    {
-      "match_id": "sportapi-football:19467702",
-      "type": "past_upcoming_status",
-      "severity": "high",
-      "age_hours": 24.8,
-      "grace_hours": 6
-    },
-    {
-      "match_id": "sportapi-football:19467703",
-      "type": "past_upcoming_status",
-      "severity": "high",
-      "age_hours": 24.8,
-      "grace_hours": 6
-    },
-    {
-      "match_id": "sportapi-football:19467704",
-      "type": "past_upcoming_status",
-      "severity": "high",
-      "age_hours": 24.8,
-      "grace_hours": 6
-    },
-    {
-      "match_id": "sportscore-football:l5ergph4xl8kr8k",
-      "type": "past_upcoming_status",
-      "severity": "high",
-      "age_hours": 24.8,
-      "grace_hours": 6
-    },
-    {
-      "match_id": "sportscore-football:l7oqdehgw839r51",
-      "type": "past_upcoming_status",
-      "severity": "high",
-      "age_hours": 24.8,
-      "grace_hours": 6
-    },
-    {
-      "match_id": "sportapi-football:19467707",
-      "type": "past_upcoming_status",
-      "severity": "high",
-      "age_hours": 24.8,
-      "grace_hours": 6
-    },
-    {
-      "match_id": "sportapi-football:19467708",
-      "type": "past_upcoming_status",
-      "severity": "high",
-      "age_hours": 24.8,
-      "grace_hours": 6
-    },
-    {
-      "match_id": "sportscore-football:3glrw7hn23pxqdy",
-      "type": "past_upcoming_status",
-      "severity": "high",
-      "age_hours": 24.8,
-      "grace_hours": 6
-    },
-    {
-      "match_id": "sportapi-football:19467710",
-      "type": "past_upcoming_status",
-      "severity": "high",
-      "age_hours": 24.8,
-      "grace_hours": 6
-    },
-    {
-      "match_id": "sportscore-football:k82rekhgp0eerep",
-      "type": "past_upcoming_status",
-      "severity": "high",
-      "age_hours": 24.8,
-      "grace_hours": 6
-    },
-    {
-      "match_id": "sportapi-football:19467679",
-      "type": "past_upcoming_status",
-      "severity": "high",
-      "age_hours": 24.8,
-      "grace_hours": 6
-    },
-    {
-      "match_id": "sportapi-football:19467680",
-      "type": "past_upcoming_status",
-      "severity": "high",
-      "age_hours": 24.8,
-      "grace_hours": 6
-    },
-    {
-      "match_id": "sportapi-football:19467682",
-      "type": "past_upcoming_status",
-      "severity": "high",
-      "age_hours": 24.8,
-      "grace_hours": 6
-    },
-    {
-      "match_id": "sportapi-football:19467683",
-      "type": "past_upcoming_status",
-      "severity": "high",
-      "age_hours": 24.8,
-      "grace_hours": 6
-    },
-    {
-      "match_id": "sportapi-football:19467684",
-      "type": "past_upcoming_status",
-      "severity": "high",
-      "age_hours": 24.8,
-      "grace_hours": 6
-    },
-    {
-      "match_id": "sportapi-football:19467685",
-      "type": "past_upcoming_status",
-      "severity": "high",
-      "age_hours": 24.8,
-      "grace_hours": 6
-    },
-    {
-      "match_id": "sportapi-football:19467686",
-      "type": "past_upcoming_status",
-      "severity": "high",
-      "age_hours": 24.8,
-      "grace_hours": 6
-    },
-    {
-      "match_id": "sportapi-football:19467687",
-      "type": "past_upcoming_status",
-      "severity": "high",
-      "age_hours": 24.8,
-      "grace_hours": 6
-    },
-    {
-      "match_id": "sportscore-football:pxwrxlhy856oryk",
-      "type": "past_upcoming_status",
-      "severity": "high",
-      "age_hours": 24.8,
-      "grace_hours": 6
-    },
-    {
-      "match_id": "sportscore-football:3glrw7hn27x2qdy",
-      "type": "past_upcoming_status",
-      "severity": "high",
-      "age_hours": 24.8,
-      "grace_hours": 6
-    },
-    {
-      "match_id": "sportscore-football:vjxm8ghedln1r6o",
-      "type": "past_upcoming_status",
-      "severity": "high",
-      "age_hours": 24.8,
-      "grace_hours": 6
-    },
-    {
-      "match_id": "sportscore-football:x7lm7phjyzl1m2w",
-      "type": "past_upcoming_status",
-      "severity": "high",
-      "age_hours": 24.8,
-      "grace_hours": 6
-    },
-    {
-      "match_id": "sportapi-football:19467693",
-      "type": "past_upcoming_status",
-      "severity": "high",
-      "age_hours": 24.8,
-      "grace_hours": 6
-    },
-    {
-      "match_id": "sportscore-football:n54qllhng7lvqvy",
-      "type": "past_upcoming_status",
-      "severity": "high",
-      "age_hours": 24.8,
-      "grace_hours": 6
-    },
-    {
-      "match_id": "sportscore-football:23xmvkh6187vqg8",
-      "type": "past_upcoming_status",
-      "severity": "high",
-      "age_hours": 24.8,
-      "grace_hours": 6
-    },
-    {
-      "match_id": "sportscore-football:1l4rjnh9o4v1m7v",
-      "type": "past_upcoming_status",
-      "severity": "high",
-      "age_hours": 24.8,
-      "grace_hours": 6
-    },
-    {
-      "match_id": "sportapi-football:19467697",
-      "type": "past_upcoming_status",
-      "severity": "high",
-      "age_hours": 24.8,
-      "grace_hours": 6
-    },
-    {
-      "match_id": "sportapi-football:19467698",
-      "type": "past_upcoming_status",
-      "severity": "high",
-      "age_hours": 24.8,
-      "grace_hours": 6
-    },
-    {
-      "match_id": "sportapi-football:19467692",
-      "type": "past_upcoming_status",
-      "severity": "high",
-      "age_hours": 24.8,
-      "grace_hours": 6
-    },
-    {
-      "match_id": "sportscore-football:318q66hx5ypnqo9",
-      "type": "past_upcoming_status",
-      "severity": "high",
-      "age_hours": 24.8,
-      "grace_hours": 6
-    },
-    {
-      "match_id": "sportscore-football:l5ergph49x6lr8k",
-      "type": "past_upcoming_status",
-      "severity": "high",
-      "age_hours": 24.8,
-      "grace_hours": 6
-    },
-    {
-      "match_id": "sportscore-football:n54qllhnl19jqvy",
-      "type": "past_upcoming_status",
-      "severity": "high",
-      "age_hours": 24.8,
-      "grace_hours": 6
-    },
-    {
-      "match_id": "sportscore-football:4jwq2ghn8p1xm0v",
-      "type": "past_upcoming_status",
-      "severity": "high",
-      "age_hours": 24.8,
-      "grace_hours": 6
-    },
-    {
-      "match_id": "sportscore-football:1l4rjnh98pdzm7v",
-      "type": "past_upcoming_status",
-      "severity": "high",
-      "age_hours": 24.8,
-      "grace_hours": 6
-    },
-    {
-      "match_id": "sportscore-football:4jwq2ghn8d5xm0v",
-      "type": "past_upcoming_status",
-      "severity": "high",
-      "age_hours": 24.8,
-      "grace_hours": 6
-    },
-    {
-      "match_id": "sportapi-football:19554974",
-      "type": "past_upcoming_status",
-      "severity": "high",
-      "age_hours": 24.8,
-      "grace_hours": 6
-    },
-    {
-      "match_id": "sportscore-football:965mkyhkj90zr1g",
-      "type": "past_upcoming_status",
-      "severity": "high",
-      "age_hours": 24.8,
-      "grace_hours": 6
-    },
-    {
-      "match_id": "sportapi-football:19554969",
-      "type": "past_upcoming_status",
-      "severity": "high",
-      "age_hours": 24.8,
-      "grace_hours": 6
-    },
-    {
-      "match_id": "sportapi-football:19554971",
-      "type": "past_upcoming_status",
-      "severity": "high",
-      "age_hours": 24.8,
-      "grace_hours": 6
-    },
-    {
-      "match_id": "sportscore-football:dn1m1ghl5dg0moe",
-      "type": "past_upcoming_status",
-      "severity": "high",
-      "age_hours": 24.8,
-      "grace_hours": 6
-    },
-    {
-      "match_id": "sportscore-football:4wyrn4h6j15oq86",
-      "type": "past_upcoming_status",
-      "severity": "high",
-      "age_hours": 24.8,
-      "grace_hours": 6
-    },
-    {
-      "match_id": "sportscore-football:965mkyh87xg9r1g",
-      "type": "past_upcoming_status",
-      "severity": "high",
-      "age_hours": 24.8,
-      "grace_hours": 6
-    },
-    {
-      "match_id": "sportscore-football:l5ergphkvnxor8k",
-      "type": "past_upcoming_status",
-      "severity": "high",
-      "age_hours": 24.8,
-      "grace_hours": 6
-    },
-    {
-      "match_id": "sportscore-football:6ypq3nhvx0wdmd7",
-      "type": "past_upcoming_status",
-      "severity": "high",
-      "age_hours": 24.3,
-      "grace_hours": 6
-    },
-    {
-      "match_id": "sportscore-football:zp5rzgh3y232q82",
-      "type": "past_upcoming_status",
-      "severity": "high",
-      "age_hours": 24.3,
-      "grace_hours": 6
-    },
-    {
-      "match_id": "sportscore-football:y39mp1hdvkdzmoj",
-      "type": "past_upcoming_status",
-      "severity": "high",
-      "age_hours": 24.3,
-      "grace_hours": 6
-    },
-    {
-      "match_id": "sportscore-football:3glrw7h4jkdnqdy",
-      "type": "past_upcoming_status",
-      "severity": "high",
-      "age_hours": 24.3,
-      "grace_hours": 6
-    },
-    {
-      "match_id": "sportscore-football:3glrw7h41ny4qdy",
-      "type": "past_upcoming_status",
-      "severity": "high",
-      "age_hours": 23.8,
-      "grace_hours": 6
-    },
-    {
-      "match_id": "sportscore-football:8yomo4hyk10gq0j",
-      "type": "past_upcoming_status",
-      "severity": "high",
-      "age_hours": 23.8,
-      "grace_hours": 6
-    },
-    {
-      "match_id": "sportscore-football:4wyrn4hyen1kq86",
-      "type": "past_upcoming_status",
-      "severity": "high",
-      "age_hours": 23.8,
-      "grace_hours": 6
-    },
-    {
-      "match_id": "sportscore-football:zp5rzgh3zxeoq82",
-      "type": "past_upcoming_status",
-      "severity": "high",
-      "age_hours": 23.8,
-      "grace_hours": 6
-    },
-    {
-      "match_id": "sportscore-football:dn1m1gh9ezdjmoe",
-      "type": "past_upcoming_status",
-      "severity": "high",
-      "age_hours": 23.8,
-      "grace_hours": 6
-    },
-    {
-      "match_id": "sportscore-football:318q66h8vjp9qo9",
-      "type": "past_upcoming_status",
-      "severity": "high",
-      "age_hours": 23.3,
-      "grace_hours": 6
-    },
-    {
-      "match_id": "football-data-org:567399",
-      "type": "past_upcoming_status",
-      "severity": "high",
-      "age_hours": 21.8,
-      "grace_hours": 6
-    },
-    {
-      "match_id": "espn-401885354",
-      "type": "past_upcoming_status",
-      "severity": "high",
-      "age_hours": 21.8,
-      "grace_hours": 6
-    },
-    {
-      "match_id": "sportapi-football:19467676",
-      "type": "past_upcoming_status",
-      "severity": "high",
-      "age_hours": 21.8,
-      "grace_hours": 6
-    },
-    {
-      "match_id": "sportscore-football:dj2ryohlz607q1z",
-      "type": "past_upcoming_status",
-      "severity": "high",
-      "age_hours": 21.8,
-      "grace_hours": 6
-    },
-    {
-      "match_id": "sportscore-football:8yomo4h1dlo6q0j",
-      "type": "past_upcoming_status",
-      "severity": "high",
-      "age_hours": 21.8,
-      "grace_hours": 6
-    },
-    {
-      "match_id": "sportscore-football:3glrw7h4jkd5qdy",
-      "type": "past_upcoming_status",
-      "severity": "high",
-      "age_hours": 21.8,
-      "grace_hours": 6
-    },
-    {
-      "match_id": "sportscore-football:l5ergphk36jzr8k",
-      "type": "past_upcoming_status",
-      "severity": "high",
-      "age_hours": 21.3,
-      "grace_hours": 6
-    },
-    {
-      "match_id": "sportscore-football:23xmvkh67vzyqg8",
-      "type": "past_upcoming_status",
-      "severity": "high",
-      "age_hours": 21.3,
-      "grace_hours": 6
-    },
-    {
-      "match_id": "sportscore-football:2y8m4zh5l387ql0",
-      "type": "past_upcoming_status",
-      "severity": "high",
-      "age_hours": 21.2,
-      "grace_hours": 6
-    },
-    {
-      "match_id": "football-data-org:567398",
-      "type": "past_upcoming_status",
-      "severity": "high",
-      "age_hours": 21.1,
-      "grace_hours": 6
-    },
-    {
-      "match_id": "espn-401885355",
-      "type": "past_upcoming_status",
-      "severity": "high",
-      "age_hours": 21.1,
-      "grace_hours": 6
-    },
-    {
-      "match_id": "sportscore-football:y39mp1h6gy43moj",
-      "type": "past_upcoming_status",
-      "severity": "high",
-      "age_hours": 21.1,
-      "grace_hours": 6
-    },
-    {
-      "match_id": "sportscore-football:8yomo4h1n7v6q0j",
-      "type": "past_upcoming_status",
-      "severity": "high",
-      "age_hours": 21.1,
-      "grace_hours": 6
-    },
-    {
-      "match_id": "football-data-org:567394",
-      "type": "past_upcoming_status",
-      "severity": "high",
-      "age_hours": 19.1,
-      "grace_hours": 6
-    },
-    {
-      "match_id": "sportapi-football:19467678",
-      "type": "past_upcoming_status",
-      "severity": "high",
-      "age_hours": 19.1,
-      "grace_hours": 6
-    },
-    {
-      "match_id": "espn-401885352",
-      "type": "past_upcoming_status",
-      "severity": "high",
-      "age_hours": 19.1,
-      "grace_hours": 6
-    },
-    {
-      "match_id": "sportscore-football:965mkyhkdeolr1g",
-      "type": "past_upcoming_status",
-      "severity": "high",
-      "age_hours": 19.1,
-      "grace_hours": 6
-    },
-    {
-      "match_id": "sportscore-football:x7lm7phx0we9m2w",
-      "type": "past_upcoming_status",
-      "severity": "high",
-      "age_hours": 18.8,
-      "grace_hours": 6
-    },
-    {
-      "match_id": "sportscore-football:y0or5jh9e3k1qwz",
-      "type": "past_upcoming_status",
-      "severity": "high",
-      "age_hours": 18.8,
-      "grace_hours": 6
-    },
-    {
-      "match_id": "sportscore-football:vjxm8ghkgd8nr6o",
-      "type": "past_upcoming_status",
-      "severity": "high",
-      "age_hours": 17.8,
-      "grace_hours": 6
-    },
-    {
-      "match_id": "sportscore-football:x7lm7phxoyw4m2w",
-      "type": "past_upcoming_status",
-      "severity": "high",
-      "age_hours": 14.8,
-      "grace_hours": 6
-    },
-    {
-      "match_id": "sportscore-football:k82rekhg524zrep",
-      "type": "past_upcoming_status",
-      "severity": "high",
-      "age_hours": 10.6,
-      "grace_hours": 6
-    },
-    {
-      "match_id": "sportscore-football:y0or5jh9xznkqwz",
-      "type": "past_upcoming_status",
-      "severity": "high",
-      "age_hours": 7.3,
-      "grace_hours": 6
-    },
-    {
-      "match_id": "sportscore-football:n54qllh45p7gqvy",
-      "type": "past_upcoming_status",
-      "severity": "high",
-      "age_hours": 7.3,
-      "grace_hours": 6
-    },
-    {
-      "match_id": "sportscore-football:23xmvkhyvp85qg8",
-      "type": "past_upcoming_status",
-      "severity": "high",
-      "age_hours": 7.3,
-      "grace_hours": 6
-    },
-    {
-      "match_id": "sportscore-football:pxwrxlhy4g5yryk",
-      "type": "past_upcoming_status",
-      "severity": "high",
-      "age_hours": 7.1,
-      "grace_hours": 6
-    },
-    {
-      "match_id": "sportscore-football:318q66h80en3qo9",
-      "type": "past_upcoming_status",
-      "severity": "high",
-      "age_hours": 6.8,
-      "grace_hours": 6
-    }
-  ]
+  "anomalies": []
 }
