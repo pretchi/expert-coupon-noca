@@ -31,7 +31,7 @@ for (const match of matches) {
     if (url.hostname.toLowerCase() === "pretchi.github.io" &&
         url.pathname.includes("/data/team-logos/")) {
       const file = url.pathname.split("/").pop();
-      const found = file.match(/^(football|basketball)-(\d+)\.(?:png|svg|webp)$/i);
+      const found = file.match(/^(football|basketball)-(\d+)\.(?:png|svg|webp|jpe?g)$/i);
       const sport = String(match.sport || "").toLowerCase();
       if (!found || found[1].toLowerCase() !== sport) {
         errors.push(match.home + " - " + match.away + ": logo local d'un autre sport ou fichier invalide (" + file + ")");
