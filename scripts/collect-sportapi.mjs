@@ -113,7 +113,7 @@ if (status.last_attempt_date === today && !activeSportApiBasketball) {
 const incoming = [];
 const errors = [];
 let footballRows = 0, basketballRows = 0;
-const resumeLogoOnly = status.last_attempt_date === today && !status.team_logo_collection_completed;
+const resumeLogoOnly = status.last_attempt_date === today && !status.team_logo_collection_completed && activeSportApiBasketball;
 if (!resumeLogoOnly) {
   status = { ...status, last_attempt_date: today, last_attempt_at: now.toISOString(),
     state: "request_started", requests_made: 0, blocked_until_manual_review: false };
