@@ -414,6 +414,29 @@ const board = {
   duplicate_groups: duplicates,
   priority_queue: priorityQueue.map((item, index) => ({ rank: index + 1, match_id: item.match.id, sport: item.match.sport, home: item.match.home, away: item.match.away, date: new Date(item.kickoff).toISOString(), kickoff_utc: new Date(item.kickoff).toISOString() }))
 };
+const diagnosticsByMatch = new Map();
+for (const response of agentResponses) {
+  if (!diagnosticsByMatch.has(response.match_id)) diagnosticsByMatch.set(response.match_id, []);
+  diagnosticsByMatch.get(response.match_id).push({
+    agent: response.agent,
+    task: response.task,
+    status: response.status,
+    result_summary: response.result_summary,
+    evidence_source: response.evidence_source,
+    evidence_verified_at: response.evidence_verified_at,
+    verification_level: response.verification_level
+  });
+}
+const agentDiagnostics = {
+  schema_version: 1,
+  generated_at: generatedAt,
+  summary: {
+    result_count: agentResponses.length,
+    matches_with_results: diagnosticsByMatch.size
+  },
+  matches: Object.fromEntries(diagnosticsByMatch)
+};
+await fs.writeFile("data/agent-diagnostics.json", JSON.stringify(agentDiagnostics, null, 2) + "\\n");
 await fs.writeFile("data/agent-board.json", JSON.stringify(board, null, 2) + "\n");
 if (pendingGroqOrders.length) await fs.writeFile("data/groq-review.json", JSON.stringify(groqReview, null, 2) + "\n");
 await fs.writeFile("data/agent-reports.json", JSON.stringify({
