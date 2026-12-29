@@ -60,7 +60,7 @@ async function load(){
    const item=agentResultsByMatch.get(String(match?.id??match?.match_id??''));
    const tasks=Array.isArray(item?.tasks)?item.tasks:[];
    if(!tasks.length)return marketSection('Retours des agents','<p class="muted">Aucun retour publié pour cette rencontre. Les agents attendent des preuves exploitables.</p>');
-   const labels={football-specialist:'Spécialiste football',basketball-specialist:'Spécialiste basketball',form-analyst:'Analyse de forme',statistics-analyst:'Analyse statistique',independent-simulator:'Simulation indépendante',verification-agent:'Vérification des sources'};
+   const labels={'football-specialist':'Spécialiste football' ,'basketball-specialist':'Spécialiste basketball' ,'form-analyst':'Analyse de forme' ,'statistics-analyst':'Analyse statistique' ,'independent-simulator':'Simulation indépendante' ,'verification-agent':'Vérification des sources'};
    const taskLabels={collect_team_form:'Collecte de forme',compare_recent_form:'Comparaison de forme récente',build_statistical_comparison:'Comparaison statistique',simulate_independent_match_outcomes:'Simulation indépendante',verify_sources_and_facts:'Vérification des sources'};
    const rows=tasks.map(task=>{
     let summary='';
