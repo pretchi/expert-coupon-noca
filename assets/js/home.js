@@ -5,16 +5,30 @@ let homeTeamLogoRegistry={};
 function normalizeHomeLogoTeam(value){return String(value||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/&/g,' and ').replace(/[^a-z0-9]+/g,' ').replace(/\b(?:f c|c f|s c|a f c|fc|cf|sc|afc|club)\b/g,' ').replace(/\s+/g,' ').trim();}
 function trustedHomeTeamLogoUrl(value){try{const u=new URL(String(value||''));const host=u.hostname.toLowerCase();const local=host==='pretchi.github.io'&&/^\/expert-coupon-noca\/data\/team-logos\/[a-z0-9._-]+\.(?:png|svg|webp)$/i.test(u.pathname);const remote=host==='sportscore.com'||host.endsWith('.sportscore.com')||host==='espncdn.com'||host.endsWith('.espncdn.com')||host==='thesportsdb.com'||host.endsWith('.thesportsdb.com');return u.protocol==='https:'&&(local||remote)?u.href:'';}catch{return '';}}
 async function applyTeamBadges(rows){
- try{const response=await fetch('./data/sportapi-team-logos.json?v=2',{cache:'no-store'});if(response.ok){const payload=await response.json();homeTeamLogoRegistry=payload&&payload.teams&&typeof payload.teams==='object'?payload.teams:homeTeamLogoRegistry;}}catch{}
+ try{const response=await fetch('./data/sportapi-team-logos.json?v=3',{cache:'no-store'});if(response.ok){const payload=await response.json();homeTeamLogoRegistry=payload&&payload.teams&&typeof payload.teams==='object'?payload.teams:homeTeamLogoRegistry;}}catch{}
  const resolve=(match,side)=>{
   const sport=String(match.sport||'football').toLowerCase()==='basketball'?'basketball':'football';
   const name=normalizeHomeLogoTeam(match[side]);
-  const id=match['sportapi_'+side+'_team_id']||match[side+'_team_id']||(match.source_records||[]).find(record=>String(record.source||'').toLowerCase()==='sportapi.ai'&&record[side+'_team_id'])?.[side+'_team_id'];
+  const record=(match.source_records||[]).find(row=>String(row.source||'').toLowerCase()==='sportapi.ai');
+  const id=match['sportapi_'+side+'_team_id']||record?.[side+'_team_id']||null;
+  const valid=entry=>entry&&entry.url&&entry.file&&entry.status!=='generic_logo_rejected'&&normalizeHomeLogoTeam(entry.name)===name;
   const entry=id?homeTeamLogoRegistry[sport+':'+String(id)]:null;
-  if(entry&&entry.url&&entry.file&&entry.status!=='generic_logo_rejected'&&normalizeHomeLogoTeam(entry.name)===name)return entry.url;
-  if(name){const exact=Object.values(homeTeamLogoRegistry).filter(team=>team.sport===sport&&team.url&&team.file&&team.status!=='generic_logo_rejected'&&normalizeHomeLogoTeam(team.name)===name);if(exact.length===1)return exact[0].url;}
-  const direct=match[side+'_badge_url']||'';
-  return trustedHomeTeamLogoUrl(direct)||null;
+  if(valid(entry))return entry.url;
+  const exact=Object.values(homeTeamLogoRegistry).filter(team=>team.sport===sport&&valid(team));
+  if(exact.length===1)return exact[0].url;
+  const direct=String(match[side+'_badge_url']||'');
+  try{
+   const u=new URL(direct),host=u.hostname.toLowerCase();
+   if(u.protocol!=='https:')return null;
+   if(host==='pretchi.github.io'&&u.pathname.includes('/data/team-logos/')){
+    const file=u.pathname.split('/').pop(),m=file.match(/^(football|basketball)-(\\d+)\\.(?:png|svg|webp)$/i);
+    if(!m||m[1].toLowerCase()!==sport)return null;
+    const owner=homeTeamLogoRegistry[sport+':'+m[2]];
+    return valid(owner)&&owner.url===u.href?u.href:null;
+   }
+   const trusted=host==='espncdn.com'||host.endsWith('.espncdn.com')||host==='thesportsdb.com'||host.endsWith('.thesportsdb.com')||host==='sportscore.com'||host.endsWith('.sportscore.com');
+   return trusted?u.href:null;
+  }catch{return null;}
  };
  for(const match of rows){match.home_badge_url=match.home_logo=resolve(match,'home');match.away_badge_url=match.away_logo=resolve(match,'away');}
 }
