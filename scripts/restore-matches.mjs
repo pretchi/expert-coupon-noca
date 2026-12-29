@@ -22,7 +22,7 @@ if (manifest.schema_version !== 1 || !Array.isArray(manifest.shards) || !manifes
 const matches = [];
 for (const name of manifest.shards) {
   const number = name.slice(8, -5);
-  if (!name.startsWith("matches-") || !name.endsWith(".json") || number.length !== 4 || !/^\\d{4}$/.test(number)) {
+  if (!name.startsWith("matches-") || !name.endsWith(".json") || number.length !== 4 || !/^\d{4}$/.test(number)) {
     throw new Error("Unsafe shard name: " + name);
   }
   const part = JSON.parse(await fs.readFile(shardDir + "/" + name, "utf8"));
