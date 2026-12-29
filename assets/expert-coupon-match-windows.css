@@ -112,3 +112,27 @@ dialog.ec-match-dossier::backdrop{background:#020711d9!important;backdrop-filter
 #ecDossierSources a{color:#315d36;font-size:11px;font-weight:750;overflow-wrap:anywhere}
 .ec-dossier-foot{margin:13px 20px 18px;color:#82909d;font-size:10px;line-height:1.5;text-align:center}
 @media(max-width:520px){dialog.ec-match-dossier{width:calc(100vw - 14px)!important;max-height:92dvh!important;border-radius:17px!important}.ec-dossier-shell{max-height:92dvh}.ec-dossier-toolbar{padding:10px}.ec-dossier-brand small{font-size:8px}.ec-dossier-brand>b{font-size:8px;padding:5px 6px}.ec-dossier-close{padding:7px 8px;font-size:11px}.ec-dossier-hero{padding:16px 8px 13px}.ec-dossier-versus{grid-template-columns:minmax(0,1fr) 34px minmax(0,1fr);gap:4px}.ec-dossier-badge{width:48px;height:48px;border-radius:14px;font-size:16px}.ec-dossier-versus strong{font-size:12px}.ec-dossier-section{margin:11px 10px 0;padding:12px}.ec-dossier-nav{padding:9px 10px}.ec-dossier-body{grid-template-columns:minmax(0,1fr);gap:9px;padding:3px 10px 4px}.ec-dossier-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.ec-dossier-info{padding:12px}.ec-dossier-foot{margin:12px}}
+
+/* Priorité aux panneaux clairs du dossier partagé face aux règles historiques génériques */
+dialog.ec-match-dossier .ec-dossier-hero,
+dialog#detail.ec-analysis-dossier .ec-dossier-hero{background:radial-gradient(ellipse at 50% -20%,#315348 0%,transparent 48%),linear-gradient(120deg,#101d2b,#142d2c 70%,#1e382b)!important;color:#fff!important;border:0!important;border-radius:0!important;box-shadow:none!important}
+dialog.ec-match-dossier .ec-dossier-section,
+dialog.ec-match-dossier .ec-dossier-panel,
+dialog#detail.ec-analysis-dossier .ec-dossier-section,
+dialog#detail.ec-analysis-dossier .ec-dossier-panel{background:#fff!important;border:1px solid #e2e7eb!important;color:#17212b!important;border-radius:15px!important}
+dialog.ec-match-dossier .ec-dossier-section h3,
+dialog.ec-match-dossier .ec-dossier-panel h4,
+dialog#detail.ec-analysis-dossier .ec-dossier-section h3,
+dialog#detail.ec-analysis-dossier .ec-dossier-panel h4{color:#17212b!important}
+dialog.ec-match-dossier .ec-dossier-info,
+dialog#detail.ec-analysis-dossier .ec-dossier-info{background:#fff!important;color:#263241!important;border:0!important;border-bottom:1px solid #e7ebef!important;border-radius:0!important}
+dialog.ec-match-dossier .ec-dossier-grid>div,
+dialog#detail.ec-analysis-dossier .ec-dossier-grid>div{background:#f8fafb!important;border:1px solid #e8edf0!important;border-radius:10px!important;color:#263241!important}
+dialog.ec-match-dossier .ec-dossier-grid small,
+dialog#detail.ec-analysis-dossier .ec-dossier-grid small{color:#7b8794!important}
+dialog.ec-match-dossier .ec-dossier-grid strong,
+dialog#detail.ec-analysis-dossier .ec-dossier-grid strong{color:#263241!important}
+dialog.ec-match-dossier .ec-dossier-muted,
+dialog#detail.ec-analysis-dossier .ec-dossier-muted{color:#64748b!important}
+dialog.ec-match-dossier .ec-dossier-hero .ec-dossier-kickers span:first-child,
+dialog#detail.ec-analysis-dossier .ec-dossier-hero .ec-dossier-kickers span:first-child{color:#d8f89b!important}
