@@ -7,7 +7,8 @@ const matches = Array.isArray(calendar.matches)
   ? calendar.matches
   : (Array.isArray(calendar.days) ? calendar.days.flatMap(day => day.matches || []) : []);
 const normalize = value => String(value || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "")
-  .toLowerCase().replace(/&/g, " and ").replace(/[^a-z0-9]+/g, " ")
+  .toLowerCase().replace(/&/g, " and ").replace(/[^a-z0-9]+/g, " ").trim()
+  .replace(/\b(?:f c|c f|s c|a f c|c d|d c|a c|u d|c a|fc|cf|sc|afc|ac|club)\b/g, " ")
   .replace(/\s+/g, " ").trim();
 let checked = 0, local = 0, remote = 0;
 const errors = [];
