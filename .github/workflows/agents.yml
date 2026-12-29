@@ -6,7 +6,6 @@ on:
   push:
     branches: [main]
     paths:
-      - ".github/workflows/agents.yml"
       - "scripts/coordinate-agents.mjs"
       - "scripts/calendar-organizer.mjs"
       - "scripts/knowledge-store.mjs"
@@ -45,8 +44,9 @@ permissions:
   actions: write
 
 concurrency:
-  # All workflows that commit generated sports data share one lock.
-  group: expert-coupon-data-writers
+  # Failed/cancelled collection runs must not reserve the shared data-writer lock
+  # and cancel a queued retry; only successful collection handoffs join the lock.
+  group: ${{ github.event_name == 'workflow_run' && github.event.workflow_run.conclusion != 'success' && format('expert-coupon-skip-{0}', github.run_id) || 'expert-coupon-data-writers' }}
   cancel-in-progress: false
 
 jobs:
