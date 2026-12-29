@@ -436,7 +436,7 @@ const agentDiagnostics = {
   },
   matches: Object.fromEntries(diagnosticsByMatch)
 };
-await fs.writeFile("data/agent-diagnostics.json", JSON.stringify(agentDiagnostics, null, 2) + "\\n");
+await fs.writeFile("data/agent-diagnostics.json", JSON.stringify(agentDiagnostics, null, 2) + "\n");
 await fs.writeFile("data/agent-board.json", JSON.stringify(board, null, 2) + "\n");
 if (pendingGroqOrders.length) await fs.writeFile("data/groq-review.json", JSON.stringify(groqReview, null, 2) + "\n");
 await fs.writeFile("data/agent-reports.json", JSON.stringify({
