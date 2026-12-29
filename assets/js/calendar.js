@@ -69,7 +69,7 @@ function logoFor(m,side){
   const u=new URL(direct),host=u.hostname.toLowerCase();
   if(u.protocol!=='https:')return '';
   if(host==='pretchi.github.io'&&u.pathname.includes('/data/team-logos/')){
-   const match=u.pathname.split('/').pop().match(/^(football|basketball)-(\\d+)\\.(?:png|svg|webp)$/i);
+   const match=u.pathname.split('/').pop().match(/^(football|basketball)-(\\d+)\\.(?:png|svg|webp|jpe?g)$/i);
    if(!match||match[1].toLowerCase()!==sport)return '';
    const owner=teamLogoRegistry[sport+':'+match[2]];
    return valid(owner)&&owner.url===u.href?u.href:'';
