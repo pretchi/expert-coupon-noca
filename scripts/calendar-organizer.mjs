@@ -179,6 +179,7 @@ function deduplicateMatches(items) {
 }
 
 const ACTIVE_SPORTS = new Set(["football", "basketball"]);
+console.log("Calendar input coverage:", rawMatches.length, "fixtures;", rawMatches.filter(match => String(match?.sport || "").toLowerCase() === "basketball").length, "basketball fixtures before display filters.");
 const matches = deduplicateMatches(rawMatches).filter(match => {
   const sport = String(match.sport ?? "").trim().toLowerCase();
   const home = normalizeTeam(match.home), away = normalizeTeam(match.away);
