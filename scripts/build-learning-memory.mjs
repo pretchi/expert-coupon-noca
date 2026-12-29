@@ -106,6 +106,6 @@ export function buildLearningMemory(ledger, generatedAt = new Date().toISOString
 if (process.argv[1] && import.meta.url === pathToFileURL(resolve(process.argv[1])).href) {
   const ledger=JSON.parse(await fs.readFile(ledgerPath,"utf8"));
   const memory=buildLearningMemory(ledger);
-  await fs.writeFile(outputPath,JSON.stringify(memory,null,2)+"\\n");
+  await fs.writeFile(outputPath,JSON.stringify(memory,null,2)+"\n");
   console.log(`Learning memory: ${memory.evidence.settled_verified_predictions} verified forecasts; ${memory.lessons.length} sufficiently sampled observations.`);
 }
