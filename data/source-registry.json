@@ -94,8 +94,7 @@
         "league_tables"
       ],
       "sports": [
-        "football",
-        "basketball"
+        "football"
       ],
       "mode": "scheduled_collector",
       "status": "active",
@@ -441,19 +440,17 @@
         "match_details",
         "lineups",
         "incidents",
-        "basketball_box_scores",
         "team_statistics"
       ],
       "sports": [
-        "football",
-        "basketball"
+        "football"
       ],
       "mode": "scheduled_collector",
       "status": "active",
       "schedule": "hourly; bounded request budget with provider refusal circuit-breaker",
       "api_key_required": false,
       "attribution": "Powered by SportScore — https://sportscore.com/",
-      "publication_review": "Preserve visible SportScore attribution on every page using its data. Use factual fixtures, team schedules, standings, player/team statistics and match details only. Respect provider terms and request limits; stop automatic requests after HTTP 403/429 until manual review. SportScore's website AI Predictor is not exposed as a documented public REST endpoint; do not fabricate or scrape undocumented prediction values."
+      "publication_review": "Preserve visible SportScore attribution on every page using its data. Use factual fixtures, team schedules, standings, player/team statistics and match details only. Respect provider terms and request limits; stop automatic requests after HTTP 403/429 until manual review. SportScore's website AI Predictor is not exposed as a documented public REST endpoint; do not fabricate or scrape undocumented prediction values. Basketball fixtures are not used by Expert Coupon; basketball is collected only from ESPN and SportAPI.ai."
     }
   ],
   "candidate_sources": [
