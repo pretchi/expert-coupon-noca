@@ -35,7 +35,7 @@ let totalBytes = 0;
 try {
   for (const day of days) {
     const date = String(day.date || "");
-    if (!/^\\d{4}-\\d{2}-\\d{2}$/.test(date)) {
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(date)) {
       throw new Error("Invalid calendar day key: " + date);
     }
     const dayDir = path.join(stagingDir, date);
@@ -58,7 +58,7 @@ try {
         ...(eventMarkets ? { event_prediction_markets: eventMarkets } : {})
       };
       const fileKey = Buffer.from(String(detail.id), "utf8").toString("base64url");
-      const serialized = JSON.stringify(row) + "\\n";
+      const serialized = JSON.stringify(row) + "\n";
       await fs.writeFile(path.join(dayDir, fileKey + ".json"), serialized);
       totalBytes += Buffer.byteLength(serialized);
       written++;
