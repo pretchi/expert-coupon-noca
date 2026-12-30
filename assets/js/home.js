@@ -584,7 +584,24 @@ async function toggleMatchDetails(m){
  const request=++matchOpenRequest;
  const modal=$('modal');
  modal.classList.remove('inline-details');
- modal.style.display='';
+ /* Accueil > sport > match : imposer le viewport depuis le gestionnaire d'ouverture,
+    sans dépendre des règles natives de centrage de <dialog> sur Android. */
+ const shell=modal.querySelector('.dossier-shell');
+ const force=(el,prop,value)=>el.style.setProperty(prop,value,'important');
+ force(modal,'position','fixed');force(modal,'inset','0');force(modal,'left','0');force(modal,'top','0');
+ force(modal,'right','0');force(modal,'bottom','0');force(modal,'transform','none');
+ force(modal,'box-sizing','border-box');force(modal,'width','100vw');force(modal,'min-width','100vw');
+ force(modal,'max-width','100vw');force(modal,'height','100dvh');force(modal,'min-height','100dvh');
+ force(modal,'max-height','100dvh');force(modal,'margin','0');force(modal,'padding','8px');
+ force(modal,'border','0');force(modal,'border-radius','0');force(modal,'overflow','auto');
+ force(modal,'background','rgba(5,13,24,.78)');force(modal,'z-index','2147483000');
+ force(modal,'display','flex');force(modal,'align-items','center');force(modal,'justify-content','center');
+ if(shell){
+  force(shell,'box-sizing','border-box');force(shell,'width','min(960px,100%)');
+  force(shell,'min-width','0');force(shell,'max-width','960px');force(shell,'height','auto');
+  force(shell,'max-height','calc(100dvh - 16px)');force(shell,'margin','auto');
+  force(shell,'overflow-x','hidden');force(shell,'overflow-y','auto');
+ }
  if(!modal.open){
   try{modal.showModal();}
   catch(error){
@@ -1463,7 +1480,7 @@ $('askLocalAi').addEventListener('click',()=>{const match=all.find(item=>String(
 $('groqChatSend').addEventListener('click',sendGroqChatMessage);
 $('groqChatInput').addEventListener('keydown',event=>{if(event.key==='Enter'&&!event.shiftKey){event.preventDefault();sendGroqChatMessage();}});
 $('askGrokStats').addEventListener('click',()=>{const match=all.find(item=>String(item.id??(item.home+'-'+item.away+'-'+item.date))===$('modal').dataset.matchId);requestGrokStats(match);});
-$('refresh').addEventListener('click',load);$('close').addEventListener('click',()=>{const modal=$('modal');matchOpenRequest++;if(modal.open)modal.close();else modal.removeAttribute('open');modal.style.display='';modal.style.position='';modal.style.inset='';modal.style.zIndex='';delete modal.dataset.matchId;});/* Chargements effectués au démarrage : aucune reconstruction différée au passage d'une rubrique pendant le défilement. */load();const runSecondaryLoads=()=>{refreshSimulationData();refreshDataBank();refreshGroqReviewData();};if('requestIdleCallback' in window)requestIdleCallback(runSecondaryLoads,{timeout:1800});else setTimeout(runSecondaryLoads,1200);setInterval(()=>{const signature=filtered().map(m=>String(m.id)).join('|');if(signature!==homeWindowSignature)render();},60000);
+$('refresh').addEventListener('click',load);$('close').addEventListener('click',()=>{const modal=$('modal');matchOpenRequest++;if(modal.open)modal.close();else modal.removeAttribute('open');modal.removeAttribute('style');delete modal.dataset.matchId;});/* Chargements effectués au démarrage : aucune reconstruction différée au passage d'une rubrique pendant le défilement. */load();const runSecondaryLoads=()=>{refreshSimulationData();refreshDataBank();refreshGroqReviewData();};if('requestIdleCallback' in window)requestIdleCallback(runSecondaryLoads,{timeout:1800});else setTimeout(runSecondaryLoads,1200);setInterval(()=>{const signature=filtered().map(m=>String(m.id)).join('|');if(signature!==homeWindowSignature)render();},60000);
 })();
 
 
