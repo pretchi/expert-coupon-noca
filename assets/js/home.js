@@ -606,14 +606,13 @@ async function toggleMatchDetails(m){
   try{modal.showModal();}
   catch(error){
    modal.setAttribute('open','');
-   modal.style.display='flex';
+   modal.style.display='block';
    modal.style.position='fixed';
    modal.style.inset='0';
    modal.style.zIndex='99999';
   }
  }else{
-  /* Garder le centrage flex lors d'une réouverture du dossier. */
-  force(modal,'display','flex');
+  modal.style.display='block';
  }
  if(m.sport==='basketball'&&!m.basketball_analysis){
   const basketball=basketballSimulationByMatch.get(String(m.id));
