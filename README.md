@@ -1,6 +1,6 @@
 # Expert Coupon
 
-Plateforme sportive multi-sports : football, basketball, cricket et tennis.
+Plateforme sportive multi-sports : football, basketball, tennis, baseball et hockey sur glace. Le cricket est retiré de la collecte active et de l'interface.
 
 ## Architecture 100 % GitHub (sans Cloudflare)
 - **GitHub Pages** héberge le site statique.
@@ -13,10 +13,10 @@ Plateforme sportive multi-sports : football, basketball, cricket et tennis.
 - Compétitions configurées et identifiants :
   - Premier League — football, ID `4328`
   - NBA — basketball, ID `4367`
-  - Indian Premier League — cricket, ID `4460`
   - ATP World Tour — tennis, ID `4464`
+- Baseball (MLB) et hockey sur glace (NHL) : calendriers ESPN publics sans clé API.
 - Chaque événement doit inclure un sport reconnu correspondant au sport attendu de sa compétition. Les événements mal classés ou incomplets sont écartés.
-- La couverture dépend des événements réellement publiés par la source gratuite ; un sport sans événement disponible reste vide, sans données inventées.
+- La couverture dépend des événements réellement publiés par chaque source gratuite ; un sport sans événement disponible reste vide, sans données inventées. Les prochaines intégrations ciblées sont le handball, le rugby et le volleyball, après validation de sources gratuites réutilisables.
 - Les cotes et promotions des bookmakers ne sont jamais utilisées pour les analyses ou prédictions.
 
 ## Collecte automatique

@@ -350,7 +350,9 @@ const additionalEspnLeagues = [
   { sport: "basketball", slug: "nba", label: "NBA" },
   { sport: "basketball", slug: "wnba", label: "WNBA" },
   { sport: "basketball", slug: "mens-college-basketball", label: "NCAA Men's Basketball" },
-  { sport: "basketball", slug: "womens-college-basketball", label: "NCAA Women's Basketball" }
+  { sport: "basketball", slug: "womens-college-basketball", label: "NCAA Women's Basketball" },
+  { sport: "baseball", slug: "mlb", label: "MLB" },
+  { sport: "hockey", slug: "nhl", label: "NHL" }
 ];
 const additionalSportCounts = Object.fromEntries(additionalEspnLeagues.map(league => [league.slug, 0]));
 // Keep explicit rejection counters so an empty sport is diagnosable rather than silently unexplained.
@@ -491,10 +493,6 @@ if (SPORTAPI_ONLY) {
 espnStatus.completed_at = new Date().toISOString();
 await fs.mkdir("data", { recursive: true });
 await fs.writeFile(espnStatusPath, JSON.stringify(espnStatus, null, 2) + "\n");
-
- // Cricket is paused: no active fixture requests are made for this sport.
-let cricketSeriesChecked = 0;
-let cricketFixturesCollected = 0;
 
 // Cross-checked LFP fixture notices for Algeria. These are factual schedule
  // overrides, retained only while kickoff is still in the future.
@@ -929,8 +927,6 @@ await fs.writeFile("data/matches.json", JSON.stringify({
   sports_covered: [...new Set(matches.map(match => match.sport))],
   additional_competitions_checked: additionalEspnLeagues.map(league => ({ ...league, fixtures_collected: additionalSportCounts[league.slug] || 0 })),
   additional_sport_diagnostics: additionalSportDiagnostics,
-  cricket_series_checked: cricketSeriesChecked,
-  cricket_fixtures_collected: cricketFixturesCollected,
   competitions_checked: thesportsdbAttemptedThisRun
     ? thesportsdbLeaguesThisCycle.map(({ id, label, expectedSport }) => ({ id, label, sport: expectedSport }))
     : [],
