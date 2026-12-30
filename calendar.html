@@ -678,7 +678,7 @@ dialog#modal #localAiAnalysisBox .dossier-divider{margin:7px 0!important}
  </details>
  <section class="prediction-feature"><h4>Projection et lecture statistique</h4><div id="dialogPredictionPanel"></div></section>
  <nav class="dossier-nav" aria-label="Sections du dossier">
-  <a href="#dialogDiagnosticSection">Diagnostic</a><a href="#dialogMarketsSection">Marchés</a><a href="#dialogFormSection">Forme</a><a href="#dialogH2hSection">Confrontations</a><a href="#dialogEventSection">Statistiques</a><a href="#dialogLocalAiBox">IA locale</a><a href="#dialogSourcesSection">Sources</a>
+  <a href="#dialogDiagnosticSection">Diagnostic</a><a href="#dialogMarketsSection">Marchés</a><a href="#dialogFormSection">Forme</a><a href="#dialogH2hSection">Confrontations</a><a href="#dialogEventSection">Statistiques</a><a href="#dialogPlayersSection">Joueurs</a><a href="#dialogAiInterpretation">IA locale</a><a href="#dialogSourcesSection">Sources</a>
  </nav>
  <div class="dossier-body">
   <section class="predictionbox" id="dialogDiagnosticSection"><h4>Diagnostic et décision</h4><div id="dialogDiagnostic" class="analysisnote"></div></section>
@@ -686,15 +686,15 @@ dialog#modal #localAiAnalysisBox .dossier-divider{margin:7px 0!important}
   <section class="predictionbox" id="dialogFormSection"><h4>Forme récente et comparaison</h4><p class="hint">Résultats terminés, bilans et indicateurs par équipe lorsque les données sont disponibles.</p><div id="dialogLiveAnalysis" class="analysisnote">Chargement des données sportives…</div></section>
   <section class="predictionbox" id="dialogH2hSection"><h4>Confrontations directes</h4><p class="hint">Historique confirmé par identifiant ; contexte descriptif, jamais injecté dans les probabilités.</p><div id="dialogHeadToHeadPanel" class="analysisnote">Vérification des confrontations…</div></section>
   <section class="predictionbox" id="dialogEventSection"><h4>Statistiques détaillées et événements</h4><p class="hint">Tirs, tirs cadrés, corners, cartons, fautes, touches, coups francs, possession et buts par mi-temps, uniquement si vérifiés.</p><div id="dialogEventStatsPanel" class="analysisnote"></div></section>
-  <section class="predictionbox" id="dialogLocalAiBox"><h4>Joueurs, buteurs et passeurs</h4><p class="hint">Joueurs identifiés, buts, passes décisives et minutes si la source fournit ces données.</p><div id="dialogPlayerStatsPanel" class="analysisnote"><p class="hint">Chargement des données individuelles vérifiées…</p></div>
-   <h4 style="margin-top:16px">Interprétation par IA locale</h4><p class="hint">L’IA reformule les données disponibles ; elle ne peut pas ajouter de statistiques.</p><button type="button" class="primary" id="dialogInstantDiagnostic">Afficher le diagnostic instantané</button><pre id="dialogInstantResult"></pre><div class="dossier-divider"></div><button type="button" class="secondary" id="dialogAnalyze">Demander une analyse à l’IA locale</button><p class="hint" id="dialogAiState" aria-live="polite">IA locale en attente.</p><pre id="dialogAiResult"></pre>
+  <section class="predictionbox" id="dialogPlayersSection"><h4>Joueurs, buteurs et passeurs</h4><p class="hint">Joueurs identifiés, buts, passes décisives et minutes si la source fournit ces données.</p><div id="dialogPlayerStatsPanel" class="analysisnote"><p class="hint">Chargement des données individuelles vérifiées…</p></div></section>
+  <section class="predictionbox" id="dialogAiInterpretation"><h4>Interprétation par IA locale</h4><p class="hint">L’IA reformule les données disponibles ; elle ne peut pas ajouter de statistiques.</p><button type="button" class="primary" id="dialogInstantDiagnostic">Afficher le diagnostic instantané</button><pre id="dialogInstantResult"></pre><div class="dossier-divider"></div><button type="button" class="secondary" id="dialogAnalyze">Demander une analyse à l’IA locale</button><p class="hint" id="dialogAiState" aria-live="polite">IA locale en attente.</p><pre id="dialogAiResult"></pre>
   </section>
   <section class="predictionbox sources-section" id="dialogSourcesSection"><h4>Sources et preuves</h4><p class="hint">Sources de calendrier, historiques et statistiques réellement utilisées.</p><div id="dialogSourceGroups"></div></section>
  </div>
  <p class="dossier-foot">Données manquantes = non disponibles, jamais remplacées par des chiffres inventés. Les cotes des bookmakers ne dictent pas le diagnostic.</p>
 </div>
 </dialog>
-<script src="./assets/js/calendar.js?v=17" defer></script>
+<script src="./assets/js/calendar.js?v=18" defer></script>
 <script src="./assets/ec-navigation.js?v=2" defer></script>
 
 <style id="statistics-strong-readable">
