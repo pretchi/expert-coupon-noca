@@ -131,7 +131,7 @@ img,svg{max-width:100%}
  .ec-marketplace{grid-template-columns:minmax(0,1fr)!important;gap:10px!important}
  .ec-market-sidebar{padding:12px!important}
  .ec-market-main{width:100%;min-width:0}
- dialog,.dialog{position:fixed!important;inset:auto 0 0!important;width:100%!important;max-width:none!important;max-height:92dvh!important;margin:0!important;border-radius:22px 22px 0 0!important;overflow:auto}
+ dialog:not(#modal):not(#matchDialog):not(#detail),.dialog:not(#modal):not(#matchDialog):not(#detail){position:fixed!important;inset:auto 0 0!important;width:100%!important;max-width:none!important;max-height:92dvh!important;margin:0!important;border-radius:22px 22px 0 0!important;overflow:auto}
  #detail{inset:3dvh 0 0!important;max-height:97dvh!important;border-radius:20px 20px 0 0!important}
  button,.btn,.tab,.filter,.control{min-height:40px}
 }
