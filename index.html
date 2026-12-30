@@ -1165,57 +1165,22 @@ dialog#modal .analysisnote small{font-size:10px!important;font-weight:850!import
 }
 </style>
 
-<style id="expert-coupon-match-dialog-mobile-final-fix">
-/* La boîte de dialogue occupe le viewport ; la fiche est centrée à l'intérieur.
-   Évite les calculs de largeur/centrage natifs variables sur les navigateurs Android. */
-html:has(dialog#modal[open]),body:has(dialog#modal[open]){overflow:hidden!important}
-dialog#modal:not(.inline-details){
- position:fixed!important;inset:0!important;left:0!important;top:0!important;
- transform:none!important;box-sizing:border-box!important;
- display:none!important;width:100vw!important;height:100dvh!important;
- min-width:100vw!important;min-height:100dvh!important;
- max-width:100vw!important;max-height:100dvh!important;
- margin:0!important;padding:10px!important;
- border:0!important;border-radius:0!important;
- background:rgba(5,13,24,.78)!important;box-shadow:none!important;
- overflow-x:hidden!important;overflow-y:auto!important;
-}
-dialog#modal:not(.inline-details)[open]{display:grid!important;place-items:center!important}
-dialog#modal:not(.inline-details)::backdrop{background:transparent!important}
-dialog#modal:not(.inline-details)>.dossier-shell{
- box-sizing:border-box!important;position:relative!important;left:auto!important;right:auto!important;top:auto!important;transform:none!important;
- justify-self:center!important;align-self:center!important;flex:none!important;
- width:min(960px,calc(100vw - 20px))!important;min-width:0!important;max-width:960px!important;
- height:auto!important;min-height:0!important;max-height:calc(100dvh - 20px)!important;
- margin:0!important;overflow-x:hidden!important;overflow-y:auto!important;
- border:1px solid #dce4e8!important;border-radius:18px!important;
- background:#f3f5f7!important;box-shadow:0 24px 80px #02081780!important;
-}
-@media(max-width:680px){
- dialog#modal:not(.inline-details){padding:8px!important}
- dialog#modal:not(.inline-details)>.dossier-shell{
-  width:calc(100vw - 16px)!important;max-width:calc(100vw - 16px)!important;
-  left:auto!important;top:auto!important;transform:none!important;justify-self:center!important;margin:0!important;
-  max-height:calc(100dvh - 16px)!important;border-radius:15px!important;
- }
- dialog#modal .dossier-toolbar{gap:6px!important;padding:8px!important}
- dialog#modal .dossier-brand{min-width:0!important;flex-wrap:wrap!important}
- dialog#modal .match-versus{grid-template-columns:minmax(0,1fr) 56px minmax(0,1fr)!important;gap:6px!important}
- dialog#modal .team-badge{width:46px!important;height:46px!important}
- dialog#modal .dossier-body{display:block!important;padding:4px 10px 12px!important}
-}
-</style>
-
 <style id="match-dialog-centered-window">
-/* La fiche est une vraie fenêtre centrée, pas un panneau plein écran. */
+/* Positionnement de la seule fiche ouverte au clic sur une rencontre. */
 html:has(dialog#modal[open]),body:has(dialog#modal[open]){overflow:hidden!important}
 dialog#modal:not(.inline-details){
- position:fixed!important;inset:0!important;margin:auto!important;transform:none!important;
- display:none!important;box-sizing:border-box!important;
- width:min(720px,calc(100vw - 16px))!important;height:auto!important;
- min-width:0!important;min-height:0!important;
- max-width:calc(100vw - 16px)!important;max-height:calc(100dvh - 16px)!important;
- padding:0!important;border:1px solid #dce4e8!important;border-radius:18px!important;
+ position:fixed!important;
+ top:50%!important;left:50%!important;right:auto!important;bottom:auto!important;
+ inset:auto!important;
+ margin:0!important;
+ translate:-50% -50%!important;
+ transform:none!important;
+ box-sizing:border-box!important;
+ width:min(720px,calc(100vw - 20px))!important;
+ min-width:0!important;max-width:calc(100vw - 20px)!important;
+ height:auto!important;min-height:0!important;max-height:90dvh!important;
+ padding:0!important;
+ border:1px solid #dce4e8!important;border-radius:18px!important;
  background:#f3f5f7!important;color:#17212b!important;
  box-shadow:0 24px 80px #02081780!important;
  overflow-x:hidden!important;overflow-y:auto!important;overscroll-behavior:contain!important;
@@ -1223,68 +1188,19 @@ dialog#modal:not(.inline-details){
 dialog#modal:not(.inline-details)[open]{display:block!important}
 dialog#modal:not(.inline-details)::backdrop{background:rgba(5,13,24,.78)!important;backdrop-filter:blur(5px)}
 dialog#modal:not(.inline-details)>.dossier-shell{
- position:static!important;left:auto!important;right:auto!important;top:auto!important;transform:none!important;
- display:flex!important;flex-direction:column!important;box-sizing:border-box!important;
- width:100%!important;min-width:0!important;max-width:100%!important;
+ position:static!important;inset:auto!important;
+ display:flex!important;flex-direction:column!important;
+ box-sizing:border-box!important;width:100%!important;
+ min-width:0!important;max-width:100%!important;
  height:auto!important;min-height:0!important;max-height:none!important;
- margin:0!important;overflow:visible!important;border:0!important;border-radius:inherit!important;
+ margin:0!important;overflow:visible!important;
+ border:0!important;border-radius:inherit!important;
 }
 @media(max-width:680px){
- dialog#modal:not(.inline-details){width:calc(100vw - 16px)!important;max-width:calc(100vw - 16px)!important;max-height:calc(100dvh - 16px)!important}
-}
-</style>
-
-
-<style id="match-dialog-final-centering">
-/* Correctif final : seule la fenêtre de détail ouverte au clic est centrée. */
-html:has(#modal[open]),body:has(#modal[open]){overflow:hidden!important}
-dialog#modal:not(.inline-details){
- position:fixed!important;
- inset:0!important;
- left:0!important;top:0!important;right:0!important;bottom:0!important;
- transform:none!important;
- box-sizing:border-box!important;
- width:100vw!important;height:100dvh!important;
- min-width:100vw!important;min-height:100dvh!important;
- max-width:100vw!important;max-height:100dvh!important;
- margin:0!important;padding:12px!important;
- border:0!important;border-radius:0!important;
- background:rgba(5,13,24,.78)!important;
- box-shadow:none!important;
- overflow:hidden!important;
-}
-dialog#modal:not(.inline-details)[open]{
- display:grid!important;
- grid-template-columns:minmax(0,1fr)!important;
- grid-template-rows:minmax(0,1fr)!important;
- place-items:center!important;
-}
-dialog#modal:not(.inline-details)::backdrop{background:transparent!important}
-dialog#modal:not(.inline-details)>.dossier-shell{
- position:relative!important;
- inset:auto!important;left:auto!important;right:auto!important;top:auto!important;bottom:auto!important;
- transform:none!important;
- justify-self:center!important;align-self:center!important;
- box-sizing:border-box!important;
- width:min(960px,calc(100vw - 24px))!important;
- min-width:0!important;max-width:960px!important;
- height:auto!important;min-height:0!important;
- max-height:calc(100dvh - 24px)!important;
- margin:0!important;padding:0!important;
- overflow-x:hidden!important;overflow-y:auto!important;
- border:1px solid #dce4e8!important;border-radius:18px!important;
- background:#f3f5f7!important;color:#17212b!important;
- box-shadow:0 24px 80px #02081780!important;
-}
-@media(max-width:680px){
- dialog#modal:not(.inline-details){padding:8px!important}
- dialog#modal:not(.inline-details)>.dossier-shell{
-  width:calc(100vw - 16px)!important;
-  max-width:calc(100vw - 16px)!important;
-  max-height:calc(100dvh - 16px)!important;
-  border-radius:15px!important;
+ dialog#modal:not(.inline-details){
+  width:calc(100vw - 20px)!important;max-width:calc(100vw - 20px)!important;
+  max-height:90dvh!important;border-radius:15px!important;
  }
 }
 </style>
-
 </body></html>
