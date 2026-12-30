@@ -105,7 +105,7 @@ if (!professionalCss.includes("@media(max-width:700px)") || !professionalCss.inc
 }
 const analysisPage = fs.readFileSync("analysis.html", "utf8");
 const analysisScript = fs.readFileSync("assets/js/analysis.js", "utf8");
-for (const file of ["assets/js/analysis.js", "assets/js/calendar.js", "assets/js/live.js", "assets/js/coupon.js"]) {
+for (const file of ["assets/js/analysis.js", "assets/js/calendar.js", "assets/js/live.js", "assets/js/coupon.js", "assets/js/match-dossier.js"]) {
   new vm.Script(fs.readFileSync(file, "utf8"), { filename: file });
 }
 console.log("Validated external analysis, calendar, live and coupon JavaScript syntax.");
