@@ -1164,4 +1164,43 @@ dialog#modal .analysisnote small{font-size:10px!important;font-weight:850!import
  color:#ef4444!important;
 }
 </style>
+
+<style id="expert-coupon-match-dialog-mobile-final-fix">
+/* Correctif final de la fiche ouverte depuis un championnat : centrage réel sur Android */
+dialog#modal:not(.inline-details){
+  box-sizing:border-box!important;
+  position:fixed!important;
+  left:50%!important;top:50%!important;right:auto!important;bottom:auto!important;
+  transform:translate(-50%,-50%)!important;
+  width:min(960px,calc(100vw - 24px))!important;
+  max-width:calc(100vw - 24px)!important;
+  height:auto!important;max-height:90dvh!important;
+  margin:0!important;padding:0!important;
+  overflow-x:hidden!important;overflow-y:auto!important;
+}
+dialog#modal:not(.inline-details)[open]{display:block!important}
+dialog#modal .dossier-shell{box-sizing:border-box!important;width:100%!important;min-width:0!important;max-width:100%!important}
+dialog#modal .dossier-toolbar,
+dialog#modal .match-hero,
+dialog#modal .match-info,
+dialog#modal .prediction-feature,
+dialog#modal .dossier-nav,
+dialog#modal .dossier-body,
+dialog#modal .dossier-foot{box-sizing:border-box!important;min-width:0!important;max-width:100%!important}
+@media(max-width:680px){
+  dialog#modal:not(.inline-details){
+    left:50%!important;top:50%!important;right:auto!important;bottom:auto!important;
+    transform:translate(-50%,-50%)!important;
+    width:calc(100vw - 16px)!important;
+    max-width:calc(100vw - 16px)!important;
+    max-height:calc(100dvh - 20px)!important;
+    height:auto!important;margin:0!important;border-radius:16px!important;
+  }
+  dialog#modal .match-versus{grid-template-columns:minmax(0,1fr) 64px minmax(0,1fr)!important;gap:7px!important}
+  dialog#modal .team-badge{width:48px!important;height:48px!important;border-radius:14px!important}
+  dialog#modal .dossier-toolbar{gap:6px!important;padding:8px!important}
+  dialog#modal .dossier-brand{min-width:0!important;flex-wrap:wrap!important}
+  dialog#modal .dossier-body{display:block!important;padding:4px 10px 12px!important}
+}
+</style>
 </body></html>
