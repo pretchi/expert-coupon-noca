@@ -1166,40 +1166,43 @@ dialog#modal .analysisnote small{font-size:10px!important;font-weight:850!import
 </style>
 
 <style id="match-dialog-centered-window">
-/* Positionnement de la seule fiche ouverte au clic sur une rencontre. */
-html:has(dialog#modal[open]),body:has(dialog#modal[open]){overflow:hidden!important}
-dialog#modal:not(.inline-details){
- position:fixed!important;
- top:50%!important;left:50%!important;right:auto!important;bottom:auto!important;
- inset:auto!important;
- margin:0!important;
- translate:-50% -50%!important;
- transform:none!important;
- box-sizing:border-box!important;
- width:min(720px,calc(100vw - 20px))!important;
- min-width:0!important;max-width:calc(100vw - 20px)!important;
- height:auto!important;min-height:0!important;max-height:90dvh!important;
+/* Même géométrie que la fiche de rencontre de Calendrier (#matchDialog). */
+#modal:not(.inline-details){
+ width:min(720px,calc(100% - 24px))!important;
+ max-width:720px!important;
+ max-height:min(90dvh,900px)!important;
+ height:auto!important;
+ margin:auto!important;
  padding:0!important;
- border:1px solid #dce4e8!important;border-radius:18px!important;
- background:#f3f5f7!important;color:#17212b!important;
- box-shadow:0 24px 80px #02081780!important;
- overflow-x:hidden!important;overflow-y:auto!important;overscroll-behavior:contain!important;
+ overflow:hidden!important;
+ border:1px solid #2a4d72!important;
+ border-radius:21px!important;
+ background:#f3f5f7!important;
+ color:#17212b!important;
+ box-shadow:0 24px 80px #000b!important;
 }
-dialog#modal:not(.inline-details)[open]{display:block!important}
-dialog#modal:not(.inline-details)::backdrop{background:rgba(5,13,24,.78)!important;backdrop-filter:blur(5px)}
-dialog#modal:not(.inline-details)>.dossier-shell{
- position:static!important;inset:auto!important;
- display:flex!important;flex-direction:column!important;
- box-sizing:border-box!important;width:100%!important;
- min-width:0!important;max-width:100%!important;
- height:auto!important;min-height:0!important;max-height:none!important;
- margin:0!important;overflow:visible!important;
- border:0!important;border-radius:inherit!important;
+#modal:not(.inline-details)::backdrop{
+ background:#020711d9!important;
+ backdrop-filter:blur(5px);
+}
+#modal:not(.inline-details)>.dossier-shell{
+ width:100%!important;
+ max-height:min(90dvh,900px)!important;
+ height:auto!important;
+ min-height:0!important;
+ margin:0!important;
+ overflow-y:auto!important;
+ overflow-x:hidden!important;
+ overscroll-behavior:contain!important;
 }
 @media(max-width:680px){
- dialog#modal:not(.inline-details){
-  width:calc(100vw - 20px)!important;max-width:calc(100vw - 20px)!important;
-  max-height:90dvh!important;border-radius:15px!important;
+ #modal:not(.inline-details){
+  width:calc(100% - 14px)!important;
+  max-height:92dvh!important;
+  border-radius:17px!important;
+ }
+ #modal:not(.inline-details)>.dossier-shell{
+  max-height:92dvh!important;
  }
 }
 </style>
