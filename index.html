@@ -1166,15 +1166,11 @@ dialog#modal .analysisnote small{font-size:10px!important;font-weight:850!import
 </style>
 
 <style id="match-dialog-centered-window">
-/* Centrage exact demandé pour la fiche de détail du match. */
+/* Centrage natif stable de la fiche de détail dans la fenêtre du navigateur. */
 dialog#modal:not(.inline-details){
  position:fixed!important;
- top:50%!important;
- left:50%!important;
- right:auto!important;
- bottom:auto!important;
- transform:translate(-50%,-50%)!important;
- margin:0!important;
+ inset:0!important;
+ margin:auto!important;
  box-sizing:border-box!important;
  width:calc(100% - 24px)!important;
  max-width:600px!important;
