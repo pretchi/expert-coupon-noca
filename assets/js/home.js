@@ -584,33 +584,11 @@ async function toggleMatchDetails(m){
  const request=++matchOpenRequest;
  const modal=$('modal');
  modal.classList.remove('inline-details');
- /* Le dialogue couvre le viewport ; flex centre le dossier à l'écran.
-    Le format et la largeur maximale de la fiche restent inchangés. */
- const shell=modal.querySelector('.dossier-shell');
- const force=(el,prop,value)=>el.style.setProperty(prop,value,'important');
- force(modal,'position','fixed');force(modal,'inset','0');
- force(modal,'left','0');force(modal,'top','0');force(modal,'right','0');force(modal,'bottom','0');
- force(modal,'transform','none');
- force(modal,'box-sizing','border-box');force(modal,'width','100vw');force(modal,'min-width','100vw');
- force(modal,'max-width','100vw');force(modal,'height','100dvh');force(modal,'min-height','100dvh');
- force(modal,'max-height','100dvh');force(modal,'margin','0');force(modal,'padding','8px');
- force(modal,'overflow','auto');force(modal,'background','rgba(5,13,24,.78)');
- force(modal,'z-index','2147483000');force(modal,'display','flex');
- force(modal,'align-items','center');force(modal,'justify-content','center');
- if(shell){
-  force(shell,'box-sizing','border-box');force(shell,'flex','0 1 auto');
-  force(shell,'width','min(960px,100%)');force(shell,'min-width','0');force(shell,'max-width','960px');
-  force(shell,'height','auto');force(shell,'max-height','calc(100dvh - 16px)');
-  force(shell,'margin','auto');force(shell,'overflow-x','hidden');force(shell,'overflow-y','auto');
- }
+ /* Le centrage et les dimensions sont gérés par la règle CSS commune
+    #modal:not(.inline-details) ; ne pas les redéfinir en JavaScript. */
  if(!modal.open){
   try{modal.showModal();}
-  catch(error){
-   modal.setAttribute('open','');
-   modal.style.position='fixed';
-   modal.style.inset='0';
-   modal.style.zIndex='99999';
-  }
+  catch(error){modal.setAttribute('open','');}
  }
  if(m.sport==='basketball'&&!m.basketball_analysis){
   const basketball=basketballSimulationByMatch.get(String(m.id));
