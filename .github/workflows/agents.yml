@@ -130,6 +130,8 @@ jobs:
         run: node scripts/run-agent-step.mjs "knowledge-base" "Build the reusable sports knowledge base" "scripts/build-knowledge-base.mjs"
       - name: Build verified statistics for upcoming matches
         run: node scripts/run-agent-step.mjs "match-statistics" "Aggregate verified ESPN, SportAPI and SportScore team statistics for upcoming fixtures" "scripts/build-match-statistics.mjs"
+      - name: Rebuild basketball projections from the latest verified results
+        run: node scripts/run-agent-step.mjs "basketball-simulation" "Rebuild basketball projections from current verified basketball history" "scripts/simulate-basketball.mjs"
       - name: Analyze all upcoming football matches using the refreshed verified history
         run: node scripts/run-agent-step.mjs "recent-form-analysis" "Analyze upcoming football fixtures with the refreshed verified team history" "scripts/analyze-priority-matches.mjs"
       - name: Run independent sports-only match simulations using verified sports evidence
