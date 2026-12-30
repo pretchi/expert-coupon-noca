@@ -198,14 +198,14 @@ function matchCard(m,i){
  const indicators=matchDataIndicators(m);
  const indicatorsHtml=(indicators.hasStats?'<span class="home-data-flag">STATISTIQUES</span>':'')+(indicators.hasPrediction?'<span class="home-prediction-flag">PRONOSTICS</span>':'');
  const crest=(url,name)=>{
-  const fallback='<span class="team-crest crest-fallback home-team-fallback" title="Logo non disponible">'+esc(String(name||'?').trim().split(/\\s+/).filter(Boolean).slice(0,2).map(part=>part[0]).join('').toUpperCase())+'</span>';
+  const fallback='<span class="team-crest crest-fallback home-team-fallback" title="Logo non disponible">'+esc(String(name||'?').trim().split(/\s+/).filter(Boolean).slice(0,2).map(part=>part[0]).join('').toUpperCase())+'</span>';
   const value=String(url||'');
-  if(!/^https:\\/\\/pretchi\\.github\\.io\\/expert-coupon-noca\\/data\\/team-logos\\/[a-z0-9._-]+\\.(?:png|svg|webp|jpe?g)$/i.test(value))return fallback;
+  if(!value.startsWith('https://pretchi.github.io/expert-coupon-noca/data/team-logos/')||! /\.(?:png|svg|webp|jpe?g)$/i.test(value))return fallback;
   return '<img class="team-crest home-verified-crest" src="'+esc(value)+'" alt="Logo '+esc(name)+'" loading="lazy" decoding="async">';
  };
  const homeLogo=crest(m.home_badge_url||m.home_logo||m.home_sportapi_logo,m.home);
  const awayLogo=crest(m.away_badge_url||m.away_logo||m.away_sportapi_logo,m.away);
- const country=(value)=>esc(value||'Pays non communiqué');
+ const country=value=>esc(value||'Pays non communiqué');
  const kickoff=Number.isFinite(Date.parse(m.date))?new Intl.DateTimeFormat('fr-FR',{dateStyle:'medium',timeStyle:'short',timeZone:'Africa/Algiers'}).format(new Date(m.date)):'Horaire non communiqué';
  return '<button type="button" class="match match-card compact-match tile home-analysis-tile '+(indicators.hasStats&&indicators.hasPrediction?'home-complete-evidence':'')+'" data-home-match-id="'+esc(m.id)+'" aria-label="Ouvrir la fiche de '+esc(m.home)+' contre '+esc(m.away)+'"><span class="match-open"><span class="matchtop"><span class="competition"><span class="competition-flag">'+esc(info.flag||'🏟️')+'</span><span class="competition-name">'+esc(m.competition||m.sport)+'</span></span><span class="compact-status">'+esc(state)+'</span></span><span class="teams home-analysis-teams"><span class="team"><span class="teamhead">'+homeLogo+'<span class="teamname">'+esc(m.home)+'</span></span><span class="teamcountry">'+country(m.home_country||m.home_country_name)+'</span></span><b class="vs">VS</b><span class="team"><span class="teamhead">'+awayLogo+'<span class="teamname">'+esc(m.away)+'</span></span><span class="teamcountry">'+country(m.away_country||m.away_country_name)+'</span></span></span><span class="card-meta"><b class="kickoff">📅 '+esc(kickoff)+'</b><span>· '+sourceCount+' source(s) recensée(s)</span></span></span><span class="compact-footer"><span class="compact-date">'+(indicatorsHtml||'<span>Fiche de rencontre</span>')+'</span><span class="details">Ouvrir la fiche ↗</span></span></button>';
 }
