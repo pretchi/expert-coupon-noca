@@ -1166,14 +1166,19 @@ dialog#modal .analysisnote small{font-size:10px!important;font-weight:850!import
 </style>
 
 <style id="match-dialog-centered-window">
-/* Même géométrie que la fiche de rencontre de Calendrier (#matchDialog). */
-#modal:not(.inline-details){
- width:min(720px,calc(100% - 24px))!important;
+/* Reprise de la géométrie réelle de #matchDialog dans Calendrier.
+   Neutralise les anciennes règles plein écran de la fiche Accueil. */
+dialog#modal:not(.inline-details){
+ position:fixed!important;
+ inset:0!important;
+ width:min(720px,calc(100vw - 24px))!important;
+ height:fit-content!important;
+ min-height:0!important;
  max-width:720px!important;
- max-height:min(90dvh,900px)!important;
- height:auto!important;
+ max-height:90dvh!important;
  margin:auto!important;
  padding:0!important;
+ transform:none!important;
  overflow:hidden!important;
  border:1px solid #2a4d72!important;
  border-radius:21px!important;
@@ -1181,27 +1186,35 @@ dialog#modal .analysisnote small{font-size:10px!important;font-weight:850!import
  color:#17212b!important;
  box-shadow:0 24px 80px #000b!important;
 }
-#modal:not(.inline-details)::backdrop{
+dialog#modal:not(.inline-details)[open]{display:block!important}
+dialog#modal:not(.inline-details)::backdrop{
  background:#020711d9!important;
  backdrop-filter:blur(5px);
 }
-#modal:not(.inline-details)>.dossier-shell{
+dialog#modal:not(.inline-details)>.dossier-shell{
+ display:flex!important;
+ flex-direction:column!important;
  width:100%!important;
- max-height:min(90dvh,900px)!important;
  height:auto!important;
  min-height:0!important;
+ max-height:90dvh!important;
  margin:0!important;
  overflow-y:auto!important;
  overflow-x:hidden!important;
  overscroll-behavior:contain!important;
 }
 @media(max-width:680px){
- #modal:not(.inline-details){
-  width:calc(100% - 14px)!important;
+ dialog#modal:not(.inline-details){
+  width:calc(100vw - 14px)!important;
+  height:fit-content!important;
+  max-width:calc(100vw - 14px)!important;
   max-height:92dvh!important;
+  margin:auto!important;
   border-radius:17px!important;
  }
- #modal:not(.inline-details)>.dossier-shell{
+ dialog#modal:not(.inline-details)>.dossier-shell{
+  height:auto!important;
+  min-height:0!important;
   max-height:92dvh!important;
  }
 }
