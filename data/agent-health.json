@@ -1,14 +1,14 @@
 {
-  "generated_at": "2026-12-30T16:44:25.748Z",
+  "generated_at": "2026-12-30T17:04:07.077Z",
   "execution_mode": "deterministic_lightweight_audits_not_autonomous_llm",
   "summary": {
-    "matches_reviewed": 1935,
-    "source_observations_added": 2500,
+    "matches_reviewed": 1930,
+    "source_observations_added": 2494,
     "source_observations_total": 12000,
     "anomalies_detected": 0,
     "missing_sports": [],
     "top_source": "SportAPI.ai",
-    "top_source_share_percent": 50.2,
+    "top_source_share_percent": 50.1,
     "archive_total": 5388,
     "archive_generated_at": "2026-12-27T22:10:54.993Z",
     "archive_verified_results": 4396
@@ -17,7 +17,7 @@
     {
       "id": "source-provenance-agent",
       "status": "completed",
-      "items_added": 2500
+      "items_added": 2494
     },
     {
       "id": "fixture-sanity-agent",
@@ -45,9 +45,9 @@
     }
   ],
   "source_counts": {
-    "SportAPI.ai": 971,
+    "SportAPI.ai": 966,
     "SportScore": 886,
-    "ESPN": 528,
+    "ESPN": 527,
     "MediaFootDZ": 1,
     "Algerie-foot.com": 1,
     "TheSportsDB": 7,
@@ -56,18 +56,15 @@
     "OpenFootball": 43
   },
   "sport_counts": {
-    "basketball": 817,
+    "basketball": 812,
     "football": 1118
   },
   "competition_counts": {
-    "NCAA Division I Women's Basketball": 330,
-    "EuroCup": 16,
-    "Uganda Premier League": 4,
-    "NCAA Men's Basketball": 330,
-    "Mauritania Ligue 1": 11,
-    "Cameroon Elite One": 6,
     "EuroLeague": 5,
+    "EuroCup": 13,
     "Israel Premier League": 6,
+    "NCAA Division I Women's Basketball": 329,
+    "NCAA Men's Basketball": 329,
     "International Club Friendly": 20,
     "Liga Portugal 2": 5,
     "The Botola Pro": 3,
@@ -86,6 +83,7 @@
     "Northern Ireland Premier League": 6,
     "Scottish Lowland Football League": 3,
     "English Isthmian League One": 1,
+    "Mauritania Ligue 1": 10,
     "Jamaica Premier League": 13,
     "Primeira Liga": 5,
     "Portuguese Primeira Liga": 7,
@@ -109,6 +107,7 @@
     "Jordan Premier League": 1,
     "International Friendly": 1,
     "Cymru Premier": 7,
+    "Egyptian Division 2": 3,
     "Welsh Premier League": 8,
     "Oman Professional League": 2,
     "Egyptian Scores Cup": 3,
@@ -148,7 +147,7 @@
     "Cambodian Premier League": 5,
     "Vietnam National Cup": 7,
     "Serie A": 13,
-    "Italian Serie A": 19,
+    "Italian Serie A": 20,
     "Hainan Football City League": 4,
     "Spanish Primera División RFEF": 15,
     "Malaysian Super League": 5,
@@ -166,10 +165,12 @@
     "Tunisian Professional League 1": 8,
     "Zambia Super League": 10,
     "Indian League Division 1": 5,
+    "Uganda Premier League": 3,
     "Italian Serie C": 26,
     "Welsh Cymru Championship": 16,
     "Northern Ireland Central Premier League": 4,
     "Morocco Botola 2": 3,
+    "Cameroon Elite One": 5,
     "Gabon Championnat D1": 8,
     "National League N / S": 19,
     "Scottish Championship": 8,
@@ -204,7 +205,6 @@
     "Brazilian Campeonato Mineiro Division 1": 1,
     "Brazilian Campeonato Goiano": 1,
     "Saudi Arabia Division 1": 9,
-    "Egyptian Division 2": 2,
     "Egyptian Premier League": 8,
     "Turkish Super Cup": 2,
     "Kuwaiti Premier League": 2,
@@ -223,7 +223,8 @@
     "Chinese Hong Kong-Guangdong Cup": 1,
     "Cameroon Elite two": 6,
     "Congo Premier League": 1,
-    "Gambia League First Division": 3
+    "Gambia League First Division": 3,
+    "Cyprus Cup": 1
   },
   "anomalies": []
 }
