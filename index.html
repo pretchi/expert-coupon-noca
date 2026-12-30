@@ -1046,7 +1046,7 @@ header.top .brand h1{animation:ecHomeTitleLight 2.8s ease-in-out infinite!import
  </div>
  <p class="dossier-foot">Données manquantes = non disponibles, jamais remplacées par des chiffres inventés. Les cotes des bookmakers ne dictent pas le diagnostic.</p>
 </div>
-</dialog><script src="./assets/js/home.js?v=32" defer></script>
+</dialog><script src="./assets/js/home.js?v=31" defer></script>
 <script>
 (function(){
  const clock=document.getElementById('siteClock');
@@ -1205,4 +1205,33 @@ dialog#modal:not(.inline-details)>.dossier-shell{
  dialog#modal .dossier-body{display:block!important;padding:4px 10px 12px!important}
 }
 </style>
+
+<style id="match-dialog-centered-window">
+/* La fiche est une vraie fenêtre centrée, pas un panneau plein écran. */
+html:has(dialog#modal[open]),body:has(dialog#modal[open]){overflow:hidden!important}
+dialog#modal:not(.inline-details){
+ position:fixed!important;inset:0!important;margin:auto!important;transform:none!important;
+ display:none!important;box-sizing:border-box!important;
+ width:min(720px,calc(100vw - 16px))!important;height:auto!important;
+ min-width:0!important;min-height:0!important;
+ max-width:calc(100vw - 16px)!important;max-height:calc(100dvh - 16px)!important;
+ padding:0!important;border:1px solid #dce4e8!important;border-radius:18px!important;
+ background:#f3f5f7!important;color:#17212b!important;
+ box-shadow:0 24px 80px #02081780!important;
+ overflow-x:hidden!important;overflow-y:auto!important;overscroll-behavior:contain!important;
+}
+dialog#modal:not(.inline-details)[open]{display:block!important}
+dialog#modal:not(.inline-details)::backdrop{background:rgba(5,13,24,.78)!important;backdrop-filter:blur(5px)}
+dialog#modal:not(.inline-details)>.dossier-shell{
+ position:static!important;left:auto!important;right:auto!important;top:auto!important;transform:none!important;
+ display:flex!important;flex-direction:column!important;box-sizing:border-box!important;
+ width:100%!important;min-width:0!important;max-width:100%!important;
+ height:auto!important;min-height:0!important;max-height:none!important;
+ margin:0!important;overflow:visible!important;border:0!important;border-radius:inherit!important;
+}
+@media(max-width:680px){
+ dialog#modal:not(.inline-details){width:calc(100vw - 16px)!important;max-width:calc(100vw - 16px)!important;max-height:calc(100dvh - 16px)!important}
+}
+</style>
+
 </body></html>
