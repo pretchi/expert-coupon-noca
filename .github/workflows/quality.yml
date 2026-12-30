@@ -22,7 +22,7 @@ jobs:
       - name: Checkout proposed changes
         uses: actions/checkout@v4
         with:
-          fetch-depth: 0
+          fetch-depth: 2
       - name: Set up Node.js
         uses: actions/setup-node@v4
         with:
@@ -30,7 +30,15 @@ jobs:
       - name: Restore active fixtures from preserved shards
         run: node scripts/restore-matches.mjs
       - name: Check whitespace and patch integrity
-        run: git diff --check origin/main...HEAD
+        shell: bash
+        run: |
+          set -euo pipefail
+          if [ "${GITHUB_EVENT_NAME}" = "pull_request" ]; then
+            git fetch --no-tags --depth=1 origin "${GITHUB_BASE_REF}"
+            git diff --check "origin/${GITHUB_BASE_REF}...HEAD"
+          else
+            git show --format= --check HEAD
+          fi
       - name: Check JavaScript syntax without calling APIs
         shell: bash
         run: |
