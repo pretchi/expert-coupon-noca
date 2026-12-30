@@ -32,6 +32,7 @@ on:
       - "config/agent-prompts.json"
       - "analysis.html"
       - "tests/**"
+      - ".github/workflows/agents.yml"
   schedule:
     - cron: "13 */2 * * *"
   workflow_run:
