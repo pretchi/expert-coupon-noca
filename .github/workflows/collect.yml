@@ -40,7 +40,6 @@ on:
       - "sw.js"
       - "scripts/archive.mjs"
       - "scripts/match-time-policy.mjs"
-      - ".github/workflows/collect.yml"
   schedule:
     - cron: "17 * * * *"
   workflow_dispatch:
