@@ -7,7 +7,7 @@ function trustedHomeTeamLogoUrl(value){try{const u=new URL(String(value||''));co
 async function applyTeamBadges(rows){
  try{const response=await fetch('./data/sportapi-team-logos.json?v=3',{cache:'no-store'});if(response.ok){const payload=await response.json();homeTeamLogoRegistry=payload&&payload.teams&&typeof payload.teams==='object'?payload.teams:homeTeamLogoRegistry;}}catch{}
  const resolve=(match,side)=>{
-  const sport=String(match.sport||'football').toLowerCase()==='basketball'?'basketball':'football';
+  const sport=String(match.sport||'football').toLowerCase();
   const name=normalizeHomeLogoTeam(match[side]);
   const record=(match.source_records||[]).find(row=>String(row.source||'').toLowerCase()==='sportapi.ai');
   const id=match['sportapi_'+side+'_team_id']||record?.[side+'_team_id']||null;
@@ -21,7 +21,7 @@ async function applyTeamBadges(rows){
    const u=new URL(direct),host=u.hostname.toLowerCase();
    if(u.protocol!=='https:')return null;
    if(host==='pretchi.github.io'&&u.pathname.includes('/data/team-logos/')){
-    const file=u.pathname.split('/').pop(),m=file.match(/^(football|basketball)-(\\d+)\\.(?:png|svg|webp|jpe?g)$/i);
+    const file=u.pathname.split('/').pop(),m=file.match(/^([a-z0-9_-]+)-(\\d+)\\.(?:png|svg|webp|jpe?g)$/i);
     if(!m||m[1].toLowerCase()!==sport)return null;
     const owner=homeTeamLogoRegistry[sport+':'+m[2]];
     return valid(owner)&&owner.url===u.href?u.href:null;
@@ -97,7 +97,7 @@ function competitionMarkup(m){
  const info=competitionInfo(m);
  return '<span class="competition">'+(info.flag?'<span class="competition-flag" title="'+esc(info.country)+'">'+info.flag+'</span>':'')+'<span class="competition-name">'+esc(m.competition||m.sport)+'</span></span>';
 }
-function valid(m){const hasSource=Boolean(/^https?:\/\//i.test(m?.source_url||'')||(Array.isArray(m?.source_records)&&m.source_records.some(x=>/^https?:\/\//i.test(x?.source_url||x?.url||''))));return m&&hasSource&&typeof m.home==='string'&&typeof m.away==='string'&&m.home.trim()&&m.away.trim()&&['football','basketball','tennis'].includes(m.sport)&&m.date&&Number.isFinite(Date.parse(m.date));}
+function valid(m){const hasSource=Boolean(/^https?:\/\//i.test(m?.source_url||'')||(Array.isArray(m?.source_records)&&m.source_records.some(x=>/^https?:\/\//i.test(x?.source_url||x?.url||''))));return m&&hasSource&&typeof m.home==='string'&&typeof m.away==='string'&&m.home.trim()&&m.away.trim()&&typeof m.sport==='string'&&m.sport.trim()&&m.date&&Number.isFinite(Date.parse(m.date));}
 function priorityScore(m){
  const now=Date.now(),kick=Date.parse(m.date),hours=(kick-now)/3600000;
  if(m.status!=='upcoming'||!Number.isFinite(kick)||hours<0)return 0;
