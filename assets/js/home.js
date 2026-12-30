@@ -589,7 +589,7 @@ async function toggleMatchDetails(m){
  const shell=modal.querySelector('.dossier-shell');
  const force=(el,prop,value)=>el.style.setProperty(prop,value,'important');
  force(modal,'position','fixed');force(modal,'inset','0');force(modal,'left','0');force(modal,'top','0');
- force(modal,'right','0');force(modal,'bottom','0');force(modal,'transform','none');force(modal,'translate','none');
+ force(modal,'right','0');force(modal,'bottom','0');force(modal,'transform','none');
  force(modal,'box-sizing','border-box');force(modal,'width','100vw');force(modal,'min-width','100vw');
  force(modal,'max-width','100vw');force(modal,'height','100dvh');force(modal,'min-height','100dvh');
  force(modal,'max-height','100dvh');force(modal,'margin','0');force(modal,'padding','8px');
