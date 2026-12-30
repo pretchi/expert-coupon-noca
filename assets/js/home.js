@@ -588,18 +588,19 @@ async function toggleMatchDetails(m){
     sans dépendre des règles natives de centrage de <dialog> sur Android. */
  const shell=modal.querySelector('.dossier-shell');
  const force=(el,prop,value)=>el.style.setProperty(prop,value,'important');
- force(modal,'position','fixed');force(modal,'inset','0');force(modal,'left','0');force(modal,'top','0');
- force(modal,'right','0');force(modal,'bottom','0');force(modal,'transform','none');
- force(modal,'box-sizing','border-box');force(modal,'width','100vw');force(modal,'min-width','100vw');
- force(modal,'max-width','100vw');force(modal,'height','100dvh');force(modal,'min-height','100dvh');
- force(modal,'max-height','100dvh');force(modal,'margin','0');force(modal,'padding','8px');
- force(modal,'border','0');force(modal,'border-radius','0');force(modal,'overflow','auto');
+ force(modal,'position','fixed');force(modal,'left','50%');force(modal,'top','50%');
+ force(modal,'right','auto');force(modal,'bottom','auto');force(modal,'inset','auto');
+ force(modal,'transform','translate(-50%,-50%)');
+ force(modal,'box-sizing','border-box');force(modal,'width','min(720px,calc(100vw - 16px))');
+ force(modal,'min-width','0');force(modal,'max-width','720px');force(modal,'height','auto');
+ force(modal,'min-height','0');force(modal,'max-height','92dvh');
+ force(modal,'margin','0');force(modal,'padding','0');force(modal,'overflow','auto');
  force(modal,'background','rgba(5,13,24,.78)');force(modal,'z-index','2147483000');
- force(modal,'display','flex');force(modal,'align-items','center');force(modal,'justify-content','center');
+ force(modal,'display','block');
  if(shell){
-  force(shell,'box-sizing','border-box');force(shell,'width','min(960px,100%)');
-  force(shell,'min-width','0');force(shell,'max-width','960px');force(shell,'height','auto');
-  force(shell,'max-height','calc(100dvh - 16px)');force(shell,'margin','auto');
+  force(shell,'box-sizing','border-box');force(shell,'width','100%');
+  force(shell,'min-width','0');force(shell,'max-width','100%');force(shell,'height','auto');
+  force(shell,'max-height','92dvh');force(shell,'margin','0');
   force(shell,'overflow-x','hidden');force(shell,'overflow-y','auto');
  }
  if(!modal.open){
