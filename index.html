@@ -659,48 +659,6 @@ dialog#modal.inline-details .dossier-nav{position:static}
 }
 @media(prefers-reduced-motion:no-preference){dialog#modal[open]:not(.inline-details){animation:ecDossierEnter .22s cubic-bezier(.2,.8,.2,1)}@keyframes ecDossierEnter{from{opacity:0;transform:translateY(14px) scale(.985)}to{opacity:1;transform:translateY(0) scale(1)}}}
 </style>
-<style id="match-dialog-position-fix">
-/* Toutes les fiches s'ouvrent en fenêtre modale centrée, jamais dans une carte */
-dialog#modal:not(.inline-details){position:fixed;inset:0;margin:auto;max-height:min(92dvh,900px);overscroll-behavior:contain}
-dialog#modal:not(.inline-details)[open]{display:block}
-@media(max-width:680px){
- dialog#modal:not(.inline-details){width:calc(100vw - 16px);max-width:none;max-height:calc(100dvh - 20px);margin:auto;border-radius:18px}
- dialog#modal .dossier-shell{min-height:0}
-}
-</style>
-<style id="match-dialog-final-layout">
-/* Positionnement explicite et stable sur navigateurs Android */
-html:has(dialog#modal[open]),body:has(dialog#modal[open]){overflow:hidden}
-dialog#modal:not(.inline-details){
- position:fixed!important;inset:0!important;transform:none!important;
- width:min(960px,calc(100vw - 24px))!important;height:min(90dvh,900px)!important;
- max-width:calc(100vw - 24px)!important;max-height:90dvh!important;
- margin:auto!important;padding:0!important;overflow-x:hidden!important;overflow-y:auto!important;
- display:none;border:1px solid #dce4e8!important;border-radius:20px!important;
- background:#f3f5f7!important;box-shadow:0 24px 80px #02081780!important;
- overscroll-behavior:contain;scrollbar-width:thin
-}
-dialog#modal:not(.inline-details)[open]{display:block!important;animation:none!important}
-dialog#modal:not(.inline-details)::backdrop{background:rgba(5,13,24,.78);backdrop-filter:blur(5px)}
-dialog#modal .dossier-shell{width:100%;min-height:100%;display:flex;flex-direction:column}
-dialog#modal .dossier-toolbar{position:sticky;top:0;z-index:50;flex:none;min-height:58px}
-dialog#modal .match-hero{flex:none}
-dialog#modal .dossier-nav{position:sticky;top:58px;z-index:40;flex:none}
-dialog#modal .dossier-body{flex:none}
-dialog#modal .dossier-foot{margin-top:auto}
-@media(max-width:680px){
- dialog#modal:not(.inline-details){width:calc(100vw - 16px)!important;max-width:calc(100vw - 16px)!important;height:calc(100dvh - 20px)!important;max-height:calc(100dvh - 20px)!important;border-radius:16px!important}
- dialog#modal .dossier-toolbar{min-height:52px;padding:8px 10px}
- dialog#modal .dossier-brand{gap:7px}
- dialog#modal #analysisState{font-size:9px;padding:5px 7px}
- dialog#modal .close{padding:7px 9px;font-size:11px}
- dialog#modal .dossier-nav{top:52px;gap:6px;padding:8px 9px}
- dialog#modal .dossier-body{display:block;padding:4px 10px 12px}
- dialog#modal .dossier-body>.predictionbox{margin:8px 0;padding:12px}
- dialog#modal .prediction-feature{margin:9px 10px 0;padding:12px}
- dialog#modal .dossier-foot{padding:10px 12px 14px}
-}
-</style>
 <style id="all-rubrics-analysis-style-home">
 /* Même fiche lisible que la rubrique Analyses */
 dialog#modal .predictionbox{background:#e5e5e5!important;border-color:#c9c9c9!important}
@@ -1165,41 +1123,4 @@ dialog#modal .analysisnote small{font-size:10px!important;font-weight:850!import
 }
 </style>
 
-<style id="match-dialog-centered-window">
-/* Centrage natif stable de la fiche de détail dans la fenêtre du navigateur. */
-dialog#modal:not(.inline-details){
- position:fixed!important;
- inset:0!important;
- margin:auto!important;
- box-sizing:border-box!important;
- width:calc(100% - 24px)!important;
- max-width:600px!important;
- max-height:90dvh!important;
- height:auto!important;
- min-height:0!important;
- overflow-y:auto!important;
- overflow-x:hidden!important;
- padding:0!important;
- border:1px solid #2a4d72!important;
- border-radius:18px!important;
- background:#0b1728!important;
- color:var(--text)!important;
- box-shadow:0 24px 80px #000b!important;
-}
-dialog#modal:not(.inline-details)[open]{display:block!important}
-dialog#modal:not(.inline-details)::backdrop{
- background:#020711c9!important;
- backdrop-filter:blur(5px);
-}
-dialog#modal:not(.inline-details)>.dossier-shell{
- display:flex!important;
- flex-direction:column!important;
- width:100%!important;
- height:auto!important;
- min-height:0!important;
- max-height:90dvh!important;
- margin:0!important;
- overflow:visible!important;
-}
-</style>
 </body></html>
