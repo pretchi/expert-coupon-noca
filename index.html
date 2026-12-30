@@ -1183,10 +1183,10 @@ dialog#modal:not(.inline-details){
 dialog#modal:not(.inline-details)[open]{display:grid!important;place-items:center!important}
 dialog#modal:not(.inline-details)::backdrop{background:transparent!important}
 dialog#modal:not(.inline-details)>.dossier-shell{
- box-sizing:border-box!important;position:relative!important;left:auto!important;right:auto!important;transform:none!important;
- justify-self:center!important;align-self:center!important;flex:none!important;
- width:min(960px,calc(100vw - 20px))!important;min-width:0!important;max-width:960px!important;
- height:auto!important;min-height:0!important;max-height:calc(100dvh - 20px)!important;
+ box-sizing:border-box!important;position:fixed!important;left:50vw!important;top:50dvh!important;right:auto!important;
+ transform:translate(-50%,-50%)!important;justify-self:auto!important;align-self:auto!important;flex:none!important;
+ width:min(960px,calc(100vw - 16px))!important;min-width:0!important;max-width:960px!important;
+ height:auto!important;min-height:0!important;max-height:calc(100dvh - 16px)!important;
  margin:0!important;overflow-x:hidden!important;overflow-y:auto!important;
  border:1px solid #dce4e8!important;border-radius:18px!important;
  background:#f3f5f7!important;box-shadow:0 24px 80px #02081780!important;
@@ -1195,7 +1195,7 @@ dialog#modal:not(.inline-details)>.dossier-shell{
  dialog#modal:not(.inline-details){padding:8px!important}
  dialog#modal:not(.inline-details)>.dossier-shell{
   width:calc(100vw - 16px)!important;max-width:calc(100vw - 16px)!important;
-  justify-self:center!important;margin:0!important;
+  left:50vw!important;top:50dvh!important;transform:translate(-50%,-50%)!important;margin:0!important;
   max-height:calc(100dvh - 16px)!important;border-radius:15px!important;
  }
  dialog#modal .dossier-toolbar{gap:6px!important;padding:8px!important}
