@@ -1017,6 +1017,11 @@ dialog#modal .match-hero{
   <p id="modalSub" class="hint"></p>
  </section>
 
+ <div class="dossier-priority">
+  <section class="predictionbox" id="diagnosticSection"><h4>Diagnostic et décision</h4><div id="diagnostic" class="analysisnote"></div></section>
+  <section class="predictionbox" id="marketsSection"><h4>Marchés à examiner</h4><p class="hint">Les marchés ne sont évalués que si l’historique nécessaire est disponible et vérifié.</p><div id="marketChoice"></div><div id="marketlist" class="marketlist"></div></section>
+</div>
+
  <details class="match-info">
   <summary>Informations complètes de la rencontre</summary>
   <div class="detailgrid" id="detailgrid"></div>
@@ -1039,8 +1044,6 @@ dialog#modal .match-hero{
  </nav>
  <section class="predictionbox" id="grokStatsSection"><h4>Statistiques du match avec GROK</h4><p class="hint">Recherche externe déclenchée uniquement à ta demande pour cette rencontre. GROK ne fait aucun pronostic.</p><button type="button" class="secondary" id="askGrokStats">Demander les statistiques à GROK</button><p class="hint" id="grokStatsStatus" aria-live="polite">GROK en attente.</p><pre id="grokStatsResult"></pre><div id="grokStatsSources" class="hint"></div></section>
  <div class="dossier-body">
-  <section class="predictionbox" id="diagnosticSection"><h4>Diagnostic et décision</h4><div id="diagnostic" class="analysisnote"></div></section>
-  <section class="predictionbox" id="marketsSection"><h4>Marchés à examiner</h4><p class="hint">Les marchés ne sont évalués que si l’historique nécessaire est disponible et vérifié.</p><div id="marketChoice"></div><div id="marketlist" class="marketlist"></div></section>
   <section class="predictionbox" id="formSection"><h4>Forme récente et comparaison</h4><p class="hint">Résultats terminés, bilans et indicateurs par équipe lorsque les données sont disponibles.</p><div id="liveAnalysis" class="analysisnote">Chargement des données sportives…</div></section>
   <section class="predictionbox" id="h2hSection"><h4>Confrontations directes</h4><p class="hint">Historique confirmé par identifiant ; contexte descriptif, jamais injecté dans les probabilités.</p><div id="headToHeadPanel" class="analysisnote">Vérification des confrontations…</div></section>
   <section class="predictionbox" id="eventSection"><h4>Statistiques détaillées et événements</h4><p class="hint">Tirs, tirs cadrés, corners, cartons, fautes, touches, coups francs, possession et buts par mi-temps, uniquement si vérifiés.</p><div id="eventStatsPanel" class="analysisnote"></div></section>
@@ -1302,6 +1305,18 @@ body .daymatches .match .matchmeta span,
 body .match.compact-match .compact-status{
  color:#f1f4e9!important;
 }
+</style>
+
+
+<style id="expert-coupon-priority-sections">
+/* Fiche match : diagnostic et marchés visibles immédiatement après l'affiche */
+dialog#modal .dossier-priority{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px;margin:14px 0 18px;align-items:start}
+dialog#modal .dossier-priority .predictionbox{margin:0;padding:14px;background:#fff!important;border:1px solid #cbd5bd!important;border-radius:13px!important;min-width:0}
+dialog#modal .dossier-priority .predictionbox h4{margin:0 0 9px;color:#465735!important;font-size:15px}
+dialog#modal .dossier-priority #diagnostic{min-height:76px}
+dialog#modal .dossier-priority #marketChoice,
+dialog#modal .dossier-priority #marketlist{margin-top:8px}
+@media(max-width:650px){dialog#modal .dossier-priority{grid-template-columns:minmax(0,1fr);gap:10px;margin:12px 0 16px}}
 </style>
 
 </body></html>
