@@ -1319,4 +1319,33 @@ dialog#modal .dossier-priority #marketlist{margin-top:8px}
 @media(max-width:650px){dialog#modal .dossier-priority{grid-template-columns:minmax(0,1fr);gap:10px;margin:12px 0 16px}}
 </style>
 
+
+<style id="expert-coupon-priority-no-blue">
+/* Retirer les fonds bleus des blocs Diagnostic et décision / Marchés à examiner */
+dialog#modal .dossier-priority,
+dialog#modal .dossier-priority .predictionbox,
+dialog#modal .dossier-priority #diagnostic,
+dialog#modal .dossier-priority #marketChoice,
+dialog#modal .dossier-priority #marketlist,
+dialog#modal .dossier-priority .analysisnote,
+dialog#modal .dossier-priority .market,
+dialog#modal .dossier-priority .market.featured,
+dialog#modal .dossier-priority .marketlist>*{
+ background:#fff!important;
+ background-image:none!important;
+ color:#34412a!important;
+ border-color:#d5ddc9!important;
+ box-shadow:none!important;
+}
+dialog#modal .dossier-priority h4,
+dialog#modal .dossier-priority h4 *,
+dialog#modal .dossier-priority .analysisnote *,
+dialog#modal .dossier-priority #marketChoice *,
+dialog#modal .dossier-priority #marketlist *{
+ color:#34412a!important;
+}
+dialog#modal .dossier-priority .market-kicker{color:#657548!important}
+dialog#modal .dossier-priority .predictionbox{border:1px solid #d5ddc9!important}
+</style>
+
 </body></html>
