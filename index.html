@@ -1024,7 +1024,7 @@ dialog#modal .match-hero{
  </details>
  <section class="prediction-feature"><h4>Projection et lecture statistique</h4><div id="predictionPanel"></div></section>
   <nav class="dossier-nav" aria-label="Sections du dossier">
-  <a href="#diagnosticSection">Diagnostic</a><a href="#marketsSection">Marchés</a><a href="#formSection">Forme</a><a href="#h2hSection">Confrontations</a><a href="#eventSection">Statistiques</a><a href="#localAiBox">Joueurs</a><a href="#grokStatsSection">GROK</a><a href="#localAiAnalysisBox">Analyse IA</a><a href="#sourcesSection">Sources</a>
+  <a href="#diagnosticSection">Diagnostic</a><a href="#marketsSection">Marchés</a><a href="#formSection">Forme</a><a href="#h2hSection">Confrontations</a><a href="#eventSection">Statistiques</a><a href="#localAiBox">Joueurs</a><a href="#groqChatSection">Chat Groq</a><a href="#grokStatsSection">GROK</a><a href="#localAiAnalysisBox">Analyse IA</a><a href="#sourcesSection">Sources</a>
  </nav>
 <div class="dossier-priority">
   <section class="predictionbox" id="diagnosticSection"><h4>Diagnostic et décision</h4><div id="diagnostic" class="analysisnote"></div></section>
@@ -1036,13 +1036,8 @@ dialog#modal .match-hero{
   <section class="predictionbox" id="eventSection"><h4>Statistiques détaillées et événements</h4><p class="hint">Tirs, tirs cadrés, corners, cartons, fautes, touches, coups francs, possession et buts par mi-temps, uniquement si vérifiés.</p><div id="eventStatsPanel" class="analysisnote"></div></section>
   <section class="predictionbox" id="localAiBox"><h4>Joueurs, buteurs et passeurs</h4><p class="hint">Joueurs identifiés, buts, passes décisives et minutes si la source fournit ces données.</p><div id="playerStatsPanel" class="analysisnote"><p class="hint">Chargement des données individuelles vérifiées…</p></div>
 
-    <div class="dossier-divider"></div><h4 style="margin-top:16px">Chat direct avec Groq</h4>
-    <p class="hint">Pose tes questions sur cette rencontre ou discute avec Groq. La conversation utilise la fiche statistique du match ouvert.</p>
-    <div id="groqChatMessages" class="groq-chat-messages" aria-live="polite"><div class="groq-chat-message assistant">Bonjour ! Je suis prêt à discuter de cette rencontre. Que veux-tu savoir ?</div></div>
-    <div class="groq-chat-compose"><input id="groqChatInput" type="text" maxlength="1200" placeholder="Écris ton message à Groq…" aria-label="Message à Groq"><button type="button" class="primary" id="groqChatSend">Envoyer</button></div>
-    <p class="hint" id="groqChatStatus" aria-live="polite">Chat Groq prêt · lié au match ouvert.</p>
-
   </section>
+  <section class="predictionbox" id="groqChatSection"><h4>Chat direct avec Groq</h4><p class="hint">Pose tes questions sur cette rencontre ou discute avec Groq. La conversation utilise la fiche statistique du match ouvert.</p><div id="groqChatMessages" class="groq-chat-messages" aria-live="polite"><div class="groq-chat-message assistant">Bonjour ! Je suis prêt à discuter de cette rencontre. Que veux-tu savoir ?</div></div><div class="groq-chat-compose"><input id="groqChatInput" type="text" maxlength="1200" placeholder="Écris ton message à Groq…" aria-label="Message à Groq"><button type="button" class="primary" id="groqChatSend">Envoyer</button></div><p class="hint" id="groqChatStatus" aria-live="polite">Chat Groq prêt · lié au match ouvert.</p></section>
   <section class="predictionbox" id="grokStatsSection"><h4>Statistiques du match avec GROK</h4><p class="hint">Recherche externe déclenchée uniquement à ta demande pour cette rencontre. GROK ne fait aucun pronostic.</p><button type="button" class="secondary" id="askGrokStats">Demander les statistiques à GROK</button><p class="hint" id="grokStatsStatus" aria-live="polite">GROK en attente.</p><pre id="grokStatsResult"></pre><div id="grokStatsSources" class="hint"></div></section>
   <section class="predictionbox" id="localAiAnalysisBox">
   <h4>Analyse sportive par IA · Ollama</h4>
@@ -1060,7 +1055,7 @@ dialog#modal .match-hero{
  </div>
  <p class="dossier-foot">Données manquantes = non disponibles, jamais remplacées par des chiffres inventés. Les cotes des bookmakers ne dictent pas le diagnostic.</p>
 </div>
-</dialog><script src="./assets/js/home.js?v=32" defer></script>
+</dialog><script src="./assets/js/home.js?v=33" defer></script>
 <script>
 (function(){
  const clock=document.getElementById('siteClock');
