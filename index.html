@@ -952,18 +952,10 @@ body .site-nav a.active,body .site-nav a.navactive,body .workspace-nav a.active{
 </style>
 
 <style id="ec-match-sheet-blue-only">
-/* Fiche de match : ajustement du bleu uniquement, sans toucher aux autres couleurs. */
-dialog#modal{background:#0b1728!important;border-color:#35516e!important;color:#edf4ff!important}
-dialog#modal .match-hero{background:radial-gradient(ellipse at 50% 0%,#183453 0%,transparent 70%),linear-gradient(145deg,#14263d,#09182b)!important}
-dialog#modal .dossier-shell{background:#0b1728!important}
-dialog#modal .dossier-toolbar{background:#071629f2!important;border-color:#244363!important}
-dialog#modal .dossier-body{background:#0b1728!important}
-dialog#modal .dossier-section,
-dialog#modal .predictionbox,
-dialog#modal .analysisnote,
-dialog#modal .market,
-dialog#modal .prediction-grid>div,
-dialog#modal .detailgrid>div{background:linear-gradient(145deg,#14263d,#0d192a)!important;border-color:#263851!important}
+/* Fiche de match : seule la zone bleue/verte de l'affiche passe au bleu du Calendrier. */
+dialog#modal .match-hero{
+ background:radial-gradient(ellipse at 50% 0%,#183453 0%,transparent 70%),linear-gradient(145deg,#14263d,#09182b)!important;
+}
 </style>
 
 </head>
