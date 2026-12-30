@@ -1017,32 +1017,19 @@ dialog#modal .match-hero{
   <p id="modalSub" class="hint"></p>
  </section>
 
- <div class="dossier-priority">
-  <section class="predictionbox" id="diagnosticSection"><h4>Diagnostic et décision</h4><div id="diagnostic" class="analysisnote"></div></section>
-  <section class="predictionbox" id="marketsSection"><h4>Marchés à examiner</h4><p class="hint">Les marchés ne sont évalués que si l’historique nécessaire est disponible et vérifié.</p><div id="marketChoice"></div><div id="marketlist" class="marketlist"></div></section>
-</div>
 
  <details class="match-info">
   <summary>Informations complètes de la rencontre</summary>
   <div class="detailgrid" id="detailgrid"></div>
  </details>
  <section class="prediction-feature"><h4>Projection et lecture statistique</h4><div id="predictionPanel"></div></section>
-<section class="predictionbox" id="localAiAnalysisBox">
-  <h4>Analyse sportive par IA · Ollama</h4>
-  <p class="hint">L’analyse de la rencontre apparaît ici, en haut de l’affiche. Groq n’intervient plus dans les pronostics.</p>
-  <label for="aiEngineSelect" class="hint">Moteur d’analyse</label>
-  <select id="aiEngineSelect" aria-label="Choisir le moteur d’analyse" style="width:100%;max-width:280px;margin:6px 0 12px;padding:10px;border-radius:10px;background:#111;color:#f5f0e6;border:1px solid #806b3e"><option value="ollama" selected>Ollama · téléphone</option></select>
-  <button type="button" class="primary" id="askLocalAi">Lancer l’analyse Ollama</button>
-  <p class="hint" id="localAiStatus" aria-live="polite">Analyse en attente.</p>
-  <pre id="localAiResult"></pre>
-  <div class="dossier-divider"></div>
-  <button type="button" class="secondary" id="instantDiagnostic">Afficher le diagnostic instantané</button>
-  <pre id="instantResult"></pre>
- </section>
   <nav class="dossier-nav" aria-label="Sections du dossier">
-  <a href="#diagnosticSection">Diagnostic</a><a href="#marketsSection">Marchés</a><a href="#formSection">Forme</a><a href="#h2hSection">Confrontations</a><a href="#eventSection">Statistiques</a><a href="#grokStatsSection">GROK</a><a href="#localAiAnalysisBox">Analyse IA</a><a href="#sourcesSection">Sources</a>
+  <a href="#diagnosticSection">Diagnostic</a><a href="#marketsSection">Marchés</a><a href="#formSection">Forme</a><a href="#h2hSection">Confrontations</a><a href="#eventSection">Statistiques</a><a href="#localAiBox">Joueurs</a><a href="#grokStatsSection">GROK</a><a href="#localAiAnalysisBox">Analyse IA</a><a href="#sourcesSection">Sources</a>
  </nav>
- <section class="predictionbox" id="grokStatsSection"><h4>Statistiques du match avec GROK</h4><p class="hint">Recherche externe déclenchée uniquement à ta demande pour cette rencontre. GROK ne fait aucun pronostic.</p><button type="button" class="secondary" id="askGrokStats">Demander les statistiques à GROK</button><p class="hint" id="grokStatsStatus" aria-live="polite">GROK en attente.</p><pre id="grokStatsResult"></pre><div id="grokStatsSources" class="hint"></div></section>
+<div class="dossier-priority">
+  <section class="predictionbox" id="diagnosticSection"><h4>Diagnostic et décision</h4><div id="diagnostic" class="analysisnote"></div></section>
+  <section class="predictionbox" id="marketsSection"><h4>Marchés à examiner</h4><p class="hint">Les marchés ne sont évalués que si l’historique nécessaire est disponible et vérifié.</p><div id="marketChoice"></div><div id="marketlist" class="marketlist"></div></section>
+</div>
  <div class="dossier-body">
   <section class="predictionbox" id="formSection"><h4>Forme récente et comparaison</h4><p class="hint">Résultats terminés, bilans et indicateurs par équipe lorsque les données sont disponibles.</p><div id="liveAnalysis" class="analysisnote">Chargement des données sportives…</div></section>
   <section class="predictionbox" id="h2hSection"><h4>Confrontations directes</h4><p class="hint">Historique confirmé par identifiant ; contexte descriptif, jamais injecté dans les probabilités.</p><div id="headToHeadPanel" class="analysisnote">Vérification des confrontations…</div></section>
@@ -1056,6 +1043,19 @@ dialog#modal .match-hero{
     <p class="hint" id="groqChatStatus" aria-live="polite">Chat Groq prêt · lié au match ouvert.</p>
 
   </section>
+  <section class="predictionbox" id="grokStatsSection"><h4>Statistiques du match avec GROK</h4><p class="hint">Recherche externe déclenchée uniquement à ta demande pour cette rencontre. GROK ne fait aucun pronostic.</p><button type="button" class="secondary" id="askGrokStats">Demander les statistiques à GROK</button><p class="hint" id="grokStatsStatus" aria-live="polite">GROK en attente.</p><pre id="grokStatsResult"></pre><div id="grokStatsSources" class="hint"></div></section>
+  <section class="predictionbox" id="localAiAnalysisBox">
+  <h4>Analyse sportive par IA · Ollama</h4>
+  <p class="hint">L’analyse de la rencontre apparaît ici, en haut de l’affiche. Groq n’intervient plus dans les pronostics.</p>
+  <label for="aiEngineSelect" class="hint">Moteur d’analyse</label>
+  <select id="aiEngineSelect" aria-label="Choisir le moteur d’analyse" style="width:100%;max-width:280px;margin:6px 0 12px;padding:10px;border-radius:10px;background:#111;color:#f5f0e6;border:1px solid #806b3e"><option value="ollama" selected>Ollama · téléphone</option></select>
+  <button type="button" class="primary" id="askLocalAi">Lancer l’analyse Ollama</button>
+  <p class="hint" id="localAiStatus" aria-live="polite">Analyse en attente.</p>
+  <pre id="localAiResult"></pre>
+  <div class="dossier-divider"></div>
+  <button type="button" class="secondary" id="instantDiagnostic">Afficher le diagnostic instantané</button>
+  <pre id="instantResult"></pre>
+ </section>
   <section class="predictionbox sources-section" id="sourcesSection"><h4>Sources et preuves</h4><p class="hint">Sources de calendrier, historiques et statistiques réellement utilisées.</p><div id="sourcegroups"></div></section>
  </div>
  <p class="dossier-foot">Données manquantes = non disponibles, jamais remplacées par des chiffres inventés. Les cotes des bookmakers ne dictent pas le diagnostic.</p>

@@ -401,7 +401,8 @@ function detail(m){
  setDialogBadge($('dialogAwayBadge'),'away',m.away);
  $('dialogKickoff').textContent=fmt(m.date);
  const basketball=m.sport==='basketball'?m.basketball_analysis:null;
- const hasStats=m.sport==='basketball'?!!(basketball?.home?.sample_size&&basketball?.away?.sample_size):!!((m.statistics&&typeof m.statistics==='object'&&Object.keys(m.statistics).length)||m.home_record||m.away_record);
+ const verifiedFootball=m?.verified_statistics||{};
+ const hasStats=m.sport==='basketball'?!!(basketball?.home?.sample_size&&basketball?.away?.sample_size):!!((m.statistics&&typeof m.statistics==='object'&&Object.keys(m.statistics).length)||Number(verifiedFootball.home?.sample_size)>0||Number(verifiedFootball.away?.sample_size)>0||m.home_record||m.away_record);
  const hasForm=m.sport==='basketball'?!!(basketball?.home?.last5?.sample_size||basketball?.away?.last5?.sample_size):!!(m.home_form||m.away_form||m.recent_form);
  const hasH2H=!!(m.head_to_head||m.h2h||m.sportscore_context?.head_to_head);
  const checks=[
@@ -412,7 +413,7 @@ function detail(m){
   ['Statistiques récentes',hasStats],
   ['Forme récente',hasForm],
   ['Confrontations directes',hasH2H],
-  ...(m.sport==='football'?[['Tirs cadrés récents',!!(m.statistics?.home?.shots_on_target_per_match!==undefined&&m.statistics?.away?.shots_on_target_per_match!==undefined)],['Corners récents',!!(m.statistics?.home?.corners_per_match!==undefined&&m.statistics?.away?.corners_per_match!==undefined)]]:[])
+  ...(m.sport==='football'?[['Tirs cadrés récents',!!((m.statistics?.home?.shots_on_target_per_match!==undefined&&m.statistics?.away?.shots_on_target_per_match!==undefined)||(Number(verifiedFootball.home?.metrics?.shotsOnTarget?.sample_size)>0&&Number(verifiedFootball.away?.metrics?.shotsOnTarget?.sample_size)>0))],['Corners récents',!!((m.statistics?.home?.corners_per_match!==undefined&&m.statistics?.away?.corners_per_match!==undefined)||(Number(verifiedFootball.home?.metrics?.wonCorners?.sample_size)>0&&Number(verifiedFootball.away?.metrics?.wonCorners?.sample_size)>0))]]:[])
  ];
  const missing=checks.filter(x=>!x[1]).map(x=>x[0]);
  $('dialogState').textContent=hasStats||hasForm||hasH2H?'Données à recouper':'Diagnostic limité';
