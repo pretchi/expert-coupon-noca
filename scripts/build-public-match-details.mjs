@@ -23,44 +23,68 @@ for (const match of matches) {
 }
 
 const outputDir = path.join(dataDir, "match-details");
-await fs.rm(outputDir, { recursive: true, force: true });
-await fs.mkdir(outputDir, { recursive: true });
+const stagingDir = path.join(dataDir, ".match-details-staging");
+const backupDir = path.join(dataDir, ".match-details-backup");
+await fs.rm(stagingDir, { recursive: true, force: true });
+await fs.rm(backupDir, { recursive: true, force: true });
+await fs.mkdir(stagingDir, { recursive: true });
 
 let written = 0;
 let missing = 0;
 let totalBytes = 0;
-for (const day of days) {
-  const date = String(day.date || "");
-  if (!/^\d{4}-\d{2}-\d{2}$/.test(date)) {
-    throw new Error("Invalid calendar day key: " + date);
-  }
-  const dayDir = path.join(outputDir, date);
-  await fs.mkdir(dayDir, { recursive: true });
-  for (const calendarMatch of (Array.isArray(day.matches) ? day.matches : [])) {
-    const detail = byId.get(String(calendarMatch.id || ""));
-    if (!detail) {
-      missing++;
-      continue;
+try {
+  for (const day of days) {
+    const date = String(day.date || "");
+    if (!/^\\d{4}-\\d{2}-\\d{2}$/.test(date)) {
+      throw new Error("Invalid calendar day key: " + date);
     }
-    const sport = String(detail.sport || "").toLowerCase();
-    if (!new Set(["football", "basketball"]).has(sport)) {
-      throw new Error("Unsupported sport in public detail shard: " + detail.sport);
+    const dayDir = path.join(stagingDir, date);
+    await fs.mkdir(dayDir, { recursive: true });
+    for (const calendarMatch of (Array.isArray(day.matches) ? day.matches : [])) {
+      const detail = byId.get(String(calendarMatch.id || ""));
+      if (!detail) {
+        missing++;
+        continue;
+      }
+      const sport = String(detail.sport || "").toLowerCase();
+      if (!new Set(["football", "basketball"]).has(sport)) {
+        throw new Error("Unsupported sport in public detail shard: " + detail.sport);
+      }
+      const verifiedStatistics = matchStatistics.fixtures?.[String(detail.id)];
+      const eventMarkets = verifiedStatistics?.event_prediction_markets;
+      const row = {
+        ...detail,
+        ...(verifiedStatistics ? { verified_statistics: verifiedStatistics } : {}),
+        ...(eventMarkets ? { event_prediction_markets: eventMarkets } : {})
+      };
+      const fileKey = Buffer.from(String(detail.id), "utf8").toString("base64url");
+      const serialized = JSON.stringify(row) + "\\n";
+      await fs.writeFile(path.join(dayDir, fileKey + ".json"), serialized);
+      totalBytes += Buffer.byteLength(serialized);
+      written++;
     }
-    const verifiedStatistics = matchStatistics.fixtures?.[String(detail.id)];
-    const eventMarkets = verifiedStatistics?.event_prediction_markets;
-    const row = {
-      ...detail,
-      ...(verifiedStatistics ? { verified_statistics: verifiedStatistics } : {}),
-      ...(eventMarkets ? { event_prediction_markets: eventMarkets } : {})
-    };
-    const fileKey = Buffer.from(String(detail.id), "utf8").toString("base64url");
-    const content = JSON.stringify(row) + "\n";
-    await fs.writeFile(path.join(dayDir, fileKey + ".json"), content);
-    totalBytes += Buffer.byteLength(content);
-    written++;
   }
+  if (missing) {
+    throw new Error("Public detail files are incomplete: " + missing + " calendar fixtures have no detailed record.");
+  }
+
+  // Never delete the published details until the complete replacement has been built.
+  let hadPrevious = false;
+  try {
+    await fs.rename(outputDir, backupDir);
+    hadPrevious = true;
+  } catch (error) {
+    if (error.code !== "ENOENT") throw error;
+  }
+  try {
+    await fs.rename(stagingDir, outputDir);
+  } catch (error) {
+    if (hadPrevious) await fs.rename(backupDir, outputDir);
+    throw error;
+  }
+  await fs.rm(backupDir, { recursive: true, force: true });
+  console.log("Built", written, "individual public match-detail files across", days.length, "days;", totalBytes, "bytes total.");
+} catch (error) {
+  await fs.rm(stagingDir, { recursive: true, force: true });
+  throw error;
 }
-if (missing) {
-  throw new Error("Public detail files are incomplete: " + missing + " calendar fixtures have no detailed record.");
-}
-console.log("Built", written, "individual public match-detail files across", days.length, "days;", totalBytes, "bytes total.");
