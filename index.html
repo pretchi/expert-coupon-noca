@@ -1166,16 +1166,24 @@ dialog#modal .analysisnote small{font-size:10px!important;font-weight:850!import
 </style>
 
 <style id="match-dialog-centered-window">
-/* Fiche Accueil : même fenêtre centrée et mêmes dimensions que la fiche Calendrier. */
+/* Centrage exact demandé pour la fiche de détail du match. */
 dialog#modal:not(.inline-details){
+ position:fixed!important;
+ top:50%!important;
+ left:50%!important;
+ right:auto!important;
+ bottom:auto!important;
+ transform:translate(-50%,-50%)!important;
+ margin:0!important;
  box-sizing:border-box!important;
- width:min(94vw,490px)!important;
- max-width:490px!important;
+ width:calc(100% - 24px)!important;
+ max-width:600px!important;
+ max-height:90dvh!important;
  height:auto!important;
- max-height:88dvh!important;
- margin:auto!important;
+ min-height:0!important;
+ overflow-y:auto!important;
+ overflow-x:hidden!important;
  padding:0!important;
- overflow:hidden!important;
  border:1px solid #2a4d72!important;
  border-radius:18px!important;
  background:#0b1728!important;
@@ -1193,25 +1201,9 @@ dialog#modal:not(.inline-details)>.dossier-shell{
  width:100%!important;
  height:auto!important;
  min-height:0!important;
- max-height:88dvh!important;
+ max-height:90dvh!important;
  margin:0!important;
- overflow-y:auto!important;
- overflow-x:hidden!important;
- overscroll-behavior:contain!important;
-}
-@media(max-width:520px){
- dialog#modal:not(.inline-details){
-  width:94vw!important;
-  max-width:490px!important;
-  max-height:88dvh!important;
-  margin:auto!important;
-  border-radius:18px!important;
- }
- dialog#modal:not(.inline-details)>.dossier-shell{
-  height:auto!important;
-  min-height:0!important;
-  max-height:88dvh!important;
- }
+ overflow:visible!important;
 }
 </style>
 </body></html>
