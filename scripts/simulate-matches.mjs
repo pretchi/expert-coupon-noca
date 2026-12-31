@@ -1,6 +1,7 @@
 import fs from "node:fs/promises";
 import { readKnowledgeDatabase } from "./knowledge-store.mjs";
 import { buildEventPredictionMarkets } from "./event-prediction-markets.mjs";
+import { deduplicateFixturesPreservingAliases, findBestFixtureStatistics } from "./fixture-statistics-merge.mjs";
 
 // Independent football simulator. Deliberately reads only verified sports results;
 // bookmaker odds, bookmaker predictions and other agents' conclusions are not inputs.
@@ -147,15 +148,12 @@ const candidates = [...fixtureById.values()]
   .filter(match => match.sport === "football" && match.home && match.away &&
     Number.isFinite(Date.parse(match.date)) && Date.parse(match.date) > now.getTime())
   .sort((a, b) => Date.parse(a.date) - Date.parse(b.date));
-const uniqueFixtures = new Map();
-for (const fixture of candidates) {
-  const key = [normalize(fixture.home), normalize(fixture.away), new Date(fixture.date).toISOString().slice(0, 16)].join("|");
-  const evidenceCount = (fixture.recent_results || []).reduce((sum, row) => sum + (row.results || []).length, 0);
-  const previous = uniqueFixtures.get(key);
-  const previousCount = previous ? (previous.recent_results || []).reduce((sum, row) => sum + (row.results || []).length, 0) : -1;
-  if (!previous || evidenceCount > previousCount) uniqueFixtures.set(key, fixture);
-}
-candidates.splice(0, candidates.length, ...uniqueFixtures.values());
+const uniqueFixtures = deduplicateFixturesPreservingAliases(
+  candidates,
+  fixture => [normalize(fixture.home), normalize(fixture.away), new Date(fixture.date).toISOString().slice(0, 16)].join("|"),
+  fixture => (fixture.recent_results || []).reduce((sum, row) => sum + (row.results || []).length, 0)
+);
+candidates.splice(0, candidates.length, ...uniqueFixtures);
 const predictions = [];
 const coverage = { football_fixtures_considered: candidates.length, simulated: 0, insufficient_history: 0, partial_history: 0, insufficient_history_details: [],
   archive_research_used: archiveMemoryFresh,
@@ -171,7 +169,7 @@ for (const fixture of candidates) {
   const kickoff = Date.parse(fixture.date);
   const homeRows = recentFor(fixture, fixture.home, kickoff);
   const awayRows = recentFor(fixture, fixture.away, kickoff);
-  const eventStatistics = matchStatistics.fixtures?.[String(fixture.id)] || null;
+  const eventStatistics = findBestFixtureStatistics(fixture, matchStatistics.fixtures) || fixture.verified_statistics || null;
   const eventMarketResult = buildEventPredictionMarkets(eventStatistics?.home, eventStatistics?.away);
   if (homeRows.length === 0 || awayRows.length === 0) {
     coverage.insufficient_history++;
