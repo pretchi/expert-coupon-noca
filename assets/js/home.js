@@ -1438,7 +1438,7 @@ async function load(){
   }catch(cacheError){}
  }
  try{
-  const response=await fetch(API,{headers:{accept:'application/json'},cache:'no-store'});
+  const response=await fetch(API,{headers:{accept:'application/json'},cache:'default'});
   if(!response.ok)throw Error('HTTP '+response.status);
   const data=await response.json();
   const rows=Array.isArray(data.matches)?data.matches
