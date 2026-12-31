@@ -109,12 +109,14 @@ for (const file of ["assets/js/analysis.js", "assets/js/calendar.js", "assets/js
   new vm.Script(fs.readFileSync(file, "utf8"), { filename: file });
 }
 console.log("Validated external analysis, calendar, live and coupon JavaScript syntax.");
-if (!analysisPage.includes("Jusqu’à 14 sélections") ||
+if (!analysisPage.includes("Toutes les rencontres à venir disposant d’un pronostic publié") ||
     !analysisPage.includes("assets/js/analysis.js") ||
-    !analysisScript.includes(".slice(0,14)")) {
-  throw new Error("The best-pronostics page must load its external script and limit the ranking to 14 verified selections.");
+    !analysisScript.includes("hasPublishedPrediction") ||
+    analysisScript.includes("analysisWindowEnd") ||
+    analysisScript.includes(".slice(0,14)")) {
+  throw new Error("The analysis page must expose all future published predictions without a 14-match or 7-day cutoff.");
 }
-console.log("Validated unified responsive theme, navigation fallback and 14-selection ranking.");
+console.log("Validated unified responsive theme, navigation fallback and complete future prediction listing.");
 const featureScript = fs.readFileSync("assets/ec-features.js", "utf8");
 new vm.Script(featureScript, { filename: "assets/ec-features.js" });
 const serviceWorker = fs.readFileSync("sw.js", "utf8");
