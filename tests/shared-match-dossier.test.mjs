@@ -19,8 +19,10 @@ test("shared match dossier reads standard, extended and event prediction markets
   assert.match(market, /m\.event_prediction_markets/);
 });
 
-test("shared match dossier loads basketball simulations by match_id", () => {
-  assert.match(dossier, /basketball-simulation-lab\.json/);
-  assert.match(dossier, /new Map\(\(data\.predictions\|\|\[\]\)\.map\(row=>\[String\(row\.match_id\),row\]\)\)/);
-  assert.match(dossier, /basketballPrediction\(m\.id\?\?m\.match_id\)/);
+test("shared match dossier loads football and basketball simulations and joins agent reports", () => {
+  assert.match(dossier, /simulation-lab\\.json/);
+  assert.match(dossier, /basketball-simulation-lab\\.json/);
+  assert.match(dossier, /loadSimulationPredictions/);
+  assert.match(dossier, /findSimulationPrediction/);
+  assert.match(dossier, /merged\\.agent_prediction=simulation/);
 });
