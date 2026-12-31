@@ -165,6 +165,10 @@ jobs:
         run: |
           node --check scripts/reconcile-final-scores.mjs
           node scripts/reconcile-final-scores.mjs
+      - name: Evaluate verified final scores against pending predictions
+        run: |
+          node --check scripts/track-prediction-outcomes.mjs
+          node scripts/track-prediction-outcomes.mjs
       - name: Build the reusable sports knowledge base
         run: node scripts/build-knowledge-base.mjs
       - name: Update the central source catalogue
@@ -198,6 +202,8 @@ jobs:
           # Without these files, a fresh workflow_run checkout would silently lose the new fixtures.
           for file in \
             data/matches-manifest.json \
+            data/prediction-ledger.json \
+            data/simulation-lab.json \
             data/matches-shards/ \
             data/sportscore-football-cache.json \
             data/sportscore-basketball-cache.json \
