@@ -306,13 +306,45 @@ function predictionMarkup(m){
 function findFootballSimulation(m){
  const direct=simulationByMatch.get(String(m?.id));
  if(direct)return direct;
- const key=value=>String(value||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLocaleLowerCase('fr').replace(/[^a-z0-9]/g,'');
- const home=key(m?.home),away=key(m?.away);
- if(!home||!away)return null;
+ // Les fournisseurs attribuent souvent des IDs différents au même match
+ // et ajoutent/suppriment FC, AFC, SC ou des accents dans les noms.
+ const key=value=>String(value||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLocaleLowerCase('fr')
+  .replace(/&/g,' and ').replace(/\b(?:fc|afc|cf|sc|ac|fk|kvc|kv|sv|if|bk|cd|ud|as|us|rc|club)\b/g,' ')
+  .replace(/[^a-z0-9]+/g,' ').replace(/\s+/g,' ').trim();
+ const aliases={
+  'man utd':'manchester united','man united':'manchester united','manchester utd':'manchester united',
+  'man city':'manchester city','psg':'paris saint germain','paris sg':'paris saint germain',
+  'inter':'inter milan','internazionale':'inter milan','atletico de madrid':'atletico madrid',
+  'bayern munchen':'bayern munich','sporting lisbon':'sporting cp','athletic bilbao':'athletic club'
+ };
+ const team=value=>aliases[key(value)]||key(value);
+ const sameTeam=(a,b)=>{
+  const x=team(a),y=team(b);
+  if(!x||!y)return false;
+  if(x===y)return true;
+  const xt=x.split(' ').filter(Boolean),yt=y.split(' ').filter(Boolean);
+  const common=xt.filter(token=>yt.includes(token)).length;
+  return common/Math.max(xt.length,yt.length,1)>=0.8;
+ };
+ const home=team(m?.home),away=team(m?.away),kickoff=Date.parse(m?.date||m?.kickoff_utc);
+ if(!home||!away||!Number.isFinite(kickoff))return null;
+ let best=null;
  for(const item of simulationByMatch.values()){
-  if(key(item.home)===home&&key(item.away)===away)return item;
+  const itemKickoff=Date.parse(item?.kickoff||item?.date);
+  if(!Number.isFinite(itemKickoff))continue;
+  const delta=Math.abs(itemKickoff-kickoff);
+  // Évite de rattacher le pronostic d'une autre journée entre les mêmes clubs.
+  if(delta>6*60*60*1000)continue;
+  const directOrder=sameTeam(m.home,item.home)&&sameTeam(m.away,item.away);
+  const reverseOrder=sameTeam(m.home,item.away)&&sameTeam(m.away,item.home);
+  if(!directOrder&&!reverseOrder)continue;
+  const competition=key(m.competition),predictionCompetition=key(item.competition);
+  const sameCompetition=!competition||!predictionCompetition||competition===predictionCompetition||
+   competition.includes(predictionCompetition)||predictionCompetition.includes(competition);
+  const score=delta+(sameCompetition?0:60*60*1000);
+  if(!best||score<best.score)best={item,score};
  }
- return null;
+ return best?.item||null;
 }
 function simulationMarkup(m){
  const s=findFootballSimulation(m);
