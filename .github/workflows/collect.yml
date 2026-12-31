@@ -37,6 +37,7 @@ on:
       - "calendar.html"
       - "sw.js"
       - "scripts/archive.mjs"
+      - "scripts/reconcile-final-scores.mjs"
       - "scripts/match-time-policy.mjs"
   schedule:
     - cron: "17 * * * *"
@@ -160,6 +161,10 @@ jobs:
         run: node scripts/validate-data.mjs
       - name: Archive finished fixtures and expire stale live labels
         run: node scripts/archive.mjs
+      - name: Retrieve and verify final football scores from ESPN and OpenLigaDB
+        run: |
+          node --check scripts/reconcile-final-scores.mjs
+          node scripts/reconcile-final-scores.mjs
       - name: Build the reusable sports knowledge base
         run: node scripts/build-knowledge-base.mjs
       - name: Update the central source catalogue
