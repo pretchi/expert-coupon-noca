@@ -38,6 +38,7 @@ on:
       - "sw.js"
       - "scripts/archive.mjs"
       - "scripts/reconcile-final-scores.mjs"
+      - ".github/workflows/collect.yml"
       - "scripts/match-time-policy.mjs"
   schedule:
     - cron: "17 * * * *"
