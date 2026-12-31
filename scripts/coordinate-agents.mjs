@@ -374,6 +374,8 @@ const decisions = {
   strict_duplicate_groups: duplicates.length,
   multi_source_matches: conflictFixtures,
   recommendations_published: 0,
+  simulation_predictions_available: canonicalMatches.filter(match => simulationFor(match)).length,
+  simulation_results_transmitted: agentResponses.filter(item => item.task === "simulate_independent_match_outcomes").length,
   matches_requiring_sports_evidence: reports.filter(report => report.status === "insufficient_sports_data" || report.status === "partial_evidence").length,
   matches_requiring_metadata_correction: invalidFixtures,
   queued_deep_review_tasks: taskQueue.filter(task => task.status === "queued").length,
@@ -422,9 +424,11 @@ const responseSummary = {
     results_transmitted: agentResponses.length,
     completed_tasks: taskQueue.filter(task => task.status === "completed").length,
     waiting_for_evidence: taskQueue.filter(task => task.status === "queued").length,
-    verification_results: agentResponses.filter(item => item.task === "verify_sources_and_facts").length
+    verification_results: agentResponses.filter(item => item.task === "verify_sources_and_facts").length,
+    simulation_results_transmitted: agentResponses.filter(item => item.task === "simulate_independent_match_outcomes").length
   },
-  latest_responses: agentResponses.filter(item => item.task !== 'simulate_independent_match_outcomes').slice(-500).reverse().map(item => {
+  // Keep simulator results in the same public response feed as other agent evidence.
+  latest_responses: agentResponses.slice(-500).reverse().map(item => {
     const match = matchById.get(String(item.match_id));
     return { ...item, match_label: match ? `${match.home || "?"} – ${match.away || "?"}` : item.match_id, sport: match?.sport || null };
   })
