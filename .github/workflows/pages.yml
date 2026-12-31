@@ -14,6 +14,7 @@ on:
       - "data/prediction-ledger.json"
       - "data/espn-event-statistics-summary.json"
       - "data/agent-execution-errors.json"
+      - "data/agent-responses-summary.json"
       - "data/simulation-lab.json"
       - "data/team-logos/**"
       - "data/sportapi-team-logos.json"
@@ -70,6 +71,7 @@ jobs:
             data/sportapi-team-logos.json
             data/espn-event-statistics-summary.json
             data/agent-execution-errors.json
+            data/agent-responses-summary.json
             data/basketball-simulation-lab.json
             data/match-statistics.json
             data/ollama-agent-memory.json
@@ -97,7 +99,7 @@ jobs:
           if [ -d data/team-logos ]; then cp -R data/team-logos _site/data/; fi
           if [ -f data/sportapi-team-logos.json ]; then cp data/sportapi-team-logos.json _site/data/; fi
           # Publish only aggregate, secret-free diagnostics consumed by the public status dashboard.
-          for file in data/espn-event-statistics-summary.json data/agent-execution-errors.json; do
+          for file in data/espn-event-statistics-summary.json data/agent-execution-errors.json data/agent-responses-summary.json; do
             if [ -f "$file" ]; then cp "$file" _site/data/; fi
           done
           if [ -f data/basketball-simulation-lab.json ]; then cp data/basketball-simulation-lab.json _site/data/; fi
