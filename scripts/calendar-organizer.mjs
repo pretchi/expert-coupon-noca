@@ -254,8 +254,22 @@ for (const match of matches) {
     sportapi_away_team_id: match.sportapi_away_team_id || match.away_team_id || null,
     home_badge_url: resolvedTeamLogo(match, "home"),
     away_badge_url: resolvedTeamLogo(match, "away"),
-    verified_statistics: matchStatistics.fixtures?.[String(match.id)] || null,
-    sportscore_context: match.sportscore_context || null,
+    // The calendar is a lightweight index. Full statistics and provider context
+    // live in one per-match detail file and are fetched only when a dossier opens.
+    statistics_available: (() => {
+      const verified = matchStatistics.fixtures?.[String(match.id)] || {};
+      return Boolean(
+        match.statistics || match.event_statistics || match.match_statistics ||
+        match.recent_results?.some(section => (section.results || []).length) ||
+        (match.basketball_analysis?.home?.sample_size && match.basketball_analysis?.away?.sample_size) ||
+        verified.home?.sample_size || verified.away?.sample_size || verified.fixture_detail
+      );
+    })(),
+    prediction_available: Boolean(
+      match.prediction?.status === "available" ||
+      match.basketball_analysis?.status === "available" ||
+      (matchStatistics.fixtures?.[String(match.id)]?.event_prediction_markets?.markets || []).length
+    ),
     competition: match.competition ?? "",
     status: match.status ?? "unknown",
     venue: match.venue ?? null,
@@ -265,12 +279,12 @@ for (const match of matches) {
       ...(Array.isArray(match.sources) ? match.sources : []),
       ...(match.source ? [match.source] : [])
     ].filter(Boolean))],
-    source_records: Array.isArray(match.source_records) ? match.source_records : [],
-    source_urls: [...new Set([
-      ...(Array.isArray(match.source_urls) ? match.source_urls : []),
-      ...(match.source_url ? [match.source_url] : []),
-      ...(Array.isArray(match.source_records) ? match.source_records.map(record => record.source_url || record.url) : [])
-    ].filter(Boolean))],
+    source_records: (Array.isArray(match.source_records) ? match.source_records : []).slice(0, 6).map(record => ({
+      source: record.source || match.source || "Source",
+      source_url: record.source_url || record.url || null,
+      role: record.role || null,
+      independence: record.independence || null
+    })),
     competition_aliases: [...new Set([
       ...(Array.isArray(match.competition_aliases) ? match.competition_aliases : []),
       ...(match.competition ? [match.competition] : [])
