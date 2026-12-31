@@ -90,6 +90,7 @@ jobs:
           node --check scripts/coordinate-agents.mjs
           node --check scripts/knowledge-store.mjs
           node --check scripts/track-prediction-outcomes.mjs
+          node --check scripts/reconcile-final-scores.mjs
           node --check scripts/build-learning-memory.mjs
           node --check scripts/build-ollama-agent-memory.mjs
           node --check scripts/build-match-statistics.mjs
@@ -151,6 +152,10 @@ jobs:
         run: node scripts/run-agent-step.mjs "public-match-details" "Publish the latest verified statistics and predictions into every public match dossier" "scripts/build-public-match-details.mjs"
       - name: Publish the final calendar after prediction reconciliation
         run: node scripts/run-agent-step.mjs "calendar-final-refresh" "Publish the newest verified statistics and reconciled prediction markets to the upcoming calendar" "scripts/calendar-organizer.mjs"
+      - name: Archive elapsed fixtures before final-score reconciliation
+        run: node scripts/archive.mjs
+      - name: Retrieve and verify final football scores from ESPN and OpenLigaDB
+        run: node scripts/reconcile-final-scores.mjs
       - name: Reconcile predictions with verified final scores
         run: node scripts/run-agent-step.mjs "prediction-outcomes" "Reconcile predictions with verified final scores" "scripts/track-prediction-outcomes.mjs"
       - name: Build durable learning memory from verified prediction outcomes
