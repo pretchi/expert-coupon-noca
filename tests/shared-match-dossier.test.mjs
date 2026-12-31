@@ -24,5 +24,5 @@ test("shared match dossier loads football and basketball simulations and joins a
   assert.match(dossier, /basketball-simulation-lab\.json/);
   assert.match(dossier, /loadSimulationPredictions/);
   assert.match(dossier, /findSimulationPrediction/);
-  assert.match(dossier, /merged\.agent_prediction=simulation/);
+  assert.match(dossier, /merged\.agent_prediction=simulation/);\n  assert.match(dossier, /Statistiques détaillées des matchs récents/);\n  assert.match(dossier, /p\.evidence/);\n  assert.match(dossier, /ind\.inputs/);
 });
