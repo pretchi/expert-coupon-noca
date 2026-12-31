@@ -1,21 +1,85 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-31T01:45:29.859Z",
+  "generated_at": "2026-12-31T02:13:06.403Z",
   "purpose": "Mémoire d'apprentissage fondée uniquement sur les prévisions football enregistrées avant le coup d'envoi et les résultats finaux vérifiés.",
   "evidence": {
-    "settled_verified_predictions": 0,
-    "pending_predictions": 2346,
+    "settled_verified_predictions": 43,
+    "pending_predictions": 2303,
     "minimum_sample_for_lesson": 30
   },
   "overall": {
-    "sample_size": 0,
-    "accuracy_percent": null,
-    "mean_brier_score_1x2": null,
-    "mean_log_loss": null
+    "sample_size": 43,
+    "accuracy_percent": 39.53,
+    "mean_brier_score_1x2": 0.69541,
+    "mean_log_loss": 1.14052
   },
-  "by_predicted_outcome": {},
-  "confidence_calibration": [],
-  "by_model": {},
+  "by_predicted_outcome": {
+    "predicted_1": {
+      "sample_size": 25,
+      "accuracy_percent": 32,
+      "mean_brier_score_1x2": 0.69315,
+      "mean_log_loss": 1.14618
+    },
+    "predicted_2": {
+      "sample_size": 18,
+      "accuracy_percent": 50,
+      "mean_brier_score_1x2": 0.69854,
+      "mean_log_loss": 1.13265
+    }
+  },
+  "confidence_calibration": [
+    {
+      "band": "50_60",
+      "sample_size": 14,
+      "accuracy_percent": 42.86,
+      "mean_brier_score_1x2": 0.67141,
+      "mean_log_loss": 1.1174
+    },
+    {
+      "band": "60_70",
+      "sample_size": 6,
+      "accuracy_percent": 50,
+      "mean_brier_score_1x2": 0.60624,
+      "mean_log_loss": 0.98251
+    },
+    {
+      "band": "70_80",
+      "sample_size": 3,
+      "accuracy_percent": 66.67,
+      "mean_brier_score_1x2": 0.51594,
+      "mean_log_loss": 0.93284
+    },
+    {
+      "band": "80_90",
+      "sample_size": 2,
+      "accuracy_percent": 0,
+      "mean_brier_score_1x2": 1.59557,
+      "mean_log_loss": 2.30358
+    },
+    {
+      "band": "90_100",
+      "sample_size": 2,
+      "accuracy_percent": 100,
+      "mean_brier_score_1x2": 0.0162,
+      "mean_log_loss": 0.09982
+    }
+  ],
+  "by_model": {
+    "recency_weighted_independent_poisson_goals_v1": {
+      "sample_size": 33,
+      "accuracy_percent": 36.36,
+      "mean_brier_score_1x2": 0.72127,
+      "mean_log_loss": 1.17581,
+      "eligible_for_review": true
+    },
+    "recency_weighted_venue_shrunk_independent_poisson_goals_v2": {
+      "sample_size": 10,
+      "accuracy_percent": 50,
+      "mean_brier_score_1x2": 0.61006,
+      "mean_log_loss": 1.02406,
+      "eligible_for_review": false
+    }
+  },
   "lessons": [],
   "learning_policy": {
     "current_stage": "observe_and_measure",
