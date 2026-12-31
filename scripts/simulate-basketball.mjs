@@ -6,7 +6,10 @@ const read = async (path, fallback) => {
   try { return JSON.parse(await fs.readFile(path, "utf8")); }
   catch { return fallback; }
 };
-const matchesData = await read("data/matches.json", { matches: [] });
+const [matchesData, calendarData] = await Promise.all([
+  read("data/matches.json", { matches: [] }),
+  read("data/calendar.json", { matches: [], days: [] })
+]);
 const knowledge = await read("data/match-knowledge.json", { sport_history: {} });
 const matchStatistics = await read("data/match-statistics.json", { fixtures: {} });
 const history = knowledge.sport_history?.basketball || { teams: {}, results: {} };
@@ -84,9 +87,29 @@ function summarize(rows) {
     }))
   };
 }
-const matches = Array.isArray(matchesData.matches) ? matchesData.matches : [];
+const activeMatches = Array.isArray(matchesData.matches) ? matchesData.matches : [];
+const calendarMatches = Array.isArray(calendarData.matches) ? calendarData.matches :
+  (Array.isArray(calendarData.days) ? calendarData.days.flatMap(day => Array.isArray(day.matches) ? day.matches : []) : []);
+// Réunir les deux calendriers : certaines rencontres valides sont déjà publiées
+// dans calendar.json alors qu'elles ne figurent pas encore dans matches.json.
+const matchById = new Map();
+for (const match of [...activeMatches, ...calendarMatches]) {
+  if (match?.id == null) continue;
+  const id = String(match.id);
+  const previous = matchById.get(id) || {};
+  matchById.set(id, { ...match, ...previous,
+    id: match.id,
+    date: previous.date || match.date,
+    home: previous.home || match.home,
+    away: previous.away || match.away,
+    sport: previous.sport || match.sport,
+    competition: previous.competition || match.competition,
+    status: previous.status || match.status
+  });
+}
+const matches = [...matchById.values()];
 const fixtures = matches.filter(match => match.sport === "basketball" &&
-  String(match.status || "").toLowerCase() === "upcoming" &&
+  String(match.status || "").toLowerCase() !== "finished" &&
   Number.isFinite(Date.parse(match.date)) && Date.parse(match.date) > nowMs)
   .sort((a, b) => Date.parse(a.date) - Date.parse(b.date));
 const detailResultsFor = (match, team) => {
