@@ -16,11 +16,12 @@ async function getJson(url) {
 
 function espnDetails(match) {
   const id = String(match.id || "");
-  if (!/^espn-(?:soccer-)?\d+$/.test(id)) return null;
+  if (!/^(?:espn-(?:soccer-)?\d+|\d+)$/.test(id)) return null;
   const urls = [
     match.source_url,
     ...(Array.isArray(match.source_urls) ? match.source_urls : []),
-    ...(Array.isArray(match.source_records) ? match.source_records.map(item => item?.source_url) : [])
+    ...(Array.isArray(match.source_records) ? match.source_records.map(item => item?.source_url) : []),
+    ...(Array.isArray(match.evidence?.source_urls) ? match.evidence.source_urls : [])
   ].filter(Boolean);
   let slug = null;
   for (const value of urls) {
@@ -71,6 +72,11 @@ async function fetchResult(match) {
   return { home: score("home"), away: score("away"), url };
 }
 
+const ledgerPath = "data/prediction-ledger.json";
+let ledger = { pending: {} };
+try { ledger = await read(ledgerPath); } catch {}
+ledger.pending ||= {};
+
 const files = ["data/matches.json"];
 for (const name of await fs.readdir("data/archive").catch(() => [])) {
   if (/^matches-\d{4}\.json$/.test(name)) files.push(`data/archive/${name}`);
@@ -103,9 +109,27 @@ for (const store of stores) {
   }
 }
 
+// Inclure aussi les prévisions en attente : certaines ont un ID ESPN numérique
+// et leurs URL de calendrier sont conservées dans evidence.source_urls.
+for (const [id, forecast] of Object.entries(ledger.pending)) {
+  const kickoff = Date.parse(forecast.kickoff || "");
+  if (!Number.isFinite(kickoff) || kickoff >= now - GRACE_MS) continue;
+  if (!candidates.has(String(id))) {
+    candidates.set(String(id), {
+      match: {
+        id: String(id), sport: "football", date: forecast.kickoff,
+        home: forecast.home, away: forecast.away, competition: forecast.competition,
+        source: String(id).startsWith("openligadb-") ? "OpenLigaDB" : "ESPN",
+        source_urls: forecast.evidence?.source_urls || [], evidence: forecast.evidence
+      },
+      stores: []
+    });
+  }
+}
+
 let updated = 0, waiting = 0, failed = 0, skipped = 0;
 const due = [...candidates.entries()]
-  .sort((a, b) => Date.parse(b[1].match.date || b[1].match.kickoff) - Date.parse(a[1].match.date || a[1].match.kickoff))
+  .sort((a, b) => Date.parse(a[1].match.date || a[1].match.kickoff) - Date.parse(b[1].match.date || b[1].match.kickoff))
   .slice(0, LIMIT);
 
 for (const [id, item] of due) {
@@ -116,6 +140,7 @@ for (const [id, item] of due) {
       continue;
     }
     const verifiedAt = new Date().toISOString();
+    let matched = false;
     for (const store of stores) {
       let touched = false;
       for (const match of store.data.matches) {
@@ -126,13 +151,34 @@ for (const [id, item] of due) {
           away_score: result.away,
           result_source: item.match.source || (id.startsWith("openligadb-") ? "OpenLigaDB" : "ESPN"),
           result_source_url: result.url,
+          source_url: match.source_url || result.url,
           verified_at: verifiedAt
         });
         if (store.path.includes("/archive/")) match.archive_status = "finished";
         store.changed = true;
         touched = true;
+        matched = true;
       }
       if (touched) item.stores.push(store);
+    }
+    // Si la fiche active a disparu, conserver le score vérifié pour le suivi du pronostic.
+    if (!matched && ledger.pending[id]) {
+      const kickoff = Date.parse(item.match.date || item.match.kickoff);
+      const year = new Date(kickoff).getUTCFullYear();
+      let store = stores.find(s => s.path === `data/archive/matches-${year}.json`);
+      if (!store) {
+        store = { path: `data/archive/matches-${year}.json`, data: { year, matches: [] }, changed: true };
+        stores.push(store);
+      }
+      store.data.matches ||= [];
+      store.data.matches.push({
+        ...item.match, id, sport: "football", status: "finished", archive_status: "finished",
+        home_score: result.home, away_score: result.away,
+        source_url: item.match.source_urls?.[0] || result.url,
+        source_urls: [...new Set([...(item.match.source_urls || []), result.url])],
+        result_source: item.match.source, result_source_url: result.url, verified_at: verifiedAt
+      });
+      store.changed = true;
     }
     updated++;
   } catch (error) {
