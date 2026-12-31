@@ -270,10 +270,9 @@ async function load(){
    return sample*8+(homeStats+awayStats)*2+recent*1.5+eventRows*2+marketCount*3+h2h*2+sourceCount*4+confidenceValue(p.confidence)*5;
   };
   const isGemCandidate=row=>{
-   const p=row.p||{},pick=bestGemPick(row),level=confidenceValue(p.confidence);
-   // Seuils élargis pour atteindre jusqu'à 14 dossiers, sans accepter les dossiers sans preuve minimale.
-   // Chaque match conserve une prédiction calculée, une confiance renseignée et au moins 3 résultats récents par équipe.
-   return Boolean(pick)&&level>=1&&dossierSample(row)>=3&&dossierScore(row)>=40;
+   // Toute prédiction réellement publiée doit être consultable.
+   // La richesse des statistiques sert au classement, jamais à masquer un dossier valide.
+   return hasPublishedPrediction(row.p);
   };
   const gemScore=row=>dossierScore(row)+(bestGemPick(row)?.probability||0)*0.05;
   const rankRow=r=>gemScore(r);
@@ -294,12 +293,12 @@ async function load(){
    if(index<0)clusters.push({row});
    else if(rankRow(row)>rankRow(clusters[index].row))clusters[index]={row};
   }
-  const list=clusters.map(group=>group.row).filter(isGemCandidate).map(row=>({...row,pick:bestGemPick(row)})).sort((a,b)=>dossierScore(b)-dossierScore(a)||confidenceValue(b.p.confidence)-confidenceValue(a.p.confidence)||b.pick.probability-a.pick.probability).slice(0,14);
-  $('state').textContent=list.length+' / 14 matchs les plus riches affichés · '+rows.size+' prédiction(s) publiées examinées · classement par richesse des statistiques, diagnostics, échantillons et marchés calculés.';
-  if(!list.length){$('content').innerHTML='<div class="empty"><b>Pas encore 14 dossiers assez complets</b><p class="muted">La sélection retient jusqu’à 14 matchs avec une prédiction calculée, au moins 3 résultats récents par équipe, une confiance renseignée et des statistiques vérifiées. Le classement privilégie la richesse des données, sans remplir artificiellement les places.</p></div>';return;}
+  const list=clusters.map(group=>group.row).filter(isGemCandidate).map(row=>({...row,pick:bestGemPick(row)})).sort((a,b)=>dossierScore(b)-dossierScore(a)||confidenceValue(b.p.confidence)-confidenceValue(a.p.confidence)||(b.pick?.probability||0)-(a.pick?.probability||0));
+  $('state').textContent=list.length+' match(s) avec pronostic publié · '+rows.size+' prédiction(s) examinée(s) · classement par richesse des statistiques, diagnostics, échantillons et marchés calculés.';
+  if(!list.length){$('content').innerHTML='<div class="empty"><b>Aucun pronostic publié pour les rencontres à venir</b><p class="muted">Les fiches apparaîtront dès qu’une prédiction calculée sera publiée. Les rencontres sans pronostic ne sont pas ajoutées artificiellement.</p></div>';return;}
   const groups=new Map();for(const row of list){const k=new Intl.DateTimeFormat('en-CA',{timeZone:'Africa/Algiers',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date(row.m.date));if(!groups.has(k))groups.set(k,[]);groups.get(k).push(row);}
   $('content').innerHTML=[...groups.entries()].map(([day,items])=>'<section class="day"><h2>'+esc(date(day+'T12:00:00Z').split(' à ')[0])+' · '+items.length+' pépite(s) classées</h2><div class="grid">'+items.map(({m,p,kind,pick})=>{
-   const signal=pick.label+' · '+pct(pick.probability);
+   const signal=pick?pick.label+' · '+pct(pick.probability):'Pronostic publié';
    const sample=sampleLabel(p),evidence=p.evidence||{},confidence=String(p.confidence||'Non communiquée'),sourceCount=Number(evidence.source_count??m.independent_source_count??0);
    const proofLine='Confiance : '+confidence+' · '+sample+' · '+sourceCount+' source(s) vérifiée(s)';
    const homeLogo=analysisTeamLogo(m,'home');
