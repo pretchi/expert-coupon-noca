@@ -186,10 +186,10 @@ function hasVerifiedStatValue(value,key=''){
 }
 function matchDataIndicators(m){
  const stats=m?.statistics||{},basket=m?.basketball_analysis||{},event=m?.event_statistics;
- const hasStats=hasVerifiedStatValue(stats)||hasVerifiedStatValue(basket)||hasVerifiedStatValue(event)||hasVerifiedStatValue(m?.verified_statistics);
+ const hasStats=Boolean(m?.statistics_available)||hasVerifiedStatValue(stats)||hasVerifiedStatValue(basket)||hasVerifiedStatValue(event)||hasVerifiedStatValue(m?.verified_statistics);
  const simulation=typeof findFootballSimulation==='function'?findFootballSimulation(m):null;
  const eventMarkets=Array.isArray(m?.event_prediction_markets?.markets)&&m.event_prediction_markets.markets.length>0;
- const hasPrediction=!!simulation||m?.prediction?.status==='available'||basket.status==='available'||eventMarkets;
+ const hasPrediction=Boolean(m?.prediction_available)||!!simulation||m?.prediction?.status==='available'||basket.status==='available'||eventMarkets;
  return {hasStats,hasPrediction};
 }
 function matchCard(m,i){
