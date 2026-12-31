@@ -1,23 +1,23 @@
 {
-  "generated_at": "2026-12-31T10:56:28.363Z",
+  "generated_at": "2026-12-31T17:57:05.231Z",
   "execution_mode": "deterministic_lightweight_audits_not_autonomous_llm",
   "summary": {
-    "matches_reviewed": 2008,
-    "source_observations_added": 2552,
+    "matches_reviewed": 2002,
+    "source_observations_added": 2546,
     "source_observations_total": 12000,
     "anomalies_detected": 0,
     "missing_sports": [],
     "top_source": "SportScore",
-    "top_source_share_percent": 50.1,
-    "archive_total": 5388,
-    "archive_generated_at": "2026-12-27T22:10:54.993Z",
+    "top_source_share_percent": 50,
+    "archive_total": 5394,
+    "archive_generated_at": "2026-12-31T17:56:31.067Z",
     "archive_verified_results": 4396
   },
   "agents": [
     {
       "id": "source-provenance-agent",
       "status": "completed",
-      "items_added": 2552
+      "items_added": 2546
     },
     {
       "id": "fixture-sanity-agent",
@@ -32,9 +32,9 @@
     },
     {
       "id": "archive-watch-agent",
-      "status": "review_required",
-      "archive_total": 5388,
-      "generated_at": "2026-12-27T22:10:54.993Z"
+      "status": "completed",
+      "archive_total": 5394,
+      "generated_at": "2026-12-31T17:56:31.067Z"
     },
     {
       "id": "archive-research-agent",
@@ -45,7 +45,7 @@
     }
   ],
   "source_counts": {
-    "SportScore": 1006,
+    "SportScore": 1000,
     "SportAPI.ai": 923,
     "ESPN": 522,
     "TheSportsDB": 7,
@@ -54,16 +54,10 @@
     "OpenLigaDB": 8
   },
   "sport_counts": {
-    "football": 1227,
+    "football": 1221,
     "basketball": 781
   },
   "competition_counts": {
-    "Portuguese Cup": 3,
-    "Zam WL": 2,
-    "Tanzanian Premier League": 5,
-    "Iraq Stars League": 15,
-    "Ganzhou City Football Super League": 1,
-    "Saudi Arabia Youth League": 1,
     "Jordan Premier League": 1,
     "International Friendly": 1,
     "Cymru Premier": 8,
@@ -72,11 +66,14 @@
     "Ethiopian Higher League": 7,
     "Oman Professional League": 5,
     "Syrian Premier League": 7,
+    "Tanzanian Premier League": 4,
     "Egyptian Scores Cup": 3,
     "JORC U21": 3,
     "Rwandan National League": 1,
     "Sudanese Premier League": 2,
+    "Zam WL": 1,
     "Saudi Pro League": 9,
+    "Iraq Stars League": 14,
     "Libyan Premier League": 11,
     "Israel B League": 18,
     "Northern Ireland Football League Championship": 8,
@@ -192,6 +189,7 @@
     "Kuwaiti First Division Leagus": 3,
     "Portugal Campeonato Nacional Feminino": 1,
     "Liga Portugal 2": 2,
+    "Portuguese Cup": 2,
     "Spanish Tercera División RFEF": 19,
     "Togolese Premier Division": 5,
     "Mali Premiere Division": 2,
