@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-31T01:28:45.999Z",
+  "generated_at": "2026-12-31T01:36:27.450Z",
   "timezone": "Africa/Algiers",
   "overall_status": "operational",
   "automation": {
@@ -16,19 +16,19 @@
     "api_policy": "APIs facultatives uniquement avec quota gratuit confirmé; aucune facturation autorisée."
   },
   "metrics": {
-    "matches_active": 1847,
-    "matches_reviewed": 1919,
+    "matches_active": 1849,
+    "matches_reviewed": 1921,
     "archived_matches": 5388,
     "verified_archived_results": 4396,
     "archive_teams_profiled": 1839,
-    "archive_research_age_hours": 73.7,
+    "archive_research_age_hours": 73.8,
     "source_observations": 12000,
-    "source_observations_added_last_cycle": 2473,
+    "source_observations_added_last_cycle": 2474,
     "anomalies_detected": 0,
     "missing_sports": [],
     "sport_counts": {
-      "basketball": 783,
-      "football": 1064
+      "football": 1064,
+      "basketball": 785
     },
     "sport_collection_diagnostics": {
       "additional_competitions_checked": [
@@ -48,13 +48,13 @@
           "sport": "basketball",
           "slug": "mens-college-basketball",
           "label": "NCAA Men's Basketball",
-          "fixtures_collected": 350
+          "fixtures_collected": 352
         },
         {
           "sport": "basketball",
           "slug": "womens-college-basketball",
           "label": "NCAA Women's Basketball",
-          "fixtures_collected": 44
+          "fixtures_collected": 45
         },
         {
           "sport": "baseball",
@@ -97,8 +97,8 @@
           "rejected_missing_id_or_players": 0,
           "rejected_generic_team_names": 0,
           "rejected_invalid_date": 0,
-          "rejected_outside_collection_window": 68,
-          "fixtures_accepted": 350
+          "rejected_outside_collection_window": 66,
+          "fixtures_accepted": 352
         },
         "womens-college-basketball": {
           "events_seen": 57,
@@ -107,8 +107,8 @@
           "rejected_missing_id_or_players": 0,
           "rejected_generic_team_names": 0,
           "rejected_invalid_date": 0,
-          "rejected_outside_collection_window": 13,
-          "fixtures_accepted": 44
+          "rejected_outside_collection_window": 12,
+          "fixtures_accepted": 45
         },
         "mlb": {
           "events_seen": 16,
@@ -138,12 +138,12 @@
     "candidate_sources": 18,
     "discovered_sources_pending_review": 3,
     "top_source": "SportAPI.ai",
-    "top_source_share_percent": 49.3,
-    "priority_fixtures": 1847,
-    "queued_deep_review_tasks": 6023,
+    "top_source_share_percent": 49.1,
+    "priority_fixtures": 1849,
+    "queued_deep_review_tasks": 6029,
     "review_required_deep_review_tasks": 0,
-    "priority_matches_multi_source_verified": 470,
-    "priority_matches_single_source_review": 1374,
+    "priority_matches_multi_source_verified": 469,
+    "priority_matches_single_source_review": 1377,
     "priority_matches_insufficient_provenance": 3,
     "api_sources_total": 7,
     "api_sources_blocked": 1,
@@ -206,7 +206,7 @@
       "external_reference_records": 24995,
       "basketball_historical_results": 3970,
       "basketball_teams_profiled": 419,
-      "basketball_analyses_available": 350,
+      "basketball_analyses_available": 352,
       "archive_intelligence_generated_at": "2026-12-27T23:47:17.791Z"
     },
     "teams_profiled": 1839,
@@ -266,12 +266,12 @@
       "name": "API-Football",
       "state": "blocked_until_manual_review",
       "requests_made": 0,
-      "last_activity": "2026-12-31T01:28:14.205Z",
+      "last_activity": "2026-12-31T01:35:41.573Z",
       "blocked_until_manual_review": true
     }
   ],
   "agent_execution": {
-    "generated_at": "2026-12-31T01:28:44.873Z",
+    "generated_at": "2026-12-31T01:36:25.864Z",
     "total": 20,
     "failed": 0,
     "executions": [
@@ -283,9 +283,9 @@
         "exit_code": 0,
         "timed_out": false,
         "timeout_ms": 240000,
-        "started_at": "2026-12-31T01:28:14.130Z",
-        "completed_at": "2026-12-31T01:28:14.155Z",
-        "duration_ms": 25,
+        "started_at": "2026-12-31T01:35:41.449Z",
+        "completed_at": "2026-12-31T01:35:41.490Z",
+        "duration_ms": 40,
         "error": null
       },
       {
@@ -296,9 +296,9 @@
         "exit_code": 0,
         "timed_out": false,
         "timeout_ms": 240000,
-        "started_at": "2026-12-31T01:28:14.186Z",
-        "completed_at": "2026-12-31T01:28:14.214Z",
-        "duration_ms": 28,
+        "started_at": "2026-12-31T01:35:41.542Z",
+        "completed_at": "2026-12-31T01:35:41.593Z",
+        "duration_ms": 51,
         "error": null
       },
       {
@@ -309,9 +309,9 @@
         "exit_code": 0,
         "timed_out": false,
         "timeout_ms": 240000,
-        "started_at": "2026-12-31T01:28:14.245Z",
-        "completed_at": "2026-12-31T01:28:19.079Z",
-        "duration_ms": 4834,
+        "started_at": "2026-12-31T01:35:41.644Z",
+        "completed_at": "2026-12-31T01:35:48.194Z",
+        "duration_ms": 6550,
         "error": null
       },
       {
@@ -322,9 +322,9 @@
         "exit_code": 0,
         "timed_out": false,
         "timeout_ms": 240000,
-        "started_at": "2026-12-31T01:28:19.115Z",
-        "completed_at": "2026-12-31T01:28:20.339Z",
-        "duration_ms": 1224,
+        "started_at": "2026-12-31T01:35:48.246Z",
+        "completed_at": "2026-12-31T01:35:50.069Z",
+        "duration_ms": 1823,
         "error": null
       },
       {
@@ -335,9 +335,9 @@
         "exit_code": 0,
         "timed_out": false,
         "timeout_ms": 240000,
-        "started_at": "2026-12-31T01:28:20.372Z",
-        "completed_at": "2026-12-31T01:28:20.401Z",
-        "duration_ms": 28,
+        "started_at": "2026-12-31T01:35:50.121Z",
+        "completed_at": "2026-12-31T01:35:50.157Z",
+        "duration_ms": 36,
         "error": null
       },
       {
@@ -348,9 +348,9 @@
         "exit_code": 0,
         "timed_out": false,
         "timeout_ms": 240000,
-        "started_at": "2026-12-31T01:28:20.433Z",
-        "completed_at": "2026-12-31T01:28:20.466Z",
-        "duration_ms": 32,
+        "started_at": "2026-12-31T01:35:50.212Z",
+        "completed_at": "2026-12-31T01:35:50.256Z",
+        "duration_ms": 44,
         "error": null
       },
       {
@@ -361,9 +361,9 @@
         "exit_code": 0,
         "timed_out": false,
         "timeout_ms": 240000,
-        "started_at": "2026-12-31T01:28:20.499Z",
-        "completed_at": "2026-12-31T01:28:23.625Z",
-        "duration_ms": 3126,
+        "started_at": "2026-12-31T01:35:50.305Z",
+        "completed_at": "2026-12-31T01:35:54.982Z",
+        "duration_ms": 4676,
         "error": null
       },
       {
@@ -374,9 +374,9 @@
         "exit_code": 0,
         "timed_out": false,
         "timeout_ms": 240000,
-        "started_at": "2026-12-31T01:28:23.659Z",
-        "completed_at": "2026-12-31T01:28:27.358Z",
-        "duration_ms": 3699,
+        "started_at": "2026-12-31T01:35:55.035Z",
+        "completed_at": "2026-12-31T01:36:00.257Z",
+        "duration_ms": 5222,
         "error": null
       },
       {
@@ -387,9 +387,9 @@
         "exit_code": 0,
         "timed_out": false,
         "timeout_ms": 240000,
-        "started_at": "2026-12-31T01:28:27.404Z",
-        "completed_at": "2026-12-31T01:28:28.170Z",
-        "duration_ms": 766,
+        "started_at": "2026-12-31T01:36:00.313Z",
+        "completed_at": "2026-12-31T01:36:01.522Z",
+        "duration_ms": 1208,
         "error": null
       },
       {
@@ -400,9 +400,9 @@
         "exit_code": 0,
         "timed_out": false,
         "timeout_ms": 240000,
-        "started_at": "2026-12-31T01:28:28.203Z",
-        "completed_at": "2026-12-31T01:28:29.912Z",
-        "duration_ms": 1708,
+        "started_at": "2026-12-31T01:36:01.580Z",
+        "completed_at": "2026-12-31T01:36:04.199Z",
+        "duration_ms": 2619,
         "error": null
       },
       {
@@ -413,9 +413,9 @@
         "exit_code": 0,
         "timed_out": false,
         "timeout_ms": 240000,
-        "started_at": "2026-12-31T01:28:29.946Z",
-        "completed_at": "2026-12-31T01:28:32.978Z",
-        "duration_ms": 3032,
+        "started_at": "2026-12-31T01:36:04.261Z",
+        "completed_at": "2026-12-31T01:36:09.126Z",
+        "duration_ms": 4865,
         "error": null
       },
       {
@@ -426,9 +426,9 @@
         "exit_code": 0,
         "timed_out": false,
         "timeout_ms": 240000,
-        "started_at": "2026-12-31T01:28:33.013Z",
-        "completed_at": "2026-12-31T01:28:34.288Z",
-        "duration_ms": 1275,
+        "started_at": "2026-12-31T01:36:09.178Z",
+        "completed_at": "2026-12-31T01:36:11.007Z",
+        "duration_ms": 1829,
         "error": null
       },
       {
@@ -439,9 +439,9 @@
         "exit_code": 0,
         "timed_out": false,
         "timeout_ms": 240000,
-        "started_at": "2026-12-31T01:28:34.321Z",
-        "completed_at": "2026-12-31T01:28:39.026Z",
-        "duration_ms": 4705,
+        "started_at": "2026-12-31T01:36:11.059Z",
+        "completed_at": "2026-12-31T01:36:17.658Z",
+        "duration_ms": 6599,
         "error": null
       },
       {
@@ -452,9 +452,9 @@
         "exit_code": 0,
         "timed_out": false,
         "timeout_ms": 240000,
-        "started_at": "2026-12-31T01:28:39.059Z",
-        "completed_at": "2026-12-31T01:28:39.830Z",
-        "duration_ms": 771,
+        "started_at": "2026-12-31T01:36:17.710Z",
+        "completed_at": "2026-12-31T01:36:18.772Z",
+        "duration_ms": 1062,
         "error": null
       },
       {
@@ -465,9 +465,9 @@
         "exit_code": 0,
         "timed_out": false,
         "timeout_ms": 240000,
-        "started_at": "2026-12-31T01:28:39.864Z",
-        "completed_at": "2026-12-31T01:28:39.902Z",
-        "duration_ms": 38,
+        "started_at": "2026-12-31T01:36:18.825Z",
+        "completed_at": "2026-12-31T01:36:18.886Z",
+        "duration_ms": 61,
         "error": null
       },
       {
@@ -478,9 +478,9 @@
         "exit_code": 0,
         "timed_out": false,
         "timeout_ms": 240000,
-        "started_at": "2026-12-31T01:28:39.934Z",
-        "completed_at": "2026-12-31T01:28:40.459Z",
-        "duration_ms": 525,
+        "started_at": "2026-12-31T01:36:18.939Z",
+        "completed_at": "2026-12-31T01:36:19.688Z",
+        "duration_ms": 749,
         "error": null
       },
       {
@@ -491,9 +491,9 @@
         "exit_code": 0,
         "timed_out": false,
         "timeout_ms": 240000,
-        "started_at": "2026-12-31T01:28:40.492Z",
-        "completed_at": "2026-12-31T01:28:41.193Z",
-        "duration_ms": 701,
+        "started_at": "2026-12-31T01:36:19.738Z",
+        "completed_at": "2026-12-31T01:36:20.696Z",
+        "duration_ms": 957,
         "error": null
       },
       {
@@ -504,9 +504,9 @@
         "exit_code": 0,
         "timed_out": false,
         "timeout_ms": 240000,
-        "started_at": "2026-12-31T01:28:41.227Z",
-        "completed_at": "2026-12-31T01:28:41.878Z",
-        "duration_ms": 651,
+        "started_at": "2026-12-31T01:36:20.746Z",
+        "completed_at": "2026-12-31T01:36:21.632Z",
+        "duration_ms": 886,
         "error": null
       },
       {
@@ -517,9 +517,9 @@
         "exit_code": 0,
         "timed_out": false,
         "timeout_ms": 240000,
-        "started_at": "2026-12-31T01:28:41.913Z",
-        "completed_at": "2026-12-31T01:28:43.409Z",
-        "duration_ms": 1496,
+        "started_at": "2026-12-31T01:36:21.683Z",
+        "completed_at": "2026-12-31T01:36:23.834Z",
+        "duration_ms": 2151,
         "error": null
       },
       {
@@ -530,19 +530,19 @@
         "exit_code": 0,
         "timed_out": false,
         "timeout_ms": 240000,
-        "started_at": "2026-12-31T01:28:43.441Z",
-        "completed_at": "2026-12-31T01:28:44.872Z",
-        "duration_ms": 1431,
+        "started_at": "2026-12-31T01:36:23.882Z",
+        "completed_at": "2026-12-31T01:36:25.863Z",
+        "duration_ms": 1981,
         "error": null
       }
     ]
   },
   "freshness": {
-    "matches_generated_at": "2026-12-31T01:28:29.075Z",
+    "matches_generated_at": "2026-12-31T01:36:02.913Z",
     "matches_age_hours": 0,
-    "health_generated_at": "2026-12-31T01:28:39.954Z",
+    "health_generated_at": "2026-12-31T01:36:18.971Z",
     "health_age_hours": 0,
-    "calendar_generated_at": "2026-12-31T01:28:34.841Z",
+    "calendar_generated_at": "2026-12-31T01:36:11.792Z",
     "calendar_age_hours": 0,
     "archive_research_generated_at": "2026-12-27T23:47:16.617Z"
   },
@@ -674,7 +674,7 @@
       "severity": "normal",
       "code": "review_backlog",
       "title": "Vérifications et analyses encore en attente",
-      "detail": "0 mission(s) exigent une revue; 0 tâche(s) nécessitent une revue dédiée; 6023 tâche(s) attendent encore des preuves exploitables."
+      "detail": "0 mission(s) exigent une revue; 0 tâche(s) nécessitent une revue dédiée; 6029 tâche(s) attendent encore des preuves exploitables."
     },
     {
       "severity": "normal",
