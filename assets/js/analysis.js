@@ -48,10 +48,10 @@ function setAnalysisDossierHeader(m){
 
 async function load(){
  try{
-  const [cr,sr,br,gr,lr,pr]=await Promise.all([fetch('./data/calendar.json',{cache:'no-store'}),fetch('./data/simulation-lab.json',{cache:'no-store'}),fetch('./data/basketball-simulation-lab.json',{cache:'no-store'}).catch(()=>null),fetch('./data/groq-review.json',{cache:'no-store'}).catch(()=>null),fetch('./data/sportapi-team-logos.json?v=2',{cache:'no-store'}).catch(()=>null),fetch('./data/prediction-ledger.json',{cache:'no-store'}).catch(()=>null)]);
+  const [cr,sr,br,gr,lr,pr,msr]=await Promise.all([fetch('./data/calendar.json',{cache:'no-store'}),fetch('./data/simulation-lab.json',{cache:'no-store'}),fetch('./data/basketball-simulation-lab.json',{cache:'no-store'}).catch(()=>null),fetch('./data/groq-review.json',{cache:'no-store'}).catch(()=>null),fetch('./data/sportapi-team-logos.json?v=2',{cache:'no-store'}).catch(()=>null),fetch('./data/prediction-ledger.json',{cache:'no-store'}).catch(()=>null),fetch('./data/match-statistics.json',{cache:'no-store'}).catch(()=>null)]);
   if(lr&&lr.ok){const lp=await lr.json();analysisTeamLogoRegistry=lp&&lp.teams&&typeof lp.teams==='object'?lp.teams:{};}
   if(!cr.ok||!sr.ok)throw Error('Calendrier ou fichiers de simulation indisponibles');
-  const md=await cr.json(),sd=await sr.json(),bd=br&&br.ok?await br.json().catch(()=>({})): {},gd=gr&&gr.ok?await gr.json().catch(()=>({})): {},pd=pr&&pr.ok?await pr.json().catch(()=>({})): {},matches=Array.isArray(md.matches)?md.matches:Array.isArray(md.days)?md.days.flatMap(day=>Array.isArray(day.matches)?day.matches:[]):[];
+  const md=await cr.json(),sd=await sr.json(),bd=br&&br.ok?await br.json().catch(()=>({})): {},gd=gr&&gr.ok?await gr.json().catch(()=>({})): {},pd=pr&&pr.ok?await pr.json().catch(()=>({})): {},msd=msr&&msr.ok?await msr.json().catch(()=>({})): {},matches=Array.isArray(md.matches)?md.matches:Array.isArray(md.days)?md.days.flatMap(day=>Array.isArray(day.matches)?day.matches:[]):[];
   const byId=new Map(matches.map(m=>[String(m.id),m])),ledgerPredictions=Object.values(pd.pending&&typeof pd.pending==='object'?pd.pending:{}).map(p=>({...p,sport:p.sport||'football',markets:p.markets||{result_1x2:[{selection:'1',probability_percent:Number(p.probabilities?.['1'])*100},{selection:'X',probability_percent:Number(p.probabilities?.X)*100},{selection:'2',probability_percent:Number(p.probabilities?.['2'])*100}].filter(x=>Number.isFinite(x.probability_percent))}})),predictions=[...(Array.isArray(sd.predictions)?sd.predictions:[]),...ledgerPredictions],basketballPredictions=Array.isArray(bd.predictions)?bd.predictions:[];
   const groqPanelMarkup=match=>{
    const id=String(match?.id??match?.match_id??'');
@@ -147,6 +147,29 @@ async function load(){
    };
    if(existing)existing.p={...existing.p,markets:{...(existing.p.markets||{}),event_statistics:existing.p.markets?.event_statistics?.length?existing.p.markets.event_statistics:eventPrediction.markets}};
    else rows.set(id,{m,p:fallbackPrediction,kind});
+  }
+  // Filet de sécurité : publier les marchés statistiques calculés même si
+  // le simulateur principal n'a pas encore écrit de prédiction pour cette fixture.
+  for(const m of matches){
+   const id=String(m.id),record=msd.fixtures?.[id],eventPrediction=record?.event_prediction_markets||{};
+   if(!Array.isArray(eventPrediction.markets)||!eventPrediction.markets.length)continue;
+   const kind=normalizeSport(m.sport)==='basketball'?'basketball':'football';
+   const fallbackPrediction={
+    model:'verified-match-statistics-markets-v1',agent:'statistics-analyst',
+    confidence:eventPrediction.confidence||'very_limited',
+    sample:{home:record.home?.sample_size??0,away:record.away?.sample_size??0},
+    home:record.home||{},away:record.away||{},
+    markets:{event_statistics:eventPrediction.markets},
+    evidence:{home_recent_matches:record.home?.sample_size??0,away_recent_matches:record.away?.sample_size??0,
+     source_count:new Set([...(record.home?.source_urls||[]),...(record.away?.source_urls||[])]).size,
+     source_urls:eventPrediction.source_urls||[]}
+   };
+   const existing=rows.get(id);
+   if(existing){
+    const previous=Array.isArray(existing.p.markets?.event_statistics)?existing.p.markets.event_statistics:[];
+    const merged=new Map([...previous,...eventPrediction.markets].map(item=>[item.key||item.label,item]));
+    existing.p={...existing.p,markets:{...(existing.p.markets||{}),event_statistics:[...merged.values()]}};
+   }else rows.set(id,{m,p:fallbackPrediction,kind});
   }
   // Toute rencontre disposant déjà d'une prédiction publiée et calculée est répertoriée ici.
   const clubAliases=new Map([
