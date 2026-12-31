@@ -8,6 +8,15 @@ const matchesPayload = JSON.parse(await fs.readFile(matchesPath, "utf8"));
 const calendar = JSON.parse(await fs.readFile(calendarPath, "utf8"));
 let matchStatistics = { fixtures: {} };
 try { matchStatistics = JSON.parse(await fs.readFile(path.join(dataDir, "match-statistics.json"), "utf8")); } catch {}
+let footballSimulation = { predictions: [] };
+let basketballSimulation = { predictions: [] };
+try { footballSimulation = JSON.parse(await fs.readFile(path.join(dataDir, "simulation-lab.json"), "utf8")); } catch {}
+try { basketballSimulation = JSON.parse(await fs.readFile(path.join(dataDir, "basketball-simulation-lab.json"), "utf8")); } catch {}
+const agentPredictions = new Map(
+  [...(footballSimulation.predictions || []), ...(basketballSimulation.predictions || [])]
+    .filter(item => item?.match_id)
+    .map(item => [String(item.match_id), item])
+);
 const matches = Array.isArray(matchesPayload.matches) ? matchesPayload.matches : [];
 const days = Array.isArray(calendar.days) ? calendar.days : [];
 if (!matches.length || !days.length) {
@@ -52,10 +61,12 @@ try {
       }
       const verifiedStatistics = matchStatistics.fixtures?.[String(detail.id)];
       const eventMarkets = verifiedStatistics?.event_prediction_markets;
+      const agentPrediction = agentPredictions.get(String(detail.id));
       const row = {
         ...detail,
         ...(verifiedStatistics ? { verified_statistics: verifiedStatistics } : {}),
-        ...(eventMarkets ? { event_prediction_markets: eventMarkets } : {})
+        ...(eventMarkets ? { event_prediction_markets: eventMarkets } : {}),
+        ...(agentPrediction ? { agent_prediction: agentPrediction } : {})
       };
       const fileKey = Buffer.from(String(detail.id), "utf8").toString("base64url");
       const serialized = JSON.stringify(row) + "\n";
