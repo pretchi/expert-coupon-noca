@@ -8,11 +8,12 @@ const readJson = async (path, fallback) => {
   try { return JSON.parse(await fs.readFile(path, "utf8")); }
   catch { return fallback; }
 };
-const [matchesData, knowledge, archiveResearch, matchStatistics] = await Promise.all([
+const [matchesData, knowledge, archiveResearch, matchStatistics, calendarData] = await Promise.all([
   readJson("data/matches.json", { matches: [] }),
   readKnowledgeDatabase(),
   readJson("data/archive-research.json", { generated_at: null, coverage: {}, teams: {}, head_to_head: {} }),
-  readJson("data/match-statistics.json", { fixtures: {} })
+  readJson("data/match-statistics.json", { fixtures: {} }),
+  readJson("data/calendar.json", { matches: [], days: [] })
 ]);
 const archiveResearchAge = Date.now() - Date.parse(archiveResearch.generated_at || "");
 const archiveResearchFresh = Number.isFinite(archiveResearchAge) && archiveResearchAge >= 0 &&
@@ -118,6 +119,29 @@ for (const match of activeMatches) {
   if (match?.id === undefined || match?.id === null) continue;
   const id = String(match.id);
   fixtureById.set(id, { ...(fixtureById.get(id) || {}), ...match });
+}
+// Le calendrier public peut contenir des fixtures valides absentes des shards actifs
+// ou de la base de connaissances. Les ajouter évite de perdre leurs statistiques
+// déjà agrégées avant le passage du simulateur.
+const calendarMatches = Array.isArray(calendarData.matches) ? calendarData.matches :
+  (Array.isArray(calendarData.days) ? calendarData.days.flatMap(day => Array.isArray(day.matches) ? day.matches : []) : []);
+for (const match of calendarMatches) {
+  if (match?.id === undefined || match?.id === null) continue;
+  const id = String(match.id);
+  const previous = fixtureById.get(id) || {};
+  fixtureById.set(id, {
+    ...match, ...previous,
+    id: match.id,
+    date: match.date || previous.date,
+    home: match.home || previous.home,
+    away: match.away || previous.away,
+    sport: match.sport || previous.sport,
+    competition: match.competition || previous.competition,
+    recent_results: Array.isArray(previous.recent_results) && previous.recent_results.length
+      ? previous.recent_results : (match.recent_results || []),
+    historical_team_results: Array.isArray(previous.historical_team_results) && previous.historical_team_results.length
+      ? previous.historical_team_results : (match.historical_team_results || [])
+  });
 }
 const candidates = [...fixtureById.values()]
   .filter(match => match.sport === "football" && match.home && match.away &&
