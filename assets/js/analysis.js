@@ -52,7 +52,7 @@ async function load(){
   if(lr&&lr.ok){const lp=await lr.json();analysisTeamLogoRegistry=lp&&lp.teams&&typeof lp.teams==='object'?lp.teams:{};}
   if(!cr.ok||!sr.ok)throw Error('Calendrier ou fichiers de simulation indisponibles');
   const md=await cr.json(),sd=await sr.json(),bd=br&&br.ok?await br.json().catch(()=>({})): {},gd=gr&&gr.ok?await gr.json().catch(()=>({})): {},pd=pr&&pr.ok?await pr.json().catch(()=>({})): {},matches=Array.isArray(md.matches)?md.matches:Array.isArray(md.days)?md.days.flatMap(day=>Array.isArray(day.matches)?day.matches:[]):[];
-  const byId=new Map(matches.map(m=>[String(m.id),m])),ledgerPredictions=Object.values(pd.pending&&typeof pd.pending==='object'?pd.pending:{}),predictions=[...(Array.isArray(sd.predictions)?sd.predictions:[]),...ledgerPredictions],basketballPredictions=Array.isArray(bd.predictions)?bd.predictions:[];
+  const byId=new Map(matches.map(m=>[String(m.id),m])),ledgerPredictions=Object.values(pd.pending&&typeof pd.pending==='object'?pd.pending:{}).map(p=>({...p,sport:p.sport||'football',markets:p.markets||{result_1x2:[{selection:'1',probability_percent:Number(p.probabilities?.['1'])*100},{selection:'X',probability_percent:Number(p.probabilities?.X)*100},{selection:'2',probability_percent:Number(p.probabilities?.['2'])*100}].filter(x=>Number.isFinite(x.probability_percent))}})),predictions=[...(Array.isArray(sd.predictions)?sd.predictions:[]),...ledgerPredictions],basketballPredictions=Array.isArray(bd.predictions)?bd.predictions:[];
   const groqPanelMarkup=match=>{
    const id=String(match?.id??match?.match_id??'');
    const reviewed=(Array.isArray(gd.reviewed_matches)?gd.reviewed_matches:[]).find(item=>String(item.match_id)===id);
