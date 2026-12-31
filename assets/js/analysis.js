@@ -279,8 +279,9 @@ async function load(){
   // Déduplication multi-source : identifiants d'événement communs, puis sport + équipes + compétition + horaire.
   // La compétition évite de fusionner deux affiches distinctes entre les mêmes clubs.
   const clusters=[];
-  const analysisNow=Date.now(),analysisWindowEnd=analysisNow+7*24*60*60*1000;
-  const candidates=[...rows.values()].filter(({m})=>{const kickoff=Date.parse(m.date);const status=normalizeKey(m.status||m.state||m.match_status||m.fixture_status||'');const closed=/\b(finished|complete|completed|final|ended|after extra time|after penalties|cancelled|canceled|postponed|abandoned|suspended|live|in progress|halftime|half time|in play)\b/.test(status);return !closed&&Number.isFinite(kickoff)&&kickoff>=analysisNow&&kickoff<=analysisWindowEnd;}).sort((a,b)=>Date.parse(a.m.date)-Date.parse(b.m.date));
+  const analysisNow=Date.now();
+  // Ne pas masquer les pronostics publiés après la première semaine : toute rencontre future reste consultable.
+  const candidates=[...rows.values()].filter(({m})=>{const kickoff=Date.parse(m.date);const status=normalizeKey(m.status||m.state||m.match_status||m.fixture_status||'');const closed=/\\b(finished|complete|completed|final|ended|after extra time|after penalties|cancelled|canceled|postponed|abandoned|suspended|live|in progress|halftime|half time|in play)\\b/.test(status);return !closed&&Number.isFinite(kickoff)&&kickoff>=analysisNow;}).sort((a,b)=>Date.parse(a.m.date)-Date.parse(b.m.date));
   for(const row of candidates){
    const sport=normalizeSport(row.m.sport||row.kind),kickoff=Date.parse(row.m.date);
    const index=clusters.findIndex(existing=>{
