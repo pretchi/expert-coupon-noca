@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-31T02:36:34.412Z",
+  "generated_at": "2026-12-31T02:44:43.695Z",
   "timezone": "Africa/Algiers",
   "overall_status": "operational",
   "automation": {
@@ -17,13 +17,13 @@
   },
   "metrics": {
     "matches_active": 1844,
-    "matches_reviewed": 1918,
+    "matches_reviewed": 1916,
     "archived_matches": 5388,
     "verified_archived_results": 4396,
     "archive_teams_profiled": 1839,
-    "archive_research_age_hours": 74.8,
+    "archive_research_age_hours": 75,
     "source_observations": 12000,
-    "source_observations_added_last_cycle": 2466,
+    "source_observations_added_last_cycle": 2463,
     "anomalies_detected": 0,
     "missing_sports": [],
     "sport_counts": {
@@ -66,7 +66,7 @@
           "sport": "hockey",
           "slug": "nhl",
           "label": "NHL",
-          "fixtures_collected": 49
+          "fixtures_collected": 50
         }
       ],
       "additional_sport_diagnostics": {
@@ -127,8 +127,8 @@
           "rejected_missing_id_or_players": 0,
           "rejected_generic_team_names": 0,
           "rejected_invalid_date": 0,
-          "rejected_outside_collection_window": 13,
-          "fixtures_accepted": 49
+          "rejected_outside_collection_window": 12,
+          "fixtures_accepted": 50
         }
       },
       "cricket_series_checked": 0,
@@ -266,12 +266,12 @@
       "name": "API-Football",
       "state": "blocked_until_manual_review",
       "requests_made": 0,
-      "last_activity": "2026-12-31T02:35:13.000Z",
+      "last_activity": "2026-12-31T02:43:22.938Z",
       "blocked_until_manual_review": true
     }
   ],
   "agent_execution": {
-    "generated_at": "2026-12-31T02:36:33.260Z",
+    "generated_at": "2026-12-31T02:44:42.579Z",
     "total": 23,
     "failed": 0,
     "executions": [
@@ -283,9 +283,9 @@
         "exit_code": 0,
         "timed_out": false,
         "timeout_ms": 240000,
-        "started_at": "2026-12-31T02:35:12.920Z",
-        "completed_at": "2026-12-31T02:35:12.947Z",
-        "duration_ms": 26,
+        "started_at": "2026-12-31T02:43:22.862Z",
+        "completed_at": "2026-12-31T02:43:22.887Z",
+        "duration_ms": 24,
         "error": null
       },
       {
@@ -296,9 +296,9 @@
         "exit_code": 0,
         "timed_out": false,
         "timeout_ms": 240000,
-        "started_at": "2026-12-31T02:35:12.980Z",
-        "completed_at": "2026-12-31T02:35:13.012Z",
-        "duration_ms": 32,
+        "started_at": "2026-12-31T02:43:22.919Z",
+        "completed_at": "2026-12-31T02:43:22.947Z",
+        "duration_ms": 28,
         "error": null
       },
       {
@@ -309,9 +309,9 @@
         "exit_code": 0,
         "timed_out": false,
         "timeout_ms": 240000,
-        "started_at": "2026-12-31T02:35:13.045Z",
-        "completed_at": "2026-12-31T02:35:18.081Z",
-        "duration_ms": 5035,
+        "started_at": "2026-12-31T02:43:22.980Z",
+        "completed_at": "2026-12-31T02:43:28.131Z",
+        "duration_ms": 5151,
         "error": null
       },
       {
@@ -322,9 +322,9 @@
         "exit_code": 0,
         "timed_out": false,
         "timeout_ms": 240000,
-        "started_at": "2026-12-31T02:35:18.118Z",
-        "completed_at": "2026-12-31T02:35:19.441Z",
-        "duration_ms": 1323,
+        "started_at": "2026-12-31T02:43:28.167Z",
+        "completed_at": "2026-12-31T02:43:29.447Z",
+        "duration_ms": 1280,
         "error": null
       },
       {
@@ -335,9 +335,9 @@
         "exit_code": 0,
         "timed_out": false,
         "timeout_ms": 240000,
-        "started_at": "2026-12-31T02:35:19.477Z",
-        "completed_at": "2026-12-31T02:35:19.504Z",
-        "duration_ms": 27,
+        "started_at": "2026-12-31T02:43:29.482Z",
+        "completed_at": "2026-12-31T02:43:29.508Z",
+        "duration_ms": 26,
         "error": null
       },
       {
@@ -348,9 +348,9 @@
         "exit_code": 0,
         "timed_out": false,
         "timeout_ms": 240000,
-        "started_at": "2026-12-31T02:35:19.539Z",
-        "completed_at": "2026-12-31T02:35:19.571Z",
-        "duration_ms": 33,
+        "started_at": "2026-12-31T02:43:29.542Z",
+        "completed_at": "2026-12-31T02:43:29.569Z",
+        "duration_ms": 27,
         "error": null
       },
       {
@@ -361,9 +361,9 @@
         "exit_code": 0,
         "timed_out": false,
         "timeout_ms": 240000,
-        "started_at": "2026-12-31T02:35:19.605Z",
-        "completed_at": "2026-12-31T02:35:22.927Z",
-        "duration_ms": 3321,
+        "started_at": "2026-12-31T02:43:29.601Z",
+        "completed_at": "2026-12-31T02:43:32.773Z",
+        "duration_ms": 3171,
         "error": null
       },
       {
@@ -374,9 +374,9 @@
         "exit_code": 0,
         "timed_out": false,
         "timeout_ms": 240000,
-        "started_at": "2026-12-31T02:35:22.967Z",
-        "completed_at": "2026-12-31T02:35:26.879Z",
-        "duration_ms": 3912,
+        "started_at": "2026-12-31T02:43:32.805Z",
+        "completed_at": "2026-12-31T02:43:36.609Z",
+        "duration_ms": 3804,
         "error": null
       },
       {
@@ -387,9 +387,9 @@
         "exit_code": 0,
         "timed_out": false,
         "timeout_ms": 240000,
-        "started_at": "2026-12-31T02:35:26.916Z",
-        "completed_at": "2026-12-31T02:35:27.868Z",
-        "duration_ms": 952,
+        "started_at": "2026-12-31T02:43:36.655Z",
+        "completed_at": "2026-12-31T02:43:37.570Z",
+        "duration_ms": 915,
         "error": null
       },
       {
@@ -400,9 +400,9 @@
         "exit_code": 0,
         "timed_out": false,
         "timeout_ms": 240000,
-        "started_at": "2026-12-31T02:35:27.903Z",
-        "completed_at": "2026-12-31T02:35:30.243Z",
-        "duration_ms": 2340,
+        "started_at": "2026-12-31T02:43:37.603Z",
+        "completed_at": "2026-12-31T02:43:39.964Z",
+        "duration_ms": 2361,
         "error": null
       },
       {
@@ -413,9 +413,9 @@
         "exit_code": 0,
         "timed_out": false,
         "timeout_ms": 240000,
-        "started_at": "2026-12-31T02:35:30.279Z",
-        "completed_at": "2026-12-31T02:35:33.628Z",
-        "duration_ms": 3349,
+        "started_at": "2026-12-31T02:43:40.001Z",
+        "completed_at": "2026-12-31T02:43:43.209Z",
+        "duration_ms": 3208,
         "error": null
       },
       {
@@ -426,9 +426,9 @@
         "exit_code": 0,
         "timed_out": false,
         "timeout_ms": 240000,
-        "started_at": "2026-12-31T02:35:33.667Z",
-        "completed_at": "2026-12-31T02:35:38.499Z",
-        "duration_ms": 4832,
+        "started_at": "2026-12-31T02:43:43.243Z",
+        "completed_at": "2026-12-31T02:43:47.941Z",
+        "duration_ms": 4698,
         "error": null
       },
       {
@@ -439,9 +439,9 @@
         "exit_code": 0,
         "timed_out": false,
         "timeout_ms": 240000,
-        "started_at": "2026-12-31T02:35:38.532Z",
-        "completed_at": "2026-12-31T02:35:41.895Z",
-        "duration_ms": 3363,
+        "started_at": "2026-12-31T02:43:47.978Z",
+        "completed_at": "2026-12-31T02:43:51.257Z",
+        "duration_ms": 3278,
         "error": null
       },
       {
@@ -452,9 +452,9 @@
         "exit_code": 0,
         "timed_out": false,
         "timeout_ms": 240000,
-        "started_at": "2026-12-31T02:35:41.934Z",
-        "completed_at": "2026-12-31T02:35:43.044Z",
-        "duration_ms": 1109,
+        "started_at": "2026-12-31T02:43:51.292Z",
+        "completed_at": "2026-12-31T02:43:52.373Z",
+        "duration_ms": 1081,
         "error": null
       },
       {
@@ -465,9 +465,9 @@
         "exit_code": 0,
         "timed_out": false,
         "timeout_ms": 240000,
-        "started_at": "2026-12-31T02:35:43.918Z",
-        "completed_at": "2026-12-31T02:35:45.661Z",
-        "duration_ms": 1743,
+        "started_at": "2026-12-31T02:43:53.210Z",
+        "completed_at": "2026-12-31T02:43:54.839Z",
+        "duration_ms": 1629,
         "error": null
       },
       {
@@ -478,9 +478,9 @@
         "exit_code": 0,
         "timed_out": false,
         "timeout_ms": 240000,
-        "started_at": "2026-12-31T02:35:45.695Z",
-        "completed_at": "2026-12-31T02:35:50.506Z",
-        "duration_ms": 4811,
+        "started_at": "2026-12-31T02:43:54.872Z",
+        "completed_at": "2026-12-31T02:43:59.622Z",
+        "duration_ms": 4750,
         "error": null
       },
       {
@@ -491,9 +491,9 @@
         "exit_code": 0,
         "timed_out": false,
         "timeout_ms": 240000,
-        "started_at": "2026-12-31T02:36:27.264Z",
-        "completed_at": "2026-12-31T02:36:28.068Z",
-        "duration_ms": 804,
+        "started_at": "2026-12-31T02:44:36.778Z",
+        "completed_at": "2026-12-31T02:44:37.548Z",
+        "duration_ms": 769,
         "error": null
       },
       {
@@ -504,9 +504,9 @@
         "exit_code": 0,
         "timed_out": false,
         "timeout_ms": 240000,
-        "started_at": "2026-12-31T02:36:28.103Z",
-        "completed_at": "2026-12-31T02:36:28.147Z",
-        "duration_ms": 44,
+        "started_at": "2026-12-31T02:44:37.583Z",
+        "completed_at": "2026-12-31T02:44:37.623Z",
+        "duration_ms": 40,
         "error": null
       },
       {
@@ -517,9 +517,9 @@
         "exit_code": 0,
         "timed_out": false,
         "timeout_ms": 240000,
-        "started_at": "2026-12-31T02:36:28.180Z",
-        "completed_at": "2026-12-31T02:36:28.714Z",
-        "duration_ms": 533,
+        "started_at": "2026-12-31T02:44:37.655Z",
+        "completed_at": "2026-12-31T02:44:38.169Z",
+        "duration_ms": 514,
         "error": null
       },
       {
@@ -530,9 +530,9 @@
         "exit_code": 0,
         "timed_out": false,
         "timeout_ms": 240000,
-        "started_at": "2026-12-31T02:36:28.749Z",
-        "completed_at": "2026-12-31T02:36:29.456Z",
-        "duration_ms": 707,
+        "started_at": "2026-12-31T02:44:38.203Z",
+        "completed_at": "2026-12-31T02:44:38.891Z",
+        "duration_ms": 688,
         "error": null
       },
       {
@@ -543,9 +543,9 @@
         "exit_code": 0,
         "timed_out": false,
         "timeout_ms": 240000,
-        "started_at": "2026-12-31T02:36:29.492Z",
-        "completed_at": "2026-12-31T02:36:30.171Z",
-        "duration_ms": 679,
+        "started_at": "2026-12-31T02:44:38.930Z",
+        "completed_at": "2026-12-31T02:44:39.559Z",
+        "duration_ms": 629,
         "error": null
       },
       {
@@ -556,9 +556,9 @@
         "exit_code": 0,
         "timed_out": false,
         "timeout_ms": 240000,
-        "started_at": "2026-12-31T02:36:30.205Z",
-        "completed_at": "2026-12-31T02:36:31.741Z",
-        "duration_ms": 1536,
+        "started_at": "2026-12-31T02:44:39.592Z",
+        "completed_at": "2026-12-31T02:44:41.103Z",
+        "duration_ms": 1511,
         "error": null
       },
       {
@@ -569,19 +569,19 @@
         "exit_code": 0,
         "timed_out": false,
         "timeout_ms": 240000,
-        "started_at": "2026-12-31T02:36:31.775Z",
-        "completed_at": "2026-12-31T02:36:33.260Z",
-        "duration_ms": 1485,
+        "started_at": "2026-12-31T02:44:41.139Z",
+        "completed_at": "2026-12-31T02:44:42.578Z",
+        "duration_ms": 1438,
         "error": null
       }
     ]
   },
   "freshness": {
-    "matches_generated_at": "2026-12-31T02:35:29.045Z",
+    "matches_generated_at": "2026-12-31T02:43:39.110Z",
     "matches_age_hours": 0,
-    "health_generated_at": "2026-12-31T02:36:28.201Z",
+    "health_generated_at": "2026-12-31T02:44:37.674Z",
     "health_age_hours": 0,
-    "calendar_generated_at": "2026-12-31T02:35:46.225Z",
+    "calendar_generated_at": "2026-12-31T02:43:55.396Z",
     "calendar_age_hours": 0,
     "archive_research_generated_at": "2026-12-27T23:47:16.617Z"
   },
