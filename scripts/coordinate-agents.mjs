@@ -424,7 +424,7 @@ const responseSummary = {
     waiting_for_evidence: taskQueue.filter(task => task.status === "queued").length,
     verification_results: agentResponses.filter(item => item.task === "verify_sources_and_facts").length
   },
-  latest_responses: agentResponses.slice(-30).reverse().map(item => {
+  latest_responses: agentResponses.filter(item => item.task !== 'simulate_independent_match_outcomes').slice(-500).reverse().map(item => {
     const match = matchById.get(String(item.match_id));
     return { ...item, match_label: match ? `${match.home || "?"} – ${match.away || "?"}` : item.match_id, sport: match?.sport || null };
   })
