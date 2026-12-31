@@ -21,19 +21,24 @@ async function loadAgentResponses(){if(agentResponseData)return agentResponseDat
 function agentReports(m){
  const id=String(m.id??m.match_id??''),home=String(first(m.home,m.home_team?.name,m.home_name,'')).trim().toLowerCase(),away=String(first(m.away,m.away_team?.name,m.away_name,'')).trim().toLowerCase();
  const rows=(agentResponseData?.latest_responses||[]).filter(x=>String(x.match_id||'')===id||((home&&away)&&String(x.match_label||'').toLowerCase().includes(home)&&String(x.match_label||'').toLowerCase().includes(away)));
- const prediction=m.agent_prediction||m.basketball_analysis||m.analysis||m.prediction||null;
  const out=[];
- if(prediction){
-  const p=prediction,markets=p.markets||{},main=first(p.recommendation,p.agent_opinion?.recommendation,p.agent_opinion?.rationale,p.note,p.message);
-  out.push('<div class="ec-dossier-panel"><strong>'+esc(first(p.agent,p.model,'Simulateur indépendant'))+'</strong><p>'+esc(main||'Projection et marchés calculés disponibles ci-dessous.')+'</p>'+metrics(p.projection||p.expected_goals||{})+'<p class="ec-dossier-muted">Confiance : '+esc(first(p.confidence,'non communiquée'))+' · Modèle : '+esc(first(p.model,'non communiqué'))+'</p></div>');
-  for(const [key,value] of Object.entries(markets)){if(Array.isArray(value)&&value.length)out.push('<div class="ec-dossier-panel"><strong>'+esc(label(key))+'</strong>'+value.slice(0,12).map(x=>'<div class="ec-dossier-metric"><span>'+esc(first(x.selection,x.label,x.score,x.line,'Résultat'))+'</span><b>'+esc(first(x.probability_percent!==undefined?x.probability_percent+'%':null,x.over_percent!==undefined?'Plus '+x.over_percent+'%':null,JSON.stringify(x)))+'</b></div>').join('')+'</div>');}
- }
+ const renderObject=(value,depth=0)=>{
+  if(value===null||value===undefined||value==='')return '';
+  if(Array.isArray(value))return value.slice(0,depth>1?12:30).map((item,i)=>item&&typeof item==='object'?'<div class="ec-dossier-panel"><strong>'+esc(first(item.label,item.name,item.selection,item.key,'Élément '+(i+1)))+'</strong>'+renderObject(item,depth+1)+'</div>':'<div class="ec-dossier-metric"><span>Élément '+(i+1)+'</span><b>'+esc(item)+'</b></div>').join('');
+  if(typeof value!=='object')return '<div class="ec-dossier-metric"><span>Valeur</span><b>'+esc(value)+'</b></div>';
+  return Object.entries(value).filter(([k,v])=>!['source_urls','inputs','limitations'].includes(k)&&v!==null&&v!==undefined&&v!=='').map(([k,v])=>{
+   if(typeof v==='object')return '<div class="ec-dossier-panel"><strong>'+esc(label(k))+'</strong>'+renderObject(v,depth+1)+'</div>';
+   return '<div class="ec-dossier-metric"><span>'+esc(label(k))+'</span><b>'+esc(v)+'</b></div>';
+  }).join('');
+ };
+ const prediction=m.agent_prediction||m.basketball_analysis||m.analysis||m.prediction;
+ if(prediction)out.push('<div class="ec-dossier-panel"><strong>'+esc(first(prediction.agent,prediction.model,'Simulateur indépendant'))+'</strong><p>'+esc(first(prediction.agent_opinion?.rationale,prediction.recommendation,prediction.note,prediction.message,'Projection du simulateur'))+'</p>'+renderObject({projection:prediction.projection,probabilités:prediction.markets,échantillon:prediction.sample,confiance:prediction.confidence})+'</div>');
  for(const row of rows){
-  let summary=row.result_summary||'';
-  try{const parsed=JSON.parse(summary);summary=Object.entries(parsed).map(([k,v])=>'<div class="ec-dossier-metric"><span>'+esc(label(k))+'</span><b>'+esc(typeof v==='object'?JSON.stringify(v):v)+'</b></div>').join('');}catch{summary=esc(summary);}
-  out.push('<div class="ec-dossier-panel"><strong>'+esc(label(row.agent||'Agent'))+'</strong><p>'+esc(label(row.task||'Rapport'))+' · '+esc(first(row.verification_level,'niveau de vérification non communiqué'))+'</p>'+summary+'<small class="ec-dossier-muted">Vérification : '+esc(first(row.evidence_verified_at,'date non communiquée'))+' · Source : '+esc(first(row.evidence_source,'non communiquée'))+'</small></div>');
+  let parsed=null;try{parsed=JSON.parse(row.result_summary||'')}catch{}
+  const summary=parsed&&typeof parsed==='object'?renderObject(parsed):'<p>'+esc(row.result_summary||'Aucun détail transmis par cet agent.')+'</p>';
+  out.push('<div class="ec-dossier-panel"><strong>'+esc(label(row.agent||'Agent'))+'</strong><p>'+esc(label(row.task||'Rapport'))+' · '+esc(label(row.status||'statut inconnu'))+'</p>'+summary+'<p class="ec-dossier-muted">Vérification : '+esc(first(row.verification_level,'non communiquée'))+' · '+esc(first(row.evidence_verified_at,'date non communiquée'))+'</p>'+(row.evidence_source?'<small class="ec-dossier-muted">Preuve : '+esc(row.evidence_source)+'</small>':'')+'</div>');
  }
- return out.join('')||'<p class="ec-dossier-muted">Aucun rapport individuel d’agent n’est publié pour cette rencontre. Les projections du simulateur restent affichées dans la section Projection.</p>';
+ return out.join('')||'<p class="ec-dossier-muted">Aucun rapport individuel d’agent publié pour cette rencontre. Le dossier affiche uniquement les projections réellement disponibles.</p>';
 }
 function render(m,x){const d=document.getElementById('ecMatchDossier'),home=first(m.home,m.home_team?.name,m.home_team,m.home_name,'Équipe domicile'),away=first(m.away,m.away_team?.name,m.away_team,m.away_name,'Équipe extérieure');document.getElementById('ecDossierState').textContent=x.state||'Données à recouper';document.getElementById('ecDossierHome').innerHTML=teamHead({...m,home},'home');document.getElementById('ecDossierAway').innerHTML=teamHead({...m,away},'away');document.getElementById('ecDossierCompetition').textContent=first(m.competition,m.league,'Compétition non communiquée');document.getElementById('ecDossierKickoff').textContent=fmt(m.date||m.kickoff_utc||m.time||m.start_time);document.getElementById('ecDossierInfo').innerHTML=info({...m,home,away});document.getElementById('ecDossierPrediction').innerHTML=prediction({...m,home,away});document.getElementById('ecDossierAgentsContent').innerHTML=agentReports({...m,home,away});document.getElementById('ecDossierDiagnosticContent').innerHTML=diagnostic({...m,home,away});document.getElementById('ecDossierMarketsContent').innerHTML=market({...m,home,away});document.getElementById('ecDossierFormContent').innerHTML=form({...m,home,away});document.getElementById('ecDossierH2hContent').innerHTML=h2h({...m,home,away});document.getElementById('ecDossierStatsContent').innerHTML=stats({...m,home,away});document.getElementById('ecDossierPlayersContent').innerHTML=players({...m,home,away});document.getElementById('ecDossierSourceList').innerHTML=sources(m);d.querySelector('.ec-dossier-info').open=false}
 let request=0;
