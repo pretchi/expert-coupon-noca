@@ -48,7 +48,7 @@ function setAnalysisDossierHeader(m){
 
 async function load(){
  try{
-  const [cr,sr,br,gr,lr,pr,msr]=await Promise.all([fetch('./data/calendar.json',{cache:'no-store'}),fetch('./data/simulation-lab.json',{cache:'no-store'}),fetch('./data/basketball-simulation-lab.json',{cache:'no-store'}).catch(()=>null),fetch('./data/groq-review.json',{cache:'no-store'}).catch(()=>null),fetch('./data/sportapi-team-logos.json?v=2',{cache:'no-store'}).catch(()=>null),fetch('./data/prediction-ledger.json',{cache:'no-store'}).catch(()=>null),fetch('./data/match-statistics.json',{cache:'no-store'}).catch(()=>null)]);
+  const [cr,sr,br,gr,lr,pr,msr]=await Promise.all([fetch('./data/calendar.json',{cache:'default'}),fetch('./data/simulation-lab.json',{cache:'default'}),fetch('./data/basketball-simulation-lab.json',{cache:'default'}).catch(()=>null),fetch('./data/groq-review.json',{cache:'default'}).catch(()=>null),fetch('./data/sportapi-team-logos.json?v=2',{cache:'default'}).catch(()=>null),fetch('./data/prediction-ledger.json',{cache:'default'}).catch(()=>null),fetch('./data/match-statistics.json',{cache:'default'}).catch(()=>null)]);
   if(lr&&lr.ok){const lp=await lr.json();analysisTeamLogoRegistry=lp&&lp.teams&&typeof lp.teams==='object'?lp.teams:{};}
   if(!cr.ok||!sr.ok)throw Error('Calendrier ou fichiers de simulation indisponibles');
   const md=await cr.json(),sd=await sr.json(),bd=br&&br.ok?await br.json().catch(()=>({})): {},gd=gr&&gr.ok?await gr.json().catch(()=>({})): {},pd=pr&&pr.ok?await pr.json().catch(()=>({})): {},msd=msr&&msr.ok?await msr.json().catch(()=>({})): {},matches=Array.isArray(md.matches)?md.matches:Array.isArray(md.days)?md.days.flatMap(day=>Array.isArray(day.matches)?day.matches:[]):[];
@@ -451,5 +451,5 @@ async function load(){
   });
  }catch(e){$('state').textContent='Erreur de chargement : '+e.message;$('content').innerHTML='<div class="empty">Impossible de charger les analyses publiées.</div>';}
 }
-$('close').addEventListener('click',()=>$('detail').close());load();setInterval(()=>{if(!document.hidden)load();},30000);
+$('close').addEventListener('click',()=>$('detail').close());load();
 })();
