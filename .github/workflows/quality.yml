@@ -88,8 +88,6 @@ jobs:
           NODE
       - name: Run unit and evidence regression tests
         run: node --test tests/*.test.mjs
-      - name: Validate inline JavaScript in the site
-        run: node scripts/validate-site.mjs
       - name: Validate all tracked JSON data
         shell: bash
         run: |
@@ -102,5 +100,8 @@ jobs:
       - name: Validate generated calendar and agent coordination
         run: |
           node scripts/calendar-organizer.mjs
+          node scripts/build-public-match-details.mjs
+          node -e "const fs=require('node:fs'); const c=JSON.parse(fs.readFileSync('data/calendar.json','utf8')); const rows=(c.days||[]).flatMap(d=>d.matches||[]); const bytes=fs.statSync('data/calendar.json').size; if(bytes>8*1024*1024) throw new Error('Calendar index still too large: '+bytes+' bytes'); if(rows.some(m=>!m.date||!m.id||typeof m.statistics_available!=='boolean'||typeof m.prediction_available!=='boolean'||Object.hasOwn(m,'verified_statistics')||Object.hasOwn(m,'sportscore_context')||Object.hasOwn(m,'source_urls'))) throw new Error('Calendar index is not compact or is missing availability flags'); console.log('Compact calendar:',bytes,'bytes;',rows.length,'fixtures; full per-match details regenerated.')"
+          node scripts/validate-site.mjs
           node -e "const c=require('./data/calendar.json'); const rows=(c.days||[]).flatMap(d=>d.matches||[]); if(!Array.isArray(c.days)||c.scheduled_matches+c.unscheduled_count!==c.total_matches||rows.some(m=>!m.date||!m.id)) process.exit(1); console.log('Calendar:',c.total_matches,'fixtures across',c.days.length,'days with ISO dates')"
           node -e "const b=require('./data/agent-board.json'); const o=require('./data/brain-orders.json'); const s=require('./data/system-status.json'); if(!Array.isArray(b.messages)||!Array.isArray(b.agents)||!b.coordinator||!Array.isArray(o.orders)||!b.brain_director||s.schema_version!==1||!Array.isArray(s.issues)) process.exit(1); console.log('Coordination:',b.agents.length,'agents,',o.orders.length,'orders,',s.issues.length,'issues')"
