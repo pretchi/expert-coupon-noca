@@ -139,4 +139,20 @@ if (ollamaMemory.schema_version !== 1 ||
   throw new Error("data/ollama-agent-memory.json has an invalid or oversized schema.");
 }
 console.log("Validated compact Ollama agent memory:", ollamaMemory.matches.length, "match reports;", ollamaMemoryBytes, "bytes.");
+const calendarData = JSON.parse(fs.readFileSync("data/calendar.json", "utf8"));
+const calendarMatches = (calendarData.days || []).flatMap(day => day.matches || []);
+if (calendarMatches.some(match => Object.hasOwn(match, "verified_statistics") ||
+    Object.hasOwn(match, "sportscore_context") || Object.hasOwn(match, "source_urls"))) {
+  throw new Error("Public calendar index contains bulky per-match evidence that belongs in detail shards.");
+}
+if (calendarMatches.some(match => typeof match.statistics_available !== "boolean" ||
+    typeof match.prediction_available !== "boolean")) {
+  throw new Error("Public calendar index is missing lightweight statistics/prediction availability flags.");
+}
+const detailRoot = "data/match-details";
+if (!fs.existsSync(detailRoot) ||
+    !fs.readdirSync(detailRoot, { recursive: true }).some(file => String(file).endsWith(".json"))) {
+  throw new Error("Per-match detail shards are missing after calendar compaction.");
+}
+console.log("Validated lightweight calendar index and preserved per-match detail shards:", calendarMatches.length, "fixtures.");
 console.log("Validated", total, "inline JavaScript block(s) across", publicPages.length, "public pages.");
