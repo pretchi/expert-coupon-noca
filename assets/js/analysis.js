@@ -451,7 +451,7 @@ async function load(){
      let sheetJson,aiPrompt;
      if(isFootball){
       const sourceMarkets=fullMatchSheet.markets&&typeof fullMatchSheet.markets==='object'?fullMatchSheet.markets:{};
-      const wantedMarket=/1x2|match.?result|three.?way|btts|both.?teams.?to.?score|both.?teams.?scored|goal.?total|total.?goals|over.?under|goals?.?(over|under)|total/i;
+      const wantedMarket=/1x2|match.?result|three.?way|match.?winner|full.?time.?result|btts|both.?teams.?to.?score|both.?teams.?scored|goal.?total|total.?goals|over.?under.?goals|goals?.?(over|under)/i;
       const selectedMarkets=Object.fromEntries(Object.entries(sourceMarkets).filter(([key,value])=>{
        const label=Array.isArray(value)?value.map(item=>item&&typeof item==='object'?(item.label||item.name||item.market||''):'').join(' '):value&&typeof value==='object'?[value.label,value.name,value.market].filter(Boolean).join(' '):'';
        return wantedMarket.test(String(key)+' '+label);
