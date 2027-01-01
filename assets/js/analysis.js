@@ -460,6 +460,16 @@ async function load(){
       const footballSheet={home_team:m.home||m.home_team||m.homeTeam||null,away_team:m.away||m.away_team||m.awayTeam||null,markets:selectedMarkets,total_goals:totalGoals};
       sheetJson=JSON.stringify(footballSheet);
       aiPrompt='Analyse uniquement les éléments fournis. Les équipes et marchés autorisés sont : 1N2, BTTS, nombre total de buts et plus/moins de buts. Ne complète jamais une donnée absente et ne fabrique aucune probabilité. Si un marché manque, indique qu’il est indisponible. Pas de pari forcé. Réponse très courte. FICHE : '+sheetJson;
+     }else if(/basketball|basket|\bnba\b/i.test(String(row.kind||m.sport||''))){
+      const sourceMarkets=fullMatchSheet.markets&&typeof fullMatchSheet.markets==='object'?fullMatchSheet.markets:{};
+      const basketMarket=/winner|moneyline|match.?winner|total.?points|points.?total|home.?points|away.?points|spread|handicap|over.?under/i;
+      const selectedMarkets=Object.fromEntries(Object.entries(sourceMarkets).filter(([key,value])=>{
+       const label=value&&typeof value==='object'?[value.label,value.name,value.market].filter(Boolean).join(' '):'';
+       return basketMarket.test(String(key)+' '+label);
+      }).map(([key,value])=>[key,compactMarketObject({[key]:value}[key])]));
+      const basketSheet={home_team:m.home||m.home_team||m.homeTeam||null,away_team:m.away||m.away_team||m.awayTeam||null,projection:pick(p.projection||{},['home_points','away_points','total_points','home_margin','lean']),markets:selectedMarkets};
+      sheetJson=JSON.stringify(basketSheet);
+      aiPrompt='Analyse uniquement ces données vérifiées de basket. Donne le vainqueur, le total de points, les points domicile et les points extérieur uniquement si les valeurs correspondantes sont présentes. Ne calcule aucun score absent, ne complète aucune donnée et ne fabrique aucune probabilité. Si la projection est indisponible, dis clairement : PROJECTION BASKET NON DISPONIBLE. Réponse très courte. FICHE : '+sheetJson;
      }else{
       fullMatchSheet.markets=compactMarketObject(fullMatchSheet.markets);
       fullMatchSheet.evidence=pick(fullMatchSheet.evidence,['home_recent_matches','away_recent_matches','minimum_sample','latest_result_date','source_count','source_domain_count']);
