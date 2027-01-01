@@ -438,7 +438,31 @@ async function load(){
      const home=team(p.home&&typeof p.home==='object'?p.home:stats?.home),away=team(p.away&&typeof p.away==='object'?p.away:stats?.away);
      const compactEventRows=eventRows.slice(0,16).map(item=>({team:item.team||item.event_statistics?.team||null,date:item.date||item.event_statistics?.date||null,opponent:item.opponent||null,result:item.result||null,goals_for:item.goals_for??null,goals_against:item.goals_against??null,points_for:item.points_for??null,points_against:item.points_against??null,statistics:(item.event_statistics?.statistics||[]).slice(0,35).map(stat=>pick(stat,['name','label','value','display_value'])),players:(item.event_statistics?.player_statistics||[]).slice(0,8).map(player=>({name:player.name,team:player.team,category:player.category,statistics:(player.statistics||[]).slice(0,12).map(stat=>pick(stat,['name','value','display_value']))}))}));
      const fullMatchSheet={sport:row.kind||m.sport,competition:m.competition||m.league,match:(m.home||m.home_team||m.homeTeam||'')+' - '+(m.away||m.away_team||m.awayTeam||''),date:m.kickoff||m.date||m.kickoff_utc,venue:m.venue||null,home,away,statistics:{scope:stats.scope||null,source:stats.source||null,verified_at:stats.verified_at||null,home:team(stats.home),away:team(stats.away)},expected_goals:p.expected_goals,projection:pick(p.projection||{},['home_points','away_points','total_points','home_margin','lean']),markets:shortMarkets,sample:pick(p.sample||{},['home','away','home_at_home','away_away']),recent_results:compactEventRows,head_to_head:h2h.matches||[],evidence:pick(p.evidence||{},['home_recent_matches','away_recent_matches','minimum_sample','latest_result_date','source_count','source_domain_count','source_urls']),independence:p.independence||{},limitations:p.limitations||[],confidence:p.confidence||null,model:p.model||null};
-     const aiPrompt='Analyse ces seules données vérifiées. Jusqu’à 3 paris adaptés au sport, sans cotes bookmakers. Ne rien inventer. Pas de pari forcé. Si preuves insuffisantes : PAS DE PRONOSTIC FIABLE. Réponds uniquement : Pari 1 — marché : sélection — Confiance : xx %. Maximum 3 lignes, sans explication. FICHE (données disponibles, maximum 16000 caractères) : '+JSON.stringify(fullMatchSheet).slice(0,16000);
+     // Limiter la charge envoyée au modèle local sans tronquer le JSON ni les statistiques essentielles.
+     const trimArray=(value,max)=>Array.isArray(value)?value.slice(0,max):value;
+     fullMatchSheet.recent_results=trimArray(fullMatchSheet.recent_results,6);
+     fullMatchSheet.head_to_head=trimArray(fullMatchSheet.head_to_head,4);
+     const compactMarketObject=value=>{
+      if(Array.isArray(value))return value.slice(0,5).map(item=>item&&typeof item==='object'?pick(item,['selection','label','probability_percent','over_percent','under_percent','threshold','line','home_cover_percent','away_cover_percent','confidence']):item);
+      if(value&&typeof value==='object')return Object.fromEntries(Object.entries(value).slice(0,10).map(([key,item])=>[key,Array.isArray(item)?item.slice(0,5).map(row=>row&&typeof row==='object'?pick(row,['selection','label','probability_percent','over_percent','under_percent','threshold','line','home_cover_percent','away_cover_percent','confidence']):row):item]));
+      return value;
+     };
+     fullMatchSheet.markets=compactMarketObject(fullMatchSheet.markets);
+     fullMatchSheet.evidence=pick(fullMatchSheet.evidence,['home_recent_matches','away_recent_matches','minimum_sample','latest_result_date','source_count','source_domain_count']);
+     fullMatchSheet.independence=pick(fullMatchSheet.independence,['bookmaker_data_used','other_agent_predictions_used','inputs']);
+     fullMatchSheet.limitations=trimArray(fullMatchSheet.limitations,4);
+     const fitKeys=['recent_results','head_to_head','limitations'];
+     let sheetJson=JSON.stringify(fullMatchSheet);
+     while(sheetJson.length>4000){
+      const key=fitKeys.find(name=>Array.isArray(fullMatchSheet[name])&&fullMatchSheet[name].length>0);
+      if(key){fullMatchSheet[key].pop();sheetJson=JSON.stringify(fullMatchSheet);continue;}
+      const marketEntries=fullMatchSheet.markets&&typeof fullMatchSheet.markets==='object'?Object.entries(fullMatchSheet.markets):[];
+      const marketArray=marketEntries.find(([,value])=>Array.isArray(value)&&value.length>1);
+      if(marketArray){marketArray[1].pop();sheetJson=JSON.stringify(fullMatchSheet);continue;}
+      if(fullMatchSheet.evidence?.source_urls){delete fullMatchSheet.evidence.source_urls;sheetJson=JSON.stringify(fullMatchSheet);continue;}
+      break;
+     }
+     const aiPrompt='Analyse ces seules données vérifiées. Jusqu’à 3 paris adaptés au sport, sans cotes bookmakers. Ne rien inventer. Pas de pari forcé. Si preuves insuffisantes : PAS DE PRONOSTIC FIABLE. Réponds uniquement : Pari 1 — marché : sélection — Confiance : xx %. Maximum 3 lignes, sans explication. FICHE (JSON compact, '+sheetJson.length+' caractères, plafond 4000) : '+sheetJson;
      const controller=new AbortController(),timeout=setTimeout(()=>controller.abort(),240000);
      fetch((()=>{try{const u=localStorage.getItem('ec_local_relay_url')||'http://127.0.0.1:5000';return u.endsWith('/')?u.slice(0,-1):u}catch{return'http://127.0.0.1:5000'}})()+'/analyze',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({match:aiPrompt}),signal:controller.signal})
       .then(response=>{if(!response.ok)throw Error('Relais local indisponible');return response.json();})
