@@ -447,22 +447,37 @@ async function load(){
       if(value&&typeof value==='object')return Object.fromEntries(Object.entries(value).slice(0,10).map(([key,item])=>[key,Array.isArray(item)?item.slice(0,5).map(row=>row&&typeof row==='object'?pick(row,['selection','label','probability_percent','over_percent','under_percent','threshold','line','home_cover_percent','away_cover_percent','confidence']):row):item]));
       return value;
      };
-     fullMatchSheet.markets=compactMarketObject(fullMatchSheet.markets);
-     fullMatchSheet.evidence=pick(fullMatchSheet.evidence,['home_recent_matches','away_recent_matches','minimum_sample','latest_result_date','source_count','source_domain_count']);
-     fullMatchSheet.independence=pick(fullMatchSheet.independence,['bookmaker_data_used','other_agent_predictions_used','inputs']);
-     fullMatchSheet.limitations=trimArray(fullMatchSheet.limitations,4);
-     const fitKeys=['recent_results','head_to_head','limitations'];
-     let sheetJson=JSON.stringify(fullMatchSheet);
-     while(sheetJson.length>4000){
-      const key=fitKeys.find(name=>Array.isArray(fullMatchSheet[name])&&fullMatchSheet[name].length>0);
-      if(key){fullMatchSheet[key].pop();sheetJson=JSON.stringify(fullMatchSheet);continue;}
-      const marketEntries=fullMatchSheet.markets&&typeof fullMatchSheet.markets==='object'?Object.entries(fullMatchSheet.markets):[];
-      const marketArray=marketEntries.find(([,value])=>Array.isArray(value)&&value.length>1);
-      if(marketArray){marketArray[1].pop();sheetJson=JSON.stringify(fullMatchSheet);continue;}
-      if(fullMatchSheet.evidence?.source_urls){delete fullMatchSheet.evidence.source_urls;sheetJson=JSON.stringify(fullMatchSheet);continue;}
-      break;
+     const isFootball=/football|soccer|\bfoot\b/i.test(String(row.kind||m.sport||''));
+     let sheetJson,aiPrompt;
+     if(isFootball){
+      const sourceMarkets=fullMatchSheet.markets&&typeof fullMatchSheet.markets==='object'?fullMatchSheet.markets:{};
+      const wantedMarket=/1x2|match.?result|three.?way|btts|both.?teams.?to.?score|both.?teams.?scored|goal.?total|total.?goals|over.?under|goals?.?(over|under)|total/i;
+      const selectedMarkets=Object.fromEntries(Object.entries(sourceMarkets).filter(([key,value])=>{
+       const label=Array.isArray(value)?value.map(item=>item&&typeof item==='object'?(item.label||item.name||item.market||''):'').join(' '):value&&typeof value==='object'?[value.label,value.name,value.market].filter(Boolean).join(' '):'';
+       return wantedMarket.test(String(key)+' '+label);
+      }).map(([key,value])=>[key,compactMarketObject({[key]:value})[key]]));
+      const totalGoals=p.expected_goals??p.projection?.total_goals??p.projection?.expected_total_goals??null;
+      const footballSheet={home_team:m.home||m.home_team||m.homeTeam||null,away_team:m.away||m.away_team||m.awayTeam||null,markets:selectedMarkets,total_goals:totalGoals};
+      sheetJson=JSON.stringify(footballSheet);
+      aiPrompt='Analyse uniquement les éléments fournis. Les équipes et marchés autorisés sont : 1N2, BTTS, nombre total de buts et plus/moins de buts. Ne complète jamais une donnée absente et ne fabrique aucune probabilité. Si un marché manque, indique qu’il est indisponible. Pas de pari forcé. Réponse très courte. FICHE : '+sheetJson;
+     }else{
+      fullMatchSheet.markets=compactMarketObject(fullMatchSheet.markets);
+      fullMatchSheet.evidence=pick(fullMatchSheet.evidence,['home_recent_matches','away_recent_matches','minimum_sample','latest_result_date','source_count','source_domain_count']);
+      fullMatchSheet.independence=pick(fullMatchSheet.independence,['bookmaker_data_used','other_agent_predictions_used','inputs']);
+      fullMatchSheet.limitations=trimArray(fullMatchSheet.limitations,4);
+      const fitKeys=['recent_results','head_to_head','limitations'];
+      sheetJson=JSON.stringify(fullMatchSheet);
+      while(sheetJson.length>4000){
+       const key=fitKeys.find(name=>Array.isArray(fullMatchSheet[name])&&fullMatchSheet[name].length>0);
+       if(key){fullMatchSheet[key].pop();sheetJson=JSON.stringify(fullMatchSheet);continue;}
+       const marketEntries=fullMatchSheet.markets&&typeof fullMatchSheet.markets==='object'?Object.entries(fullMatchSheet.markets):[];
+       const marketArray=marketEntries.find(([,value])=>Array.isArray(value)&&value.length>1);
+       if(marketArray){marketArray[1].pop();sheetJson=JSON.stringify(fullMatchSheet);continue;}
+       if(fullMatchSheet.evidence?.source_urls){delete fullMatchSheet.evidence.source_urls;sheetJson=JSON.stringify(fullMatchSheet);continue;}
+       break;
+      }
+      aiPrompt='Analyse ces seules données vérifiées. Jusqu’à 3 paris adaptés au sport. Ne rien inventer. Pas de pari forcé. Si preuves insuffisantes : PAS DE PRONOSTIC FIABLE. Réponds uniquement : Pari 1 — marché : sélection — Confiance : xx %. Maximum 3 lignes, sans explication. FICHE (JSON compact, '+sheetJson.length+' caractères, plafond 4000) : '+sheetJson;
      }
-     const aiPrompt='Analyse ces seules données vérifiées. Jusqu’à 3 paris adaptés au sport, sans cotes bookmakers. Ne rien inventer. Pas de pari forcé. Si preuves insuffisantes : PAS DE PRONOSTIC FIABLE. Réponds uniquement : Pari 1 — marché : sélection — Confiance : xx %. Maximum 3 lignes, sans explication. FICHE (JSON compact, '+sheetJson.length+' caractères, plafond 4000) : '+sheetJson;
      const controller=new AbortController(),timeout=setTimeout(()=>controller.abort(),240000);
      fetch((()=>{try{const u=localStorage.getItem('ec_local_relay_url')||'http://127.0.0.1:5000';return u.endsWith('/')?u.slice(0,-1):u}catch{return'http://127.0.0.1:5000'}})()+'/analyze',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({match:aiPrompt}),signal:controller.signal})
       .then(response=>{if(!response.ok)throw Error('Relais local indisponible');return response.json();})
