@@ -1,14 +1,14 @@
 {
-  "generated_at": "2027-01-01T16:50:15.302Z",
+  "generated_at": "2027-01-01T17:03:47.167Z",
   "execution_mode": "deterministic_lightweight_audits_not_autonomous_llm",
   "summary": {
-    "matches_reviewed": 2008,
-    "source_observations_added": 2500,
+    "matches_reviewed": 2010,
+    "source_observations_added": 2502,
     "source_observations_total": 12000,
     "anomalies_detected": 0,
     "missing_sports": [],
     "top_source": "SportScore",
-    "top_source_share_percent": 50.4,
+    "top_source_share_percent": 50.5,
     "archive_total": 5388,
     "archive_generated_at": "2026-12-27T22:10:54.993Z",
     "archive_verified_results": 4396
@@ -17,7 +17,7 @@
     {
       "id": "source-provenance-agent",
       "status": "completed",
-      "items_added": 2500
+      "items_added": 2502
     },
     {
       "id": "fixture-sanity-agent",
@@ -45,28 +45,28 @@
     }
   ],
   "source_counts": {
-    "SportAPI.ai": 886,
-    "ESPN": 520,
-    "SportScore": 1012,
+    "SportAPI.ai": 885,
+    "SportScore": 1016,
     "football-data.org": 64,
     "OpenFootball": 30,
+    "ESPN": 519,
     "TheSportsDB": 7,
     "OpenLigaDB": 8
   },
   "sport_counts": {
-    "basketball": 787,
-    "football": 1221
+    "football": 1225,
+    "basketball": 785
   },
   "competition_counts": {
-    "NCAA Division I Women's Basketball": 290,
-    "NCAA Women's Basketball": 41,
     "Cymru Premier": 2,
     "ZAN CUP": 1,
     "Welsh Premier League": 2,
     "Championship": 1,
     "Mauritania Ligue 1": 5,
     "English Championship": 1,
+    "NCAA Division I Women's Basketball": 289,
     "NCAA Men's Basketball": 323,
+    "NCAA Women's Basketball": 40,
     "Northern Ireland Football League Championship": 3,
     "Premier League": 20,
     "Premier League 2026/2027": 8,
@@ -99,7 +99,7 @@
     "Saudi Arabia Division 2": 9,
     "Malaysian Super League": 6,
     "Scottish Premiership": 13,
-    "Cypriot 2nd Division": 8,
+    "Cypriot 2nd Division": 9,
     "Malawi Premier League": 8,
     "Ethiopia Premier League": 9,
     "Rural Football Super League": 10,
@@ -135,7 +135,7 @@
     "Gabon Championnat D1": 8,
     "QSL 3": 2,
     "Jordan Women's League": 1,
-    "Saudi Professional League": 2,
+    "Saudi Professional League": 3,
     "Highland / Lowland": 14,
     "League One": 3,
     "National League N / S": 19,
@@ -235,9 +235,10 @@
     "English U21 Premier League": 2,
     "Oman Federation Cup": 6,
     "CAF Confederation Cup": 2,
-    "Rwandan National League": 1,
+    "Rwandan National League": 2,
     "Botswana Premier League": 1,
-    "Burkina Faso Division 1": 1
+    "Burkina Faso Division 1": 1,
+    "Turkish First League": 1
   },
   "anomalies": []
 }
