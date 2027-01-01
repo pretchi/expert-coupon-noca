@@ -1,24 +1,24 @@
 {
-  "generated_at": "2026-12-31T18:41:53.502Z",
+  "generated_at": "2027-01-01T00:29:32.718Z",
   "provider": "SportScore",
   "window_days": 7,
   "verified_only": true,
-  "country_count": 59,
-  "competition_count": 138,
-  "fixture_count": 1808,
+  "country_count": 67,
+  "competition_count": 157,
+  "fixture_count": 1936,
   "countries": [
     {
       "country": "Algeria",
-      "fixture_count": 17,
+      "fixture_count": 22,
       "competition_count": 2,
       "status": "confirmed_upcoming_fixtures",
       "competitions": [
         {
           "country": "Algeria",
           "competition": "ALG U20",
-          "fixture_count": 9,
+          "fixture_count": 14,
           "first_kickoff": "2027-01-01T09:00:00.000Z",
-          "last_kickoff": "2027-01-01T13:30:00.000Z",
+          "last_kickoff": "2027-01-02T08:00:00.000Z",
           "source": "SportScore",
           "sources": [
             "SportScore"
@@ -154,7 +154,7 @@
     {
       "country": "Germany",
       "fixture_count": 637,
-      "competition_count": 5,
+      "competition_count": 6,
       "status": "confirmed_upcoming_fixtures",
       "competitions": [
         {
@@ -172,8 +172,8 @@
         {
           "country": "Germany",
           "competition": "1. Fußball-Bundesliga 2026/2027",
-          "fixture_count": 180,
-          "first_kickoff": "2027-01-08T19:30:00.000Z",
+          "fixture_count": 179,
+          "first_kickoff": "2027-01-09T14:30:00.000Z",
           "last_kickoff": "2027-05-22T13:30:00.000Z",
           "source": "OpenLigaDB",
           "sources": [
@@ -207,6 +207,18 @@
         },
         {
           "country": "Germany",
+          "competition": "Bundesliga",
+          "fixture_count": 1,
+          "first_kickoff": "2027-01-08T19:30:00.000Z",
+          "last_kickoff": "2027-01-08T19:30:00.000Z",
+          "source": "SportScore",
+          "sources": [
+            "SportScore"
+          ],
+          "verified": true
+        },
+        {
+          "country": "Germany",
           "competition": "DFB Pokal 2026/2027",
           "fixture_count": 4,
           "first_kickoff": "2027-02-02T19:45:00.000Z",
@@ -221,19 +233,43 @@
     },
     {
       "country": "Netherlands (Hollande)",
-      "fixture_count": 155,
-      "competition_count": 1,
+      "fixture_count": 160,
+      "competition_count": 3,
       "status": "confirmed_upcoming_fixtures",
       "competitions": [
         {
           "country": "Netherlands",
           "competition": "Eredivisie 2026/2027",
-          "fixture_count": 155,
-          "first_kickoff": "2027-01-08T19:00:00.000Z",
+          "fixture_count": 154,
+          "first_kickoff": "2027-01-09T15:30:00.000Z",
           "last_kickoff": "2027-05-23T12:30:00.000Z",
           "source": "OpenLigaDB",
           "sources": [
             "OpenLigaDB"
+          ],
+          "verified": true
+        },
+        {
+          "country": "Netherlands",
+          "competition": "Netherlands Eerste Divisie",
+          "fixture_count": 5,
+          "first_kickoff": "2027-01-08T19:00:00.000Z",
+          "last_kickoff": "2027-01-08T19:00:00.000Z",
+          "source": "SportScore",
+          "sources": [
+            "SportScore"
+          ],
+          "verified": true
+        },
+        {
+          "country": "Netherlands",
+          "competition": "Netherlands Eredivisie",
+          "fixture_count": 1,
+          "first_kickoff": "2027-01-08T19:00:00.000Z",
+          "last_kickoff": "2027-01-08T19:00:00.000Z",
+          "source": "SportScore",
+          "sources": [
+            "SportScore"
           ],
           "verified": true
         }
@@ -242,11 +278,23 @@
   ],
   "competitions": [
     {
+      "country": "Albania",
+      "competition": "Albanian Cup",
+      "fixture_count": 1,
+      "first_kickoff": "2027-01-08T12:00:00.000Z",
+      "last_kickoff": "2027-01-08T12:00:00.000Z",
+      "source": "SportScore",
+      "sources": [
+        "SportScore"
+      ],
+      "verified": true
+    },
+    {
       "country": "Algeria",
       "competition": "ALG U20",
-      "fixture_count": 9,
+      "fixture_count": 14,
       "first_kickoff": "2027-01-01T09:00:00.000Z",
-      "last_kickoff": "2027-01-01T13:30:00.000Z",
+      "last_kickoff": "2027-01-02T08:00:00.000Z",
       "source": "SportScore",
       "sources": [
         "SportScore"
@@ -268,9 +316,9 @@
     {
       "country": "Australia",
       "competition": "Australia A-League",
-      "fixture_count": 5,
+      "fixture_count": 7,
       "first_kickoff": "2027-01-01T04:00:00.000Z",
-      "last_kickoff": "2027-01-03T06:00:00.000Z",
+      "last_kickoff": "2027-01-08T10:45:00.000Z",
       "source": "SportScore",
       "sources": [
         "SportScore"
@@ -316,9 +364,21 @@
     {
       "country": "Bangladesh",
       "competition": "Bangladesh Football League",
-      "fixture_count": 7,
+      "fixture_count": 9,
       "first_kickoff": "2027-01-01T08:00:00.000Z",
-      "last_kickoff": "2027-01-02T08:30:00.000Z",
+      "last_kickoff": "2027-01-08T11:30:00.000Z",
+      "source": "SportScore",
+      "sources": [
+        "SportScore"
+      ],
+      "verified": true
+    },
+    {
+      "country": "Belgium",
+      "competition": "Belgian Women's First Division",
+      "fixture_count": 2,
+      "first_kickoff": "2027-01-08T19:30:00.000Z",
+      "last_kickoff": "2027-01-08T19:30:00.000Z",
       "source": "SportScore",
       "sources": [
         "SportScore"
@@ -328,9 +388,9 @@
     {
       "country": "Belgium",
       "competition": "Belgian Women's Super League",
-      "fixture_count": 1,
+      "fixture_count": 4,
       "first_kickoff": "2027-01-07T18:00:00.000Z",
-      "last_kickoff": "2027-01-07T18:00:00.000Z",
+      "last_kickoff": "2027-01-08T18:00:00.000Z",
       "source": "SportScore",
       "sources": [
         "SportScore"
@@ -343,6 +403,18 @@
       "fixture_count": 9,
       "first_kickoff": "2027-01-05T15:00:00.000Z",
       "last_kickoff": "2027-01-05T15:00:00.000Z",
+      "source": "SportScore",
+      "sources": [
+        "SportScore"
+      ],
+      "verified": true
+    },
+    {
+      "country": "Botswana",
+      "competition": "Botswana Premier League",
+      "fixture_count": 1,
+      "first_kickoff": "2027-01-08T14:00:00.000Z",
+      "last_kickoff": "2027-01-08T14:00:00.000Z",
       "source": "SportScore",
       "sources": [
         "SportScore"
@@ -390,7 +462,7 @@
       "competition": "Brazilian Cup",
       "fixture_count": 20,
       "first_kickoff": "2027-01-05T22:30:00.000Z",
-      "last_kickoff": "2027-01-07T00:30:00.000Z",
+      "last_kickoff": "2027-01-08T00:30:00.000Z",
       "source": "SportScore",
       "sources": [
         "SportScore"
@@ -424,9 +496,21 @@
     {
       "country": "Brazil",
       "competition": "Copinha",
-      "fixture_count": 111,
+      "fixture_count": 120,
       "first_kickoff": "2027-01-03T00:15:00.000Z",
-      "last_kickoff": "2027-01-08T00:00:00.000Z",
+      "last_kickoff": "2027-01-09T00:00:00.000Z",
+      "source": "SportScore",
+      "sources": [
+        "SportScore"
+      ],
+      "verified": true
+    },
+    {
+      "country": "Burkina Faso",
+      "competition": "Burkina Faso Division 1",
+      "fixture_count": 1,
+      "first_kickoff": "2027-01-08T15:30:00.000Z",
+      "last_kickoff": "2027-01-08T15:30:00.000Z",
       "source": "SportScore",
       "sources": [
         "SportScore"
@@ -508,9 +592,9 @@
     {
       "country": "China",
       "competition": "Rural Football Super League",
-      "fixture_count": 8,
+      "fixture_count": 11,
       "first_kickoff": "2027-01-02T12:30:00.000Z",
-      "last_kickoff": "2027-01-03T11:30:00.000Z",
+      "last_kickoff": "2027-01-08T12:00:00.000Z",
       "source": "SportScore",
       "sources": [
         "SportScore"
@@ -532,9 +616,9 @@
     {
       "country": "Congo",
       "competition": "Congo Premier League",
-      "fixture_count": 1,
+      "fixture_count": 2,
       "first_kickoff": "2027-01-06T15:00:00.000Z",
-      "last_kickoff": "2027-01-06T15:00:00.000Z",
+      "last_kickoff": "2027-01-08T13:00:00.000Z",
       "source": "SportScore",
       "sources": [
         "SportScore"
@@ -544,9 +628,9 @@
     {
       "country": "Cyprus",
       "competition": "Cypriot 2nd Division",
-      "fixture_count": 8,
+      "fixture_count": 9,
       "first_kickoff": "2027-01-02T12:30:00.000Z",
-      "last_kickoff": "2027-01-02T12:30:00.000Z",
+      "last_kickoff": "2027-01-08T17:00:00.000Z",
       "source": "SportScore",
       "sources": [
         "SportScore"
@@ -592,9 +676,9 @@
     {
       "country": "Egypt",
       "competition": "Egyptian Division 2",
-      "fixture_count": 2,
+      "fixture_count": 12,
       "first_kickoff": "2027-01-04T12:30:00.000Z",
-      "last_kickoff": "2027-01-04T12:30:00.000Z",
+      "last_kickoff": "2027-01-08T12:30:00.000Z",
       "source": "SportScore",
       "sources": [
         "SportScore"
@@ -700,9 +784,9 @@
     {
       "country": "England",
       "competition": "English National League",
-      "fixture_count": 4,
+      "fixture_count": 5,
       "first_kickoff": "2027-01-02T13:00:00.000Z",
-      "last_kickoff": "2027-01-05T19:45:00.000Z",
+      "last_kickoff": "2027-01-08T19:45:00.000Z",
       "source": "SportScore",
       "sources": [
         "SportScore"
@@ -759,10 +843,34 @@
     },
     {
       "country": "England",
+      "competition": "English U21 Premier League",
+      "fixture_count": 9,
+      "first_kickoff": "2027-01-08T12:30:00.000Z",
+      "last_kickoff": "2027-01-08T19:00:00.000Z",
+      "source": "SportScore",
+      "sources": [
+        "SportScore"
+      ],
+      "verified": true
+    },
+    {
+      "country": "England",
       "competition": "English U21 Professional Development League 2",
-      "fixture_count": 1,
+      "fixture_count": 3,
       "first_kickoff": "2027-01-05T13:00:00.000Z",
-      "last_kickoff": "2027-01-05T13:00:00.000Z",
+      "last_kickoff": "2027-01-08T19:00:00.000Z",
+      "source": "SportScore",
+      "sources": [
+        "SportScore"
+      ],
+      "verified": true
+    },
+    {
+      "country": "England",
+      "competition": "FA Cup",
+      "fixture_count": 4,
+      "first_kickoff": "2027-01-08T19:30:00.000Z",
+      "last_kickoff": "2027-01-08T19:45:00.000Z",
       "source": "SportScore",
       "sources": [
         "SportScore"
@@ -784,9 +892,9 @@
     {
       "country": "Ethiopia",
       "competition": "Ethiopia Premier League",
-      "fixture_count": 9,
+      "fixture_count": 11,
       "first_kickoff": "2027-01-01T12:30:00.000Z",
-      "last_kickoff": "2027-01-03T13:00:00.000Z",
+      "last_kickoff": "2027-01-08T13:00:00.000Z",
       "source": "SportScore",
       "sources": [
         "SportScore"
@@ -799,6 +907,18 @@
       "fixture_count": 4,
       "first_kickoff": "2027-01-01T10:00:00.000Z",
       "last_kickoff": "2027-01-01T15:00:00.000Z",
+      "source": "SportScore",
+      "sources": [
+        "SportScore"
+      ],
+      "verified": true
+    },
+    {
+      "country": "France",
+      "competition": "Coupe de France",
+      "fixture_count": 1,
+      "first_kickoff": "2027-01-08T20:00:00.000Z",
+      "last_kickoff": "2027-01-08T20:00:00.000Z",
       "source": "SportScore",
       "sources": [
         "SportScore"
@@ -856,9 +976,9 @@
     {
       "country": "Gambia",
       "competition": "Gambia League First Division",
-      "fixture_count": 6,
+      "fixture_count": 7,
       "first_kickoff": "2027-01-06T16:00:00.000Z",
-      "last_kickoff": "2027-01-07T16:00:00.000Z",
+      "last_kickoff": "2027-01-08T16:00:00.000Z",
       "source": "SportScore",
       "sources": [
         "SportScore"
@@ -880,8 +1000,8 @@
     {
       "country": "Germany",
       "competition": "1. Fußball-Bundesliga 2026/2027",
-      "fixture_count": 180,
-      "first_kickoff": "2027-01-08T19:30:00.000Z",
+      "fixture_count": 179,
+      "first_kickoff": "2027-01-09T14:30:00.000Z",
       "last_kickoff": "2027-05-22T13:30:00.000Z",
       "source": "OpenLigaDB",
       "sources": [
@@ -910,6 +1030,18 @@
       "source": "OpenLigaDB",
       "sources": [
         "OpenLigaDB"
+      ],
+      "verified": true
+    },
+    {
+      "country": "Germany",
+      "competition": "Bundesliga",
+      "fixture_count": 1,
+      "first_kickoff": "2027-01-08T19:30:00.000Z",
+      "last_kickoff": "2027-01-08T19:30:00.000Z",
+      "source": "SportScore",
+      "sources": [
+        "SportScore"
       ],
       "verified": true
     },
@@ -950,6 +1082,18 @@
       "verified": true
     },
     {
+      "country": "Gibraltar",
+      "competition": "Gibraltar Premier Division",
+      "fixture_count": 1,
+      "first_kickoff": "2027-01-08T20:00:00.000Z",
+      "last_kickoff": "2027-01-08T20:00:00.000Z",
+      "source": "SportScore",
+      "sources": [
+        "SportScore"
+      ],
+      "verified": true
+    },
+    {
       "country": "Hong Kong, China",
       "competition": "HK U22L",
       "fixture_count": 1,
@@ -962,11 +1106,23 @@
       "verified": true
     },
     {
+      "country": "Iceland",
+      "competition": "Iceland Reykjavik Football Tournament",
+      "fixture_count": 2,
+      "first_kickoff": "2027-01-08T19:00:00.000Z",
+      "last_kickoff": "2027-01-08T19:00:00.000Z",
+      "source": "SportScore",
+      "sources": [
+        "SportScore"
+      ],
+      "verified": true
+    },
+    {
       "country": "India",
       "competition": "Indian League Division 1",
-      "fixture_count": 5,
+      "fixture_count": 7,
       "first_kickoff": "2027-01-02T13:00:00.000Z",
-      "last_kickoff": "2027-01-04T13:00:00.000Z",
+      "last_kickoff": "2027-01-08T13:00:00.000Z",
       "source": "SportScore",
       "sources": [
         "SportScore"
@@ -976,9 +1132,21 @@
     {
       "country": "India",
       "competition": "Indian Super League",
-      "fixture_count": 3,
+      "fixture_count": 4,
       "first_kickoff": "2027-01-03T11:30:00.000Z",
-      "last_kickoff": "2027-01-07T14:00:00.000Z",
+      "last_kickoff": "2027-01-08T14:00:00.000Z",
+      "source": "SportScore",
+      "sources": [
+        "SportScore"
+      ],
+      "verified": true
+    },
+    {
+      "country": "Indonesia",
+      "competition": "Indonesian Championship",
+      "fixture_count": 1,
+      "first_kickoff": "2027-01-08T12:00:00.000Z",
+      "last_kickoff": "2027-01-08T12:00:00.000Z",
       "source": "SportScore",
       "sources": [
         "SportScore"
@@ -1000,9 +1168,9 @@
     {
       "country": "Israel",
       "competition": "Israel B League",
-      "fixture_count": 13,
+      "fixture_count": 18,
       "first_kickoff": "2027-01-01T10:00:00.000Z",
-      "last_kickoff": "2027-01-07T16:15:00.000Z",
+      "last_kickoff": "2027-01-08T13:00:00.000Z",
       "source": "SportScore",
       "sources": [
         "SportScore"
@@ -1024,9 +1192,9 @@
     {
       "country": "Israel",
       "competition": "Israel Leumit League",
-      "fixture_count": 8,
+      "fixture_count": 13,
       "first_kickoff": "2027-01-01T13:00:00.000Z",
-      "last_kickoff": "2027-01-04T17:00:00.000Z",
+      "last_kickoff": "2027-01-08T13:00:00.000Z",
       "source": "SportScore",
       "sources": [
         "SportScore"
@@ -1084,9 +1252,9 @@
     {
       "country": "Italy",
       "competition": "Italian Serie C",
-      "fixture_count": 26,
+      "fixture_count": 27,
       "first_kickoff": "2027-01-02T13:30:00.000Z",
-      "last_kickoff": "2027-01-04T19:30:00.000Z",
+      "last_kickoff": "2027-01-08T19:30:00.000Z",
       "source": "SportScore",
       "sources": [
         "SportScore"
@@ -1108,8 +1276,8 @@
     {
       "country": "Jamaica",
       "competition": "Jamaica Premier League",
-      "fixture_count": 10,
-      "first_kickoff": "2026-12-31T20:00:00.000Z",
+      "fixture_count": 6,
+      "first_kickoff": "2027-01-03T20:00:00.000Z",
       "last_kickoff": "2027-01-05T01:00:00.000Z",
       "source": "SportScore",
       "sources": [
@@ -1180,9 +1348,9 @@
     {
       "country": "Libya",
       "competition": "Libyan Premier League",
-      "fixture_count": 13,
+      "fixture_count": 20,
       "first_kickoff": "2027-01-01T12:30:00.000Z",
-      "last_kickoff": "2027-01-07T14:00:00.000Z",
+      "last_kickoff": "2027-01-08T14:00:00.000Z",
       "source": "SportScore",
       "sources": [
         "SportScore"
@@ -1216,9 +1384,9 @@
     {
       "country": "Malaysia",
       "competition": "Malaysian Super League",
-      "fixture_count": 5,
+      "fixture_count": 6,
       "first_kickoff": "2027-01-02T12:15:00.000Z",
-      "last_kickoff": "2027-01-04T13:00:00.000Z",
+      "last_kickoff": "2027-01-08T13:00:00.000Z",
       "source": "SportScore",
       "sources": [
         "SportScore"
@@ -1240,9 +1408,21 @@
     {
       "country": "Mauritania",
       "competition": "Mauritania Ligue 1",
-      "fixture_count": 7,
-      "first_kickoff": "2026-12-31T19:50:00.000Z",
+      "fixture_count": 6,
+      "first_kickoff": "2027-01-01T16:00:00.000Z",
       "last_kickoff": "2027-01-06T16:15:00.000Z",
+      "source": "SportScore",
+      "sources": [
+        "SportScore"
+      ],
+      "verified": true
+    },
+    {
+      "country": "Mexico",
+      "competition": "MEX Liga Premier",
+      "fixture_count": 3,
+      "first_kickoff": "2027-01-08T22:00:00.000Z",
+      "last_kickoff": "2027-01-09T00:00:00.000Z",
       "source": "SportScore",
       "sources": [
         "SportScore"
@@ -1288,9 +1468,9 @@
     {
       "country": "Myanmar",
       "competition": "Myanmar Professional League",
-      "fixture_count": 7,
+      "fixture_count": 9,
       "first_kickoff": "2027-01-01T09:00:00.000Z",
-      "last_kickoff": "2027-01-06T09:00:00.000Z",
+      "last_kickoff": "2027-01-08T09:30:00.000Z",
       "source": "SportScore",
       "sources": [
         "SportScore"
@@ -1300,12 +1480,36 @@
     {
       "country": "Netherlands",
       "competition": "Eredivisie 2026/2027",
-      "fixture_count": 155,
-      "first_kickoff": "2027-01-08T19:00:00.000Z",
+      "fixture_count": 154,
+      "first_kickoff": "2027-01-09T15:30:00.000Z",
       "last_kickoff": "2027-05-23T12:30:00.000Z",
       "source": "OpenLigaDB",
       "sources": [
         "OpenLigaDB"
+      ],
+      "verified": true
+    },
+    {
+      "country": "Netherlands",
+      "competition": "Netherlands Eerste Divisie",
+      "fixture_count": 5,
+      "first_kickoff": "2027-01-08T19:00:00.000Z",
+      "last_kickoff": "2027-01-08T19:00:00.000Z",
+      "source": "SportScore",
+      "sources": [
+        "SportScore"
+      ],
+      "verified": true
+    },
+    {
+      "country": "Netherlands",
+      "competition": "Netherlands Eredivisie",
+      "fixture_count": 1,
+      "first_kickoff": "2027-01-08T19:00:00.000Z",
+      "last_kickoff": "2027-01-08T19:00:00.000Z",
+      "source": "SportScore",
+      "sources": [
+        "SportScore"
       ],
       "verified": true
     },
@@ -1347,6 +1551,18 @@
     },
     {
       "country": "Oman",
+      "competition": "Oman Federation Cup",
+      "fixture_count": 6,
+      "first_kickoff": "2027-01-08T12:55:00.000Z",
+      "last_kickoff": "2027-01-08T15:55:00.000Z",
+      "source": "SportScore",
+      "sources": [
+        "SportScore"
+      ],
+      "verified": true
+    },
+    {
+      "country": "Oman",
       "competition": "Oman Professional League",
       "fixture_count": 3,
       "first_kickoff": "2027-01-03T12:50:00.000Z",
@@ -1372,9 +1588,9 @@
     {
       "country": "Portugal",
       "competition": "Liga Portugal 2",
-      "fixture_count": 2,
+      "fixture_count": 3,
       "first_kickoff": "2027-01-03T15:30:00.000Z",
-      "last_kickoff": "2027-01-04T18:00:00.000Z",
+      "last_kickoff": "2027-01-08T20:15:00.000Z",
       "source": "SportScore",
       "sources": [
         "SportScore"
@@ -1420,9 +1636,9 @@
     {
       "country": "Portugal",
       "competition": "Portuguese Liga 3",
-      "fixture_count": 9,
+      "fixture_count": 10,
       "first_kickoff": "2027-01-03T11:00:00.000Z",
-      "last_kickoff": "2027-01-04T19:00:00.000Z",
+      "last_kickoff": "2027-01-08T20:00:00.000Z",
       "source": "SportScore",
       "sources": [
         "SportScore"
@@ -1468,9 +1684,9 @@
     {
       "country": "Qatar",
       "competition": "Qatar Stars League",
-      "fixture_count": 2,
+      "fixture_count": 4,
       "first_kickoff": "2027-01-07T14:30:00.000Z",
-      "last_kickoff": "2027-01-07T16:30:00.000Z",
+      "last_kickoff": "2027-01-08T16:30:00.000Z",
       "source": "SportScore",
       "sources": [
         "SportScore"
@@ -1483,6 +1699,18 @@
       "fixture_count": 3,
       "first_kickoff": "2027-01-01T14:30:00.000Z",
       "last_kickoff": "2027-01-02T14:30:00.000Z",
+      "source": "SportScore",
+      "sources": [
+        "SportScore"
+      ],
+      "verified": true
+    },
+    {
+      "country": "Rwanda",
+      "competition": "Rwandan National League",
+      "fixture_count": 2,
+      "first_kickoff": "2027-01-08T14:00:00.000Z",
+      "last_kickoff": "2027-01-08T17:00:00.000Z",
       "source": "SportScore",
       "sources": [
         "SportScore"
@@ -1516,9 +1744,9 @@
     {
       "country": "Saudi Arabia",
       "competition": "Saudi Professional League",
-      "fixture_count": 8,
+      "fixture_count": 11,
       "first_kickoff": "2027-01-01T12:50:00.000Z",
-      "last_kickoff": "2027-01-07T16:30:00.000Z",
+      "last_kickoff": "2027-01-08T17:00:00.000Z",
       "source": "SportScore",
       "sources": [
         "SportScore"
@@ -1612,9 +1840,9 @@
     {
       "country": "South Africa",
       "competition": "South Africa Premier Soccer League",
-      "fixture_count": 1,
+      "fixture_count": 2,
       "first_kickoff": "2027-01-05T17:30:00.000Z",
-      "last_kickoff": "2027-01-05T17:30:00.000Z",
+      "last_kickoff": "2027-01-08T17:30:00.000Z",
       "source": "SportScore",
       "sources": [
         "SportScore"
@@ -1636,9 +1864,21 @@
     {
       "country": "Spain",
       "competition": "Spanish La Liga",
-      "fixture_count": 7,
+      "fixture_count": 8,
       "first_kickoff": "2027-01-02T13:00:00.000Z",
-      "last_kickoff": "2027-01-04T20:00:00.000Z",
+      "last_kickoff": "2027-01-08T20:00:00.000Z",
+      "source": "SportScore",
+      "sources": [
+        "SportScore"
+      ],
+      "verified": true
+    },
+    {
+      "country": "Spain",
+      "competition": "Spanish Primera División de la Liga de Fútbol Femenino",
+      "fixture_count": 1,
+      "first_kickoff": "2027-01-08T18:00:00.000Z",
+      "last_kickoff": "2027-01-08T18:00:00.000Z",
       "source": "SportScore",
       "sources": [
         "SportScore"
@@ -1648,9 +1888,9 @@
     {
       "country": "Spain",
       "competition": "Spanish Primera División RFEF",
-      "fixture_count": 16,
+      "fixture_count": 18,
       "first_kickoff": "2027-01-02T12:00:00.000Z",
-      "last_kickoff": "2027-01-06T18:30:00.000Z",
+      "last_kickoff": "2027-01-08T20:15:00.000Z",
       "source": "SportScore",
       "sources": [
         "SportScore"
@@ -1696,9 +1936,9 @@
     {
       "country": "Syria",
       "competition": "Syrian Premier League",
-      "fixture_count": 7,
+      "fixture_count": 10,
       "first_kickoff": "2027-01-01T12:00:00.000Z",
-      "last_kickoff": "2027-01-07T13:00:00.000Z",
+      "last_kickoff": "2027-01-08T13:00:00.000Z",
       "source": "SportScore",
       "sources": [
         "SportScore"
@@ -1723,6 +1963,18 @@
       "fixture_count": 2,
       "first_kickoff": "2027-01-03T12:00:00.000Z",
       "last_kickoff": "2027-01-06T11:00:00.000Z",
+      "source": "SportScore",
+      "sources": [
+        "SportScore"
+      ],
+      "verified": true
+    },
+    {
+      "country": "Thailand",
+      "competition": "Thai League 2",
+      "fixture_count": 1,
+      "first_kickoff": "2027-01-08T12:00:00.000Z",
+      "last_kickoff": "2027-01-08T12:00:00.000Z",
       "source": "SportScore",
       "sources": [
         "SportScore"
@@ -1767,6 +2019,18 @@
     },
     {
       "country": "Turkey",
+      "competition": "Turkish First League",
+      "fixture_count": 1,
+      "first_kickoff": "2027-01-08T17:00:00.000Z",
+      "last_kickoff": "2027-01-08T17:00:00.000Z",
+      "source": "SportScore",
+      "sources": [
+        "SportScore"
+      ],
+      "verified": true
+    },
+    {
+      "country": "Turkey",
       "competition": "Turkish Super Cup",
       "fixture_count": 2,
       "first_kickoff": "2027-01-04T17:30:00.000Z",
@@ -1780,9 +2044,9 @@
     {
       "country": "Uganda",
       "competition": "Uganda Premier League",
-      "fixture_count": 3,
+      "fixture_count": 9,
       "first_kickoff": "2027-01-02T13:00:00.000Z",
-      "last_kickoff": "2027-01-05T13:00:00.000Z",
+      "last_kickoff": "2027-01-08T16:00:00.000Z",
       "source": "SportScore",
       "sources": [
         "SportScore"
@@ -1792,9 +2056,9 @@
     {
       "country": "United Arab Emirates",
       "competition": "United Arab Emirates ADIB Cup",
-      "fixture_count": 4,
+      "fixture_count": 7,
       "first_kickoff": "2027-01-07T13:00:00.000Z",
-      "last_kickoff": "2027-01-07T15:45:00.000Z",
+      "last_kickoff": "2027-01-08T15:45:00.000Z",
       "source": "SportScore",
       "sources": [
         "SportScore"

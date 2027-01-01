@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "checked_at": "2026-12-31T18:41:35.921Z",
+  "checked_at": "2027-01-01T00:29:11.294Z",
   "policy": "Quota telemetry is read from normal API responses; only Tavily /usage is polled because it does not consume search credits. No blind quota probes and no paid-overage calls.",
   "providers": {
     "sportapi": {
@@ -59,8 +59,8 @@
     "openligadb": {
       "name": "OpenLigaDB",
       "state": "completed",
-      "checked_at": "2026-12-31T10:46:17.289Z",
-      "last_request_at": "2026-12-31T10:46:05.939Z",
+      "checked_at": "2026-12-31T18:41:48.457Z",
+      "last_request_at": "2026-12-31T18:41:38.566Z",
       "requests_made": 8,
       "http_status": null,
       "quota": null,
@@ -80,12 +80,12 @@
       "blocked_until_manual_review": false,
       "note": "No Tavily search will be sent until free-only quota and no-overage mode are confirmed.",
       "allow_search": false,
-      "observed_at": "2026-12-31T18:41:35.921Z"
+      "observed_at": "2027-01-01T00:29:11.294Z"
     },
     "api_sports": {
       "name": "API-Sports",
       "state": "blocked_account_suspended",
-      "checked_at": "2026-12-31T17:55:50.214Z",
+      "checked_at": "2026-12-31T23:38:57.188Z",
       "last_request_at": null,
       "requests_made": 0,
       "http_status": null,
@@ -97,8 +97,8 @@
     "espn": {
       "name": "ESPN",
       "state": "completed",
-      "checked_at": "2026-12-31T10:49:10.683Z",
-      "last_request_at": "2026-12-31T10:47:08.647Z",
+      "checked_at": "2026-12-31T18:44:38.395Z",
+      "last_request_at": "2026-12-31T18:42:40.414Z",
       "requests_made": 82,
       "http_status": null,
       "quota": null,
@@ -109,8 +109,8 @@
     "thesportsdb": {
       "name": "TheSportsDB",
       "state": "completed",
-      "checked_at": "2026-12-31T10:47:08.647Z",
-      "last_request_at": "2026-12-31T10:46:22.148Z",
+      "checked_at": "2026-12-31T18:42:40.413Z",
+      "last_request_at": "2026-12-31T18:41:53.922Z",
       "requests_made": 8,
       "http_status": null,
       "quota": null,
