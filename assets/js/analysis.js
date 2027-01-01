@@ -461,18 +461,14 @@ async function load(){
       sheetJson=JSON.stringify(footballSheet);
       aiPrompt='Analyse uniquement les éléments fournis. Les équipes et marchés autorisés sont : 1N2, BTTS, nombre total de buts et plus/moins de buts. Ne complète jamais une donnée absente et ne fabrique aucune probabilité. Si un marché manque, indique qu’il est indisponible. Pas de pari forcé. Réponse très courte. FICHE : '+sheetJson;
      }else if(/basketball|basket|\bnba\b/i.test(String(row.kind||m.sport||''))){
-      const sourceMarkets=fullMatchSheet.markets&&typeof fullMatchSheet.markets==='object'?fullMatchSheet.markets:{};
-      const basketMarket=/winner|moneyline|match.?winner|total.?points|points.?total|home.?points|away.?points|spread|handicap|over.?under/i;
-      const selectedMarkets=Object.fromEntries(Object.entries(sourceMarkets).filter(([key,value])=>{
-       const label=value&&typeof value==='object'?[value.label,value.name,value.market].filter(Boolean).join(' '):'';
-       return basketMarket.test(String(key)+' '+label);
-      }).map(([key,value])=>[key,compactMarketObject({[key]:value}[key])]));
       const projection=p.projection&&typeof p.projection==='object'?p.projection:{};
+      const homeTeam=m.home||m.home_team||m.homeTeam||null,awayTeam=m.away||m.away_team||m.awayTeam||null;
       const homePoints=projection.home_points??null,awayPoints=projection.away_points??null,totalPoints=projection.total_points??null;
-      const lean=projection.lean??null;
-      const basketSheet={sport:'basketball',home_team:m.home||m.home_team||m.homeTeam||null,away_team:m.away||m.away_team||m.awayTeam||null,projection:{winner_lean:lean,total_points:totalPoints,home_points:homePoints,away_points:awayPoints}};
+      const lean=String(projection.lean??'').toLowerCase();
+      const winner=/home|domicile/.test(lean)?homeTeam:/away|extérieur|exterieur/.test(lean)?awayTeam:null;
+      const basketSheet={sport:'basketball',projection:{winner,total_points:totalPoints,home_points:homePoints,away_points:awayPoints}};
       sheetJson=JSON.stringify(basketSheet);
-      aiPrompt='Tu es uniquement un présentateur de projection basket. Les calculs sont déjà terminés par le simulateur : ne recalcule rien, ne déduis aucun score et ne remplace aucune valeur. Recopie exactement les valeurs reçues. Réponds en 4 lignes maximum : Vainqueur pressenti, Total projeté, Points domicile, Points extérieur. Si une valeur est null, écris « Non disponible ». Ajoute « Projection indicative » et n’annonce jamais un résultat certain. Données : '+sheetJson;
+      aiPrompt='Tu es uniquement le présentateur des valeurs déjà calculées par le simulateur. Ne recalcule rien, ne déduis aucun score et ne remplace aucune valeur. Recopie exactement les quatre valeurs reçues. Réponds en 4 lignes maximum : Vainqueur pressenti, Total projeté, Points domicile, Points extérieur. Si une valeur est null, écris « Non disponible ». Ajoute « Projection indicative » et ne présente jamais le vainqueur comme certain. Données : '+sheetJson;
      }else{
       fullMatchSheet.markets=compactMarketObject(fullMatchSheet.markets);
       fullMatchSheet.evidence=pick(fullMatchSheet.evidence,['home_recent_matches','away_recent_matches','minimum_sample','latest_result_date','source_count','source_domain_count']);
