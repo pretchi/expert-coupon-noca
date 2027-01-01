@@ -955,19 +955,10 @@ async function requestLocalAi(match){
     'DOSSIER CHIFFRÉ : '+dossierText
    ].join('\\n');
   }else{
-   const evidence={
-    statistics:match.statistics||null,
-    verified_statistics:match.verified_statistics||null,
-    event_statistics:match.event_statistics||null,
-    basketball_analysis:match.basketball_analysis||null,
-    head_to_head:match.head_to_head||null,
-    recent_results:match.recent_results||null,
-    prediction:match.prediction||null,
-    simulation:match.sport==='football'?(findFootballSimulation(match)||null):null,
-    source_records:Array.isArray(match.source_records)?match.source_records.slice(0,8):[]
-   };
-   const evidenceText=JSON.stringify(evidence);
-   if(evidenceText.length>14000)throw new Error('Les données statistiques dépassent la limite de transmission à Ollama.');
+   // Ollama reçoit le même dossier compact et déterministe que le moteur Groq :
+   // seules les statistiques utiles sont conservées, les historiques volumineux sont réduits.
+   const evidenceText=buildGroqOptimizedDossier(match);
+   if(evidenceText.length>12000)throw new Error('La fiche compacte dépasse encore la limite autorisée.');
    prompt=[
     'RÔLE : tu es le pronostiqueur et analyste sportif indépendant d’Expert Coupon. Ta mission est de DONNER UN AVIS ARGUMENTÉ SUR L’ISSUE DU MATCH, pas de décrire la fiche.',
     'INTERDICTION : ne résume pas la fiche, ne répète pas les équipes, statistiques, pourcentages, moyennes, séries ou résultats transmis. Ne fais pas une liste des données : elles servent uniquement à construire ton jugement.',
