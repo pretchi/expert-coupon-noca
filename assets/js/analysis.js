@@ -467,9 +467,12 @@ async function load(){
        const label=value&&typeof value==='object'?[value.label,value.name,value.market].filter(Boolean).join(' '):'';
        return basketMarket.test(String(key)+' '+label);
       }).map(([key,value])=>[key,compactMarketObject({[key]:value}[key])]));
-      const basketSheet={home_team:m.home||m.home_team||m.homeTeam||null,away_team:m.away||m.away_team||m.awayTeam||null,projection:pick(p.projection||{},['home_points','away_points','total_points','home_margin','lean']),markets:selectedMarkets};
+      const projection=p.projection&&typeof p.projection==='object'?p.projection:{};
+      const homePoints=projection.home_points??null,awayPoints=projection.away_points??null,totalPoints=projection.total_points??null;
+      const lean=projection.lean??null;
+      const basketSheet={sport:'basketball',home_team:m.home||m.home_team||m.homeTeam||null,away_team:m.away||m.away_team||m.awayTeam||null,projection:{winner_lean:lean,total_points:totalPoints,home_points:homePoints,away_points:awayPoints}};
       sheetJson=JSON.stringify(basketSheet);
-      aiPrompt='Analyse uniquement ces données vérifiées de basket. Donne le vainqueur, le total de points, les points domicile et les points extérieur uniquement si les valeurs correspondantes sont présentes. Ne calcule aucun score absent, ne complète aucune donnée et ne fabrique aucune probabilité. Si la projection est indisponible, dis clairement : PROJECTION BASKET NON DISPONIBLE. Réponse très courte. FICHE : '+sheetJson;
+      aiPrompt='Tu es uniquement un présentateur de projection basket. Les calculs sont déjà terminés par le simulateur : ne recalcule rien, ne déduis aucun score et ne remplace aucune valeur. Recopie exactement les valeurs reçues. Réponds en 4 lignes maximum : Vainqueur pressenti, Total projeté, Points domicile, Points extérieur. Si une valeur est null, écris « Non disponible ». Ajoute « Projection indicative » et n’annonce jamais un résultat certain. Données : '+sheetJson;
      }else{
       fullMatchSheet.markets=compactMarketObject(fullMatchSheet.markets);
       fullMatchSheet.evidence=pick(fullMatchSheet.evidence,['home_recent_matches','away_recent_matches','minimum_sample','latest_result_date','source_count','source_domain_count']);
