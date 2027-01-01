@@ -605,7 +605,11 @@ async function loadMatchDetails(match){
     if(!detail)throw Error('Dossier statistique introuvable pour cette rencontre.');
     return detail;
    })
-   .then(detail=>{detailCache.set(id,detail);return detail;});
+   .then(detail=>{
+    // Refuser un dossier JSON qui ne correspond pas à l'identifiant demandé.
+    if(!detail||String(detail.id??'')!==id)throw Error('Identifiant du dossier incohérent : fiche ignorée.');
+    detailCache.set(id,detail);return detail;
+   });
   detailPending.set(id,pending);
  }
  try{return await pending;}finally{if(detailPending.get(id)===pending)detailPending.delete(id);}
@@ -626,14 +630,28 @@ async function toggleMatchDetails(m){
   const basketball=basketballSimulationByMatch.get(String(m.id));
   if(basketball)m.basketball_analysis=basketball;
  }
- modal.dataset.matchId=String(m.id??(m.home+'-'+m.away+'-'+m.date));
+ const expectedMatchId=String(m.id??(m.home+'-'+m.away+'-'+m.date));
+ modal.dataset.matchId=expectedMatchId;
+ // Réinitialiser les résultats propres au match précédent avant de remplir la nouvelle fiche.
+ $('localAiResult').textContent='';
+ $('localAiStatus').textContent='Analyse en attente.';
+ $('instantResult').textContent='';
+ $('grokStatsResult').textContent='';
+ $('grokStatsSources').replaceChildren();
+ $('grokStatsStatus').textContent='GROK en attente.';
+ $('groqChatMessages').innerHTML='<div class="groq-chat-message assistant">Bonjour ! Je suis prêt à discuter de cette rencontre. Que veux-tu savoir ?</div>';
+ $('groqChatInput').value='';
+ $('groqChatStatus').textContent='Chat Groq prêt · lié au match ouvert.';
+ groqChatHistory=[];
+ groqChatMatchId=expectedMatchId;
+ $('playerStatsPanel').innerHTML='<p class="hint">Chargement des données individuelles vérifiées…</p>';
  $('analysisState').textContent='Dossier de rencontre';
  detail(m);
  $('analysisState').textContent='Mise à jour des informations…';
  try{
   const full=await loadMatchDetails(m);
   if(request!==matchOpenRequest||!modal.open)return;
-  if(full){
+  if(full&&String(full.id??'')===expectedMatchId&&String(full.id)===String(m.id)){
    Object.assign(m,full);
    detail(m);
    $('analysisState').textContent='Dossier actualisé';
